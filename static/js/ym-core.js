@@ -82,11 +82,97 @@
     '.ym-sec{font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}' +
     '.ym-spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#1a56db;border-radius:50%;animation:ymspin 1s linear infinite;margin:0 auto 14px}' +
     '@keyframes ymspin{to{transform:rotate(360deg)}}' +
-    '.ym-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:all .25s;z-index:10100}' +
-    '.ym-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.ym-toast.error{background:#b91c1c}.ym-toast.success{background:#166534}' +
+    '.ym-toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;bottom:auto;transform:translate(-50%,-12px);background:rgba(28,28,30,.94);color:#f5f5f7;padding:12px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:13px;opacity:0;transition:all .25s;z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,.35)}' +
+    '.ym-toast.show{opacity:1;transform:translate(-50%,0)}.ym-toast.error{border-color:rgba(255,69,58,.42)}.ym-toast.success{border-color:rgba(48,209,88,.38)}' +
     '.ym-hidden{display:none!important}' +
     '.ym-banner{display:flex;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:14px}';
   var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+
+  // ------------------------------------------------------------------ ReasoningText helper
+  var YMReasoning = {
+    create: function (opts) {
+      opts = opts || {};
+      var phrases = (opts.phrases && opts.phrases.length) ? opts.phrases : [
+        'Thinking',
+        'Reading the context',
+        'Connecting the details',
+        'Forming a response'
+      ];
+      var interval = Math.max(600, opts.interval || 1800);
+      var wrap = document.createElement('span');
+      wrap.className = 'ym-rt-wrap' + (opts.className ? ' ' + opts.className : '');
+      wrap.setAttribute('role', 'status');
+      wrap.setAttribute('aria-live', 'polite');
+
+      var loader = document.createElement('span');
+      loader.className = 'ym-rt-loader';
+      loader.setAttribute('aria-hidden', 'true');
+      var frames = ['|', '/', '-', '\\'];
+      var fi = 0;
+      loader.textContent = frames[0];
+      var loaderTimer = setInterval(function () {
+        fi = (fi + 1) % frames.length;
+        loader.textContent = frames[fi];
+      }, 110);
+
+      var textBox = document.createElement('span');
+      textBox.setAttribute('aria-hidden', 'true');
+
+      function renderPhrase(p) {
+        textBox.innerHTML = '';
+        var full = p + '…';
+        for (var i = 0; i < full.length; i++) {
+          var ch = document.createElement('span');
+          ch.className = 'ym-rt-char ym-rt-shimmer';
+          ch.style.animationDelay = (i * 0.025) + 's, 0s';
+          ch.textContent = full[i];
+          textBox.appendChild(ch);
+        }
+      }
+
+      var idx = 0;
+      renderPhrase(phrases[0]);
+      var phraseTimer = phrases.length > 1 ? setInterval(function () {
+        idx = (idx + 1) % phrases.length;
+        renderPhrase(phrases[idx]);
+      }, interval) : null;
+
+      wrap.appendChild(loader);
+      wrap.appendChild(textBox);
+      wrap._destroy = function () {
+        clearInterval(loaderTimer);
+        if (phraseTimer) clearInterval(phraseTimer);
+      };
+      return wrap;
+    },
+    fullscreen: function (opts) {
+      opts = opts || {};
+      var ov = document.createElement('div');
+      ov.className = 'ym-fullscreen-matching';
+      if (opts.badge) {
+        var b = document.createElement('div');
+        b.className = 'ym-rt-badge';
+        b.textContent = opts.badge;
+        ov.appendChild(b);
+      }
+      var rt = YMReasoning.create(opts);
+      ov.appendChild(rt);
+      if (opts.subtitle) {
+        var sub = document.createElement('div');
+        sub.className = 'ym-rt-sub';
+        sub.textContent = opts.subtitle;
+        ov.appendChild(sub);
+      }
+      document.body.appendChild(ov);
+      return {
+        close: function () {
+          rt._destroy();
+          if (ov.parentNode) ov.parentNode.removeChild(ov);
+        }
+      };
+    }
+  };
+  window.YMReasoning = YMReasoning;
 
   // ------------------------------------------------------------------ attribute catalogue
   var CATALOG = null;
@@ -139,7 +225,7 @@
   function selVal(id) { var el = $(id); return el && el.value ? el.value : null; }
   // Profile-form dependency rules: hidden => the dependent answer is cleared on save.
   var RULES = [
-    { hide: ['ep-num_children', 'ep-num_sons', 'ep-num_daughters'], when: function () { return selVal('ep-marital_status') === 'Single'; } },
+    { hide: ['ep-num_children', 'ep-num_sons', 'ep-num_daughters'], when: function () { return selVal('ep-marital_status') === 'never_married'; } },
     { hide: ['ep-ration_card_type'], when: function () { return tgVal('ep-ration-avail-group') === 'No'; } },
     { hide: ['ep-land_size_acres'], when: function () { return tgVal('ep-own-land-group') === 'No'; } },
     { hide: ['ep-current_course', 'ep-institution_type'], when: function () { var v = selVal('ep-education_status'); return !!v && v !== 'Currently Studying'; } },
@@ -340,9 +426,16 @@
     run: async function () {
       if (Matches.busy) return;
       Matches.busy = true;
-      var ov = overlay('<div style="text-align:center;padding:30px 10px"><div class="ym-spin"></div>' +
-        '<div style="font-weight:800;font-size:16px;color:#0f172a;margin-bottom:6px">Finding your matches…</div>' +
-        '<div style="font-size:13px;color:#64748b;line-height:1.5">Checking every scheme against your latest profile and reading the full guidelines of the most relevant schemes. This can take up to a minute.</div></div>', { noClose: true });
+      var ov = YMReasoning.fullscreen({
+        phrases: [
+          'Analyzing your citizen profile',
+          'Scanning 4,200+ central & state schemes',
+          'Cross-checking eligibility criteria',
+          'Verifying document requirements',
+          'Ranking your highest-fidelity matches'
+        ],
+        subtitle: 'Reading full scheme guidelines for your profile. This may take a few moments.'
+      });
       try {
         var d = await api('POST', '/api/v2/matches', { exclude: Object.keys(Matches.skipped) });
         ov.close();
@@ -396,22 +489,13 @@
     renderBanner: function (s) {
       var grid = $('eligibleGrid'); if (!grid) return;
       var b = $('ym-profile-banner');
-      var d = Matches.data || {};
-      var nq = (d.questionnaire && d.questionnaire.questions || []).length;
-      var pending = (d.possible || []).filter(function (r) { return r.basis === 'pending'; }).length;
-      var html = null;
-      if ((s.profile_facts || 0) < 6) {
-        html = '<span>Your profile has only a few details, so most schemes can\'t be decided yet. Completing it lets us confirm your matches.</span><button class="ym-btn primary" style="margin-left:auto" onclick="openEditProfileModal()">Complete profile</button>';
-      } else if (s.conflicts) {
-        html = '<span>Some answers in your profile contradict each other, so the affected schemes are on hold.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Fix now</button>';
-      } else if (nq) {
-        html = '<span>' + plural(nq, 'question') + (d.questionnaire.deferred ? ' (and more after these)' : '') + ' will decide your remaining schemes.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Answer now</button>';
-      } else if (pending) {
-        html = '<span>All your questions are answered. ' + plural(pending, 'scheme') + ' are still having their official guidelines read — they will be decided automatically (and we will ask you if anything else is needed).</span>';
-      }
-      if (!html) { if (b) b.remove(); return; }
+      var sparse = (s.profile_facts || 0) < 6;
+      var conflicts = s.conflicts || 0;
+      if (!sparse && !conflicts) { if (b) b.remove(); return; }
       if (!b) { b = document.createElement('div'); b.id = 'ym-profile-banner'; b.className = 'ym-banner'; grid.parentNode.insertBefore(b, grid); }
-      b.innerHTML = html;
+      b.innerHTML = sparse ?
+        '<span>Your profile has only a few details, so most schemes can\'t be decided yet. Completing it lets us confirm your matches.</span><button class="ym-btn primary" style="margin-left:auto" onclick="openEditProfileModal()">Complete profile</button>' :
+        '<span>Some answers in your profile contradict each other, so the affected schemes are on hold.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Fix now</button>';
     },
     renderStats: function () {
       var s = (Matches.data && Matches.data.summary) || {};
@@ -454,32 +538,42 @@
       }
     }
   };
-  function card(r) {
-    var w = document.createElement('div'); w.className = 'ym-card';
-    var chip = { eligible: '✓ Fully eligible', possible: '? Possibly eligible', ineligible: '✕ Not eligible' }[r.status];
-    var why = '';
-    if (r.status === 'possible') {
-      if (r.basis === 'pending') why = 'We are still reading this scheme\'s official guidelines — it will be decided automatically.';
-      else why = 'Needs: ' + r.unresolved.slice(0, 2).map(function (u) { return esc(u.description); }).join('; ') + (r.unresolved.length > 2 ? ' (+' + (r.unresolved.length - 2) + ' more)' : '');
-    } else if (r.status === 'ineligible' && r.blocking.length) {
-      var b = r.blocking[0];
-      why = (b.acquirable ? 'You can become eligible: ' : 'Reason: ') + esc(b.description);
-    } else if (r.status === 'eligible') {
-      why = 'You meet every eligibility condition in the scheme guidelines.';
-    }
-    if (r.basis === 'summary' && r.status !== 'possible') {
-      why += ' <i>(decided from the scheme summary — the official guidelines could not be analysed automatically)</i>';
-    }
+  var READINESS_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+
+  function renderSchemeCard(r, handlers) {
+    handlers = handlers || {};
+    var w = document.createElement('div');
+    w.className = 'ym-card';
+    var catText = r.category || { eligible: 'Fully Eligible', possible: 'Possibly Eligible', ineligible: 'Not Eligible', verified: 'Verified' }[r.status || 'verified'] || 'Scheme';
+    var rawDesc = r.summary || r.description || '';
+    var summaryText = rawDesc.slice(0, 120) + (rawDesc.length > 120 ? '…' : '');
+
     w.innerHTML = '<div class="ym-card-body">' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="ym-chip ' + r.status + '">' + chip + '</span>' +
-      (r.category ? '<span style="font-size:11px;font-weight:500;color:#1a56db;background:#e8f0fd;padding:3px 10px;border-radius:20px">' + esc(r.category) + '</span>' : '') + '</div>' +
+      '<div class="ym-card-pills"><span class="ym-cat-pill">' + esc(catText) + '</span></div>' +
       '<h4>' + esc(r.name) + '</h4>' +
-      '<p>' + esc((r.summary || r.description || '').slice(0, 150)) + '</p>' +
-      (why ? '<div class="ym-why">' + why + '</div>' : '') + '</div>' +
-      '<div class="ym-card-foot"><button class="ym-btn soft" style="width:100%">View details</button></div>';
-    w.querySelector('button').onclick = function () { Details.open(r.id); };
+      '<div class="ym-card-sep"></div>' +
+      (summaryText ? '<p>' + esc(summaryText) + '</p>' : '') +
+      '</div>' +
+      '<div class="ym-card-foot">' +
+      '<button type="button" class="ym-btn soft" data-action="details" style="width:100%">View</button>' +
+      '</div>';
+
+    w.querySelector('[data-action="details"]').onclick = function () {
+      if (handlers.onDetails) handlers.onDetails(r);
+      else Details.open(r.id, false, { autoAsk: r.status === 'possible' });
+    };
     return w;
   }
+
+  function card(r) {
+    return renderSchemeCard(r);
+  }
+
+  window.YMAppleUI = {
+    renderSchemeCard: renderSchemeCard,
+    openDetails: function (id, opts) { return Details.open(id, false, opts); },
+    openReadiness: function (id) { return Details.open(id, false, { openReadiness: true }); }
+  };
 
   // ================================================================== OVERLAY helper
   function overlay(html, opts) {
@@ -529,7 +623,7 @@
       var why = q.scheme_count ? 'This decides ' + plural(q.scheme_count, 'scheme') + (q.schemes && q.schemes.length ? ': ' + q.schemes.slice(0, 3).map(function (s) { return esc(s.name); }).join(', ') + (q.scheme_count > 3 ? '…' : '') : '') : '';
       body.innerHTML = '<div class="ym-progress"><div style="width:' + pct + '%"></div></div>' +
         (delta ? '<div class="ym-delta">' + delta + '</div>' : '') +
-        '<div style="font-size:11.5px;color:#94a3b8;font-weight:700">QUESTION ' + (Q.answered + 1) + (q.kind === 'confirm' ? ' · PLEASE CONFIRM' : q.kind === 'clarify' ? ' · NEEDS CLARIFICATION' : '') + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#94a3b8;font-weight:700"><span>QUESTION ' + (Q.answered + 1) + ' OF ' + total + (q.kind === 'confirm' ? ' · PLEASE CONFIRM' : q.kind === 'clarify' ? ' · NEEDS CLARIFICATION' : '') + '</span><span>' + plural(Q.queue.length, 'question') + ' left</span></div>' +
         (q.note ? '<div class="ym-q-note">' + esc(q.note) + '</div>' : '') +
         '<div class="ym-q-text">' + esc(q.text) + '</div><div id="ym-q-input"></div>' +
         (q.help ? '<div class="ym-q-why">' + esc(q.help) + '</div>' : '') +
@@ -544,9 +638,11 @@
       var body = $('ym-q-body');
       if (body) body.style.opacity = '.55';
       try {
-        var payload = { answers: [{ attribute: q.attribute, value: value, question: q.text }],
+        var payload = {
+          answers: [{ attribute: q.attribute, value: value, question: q.text }],
           exclude: Object.keys(Matches.skipped), rerun: Q.mode === 'matches' ? 'fast' : false,
-          context: Q.mode === 'scheme' ? { scheme_id: Q.schemeId } : {} };
+          context: Q.mode === 'scheme' ? { scheme_id: Q.schemeId } : {}
+        };
         var res = await api('POST', '/api/v2/answers', payload);
         Q.answered++;
         var delta = '';
@@ -595,11 +691,7 @@
         body.innerHTML = '<div style="text-align:center;padding:20px 6px"><div style="font-size:34px">✅</div>' +
           '<div style="font-weight:800;font-size:17px;color:#0f172a;margin:6px 0">Thank you — your answers are saved</div>' +
           '<div style="font-size:13px;color:#475569">' + (s.eligible || 0) + ' fully eligible · ' + (s.possible || 0) + ' possibly eligible · ' + (s.ineligible || 0) + ' not eligible</div>' +
-          (function () {
-            var pend = (d.possible || []).filter(function (r) { return r.basis === 'pending'; }).length;
-            return pend ? '<div style="font-size:12px;color:#64748b;margin-top:8px">' + plural(pend, 'scheme') +
-              ' are still having their official guidelines read — they will be decided automatically.</div>' : '';
-          })() + '</div>';
+          (s.analysis_in_progress ? '<div style="font-size:12px;color:#64748b;margin-top:8px">' + s.analysis_in_progress + ' schemes are still being analysed — results update automatically.</div>' : '') + '</div>';
         var ok = document.createElement('button'); ok.className = 'ym-btn primary'; ok.textContent = 'See my matches';
         ok.onclick = function () { Q.ov.close(); Matches.setTab('eligible'); };
         foot.appendChild(ok);
@@ -674,7 +766,8 @@
   var ICON = { met: '✓', not_met: '✕', unknown: '?', na: '–' };
   var Details = {
     ov: null,
-    open: async function (id, analyse) {
+    open: async function (id, analyse, opts) {
+      opts = opts || {};
       if (Details.ov) Details.ov.close();
       Details.ov = overlay('<div class="ym-modal-head"><div><h3 id="ym-d-title">Loading…</h3><small id="ym-d-sub"></small></div><button class="ym-x" aria-label="Close">✕</button></div>' +
         '<div class="ym-modal-body" id="ym-d-body"><div style="text-align:center;padding:30px"><div class="ym-spin"></div>' + (analyse ? 'Reading the full scheme guidelines…' : 'Checking your eligibility…') + '</div></div><div class="ym-modal-foot" id="ym-d-foot"></div>',
@@ -682,46 +775,177 @@
       Details.ov.querySelector('.ym-x').onclick = function () { Details.ov.close(); };
       try {
         var d = await api('GET', '/api/v2/schemes/' + id + '/eligibility' + (analyse ? '?analyse=1' : ''));
-        Details.render(d);
+        Details.render(d, opts);
       } catch (e) {
         $('ym-d-body').innerHTML = e.status === 401 ?
-          '<p style="font-size:14px;color:#334155">Please <a href="auth.html#login">log in</a> to check your eligibility. ' +
+          '<p style="font-size:14px;color:#A1A1A6">Please <a href="auth.html#login" style="color:#FFFFFF;text-decoration:underline">log in</a> to check your eligibility. ' +
           'Your saved profile is used so you only answer what is still needed.</p>' :
-          '<p style="color:#b91c1c">Could not load this scheme: ' + esc(e.message) + '</p>';
+          '<p style="color:#FFFFFF">Could not load this scheme: ' + esc(e.message) + '</p>';
       }
     },
-    render: function (d) {
+    runReadiness: async function (schemeId) {
+      var host = $('ym-d-readiness-host');
+      if (!host) return;
+      host.style.display = 'block';
+      host.innerHTML = '';
+      var box = document.createElement('div');
+      box.className = 'ym-readiness-panel';
+      box.style.display = 'flex';
+      box.style.justifyContent = 'center';
+      box.style.padding = '24px';
+      box.appendChild(YMReasoning.create({
+        phrases: [
+          'Auditing scheme readiness',
+          'Checking required documents',
+          'Evaluating profile gaps',
+          'Preparing recommendations'
+        ],
+        interval: 1500
+      }));
+      host.appendChild(box);
+      host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      try {
+        var data = await api('POST', '/api/schemes/' + schemeId + '/readiness-ai', {});
+        Details.renderReadiness(schemeId, data);
+      } catch (err) {
+        host.innerHTML = '<div class="ym-readiness-panel"><p style="margin:0;color:#A1A1A6">Readiness analysis unavailable: ' + esc(err.message) + '</p></div>';
+      }
+    },
+    renderReadiness: function (schemeId, data) {
+      var host = $('ym-d-readiness-host');
+      if (!host) return;
+      var verdict = data.verdict || data.status || 'Analysis Complete';
+      var readinessScore = data.readiness_score != null ? data.readiness_score : data.score;
+      var score = readinessScore != null ? ' · ' + readinessScore + '%' : '';
+      var summary = data.summary || data.reason || data.readiness_summary || '';
+      var items = data.items || data.gaps || data.checklist || [];
+      var recs = data.recommendations || [];
+
+      var html = '<div class="ym-readiness-panel">' +
+        '<div class="ym-readiness-head">' +
+        '<div style="font-size:14px;font-weight:600;color:#FFFFFF">Readiness Analysis</div>' +
+        '<span class="ym-readiness-verdict">' + READINESS_ICON + ' ' + esc(verdict + score) + '</span>' +
+        '</div>' +
+        (summary ? '<p style="font-size:13px;line-height:1.55;margin:0 0 12px;color:#A1A1A6">' + esc(summary) + '</p>' : '');
+
+      var hasQ = false;
+      if (items.length) {
+        items.forEach(function (it) {
+          var title = it.title || it.field || it.requirement || it.label || 'Requirement';
+          var detail = it.reason || it.description || it.detail || it.text || '';
+          var st = it.status || it.type || '';
+          var statusLabels = { success: 'Meets requirement', pass: 'Meets requirement', warning: 'Needs confirmation', partial: 'Needs confirmation', error: 'Does not meet', fail: 'Does not meet', info: 'Required step' };
+          st = statusLabels[String(st).toLowerCase()] || st;
+          html += '<div class="ym-readiness-item">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+            '<span style="font-size:13px;font-weight:600;color:#FFFFFF">' + esc(title) + '</span>' +
+            (st ? '<span class="ym-cat-pill">' + esc(st) + '</span>' : '') +
+            '</div>' +
+            (detail ? '<div style="font-size:12px;color:#A1A1A6;margin-top:4px">' + esc(detail) + '</div>' : '');
+          if (it.question && it.question_id) {
+            hasQ = true;
+            html += '<div style="font-size:12px;color:#FFFFFF;margin-top:8px">' + esc(it.question) + '</div>' +
+              '<input type="text" class="ym-readiness-ans" data-qid="' + esc(it.question_id) + '" data-qtitle="' + encodeURIComponent(title) + '" data-qtext="' + encodeURIComponent(it.question) + '" placeholder="Enter your answer..." />';
+          }
+          html += '</div>';
+        });
+      }
+
+      if (recs.length) {
+        html += '<div class="ym-sec" style="margin-top:14px">Recommendations</div><ul style="font-size:12.5px;color:#A1A1A6;padding-left:18px;margin:0">' +
+          recs.map(function (r) { return '<li>' + esc(typeof r === 'string' ? r : (r.text || r.action || '')) + '</li>'; }).join('') +
+          '</ul>';
+      }
+
+      if (hasQ) {
+        html += '<div style="margin-top:12px;display:flex;justify-content:flex-end">' +
+          '<button type="button" class="ym-btn primary" id="ym-d-readiness-submit">Submit Answers & Re-evaluate</button>' +
+          '</div>';
+      }
+      html += '</div>';
+      host.innerHTML = html;
+
+      var subBtn = $('ym-d-readiness-submit');
+      if (subBtn) {
+        subBtn.onclick = async function () {
+          var inputs = host.querySelectorAll('.ym-readiness-ans');
+          var answers = [];
+          inputs.forEach(function (inp) {
+            if (inp.value.trim()) {
+              answers.push({
+                question_id: inp.dataset.qid,
+                original_gap: decodeURIComponent(inp.dataset.qtitle),
+                question: decodeURIComponent(inp.dataset.qtext),
+                answer: inp.value.trim()
+              });
+            }
+          });
+          if (!answers.length) return toast('Please provide at least one answer.', 'error');
+          subBtn.disabled = true;
+          subBtn.textContent = 'Re-evaluating…';
+          try {
+            var res = await api('POST', '/api/readiness/re-evaluate', { scheme_id: schemeId, answers: answers, batch_mode: true });
+            toast('Evaluation complete: ' + (res.verdict || 'Updated'), 'success');
+            Details.open(schemeId, false, { openReadiness: true });
+          } catch (e) {
+            toast('Submission failed: ' + e.message, 'error');
+            subBtn.disabled = false;
+            subBtn.textContent = 'Submit Answers & Re-evaluate';
+          }
+        };
+      }
+    },
+    render: function (d, opts) {
+      opts = opts || {};
       if (!Details.ov) return;
       $('ym-d-title').textContent = d.name;
-      $('ym-d-sub').textContent = d.category || '';
+      $('ym-d-sub').textContent = d.category || 'General';
       var label = { eligible: '✓ You are fully eligible', possible: '? You may be eligible', ineligible: '✕ You are not eligible' }[d.status];
-      var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 12px">' + label + '</span>' +
-        (d.reviewed ? '<span style="font-size:11.5px;color:#166534">Full guidelines analysed</span>' : '<span style="font-size:11.5px;color:#92400e">Based on summary data — full analysis ' + esc(d.analysis || 'pending') + '</span>') + '</div>';
-      if (d.summary || d.description) html += '<p style="font-size:13px;color:#475569;line-height:1.55;margin:0 0 6px">' + esc(d.summary || d.description) + '</p>';
-      if (d.benefits) html += '<p style="font-size:12.5px;color:#475569;margin:0"><b>Benefits:</b> ' + esc(d.benefits) + '</p>';
+      var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
+        '<span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 13px">' + label + '</span>' +
+        (d.reviewed ? '<span class="ym-cat-pill">Full guidelines analysed</span>' : '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>') +
+        '</div>';
+      if (d.summary || d.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(d.summary || d.description) + '</p>';
+      if (d.benefits) {
+        var benefitItems = String(d.benefits).replace(/<\s*br\s*\/?\s*>/gi, '\n')
+          .split(/\n+|\s*[•●▪]\s*|\s+(?=(?:\d+[.)]|[ivxlcdm]+[.)])\s+)/i)
+          .map(function (item) {
+            return item
+              .replace(/^\s*(?:[-*•>#]+\s*)+/g, '')
+              .replace(/^\s*(?:\d+[.)]|[ivxlcdm]+[.)])\s+/i, '')
+              .replace(/\*\*|__|`/g, '')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+          })
+          .filter(function (item) { return item && !/^[-*_#>\s]+$/.test(item); });
+        if (!benefitItems.length) benefitItems = [String(d.benefits).replace(/[*_#>`]/g, '').trim()];
+        html += '<div class="ym-sec">Benefits</div>';
+        benefitItems.forEach(function (item) {
+          html += '<div class="ym-req"><div class="ic na">✦</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
+        });
+      }
+      html += '<div id="ym-d-readiness-host" style="display:none"></div>';
       if (d.status === 'ineligible' && d.blocking.length) {
-        html += '<div class="ym-sec">Why not</div>' + d.blocking.map(function (b) { return '<div class="ym-why" style="margin-bottom:6px">' + (b.acquirable ? '<b>You can fix this:</b> ' : '') + esc(b.description) + '</div>'; }).join('');
+        html += '<div class="ym-sec">Why not</div>' + d.blocking.map(function (b) { return '<div class="ym-readiness-panel" style="margin:6px 0">' + (b.acquirable ? '<b>You can fix this:</b> ' : '') + esc(b.description) + '</div>'; }).join('');
       }
       var reqs = (d.requirements || []).filter(function (r) { return r.mandatory; });
       var opt = (d.requirements || []).filter(function (r) { return !r.mandatory; });
       if (reqs.length) {
         html += '<div class="ym-sec">Eligibility conditions</div>';
         reqs.forEach(function (r) {
-          var facts = (r.facts || []).map(function (f) { return esc(f.label) + ': <b>' + esc(f.display) + '</b>' + (f.kind === 'derived' ? ' (worked out from your profile)' : f.kind === 'inferred' ? ' (inferred: ' + esc(f.explanation) + ')' : '') + (f.stale ? ' — needs re-confirming' : '') + (f.conflict ? ' — conflicting answers' : ''); }).join('<br>');
-          html += '<div class="ym-req"><div class="ic ' + r.status + '">' + ICON[r.status] + '</div><div style="flex:1">' + esc(r.description) +
-            (r.needs_review ? ' <span style="font-size:11px;color:#92400e">(to be verified)</span>' : '') +
-            (facts ? '<div class="fact">' + facts + '</div>' : (r.status === 'unknown' ? '<div class="fact">We don\'t know this yet.</div>' : '')) +
-            (r.evidence ? '<details><summary>From the guidelines</summary>“' + esc(r.evidence) + '”</details>' : '') + '</div></div>';
+          html += '<div class="ym-req"><div class="ic ' + r.status + '">' + ICON[r.status] + '</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(r.description) +
+            (r.needs_review ? ' <span style="font-size:12px;color:#8b8d93">(to be verified)</span>' : '') + '</div></div></div>';
         });
       }
-      if (opt.length) html += '<div class="ym-sec">Preferences (not required)</div>' + opt.map(function (r) { return '<div class="ym-req"><div class="ic na">•</div><div>' + esc(r.description) + '</div></div>'; }).join('');
+      if (opt.length) html += '<div class="ym-sec">Preferences (not required)</div>' + opt.map(function (r) { return '<div class="ym-req"><div class="ic na">•</div><div style="font-size:15px">' + esc(r.description) + '</div></div>'; }).join('');
       if (d.documents && d.documents.length) {
         html += '<div class="ym-sec">Documents</div>' + d.documents.map(function (x) {
-          var st = { available: '<span style="color:#166534">✓ you have it</span>', missing: '<span style="color:#b91c1c">✕ you said you don\'t have it</span>', unknown: '<span style="color:#94a3b8">not recorded</span>' }[x.status];
-          return '<div class="ym-req"><div style="flex:1">' + esc(x.name) + (x.mandatory ? '' : ' <span style="font-size:11px;color:#94a3b8">(if applicable)</span>') + '</div><div style="font-size:12px">' + st + '</div></div>';
+          var st = { available: '<span style="color:var(--lg-green, #4ade80)">✓ you have it</span>', missing: '<span style="color:#a2a4a9">✕ missing</span>', unknown: '<span style="color:#8b8d93">not recorded</span>' }[x.status];
+          return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(x.name) + (x.mandatory ? '' : ' <span style="font-size:12px;color:#8b8d93">(if applicable)</span>') + '</div><div style="font-size:13px">' + st + '</div></div>';
         }).join('');
       }
-      if (d.notes && d.notes.admin && d.notes.admin.length) html += '<div class="ym-sec">Good to know</div><ul style="font-size:12.5px;color:#475569;padding-left:18px;margin:0">' + d.notes.admin.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+      if (d.notes && d.notes.admin && d.notes.admin.length) html += '<div class="ym-sec">Good to know</div><ul style="font-size:14px;color:#a2a4a9;padding-left:18px;margin:0">' + d.notes.admin.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
       $('ym-d-body').innerHTML = html;
       var foot = $('ym-d-foot'); foot.innerHTML = '';
       var qs = (d.questionnaire && d.questionnaire.questions) || [];
@@ -731,14 +955,27 @@
         b.onclick = function () { Q.open({ questionnaire: d.questionnaire }, { mode: 'scheme', schemeId: d.id, onDone: function (nd) { Details.render(nd); } }); };
         foot.appendChild(b);
       }
+      var rb = document.createElement('button'); rb.className = 'ym-btn readiness';
+      rb.innerHTML = READINESS_ICON + '<span>Readiness Analysis</span>';
+      rb.onclick = function () { Details.runReadiness(d.id); };
+      foot.appendChild(rb);
       if (!d.reviewed && d.analysis !== 'unavailable') {
-        var a = document.createElement('button'); a.className = 'ym-btn soft'; a.textContent = 'Analyse full guidelines now';
+        var a = document.createElement('button'); a.className = 'ym-btn soft'; a.textContent = 'Analyse full guidelines';
         a.onclick = function () { Details.open(d.id, true); };
         foot.appendChild(a);
       }
       if (d.application_link && /^https?:\/\//i.test(d.application_link)) {
         var l = document.createElement('a'); l.className = 'ym-btn ghost'; l.textContent = 'Official page ↗'; l.href = d.application_link; l.target = '_blank'; l.rel = 'noopener';
         foot.appendChild(l);
+      }
+      if (opts.openReadiness) Details.runReadiness(d.id);
+      // The possible-match card stays open underneath. Ask only the questions
+      // returned for this scheme, and let the scheme answer endpoint save and re-evaluate.
+      if (opts.autoAsk && qs.length) {
+        Q.open({ questionnaire: d.questionnaire }, {
+          mode: 'scheme', schemeId: d.id,
+          onDone: function (updated) { Details.render(updated); }
+        });
       }
     }
   };
@@ -925,9 +1162,9 @@
   Q.show = function (delta) {
     _origShow(delta);
     var foot = $('ym-q-foot'); if (!foot || Q.mode !== 'matches' || !Q.queue.length) return;
-    var p = document.createElement('button'); p.className = 'ym-btn ghost'; p.textContent = '🖨 Print as sheet'; p.title = 'Answer on paper and upload a photo later';
+    var p = document.createElement('button'); p.className = 'ym-btn ghost'; p.textContent = 'Print as sheet'; p.title = 'Answer on paper and upload a photo later';
     p.onclick = function () { Sheet.print('matches'); };
-    var u = document.createElement('button'); u.className = 'ym-btn ghost'; u.textContent = '📤 Upload filled sheet';
+    var u = document.createElement('button'); u.className = 'ym-btn ghost'; u.textContent = 'Upload filled sheet';
     u.onclick = function () { if (Q.ov) Q.ov.close(); Sheet.upload(); };
     foot.insertBefore(u, foot.firstChild); foot.insertBefore(p, foot.firstChild);
   };

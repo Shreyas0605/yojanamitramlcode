@@ -222,25 +222,30 @@
             align-items: center;
             padding: 100px 5% 48px;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
             background-color: #fbfaf7;
             /* Solid Cream Background */
         }
+
+        .hero::after { content: none !important; }
 
         .hero-bg-image {
             position: absolute;
             top: 0;
             right: 0;
-            width: 65%;
+            width: 70%;
             height: 100%;
             background-image:
                 linear-gradient(to right,
                     #fbfaf7 0%,
-                    rgba(251, 250, 247, 0.75) 12%,
-                    rgba(251, 250, 247, 0.0) 30%),
-                url('https://res.cloudinary.com/dpnbibk6d/image/upload/v1781159724/yojanamitra/img/hero.webp');
+                    rgba(251, 250, 247, 0.75) 14%,
+                    rgba(251, 250, 247, 0.0) 34%),
+                linear-gradient(to left,
+                    rgba(251, 250, 247, 0.0) 0%,
+                    rgba(251, 250, 247, 0.0) 100%),
+                url('/static/img/hero.png?v=2');
             background-size: cover;
-            background-position: center top;
+            background-position: right top;
             background-repeat: no-repeat;
             z-index: 1;
         }
@@ -409,8 +414,8 @@
         }
 
         .trust-strip-label {
-            color: #5c3a21 !important;
-            opacity: 0.7;
+            color: #1d1d1f !important;
+            opacity: 1;
         }
 
         .logo-pill {
@@ -3284,26 +3289,25 @@
                 return clamp((st - top) / scrollable, 0, 1);
             }
 
-            // Seek guard using browser-native video.seeking — no fastSeek (causes keyframe jumps)
-            var pendingTime = null;
+            // Ease the scrub target and serialize seeks. Scroll events can arrive
+            // faster than the browser can decode frames; seeking every event causes stutter.
+            var targetProg = 0, displayProg = 0, framePending = false, pendingTime = null;
+            var lastSeekAt = 0;
+            var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            video.addEventListener('seeked', function () {
-                if (pendingTime !== null) {
-                    var t = pendingTime;
-                    pendingTime = null;
-                    try { video.currentTime = t; } catch (e) { }
-                }
-            });
-
-            function applyProg(prog) {
+            function applyProg(prog, forceSeek) {
                 if (video.readyState >= 2 && video.duration && isFinite(video.duration)) {
                     var t = prog * video.duration;
-                    if (Math.abs(video.currentTime - t) > 0.004) {
+                    var now = performance.now();
+                    if (Math.abs(video.currentTime - t) > 0.015) {
                         if (video.seeking) {
                             pendingTime = t; // store latest; seeked will apply it
-                        } else {
+                        } else if (forceSeek || now - lastSeekAt >= 45) {
                             pendingTime = null;
+                            lastSeekAt = now;
                             try { video.currentTime = t; } catch (e) { }
+                        } else {
+                            pendingTime = t;
                         }
                     }
                 }
@@ -3314,25 +3318,43 @@
                 section.style.pointerEvents = prog >= 1 ? 'none' : 'auto';
             }
 
-            // rAF-throttled scroll handler — one DOM write per frame max
-            var rafPending = false;
+            function animateScrub() {
+                var delta = targetProg - displayProg;
+                displayProg = Math.abs(delta) < 0.0008 ? targetProg : displayProg + delta * (reducedMotion ? 1 : 0.16);
+                applyProg(displayProg, false);
+                if (Math.abs(targetProg - displayProg) > 0.0008 || pendingTime !== null || video.seeking) {
+                    requestAnimationFrame(animateScrub);
+                } else {
+                    framePending = false;
+                }
+            }
+
+            function scheduleScrub() {
+                targetProg = getScrollProg();
+                if (!framePending) {
+                    framePending = true;
+                    requestAnimationFrame(animateScrub);
+                }
+            }
+
+            video.addEventListener('seeked', function () {
+                if (pendingTime !== null && !framePending) scheduleScrub();
+            });
+
+            // One easing loop coalesces rapid scroll updates into smooth frame changes.
             function onScroll() {
-                if (rafPending) return;
-                rafPending = true;
-                requestAnimationFrame(function () {
-                    applyProg(getScrollProg());
-                    rafPending = false;
-                });
+                scheduleScrub();
             }
 
             window.addEventListener('scroll', onScroll, { passive: true });
-            video.addEventListener('loadedmetadata', function () { applyProg(getScrollProg()); });
+            video.addEventListener('loadedmetadata', function () { scheduleScrub(); });
 
             // Wait for full layout to settle before initialising
             // (fixes load-vs-refresh inconsistency caused by CSS injecting late)
             function init() {
                 if (window.scrollY < 10) window.scrollTo(0, 0);
-                applyProg(getScrollProg());
+                targetProg = displayProg = getScrollProg();
+                applyProg(displayProg, true);
             }
             if (document.readyState === 'complete') {
                 setTimeout(init, 150);
@@ -5687,8 +5709,20 @@
         function addTypingMsg() {
             var c = document.getElementById('chat-messages'); if (!c) return '';
             var d = document.createElement('div'); d.className = 'message bot';
-            d.id = 'msg-' + Date.now();
-            d.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+            d.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
+            if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
+                d.appendChild(window.YMReasoning.create({
+                    phrases: [
+                        'Reading your profile context',
+                        'Searching eligible welfare schemes',
+                        'Checking scheme guidelines',
+                        'Forming your answer'
+                    ],
+                    interval: 1700
+                }));
+            } else {
+                d.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+            }
             c.appendChild(d); c.scrollTop = c.scrollHeight; return d.id;
         }
         function addChatMsg(text, sender) {
@@ -5990,6 +6024,7 @@
     </script>
     <script src="js/ai_toggle.js?v=3"></script>
     <script src="js/mobile_menu.js?v=2"></script>
+    <script src="js/ym-chat-theme.js"></script>
 </body>
 
 </html>

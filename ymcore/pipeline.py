@@ -242,8 +242,12 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     # in which case its summary data (structured conditions) plus questions decide, clearly labelled.
     decidable = eff["reviewed"] or entry.review_failed
     statuses, outcomes, cond_attr = {}, {}, {}
+    children, children_known = snap.lookup("num_children")
     for rid, req in eff["requirements"].items():
-        o = evaluate_requirement(req, snap.lookup)
+        if req.get("subject", "applicant") == "child" and children_known and children == 0:
+            o = ReqOutcome(NOT_MET, ["num_children"], blocking_attr="num_children")
+        else:
+            o = evaluate_requirement(req, snap.lookup)
         if decidable and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
             cid = A.condition_attr_id(req["description"])
             cond_attr[rid] = cid
@@ -269,6 +273,7 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
         cond = rid in cond_attr
         return {"id": rid, "description": A.condition_text(rq["description"]),
                 "attribute": outcomes[rid].blocking_attr or rq["attribute"],
+                "subject": rq.get("subject", "applicant"),
                 "askable": cond or (bool(rq.get("askable", True)) and bool(rq.get("user_answerable", True))),
                 "needs_review": (not cond) and bool(rq.get("needs_review")),
                 "condition": cond}
@@ -302,6 +307,7 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
                          "category": rq.get("category", "other"),
                          "kind": rq.get("kind", "inclusion"), "mandatory": rq.get("mandatory", True),
                          "status": o.status, "attribute": rq["attribute"], "evidence": rq.get("evidence", ""),
+                         "subject": rq.get("subject", "applicant"),
                          "source": rq.get("source"), "needs_review": bool(rq.get("needs_review")) and rid not in cond_attr,
                          "acquirable": bool(rq.get("acquirable")), "user_answerable": rq.get("user_answerable", True),
                          "facts": facts})
@@ -405,15 +411,15 @@ def _public_result(r: dict, entries: dict) -> dict:
     e = entries.get(r["id"])
     out = dict(r)
     if e is not None:
-        out["description"] = e.description[:220]
-        out["benefits"] = e.benefits[:200]
+        out["description"] = A.condition_text(e.description)[:220]
+        out["benefits"] = A.condition_text(e.benefits)[:200]
         out["application_link"] = e.link
-        out["summary"] = e.effective.get("summary", "")[:300]
+        out["summary"] = A.condition_text(e.effective.get("summary", ""))[:300]
     return out
 
 
 def run_matches(user, *, sync_budget_s: float = 20.0, exclude: Iterable[str] = (), allow_llm: bool = True,
-                question_limit: int = 12) -> dict:
+                question_limit: Optional[int] = None) -> dict:
     t0 = time.time()
     entries = INDEX.ensure()
     snap = store.snapshot(user)
@@ -554,7 +560,7 @@ def submit_answers(user, answers, *, source: str = "questionnaire", context: Opt
 # Single-scheme evaluation (details, Instant Strict Audit)
 # --------------------------------------------------------------------------- #
 def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float = 45.0,
-                  question_limit: int = 20) -> Optional[dict]:
+                  question_limit: Optional[int] = None) -> Optional[dict]:
     entries = INDEX.ensure()
     entry = entries.get(scheme_id)
     scheme = M.Scheme.query.get(scheme_id)
@@ -592,7 +598,8 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
             M.db.session.rollback()
             log.warning("inference failed: %s", e)
     items = [{"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
-              "requirement": {"description": u["description"], "askable": u["askable"], "user_answerable": True}}
+              "requirement": {"description": u["description"], "askable": u["askable"], "user_answerable": True,
+                              "subject": u.get("subject", "applicant")}}
              for u in r["unresolved"]]
     r["questionnaire"] = questionnaire.build(items, snap, limit=question_limit)
     r["analysis"] = analysis

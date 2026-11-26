@@ -162,8 +162,9 @@ GENDER = _opts(("male", "Male", ["m", "man", "men", "boy", "boys"]),
                ("transgender", "Transgender", ["tg", "third gender", "trans", "transgender person"]),
                ("other", "Other", []))
 
-MARITAL = _opts(("never_married", "Single", ["unmarried", "never married", "single", "not married", "bachelor", "spinster"]),
+MARITAL = _opts(("never_married", "Single (unmarried)", ["unmarried", "never married", "single", "not married", "bachelor", "spinster"]),
                 ("married", "Married", ["remarried"]),
+                ("married_single_parent", "Married, single parent", ["married but single", "married single parent", "married, single parent"]),
                 ("widowed", "Widowed", ["widow", "widower"]),
                 ("divorced", "Divorced", ["divorcee"]),
                 ("separated", "Separated", ["judicially separated"]),
@@ -670,7 +671,16 @@ _COND_CACHE: dict = {}
 
 
 def condition_text(description: str) -> str:
-    s = re.sub(r"\s*\((to be verified|could not be verified)\)\s*$", "", str(description or "").strip(), flags=re.I)
+    from html import unescape
+    s = unescape(str(description or "")).strip()
+    # Scheme sources often contain Markdown and HTML copied from portals. These strings
+    # are shown as plain text in the app, so remove formatting syntax before display.
+    s = re.sub(r"<\s*br\s*/?\s*>", " ", s, flags=re.I)
+    s = re.sub(r"<[^>]*>", " ", s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"(?:\*\*|__|~~|`|\*)", "", s)
+    s = re.sub(r"(?m)^\s*>\s*", "", s)
+    s = re.sub(r"\s*\((to be verified|could not be verified)\)\s*$", "", s, flags=re.I)
     s = re.sub(r"\s*\(official guidelines and our records disagree.*\)\s*$", "", s, flags=re.I)
     return s.strip().rstrip(".")
 

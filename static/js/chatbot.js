@@ -130,54 +130,54 @@
     const isDashboard = path.endsWith('dashboard') || path.endsWith('dashboard.html') || path.includes('/dashboard');
 
     let chatbotHTML =
-    '<div class="chatbot-fab-container">' +
-    '    <!-- Round button with headset icon -->' +
-    '    <button class="chat-toggle-btn" onclick="toggleChat()" title="Ask YojanaMitra AI">' +
-    '        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-    '            <path d="M5 10a7 7 0 0 1 14 0" stroke="white" stroke-width="1.9" stroke-linecap="round"/>' +
-    '            <rect x="3" y="10" width="3.5" height="5.5" rx="1.5" fill="white"/>' +
-    '            <rect x="17.5" y="10" width="3.5" height="5.5" rx="1.5" fill="white"/>' +
-    '            <path d="M21 16c0 2-1.5 3.5-3.5 3.5H13" stroke="white" stroke-width="1.9" stroke-linecap="round"/>' +
-    '            <circle cx="12" cy="19.5" r="1.2" fill="white"/>' +
-    '        </svg>' +
-    '    </button>';
+        '<div class="chatbot-fab-container">' +
+        '    <!-- Round button with headset icon -->' +
+        '    <button class="chat-toggle-btn" onclick="toggleChat()" title="Ask YojanaMitra AI">' +
+        '        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '            <path d="M5 10a7 7 0 0 1 14 0" stroke="white" stroke-width="1.9" stroke-linecap="round"/>' +
+        '            <rect x="3" y="10" width="3.5" height="5.5" rx="1.5" fill="white"/>' +
+        '            <rect x="17.5" y="10" width="3.5" height="5.5" rx="1.5" fill="white"/>' +
+        '            <path d="M21 16c0 2-1.5 3.5-3.5 3.5H13" stroke="white" stroke-width="1.9" stroke-linecap="round"/>' +
+        '            <circle cx="12" cy="19.5" r="1.2" fill="white"/>' +
+        '        </svg>' +
+        '    </button>';
 
     // Only add bubble if not on dashboard
     if (!isDashboard) {
         chatbotHTML +=
-        '<!-- Tooltip -->' +
-        '<div class="chatbot-bubble" id="chatbot-bubble" onclick="toggleChat()">' +
-        '    <button class="close-btn" onclick="event.stopPropagation(); document.getElementById(\'chatbot-bubble\').style.display=\'none\'">×</button>' +
-        '    <h6>Ask YojanaMitra AI</h6>' +
-        '    <p>Ask me about schemes you qualify for.</p>' +
-        '</div>';
+            '<!-- Tooltip -->' +
+            '<div class="chatbot-bubble" id="chatbot-bubble" onclick="toggleChat()">' +
+            '    <button class="close-btn" onclick="event.stopPropagation(); document.getElementById(\'chatbot-bubble\').style.display=\'none\'">×</button>' +
+            '    <h6>Ask YojanaMitra AI</h6>' +
+            '    <p>Ask me about schemes you qualify for.</p>' +
+            '</div>';
     }
 
     chatbotHTML +=
-    '</div>' +
-    '<div id="chatbox" class="chatbox" style="display:none;">' +
-    '    <div class="chat-header">' +
-    '        <span><i class="fas fa-headset me-2"></i>YojanaMitra AI</span>' +
-    '        <button onclick="toggleChat()" title="Close Chat">' +
-    '            <i class="fas fa-times"></i>' +
-    '        </button>' +
-    '    </div>' +
-    '    <div class="chat-messages" id="chat-messages">' +
-    '        <div class="message bot">' +
-    '            Hello! I\'m your official AI assistant. How can I help you navigate government schemes today?' +
-    '        </div>' +
-    '    </div>' +
-    '    <div class="chat-input-area">' +
-    '        <div class="input-group">' +
-    '            <input type="text" id="chat-input" placeholder="Type your message..." ' +
-    '                onkeypress="if(event.key===\'Enter\') sendChatMessage()">' +
-    '            <button type="button" onclick="sendChatMessage()" title="Send Message">' +
-    '                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>' +
-    '            </button>' +
-    '        </div>' +
-    '        <div class="text-center mt-1" style="font-size: 9px; color: #94a3b8;">Verbatim AI responses may vary. Powered by Gemini.</div>' +
-    '    </div>' +
-    '</div>';
+        '</div>' +
+        '<div id="chatbox" class="chatbox" style="display:none;">' +
+        '    <div class="chat-header">' +
+        '        <span><i class="fas fa-headset me-2"></i>YojanaMitra AI</span>' +
+        '        <button onclick="toggleChat()" title="Close Chat">' +
+        '            <i class="fas fa-times"></i>' +
+        '        </button>' +
+        '    </div>' +
+        '    <div class="chat-messages" id="chat-messages">' +
+        '        <div class="message bot">' +
+        '            Hello! I\'m your official AI assistant. How can I help you navigate government schemes today?' +
+        '        </div>' +
+        '    </div>' +
+        '    <div class="chat-input-area">' +
+        '        <div class="input-group">' +
+        '            <input type="text" id="chat-input" placeholder="Type your message..." ' +
+        '                onkeypress="if(event.key===\'Enter\') sendChatMessage()">' +
+        '            <button type="button" onclick="sendChatMessage()" title="Send Message">' +
+        '                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>' +
+        '            </button>' +
+        '        </div>' +
+        '        <div class="text-center mt-1" style="font-size: 9px; color: #94a3b8;">Verbatim AI responses may vary. Powered by Gemini.</div>' +
+        '    </div>' +
+        '</div>';
 
     function injectChatbot() {
         if (document.getElementById('yojanmitra-chatbot-container')) return; // already injected
@@ -239,7 +239,19 @@
         const div = document.createElement('div');
         div.className = 'message bot';
         div.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
-        div.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+        if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
+            div.appendChild(window.YMReasoning.create({
+                phrases: [
+                    'Reading your profile context',
+                    'Searching eligible welfare schemes',
+                    'Checking scheme guidelines',
+                    'Forming your answer'
+                ],
+                interval: 1700
+            }));
+        } else {
+            div.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+        }
         container.appendChild(div);
         container.scrollTop = container.scrollHeight;
         return div.id;

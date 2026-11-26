@@ -107,7 +107,7 @@
         if (top + menuH > window.innerHeight - 12) top = bTop - menuH - GAP;
         menu.style.left = Math.max(12, left) + 'px';
         menu.style.top = Math.max(12, top) + 'px';
-        menu.style.display = 'block';
+        menu.style.display = 'flex';
     }
 
     menu.querySelectorAll('.ym-row').forEach(row => {
@@ -142,7 +142,26 @@
 
     async function runAction(action, text) {
         const body = document.getElementById('ym-body');
-        body.innerHTML = '<div class="ym-dots"><div class="ym-dot"></div><div class="ym-dot"></div><div class="ym-dot"></div></div>';
+        body.innerHTML = '';
+        if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
+            const box = document.createElement('div');
+            box.className = 'ym-result-card';
+            box.style.display = 'flex';
+            box.style.justifyContent = 'center';
+            box.style.padding = '28px 16px';
+            box.appendChild(window.YMReasoning.create({
+                phrases: [
+                    'Reading selected text',
+                    'Analyzing scheme context',
+                    'Checking eligibility details',
+                    'Forming explanation'
+                ],
+                interval: 1600
+            }));
+            body.appendChild(box);
+        } else {
+            body.innerHTML = '<div class="ym-dots"><div class="ym-dot"></div><div class="ym-dot"></div><div class="ym-dot"></div></div>';
+        }
         const cacheKey = action + '::' + text.slice(0, 150);
         const cached = getCache(cacheKey);
         if (cached) { renderReply(cached); return; }

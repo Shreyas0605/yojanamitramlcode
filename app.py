@@ -3015,7 +3015,8 @@ def analyze_scheme_readiness_ai(scheme_id):
         # Never impersonate another account for anonymous callers.
         return jsonify({'error': 'Not logged in'}), 401
 
-    if not GEMINI_API_KEY:
+    NVIDIA_API_KEY = os.getenv('NVIDIA_API_KEY', '')
+    if not GEMINI_API_KEY and not NVIDIA_API_KEY:
         return jsonify({'error': 'AI Verification service offline'}), 503
         
     user = db.session.get(User, user_id)
@@ -3106,9 +3107,15 @@ def analyze_scheme_readiness_ai(scheme_id):
     }}
     """
     
+    import hashlib
     try:
         from app.engine import ai_router
+        # If Gemini is not configured, use NVIDIA for readiness even when the
+        # user's UI toggle still points at Gemini.
         result = ai_router.analyze_readiness(scheme, user_data_clean, doc_types, clarification_text)
+        if result is None and not GEMINI_API_KEY and NVIDIA_API_KEY:
+            from app.engine import nvidia_client
+            result = nvidia_client.analyze_readiness_nvidia(scheme, user_data_clean, doc_types, clarification_text)
         
         if result is None:
             # Fallback to Gemini Logic (Default)
@@ -3123,14 +3130,22 @@ def analyze_scheme_readiness_ai(scheme_id):
             
             result = json.loads(text)
         
-        import hashlib
-        
-        import hashlib
         if 'items' in result:
+            normalized_items = []
             for item in result['items']:
+                if not isinstance(item, dict):
+                    continue
+                item['title'] = str(item.get('title') or item.get('field') or 'Eligibility check')
+                item['text'] = str(item.get('text') or item.get('description') or item.get('reason') or
+                                   'The AI did not provide details for this check. Please review the scheme requirements.')
+                item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
+                if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
+                    item['type'] = 'warning'
                 if item.get('type') in ['warning', 'partial'] and item.get('question'):
                     h_str = f"{scheme_id}_{item.get('title','')}_{item.get('question','')}".encode('utf-8')
                     item['question_id'] = hashlib.md5(h_str).hexdigest()
+                normalized_items.append(item)
+            result['items'] = normalized_items
         
         # Validate structure
         if 'score' not in result or 'items' not in result:
@@ -3141,6 +3156,27 @@ def analyze_scheme_readiness_ai(scheme_id):
     except Exception as e:
         print(f"ERROR in AI Readiness Analysis: {str(e)}")
         traceback.print_exc()
+        # Gemini can be configured but unavailable (quota, outage, or invalid key).
+        # Retry the same readiness analysis through NVIDIA before deterministic fallback.
+        if os.getenv('NVIDIA_API_KEY'):
+            try:
+                from app.engine import nvidia_client
+                result = nvidia_client.analyze_readiness_nvidia(scheme, user_data_clean, doc_types, clarification_text)
+                if result and 'score' in result and 'items' in result:
+                    for item in result.get('items', []):
+                        item['title'] = str(item.get('title') or item.get('field') or 'Eligibility check')
+                        item['text'] = str(item.get('text') or item.get('description') or item.get('reason') or
+                                           'The AI did not provide details for this check. Please review the scheme requirements.')
+                        item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
+                        if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
+                            item['type'] = 'warning'
+                        if item.get('type') in ['warning', 'partial'] and item.get('question'):
+                            h_str = f"{scheme_id}_{item.get('title','')}_{item.get('question','')}".encode('utf-8')
+                            item['question_id'] = hashlib.md5(h_str).hexdigest()
+                    result['powered_by'] = 'nvidia'
+                    return jsonify(result), 200
+            except Exception as nvidia_error:
+                print(f"NVIDIA readiness fallback failed: {str(nvidia_error)}")
         # FALLBACK: Use new deterministic engine when AI fails
         try:
             from app.engine_compat import get_orchestrator
@@ -3667,7 +3703,8 @@ def deep_eligibility_search():
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
 
-    if not GEMINI_API_KEY:
+    NVIDIA_API_KEY = os.getenv('NVIDIA_API_KEY', '')
+    if not GEMINI_API_KEY and not NVIDIA_API_KEY:
         return jsonify({'error': 'AI service not configured'}), 503
 
     user = db.session.get(User, user_id)
@@ -4567,7 +4604,8 @@ def contextual_ai():
     Actions: ask | explain | summarize | check_eligibility
     Privacy: no PII ever reaches the AI model.
     """
-    if not GEMINI_API_KEY:
+    NVIDIA_API_KEY = os.getenv('NVIDIA_API_KEY', '')
+    if not GEMINI_API_KEY and not NVIDIA_API_KEY:
         return jsonify({'error': 'AI service not configured'}), 503
 
     data = request.json or {}
@@ -4654,20 +4692,40 @@ Keep it brief (2-3 sentences). Plain English only."""
 
     try:
         from app.engine import ai_router
-        reply = ai_router.call_ai(prompt)
+        reply = ai_router.contextual_ai(prompt)
+        powered_by = 'nvidia' if reply is not None and session.get('ai_provider') == 'nvidia' else 'gemini'
+
+        # A missing Gemini key must not prevent contextual AI from using NVIDIA,
+        # regardless of the provider toggle's remembered value.
+        if reply is None and not GEMINI_API_KEY and NVIDIA_API_KEY:
+            from app.engine import nvidia_client
+            reply = nvidia_client.contextual_ai_nvidia(prompt)
+            powered_by = 'nvidia'
         
         if reply is None:
             # Fallback to Gemini
+            if not GEMINI_API_KEY or 'model' not in globals():
+                raise RuntimeError('No AI provider is currently available')
             response = model.generate_content(prompt)
             reply = response.text.strip()
+            powered_by = 'gemini'
             
         return jsonify({
             'reply':  reply,
             'action': action,
+            'powered_by': powered_by,
         }), 200
 
     except Exception as e:
         logger.error(f"Contextual AI error: {e}")
+        if NVIDIA_API_KEY:
+            try:
+                from app.engine import nvidia_client
+                reply = nvidia_client.contextual_ai_nvidia(prompt)
+                if reply:
+                    return jsonify({'reply': reply, 'action': action, 'powered_by': 'nvidia'}), 200
+            except Exception as nvidia_error:
+                logger.error(f"NVIDIA contextual AI fallback failed: {nvidia_error}")
         return jsonify({'error': 'AI request failed', 'details': str(e)}), 500
 
 

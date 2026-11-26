@@ -247,6 +247,11 @@ def _derive(get) -> list:
     ms = v("marital_status")
     if ms:
         out.append(("is_widow", ms == "widowed", ["marital_status"], f"Marital status: {STATIC['marital_status'].option_label(ms)}"))
+        # The profile form hides and clears all child-count fields for a user marked Single.
+        # Keep matching consistent with that explicit profile-form rule.
+        if ms == "never_married":
+            out.append(("num_children", 0, ["marital_status"],
+                        "Your profile marks you as single, so child-count fields do not apply"))
     g = v("gender")
     if g in ("male", "female", "transgender"):
         out.append(("is_transgender", g == "transgender", ["gender"], f"Gender: {g}"))

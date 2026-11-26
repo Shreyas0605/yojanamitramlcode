@@ -104,7 +104,7 @@ def _target_for(attr_id: str, snap: Snapshot) -> list:
     return [(attr, "ask", "")]
 
 
-def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] = (), limit: int = 12) -> dict:
+def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] = (), limit: Optional[int] = None) -> dict:
     """
     `unresolved`: dicts {scheme_id, scheme_name, requirement, attribute} for relevant unknowns.
     Returns {"questions": [...], "total_candidates": n, "deferred": n}.
@@ -124,6 +124,8 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
             elif kind == "clarify" and slot["kind"] != "clarify":
                 slot["kind"], slot["note"] = kind, note
             slot["schemes"][u["scheme_id"]] = u["scheme_name"]
+            if u.get("requirement", {}).get("subject") == "child":
+                slot["child_requirement"] = True
             desc = req.get("description")
             if desc and desc not in slot["reasons"] and len(slot["reasons"]) < 4:
                 slot["reasons"].append(desc)
@@ -144,13 +146,38 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
         p["schemes"].update(by_attr[aid]["schemes"])
         by_attr[aid]["show_if"] = {"attribute": parent_id, "op": rule.get("op", "eq"), "value": rule.get("value")}
 
+    # A child-specific condition needs a child-count answer first. The profile form already
+    # records zero children for profiles where its child fields are hidden (e.g. Single).
+    for aid, slot in list(by_attr.items()):
+        if not slot.get("child_requirement") or aid == "num_children":
+            continue
+        attr = slot["attr"]
+        prompt = f"{attr.id} {attr.label} {attr.question}".lower()
+        # Questions that directly ask whether the applicant has a child already establish
+        # child presence; don't ask a redundant count first.
+        if any(term in prompt for term in ("has_child", "has_daughter", "has_son", "have a child",
+                                            "have a daughter", "have a son")):
+            continue
+        fact = snap.get("num_children")
+        if fact is not None and fact.usable:
+            if fact.value == 0:
+                by_attr.pop(aid, None)
+            continue
+        parent = REGISTRY.get("num_children")
+        if parent is None or "num_children" in exclude:
+            continue
+        p = by_attr.setdefault("num_children", {"attr": parent, "kind": "ask", "note": "",
+                                                  "schemes": {}, "reasons": []})
+        p["schemes"].update(slot["schemes"])
+        slot["show_if"] = {"attribute": "num_children", "op": "gt", "value": 0}
+
     def weight(slot):
         return (0 if slot["kind"] == "clarify" else 1, -len(slot["schemes"]))
 
     ordered = sorted(by_attr.values(), key=weight)
     chosen, chosen_ids = [], set()
     for slot in ordered:
-        if len(chosen) >= limit:
+        if limit is not None and len(chosen) >= limit:
             break
         sif = slot.get("show_if")
         if sif and sif["attribute"] not in chosen_ids:

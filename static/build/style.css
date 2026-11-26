@@ -3,15 +3,17 @@
 /* Modern Light Theme Variables */
 :root {
     /* Brand Colors (Marigold Forest) */
-    --primary-color: #f97316; /* Marigold Orange */
+    --primary-color: #f97316;
+    /* Marigold Orange */
     --primary-dark: #ea580c;
-    --secondary-color: #0b1a16; /* Dark Forest Green */
+    --secondary-color: #0b1a16;
+    /* Dark Forest Green */
     --accent-light: #fff5e1;
 
     /* Backgrounds */
     --background-color: transparent;
     --surface-light: transparent;
-    --surface-dark: transparent; 
+    --surface-dark: transparent;
     --surface-card: rgba(255, 255, 255, 0.9);
 
     /* Text */
@@ -65,7 +67,8 @@ header {
     position: sticky;
     top: 0;
     z-index: 200;
-    background: transparent; /* Full transparency */
+    background: transparent;
+    /* Full transparency */
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
     padding: 0 40px;
@@ -149,7 +152,8 @@ header nav a.nav-outlined:hover {
 
 header nav a.nav-cta {
     background: var(--primary-color);
-    color: #0b1a16 !important; /* Contrast against Marigold */
+    color: #0b1a16 !important;
+    /* Contrast against Marigold */
     border-radius: 100px;
     padding: 9px 20px;
     font-weight: 700;
@@ -175,7 +179,8 @@ header nav a.nav-cta:hover {
     align-items: center;
     gap: 6px;
     font-size: 0.82rem;
-    color: var(--secondary-color); /* Use Forest Green instead of white */
+    color: var(--secondary-color);
+    /* Use Forest Green instead of white */
     font-weight: 600;
     padding: 8px 14px;
     border-radius: 8px;
@@ -813,11 +818,21 @@ svg circle.ring-track {
     overflow-y: auto;
     background: transparent;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,0.15) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
-.chat-messages::-webkit-scrollbar { width: 4px; }
-.chat-messages::-webkit-scrollbar-track { background: transparent; }
-.chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+.chat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+}
 
 .message {
     padding: 1rem;
@@ -2005,24 +2020,29 @@ input:-webkit-autofill:active {
     align-items: center;
     padding: 100px 5% 48px;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     background-color: #fbfaf7;
 }
+
+.hero::after { content: none !important; }
 
 .hero-bg-image {
     position: absolute;
     top: 0;
     right: 0;
-    width: 65%;
+    width: 70%;
     height: 100%;
     background-image:
         linear-gradient(to right,
             #fbfaf7 0%,
-            rgba(251, 250, 247, 0.75) 12%,
-            rgba(251, 250, 247, 0.0) 30%),
-        url('https://res.cloudinary.com/dpnbibk6d/image/upload/v1781159724/yojanamitra/img/hero.webp');
+            rgba(251, 250, 247, 0.75) 14%,
+            rgba(251, 250, 247, 0.0) 34%),
+        linear-gradient(to left,
+            rgba(251, 250, 247, 0.0) 0%,
+            rgba(251, 250, 247, 0.0) 100%),
+        url('/static/img/hero.png?v=2');
     background-size: cover;
-    background-position: center top;
+    background-position: right top;
     background-repeat: no-repeat;
     z-index: 1;
 }

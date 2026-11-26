@@ -263,6 +263,11 @@ def analyze_readiness_nvidia(scheme, user_data, doc_types, clarification_text):
     
     TASK:
     Generate a JSON response containing an overall 'score' (0-100) and an 'items' array.
+    Every item MUST include all four fields: title (short field name), text (a complete,
+    user-facing explanation of what was checked and the result), type (exactly success,
+    warning, error, or info), and icon (FontAwesome class). Never return an item with a
+    missing or empty title/text/type. If a fact or requirement is absent, explain that
+    uncertainty in text and use type warning; do not return a title-only item.
     
     CRITICAL CLASSIFICATION RULES:
     1. type: "success" -> Definitive match.
@@ -270,7 +275,7 @@ def analyze_readiness_nvidia(scheme, user_data, doc_types, clarification_text):
     3. type: "warning" -> FACTUAL UNCERTAINTY. AI doesn't know if the user meets a rule. These generate QUESTIONS.
     4. type: "info" -> PROCEDURAL REQUIREMENT. Instructions or documents to bring.
     
-    OUTPUT JSON FORMAT (STRICT):
+    OUTPUT JSON FORMAT (STRICT; follow the example and include text for EVERY item):
     {{
        "score": 85,
        "items": [
@@ -288,7 +293,7 @@ def analyze_readiness_nvidia(scheme, user_data, doc_types, clarification_text):
         if not c:
             raise RuntimeError("NVIDIA_API_KEY not configured")
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=os.getenv('YM_READINESS_NVIDIA_MODEL', 'nvidia/nemotron-3.5-bolt-e4b'),
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=4096,
@@ -347,7 +352,7 @@ def contextual_ai_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=os.getenv('YM_CONTEXTUAL_NVIDIA_MODEL', 'nvidia/nemotron-3.5-bolt-e4b'),
             messages=[{"role": "user", "content": prompt}],
             temperature=0.7,
             max_tokens=1024,
@@ -356,7 +361,7 @@ def contextual_ai_nvidia(prompt):
         return completion.choices[0].message.content.strip()
     except Exception as e:
         logger.error(f"NVIDIA Contextual AI Error: {e}")
-        return None
+        raise
 
 GENERATE_FAILSAFE = (
     "\n\nCRITICAL: Each database field must get its own question. "

@@ -38,7 +38,8 @@ log = logging.getLogger("ymcore.sheets")
 
 LETTERS = "ABCDEFGHIJ"
 MAX_BUBBLES = 10
-MAX_QUESTIONS = 40
+# No fixed question cap: the print sheet must contain the complete current questionnaire.
+MAX_QUESTIONS = None
 
 
 class SheetError(ValueError):
@@ -86,18 +87,20 @@ def _item_for(no: int, q: dict) -> dict:
 
 def create_sheet(user, *, scope: str = "matches", scheme_id: Optional[int] = None) -> dict:
     if scope == "scheme" and scheme_id:
-        d = pipeline.scheme_detail(user, int(scheme_id), analyse=False, question_limit=MAX_QUESTIONS)
+        d = pipeline.scheme_detail(user, int(scheme_id), analyse=False, question_limit=None)
         if d is None:
             raise SheetError("scheme not found")
         qs = d["questionnaire"]["questions"]
         scope_key = f"scheme:{int(scheme_id)}"
     else:
-        res = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=MAX_QUESTIONS)
+        # Use the same extraction/inference path as the live matches screen so the frozen
+        # paper sheet reflects the questions the app currently presents.
+        res = pipeline.run_matches(user, sync_budget_s=0, allow_llm=True, question_limit=None)
         qs = res["questionnaire"]["questions"]
         scope_key = "matches"
     if not qs:
         raise SheetError("There are no open questions right now — nothing to print.")
-    items = [_item_for(i + 1, q) for i, q in enumerate(qs[:MAX_QUESTIONS])]
+    items = [_item_for(i + 1, q) for i, q in enumerate(qs)]
     by_attr = {it["attribute"]: it for it in items}
     for it, q in zip(items, qs):
         sif = q.get("show_if")

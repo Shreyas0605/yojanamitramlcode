@@ -181,7 +181,7 @@ def test_profile_dependency_invalidation(flask_app):
         snap = store.snapshot(u)
         assert snap.get("ration_card_type").kind == "not_applicable"
         assert snap.get("land_size_acres").value == 0.0
-        assert snap.get("num_children") is None          # unknown again, not "0"
+        assert snap.get("num_children").value == 0       # the form hides child counts for a Single profile
         # questionnaire answers about children are NOT wiped by the profile-form rule
         store.set_attributes(u, {"num_daughters": 1}, source="questionnaire")
         store.set_attributes(u, {"marital_status": "Single"}, source="profile")
@@ -426,6 +426,43 @@ def test_questionnaire_only_relevant_unknowns(ctx):
     store.set_attributes(u, {"residence_area": "Urban"}, source="profile")
     d = detail(u, s)
     assert d["status"] == "ineligible" and d["questionnaire"]["questions"] == []
+
+
+def test_single_profile_rules_out_child_scheme_and_child_question(ctx):
+    define_dynamic("x_child_class_primary_c9", "Child's school class", "Which class is your child studying in?", "int")
+    s = make_scheme("Child School Support C9")
+    ai_set(s, [{"id": "R1", "description": "Child studies in Class I to VIII",
+                "attribute": "x_child_class_primary_c9", "operator": "between", "value": [1, 8],
+                "subject": "child"}], {"op": "all", "items": ["R1"]})
+    u = make_user()
+    store.set_attributes(u, {"marital_status": "Single"}, source="profile")
+    snap = store.snapshot(u)
+    assert snap.get("num_children").value == 0
+    d = detail(u, s)
+    assert d["status"] == "ineligible"
+    assert d["questionnaire"]["questions"] == []
+
+
+def test_child_questions_wait_until_profile_confirms_a_child(ctx):
+    define_dynamic("x_child_class_primary_c9b", "Child's school class", "Which class is your child studying in?", "int")
+    s = make_scheme("Child School Support C9b")
+    ai_set(s, [{"id": "R1", "description": "Child studies in Class I to VIII",
+                "attribute": "x_child_class_primary_c9b", "operator": "between", "value": [1, 8],
+                "subject": "child"}], {"op": "all", "items": ["R1"]})
+    u = make_user()
+    qs = detail(u, s)["questionnaire"]["questions"]
+    assert [q["attribute"] for q in qs] == ["num_children", "x_child_class_primary_c9b"]
+    assert qs[1]["show_if"] == {"attribute": "num_children", "op": "gt", "value": 0}
+
+
+def test_married_single_parent_keeps_child_count_fields_active(ctx):
+    u = make_user()
+    store.set_attributes(u, {"marital_status": "Married, single parent"}, source="profile")
+    snap = store.snapshot(u)
+    assert snap.get("marital_status").value == "married_single_parent"
+    assert snap.get("num_children") is None
+    store.set_attributes(u, {"num_children": 2}, source="profile")
+    assert store.snapshot(u).get("num_children").value == 2
 
 
 def test_questionnaire_dependency_show_if(ctx):

@@ -2,23 +2,26 @@
 <html lang="en">
 
 <head>
-<script>
-(function() {
-    if (window.innerWidth <= 768) {
+  <script>
+    (function () {
+      if (window.innerWidth <= 768) {
         window.location.replace('mobile_schemes.html');
-    }
-})();
-</script>
+      }
+    })();
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Schemes - YojanaMitra</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <link href="style.css?v=2" rel="stylesheet">
+  <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet">
+  <script src="js/ym-theme.js?v=1"></script>
   <style>
     :root {
       --bg-page: #ffffff;
@@ -29,7 +32,8 @@
       --glass-border: rgba(255, 255, 255, 0.1);
 
       /* Homepage-style dark floating header variables */
-      --n-bg: rgba(0, 0, 0, 0.45); /* True glassmorphic dark */
+      --n-bg: rgba(0, 0, 0, 0.45);
+      /* True glassmorphic dark */
       --n-border: rgba(255, 255, 255, 0.1);
       --n-text: #ffffff;
       --n-link-hover: rgba(255, 255, 255, 0.1);
@@ -38,7 +42,14 @@
       --n-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
     }
 
-    body, button, .btn, .page-link, .pg-btn, input, select, textarea {
+    body,
+    button,
+    .btn,
+    .page-link,
+    .pg-btn,
+    input,
+    select,
+    textarea {
       font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
 
@@ -171,6 +182,7 @@
       text-decoration: none !important;
       font-weight: 700;
     }
+
     #global-header .admin-link:hover {
       opacity: 1;
       text-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
@@ -219,8 +231,8 @@
       background: linear-gradient(to bottom,
           transparent 0%,
           transparent 50%,
-          #ffffff 78%,
-          #ffffff 100%);
+          #dcdfe6 78%,
+          #dcdfe6 100%);
     }
 
     .container.py-5 {
@@ -709,7 +721,10 @@
     }
 
     @media (max-width: 900px) {
-      #utility-bar { right: 12px; top: 24px; }
+      #utility-bar {
+        right: 12px;
+        top: 24px;
+      }
     }
 
     /* ── Custom Tooltips ── */
@@ -737,7 +752,7 @@
       transition: opacity .18s ease, transform .18s ease;
       z-index: 10001;
       letter-spacing: 0.02em;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255,255,255,0.08) inset;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
@@ -857,41 +872,73 @@
       z-index: 1040 !important;
       background: transparent !important;
     }
-  
+
     @media (max-width: 768px) {
-      #global-header nav, #global-header .header-actions { display: none !important; }
-      .hamburger-btn { display: flex !important; }
-      #aurora-mount { display: none !important; }
+
+      #global-header nav,
+      #global-header .header-actions {
+        display: none !important;
+      }
+
+      .hamburger-btn {
+        display: flex !important;
+      }
+
+      #aurora-mount {
+        display: none !important;
+      }
     }
 
-    
-    
+
+
     @media (max-width: 768px) {
+
       /* Kill all media and images as requested */
-      img, video, canvas, iframe, picture, figure, .hero-image, .story-image, .scrolly-container, .wb-wedge, .glow-orb, .aurora-container { 
-        display: none !important; 
+      img,
+      video,
+      canvas,
+      iframe,
+      picture,
+      figure,
+      .hero-image,
+      .story-image,
+      .scrolly-container,
+      .wb-wedge,
+      .glow-orb,
+      .aurora-container {
+        display: none !important;
         background-image: none !important;
       }
-      
+
       /* Flatten backgrounds to solid colors */
-      .hero, .global-patriotic-bg, section, body, html { 
-        background-image: none !important; 
+      .hero,
+      .global-patriotic-bg,
+      section,
+      body,
+      html {
+        background-image: none !important;
         background-color: #0b1a16 !important;
       }
-      
-      body, html {
+
+      body,
+      html {
         color: #f8fafc !important;
         overflow-x: hidden !important;
         width: 100% !important;
         max-width: 100vw !important;
         margin: 0 !important;
         padding: 0 !important;
-        padding-bottom: 80px !important; /* Space for Bottom Nav */
-        font-size: 14px !important; 
+        padding-bottom: 80px !important;
+        /* Space for Bottom Nav */
+        font-size: 14px !important;
       }
 
       /* Core Spacing Reductions */
-      section, .hero, .container, .page-body, .main {
+      section,
+      .hero,
+      .container,
+      .page-body,
+      .main {
         padding: 24px 16px !important;
         margin: 0 !important;
         width: 100% !important;
@@ -899,22 +946,68 @@
       }
 
       /* Typography Restyling for Mobile */
-      h1, .hero h1 { font-size: 28px !important; line-height: 1.2 !important; margin-bottom: 12px !important; letter-spacing: -0.5px !important; }
-      h2, .section-title h2 { font-size: 22px !important; line-height: 1.3 !important; margin-bottom: 12px !important; }
-      h3 { font-size: 18px !important; margin-bottom: 8px !important; }
-      h4, h5, h6 { font-size: 16px !important; }
-      p, .hero-sub, .text-muted { font-size: 14px !important; line-height: 1.5 !important; margin-bottom: 16px !important; color: #94a3b8 !important;}
+      h1,
+      .hero h1 {
+        font-size: 28px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+        letter-spacing: -0.5px !important;
+      }
+
+      h2,
+      .section-title h2 {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 12px !important;
+      }
+
+      h3 {
+        font-size: 18px !important;
+        margin-bottom: 8px !important;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 16px !important;
+      }
+
+      p,
+      .hero-sub,
+      .text-muted {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 16px !important;
+        color: #94a3b8 !important;
+      }
 
       /* Force 1-column layouts */
-      .grid-2, .grid-3, .row, .doc-grid, .stat-row, .dashboard-grid, .dash-grid, .scheme-grid, #scheme-grid, .feature-grid, .how-it-works-grid {
+      .grid-2,
+      .grid-3,
+      .row,
+      .doc-grid,
+      .stat-row,
+      .dashboard-grid,
+      .dash-grid,
+      .scheme-grid,
+      #scheme-grid,
+      .feature-grid,
+      .how-it-works-grid {
         display: flex !important;
         flex-direction: column !important;
-        gap: 16px !important; 
+        gap: 16px !important;
         width: 100% !important;
       }
 
       /* Card Redesign - Sleek & Compact matching mockups */
-      .scheme-card, .dash-card, .feature-card, .doc-card, .stat-card, .glass-filter-bar, .panel-card, .upload-zone {
+      .scheme-card,
+      .dash-card,
+      .feature-card,
+      .doc-card,
+      .stat-card,
+      .glass-filter-bar,
+      .panel-card,
+      .upload-zone {
         padding: 16px !important;
         border-radius: 12px !important;
         margin-bottom: 0 !important;
@@ -924,44 +1017,72 @@
         width: 100% !important;
         box-sizing: border-box !important;
       }
-      
-      .scheme-card h5, .doc-card .doc-name { font-size: 16px !important; margin-bottom: 6px !important; font-weight: 700 !important; }
-      .scheme-card p, .doc-card .doc-sub { font-size: 13px !important; color: #94a3b8 !important;}
-      
+
+      .scheme-card h5,
+      .doc-card .doc-name {
+        font-size: 16px !important;
+        margin-bottom: 6px !important;
+        font-weight: 700 !important;
+      }
+
+      .scheme-card p,
+      .doc-card .doc-sub {
+        font-size: 13px !important;
+        color: #94a3b8 !important;
+      }
+
       /* Scheme Match Badge styling matching mockup */
-      .match-score, .score, .match-badge { color: #22c55e !important; font-size: 13px !important; font-weight: 600 !important; margin-bottom: 12px !important; display: block !important; }
-      
+      .match-score,
+      .score,
+      .match-badge {
+        color: #22c55e !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        margin-bottom: 12px !important;
+        display: block !important;
+      }
+
       /* Buttons & Interactive Elements Redesign */
-      button, .btn, .btn-primary, .btn-secondary, .nav-cta, .apply-btn {
+      button,
+      .btn,
+      .btn-primary,
+      .btn-secondary,
+      .nav-cta,
+      .apply-btn {
         width: 100% !important;
         justify-content: center !important;
         text-align: center !important;
         padding: 12px 16px !important;
         font-size: 15px !important;
         font-weight: 600 !important;
-        border-radius: 8px !important; 
-        min-height: 44px !important; 
+        border-radius: 8px !important;
+        min-height: 44px !important;
         margin-bottom: 8px !important;
         display: flex !important;
         align-items: center !important;
       }
-      
+
       /* Secondary transparent buttons with orange border (View Details & Apply) */
-      .scheme-card .btn, .scheme-card button, .scheme-actions a {
-         background: transparent !important;
-         border: 1px solid #f97316 !important;
-         color: #f97316 !important;
+      .scheme-card .btn,
+      .scheme-card button,
+      .scheme-actions a {
+        background: transparent !important;
+        border: 1px solid #f97316 !important;
+        color: #f97316 !important;
       }
 
       /* Primary buttons */
-      .hero .btn, .upload-zone .btn {
-          background: #f97316 !important;
-          color: white !important;
-          border: none !important;
+      .hero .btn,
+      .upload-zone .btn {
+        background: #f97316 !important;
+        color: white !important;
+        border: none !important;
       }
-      
+
       /* Inputs and Search */
-      input, select, .glass-search-input {
+      input,
+      select,
+      .glass-search-input {
         width: 100% !important;
         padding: 12px 16px !important;
         font-size: 15px !important;
@@ -981,61 +1102,85 @@
         display: flex !important;
         align-items: center !important;
       }
-      #global-header nav, #global-header .header-actions, .hamburger-btn, .mobile-nav-overlay, .mobile-nav-drawer { display: none !important; }
-      
+
+      #global-header nav,
+      #global-header .header-actions,
+      .hamburger-btn,
+      .mobile-nav-overlay,
+      .mobile-nav-drawer {
+        display: none !important;
+      }
+
       /* --- Native App Bottom Navigation --- */
       .mobile-bottom-nav {
-          position: fixed !important;
-          bottom: 0 !important;
-          left: 0 !important;
-          width: 100% !important;
-          height: 64px !important;
-          background: #0b1a16 !important;
-          border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-          display: flex !important;
-          justify-content: space-around !important;
-          align-items: center !important;
-          z-index: 99999 !important;
-          padding-bottom: env(safe-area-inset-bottom) !important; /* iPhone Notch */
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 64px !important;
+        background: #0b1a16 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        display: flex !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        z-index: 99999 !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
+        /* iPhone Notch */
       }
+
       .mobile-bottom-nav .nav-item {
-          display: flex !important;
-          flex-direction: column !important;
-          align-items: center !important;
-          justify-content: center !important;
-          color: #64748b !important;
-          text-decoration: none !important;
-          font-size: 11px !important;
-          font-weight: 500 !important;
-          gap: 4px !important;
-          width: 25% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #64748b !important;
+        text-decoration: none !important;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        gap: 4px !important;
+        width: 25% !important;
       }
-      .mobile-bottom-nav .nav-item.active { color: #f97316 !important; }
-      
+
+      .mobile-bottom-nav .nav-item.active {
+        color: #f97316 !important;
+      }
+
       /* --- Native App Floating Action Button (FAB) --- */
       .mobile-fab {
-          position: fixed !important;
-          bottom: 80px !important; /* Above bottom nav */
-          right: 20px !important;
-          width: 56px !important;
-          height: 56px !important;
-          border-radius: 50% !important;
-          background: #f97316 !important;
-          color: white !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          border: none !important;
-          box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4) !important;
-          z-index: 99999 !important;
+        position: fixed !important;
+        bottom: 80px !important;
+        /* Above bottom nav */
+        right: 20px !important;
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 50% !important;
+        background: #f97316 !important;
+        color: white !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: none !important;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4) !important;
+        z-index: 99999 !important;
       }
 
       /* Specific fixes */
-      .welcome-banner { flex-direction: column !important; padding: 20px 16px !important; border-radius: 12px !important; }
-      .dash-scheme-item { flex-direction: column !important; align-items: flex-start !important; padding: 12px 0 !important; }
-      
+      .welcome-banner {
+        flex-direction: column !important;
+        padding: 20px 16px !important;
+        border-radius: 12px !important;
+      }
+
+      .dash-scheme-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 12px 0 !important;
+      }
+
       /* Modals */
-      .modal, .modal-dialog, .modal-content {
+      .modal,
+      .modal-dialog,
+      .modal-content {
         width: 95vw !important;
         margin: 10px auto !important;
         padding: 16px !important;
@@ -1043,8 +1188,7 @@
         background: #11221c !important;
       }
     }
-
-</style>
+  </style>
   <style>
     .chatbot-fab-container {
       position: fixed;
@@ -1172,11 +1316,21 @@
       flex-direction: column;
       gap: 10px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,0.15) transparent;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
     }
-    .chat-messages::-webkit-scrollbar { width: 4px; }
-    .chat-messages::-webkit-scrollbar-track { background: transparent; }
-    .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+    }
 
     .message.bot {
       background: rgba(255, 255, 255, 0.04);
@@ -1305,6 +1459,244 @@
 
     /* ── NAV CONTRAST FIX ── */
     /* Override style.css white text for light glassmorphic header on non-home pages */
+
+    /* ── APPLE DARK THEME FOR SCHEME DETAILS MODAL ONLY ── */
+    #schemeDetailsModal .modal-content {
+      background: #171718 !important;
+      border: 1px solid #2d2e31 !important;
+      border-radius: 32px !important;
+      color: #f2f2f3 !important;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6) !important;
+      overflow: hidden !important;
+    }
+
+    #schemeDetailsModal .modal-header {
+      background: #1e1f21 !important;
+      border-bottom: 1px solid #2d2e31 !important;
+      color: #f2f2f3 !important;
+    }
+
+    #schemeDetailsModal .modal-header .btn-close {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    #schemeDetailsModal .modal-body {
+      background: #171718 !important;
+      color: #a2a4a9 !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    #schemeDetailsModal .modal-body::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    #schemeDetailsModal .modal-body h4,
+    #schemeDetailsModal .modal-body h5,
+    #schemeDetailsModal .modal-body h6,
+    #schemeDetailsModal #modal-name,
+    #schemeDetailsModal b,
+    #schemeDetailsModal strong {
+      color: #f2f2f3 !important;
+    }
+
+    #schemeDetailsModal #modal-category {
+      background: #1d1e20 !important;
+      border: 1px solid #2d2e31 !important;
+      color: #d7d8db !important;
+    }
+
+    #schemeDetailsModal [style*="background:#fff"],
+    #schemeDetailsModal [style*="background: #fff"],
+    #schemeDetailsModal [style*="background:#f8fafc"],
+    #schemeDetailsModal .modal-footer {
+      background: #1e1f21 !important;
+      border-color: #2d2e31 !important;
+      color: #f2f2f3 !important;
+    }
+
+    #schemeDetailsModal #btn-check-readiness,
+    #schemeDetailsModal #modal-apply-btn {
+      background: #f2f2f4 !important;
+      color: #0b0c10 !important;
+      border: none !important;
+      border-radius: 14px !important;
+      font-weight: 600 !important;
+    }
+
+    /* ── ALL SCHEMES DARK MODE (Preserves Aurora, Adapts Cards to Apple Modal Theme) ── */
+    body.as-dark-mode,
+    html:has(body.as-dark-mode) {
+      background-color: #060607 !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .aurora-fade {
+      background: linear-gradient(to bottom,
+          transparent 0%,
+          rgba(6, 6, 7, 0.35) 35%,
+          #060607 68%,
+          #060607 100%) !important;
+    }
+
+    body.as-dark-mode h1,
+    body.as-dark-mode h2,
+    body.as-dark-mode h3,
+    body.as-dark-mode .page-title {
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode p,
+    body.as-dark-mode .text-muted,
+    body.as-dark-mode .page-sub {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .filter-bar,
+    body.as-dark-mode .filter-card {
+      background: #171718 !important;
+      border-color: #2d2e31 !important;
+      color: #f2f2f3 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.as-dark-mode .glass-filter-bar {
+      background: #171718 !important;
+      border: 1px solid #2d2e31 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    body.as-dark-mode .glass-label {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .glass-search-wrap,
+    body.as-dark-mode .glass-select-trigger {
+      background: #232427 !important;
+      border: 1px solid #38393d !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .glass-search-wrap svg,
+    body.as-dark-mode .glass-select-trigger svg {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .glass-search-input {
+      background: transparent !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .glass-search-input::placeholder {
+      color: #8b8d93 !important;
+    }
+
+    body.as-dark-mode .glass-dropdown {
+      background: #1e1f21 !important;
+      border: 1px solid #2d2e31 !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    body.as-dark-mode .glass-option {
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .glass-option:hover,
+    body.as-dark-mode .glass-option.selected {
+      background: #2a2b2e !important;
+      color: #ffffff !important;
+    }
+
+    body.as-dark-mode .form-control,
+    body.as-dark-mode .form-select,
+    body.as-dark-mode #search-input,
+    body.as-dark-mode #category-filter,
+    body.as-dark-mode #state-filter {
+      background: #1e1f21 !important;
+      border: 1px solid #2d2e31 !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode #search-input::placeholder {
+      color: #8b8d93 !important;
+    }
+
+    body.as-dark-mode #category-filter option,
+    body.as-dark-mode #state-filter option {
+      background: #1e1f21 !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .as-scheme-card {
+      background: #171718 !important;
+      border: 1px solid #2d2e31 !important;
+      border-radius: 22px !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.as-dark-mode .as-scheme-cat {
+      background: #1d1e20 !important;
+      border: 1px solid #2d2e31 !important;
+      color: #d7d8db !important;
+    }
+
+    body.as-dark-mode .as-scheme-title {
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .as-scheme-sep {
+      background: #2d2e31 !important;
+    }
+
+    body.as-dark-mode .as-scheme-desc {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .as-scheme-foot {
+      border-top: 1px solid #2d2e31 !important;
+    }
+
+    body.as-dark-mode .as-scheme-btn {
+      background: #232427 !important;
+      border: 1px solid #38393d !important;
+      color: #f2f2f3 !important;
+      border-radius: 14px !important;
+    }
+
+    body.as-dark-mode .as-scheme-btn:hover {
+      background: #2b2c2f !important;
+      border-color: #4c4d52 !important;
+    }
+
+    body.as-dark-mode .pagination .page-link {
+      background: #1e1f21 !important;
+      border-color: #2d2e31 !important;
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .pagination .page-item.active .page-link {
+      background: #f2f2f4 !important;
+      border-color: transparent !important;
+      color: #0b0c10 !important;
+    }
+
+    #as-theme-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #as-theme-toggle:hover .util-tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 
@@ -1338,10 +1730,11 @@
     </button>
     <div class="translate-wrap" id="header-translate-wrap">
       <button id="translate-fab" onclick="toggleTranslatePanel(event)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="2" y1="12" x2="22" y2="12"/>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
         </svg>
         <span class="util-tooltip">Translate</span>
       </button>
@@ -1771,15 +2164,15 @@
 
           target.innerHTML += `
             <div class="col-md-6 col-lg-4">
-              <div style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.4); border-radius:12px; display:flex; flex-direction:column; height:100%; box-shadow: 0 8px 32px rgba(0,0,0,0.05);">
+              <div class="as-scheme-card" style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.4); border-radius:12px; display:flex; flex-direction:column; height:100%; box-shadow: 0 8px 32px rgba(0,0,0,0.05);">
                 <div style="padding:16px 16px 12px;flex:1;display:flex;flex-direction:column;gap:10px;">
-                  <span style="font-size:11px;font-weight:600;color:#fff;background:#f97316;padding:4px 12px;border-radius:20px;display:inline-block;width:fit-content;">${cat}</span>
-                  <div style="font-size:14px;font-weight:700;color:#0b1a16;line-height:1.4;">${cleanName}</div>
-                  <div style="height:0.5px;background:rgba(0,0,0,0.08);flex-shrink:0;"></div>
-                  <div style="font-size:12px;color:#2d3a35;line-height:1.55;flex:1;">${truncDesc}</div>
+                  <span class="as-scheme-cat" style="font-size:11px;font-weight:600;color:#fff;background:#f97316;padding:4px 12px;border-radius:20px;display:inline-block;width:fit-content;">${cat}</span>
+                  <div class="as-scheme-title" style="font-size:14px;font-weight:700;color:#0b1a16;line-height:1.4;">${cleanName}</div>
+                  <div class="as-scheme-sep" style="height:0.5px;background:rgba(0,0,0,0.08);flex-shrink:0;"></div>
+                  <div class="as-scheme-desc" style="font-size:12px;color:#2d3a35;line-height:1.55;flex:1;">${truncDesc}</div>
                 </div>
-                <div style="padding:12px 16px;border-top:1px solid rgba(0,0,0,0.05);flex-shrink:0;">
-                  <button onclick="showSchemeDetails(${scheme.id})" style="width:100%;font-size:12.5px;font-weight:700;color:#000;background:rgba(255,255,255,0.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.5); border-radius:8px; padding:9px; cursor:pointer; transition:all 0.2s;">View</button>
+                <div class="as-scheme-foot" style="padding:12px 16px;border-top:1px solid rgba(0,0,0,0.05);flex-shrink:0;">
+                  <button class="as-scheme-btn" onclick="showSchemeDetails(${scheme.id})" style="width:100%;font-size:12.5px;font-weight:700;color:#000;background:rgba(255,255,255,0.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.5); border-radius:8px; padding:9px; cursor:pointer; transition:all 0.2s;">View</button>
                 </div>
               </div>
             </div>`;
@@ -1914,12 +2307,15 @@
       const readBtn = document.getElementById('as-tab-readiness-btn');
       if (detTab) detTab.style.display = tab === 'details' ? 'block' : 'none';
       if (readTab) readTab.style.display = tab === 'readiness' ? 'block' : 'none';
-      if (detBtn) { detBtn.style.background = tab === 'details' ? '#1a56db' : '#fff'; detBtn.style.color = tab === 'details' ? '#fff' : '#64748b'; detBtn.style.borderColor = tab === 'details' ? '#1a56db' : '#e2e8f0'; }
-      if (readBtn) { readBtn.style.background = tab === 'readiness' ? '#1a56db' : '#fff'; readBtn.style.color = tab === 'readiness' ? '#fff' : '#64748b'; readBtn.style.borderColor = tab === 'readiness' ? '#1a56db' : '#e2e8f0'; }
+      if (detBtn) { detBtn.style.background = tab === 'details' ? '#f2f2f4' : '#232427'; detBtn.style.color = tab === 'details' ? '#0b0c10' : '#f2f2f3'; detBtn.style.borderColor = tab === 'details' ? 'transparent' : '#38393d'; }
+      if (readBtn) { readBtn.style.background = tab === 'readiness' ? '#f2f2f4' : '#232427'; readBtn.style.color = tab === 'readiness' ? '#0b0c10' : '#f2f2f3'; readBtn.style.borderColor = tab === 'readiness' ? 'transparent' : '#38393d'; }
     }
 
     // ── Show Scheme Details Modal ─────────────────────────────────────────
     async function showSchemeDetails(schemeId) {
+      if (window.YMAppleUI && typeof window.YMAppleUI.openDetails === 'function') {
+        return window.YMAppleUI.openDetails(schemeId);
+      }
       currentSchemeId = schemeId;
       const modalEl = document.getElementById('schemeDetailsModal');
       let bsModal = bootstrap.Modal.getInstance(modalEl);
@@ -2111,13 +2507,13 @@
           const data = await res.json();
           window._schemes_cache = data.schemes || [];
         }
-        
+
         // Fetch specific scheme details for criteria (including conflicts)
         const schemeRes = await fetch(`api/schemes/${schemeId}`);
         const schemeData = await schemeRes.json();
         const scheme = schemeData.scheme;
         const criteria = scheme.criteria || {};
-        
+
         // Build currentSchemeData with conflicts from criteria
         currentSchemeData = {
           id: scheme.id,
@@ -2127,7 +2523,7 @@
           matchPercentage: 50,
           conflicts: (criteria.mutuallyExclusiveWith || []).map(String)
         };
-        
+
         // Directly open the benefit analysis modal
         checkAlternatives(schemeId, scheme.category, scheme.applicationLink, scheme.name);
       } catch (e) {
@@ -2147,14 +2543,14 @@
           console.error('Error loading schemes:', e);
         }
       }
-      
+
       var s = currentSchemeData;
       if (!s) {
         var schemes = window._schemes_cache || [];
         s = schemes.find(function (x) { return x.id == id; });
       }
       if (!s) return;
-      
+
       checkAlternatives(id, s.category, s.applicationLink, s.name);
     }
 
@@ -2163,13 +2559,13 @@
       var scheme = currentSchemeData || schemes.find(function (s) { return s.id == targetId; });
       var conflictsArray = [];
       if (scheme && scheme.conflicts) {
-         if (Array.isArray(scheme.conflicts)) { conflictsArray = scheme.conflicts; }
-         else if (typeof scheme.conflicts === 'string') { conflictsArray = scheme.conflicts.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s; }); }
+        if (Array.isArray(scheme.conflicts)) { conflictsArray = scheme.conflicts; }
+        else if (typeof scheme.conflicts === 'string') { conflictsArray = scheme.conflicts.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return s; }); }
       }
 
       var conflictNames = [];
       for (const cid of conflictsArray) {
-        var confScheme = schemes.find(function(s) { return String(s.id) === String(cid) || s.name === String(cid); });
+        var confScheme = schemes.find(function (s) { return String(s.id) === String(cid) || s.name === String(cid); });
         if (!confScheme) {
           try {
             const res = await fetch('/api/schemes/' + cid);
@@ -2192,13 +2588,13 @@
       var alternatives = schemes.filter(function (s) { return s.category === category && s.id != targetId; });
       var hBox = document.getElementById('comp-icon-box'), hIcon = document.getElementById('comp-icon'), mTitle = document.getElementById('comp-main-title'), mIcon = document.getElementById('comp-main-icon'), mainTitle = document.getElementById('comp-main-title'), subTitle = document.getElementById('comp-main-subtitle'), alertBox = document.getElementById('comp-alert-box'), alertIcon = document.getElementById('comp-alert-icon'), alertText = document.getElementById('comp-alt-reason'), switchBtn = document.getElementById('comp-btn-switch'), proceedBtn = document.getElementById('comp-btn-proceed');
       if (hasConflict) {
-        hBox.className = 'bg-danger bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-exclamation-triangle text-danger'; mTitle.innerText = 'Conflict Warning'; mTitle.className = 'modal-title fw-bold text-danger mb-0'; mIcon.className = 'fas fa-shield-alt text-danger fa-3x mb-3'; mainTitle.innerText = 'Mutual Exclusivity Conflict'; subTitle.innerText = "Applying for '" + name + "' may disqualify you from other active schemes."; alertBox.className = 'alert alert-danger small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-ban me-2'; alertText.innerHTML = '<strong>Warning:</strong> This scheme conflicts with: <span class="fw-bold">' + conflictNames.join(', ') + '</span>.'; switchBtn.innerText = 'Review Conflicting Schemes'; switchBtn.className = 'btn d-none'; 
-        switchBtn.onclick = function () { 
-          bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); 
+        hBox.className = 'bg-danger bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-exclamation-triangle text-danger'; mTitle.innerText = 'Conflict Warning'; mTitle.className = 'modal-title fw-bold text-danger mb-0'; mIcon.className = 'fas fa-shield-alt text-danger fa-3x mb-3'; mainTitle.innerText = 'Mutual Exclusivity Conflict'; subTitle.innerText = "Applying for '" + name + "' may disqualify you from other active schemes."; alertBox.className = 'alert alert-danger small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-ban me-2'; alertText.innerHTML = '<strong>Warning:</strong> This scheme conflicts with: <span class="fw-bold">' + conflictNames.join(', ') + '</span>.'; switchBtn.innerText = 'Review Conflicting Schemes'; switchBtn.className = 'btn d-none';
+        switchBtn.onclick = function () {
+          bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide();
           var cId = conflictsArray[0];
-          var conf = schemes.find(function(s) { return String(s.id) === String(cId) || s.name === String(cId); });
+          var conf = schemes.find(function (s) { return String(s.id) === String(cId) || s.name === String(cId); });
           if (conf) showSchemeDetails(conf.id);
-        }; 
+        };
         proceedBtn.innerText = 'Apply Anyway';
         document.getElementById('comp-target-name').innerText = name;
         document.getElementById('comp-alt-name').innerText = conflictNames[0] || 'Conflicting Scheme';
@@ -2680,8 +3076,8 @@
               <div id="modal-category"
                 style="display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;margin-bottom:8px;">
                 Category</div>
-              <h5 id="modal-name"
-                style="font-size:17px;font-weight:800;color:#064e3b;line-height:1.35;margin:0 0 6px;"></h5>
+              <h5 id="modal-name" style="font-size:17px;font-weight:800;color:#064e3b;line-height:1.35;margin:0 0 6px;">
+              </h5>
               <p id="modal-description"
                 style="font-size:13px;color:#334155;line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
               </p>
@@ -2793,7 +3189,8 @@
       <div class="modal-content" style="border-radius:16px;border:none;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
         <div class="modal-body p-4">
           <!-- Icon Box -->
-          <div id="comp-icon-box" class="bg-primary bg-opacity-10 p-2 rounded-3" style="width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <div id="comp-icon-box" class="bg-primary bg-opacity-10 p-2 rounded-3"
+            style="width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
             <i id="comp-icon" class="fas fa-balance-scale text-primary fa-lg"></i>
           </div>
 
@@ -2801,7 +3198,8 @@
           <div class="text-center mb-3">
             <i id="comp-main-icon" class="fas fa-lightbulb text-warning fa-3x mb-3"></i>
             <h5 id="comp-main-title" class="fw-bold mb-1" style="font-size:1.1rem;">Better Value Detected</h5>
-            <p id="comp-main-subtitle" class="text-muted mb-0" style="font-size:0.875rem;">We found a potentially more beneficial alternative for your profile.</p>
+            <p id="comp-main-subtitle" class="text-muted mb-0" style="font-size:0.875rem;">We found a potentially more
+              beneficial alternative for your profile.</p>
           </div>
 
           <!-- Alert Box -->
@@ -2823,16 +3221,19 @@
             </div>
             <div class="d-flex justify-content-between align-items-center">
               <span class="text-muted">Recommended:</span>
-              <span id="comp-alt-name" class="fw-bold text-end" style="max-width:55%;font-size:0.8rem;color:#1a56db;"></span>
+              <span id="comp-alt-name" class="fw-bold text-end"
+                style="max-width:55%;font-size:0.8rem;color:#1a56db;"></span>
             </div>
           </div>
 
           <!-- Action Buttons -->
           <div class="d-flex gap-2">
-            <button id="comp-btn-switch" class="btn btn-primary flex-fill fw-bold py-2 shadow-sm" style="border-radius:10px;font-size:0.9rem;">
+            <button id="comp-btn-switch" class="btn btn-primary flex-fill fw-bold py-2 shadow-sm"
+              style="border-radius:10px;font-size:0.9rem;">
               Check Recommended
             </button>
-            <button id="comp-btn-proceed" class="btn btn-outline-secondary flex-fill py-2" style="border-radius:10px;font-size:0.9rem;">
+            <button id="comp-btn-proceed" class="btn btn-outline-secondary flex-fill py-2"
+              style="border-radius:10px;font-size:0.9rem;">
               Continue with Current
             </button>
           </div>
@@ -2933,8 +3334,20 @@
     function addTypingMsg() {
       var c = document.getElementById('chat-messages'); if (!c) return '';
       var d = document.createElement('div'); d.className = 'message bot';
-      d.id = 'msg-' + Date.now();
-      d.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+      d.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
+      if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
+        d.appendChild(window.YMReasoning.create({
+          phrases: [
+            'Reading your profile context',
+            'Searching eligible welfare schemes',
+            'Checking scheme guidelines',
+            'Forming your answer'
+          ],
+          interval: 1700
+        }));
+      } else {
+        d.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+      }
       c.appendChild(d); c.scrollTop = c.scrollHeight; return d.id;
     }
     function addChatMsg(text, sender) {
@@ -3064,44 +3477,75 @@
       border: 1px solid rgba(0, 0, 0, 0.06);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
     }
-    .glass-label { color: #64748b; }
-    .glass-search-input, .glass-select-trigger {
+
+    .glass-label {
+      color: #64748b;
+    }
+
+    .glass-search-input,
+    .glass-select-trigger {
       background: #ffffff !important;
       border-color: #e2e8f0 !important;
       color: #0f172a !important;
     }
-    .glass-search-input:focus, .glass-select-trigger.open {
+
+    .glass-search-input:focus,
+    .glass-select-trigger.open {
       border-color: var(--accent) !important;
       background: #fff !important;
     }
+
     .glass-dropdown {
       background: rgba(255, 255, 255, 0.95);
       border-color: rgba(255, 255, 255, 0.4);
     }
-    .glass-option { color: #334155; }
-    .glass-option:hover { background: rgba(249, 115, 22, 0.1); color: #0b1a16; }
-    
+
+    .glass-option {
+      color: #334155;
+    }
+
+    .glass-option:hover {
+      background: rgba(249, 115, 22, 0.1);
+      color: #0b1a16;
+    }
+
     .scheme-card {
       background: #ffffff !important;
       border: 1px solid rgba(0, 0, 0, 0.06) !important;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
       transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
+
     .scheme-card:hover {
       transform: translateY(-4px) !important;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06) !important;
       border-color: rgba(249, 115, 22, 0.3) !important;
     }
-    .scheme-card h5 { color: #0f172a !important; }
-    .scheme-card .text-muted { color: #64748b !important; }
-    .scheme-card .badge { background: rgba(249, 115, 22, 0.08) !important; color: #f97316 !important; border: 1px solid rgba(249, 115, 22, 0.15) !important; }
-    
+
+    .scheme-card h5 {
+      color: #0f172a !important;
+    }
+
+    .scheme-card .text-muted {
+      color: #64748b !important;
+    }
+
+    .scheme-card .badge {
+      background: rgba(249, 115, 22, 0.08) !important;
+      color: #f97316 !important;
+      border: 1px solid rgba(249, 115, 22, 0.15) !important;
+    }
+
     .pg-btn {
       background: #ffffff;
       border-color: #e2e8f0;
       color: #374151;
     }
-    .pg-btn:hover:not(.active) { background: #f1f5f9; color: #1e293b; }
+
+    .pg-btn:hover:not(.active) {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
   </style>
 
   <script>
@@ -3116,7 +3560,10 @@
         return;
       }
 
-      var COLOR_STOPS = ['#e36802', '#f6f4fa', '#1b990a'];
+      var LIGHT_STOPS = ['#e36802', '#f6f4fa', '#1b990a'];
+      var DARK_STOPS = ['#e36802', '#060607', '#1b990a'];
+      var isDarkInit = (localStorage.getItem('ym_as_theme') || 'dark') !== 'light';
+      var COLOR_STOPS = isDarkInit ? DARK_STOPS : LIGHT_STOPS;
       var AMPLITUDE = 1.0;
       var BLEND = 0.82;
       var SPEED = 1.5;
@@ -3189,7 +3636,7 @@ void main() {
       var canvas = document.createElement('canvas');
       var gl = canvas.getContext('webgl2');
       if (!gl) return;
-      gl.clearColor(1.0, 1.0, 1.0, 0.0); gl.enable(gl.BLEND);
+      gl.clearColor(isDarkInit ? 0.024 : 1.0, isDarkInit ? 0.024 : 1.0, isDarkInit ? 0.027 : 1.0, 0.0); gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       ctn.appendChild(canvas);
 
@@ -3212,6 +3659,13 @@ void main() {
       var uRes = gl.getUniformLocation(prog, 'uResolution');
       var uColors = gl.getUniformLocation(prog, 'uColorStops');
       var colorData = new Float32Array(COLOR_STOPS.flatMap(hexToRgb));
+      window.setAuroraTheme = function (isDark) {
+        var stops = isDark ? DARK_STOPS : LIGHT_STOPS;
+        colorData = new Float32Array(stops.flatMap(hexToRgb));
+        gl.clearColor(isDark ? 0.024 : 1.0, isDark ? 0.024 : 1.0, isDark ? 0.027 : 1.0, 0.0);
+        gl.useProgram(prog);
+        gl.uniform3fv(uColors, colorData);
+      };
 
       function resize() {
         var w = ctn.offsetWidth; var h = ctn.offsetHeight;
@@ -3274,6 +3728,7 @@ void main() {
   <script src="js/contextual-ai-unified.js"></script>
   <script src="js/ai_toggle.js?v=3"></script>
   <script src="js/mobile_menu.js?v=2"></script>
+  <script src="js/ym-chat-theme.js"></script>
   <script src="js/ym-core.js?v=4"></script>
 </body>
 
