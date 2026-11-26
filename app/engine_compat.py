@@ -210,8 +210,9 @@ class NewEligibilityOrchestrator:
         except:
             pass
 
-        from sqlalchemy.orm import joinedload
-        candidates = self.prefilter(user, Scheme.query.filter_by(is_active=True).options(joinedload(Scheme.conditions)).all())
+        # Use the schemes passed in by the caller (the old code referenced an unimported
+        # `Scheme` and eager-loaded a @property, which crashed every caller).
+        candidates = self.prefilter(user, [s for s in (schemes or []) if getattr(s, 'is_active', True)])
         scheme_results = []
         possible_pairs = []
 

@@ -108,9 +108,9 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 # ----------------- Gemini AI Setup -----------------
-# Hardcoded API key - update this when needed
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyD6ZgvxesZ8ywZpycK4Fb9DrVelw4z6kIo")
-print(f"GEMINI_API_KEY loaded: {GEMINI_API_KEY}")
+# The key is read from the environment (.env) only — never hardcode or print secrets.
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+print(f"GEMINI_API_KEY loaded: {'…' + GEMINI_API_KEY[-4:] if GEMINI_API_KEY else 'NOT SET'}")
 
 # Rate limiter for premium tier (1000 RPM)
 class RateLimiter:
@@ -463,7 +463,9 @@ def google_auth():
         user = User.query.filter_by(email=email).first()
         if not user:
             # Create new user if doesn't exist (using existing User model)
-            user = User(email=email, name=name)
+            # password_hash is NOT NULL: store an unusable random hash for Google-only accounts
+            import secrets as _secrets
+            user = User(email=email, name=name, password_hash=generate_password_hash(_secrets.token_urlsafe(32)))
             db.session.add(user)
             db.session.commit()
             print(f"🆕 Created new user via Google: {email}")
@@ -509,12 +511,13 @@ def api_classify_schemes():
     """
     Evaluates user profile against all extracted schemes using the strict classification logic.
     """
-    user_id = request.args.get('user_id')
+    # Only the logged-in user's own data (admins may inspect a specific user).
+    user_id = session.get('user_id')
+    if session.get('user_type') == 'admin' and request.args.get('user_id'):
+        user_id = request.args.get('user_id')
+
     if not user_id:
-        user_id = session.get('user_id')
-        
-    if not user_id:
-        return jsonify({'error': 'No user_id provided'}), 400
+        return jsonify({'error': 'Not logged in'}), 401
         
     user = db.session.get(User, user_id)
     if not user:
@@ -585,37 +588,20 @@ def process_document_ai(image_path):
     """
     Categorize and extract details from a government document image using Gemini Vision.
     """
-    if not GEMINI_API_KEY:
-        print("⚠️ GEMINI_API_KEY not configured - Document processing skipped")
-        return {"doc_type": "Unknown", "extracted_data": {}, "confidence": 0.0}
-
+    # Runs through the shared ymcore LLM layer: schema-validated output, Gemini with NVIDIA fallback.
     try:
-        img = PIL.Image.open(image_path)
-        prompt = """
-        Analyze this Indian government document or YojanaMitra Questionnaire and return a JSON object.
-        
-        1. doc_type: Categorize it (e.g., "Aadhaar Card", "Ration Card", "Questionnaire Sheet", etc.).
-        2. extracted_data: 
-           - For standard Gov docs: Extract details like Name, ID Number, DOB.
-           - For Questionnaire Sheets: Identify the Unique IDs in format [YM-Q-FIELDNAME] (e.g., [YM-Q-AGE], [YM-Q-IS_FARMER]).
-           - Determine which choice is SHADED or TICKED (usually Yes, No, or N/A). 
-           - Map them exactly as: { "YM-Q-AGE": "Yes", "YM-Q-IS_FARMER": "No", ... }.
-        3. confidence: A score from 0.0 to 1.0.
-        
-        Return ONLY valid JSON.
-        """
-        vision_model = genai.GenerativeModel('gemini-flash-latest')
-        response = vision_model.generate_content([prompt, img])
-        
-        # Clean response text
-        text = response.text.replace('```json', '').replace('```', '').strip()
-        result = json.loads(text)
+        from ymcore import llm as _ym_llm, sheets as _ym_sheets
+        if not _ym_llm.available():
+            print("⚠️ No AI provider available - Document processing skipped")
+            return {"doc_type": "Unknown", "extracted_data": {}, "confidence": 0.0}
+        with open(image_path, 'rb') as fh:
+            data = fh.read()
+        result = _ym_sheets.classify_document(data)
         print(f"📄 AI Processed Document: {result.get('doc_type', 'Unknown')} (Confidence: {result.get('confidence', 0.0)})")
         return result
-        
     except Exception as e:
-        print(f"❌ Gemini Vision Error: {e}")
-        return {"doc_type": "Manual Review Required", "extracted_data": {"error": str(e)}, "confidence": 0.0}
+        print(f"❌ Document AI Error: {e}")
+        return {"doc_type": "Manual Review Required", "extracted_data": {"error": str(e)[:300]}, "confidence": 0.0}
 
 
 def notify_users_of_new_schemes(new_schemes_list):
@@ -1744,408 +1730,126 @@ def get_current_user():
     return jsonify({'user': user_dict}), 200
 
 
+def _ym_legacy_shape(res):
+    """Convert a ymcore matches payload into the legacy recommendations response shape."""
+    def item(r, label):
+        return {'id': r['id'], 'name': r['name'], 'result': label, 'category': r.get('category'),
+                'description': r.get('description', ''), 'display_label': label.replace('_', ' ').title(),
+                'missing_fields': [u['attribute'] for u in r.get('unresolved', [])],
+                'blocking_reason': '; '.join(b['description'] for b in r.get('blocking', [])) or None,
+                'reason_code': r.get('reason_code'), 'reviewed': r.get('reviewed')}
+    qs = []
+    for q in (res.get('questionnaire') or {}).get('questions', []):
+        qs.append({'question_id': q['id'], 'field': q['attribute'], 'text': q['text'], 'type': q['input'],
+                   'options': q.get('options'), 'scheme_count': q.get('scheme_count'), 'kind': q.get('kind')})
+    return {'recommendations': [item(r, 'eligible') for r in res.get('eligible', [])],
+            'possibly_eligible': [item(r, 'possible') for r in res.get('possible', [])],
+            'questions': qs,
+            'meta': dict(res.get('summary', {}), engine='ymcore')}
+
+
+def _ym_save_legacy_answers(user, items):
+    """Map legacy {field, value} answers onto canonical attributes (validated, no raw column writes).
+    Fields that don't correspond to a known attribute are preserved in the attribute history only."""
+    from ymcore.attributes import REGISTRY as _R, STATIC as _S
+    from ymcore.models import M as _M
+    from ymcore import pipeline as _P
+    col_to_attr = {a.column: a.id for a in _S.values() if a.column}
+    values, unmapped = {}, []
+    for it in items:
+        field, value = (it.get('field') or '').strip(), it.get('value')
+        if not field or value is None or value == '' or value == 'null':
+            continue
+        attr = _R.get(col_to_attr.get(field, field))
+        if attr is None:
+            unmapped.append((field, value, it.get('question', '')))
+            continue
+        values[attr.id] = value
+    for field, value, qtext in unmapped:
+        db.session.add(_M.UserAttributeHistory(
+            user_id=user.id, attr_id=('legacy:' + field)[:300], value_json=json.dumps(value),
+            source='legacy_answer', recorded_at=datetime.utcnow(), replaced_at=datetime.utcnow(),
+            change_reason='legacy_unmapped_answer', context_json=json.dumps({'question': qtext})))
+    result = _P.submit_answers(user, values, source='questionnaire', context={'via': 'legacy_answer_api'})
+    if unmapped and not (result['changed'] or result['confirmed']):
+        db.session.commit()
+    return result, [u[0] for u in unmapped]
+
+
 @app.route('/api/user/answer', methods=['POST'])
 def submit_question_answer():
-    """Save user's answer to a question and trigger re-evaluation"""
-    if session.get('user_type') != 'user':
+    """Save one answer (legacy API) through the centralised attribute repository and re-evaluate."""
+    if session.get('user_type') != 'user' or not session.get('user_id'):
         return jsonify({'error': 'Not logged in as user'}), 401
-    
-    user_id = session.get('user_id')
-    if not user_id:
-        return jsonify({'error': 'Not logged in'}), 401
-    
-    data = request.get_json()
-    field = data.get('field')
-    value = data.get('value')
-    
-    if not field:
-        return jsonify({'error': 'Field is required'}), 400
-    
-    # Validate input: reject null/empty values at API level
-    if value is None or value == '' or value == 'null':
-        app.logger.warning(f"[VALIDATION] Rejected null/empty value for field: {field}")
-        return jsonify({'error': 'Invalid value: cannot be empty'}), 400
-    
-    # Validate input: check field type using canonical registry
-    try:
-        from app.engine.canonical_field_registry import get_data_type_for_field
-        expected_type = get_data_type_for_field(field)
-    except Exception:
-        expected_type = 'string'  # default to string if registry unavailable
-    
-    # Basic type validation
-    if expected_type in ('integer', 'number'):
-        try:
-            float(value)
-        except (ValueError, TypeError):
-            app.logger.warning(f"[VALIDATION] Invalid numeric value '{value}' for field '{field}' (expected {expected_type})")
-            return jsonify({'error': f'Invalid value for {field}: must be a number'}), 400
-    
-    user = db.session.get(User, user_id)
+    user = db.session.get(User, session['user_id'])
     if not user:
         return jsonify({'error': 'User not found'}), 404
-    
+    data = request.get_json(silent=True) or {}
+    field, value = data.get('field'), data.get('value')
+    if not field:
+        return jsonify({'error': 'Field is required'}), 400
+    if value is None or value == '' or value == 'null':
+        return jsonify({'error': 'Invalid value: cannot be empty'}), 400
+    from ymcore import pipeline as _P, store as _St
     try:
-        # 1. Save to QuestionAnswer model
-        answer = QuestionAnswer(
-            user_id=user_id,
-            field=field,
-            value=value,
-            answered_at=datetime.utcnow()
-        )
-        db.session.add(answer)
-
-        # 2. Update user profile with answer — try direct field, then mapped fields
-        saved_to_model = False
-        if hasattr(user, field):
-            setattr(user, field, value)
-            saved_to_model = True
-
-        # Also save to UserProfileAttribute for engine lookup
-        from app.engine.eligibility import get_canonical_field, FIELD_MAP
-        canonical = get_canonical_field(field)
-        # Try to save to any mapped User column
-        mapped = FIELD_MAP.get(field) or FIELD_MAP.get(canonical)
-        if mapped and hasattr(user, mapped) and not saved_to_model:
-            setattr(user, mapped, value)
-
-        # Save as UserProfileAttribute regardless (engine reads these too)
-        import json as _j
-        encoded_val = _j.dumps(value) if not isinstance(value, str) else value
-        
-        existing_attr = UserProfileAttribute.query.filter_by(user_id=user_id, field=field).first()
-        if existing_attr:
-            existing_attr.value = encoded_val
-            existing_attr.source = 'question_answer'
-        else:
-            db.session.add(UserProfileAttribute(
-                user_id=user_id, field=field, value=encoded_val,
-                source='question_answer', confidence=1.0
-            ))
-            
-        # Also save under canonical field name
-        if canonical != field:
-            existing_canon = UserProfileAttribute.query.filter_by(user_id=user_id, field=canonical).first()
-            if existing_canon:
-                existing_canon.value = encoded_val
-                existing_canon.source = 'question_answer'
-            else:
-                db.session.add(UserProfileAttribute(
-                    user_id=user_id, field=canonical, value=encoded_val,
-                    source='question_answer', confidence=1.0
-                ))
-
-        # 3. Increment profile_version to invalidate cache
-        user.profile_version = (user.profile_version or 0) + 1
-
-        db.session.commit()
-    except Exception as e:
+        result, unmapped = _ym_save_legacy_answers(user, [{'field': field, 'value': value}])
+    except _St.ProfileValidationError as ve:
         db.session.rollback()
-        app.logger.error(f"Error saving answer for field {field}: {str(e)}")
-        return jsonify({'error': str(e)}), 500
-
-
-
-    from app.engine_compat import get_orchestrator, build_engine_response
-    
-    orch = get_orchestrator(app.config)
-    all_schemes = Scheme.query.all()
-    
-    # Use updated profile (cache already invalidated)
-    result = build_engine_response(orch, user, all_schemes)
-    
-    return jsonify({
-        'status': 'success', 
-        'field': field, 
-        'value': value,
-        'profile_version': user.profile_version,
-        # NEW: Return updated eligibility results
-        'recommendations': result.get('recommendations', []),
-        'possibly_eligible': result.get('possibly_eligible', []),
-        'questions': result.get('questions', []),
-        'meta': result.get('meta', {}),
-        'message': f'Answer saved! Your eligibility has been updated.'
-    }), 200
+        return jsonify({'error': 'validation_failed', 'errors': ve.errors}), 400
+    res = _P.run_matches(user, sync_budget_s=0, allow_llm=False)
+    out = _ym_legacy_shape(res)
+    out.update({'status': 'success', 'field': field, 'value': value, 'profile_version': user.profile_version,
+                'unmapped_fields': unmapped, 'message': 'Answer saved! Your eligibility has been updated.'})
+    return jsonify(out), 200
 
 
 @app.route('/api/user/batch-answer', methods=['POST'])
 def submit_batch_answers():
-    """Save a list of user's answers and trigger re-evaluation once"""
-    if session.get('user_type') != 'user':
+    """Save a list of answers (legacy API) through the attribute repository and re-evaluate once."""
+    if session.get('user_type') != 'user' or not session.get('user_id'):
         return jsonify({'error': 'Not logged in as user'}), 401
-    
-    user_id = session.get('user_id')
-    if not user_id:
-        return jsonify({'error': 'Not logged in'}), 401
-    
-    data = request.get_json()
+    user = db.session.get(User, session['user_id'])
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+    data = request.get_json(silent=True) or {}
     answers = data.get('answers', [])
     if not answers:
         return jsonify({'success': True, 'message': 'No answers to save'}), 200
-    
-    user = db.session.get(User, user_id)
-    if not user:
-        return jsonify({'error': 'User not found'}), 404
-
-    from app.engine.eligibility import get_canonical_field, FIELD_MAP
-    import json as _j
-
+    from ymcore import pipeline as _P, store as _St
     try:
-        # Collect affected scheme IDs to lock later
-        affected_sids = set()
-        
-        for item in answers:
-            field = item.get('field')
-            value = item.get('value')
-            q_type = item.get('type', 'js')
-            q_id = item.get('question_id')
-            q_text = item.get('question', '')
-            scheme_ids = item.get('scheme_ids', [])
-
-            for sid in scheme_ids:
-                if sid:
-                    try:
-                        affected_sids.add(int(sid))
-                    except:
-                        pass
-
-            if value is None or value == '' or value == 'null':
-                continue
-
-            # A. Process dynamic AI question (SchemeClarification)
-            if q_type == 'ai' and q_id and scheme_ids:
-                for sid in scheme_ids:
-                    try:
-                        sid_int = int(sid)
-                        # Find existing clarification
-                        existing = SchemeClarification.query.filter_by(
-                            user_id=user_id,
-                            scheme_id=sid_int,
-                            question_id_hash=q_id
-                        ).first()
-                        
-                        ans_str = 'Yes' if value is True else ('No' if value is False else str(value))
-                        
-                        if existing:
-                            existing.answer_text = ans_str
-                            existing.ai_verdict = 'ELIGIBLE'
-                            existing.resolved_at = datetime.utcnow()
-                        else:
-                            clar = SchemeClarification(
-                                user_id=user_id,
-                                scheme_id=sid_int,
-                                question_id_hash=q_id,
-                                question_text=q_text,
-                                answer_text=ans_str,
-                                ai_verdict='ELIGIBLE',
-                                resolved_at=datetime.utcnow()
-                            )
-                            db.session.add(clar)
-                    except Exception as ex:
-                        print(f"Error saving batch dynamic clarification: {ex}")
-
-            # B. Process standard field (if present)
-            if field:
-                # 1. Save to QuestionAnswer model
-                db.session.add(QuestionAnswer(user_id=user_id, field=field, value=value, answered_at=datetime.utcnow()))
-
-                # 2. Update user profile
-                saved_to_model = False
-                if hasattr(user, field):
-                    setattr(user, field, value)
-                    saved_to_model = True
-
-                canonical = get_canonical_field(field)
-                mapped = FIELD_MAP.get(field) or FIELD_MAP.get(canonical)
-                if mapped and hasattr(user, mapped) and not saved_to_model:
-                    setattr(user, mapped, value)
-
-                # Save as UserProfileAttribute
-                encoded_val = _j.dumps(value) if not isinstance(value, str) else value
-                existing_attr = UserProfileAttribute.query.filter_by(user_id=user_id, field=field).first()
-                if existing_attr:
-                    existing_attr.value = encoded_val
-                else:
-                    db.session.add(UserProfileAttribute(user_id=user_id, field=field, value=encoded_val, source='batch_question_answer', confidence=1.0))
-                    
-                if canonical != field:
-                    existing_canon = UserProfileAttribute.query.filter_by(user_id=user_id, field=canonical).first()
-                    if existing_canon:
-                        existing_canon.value = encoded_val
-                    else:
-                        db.session.add(UserProfileAttribute(user_id=user_id, field=canonical, value=encoded_val, source='batch_question_answer', confidence=1.0))
-
-        # 3. Increment profile_version
-        user.profile_version = (user.profile_version or 0) + 1
-        db.session.commit()
-
-        # 4. Trigger re-evaluation
-        from app.engine_compat import get_orchestrator, build_engine_response
-        orch = get_orchestrator(app.config)
-        
-        import time
-        start_eval = time.time()
-        # Optimize: Only evaluate ACTIVE schemes
-        all_schemes = Scheme.query.filter_by(is_active=True).all()
-        result = build_engine_response(orch, user, all_schemes)
-        end_eval = time.time()
-        logger.info(f"PERF: Batch re-evaluation for user {user_id} took {end_eval - start_eval:.2f}s")
-
-        # 5. Lock resolved schemes (permanently persist status 99 sentinel)
-        if affected_sids:
-            elig_ids = {int(r.get('id')) for r in result.get('recommendations', []) if r.get('id')}
-            poss_ids = {int(p.get('id')) for p in result.get('possibly_eligible', []) if p.get('id')}
-            
-            for sid in affected_sids:
-                verdict = None
-                if sid in elig_ids:
-                    verdict = 'ELIGIBLE'
-                elif sid not in poss_ids:
-                    verdict = 'INELIGIBLE'
-                
-                if verdict:
-                    er = EligibilityResult.query.filter_by(user_id=user_id, scheme_id=sid).first()
-                    if not er:
-                        er = EligibilityResult(user_id=user_id, scheme_id=sid)
-                        db.session.add(er)
-                    er.status = verdict
-                    er.score = 95 if verdict == 'ELIGIBLE' else 40
-                    er.profile_version = 99  # sentinel lock
-                    er.audit_log = f"Locked via bulk resolve batch-answer re-evaluation ({verdict})"
-                    er.updated_at = datetime.utcnow()
-            
-            db.session.commit()
-
-        return jsonify({
-            'status': 'success',
-            'profile_version': user.profile_version,
-            'recommendations': result.get('recommendations', []),
-            'possibly_eligible': result.get('possibly_eligible', []),
-            'meta': result.get('meta', {})
-        }), 200
-
-    except Exception as e:
+        result, unmapped = _ym_save_legacy_answers(user, answers)
+    except _St.ProfileValidationError as ve:
         db.session.rollback()
-        app.logger.error(f"Error in batch saving: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'validation_failed', 'errors': ve.errors}), 400
+    res = _P.run_matches(user, sync_budget_s=0, allow_llm=False)
+    out = _ym_legacy_shape(res)
+    out.update({'status': 'success', 'profile_version': user.profile_version, 'unmapped_fields': unmapped})
+    return jsonify(out), 200
 
 
 @app.route('/api/resolve-questions', methods=['POST'])
 def resolve_questions_bulk():
-    """
-    Accept bulk answers from the Resolve Questions modal.
-    Saves answers to user profile, then re-evaluates ONLY the affected
-    possibly-eligible schemes using the classifier engine.
-    Returns categorized results: newly_eligible, still_possibly, newly_ineligible.
-    """
-    user_id = session.get('user_id')
-    if not user_id:
+    """Legacy bulk-answer endpoint: answers go through the attribute repository; returns re-classification."""
+    if not session.get('user_id') or session.get('user_type', 'user') != 'user':
         return jsonify({'error': 'Not logged in'}), 401
-
-    user = db.session.get(User, user_id)
+    user = db.session.get(User, session['user_id'])
     if not user:
         return jsonify({'error': 'User not found'}), 404
-
-    data = request.get_json()
-    answers = data.get('answers', {})       # { field_name: value, ... }
-    scheme_ids = data.get('scheme_ids', [])  # IDs of possibly-eligible schemes
-
+    data = request.get_json(silent=True) or {}
+    answers = data.get('answers', {})
+    scheme_ids = {int(s) for s in data.get('scheme_ids', []) if str(s).isdigit()}
     if not answers:
         return jsonify({'error': 'No answers provided'}), 400
-
+    from ymcore import pipeline as _P, store as _St
     try:
-        orch = get_orchestrator(app.config)
-        
-        # 2. Save all answers to user profile columns AND UserProfileAttribute
-        from app.engine.eligibility import get_canonical_field, FIELD_MAP
-        import json as _j
-
-        for field, value in answers.items():
-            # A. Direct column save
-            saved_to_model = False
-            if hasattr(user, field):
-                setattr(user, field, value)
-                saved_to_model = True
-            
-            # B. Mapped column save
-            canonical = get_canonical_field(field)
-            mapped = FIELD_MAP.get(field) or FIELD_MAP.get(canonical)
-            if mapped and hasattr(user, mapped) and not saved_to_model:
-                setattr(user, mapped, value)
-            
-            # C. UserProfileAttribute (for engine lookup)
-            encoded_val = _j.dumps(value) if not isinstance(value, str) else value
-            
-            # Save original field
-            existing_attr = UserProfileAttribute.query.filter_by(user_id=user_id, field=field).first()
-            if existing_attr:
-                existing_attr.value = encoded_val
-            else:
-                db.session.add(UserProfileAttribute(
-                    user_id=user_id, field=field, value=encoded_val,
-                    source='bulk_resolve', confidence=1.0
-                ))
-            
-            # Save canonical field
-            if canonical != field:
-                existing_canon = UserProfileAttribute.query.filter_by(user_id=user_id, field=canonical).first()
-                if existing_canon:
-                    existing_canon.value = encoded_val
-                else:
-                    db.session.add(UserProfileAttribute(
-                        user_id=user_id, field=canonical, value=encoded_val,
-                        source='bulk_resolve', confidence=1.0
-                    ))
-
-        user.profile_version = (user.profile_version or 0) + 1
-        db.session.commit()
-        
-        # 3. Re-evaluate affected schemes
-        all_schemes = {s.id: s for s in Scheme.query.filter(Scheme.id.in_(scheme_ids)).all()}
-        
-        impact_analysis = []
-        newly_eligible_names = []
-        newly_ineligible_names = []
-
-        for sid in scheme_ids:
-            scheme = all_schemes.get(sid)
-            if not scheme: continue
-
-            # Deep evaluation using the unified engine
-            result = orch.evaluate_single_scheme(scheme, user, use_cache=False)
-            
-            # Formulate a logic-based reason for the status change
-            impact_reason = result.top_insight or "Information verified."
-            if result.result == 'eligible':
-                impact_reason = "All mandatory requirements have been met."
-                newly_eligible_names.append(scheme.name)
-            elif result.result == 'ineligible':
-                 impact_reason = result.blocking_reason or "One or more mandatory requirements failed."
-                 newly_ineligible_names.append(scheme.name)
-
-            entry = {
-                'scheme_id': sid,
-                'scheme_name': scheme.name,
-                'old_status': 'POSSIBLY_ELIGIBLE',
-                'new_status': result.result.upper(),
-                'impact_reason': impact_reason,
-                'unknown_fields': result.missing_fields,
-            }
-            impact_analysis.append(entry)
-
-        return jsonify({
-            'newly_eligible': newly_eligible_names,
-            'newly_ineligible': newly_ineligible_names,
-            'impact_analysis': impact_analysis,
-            'answers_saved': len(answers),
-            'total_resolved': len(newly_eligible_names) + len(newly_ineligible_names)
-        }), 200
-
-    except Exception as e:
+        _ym_save_legacy_answers(user, [{'field': k, 'value': v} for k, v in answers.items()])
+    except _St.ProfileValidationError as ve:
         db.session.rollback()
-        import traceback
-        traceback.print_exc()
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'validation_failed', 'errors': ve.errors}), 400
+    res = _P.run_matches(user, sync_budget_s=0, allow_llm=False)
+    pick = lambda k: [r for r in res[k] if not scheme_ids or r['id'] in scheme_ids]
+    return jsonify({'newly_eligible': pick('eligible'), 'still_possibly': pick('possible'),
+                    'newly_ineligible': pick('ineligible'), 'summary': res['summary']}), 200
 
 
 @app.route('/api/generate-resolve-questions', methods=['POST'])
@@ -2313,7 +2017,23 @@ def upload_document():
         
         # Process with AI
         ai_result = process_document_ai(file_path)
-        
+
+        # A filled YojanaMitra answer sheet: scan it with the strict two-read scanner and store
+        # the answers in the attribute repository (unclear marks are returned for confirmation).
+        sheet_scan = None
+        if ai_result.get('is_yojanamitra_answer_sheet') and session.get('user_type', 'user') == 'user':
+            try:
+                from ymcore import sheets as _ym_sheets
+                with open(file_path, 'rb') as fh:
+                    sheet_scan = _ym_sheets.scan(db.session.get(User, user_id), fh.read())
+                ai_result.setdefault('extracted_data', {})
+                ai_result['extracted_data'] = {'answer_sheet': sheet_scan['sheet_code'],
+                                               'answers_saved': len(sheet_scan['saved']),
+                                               'needs_confirmation': len(sheet_scan['needs_confirmation'])}
+            except Exception as _e:
+                db.session.rollback()
+                sheet_scan = {'error': str(_e)[:300]}
+
         # Save to DB
         doc = UserDocument(
             user_id=user_id,
@@ -2325,10 +2045,11 @@ def upload_document():
         )
         db.session.add(doc)
         db.session.commit()
-        
+
         return jsonify({
             'message': 'Document uploaded and analyzed successfully',
-            'document': doc.to_dict()
+            'document': doc.to_dict(),
+            'sheet_scan': sheet_scan
         }), 201
     
     return jsonify({'error': 'Invalid file type'}), 400
@@ -2371,283 +2092,90 @@ def delete_document(doc_id):
 @app.route('/api/documents/sync-profile', methods=['POST'])
 def sync_profile_from_vault():
     """
-    Scans all user documents and updates the profile with extracted data.
+    Fill profile facts from the documents in the vault, through the attribute repository.
+    OCR never overwrites what the user entered: only attributes that are still unknown are set,
+    and document/achievement lists are merged (never replaced).
     """
-    user_id = session.get('user_id')
-    if not user_id:
+    if not session.get('user_id') or session.get('user_type', 'user') != 'user':
         return jsonify({'error': 'Not logged in'}), 401
-    
-    user = db.session.get(User, user_id)
-    documents = UserDocument.query.filter_by(user_id=user_id).all()
-    
+    user = db.session.get(User, session['user_id'])
+    documents = UserDocument.query.filter_by(user_id=user.id).all()
     if not documents:
         return jsonify({'error': 'No documents found in vault to sync'}), 400
-    
-    # Field Mapping Configuration
-    field_map = {
-        'Name': 'name',
-        'Full Name': 'name',
-        'Gender': 'gender',
-        'Date of Birth': 'dob',
-        'DOB': 'dob',
-        'Annual Income': 'annual_family_income',
-        'Income': 'income',
-        'Annual Family Income': 'annual_family_income',
-        'Age': 'age',
-        'Ration Card Type': 'ration_card_type',
-        'Caste': 'caste',
-        'Category': 'caste',
-        'Sub-Caste': 'sub_caste'
-    }
 
-    modified_fields = []
-    
-    # Placeholders to allow overwriting
-    placeholders = ['Test', 'test@example.com', '100', 100, '01-01-1990', 'Single', 'None', '', None]
+    from ymcore import store as _S
+    from ymcore.attributes import REGISTRY as _R, normalize as _norm, InvalidValue as _Inv
 
+    def _iso_date(v):
+        s = str(v).strip()
+        m = re.match(r'^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})$', s)       # Indian documents: DD/MM/YYYY
+        if m:
+            return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+        return s
+
+    FIELD = {'gender': 'gender', 'sex': 'gender', 'date of birth': 'date_of_birth', 'dob': 'date_of_birth',
+             'annual income': 'annual_family_income', 'annual family income': 'annual_family_income',
+             'caste': 'social_category', 'category': 'social_category', 'sub-caste': 'sub_caste',
+             'ration card type': 'ration_card_type', 'card type': 'ration_card_type',
+             'disability percentage': 'disability_percentage', 'percentage of disability': 'disability_percentage'}
+    DOC_TYPES = [('aadhaar', 'aadhaar'), ('income cert', 'income_certificate'), ('ration', 'ration_card'),
+                 ('bpl card', 'ration_card'), ('passbook', 'bank_passbook'), ('bank', 'bank_passbook'),
+                 ('domicile', 'domicile_certificate'), ('residence certificate', 'domicile_certificate'),
+                 ('nativity', 'domicile_certificate'), ('disability', 'disability_certificate'),
+                 ('udid', 'disability_certificate'), ('caste cert', 'caste_certificate'),
+                 ('community cert', 'caste_certificate'), ('land', 'land_records'), ('voter', 'voter_id'),
+                 ('pan', 'pan'), ('marks', 'marks_card'), ('degree', 'marks_card')]
+    ACHIEVEMENTS = {'sports': 'sports_certificate', 'arts': 'arts_certificate', 'cultural': 'arts_certificate',
+                    'ncc': 'ncc_certificate', 'nss': 'nss_certificate', 'merit': 'merit_certificate',
+                    'participation': 'participation_certificate', 'ex-serviceman': 'ex_serviceman_certificate',
+                    'freedom fighter': 'freedom_fighter_certificate'}
+
+    proposals, docs, certs = {}, set(), set()
     for doc in documents:
-        try:
-            data = json.loads(doc.extracted_data) if doc.extracted_data else {}
-        except:
-            continue
-
-        for doc_key, user_field in field_map.items():
-            val = data.get(doc_key)
-            if not val:
-                continue
-
-            current_val = getattr(user, user_field)
-            
-            # Determine if we should update:
-            # 1. Field is empty/placeholder
-            # 2. Field is 'name' and currently 'Test'
-            # 3. High confidence update
-            should_update = False
-            if current_val in placeholders:
-                should_update = True
-            elif not current_val:
-                should_update = True
-            
-            # Specific check for Name placeholder
-            if user_field == 'name' and (not current_val or current_val.lower() == 'test'):
-                should_update = True
-
-            if should_update:
-                try:
-                    if user_field in ['income', 'annual_family_income', 'age', 'total_family_members']:
-                        # Handle numeric cleaning
-                        clean_num = int(str(val).replace(',', '').split('.')[0])
-                        setattr(user, user_field, clean_num)
-                    else:
-                        setattr(user, user_field, str(val))
-                    
-                    if user_field not in modified_fields:
-                        modified_fields.append(user_field)
-                except Exception as e:
-                    print(f"Sync error for {user_field}: {e}")
-                    pass
-    
-    # ── Sync document presence flags from vault doc_types ─────────────────────
-    # This is the critical fix: vault uploads → profile Yes/No fields + achievement list
-    achievement_certs = []
-    for doc in documents:
-        dtype = (doc.doc_type or '').lower().strip()
+        dtype = (doc.doc_type or '').lower()
         try:
             ex = json.loads(doc.extracted_data) if doc.extracted_data else {}
         except Exception:
             ex = {}
+        for key, code in DOC_TYPES:
+            if key in dtype:
+                docs.add(code)
+                break
+        if 'disability' in dtype or 'udid' in dtype:
+            proposals.setdefault('is_disabled', True)
+        for key, code in ACHIEVEMENTS.items():
+            if key in dtype and 'certificate' in dtype:
+                certs.add(code)
+        for k, v in (ex.items() if isinstance(ex, dict) else []):
+            attr_id = FIELD.get(str(k).strip().lower())
+            if attr_id and v not in (None, ''):
+                proposals.setdefault(attr_id, _iso_date(v) if attr_id == 'date_of_birth' else v)
 
-        # Standard documents → profile flags
-        if 'aadhaar' in dtype:
-            if user.aadhaar_available != 'Yes':
-                user.aadhaar_available = 'Yes'
-                modified_fields.append('aadhaarAvailable')
-        if 'income certificate' in dtype or 'income cert' in dtype:
-            if user.income_certificate_available != 'Yes':
-                user.income_certificate_available = 'Yes'
-                modified_fields.append('incomeCertificateAvailable')
-        if 'ration card' in dtype or 'bpl card' in dtype:
-            if user.ration_card_available != 'Yes':
-                user.ration_card_available = 'Yes'
-                modified_fields.append('rationCardAvailable')
-            # Try to extract ration card type from OCR data
-            rc_type = ex.get('Ration Card Type') or ex.get('Card Type') or ex.get('Category')
-            if rc_type and not user.ration_card_type:
-                user.ration_card_type = str(rc_type)
-                modified_fields.append('rationCardType')
-
-        # ── YojanaMitra OMR Questionnaire Sync ────────────────────────────────
-        # Process keys starting with YM-Q- or YN-Q- (e.g., YN-Q-IS_FARMER)
-        for doc_key, val in ex.items():
-            doc_key_str = str(doc_key).strip()
-            if doc_key_str.startswith('YM-Q-') or doc_key_str.startswith('YN-Q-'):
-                prefix = 'YM-Q-' if doc_key_str.startswith('YM-Q-') else 'YN-Q-'
-                field_name = doc_key_str.replace(prefix, '').lower()
-                clean_val = None
-                
-                try:
-                    # 1. Normalize Value
-                    text_val = str(val).strip().lower()
-                    if text_val in ['yes', 'y', 'shaded', 'ticked']:
-                        clean_val = 'Yes'
-                    elif text_val in ['no', 'n']:
-                        clean_val = 'No'
-                    elif field_name in ['age', 'income', 'annual_family_income', 'annual_income']:
-                        try:
-                            clean_val = int(''.join(filter(str.isdigit, str(val))))
-                        except:
-                            clean_val = str(val).strip()
-                    else:
-                        clean_val = str(val).strip()
-
-                    # 2. Save Type C: Dynamic Scheme Clarification (e.g. 41-abcdef12)
-                    parts = field_name.split('-')
-                    if len(parts) == 2 and parts[0].isdigit():
-                        try:
-                            scheme_id = int(parts[0])
-                            hash_prefix = parts[1]
-                            
-                            # Find existing SchemeClarification by hash prefix
-                            existing_clar = SchemeClarification.query.filter(
-                                SchemeClarification.user_id == user.id,
-                                SchemeClarification.scheme_id == scheme_id,
-                                SchemeClarification.question_id_hash.like(f"{hash_prefix}%")
-                            ).first()
-                            
-                            if existing_clar:
-                                existing_clar.answer_text = clean_val
-                                existing_clar.ai_verdict = 'ELIGIBLE'
-                                existing_clar.resolved_at = datetime.utcnow()
-                            else:
-                                # Create new placeholder clarification
-                                new_clar = SchemeClarification(
-                                    user_id=user.id,
-                                    scheme_id=scheme_id,
-                                    question_id_hash=hash_prefix,
-                                    question_text=f"OMR Dynamic Question ({field_name})",
-                                    answer_text=clean_val,
-                                    ai_verdict='ELIGIBLE',
-                                    resolved_at=datetime.utcnow()
-                                )
-                                db.session.add(new_clar)
-                            
-                            # Also increment user profile_version so re-evaluation triggers
-                            user.profile_version = (user.profile_version or 0) + 1
-                        except Exception as e:
-                            print(f"OMR dynamic clarification import error: {e}")
-
-                    # 3. Save Type A: Standard User Model Field & Mapped Canonical Fields
-                    from app.engine.eligibility import get_canonical_field, FIELD_MAP
-                    canonical = get_canonical_field(field_name)
-                    mapped = FIELD_MAP.get(field_name) or FIELD_MAP.get(canonical)
-                    
-                    saved_to_model = False
-                    if hasattr(user, field_name):
-                        setattr(user, field_name, clean_val)
-                        saved_to_model = True
-                        if field_name not in modified_fields:
-                            modified_fields.append(field_name)
-                            
-                    if mapped and hasattr(user, mapped) and not saved_to_model:
-                        setattr(user, mapped, clean_val)
-                        saved_to_model = True
-                        if mapped not in modified_fields:
-                            modified_fields.append(mapped)
-
-                    # 4. Save Type B: Flexible Key-Value (UserProfileAttribute)
-                    encoded_val = json.dumps(clean_val) if not isinstance(clean_val, (str, int, float, bool)) else str(clean_val)
-                    
-                    existing_attr = UserProfileAttribute.query.filter_by(user_id=user.id, field=field_name).first()
-                    if existing_attr:
-                        existing_attr.value = encoded_val
-                    else:
-                        attr = UserProfileAttribute(user_id=user.id, field=field_name, value=encoded_val, source="vault_omr", confidence=1.0)
-                        db.session.add(attr)
-                        
-                    if canonical != field_name:
-                        existing_canon = UserProfileAttribute.query.filter_by(user_id=user.id, field=canonical).first()
-                        if existing_canon:
-                            existing_canon.value = encoded_val
-                        else:
-                            attr_canon = UserProfileAttribute(user_id=user.id, field=canonical, value=encoded_val, source="vault_omr", confidence=1.0)
-                            db.session.add(attr_canon)
-
-                    if f"extra:{field_name}" not in modified_fields:
-                        modified_fields.append(f"extra:{field_name}")
-
-                except Exception as e:
-                    print(f"OMR Sync error for {field_name}: {e}")
-        if 'bank' in dtype or 'passbook' in dtype:
-            if user.bank_account_available != 'Yes':
-                user.bank_account_available = 'Yes'
-                modified_fields.append('bankAccountAvailable')
-        if 'domicile' in dtype or 'residence certificate' in dtype or 'nativity' in dtype:
-            if user.domicile_status != 'Yes':
-                user.domicile_status = 'Yes'
-                modified_fields.append('domicileStatus')
-        if 'disability' in dtype or 'divyang' in dtype or 'pwd' in dtype:
-            if user.disability != 'Yes':
-                user.disability = 'Yes'
-                modified_fields.append('disability')
-            # Extract disability percentage if present
-            dis_pct = ex.get('Disability Percentage') or ex.get('Percentage') or ex.get('disability_percentage')
-            if dis_pct and not user.disability_percentage:
-                try:
-                    user.disability_percentage = int(str(dis_pct).replace('%', '').strip())
-                    modified_fields.append('disabilityPercentage')
-                except Exception:
-                    pass
-        if 'caste certificate' in dtype or 'community certificate' in dtype:
-            # Extract caste from OCR if profile caste is empty
-            caste_val = ex.get('Caste') or ex.get('Category') or ex.get('Community')
-            if caste_val and not user.caste:
-                user.caste = str(caste_val)
-                modified_fields.append('caste')
-
-        # Achievement certificates — collected into list
-        ACHIEVEMENT_TYPES = {
-            'sports certificate': 'sports_certificate',
-            'sports achievement': 'sports_certificate',
-            'national sports': 'sports_certificate',
-            'state sports': 'sports_certificate',
-            'arts certificate': 'arts_certificate',
-            'cultural certificate': 'arts_certificate',
-            'fine arts': 'arts_certificate',
-            'ncc certificate': 'ncc_certificate',
-            'ncc': 'ncc_certificate',
-            'nss certificate': 'nss_certificate',
-            'nss': 'nss_certificate',
-            'merit certificate': 'merit_certificate',
-            'academic merit': 'merit_certificate',
-            'participation certificate': 'participation_certificate',
-            'ex-serviceman': 'ex_serviceman_certificate',
-            'freedom fighter': 'freedom_fighter_certificate',
-        }
-        for keyword, cert_key in ACHIEVEMENT_TYPES.items():
-            if keyword in dtype and cert_key not in achievement_certs:
-                achievement_certs.append(cert_key)
-
-    # Persist achievement certificates if any found
-    if achievement_certs:
-        existing = []
+    snap = _S.snapshot(user)
+    values, skipped = {}, []
+    for attr_id, v in proposals.items():
+        f = snap.get(attr_id)
+        if f is not None and f.kind == 'explicit':
+            skipped.append(attr_id)              # never overwrite what the user told us
+            continue
         try:
-            existing = json.loads(user.achievement_certificates) if user.achievement_certificates else []
-        except Exception:
-            pass
-        merged = list(set(existing + achievement_certs))
-        if sorted(merged) != sorted(existing):
-            user.achievement_certificates = json.dumps(merged)
-            modified_fields.append('achievementCertificates')
-
-    if modified_fields:
-        db.session.commit()
-        return jsonify({
-            'message': 'Profile synced successfully',
-            'fields': list(set(modified_fields)),
-            'achievement_certificates': achievement_certs
-        }), 200
-    else:
-        return jsonify({'message': 'Profile already up to date', 'fields': []}), 200
+            if _norm(_R.get(attr_id), v) is not None:
+                values[attr_id] = v
+        except _Inv:
+            skipped.append(attr_id)
+    for attr_id, new in (('documents_available', docs), ('achievement_certificates', certs)):
+        if not new:
+            continue
+        f = snap.get(attr_id)
+        have = set(f.value) if f is not None and f.kind == 'explicit' and isinstance(f.value, list) else set()
+        if not new <= have:
+            values[attr_id] = sorted(have | new)
+    result = _S.set_attributes(user, values, source='document', verification='document_ocr',
+                               context={'via': 'vault_sync', 'documents': [d.id for d in documents]})
+    if result['changed']:
+        return jsonify({'message': 'Profile synced successfully', 'fields': result['changed'],
+                        'not_overwritten': skipped, 'achievement_certificates': sorted(certs)}), 200
+    return jsonify({'message': 'Profile already up to date', 'fields': [], 'not_overwritten': skipped}), 200
 
 @app.route('/api/documents/cross-validate', methods=['GET'])
 def cross_validate_documents():
@@ -3136,86 +2664,42 @@ def save_profile():
         if data.get('mobile'):
             user.mobile = data.get('mobile')
 
-        # 2. ADAPTIVE MAPPING LOGIC
-        # We iterate over all columns in the User table to make it "adaptive"
-        cols = User.__table__.columns.keys()
-        
-        # Helper for camelCase to snake_case translation
+        # 2. Route every profile field through the centralised attribute repository
+        #    (validated, typed, history-preserving, mirrored to the legacy columns).
+        #    Blank values from the old form are ignored rather than written as ''/0.
+        from ymcore.attributes import REGISTRY as _YM_REG, STATIC as _YM_STATIC, InvalidValue as _YM_Invalid, normalize as _ym_norm
+        from ymcore import store as _ym_store_mod
+
         def camel_to_snake(name):
             name = re.sub('(.)([A-Z][a-z]+)', r'\1_\2', name)
             return re.sub('([a-z0-9])([A-Z])', r'\1_\2', name).lower()
 
-        # Build a reversed map of incoming data keys
-        # Example: {'isFarmer': 'is_farmer'}
-        input_data = {}
+        col_to_attr = {a.column: a.id for a in _YM_STATIC.values() if a.column}
+        values, rejected, ignored = {}, {}, []
         for k, v in data.items():
-            input_data[camel_to_snake(k)] = v
-            # Keep original key too
-            input_data[k] = v
-
-        # Manual Overrides & Legacy Bridges
-        MANUAL_MAP = {
-            'income': 'income', 
-            'annual_family_income': 'annual_family_income',
-            'domicileStatus': 'domicile_status',
-            'selectedDocuments': 'documents_available'
-        }
-
-        # 2. Adaptive Data Processing Loop
-        for col, col_obj in User.__table__.columns.items():
-            if col in ['id', 'email', 'password_hash', 'created_at', 'updated_at', 'is_admin']:
+            if k in ('name', 'email', 'mobile', 'password', 'password_hash', 'id', 'profile_version'):
                 continue
-            
-            # Find the best match from input data
-            val = None
-            if col in input_data:
-                val = input_data[col]
-            else:
-                # Try finding by manual mapping
-                for ui_key, db_col in MANUAL_MAP.items():
-                    if db_col == col and ui_key in data:
-                        val = data[ui_key]
-                        break
-            
-            if val is not None:
-                # Type-Safe Casting with Normalization
-                col_type = str(col_obj.type).upper()
-                
-                # Pre-normalize values like "Yes"/"No"
-                normalized_val = val
-                if isinstance(val, str):
-                    v_low = val.strip().lower()
-                    if v_low in ['yes', 'true', 'y', '1']:
-                        normalized_val = "Yes" if 'INTEGER' not in col_type and 'FLOAT' not in col_type else 1
-                    elif v_low in ['no', 'false', 'n', '0']:
-                        normalized_val = "No" if 'INTEGER' not in col_type and 'FLOAT' not in col_type else 0
-                    elif v_low == '':
-                        normalized_val = None
+            key = camel_to_snake(k)
+            key = {'selected_documents': 'documents_available'}.get(key, key)
+            attr = _YM_REG.get(col_to_attr.get(key, key))
+            if attr is None:
+                ignored.append(k)
+                continue
+            if v is None or (isinstance(v, str) and v.strip() == '') or (isinstance(v, list) and not v and attr.type != 'multi_enum'):
+                continue
+            try:
+                _ym_norm(attr, v)
+                values[attr.id] = v
+            except _YM_Invalid as ve:
+                rejected[k] = str(ve)
+        result = _ym_store_mod.set_attributes(user, values, source='profile', context={'via': 'legacy_profile_api'})
 
-                if 'INTEGER' in col_type:
-                    try:
-                        setattr(user, col, int(normalized_val) if normalized_val is not None else None)
-                    except: 
-                        logger.warning(f"Failed to cast {col} value '{val}' to INTEGER")
-                elif 'FLOAT' in col_type or 'REAL' in col_type:
-                    try:
-                        setattr(user, col, float(normalized_val) if normalized_val is not None else None)
-                    except:
-                        logger.warning(f"Failed to cast {col} value '{val}' to FLOAT")
-                elif ('TEXT' in col_type or 'VARCHAR' in col_type) and isinstance(val, (list, dict)):
-                    setattr(user, col, json.dumps(val))
-                else:
-                    # Default assignment for strings
-                    setattr(user, col, val)
-
-        # 3. Cache Invalidation
-        user.profile_version = (user.profile_version or 0) + 1
-        db.session.commit()
-        
         return jsonify({
-            'status': 'success', 
-            'message': 'Profile updated (Adaptive Pipeline)',
+            'status': 'success',
+            'message': 'Profile updated',
             'profile_version': user.profile_version,
+            'changed': result['changed'], 'invalidated': result['invalidated'],
+            'rejected': rejected, 'ignored': ignored,
             'user': user.to_dict()
         }), 200
 
@@ -3526,14 +3010,9 @@ def analyze_scheme_readiness_ai(scheme_id):
     """
     user_id = session.get('user_id')
     if not user_id:
-        fallback_user = User.query.first()
-        if fallback_user:
-            session['user_id'] = fallback_user.id
-            session['user_type'] = 'user'
-            user_id = fallback_user.id
-        else:
-            return jsonify({'error': 'Not logged in'}), 401
-        
+        # Never impersonate another account for anonymous callers.
+        return jsonify({'error': 'Not logged in'}), 401
+
     if not GEMINI_API_KEY:
         return jsonify({'error': 'AI Verification service offline'}), 503
         
@@ -4611,63 +4090,16 @@ def privatize_profile(raw: dict) -> dict:
 
 
 
-# ----------------- Classifier-Based Recommendations (using gemini_prefill) -----------------
+# ----------------- Recommendations (served by the ymcore eligibility engine) -----------------
 @app.route('/api/recommendations', methods=['GET'])
 def classifier_recommendations():
-    """
-    Unified Recommendations Endpoint — uses the Locked Logic Engine.
-    Ensures 100% stability between initial search and re-evaluation.
-    
-    VALIDATION: Rejects if required profile fields are missing.
-    """
-    user_id = session.get('user_id')
-    if not user_id:
+    if not session.get('user_id') or session.get('user_type', 'user') != 'user':
         return jsonify({'error': 'Not logged in'}), 401
-
-    user = db.session.get(User, user_id)
+    user = db.session.get(User, session['user_id'])
     if not user:
         return jsonify({'error': 'User not found'}), 404
-
-    try:
-        # REQUIRED PROFILE FIELDS VALIDATION
-        from app.engine.canonical_field_registry import get_required_fields
-        from app.engine.derived_fields import enrich_profile
-        
-        profile = user.get_profile_dict()
-        enriched = enrich_profile(profile)
-        
-        required_fields = get_required_fields()
-        missing_fields = [f for f in required_fields if enriched.get(f) is None]
-        
-        if missing_fields:
-            return jsonify({
-                'error': 'incomplete_profile',
-                'incomplete_fields': missing_fields,
-                'message': 'Please complete your profile before checking eligibility'
-            }), 400
-        
-        from app.engine_compat import get_orchestrator, build_engine_response
-        from sqlalchemy import text
-        
-        orch = get_orchestrator(app.config)
-        
-        # Pull all active schemes for evaluation
-        all_schemes = Scheme.query.filter_by(is_active=True).all()
-        
-        # Build engine response (includes recommendations, possibly_eligible, questions, and meta)
-        result = build_engine_response(orch, user, all_schemes)
-
-        # Add metadata about the evaluation pool
-        result['meta']['scanned_pool'] = 'all_active'
-        result['meta']['total_evaluated'] = len(all_schemes)
-        result['meta']['message'] = f"Evaluated {len(all_schemes)} active schemes."
-        
-        return jsonify(result), 200
-        
-    except Exception as e:
-        logger.error(f"Unified recommendations failed: {str(e)}")
-        traceback.print_exc()
-        return jsonify({'error': 'Evaluation failed', 'details': str(e)}), 500
+    from ymcore import pipeline as _P
+    return jsonify(_ym_legacy_shape(_P.run_matches(user, sync_budget_s=0, allow_llm=False))), 200
 
 
 @app.route('/api/classifier/deep-analysis', methods=['POST'])
@@ -5300,24 +4732,22 @@ def delete_verified_cache():
 
 @app.route('/api/user/eligibility-verdicts', methods=['GET'])
 def get_user_eligibility_verdicts():
-    """
-    Returns all permanently locked eligibility results for the current user.
-    profile_version=99 means manually audited via the AI chat — never re-evaluate.
-    The frontend uses this to pre-sort schemes on dashboard load without running any matching.
-    """
-    user_id = session.get('user_id')
-    if not user_id:
+    """Latest persisted classification for the user — only returned while it is still current."""
+    if not session.get('user_id') or session.get('user_type', 'user') != 'user':
         return jsonify({'error': 'Not logged in'}), 401
-    results = EligibilityResult.query.filter_by(user_id=user_id).all()
-    return jsonify({
-        'verdicts': [{
-            'scheme_id':   r.scheme_id,
-            'result':      r.result,          # 'ELIGIBLE' | 'INELIGIBLE' | 'POSSIBLY_ELIGIBLE'
-            'confidence':  r.confidence,
-            'reason':      r.blocking_reason or '',
-            'is_locked':   r.profile_version == 99  # only manually audited ones
-        } for r in results]
-    }), 200
+    user = db.session.get(User, session['user_id'])
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+    from ymcore import pipeline as _P
+    latest = _P.latest_verdicts(user)
+    verdicts = []
+    if latest['current'] and latest['run'] is not None:
+        res = json.loads(latest['run'].results_json or '{}')
+        for status in ('eligible', 'possible', 'ineligible'):
+            for r in res.get(status, []):
+                verdicts.append({'scheme_id': r['id'], 'result': _YM_VERDICT[status], 'confidence': None,
+                                 'reason': '; '.join(r.get('blocking') or []) or None, 'is_locked': False})
+    return jsonify({'verdicts': verdicts, 'current': latest['current']}), 200
 
 
 @app.route('/api/admin/login', methods=['POST'])
@@ -5683,16 +5113,27 @@ def chat():
     # Build context
     user_id = session.get('user_id')
     context = ""
-    if user_id:
+    if user_id and session.get('user_type', 'user') == 'user':
         user = db.session.get(User, user_id)
         if user:
-            context = f"User: {user.name}\n"
-            if user.age:
-                context += f"Profile: Age {user.age}, Gender {user.gender}, State {user.state}, District {user.district}\n"
-                context += f"Social: Caste {user.caste}, Minority {user.minority_status}, Disabled {user.disability}\n"
-                context += f"Economic: Income ₹{user.income}, Ration Card {user.ration_card_type}, Farmer {user.is_farmer}\n"
-                context += f"Education: {user.education}, {user.current_course}\n"
-                context += f"Occupation: {user.occupation}, {user.employment_status}\n"
+            # Complete, current profile from the centralised attribute repository
+            # (registration + Edit Profile + every questionnaire / strict-audit answer).
+            try:
+                from ymcore import store as _ym_s
+                from ymcore.attributes import REGISTRY as _ym_R
+                snap = _ym_s.snapshot(user)
+                lines = []
+                for k, f in sorted(snap.facts.items()):
+                    a = _ym_R.get(k)
+                    if a is None or not f.usable or f.kind == 'not_applicable':
+                        continue
+                    lines.append(f"- {a.label}: {_ym_s.display_value(a, f.value) if not hasattr(f.value, 'lo') else 'range'}"
+                                 + (" (derived)" if f.kind == 'derived' else " (inferred)" if f.kind == 'inferred' else ""))
+                context = "Known facts about the user (from their YojanaMitra profile):\n" + "\n".join(lines[:80]) + "\n"
+            except Exception as _ym_e:
+                db.session.rollback()
+                context = ""
+                print(f"chat context error: {_ym_e}")
         else:
             # Session exists but user doesn't (stale session)
             session.pop('user_id', None)
@@ -5733,7 +5174,7 @@ def chat():
         try:
             if 'gemini_limiter' in globals():
                 gemini_limiter.wait()
-            response = gemini_model.generate_content(f"{system_prompt}\n\nUser: {user_message}\n\nAssistant:")
+            response = gemini_model.generate_content(f"{system_prompt}\n\n{context}\nUser: {user_message}\n\nAssistant:")
             bot_response = response.text
             return jsonify({'response': bot_response, 'powered_by': 'gemini'}), 200
         except Exception as e:
@@ -5749,229 +5190,93 @@ def chat():
     return jsonify({'response': fallback, 'powered_by': 'fallback'}), 200
 
 # ----------------- Instant Strict Eligibility Audit -----------------
+# Legacy endpoints kept for compatibility; both now run on the shared ymcore engine, so the
+# strict audit reuses the user's stored attributes and saves new answers permanently.
+_YM_INPUT_TO_LEGACY = {'yesno': 'choice', 'choice': 'choice', 'multi': 'choice', 'number': 'number',
+                       'date': 'text', 'text': 'text'}
+
+
+def _ym_audit_questions(detail):
+    out = []
+    for q in (detail.get('questionnaire') or {}).get('questions', []):
+        opts = [o['label'] for o in (q.get('options') or [])]
+        out.append({'id': q['attribute'], 'text': q['text'], 'type': _YM_INPUT_TO_LEGACY.get(q['input'], 'text'),
+                    'options': opts, 'input': q['input'], 'raw_options': q.get('options'), 'show_if': q.get('show_if')})
+    return out
+
+
+_YM_VERDICT = {'eligible': 'ELIGIBLE', 'possible': 'POSSIBLY_ELIGIBLE', 'ineligible': 'INELIGIBLE'}
+
+
+def _ym_audit_reason(detail):
+    if detail['status'] == 'ineligible':
+        return 'Not eligible: ' + '; '.join(b['description'] for b in detail['blocking'][:3])
+    if detail['status'] == 'eligible':
+        return 'You meet every eligibility requirement found in the scheme guidelines.'
+    if detail.get('reason_code') in ('full_review_pending', 'review_incomplete'):
+        return 'You meet the requirements we could check, but the full scheme text still needs to be verified.'
+    return 'More information is needed: ' + '; '.join(u['description'] for u in detail['unresolved'][:3])
+
+
 @app.route('/api/chat/audit-init', methods=['POST'])
 def audit_init():
-    """
-    Step 1: Identify the scheme and extract ALL eligibility questions.
-    """
-    data = request.json
-    query = data.get('query', '')
-    if not query:
-        return jsonify({'error': 'Scheme name is required'}), 400
+    if not session.get('user_id') or session.get('user_type', 'user') != 'user':
+        return jsonify({'error': 'Please log in to run a strict audit'}), 401
+    user = db.session.get(User, session['user_id'])
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+    data = request.get_json(silent=True) or {}
+    from ymcore import pipeline as _P
+    sid = data.get('scheme_id')
+    if not sid:
+        sid, hits = _P.pick_scheme(data.get('query', ''))
+        if not hits:
+            return jsonify({'error': 'No matching scheme found'}), 404
+        if sid is None:
+            return jsonify({'multiple_found': True, 'schemes': [{'id': h['id'], 'name': h['name']} for h in hits]})
+    detail = _P.scheme_detail(user, int(sid), analyse=True)
+    if detail is None:
+        return jsonify({'error': 'Scheme not found'}), 404
+    return jsonify({'scheme_id': detail['id'], 'scheme_name': detail['name'], 'questions': _ym_audit_questions(detail),
+                    'status': detail['status'], 'verdict': _YM_VERDICT[detail['status']],
+                    'reason': _ym_audit_reason(detail), 'analysis': detail.get('analysis')})
 
-    # 1. Find the scheme (Fuzzy match by name)
-    from sqlalchemy import or_
-    schemes = Scheme.query.filter(or_(
-        Scheme.name.ilike(f"%{query}%"),
-        Scheme.category.ilike(f"%{query}%")
-    )).limit(5).all()
-
-    if not schemes:
-        return jsonify({'error': 'No matching scheme found. Please try a different name.'}), 404
-    
-    if len(schemes) > 1 and query.lower() not in [s.name.lower() for s in schemes]:
-        return jsonify({
-            'multiple_found': True,
-            'schemes': [{'id': s.id, 'name': s.name} for s in schemes]
-        }), 200
-
-    # Pick the best match (exact or first)
-    scheme = schemes[0]
-    for s in schemes:
-        if s.name.lower() == query.lower():
-            scheme = s
-            break
-
-    # 2. Extract ALL text for line-by-line analysis
-    full_text = f"""
-    SCHEME: {scheme.name}
-    ELIGIBILITY: {scheme.eligibility or 'N/A'}
-    EXCLUSIONS: {scheme.exclusions or 'N/A'}
-    BENEFITS: {scheme.benefits or 'N/A'}
-    PROCESS: {scheme.application_process or 'N/A'}
-    """
-
-    # 3. Call Gemini to distill strict questions
-    AUDIT_EXTRACT_PROMPT = f"""You are a strict Indian Government Eligibility Auditor. 
-Your task is to read the scheme guidelines below LINE-BY-LINE and identify EVERY mandatory requirement and disqualifying exclusion.
-
-SCHEME GUIDELINES:
-{full_text}
-
-TASK:
-1. Identify every condition that MUST be met for a YES verdict.
-2. Identify every condition that would lead to an INELIGIBLE verdict.
-3. Create a clear, direct question for every single condition found.
-4. For each question, decide if it's a 'choice' (Yes/No), 'dropdown' (categories), or 'text' (numbers).
-
-RULES:
-- DO NOT miss any detail. Even minor exclusions must be a question.
-- DO NOT assume anything. If the text says 'Applicant must be a woman', the question is 'What is your gender?'.
-- Return ONLY a valid JSON array of objects with 'id', 'text', 'type', and 'options' (if applicable).
-
-Example Output:
-[
-  {{"id": "gender", "text": "What is your gender?", "type": "choice", "options": ["Male", "Female", "Other"]}},
-  {{"id": "income", "text": "What is your annual family income?", "type": "text"}},
-  {{"id": "taxpayer", "text": "Is anyone in your family an income tax payer?", "type": "choice", "options": ["Yes", "No"]}}
-]
-"""
-
-    try:
-        from app.engine import ai_router
-        raw_text = ai_router.call_ai(AUDIT_EXTRACT_PROMPT)
-        
-        if raw_text is None:
-            # Fallback to Gemini
-            if 'gemini_limiter' in globals():
-                gemini_limiter.wait()
-            response = model.generate_content(AUDIT_EXTRACT_PROMPT)
-            raw_text = response.text.strip()
-            
-        # Robust JSON extraction: Find first '[' and last ']'
-        start = raw_text.find('[')
-        end = raw_text.rfind(']')
-        if start != -1 and end != -1:
-            q_json = raw_text[start:end+1]
-            try:
-                questions = json.loads(q_json)
-            except json.JSONDecodeError:
-                # Fallback to cleaning markdown if partial match failed
-                q_text = re.sub(r'^```(?:json)?|```$', '', raw_text, flags=re.MULTILINE).strip()
-                questions = json.loads(q_text)
-        else:
-            # Fallback to cleaning markdown
-            q_text = re.sub(r'^```(?:json)?|```$', '', raw_text, flags=re.MULTILINE).strip()
-            questions = json.loads(q_text)
-        
-        if not isinstance(questions, list):
-             raise ValueError("AI did not return a valid list of questions.")
-
-        return jsonify({
-            'scheme_id': scheme.id,
-            'scheme_name': scheme.name,
-            'questions': questions
-        }), 200
-    except Exception as e:
-        err_msg = str(e)
-        app.logger.error(f"Audit Extraction Error: {err_msg}\n{traceback.format_exc()}")
-        if "429" in err_msg or "quota" in err_msg.lower():
-             return jsonify({'error': 'AI rate limit reached. Please wait 10 seconds and try again.'}), 429
-        return jsonify({'error': f'Failed to analyze scheme: {err_msg[:100]}'}), 500
 
 @app.route('/api/chat/audit-verdict', methods=['POST'])
 def audit_verdict():
-    """
-    Step 2: Take answers and give an exact, binary verdict.
-    """
-    data = request.json
-    scheme_id = data.get('scheme_id')
-    answers = data.get('answers', {})
-
-    scheme = db.session.get(Scheme, scheme_id)
-    if not scheme:
-        return jsonify({'error': 'Scheme not found'}), 404
-
-    full_text = f"""
-    SCHEME: {scheme.name}
-    ELIGIBILITY: {scheme.eligibility or 'N/A'}
-    EXCLUSIONS: {scheme.exclusions or 'N/A'}
-    BENEFITS: {scheme.benefits or 'N/A'}
-    """
-
-    AUDIT_VERDICT_PROMPT = f"""You are a high-stakes government eligibility auditor. You have NO DOUBT.
-Based ONLY on the user's answers and the scheme text below, give a final binary verdict.
-
-SCHEME TEXT:
-{full_text}
-
-USER ANSWERS:
-{json.dumps(answers, indent=2)}
-
-INSTRUCTIONS:
-1. Read every line of the scheme text.
-2. Check every user answer against those lines.
-3. If ANY requirement fails or ANY exclusion applies, the verdict is INELIGIBLE.
-4. If ALL requirements pass, the verdict is ELIGIBLE.
-5. Provide a 1-2 sentence CLEAR reason for your decision.
-
-Return ONLY a JSON object:
-{{"verdict": "ELIGIBLE" | "INELIGIBLE", "reason": "...", "confidence": "100%"}}
-"""
-
+    if not session.get('user_id') or session.get('user_type', 'user') != 'user':
+        return jsonify({'error': 'Please log in to run a strict audit'}), 401
+    user = db.session.get(User, session['user_id'])
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+    data = request.get_json(silent=True) or {}
+    sid = int(data.get('scheme_id') or 0)
+    if not sid:
+        return jsonify({'error': 'scheme_id required'}), 400
+    from ymcore import pipeline as _P, store as _St
+    from ymcore.attributes import REGISTRY as _R
+    raw = data.get('answers') or {}
+    answers = []
+    for attr_id, val in (raw.items() if isinstance(raw, dict) else []):
+        a = _R.get(attr_id)
+        if a is None or val in (None, '', 'skip', 'Skip'):
+            continue
+        if a.options and isinstance(val, str):   # legacy UI sends option labels
+            match = next((o.value for o in a.options if o.label == val), None)
+            val = match if match is not None else val
+        answers.append({'attribute': a.id, 'value': val})
     try:
-        from app.engine import ai_router
-        raw_text = ai_router.call_ai(AUDIT_VERDICT_PROMPT)
-        
-        if raw_text is None:
-            # Fallback to Gemini
-            if 'gemini_limiter' in globals():
-                gemini_limiter.wait()
-            response = model.generate_content(AUDIT_VERDICT_PROMPT)
-            raw_text = response.text.strip()
+        _P.submit_answers(user, answers, source='strict_audit', context={'mode': 'strict_audit', 'scheme_ids': [sid]})
+    except _St.ProfileValidationError as ve:
+        db.session.rollback()
+        return jsonify({'error': 'validation_failed', 'errors': ve.errors}), 400
+    detail = _P.scheme_detail(user, sid, analyse=False)
+    if detail is None:
+        return jsonify({'error': 'Scheme not found'}), 404
+    return jsonify({'verdict': _YM_VERDICT[detail['status']], 'status': detail['status'],
+                    'reason': _ym_audit_reason(detail), 'confidence': None,
+                    'remaining_questions': _ym_audit_questions(detail)})
 
-
-        if not hasattr(response, 'candidates') or not response.candidates:
-             return jsonify({'error': 'AI refused to provide a verdict.'}), 400
-
-        try:
-            raw_text = response.text.strip()
-        except Exception:
-            return jsonify({'error': 'AI could not generate a readable verdict.'}), 400
-        
-        # Robust JSON extraction: Find first '{' and last '}'
-        start = raw_text.find('{')
-        end = raw_text.rfind('}')
-        if start != -1 and end != -1:
-            v_json = raw_text[start:end+1]
-            verdict_data = json.loads(v_json)
-        else:
-            v_text = re.sub(r'^```(?:json)?|```$', '', raw_text, flags=re.MULTILINE).strip()
-            verdict_data = json.loads(v_text)
-
-        # ── Persist verdict permanently to EligibilityResult ─────────────
-        user_id = session.get('user_id')
-        if user_id and scheme_id and 'verdict' in verdict_data:
-            try:
-                result_value = verdict_data['verdict']  # 'ELIGIBLE' or 'INELIGIBLE'
-                raw_conf = verdict_data.get('confidence', '100%')
-                try:
-                    conf_float = float(str(raw_conf).replace('%', '').strip()) / 100.0
-                except (ValueError, TypeError):
-                    conf_float = 1.0
-
-                existing = EligibilityResult.query.filter_by(
-                    user_id=user_id, scheme_id=scheme_id
-                ).first()
-                if existing:
-                    existing.result          = result_value
-                    existing.confidence      = conf_float
-                    existing.blocking_reason = verdict_data.get('reason', '')
-                    existing.computed_at     = datetime.utcnow()
-                    existing.profile_version = 99  # sentinel: manually audited, never re-evaluate
-                else:
-                    db.session.add(EligibilityResult(
-                        user_id         = user_id,
-                        scheme_id       = scheme_id,
-                        result          = result_value,
-                        confidence      = conf_float,
-                        blocking_reason = verdict_data.get('reason', ''),
-                        profile_version = 99
-                    ))
-                db.session.commit()
-                app.logger.info(f"[Verdict Persisted] user={user_id} scheme={scheme_id} => {result_value}")
-            except Exception as persist_err:
-                db.session.rollback()
-                app.logger.warning(f"[Verdict Persist Failed] {persist_err}")
-        # ─────────────────────────────────────────────────────────────────
-
-        return jsonify(verdict_data), 200
-    except Exception as e:
-        err_msg = str(e)
-        app.logger.error(f"Audit Verdict Error: {err_msg}\n{traceback.format_exc()}")
-        if "429" in err_msg or "quota" in err_msg.lower():
-             return jsonify({'error': 'AI rate limit reached. Please wait.'}), 429
-        return jsonify({'error': 'Failed to finalize audit.'}), 500
 
 def generate_fallback_response(message, context):
     msg = message.lower()
@@ -6913,9 +6218,31 @@ class ApplicationFeedback(db.Model):
         }
 
 
+# ── YojanaMitra eligibility core (ymcore) ───────────────────────────────
+# Centralised user-attribute repository, evidence-based eligibility engine,
+# unified questionnaire and Instant Strict Audit. See ymcore/__init__.py.
+import logging as _ym_logging
+from ymcore.models import define_models as _ym_define_models
+from ymcore import store as _ym_store
+_ym_define_models(db, User, Scheme, Condition)
+_ym_store.bind_model_columns(User)
+from ymcore.api import create_blueprint as _ym_create_blueprint
+if 'ymcore' not in app.blueprints:
+    app.register_blueprint(_ym_create_blueprint(app))
+_ym_logging.getLogger('ymcore').setLevel(_ym_logging.INFO)
+
+
 def init_db():
     with app.app_context():
         db.create_all()
+        try:
+            from ymcore.migrate import run_all as _ym_run_migrations
+            _ym_applied = _ym_run_migrations()
+            if _ym_applied:
+                print(f"ymcore migrations applied: {list(_ym_applied)}")
+        except Exception as _ym_e:
+            db.session.rollback()
+            print(f"ymcore migration error: {_ym_e}")
 
         # ── Safe migration via SQLAlchemy — no path guessing ─────────────
         try:
@@ -7164,6 +6491,7 @@ if __name__ == '__main__':
     print("Automated Scheme Detection: ENABLED", flush=True)
     print("Terminal Monitoring: ACTIVE (Logs will appear below)", flush=True)
     
-    # Run with Werkzeug development server in multiprocessing mode (4 worker processes)
-    print("Starting Flask development server with multiprocessing (4 worker processes)...", flush=True)
-    app.run(debug=True, use_reloader=True, host='0.0.0.0', port=5000, threaded=False, processes=4)
+    # Threaded dev server (forking processes is unsupported on Windows and would split the in-memory
+    # scheme index and background analysis queue across processes)
+    print("Starting Flask development server (threaded)...", flush=True)
+    app.run(debug=True, use_reloader=True, host='0.0.0.0', port=5000, threaded=True)

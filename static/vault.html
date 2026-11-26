@@ -740,14 +740,23 @@ async function handleFiles(files) {
   closeModal();
   const loader = document.getElementById('uploadLoader');
   loader.style.display = 'flex';
+  const sheetNotes = [];
   for (let file of files) {
     const formData = new FormData();
     formData.append('file', file);
     try {
-      await fetch('/api/documents/upload', { method: 'POST', body: formData });
+      const res = await fetch('/api/documents/upload', { method: 'POST', body: formData });
+      const data = await res.json().catch(() => ({}));
+      // A filled YojanaMitra answer sheet is scanned automatically; report what was saved.
+      const s = data.sheet_scan;
+      if (s && s.error) sheetNotes.push('Answer sheet: ' + s.error);
+      else if (s) sheetNotes.push('Answer sheet ' + s.sheet_code + ' (page ' + s.page + '): ' + s.saved.length +
+        ' answer(s) saved' + (s.needs_confirmation.length ? ', ' + s.needs_confirmation.length +
+        ' need confirming on your dashboard' : '') + '.');
     } catch (err) { console.error(err); }
   }
   loader.style.display = 'none';
+  if (sheetNotes.length) alert(sheetNotes.join('\n'));
   loadDocuments();
   checkMismatches();
 }
@@ -779,7 +788,10 @@ async function checkMismatches() {
 async function syncProfile() {
   const res = await fetch('/api/documents/sync-profile', { method: 'POST' });
   const data = await res.json();
-  if (data.fields) alert('Synced: ' + data.fields.join(', '));
+  if (data.error) alert(data.error);
+  else alert(data.fields && data.fields.length ? 'Added to your profile: ' + data.fields.join(', ') +
+    (data.not_overwritten && data.not_overwritten.length ? '\n(Kept your own answers for: ' + data.not_overwritten.join(', ') + ')' : '')
+    : 'Your profile already has everything these documents show.');
   loadProfileData();
 }
 

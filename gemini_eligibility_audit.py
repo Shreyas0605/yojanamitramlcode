@@ -16,7 +16,7 @@ logger = logging.getLogger("gemini_audit")
 
 # 1. Config
 DB_PATH = r"C:\scrollyym\yojana-mitra-backend\instance\yojanamitra.db"
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyD6ZgvxesZ8ywZpycK4Fb9DrVelw4z6kIo")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 TARGET_EMAIL = "shreyas6504@gmail.com"
 
 genai.configure(api_key=GEMINI_API_KEY)

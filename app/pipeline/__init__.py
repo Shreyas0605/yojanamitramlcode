@@ -10,10 +10,9 @@ log = logging.getLogger(__name__)
 
 
 def get_pipeline(app):
-    # Hardcoded API key - same as in root app.py
-    api_key = 'AIzaSyD6ZgvxesZ8ywZpycK4Fb9DrVelw4z6kIo'
-    key_preview = api_key[:10] if api_key else "NONE"
-    print(f"=== PIPELINE: Using API key: {key_preview}... ===")
+    import os
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    print(f"=== PIPELINE: Gemini key {'configured' if api_key else 'NOT SET'} ===")
     extractor = GeminiExtractor(
         api_key=api_key or "",
         model_name="gemini-flash-latest",

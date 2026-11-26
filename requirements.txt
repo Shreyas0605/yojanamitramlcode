@@ -17,3 +17,6 @@ APScheduler
 gunicorn
 openai
 cloudinary
+pydantic
+numpy
+opencv-python-headless

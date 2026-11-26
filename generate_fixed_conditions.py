@@ -41,7 +41,7 @@ from datetime import datetime
 import google.generativeai as genai
 
 # ── Config ────────────────────────────────────────────────────────────────────
-GEMINI_API_KEY   = os.environ.get("GEMINI_API_KEY", "AIzaSyD6ZgvxesZ8ywZpycK4Fb9DrVelw4z6kIo")
+GEMINI_API_KEY   = os.environ.get("GEMINI_API_KEY", "")
 genai.configure(api_key=GEMINI_API_KEY)
 MODEL            = genai.GenerativeModel("gemini-flash-latest")
 

@@ -375,7 +375,7 @@ async def run_async(schemes: list, gemini: GeminiExtractor):
 # ════════════════════════════════════════════════════════════════════════════════
 
 def run_extraction():
-    API_KEY = os.environ.get('GEMINI_API_KEY', 'AIzaSyD6ZgvxesZ8ywZpycK4Fb9DrVelw4z6kIo')
+    API_KEY = os.environ.get('GEMINI_API_KEY', '')
     if not API_KEY:
         log.error("GEMINI_API_KEY not found")
         return

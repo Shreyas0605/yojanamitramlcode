@@ -1,5 +1,9 @@
-# Secrets
+# Secrets / environment files (API keys, DATABASE_URL, credentials)
 .env
+.env.*
+env
+*.env
+!.env.example
 
 # Python
 __pycache__/
@@ -13,11 +17,14 @@ venv/
 ENV/
 node_modules/
 
-# Database
+# Database (all SQLite files, journals, and the Flask instance folder)
 *.db
+*.sqlite
 *.sqlite3
-instance/*
-!instance/yojanamitra.db
+*.db-journal
+*.db-wal
+*.db-shm
+instance/
 
 # Data and Exports (Aggressive)
 *.json
@@ -64,6 +71,9 @@ static/uploads/documents/
 scratch/
 test_*.py
 *test*.py
+# ...but keep the real test-suite
+!tests/
+!tests/*.py
 debug_*.py
 verify_*.py
 audit_*.py

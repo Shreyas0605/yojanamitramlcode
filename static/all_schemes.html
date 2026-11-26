@@ -2006,6 +2006,13 @@
     async function auditCurrentScheme() {
       const btn = document.getElementById('btn-check-readiness');
       const schemeId = btn.dataset.schemeId;
+      // Eligibility is decided by the shared ymcore engine (same profile, same stored answers as
+      // the dashboard): show the requirement-by-requirement breakdown and its questions.
+      if (window.YM && window.YM.details) {
+        const m = bootstrap.Modal.getInstance(document.getElementById('schemeDetailsModal'));
+        if (m) m.hide();
+        return window.YM.details.open(parseInt(schemeId, 10));
+      }
       const section = document.getElementById('readiness-section');
       const details = document.getElementById('readiness-details');
 
@@ -3263,10 +3270,11 @@ void main() {
   <!-- ═══════════════════════════════════════════════════════════
        YojanaMitra — Contextual AI Assistant (Unified Design)
   ════════════════════════════════════════════════════════════════ -->
-  <link rel="stylesheet" href="static/css/contextual-ai-unified.css">
-  <script src="static/js/contextual-ai-unified.js"></script>
+  <link rel="stylesheet" href="css/contextual-ai-unified.css">
+  <script src="js/contextual-ai-unified.js"></script>
   <script src="js/ai_toggle.js?v=3"></script>
   <script src="js/mobile_menu.js?v=2"></script>
+  <script src="js/ym-core.js?v=3"></script>
 </body>
 
 </html>

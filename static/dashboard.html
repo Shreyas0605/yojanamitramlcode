@@ -4043,23 +4043,25 @@
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <span id="rec-last-refreshed" style="font-size:11px;color:var(--muted-2);font-weight:500;"></span>
-          <button id="find-matches-btn" onclick="runPhase2()"
-            style="display:none;align-items:center;gap:7px;padding:6px 14px;border-radius:7px;border:none;background:var(--blue);font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:0 2px 8px rgba(26,86,219,.25);animation:orange-pulse 2s infinite;">
+          <button id="find-matches-btn" onclick="YM.matches.run()"
+            style="display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:7px;border:none;background:var(--blue);font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:0 2px 8px rgba(26,86,219,.25);animation:orange-pulse 2s infinite;">
             <svg id="ai-verify-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 8v6M8 11h6" />
             </svg>
             Find my matches
           </button>
-          <!-- DEV DEBUG ONLY: REMOVE BEFORE PRODUCTION -->
-          <span onclick="window._ym_dev_mock_ai()"
-            style="font-size:9px; color:var(--muted-2); cursor:pointer; opacity:0.3; margin-left:4px;"
-            title="Developer: Skip AI Wait (Mock 3 schemes)">[DEBUG]</span>
           <button id="print-eligible-btn" onclick="printEligiblePool()" title="Print Scheme Names"
             style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;border:1px solid #e2e8f0;background:#fff;color:var(--muted);cursor:pointer;transition:all .15s;">
             <i class="fa-solid fa-print" style="font-size:12px;"></i>
           </button>
-          Find My Matches
+          <button onclick="YM.sheet.print('matches')" title="Print your open questions as an answer sheet"
+            style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;border:1px solid #e2e8f0;background:#fff;color:var(--muted);cursor:pointer;font-size:11.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-solid fa-file-lines" style="font-size:12px;"></i> Answer sheet
+          </button>
+          <button onclick="YM.sheet.upload()" title="Upload a photo of a filled answer sheet"
+            style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;border:1px solid #e2e8f0;background:#fff;color:var(--muted);cursor:pointer;font-size:11.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-solid fa-upload" style="font-size:12px;"></i> Upload sheet
           </button>
           <div class="sec-all" onclick="window.location.href='all_schemes.html'">View All →</div>
         </div>
@@ -4067,7 +4069,7 @@
 
       <!-- Eligibility view toggle — sits between sec-head and scheme grid -->
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">
-        <button class="elig-view-btn active" id="tab-guaranteed" onclick="switchEligTab('guaranteed')">
+        <button class="elig-view-btn active" id="tab-guaranteed" onclick="YM.matches.setTab('eligible')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12" />
@@ -4076,7 +4078,7 @@
           <span id="guaranteed-count-badge"
             style="font-size:10px;font-weight:700;background:rgba(255,255,255,0.25);padding:1px 7px;border-radius:20px;margin-left:2px;"></span>
         </button>
-        <button class="elig-view-btn" id="tab-might" onclick="switchEligTab('might')">
+        <button class="elig-view-btn" id="tab-might" onclick="YM.matches.setTab('possible')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -4087,7 +4089,7 @@
           <span id="might-count-badge"
             style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:2px;background:rgba(26,86,219,0.1);color:var(--blue);"></span>
         </button>
-        <button id="resolve-match-trigger" onclick="runPhase3()"
+        <button id="resolve-match-trigger" onclick="YM.q.open()"
           style="margin-left:auto;display:none;align-items:center;gap:6px;padding:6px 14px;border-radius:7px;border:none;background:#f97316;font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:0 2px 8px rgba(249,115,22,.25);">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round" stroke-linejoin="round">
@@ -4532,6 +4534,11 @@
                   <option>Delhi</option>
                   <option>Jammu &amp; Kashmir</option>
                   <option>Ladakh</option>
+                  <option>Puducherry</option>
+                  <option>Chandigarh</option>
+                  <option>Andaman &amp; Nicobar Islands</option>
+                  <option>Dadra &amp; Nagar Haveli and Daman &amp; Diu</option>
+                  <option>Lakshadweep</option>
                 </select>
               </div>
               <div class="ep-field"><label>District</label><input type="text" id="ep-district"
@@ -4556,7 +4563,14 @@
                   <option>Widowed</option>
                   <option>Divorced</option>
                   <option>Separated</option>
+                  <option>Abandoned / Deserted</option>
                 </select></div>
+              <div class="ep-field"><label>Indian Citizen?</label>
+                <div class="ep-tg" id="ep-citizen-group">
+                  <div class="ep-tg-btn" onclick="epSelTg(this,'ep-citizen-group')">Yes</div>
+                  <div class="ep-tg-btn" onclick="epSelTg(this,'ep-citizen-group')">No</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -4664,6 +4678,7 @@
                   <option>Sikh</option>
                   <option>Buddhist</option>
                   <option>Jain</option>
+                  <option>Parsi</option>
                   <option>Other</option>
                 </select></div>
             </div>
@@ -4710,6 +4725,15 @@
                   placeholder="e.g. 4" min="1" max="20" oninput="epTrackProgress()"
                   onblur="epValidateField('total_family_members')"></div>
             </div>
+            <div class="ep-sub-title">Children</div>
+            <div class="ep-grid c3">
+              <div class="ep-field"><label>Number of children</label>
+                <input type="number" id="ep-num_children" min="0" max="20" placeholder="e.g. 2" oninput="epTrackProgress()"></div>
+              <div class="ep-field"><label>Number of daughters</label>
+                <input type="number" id="ep-num_daughters" min="0" max="20" placeholder="e.g. 1" oninput="epTrackProgress()"></div>
+              <div class="ep-field"><label>Number of sons</label>
+                <input type="number" id="ep-num_sons" min="0" max="20" placeholder="e.g. 1" oninput="epTrackProgress()"></div>
+            </div>
           </div>
         </div>
         <!-- 4 Occupation -->
@@ -4744,6 +4768,10 @@
                   <option>Artisan / Craftsperson</option>
                   <option>Fisherman</option>
                   <option>Weaver</option>
+                  <option>Construction Worker</option>
+                  <option>Street Vendor</option>
+                  <option>Domestic Worker</option>
+                  <option>Driver</option>
                   <option>Other</option>
                 </select></div>
               <div class="ep-field"><label>Employment Status</label><select id="ep-employment_status"
@@ -4995,10 +5023,6 @@
                   <div class="ep-tg-btn" onclick="epSelTg(this,'ep-landless-group')">Yes</div>
                   <div class="ep-tg-btn" onclick="epSelTg(this,'ep-landless-group')">No</div>
                 </div>
-              </div>
-              <div class="ep-field">
-                <label>Number of daughters</label>
-                <input type="number" id="ep-num_daughters" min="0" max="20" placeholder="0" oninput="epTrackProgress()">
               </div>
             </div>
 
@@ -5507,7 +5531,7 @@
           var wbName = document.getElementById('wb-name-display');
           if (wbName) wbName.textContent = name;
           var wbTag = document.getElementById('wb-tag');
-          if (wbTag) wbTag.innerHTML = 'Profile verified &nbsp;·&nbsp; Aadhaar linked &nbsp;·&nbsp; ' + (user.state || 'India');
+          if (wbTag) wbTag.textContent = ((user.profile || {}).state || user.state || 'India');
 
           var score = (user.profileScore != null) ? user.profileScore : null;
           var hints = user.profileScoreHints || [];
@@ -5571,7 +5595,7 @@
             if (pbNameDisp) pbNameDisp.textContent = name;
           }
           var wbTag = document.getElementById('wb-tag');
-          if (wbTag) wbTag.innerHTML = 'Profile verified &nbsp;·&nbsp; Aadhaar linked &nbsp;·&nbsp; ' + (user.state || 'India');
+          if (wbTag) wbTag.textContent = ((user.profile || {}).state || user.state || 'India');
 
           var score = user.profileScore != null ? user.profileScore : null;
           var hints = user.profileScoreHints || [];
@@ -5808,8 +5832,8 @@
           window._ym_userId = user.id || 0;
           window._ym_profileVersion = user.profile_version || user.profileVersion || 0;
 
-          // Load permanently locked verdicts before any matching starts
-          await loadSavedVerdicts();
+          // Matching is handled by the ymcore client (static/js/ym-core.js), which loads the
+          // current classification from /api/v2/matches. The old client-side Phase 1 is retired.
 
           // Also expose for profile display
           var name = user.name || '';
@@ -5824,7 +5848,7 @@
             if (wbName) wbName.textContent = name;
           }
           var wbTag = document.getElementById('wb-tag');
-          if (wbTag) wbTag.innerHTML = 'Profile verified &nbsp;·&nbsp; Aadhaar linked &nbsp;·&nbsp; ' + (user.state || 'India');
+          if (wbTag) wbTag.textContent = ((user.profile || {}).state || user.state || 'India');
           var score = user.profileScore != null ? user.profileScore : null;
           var psnEl = document.getElementById('profileScoreNum');
           if (psnEl && score !== null) psnEl.textContent = score;
@@ -5842,11 +5866,13 @@
           var afName = document.getElementById('af-name');
           if (afName) afName.textContent = name;
           var afIncome = document.getElementById('af-income');
-          if (afIncome) afIncome.textContent = (user.income != null && user.income !== '') ? '₹' + Number(user.income).toLocaleString('en-IN') : 'Not provided';
+          var _p = user.profile || {};
+          var _inc = _p.family_income != null ? _p.family_income : _p.annual_income;
+          if (afIncome) afIncome.textContent = (_inc != null && _inc !== '') ? '₹' + Number(_inc).toLocaleString('en-IN') : 'Not provided';
           var afCaste = document.getElementById('af-caste');
-          if (afCaste) afCaste.textContent = user.caste || 'General';
+          if (afCaste) afCaste.textContent = _p.category || 'Not provided';
 
-          await runPhase1(window._ym_userProfile);
+          if (!window.YM) await runPhase1(window._ym_userProfile);
         } catch (e) {
           console.error('Dashboard boot failed:', e);
         }
@@ -7156,6 +7182,8 @@
       document.getElementById('ep-filled-count').textContent = filled;
     }
     async function epLoadExistingProfile() {
+      // Centralised attribute repository (ymcore) — the database is the source of truth.
+      if (window.YM && window.YM.profile) return window.YM.profile.load();
       try {
         const res = await fetch('/api/user', { credentials: 'include' }); if (!res.ok) return;
         const data = await res.json();
@@ -7329,6 +7357,16 @@
     }
 
     async function epSaveProfile() {
+      // Partial, validated, history-preserving save via /api/v2/profile (only changed fields are sent).
+      if (window.YM && window.YM.profile) {
+        var _ok = true;
+        document.querySelectorAll('#profileModal input, #profileModal select').forEach(function (el) {
+          if (el.closest('.ym-hidden')) return;
+          if (typeof epValidateField === 'function' && !epValidateField(el.id.replace('ep-', ''))) _ok = false;
+        });
+        if (!_ok) { epShowToast('Please fix errors (red fields) before saving', 'error'); return; }
+        return window.YM.profile.save();
+      }
       const btn = document.getElementById('epSaveBtn'); btn.textContent = 'Saving...'; btn.disabled = true;
 
       // VALIDATION SWEEP
@@ -8017,9 +8055,9 @@
     }, 3000);
 
     window.switchModalTab = switchModalTab;
-    window.showSchemeDetails = showSchemeDetails;
-    window.applyForScheme = applyForScheme;
-    window.auditCurrentScheme = auditCurrentScheme;
+    if (typeof showSchemeDetails === 'function') window.showSchemeDetails = showSchemeDetails;  // ymcore provides it otherwise
+    if (typeof applyForScheme === 'function') window.applyForScheme = applyForScheme;
+    if (typeof auditCurrentScheme === 'function') window.auditCurrentScheme = auditCurrentScheme;
   </script>
   <script>
     // ═══════════════════════════════════════════════════════════════════════
@@ -9344,8 +9382,8 @@ void main() {
     <!-- ═══════════════════════════════════════════════════════════
          YojanaMitra — Contextual AI Assistant (Unified Design)
     ════════════════════════════════════════════════════════════════ -->
-    <link rel="stylesheet" href="static/css/contextual-ai-unified.css">
-    <script src="static/js/contextual-ai-unified.js"></script>
+    <link rel="stylesheet" href="css/contextual-ai-unified.css">
+    <script src="js/contextual-ai-unified.js"></script>
     <!-- SCROLL THEME MANAGER -->
     <script>
       (function () {
@@ -9402,6 +9440,7 @@ void main() {
       })();
     </script>
     <script src="js/ai_toggle.js?v=3"></script>
+    <script src="js/ym-core.js?v=3"></script>
     <script src="js/mobile_menu.js?v=2"></script>
 </body>
 

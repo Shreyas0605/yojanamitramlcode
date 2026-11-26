@@ -1,0 +1,947 @@
+/*
+ * YojanaMitra eligibility core — dashboard client (vanilla JS, no build step).
+ *
+ *  YM.profile   Edit Profile: loads/saves via /api/v2/profile with dirty tracking,
+ *               conditional fields (children, ration card type, land size, course, ...)
+ *  YM.matches   Find My Matches: three-way classification, background-analysis polling
+ *  YM.q         Unified questionnaire: one question at a time, live re-evaluation
+ *  YM.details   Scheme details: requirement-by-requirement breakdown with evidence
+ *  YM.audit     Instant Strict Audit in the chat panel (same engine, same stored answers)
+ *
+ * The database is the single source of truth: nothing here keeps eligibility state that
+ * the server does not also hold.
+ */
+(function () {
+  'use strict';
+  if (window.YM && window.YM.__loaded) return;
+
+  // ------------------------------------------------------------------ utils
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  async function api(method, url, body) {
+    var opts = { method: method, credentials: 'include', headers: {} };
+    if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    var res = await fetch(url, opts);
+    var data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) {
+      var err = new Error((data && (data.message || data.error)) || ('HTTP ' + res.status));
+      err.status = res.status; err.data = data; throw err;
+    }
+    return data;
+  }
+  function $(id) { return document.getElementById(id); }
+  function toast(msg, type) {
+    if (typeof window.epShowToast === 'function' && $('ep-toast')) { window.epShowToast(msg, type); return; }
+    var t = document.createElement('div');
+    t.className = 'ym-toast ' + (type || '');
+    t.textContent = msg; document.body.appendChild(t);
+    setTimeout(function () { t.classList.add('show'); }, 10);
+    setTimeout(function () { t.remove(); }, 3600);
+  }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  var CSS = '' +
+    '.ym-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}' +
+    '.ym-chip.eligible{background:#dcfce7;color:#166534}.ym-chip.possible{background:#fef3c7;color:#92400e}.ym-chip.ineligible{background:#f1f5f9;color:#475569}' +
+    '.ym-card{background:#fff;border:.5px solid #e2e8f0;border-radius:12px;display:flex;flex-direction:column;height:100%;transition:transform .15s,box-shadow .15s}' +
+    '.ym-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,86,219,.08)}' +
+    '.ym-card-body{padding:16px 16px 12px;flex:1;display:flex;flex-direction:column;gap:9px}' +
+    '.ym-card h4{font-size:14px;font-weight:700;color:#0f172a;line-height:1.4;margin:0}' +
+    '.ym-card p{font-size:12px;color:#64748b;line-height:1.55;margin:0}' +
+    '.ym-why{font-size:11.5px;color:#475569;background:#f8fafc;border-radius:8px;padding:8px 10px;line-height:1.45}' +
+    '.ym-card-foot{padding:12px 16px;border-top:.5px solid #e2e8f0}' +
+    '.ym-btn{font-family:inherit;font-size:12.5px;font-weight:600;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;transition:background .13s,color .13s}' +
+    '.ym-btn.primary{background:#1a56db;color:#fff}.ym-btn.primary:hover{background:#1446b8}' +
+    '.ym-btn.soft{background:#eff4ff;color:#1a56db}.ym-btn.soft:hover{background:#1a56db;color:#fff}' +
+    '.ym-btn.ghost{background:transparent;color:#64748b;border:1px solid #e2e8f0}.ym-btn.ghost:hover{background:#f8fafc}' +
+    '.ym-btn:disabled{opacity:.55;cursor:default}' +
+    '.ym-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '.ym-modal{background:#fff;border-radius:16px;width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}' +
+    '.ym-modal-head{padding:18px 22px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}' +
+    '.ym-modal-head h3{margin:0;font-size:17px;font-weight:800}.ym-modal-head small{color:#cbd5e1;font-size:12px}' +
+    '.ym-x{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px;flex-shrink:0}' +
+    '.ym-modal-body{padding:20px 22px;overflow:auto}' +
+    '.ym-modal-foot{padding:14px 22px;border-top:1px solid #e2e8f0;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}' +
+    '.ym-q-text{font-size:17px;font-weight:700;color:#0f172a;line-height:1.4;margin:6px 0 12px}' +
+    '.ym-q-note{font-size:12.5px;background:#fff7ed;color:#9a3412;border-radius:8px;padding:8px 10px;margin-bottom:10px}' +
+    '.ym-q-why{font-size:12px;color:#64748b;margin-top:14px;line-height:1.5}' +
+    '.ym-opts{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.ym-opt{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;color:#334155;cursor:pointer;font-family:inherit}' +
+    '.ym-opt:hover{border-color:#1a56db;color:#1a56db}.ym-opt.sel{background:#1a56db;border-color:#1a56db;color:#fff}' +
+    '.ym-input{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit}' +
+    '.ym-progress{height:4px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-bottom:12px}.ym-progress>div{height:100%;background:#1a56db;transition:width .3s}' +
+    '.ym-delta{font-size:12px;font-weight:600;color:#166534;background:#f0fdf4;border-radius:8px;padding:7px 10px;margin-bottom:10px}' +
+    '.ym-req{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:13px;color:#334155}' +
+    '.ym-req .ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}' +
+    '.ym-req .ic.met{background:#dcfce7;color:#166534}.ym-req .ic.not_met{background:#fee2e2;color:#991b1b}.ym-req .ic.unknown{background:#fef3c7;color:#92400e}.ym-req .ic.na{background:#f1f5f9;color:#94a3b8}' +
+    '.ym-req .fact{font-size:11.5px;color:#64748b;margin-top:3px}.ym-req details{font-size:11.5px;color:#64748b;margin-top:3px}' +
+    '.ym-sec{font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}' +
+    '.ym-spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#1a56db;border-radius:50%;animation:ymspin 1s linear infinite;margin:0 auto 14px}' +
+    '@keyframes ymspin{to{transform:rotate(360deg)}}' +
+    '.ym-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:all .25s;z-index:10100}' +
+    '.ym-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.ym-toast.error{background:#b91c1c}.ym-toast.success{background:#166534}' +
+    '.ym-hidden{display:none!important}' +
+    '.ym-banner{display:flex;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:14px}';
+  var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+
+  // ------------------------------------------------------------------ attribute catalogue
+  var CATALOG = null;
+  async function catalog() {
+    if (CATALOG) return CATALOG;
+    var d = await api('GET', '/api/v2/attributes');
+    CATALOG = {};
+    (d.attributes || []).forEach(function (a) { CATALOG[a.id] = a; });
+    return CATALOG;
+  }
+  function optLabel(attr, value) {
+    var a = CATALOG && CATALOG[attr];
+    if (!a || !a.options) return value;
+    var o = a.options.find(function (x) { return x.value === value; });
+    return o ? o.label : value;
+  }
+
+  // ================================================================== PROFILE
+  var PF = [
+    ['ep-dob', 'date_of_birth', 'date'], ['ep-gender-group', 'gender', 'tg'], ['ep-state', 'state', 'select'],
+    ['ep-district', 'district', 'text'], ['ep-block_taluk', 'block_taluk', 'text'],
+    ['ep-residence-group', 'residence_area', 'tg'], ['ep-marital_status', 'marital_status', 'select'],
+    ['ep-citizen-group', 'is_citizen', 'tg'],
+    ['ep-income', 'annual_income', 'number'], ['ep-annual_family_income', 'annual_family_income', 'number'],
+    ['ep-income-slab-group', 'income_slab', 'tg'], ['ep-ration-avail-group', 'has_ration_card', 'tg'],
+    ['ep-ration_card_type', 'ration_card_type', 'select'], ['ep-bank-group', 'has_bank_account', 'tg'],
+    ['ep-aadhaar-group', 'has_aadhaar', 'tg'], ['ep-income-cert-group', 'has_income_certificate', 'tg'],
+    ['ep-caste', 'social_category', 'select'], ['ep-religion', 'religion', 'select'],
+    ['ep-widow-group', 'is_single_woman', 'tg'], ['ep-tribal-group', 'is_tribal', 'tg'],
+    ['ep-domicile-group', 'has_domicile_certificate', 'tg'], ['ep-orphan-group', 'is_orphan', 'tg'],
+    ['ep-minority-group', 'is_minority', 'tg'], ['ep-family_type', 'family_type', 'select'],
+    ['ep-total_family_members', 'total_family_members', 'number'],
+    ['ep-num_children', 'num_children', 'number'], ['ep-num_sons', 'num_sons', 'number'],
+    ['ep-num_daughters', 'num_daughters', 'number'],
+    ['ep-occupation', 'occupation', 'select'], ['ep-employment_status', 'employment_status', 'select'],
+    ['ep-govt-emp-group', 'govt_employee_in_family', 'tg'], ['ep-farmer-group', 'is_farmer', 'tg'],
+    ['ep-own-land-group', 'owns_agricultural_land', 'tg'], ['ep-land_size_acres', 'land_size_acres', 'number'],
+    ['ep-father_occupation', 'father_occupation', 'select'], ['ep-mother_occupation', 'mother_occupation', 'select'],
+    ['ep-highest_education_level', 'education_level', 'select'], ['ep-education_status', 'education_status', 'select'],
+    ['ep-current_course', 'current_course', 'text'], ['ep-institution_type', 'institution_type', 'select'],
+    ['ep-disability-group', 'is_disabled', 'tg'], ['ep-disability_type', 'disability_type', 'select'],
+    ['ep-disability_percentage', 'disability_percentage', 'range'],
+    ['ep-docs-group', 'documents_available', 'multi'],
+    ['ep-pucca-house-group', 'has_pucca_house', 'tg'], ['ep-house_type', 'house_type', 'select'],
+    ['ep-bocw-group', 'is_bocw_registered', 'tg'], ['ep-pensioner-group', 'is_pensioner', 'tg'],
+    ['ep-dropout-group', 'is_school_dropout', 'tg'], ['ep-firstgen-group', 'is_first_gen_student', 'tg'],
+    ['ep-landless-group', 'is_landless', 'tg'], ['ep-achievement-group', 'achievement_certificates', 'cert']
+  ];
+  function tgVal(gid) { var s = document.querySelector('#' + gid + ' .ep-tg-btn.sel'); return s ? s.textContent.trim() : null; }
+  function selVal(id) { var el = $(id); return el && el.value ? el.value : null; }
+  // Profile-form dependency rules: hidden => the dependent answer is cleared on save.
+  var RULES = [
+    { hide: ['ep-num_children', 'ep-num_sons', 'ep-num_daughters'], when: function () { return selVal('ep-marital_status') === 'Single'; } },
+    { hide: ['ep-ration_card_type'], when: function () { return tgVal('ep-ration-avail-group') === 'No'; } },
+    { hide: ['ep-land_size_acres'], when: function () { return tgVal('ep-own-land-group') === 'No'; } },
+    { hide: ['ep-current_course', 'ep-institution_type'], when: function () { var v = selVal('ep-education_status'); return !!v && v !== 'Currently Studying'; } },
+    { hide: ['ep-widow-group'], when: function () { var g = tgVal('ep-gender-group'); return !!g && g !== 'Female'; } },
+    { hide: ['ep-disability-details'], when: function () { return tgVal('ep-disability-group') !== 'Yes'; } }
+  ];
+  function container(id) {
+    var el = $(id); if (!el) return null;
+    if (id === 'ep-disability-details') return el;
+    return el.closest('.ep-field') || el;
+  }
+  function hiddenIds() {
+    var out = {};
+    RULES.forEach(function (r) {
+      var h = false; try { h = r.when(); } catch (e) { h = false; }
+      r.hide.forEach(function (id) { if (h) out[id] = true; });
+    });
+    if (out['ep-disability-details']) { out['ep-disability_type'] = true; out['ep-disability_percentage'] = true; }
+    return out;
+  }
+  function applyRules() {
+    var hid = hiddenIds();
+    RULES.forEach(function (r) {
+      r.hide.forEach(function (id) {
+        var c = container(id); if (!c) return;
+        if (id === 'ep-disability-details') { c.style.display = hid[id] ? 'none' : 'block'; return; }
+        c.classList.toggle('ym-hidden', !!hid[id]);
+      });
+    });
+  }
+  function isoToMDY(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[2] + '/' + m[3] + '/' + m[1] : ''; }
+  function mdyToIso(s) {
+    if (!s) return null;
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim());
+    if (m) return m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s.trim())) return s.trim();
+    return s.trim();
+  }
+  function readField(f) {
+    var id = f[0], kind = f[2], el = $(id);
+    if (!el) return undefined;
+    if (kind === 'tg') return tgVal(id);
+    if (kind === 'multi') return Array.from(el.querySelectorAll('.ep-tg-btn.sel')).map(function (b) { return b.textContent.trim(); });
+    if (kind === 'cert') return Array.from(el.querySelectorAll('.ep-tg-btn.sel')).map(function (b) { return b.getAttribute('data-cert'); });
+    if (kind === 'date') return mdyToIso(el.value);
+    if (kind === 'range') return el.value === '' ? null : Number(el.value);
+    var v = (el.value || '').trim();
+    if (!v) return null;
+    if (kind === 'number') return v;
+    return v;
+  }
+  function writeField(f, fact) {
+    var id = f[0], attr = f[1], kind = f[2], el = $(id);
+    if (!el) return;
+    var v = fact ? fact.value : null;
+    if (kind === 'tg') {
+      var label = v == null ? null : (typeof v === 'boolean' ? (v ? 'Yes' : 'No') : optLabel(attr, v));
+      el.querySelectorAll('.ep-tg-btn').forEach(function (b) { b.classList.toggle('sel', label != null && b.textContent.trim() === label); });
+    } else if (kind === 'multi' || kind === 'cert') {
+      var vals = Array.isArray(v) ? v : [];
+      var labels = vals.map(function (x) { return optLabel(attr, x); });
+      el.querySelectorAll('.ep-tg-btn').forEach(function (b) {
+        var key = kind === 'cert' ? b.getAttribute('data-cert') : b.textContent.trim();
+        b.classList.toggle('sel', kind === 'cert' ? vals.indexOf(key) >= 0 : labels.indexOf(key) >= 0);
+      });
+    } else if (kind === 'select') {
+      var lab = v == null ? '' : optLabel(attr, v);
+      var found = '';
+      Array.from(el.options).forEach(function (o) {
+        if (v != null && (o.text.trim() === lab || o.value === v || o.value === String(v).replace(/_/g, '-'))) found = o.value || o.text;
+      });
+      el.value = found;
+    } else if (kind === 'date') {
+      el.value = v ? isoToMDY(v) : '';
+    } else if (kind === 'range') {
+      el.value = v != null ? v : (el.defaultValue || 40);
+      var dv = $('ep-dis-val'); if (dv) dv.textContent = el.value + '%';
+    } else {
+      el.value = v != null ? v : '';
+    }
+  }
+  function sameVal(a, b) {
+    var na = (a === '' || a === undefined || (Array.isArray(a) && !a.length)) ? null : a;
+    var nb = (b === '' || b === undefined || (Array.isArray(b) && !b.length)) ? null : b;
+    return JSON.stringify(na) === JSON.stringify(nb);
+  }
+
+  var Profile = {
+    data: null, initial: {},
+    load: async function () {
+      try {
+        await catalog();
+        var d = await api('GET', '/api/v2/profile');
+        Profile.data = d;
+        var attrs = d.attributes || {};
+        if ($('ep-name')) $('ep-name').value = (d.account && d.account.name) || '';
+        if ($('ep-mobile')) $('ep-mobile').value = (d.account && d.account.mobile) || '';
+        PF.forEach(function (f) {
+          var fact = attrs[f[1]];
+          writeField(f, fact && fact.kind === 'explicit' ? fact : null);
+        });
+        var age = attrs.age; if ($('ep-age')) $('ep-age').value = age && age.value != null ? age.value : '';
+        applyRules();
+        Profile.initial = {};
+        PF.forEach(function (f) { Profile.initial[f[1]] = readField(f); });
+        Profile.initial.__name = $('ep-name') ? $('ep-name').value.trim() : '';
+        Profile.initial.__mobile = $('ep-mobile') ? $('ep-mobile').value.trim() : '';
+        if (typeof window.epTrackProgress === 'function') window.epTrackProgress();
+        Profile.loaded = true;
+      } catch (e) {
+        Profile.loaded = false;
+        console.error('[YM] profile load failed', e);
+        toast('Could not load your saved profile. Please refresh before editing.', 'error');
+      }
+    },
+    save: async function () {
+      var btn = $('epSaveBtn');
+      if (!Profile.loaded) { toast('Your profile has not loaded yet — please refresh the page.', 'error'); return; }
+      var name = $('ep-name') ? $('ep-name').value.trim() : '';
+      if (!name) { toast('Please enter your name', 'error'); return; }
+      var hid = hiddenIds();
+      // Only fields the user actually changed are sent (no silent "re-confirmation" of untouched,
+      // possibly outdated answers — those get an explicit confirm question instead).
+      var changes = {};
+      PF.forEach(function (f) {
+        if ($(f[0]) == null) return;
+        var cur = hid[f[0]] ? null : readField(f);
+        if (cur === undefined) return;
+        var ini = Profile.initial[f[1]];
+        if (!sameVal(cur, ini)) changes[f[1]] = (cur === '' || (Array.isArray(cur) && !cur.length && ini == null)) ? null : cur;
+      });
+      var body = { attributes: changes, account: {} };
+      if (name !== Profile.initial.__name) body.account.name = name;
+      var mob = $('ep-mobile') ? $('ep-mobile').value.trim() : '';
+      if (mob !== Profile.initial.__mobile) body.account.mobile = mob;
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Saving...'; }
+      try {
+        var res = await api('PUT', '/api/v2/profile', body);
+        var r = res.result || {};
+        var msg = 'Profile saved';
+        if (r.invalidated && r.invalidated.length) msg += ' · ' + plural(r.invalidated.length, 'dependent answer') + ' cleared';
+        toast(msg, 'success');
+        Profile.data = res.profile;
+        setTimeout(function () {
+          if (typeof window.closeEditProfileModal === 'function') window.closeEditProfileModal();
+          Matches.refresh(true);
+        }, 700);
+      } catch (e) {
+        var errs = e.data && e.data.errors;
+        if (errs) {
+          var first = Object.keys(errs)[0];
+          toast(errs[first], 'error');
+          var f = PF.find(function (x) { return x[1] === first; });
+          if (f && $(f[0])) { $(f[0]).classList.add('ep-invalid'); $(f[0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        } else toast(e.message || 'Save failed', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label || 'Save Profile'; }
+      }
+    }
+  };
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#profileModal')) setTimeout(applyRules, 0); }, true);
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#profileModal')) applyRules(); }, true);
+
+  // ================================================================== MATCHES
+  var Matches = {
+    data: null, tab: 'eligible', pollTimer: null, lastDone: null, busy: false, skipped: {},
+    boot: async function () {
+      var btn = $('find-matches-btn'); if (btn) btn.style.display = 'flex';
+      Matches.ensureTabs();
+      await Matches.refresh(false);
+    },
+    ensureTabs: function () {
+      if (!$('tab-ineligible') && $('tab-might')) {
+        var b = document.createElement('button');
+        b.className = 'elig-view-btn'; b.id = 'tab-ineligible';
+        b.innerHTML = 'Not Eligible <span id="ineligible-count-badge" style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:2px;background:rgba(100,116,139,.12);color:#475569;"></span>';
+        b.onclick = function () { Matches.setTab('ineligible'); };
+        $('tab-might').insertAdjacentElement('afterend', b);
+      }
+      var g = $('tab-guaranteed'); if (g) g.onclick = function () { Matches.setTab('eligible'); };
+      var m = $('tab-might'); if (m) m.onclick = function () { Matches.setTab('possible'); };
+      var r = $('resolve-match-trigger'); if (r) { r.onclick = function () { Q.open(); }; r.innerHTML = r.innerHTML.replace('Resolve &amp; Match', 'Answer questions'); }
+      var f = $('find-matches-btn'); if (f) f.onclick = function () { Matches.run(); };
+    },
+    refresh: async function (silent) {
+      try {
+        var d = await api('GET', '/api/v2/matches' + Matches.excludeQS());
+        Matches.render(d);
+        Matches.maybePoll(d);
+        return d;
+      } catch (e) {
+        if (e.status === 401) return null;
+        if (!silent) toast('Could not load your matches: ' + e.message, 'error');
+        return null;
+      }
+    },
+    excludeQS: function () { var k = Object.keys(Matches.skipped); return k.length ? '?exclude=' + encodeURIComponent(k.join(',')) : ''; },
+    run: async function () {
+      if (Matches.busy) return;
+      Matches.busy = true;
+      var ov = overlay('<div style="text-align:center;padding:30px 10px"><div class="ym-spin"></div>' +
+        '<div style="font-weight:800;font-size:16px;color:#0f172a;margin-bottom:6px">Finding your matches…</div>' +
+        '<div style="font-size:13px;color:#64748b;line-height:1.5">Checking every scheme against your latest profile and reading the full guidelines of the most relevant schemes. This can take up to a minute.</div></div>', { noClose: true });
+      try {
+        var d = await api('POST', '/api/v2/matches', { exclude: Object.keys(Matches.skipped) });
+        ov.close();
+        Matches.render(d);
+        Matches.maybePoll(d);
+        var n = (d.questionnaire && d.questionnaire.questions || []).length;
+        if (n) {
+          toast(plural(n, 'quick question') + ' can confirm more schemes for you', 'success');
+          Q.open(d);
+        } else toast('Matches updated', 'success');
+      } catch (e) {
+        ov.close();
+        toast(e.status === 409 ? 'Already updating your matches…' : ('Matching failed: ' + e.message), 'error');
+      } finally { Matches.busy = false; }
+    },
+    maybePoll: function (d) {
+      var s = d && d.summary || {};
+      if (Matches.pollTimer) { clearTimeout(Matches.pollTimer); Matches.pollTimer = null; }
+      if (!s.analysis_in_progress) return;
+      Matches.pollTimer = setTimeout(async function () {
+        try {
+          var p = await api('GET', '/api/v2/matches/progress');
+          var busy = (p.queued || 0) + (p.running || 0);
+          if (Matches.lastDone !== null && p.done !== Matches.lastDone) await Matches.refresh(true);
+          else if (!busy) { await Matches.refresh(true); return; }
+          Matches.lastDone = p.done;
+          Matches.maybePoll(Matches.data);
+        } catch (e) { /* stop polling quietly */ }
+      }, 8000);
+    },
+    render: function (d) {
+      if (!d) return;
+      Matches.data = d;
+      window._ym_matches = d;
+      var s = d.summary || {};
+      var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+      set('guaranteed-count-badge', s.eligible || 0);
+      set('might-count-badge', s.possible || 0);
+      set('ineligible-count-badge', s.ineligible || 0);
+      var cb = $('rec-count-badge'); if (cb) { cb.style.display = 'inline-block'; cb.textContent = (s.eligible || 0) + ' confirmed'; }
+      var lr = $('rec-last-refreshed');
+      if (lr) lr.textContent = 'Updated ' + new Date(d.generated_at || Date.now()).toLocaleTimeString() +
+        (s.analysis_in_progress ? ' · ' + s.analysis_in_progress + ' being analysed' : '');
+      var rt = $('resolve-match-trigger');
+      var nq = (d.questionnaire && d.questionnaire.questions || []).length;
+      if (rt) { rt.style.display = nq ? 'flex' : 'none'; }
+      Matches.setTab(Matches.tab, true);
+      Matches.renderStats();
+      Matches.renderBanner(s);
+    },
+    renderBanner: function (s) {
+      var grid = $('eligibleGrid'); if (!grid) return;
+      var b = $('ym-profile-banner');
+      var sparse = (s.profile_facts || 0) < 6;
+      var conflicts = s.conflicts || 0;
+      if (!sparse && !conflicts) { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement('div'); b.id = 'ym-profile-banner'; b.className = 'ym-banner'; grid.parentNode.insertBefore(b, grid); }
+      b.innerHTML = sparse ?
+        '<span>Your profile has only a few details, so most schemes can\'t be decided yet. Completing it lets us confirm your matches.</span><button class="ym-btn primary" style="margin-left:auto" onclick="openEditProfileModal()">Complete profile</button>' :
+        '<span>Some answers in your profile contradict each other, so the affected schemes are on hold.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Fix now</button>';
+    },
+    renderStats: function () {
+      var s = (Matches.data && Matches.data.summary) || {};
+      var el = $('ps-score-count'); if (el && s.eligible != null) { /* profile score widget keeps its own value */ }
+      var note = $('might-note');
+      if (note) {
+        var p = note.querySelector('p');
+        if (p) p.textContent = 'These schemes match everything we know about you so far. A few unanswered details — or guidelines we are still reading — decide the final result. Answer the questions to confirm them.';
+        var h = note.querySelector('h4'); if (h) h.textContent = 'A few details decide these';
+      }
+    },
+    setTab: function (tab, keep) {
+      Matches.tab = tab;
+      var map = { eligible: 'tab-guaranteed', possible: 'tab-might', ineligible: 'tab-ineligible' };
+      Object.keys(map).forEach(function (k) { var b = $(map[k]); if (b) b.classList.toggle('active', k === tab); });
+      var note = $('might-note'); if (note) { note.classList.toggle('visible', tab === 'possible'); note.style.display = tab === 'possible' ? 'flex' : 'none'; }
+      Matches.renderGrid();
+    },
+    renderGrid: function () {
+      var grid = $('eligibleGrid'); if (!grid) return;
+      var d = Matches.data; grid.innerHTML = '';
+      if (!d) { grid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:#64748b">Loading your matches…</div>'; return; }
+      var list = d[Matches.tab] || [];
+      if (!list.length) {
+        var msg = { eligible: 'No scheme is fully confirmed yet.', possible: 'Nothing pending — every scheme has a definite answer.', ineligible: 'No schemes ruled out.' }[Matches.tab];
+        var hint = Matches.tab === 'eligible' && (d.summary.possible || 0) ?
+          '<p style="margin-top:8px">You have ' + d.summary.possible + ' possible matches. <a href="#" onclick="YM.matches.setTab(\'possible\');return false;">See them</a> or click <b>Find my matches</b> to analyse them.</p>' : '';
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:46px 20px;text-align:center;border:1.5px dashed #e2e8f0;border-radius:16px;background:rgba(255,255,255,.7)"><h4 style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px">' + msg + '</h4>' +
+          '<p style="font-size:13.5px;color:#64748b;max-width:460px;margin:0 auto">Keep your profile complete — every answer is saved and re-used for all schemes.</p>' + hint + '</div>';
+        return;
+      }
+      var frag = document.createDocumentFragment();
+      list.slice(0, 120).forEach(function (r) { frag.appendChild(card(r)); });
+      grid.appendChild(frag);
+      if (list.length > 120) {
+        var more = document.createElement('div');
+        more.style.cssText = 'grid-column:1/-1;text-align:center;font-size:12.5px;color:#64748b;padding:10px';
+        more.textContent = 'Showing 120 of ' + list.length + ' schemes.';
+        grid.appendChild(more);
+      }
+    }
+  };
+  function card(r) {
+    var w = document.createElement('div'); w.className = 'ym-card';
+    var chip = { eligible: '✓ Fully eligible', possible: '? Possibly eligible', ineligible: '✕ Not eligible' }[r.status];
+    var why = '';
+    if (r.status === 'possible') {
+      if (r.reason_code === 'full_review_pending' || r.reason_code === 'review_incomplete') why = 'We are still verifying this scheme\'s full guidelines.';
+      else why = 'Needs: ' + r.unresolved.slice(0, 2).map(function (u) { return esc(u.description); }).join('; ') + (r.unresolved.length > 2 ? ' (+' + (r.unresolved.length - 2) + ' more)' : '');
+    } else if (r.status === 'ineligible' && r.blocking.length) {
+      var b = r.blocking[0];
+      why = (b.acquirable ? 'You can become eligible: ' : 'Reason: ') + esc(b.description);
+    } else if (r.status === 'eligible') {
+      why = 'You meet every eligibility condition in the scheme guidelines.';
+    }
+    w.innerHTML = '<div class="ym-card-body">' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="ym-chip ' + r.status + '">' + chip + '</span>' +
+      (r.category ? '<span style="font-size:11px;font-weight:500;color:#1a56db;background:#e8f0fd;padding:3px 10px;border-radius:20px">' + esc(r.category) + '</span>' : '') + '</div>' +
+      '<h4>' + esc(r.name) + '</h4>' +
+      '<p>' + esc((r.summary || r.description || '').slice(0, 150)) + '</p>' +
+      (why ? '<div class="ym-why">' + why + '</div>' : '') + '</div>' +
+      '<div class="ym-card-foot"><button class="ym-btn soft" style="width:100%">View details</button></div>';
+    w.querySelector('button').onclick = function () { Details.open(r.id); };
+    return w;
+  }
+
+  // ================================================================== OVERLAY helper
+  function overlay(html, opts) {
+    opts = opts || {};
+    var o = document.createElement('div'); o.className = 'ym-overlay';
+    o.innerHTML = '<div class="ym-modal" role="dialog" aria-modal="true">' + html + '</div>';
+    if (!opts.noClose) o.addEventListener('click', function (e) { if (e.target === o) o.close(); });
+    o.close = function () { o.remove(); if (opts.onClose) opts.onClose(); };
+    document.body.appendChild(o);
+    return o;
+  }
+
+  // ================================================================== QUESTIONNAIRE
+  var Q = {
+    ov: null, queue: [], answered: 0, mode: 'matches', schemeId: null, lastSummary: null, pending: null,
+    open: function (matchesPayload, opts) {
+      opts = opts || {};
+      Q.mode = opts.mode || 'matches';
+      Q.schemeId = opts.schemeId || null;
+      Q.onDone = opts.onDone || null;
+      var src = matchesPayload || Matches.data;
+      Q.queue = Q.filter((src && src.questionnaire && src.questionnaire.questions) || []);
+      Q.answered = 0;
+      Q.lastSummary = src && src.summary ? Object.assign({}, src.summary) : null;
+      if (Q.ov) Q.ov.close();
+      Q.ov = overlay('<div class="ym-modal-head"><div><h3>' + (Q.mode === 'scheme' ? 'Check this scheme' : 'A few quick questions') + '</h3>' +
+        '<small>Only what we can\'t work out from your profile. Every answer is saved for all schemes.</small></div>' +
+        '<button class="ym-x" aria-label="Close">✕</button></div><div class="ym-modal-body" id="ym-q-body"></div>' +
+        '<div class="ym-modal-foot" id="ym-q-foot"></div>', { onClose: function () { Q.ov = null; } });
+      Q.ov.querySelector('.ym-x').onclick = function () { Q.finish(true); };
+      Q.show();
+    },
+    filter: function (qs) {
+      return qs.filter(function (q) {
+        if (Matches.skipped[q.attribute]) return false;
+        if (q.show_if && Matches.skipped[q.show_if.attribute]) return false;
+        return true;
+      });
+    },
+    show: function (delta) {
+      var body = $('ym-q-body'), foot = $('ym-q-foot');
+      if (!body) return;
+      var q = Q.queue[0];
+      if (!q) { Q.finish(false); return; }
+      var total = Q.answered + Q.queue.length;
+      var pct = Math.round(100 * Q.answered / Math.max(1, total));
+      var why = q.scheme_count ? 'This decides ' + plural(q.scheme_count, 'scheme') + (q.schemes && q.schemes.length ? ': ' + q.schemes.slice(0, 3).map(function (s) { return esc(s.name); }).join(', ') + (q.scheme_count > 3 ? '…' : '') : '') : '';
+      body.innerHTML = '<div class="ym-progress"><div style="width:' + pct + '%"></div></div>' +
+        (delta ? '<div class="ym-delta">' + delta + '</div>' : '') +
+        '<div style="font-size:11.5px;color:#94a3b8;font-weight:700">QUESTION ' + (Q.answered + 1) + (q.kind === 'confirm' ? ' · PLEASE CONFIRM' : q.kind === 'clarify' ? ' · NEEDS CLARIFICATION' : '') + '</div>' +
+        (q.note ? '<div class="ym-q-note">' + esc(q.note) + '</div>' : '') +
+        '<div class="ym-q-text">' + esc(q.text) + '</div><div id="ym-q-input"></div>' +
+        (q.help ? '<div class="ym-q-why">' + esc(q.help) + '</div>' : '') +
+        (why ? '<div class="ym-q-why">' + why + '</div>' : '');
+      foot.innerHTML = '';
+      var skip = document.createElement('button'); skip.className = 'ym-btn ghost'; skip.textContent = 'I don\'t know / skip';
+      skip.onclick = function () { Matches.skipped[q.attribute] = true; Q.queue.shift(); Q.queue = Q.filter(Q.queue); Q.show(); };
+      foot.appendChild(skip);
+      renderInput($('ym-q-input'), q, foot, function (value) { Q.submit(q, value); });
+    },
+    submit: async function (q, value) {
+      var body = $('ym-q-body');
+      if (body) body.style.opacity = '.55';
+      try {
+        var payload = { answers: [{ attribute: q.attribute, value: value, question: q.text }],
+          exclude: Object.keys(Matches.skipped), rerun: Q.mode === 'matches' ? 'fast' : false,
+          context: Q.mode === 'scheme' ? { scheme_id: Q.schemeId } : {} };
+        var res = await api('POST', '/api/v2/answers', payload);
+        Q.answered++;
+        var delta = '';
+        if (Q.mode === 'scheme' && res.scheme) {
+          Q.queue = Q.filter(res.scheme.questionnaire.questions || []);
+          if (Q.onDone) Q.onDone(res.scheme, true);
+          if (res.scheme.status !== 'possible') Q.queue = [];
+        } else if (res.matches) {
+          var before = Q.lastSummary || {}, after = res.matches.summary || {};
+          var gained = (after.eligible || 0) - (before.eligible || 0), ruled = (after.ineligible || 0) - (before.ineligible || 0);
+          var parts = [];
+          if (gained > 0) parts.push('🎉 ' + plural(gained, 'scheme') + ' now fully eligible');
+          if (ruled > 0) parts.push(plural(ruled, 'scheme') + ' ruled out');
+          delta = parts.join(' · ');
+          Q.lastSummary = Object.assign({}, after);
+          Matches.render(res.matches);
+          Q.queue = Q.filter(res.matches.questionnaire.questions || []);
+        } else {
+          Q.queue.shift();
+        }
+        if (body) body.style.opacity = '1';
+        Q.show(delta);
+      } catch (e) {
+        if (body) body.style.opacity = '1';
+        var errs = e.data && e.data.errors;
+        toast(errs ? errs[Object.keys(errs)[0]] : ('Could not save: ' + e.message), 'error');
+      }
+    },
+    finish: async function (closedEarly) {
+      var body = $('ym-q-body'), foot = $('ym-q-foot');
+      if (Q.mode === 'scheme') { if (Q.ov) Q.ov.close(); return; }
+      if (!Q.answered) { if (Q.ov) Q.ov.close(); return; }
+      if (body) body.innerHTML = '<div style="text-align:center;padding:26px 6px"><div class="ym-spin"></div><div style="font-weight:700;color:#0f172a">Updating your matches with your new answers…</div><div style="font-size:12.5px;color:#64748b;margin-top:6px">Re-checking every affected scheme.</div></div>';
+      if (foot) foot.innerHTML = '';
+      try {
+        var d = await api('POST', '/api/v2/matches', { exclude: Object.keys(Matches.skipped) });
+        Matches.render(d); Matches.maybePoll(d);
+        var more = Q.filter(d.questionnaire && d.questionnaire.questions || []);
+        var s = d.summary || {};
+        if (!Q.ov) return;
+        if (more.length && !closedEarly) {
+          Q.queue = more; Q.answered = Q.answered;
+          Q.show('Your answers unlocked ' + plural(more.length, 'more question') + '.');
+          return;
+        }
+        body.innerHTML = '<div style="text-align:center;padding:20px 6px"><div style="font-size:34px">✅</div>' +
+          '<div style="font-weight:800;font-size:17px;color:#0f172a;margin:6px 0">Thank you — your answers are saved</div>' +
+          '<div style="font-size:13px;color:#475569">' + (s.eligible || 0) + ' fully eligible · ' + (s.possible || 0) + ' possibly eligible · ' + (s.ineligible || 0) + ' not eligible</div>' +
+          (s.analysis_in_progress ? '<div style="font-size:12px;color:#64748b;margin-top:8px">' + s.analysis_in_progress + ' schemes are still being analysed — results update automatically.</div>' : '') + '</div>';
+        var ok = document.createElement('button'); ok.className = 'ym-btn primary'; ok.textContent = 'See my matches';
+        ok.onclick = function () { Q.ov.close(); Matches.setTab('eligible'); };
+        foot.appendChild(ok);
+      } catch (e) {
+        toast('Could not refresh matches: ' + e.message, 'error');
+        if (Q.ov) Q.ov.close();
+      }
+    }
+  };
+
+  // Shared input renderer for the questionnaire and the details view.
+  function renderInput(host, q, foot, onAnswer) {
+    host.innerHTML = '';
+    function primary(label, fn) {
+      var b = document.createElement('button'); b.className = 'ym-btn primary'; b.textContent = label; b.onclick = fn;
+      foot.appendChild(b); return b;
+    }
+    if (q.kind === 'confirm' && q.current_value !== undefined) {
+      var wrap = document.createElement('div'); wrap.className = 'ym-opts';
+      var yes = document.createElement('button'); yes.className = 'ym-opt'; yes.textContent = 'Yes, still correct';
+      var no = document.createElement('button'); no.className = 'ym-opt'; no.textContent = 'No, it has changed';
+      yes.onclick = function () { onAnswer(q.current_value); };
+      no.onclick = function () { var q2 = Object.assign({}, q, { kind: 'ask' }); foot.querySelectorAll('.ym-btn.primary').forEach(function (b) { b.remove(); }); renderInput(host, q2, foot, onAnswer); };
+      wrap.appendChild(yes); wrap.appendChild(no); host.appendChild(wrap);
+      return;
+    }
+    var inp = q.input;
+    if ((inp === 'choice' || inp === 'multi' || inp === 'yesno') && !(q.options && q.options.length)) inp = 'text';
+    if (inp === 'yesno' || (inp === 'choice' && q.options.length <= 12)) {
+      var w = document.createElement('div'); w.className = 'ym-opts';
+      (q.options || []).forEach(function (o) {
+        var b = document.createElement('button'); b.className = 'ym-opt'; b.textContent = o.label;
+        if (q.current_value !== undefined && q.current_value === o.value) b.classList.add('sel');
+        b.onclick = function () { onAnswer(o.value); };
+        w.appendChild(b);
+      });
+      host.appendChild(w);
+    } else if (inp === 'choice') {
+      var s = document.createElement('select'); s.className = 'ym-input';
+      s.innerHTML = '<option value="">Select…</option>' + q.options.map(function (o, i) { return '<option value="' + i + '">' + esc(o.label) + '</option>'; }).join('');
+      host.appendChild(s);
+      primary('Save', function () { if (s.value === '') return toast('Please choose an option', 'error'); onAnswer(q.options[+s.value].value); });
+    } else if (inp === 'multi') {
+      var w2 = document.createElement('div'); w2.className = 'ym-opts'; var picked = {};
+      (q.options || []).forEach(function (o) {
+        var b = document.createElement('button'); b.className = 'ym-opt'; b.textContent = o.label;
+        b.onclick = function () { picked[o.value] = !picked[o.value]; b.classList.toggle('sel', !!picked[o.value]); };
+        w2.appendChild(b);
+      });
+      host.appendChild(w2);
+      primary('Save', function () { onAnswer(Object.keys(picked).filter(function (k) { return picked[k]; })); });
+    } else {
+      var i = document.createElement('input'); i.className = 'ym-input';
+      i.type = inp === 'number' ? 'number' : (inp === 'date' ? 'date' : 'text');
+      if (q.min != null) i.min = q.min; if (q.max != null) i.max = q.max;
+      if (q.unit) i.placeholder = q.unit;
+      if (q.current_value != null) i.value = q.current_value;
+      host.appendChild(i);
+      if (q.unit && inp === 'number') { var u = document.createElement('div'); u.style.cssText = 'font-size:12px;color:#64748b;margin-top:6px'; u.textContent = 'Unit: ' + q.unit; host.appendChild(u); }
+      var go = function () {
+        var v = i.value.trim();
+        if (!v) return toast('Please enter a value or skip', 'error');
+        onAnswer(inp === 'number' ? Number(v) : v);
+      };
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+      primary('Save', go);
+      setTimeout(function () { i.focus(); }, 30);
+    }
+  }
+
+  // ================================================================== DETAILS
+  var ICON = { met: '✓', not_met: '✕', unknown: '?', na: '–' };
+  var Details = {
+    ov: null,
+    open: async function (id, analyse) {
+      if (Details.ov) Details.ov.close();
+      Details.ov = overlay('<div class="ym-modal-head"><div><h3 id="ym-d-title">Loading…</h3><small id="ym-d-sub"></small></div><button class="ym-x" aria-label="Close">✕</button></div>' +
+        '<div class="ym-modal-body" id="ym-d-body"><div style="text-align:center;padding:30px"><div class="ym-spin"></div>' + (analyse ? 'Reading the full scheme guidelines…' : 'Checking your eligibility…') + '</div></div><div class="ym-modal-foot" id="ym-d-foot"></div>',
+        { onClose: function () { Details.ov = null; } });
+      Details.ov.querySelector('.ym-x').onclick = function () { Details.ov.close(); };
+      try {
+        var d = await api('GET', '/api/v2/schemes/' + id + '/eligibility' + (analyse ? '?analyse=1' : ''));
+        Details.render(d);
+      } catch (e) {
+        $('ym-d-body').innerHTML = e.status === 401 ?
+          '<p style="font-size:14px;color:#334155">Please <a href="auth.html#login">log in</a> to check your eligibility. ' +
+          'Your saved profile is used so you only answer what is still needed.</p>' :
+          '<p style="color:#b91c1c">Could not load this scheme: ' + esc(e.message) + '</p>';
+      }
+    },
+    render: function (d) {
+      if (!Details.ov) return;
+      $('ym-d-title').textContent = d.name;
+      $('ym-d-sub').textContent = d.category || '';
+      var label = { eligible: '✓ You are fully eligible', possible: '? You may be eligible', ineligible: '✕ You are not eligible' }[d.status];
+      var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 12px">' + label + '</span>' +
+        (d.reviewed ? '<span style="font-size:11.5px;color:#166534">Full guidelines analysed</span>' : '<span style="font-size:11.5px;color:#92400e">Based on summary data — full analysis ' + esc(d.analysis || 'pending') + '</span>') + '</div>';
+      if (d.summary || d.description) html += '<p style="font-size:13px;color:#475569;line-height:1.55;margin:0 0 6px">' + esc(d.summary || d.description) + '</p>';
+      if (d.benefits) html += '<p style="font-size:12.5px;color:#475569;margin:0"><b>Benefits:</b> ' + esc(d.benefits) + '</p>';
+      if (d.status === 'ineligible' && d.blocking.length) {
+        html += '<div class="ym-sec">Why not</div>' + d.blocking.map(function (b) { return '<div class="ym-why" style="margin-bottom:6px">' + (b.acquirable ? '<b>You can fix this:</b> ' : '') + esc(b.description) + '</div>'; }).join('');
+      }
+      var reqs = (d.requirements || []).filter(function (r) { return r.mandatory; });
+      var opt = (d.requirements || []).filter(function (r) { return !r.mandatory; });
+      if (reqs.length) {
+        html += '<div class="ym-sec">Eligibility conditions</div>';
+        reqs.forEach(function (r) {
+          var facts = (r.facts || []).map(function (f) { return esc(f.label) + ': <b>' + esc(f.display) + '</b>' + (f.kind === 'derived' ? ' (worked out from your profile)' : f.kind === 'inferred' ? ' (inferred: ' + esc(f.explanation) + ')' : '') + (f.stale ? ' — needs re-confirming' : '') + (f.conflict ? ' — conflicting answers' : ''); }).join('<br>');
+          html += '<div class="ym-req"><div class="ic ' + r.status + '">' + ICON[r.status] + '</div><div style="flex:1">' + esc(r.description) +
+            (r.needs_review ? ' <span style="font-size:11px;color:#92400e">(to be verified)</span>' : '') +
+            (facts ? '<div class="fact">' + facts + '</div>' : (r.status === 'unknown' ? '<div class="fact">We don\'t know this yet.</div>' : '')) +
+            (r.evidence ? '<details><summary>From the guidelines</summary>“' + esc(r.evidence) + '”</details>' : '') + '</div></div>';
+        });
+      }
+      if (opt.length) html += '<div class="ym-sec">Preferences (not required)</div>' + opt.map(function (r) { return '<div class="ym-req"><div class="ic na">•</div><div>' + esc(r.description) + '</div></div>'; }).join('');
+      if (d.documents && d.documents.length) {
+        html += '<div class="ym-sec">Documents</div>' + d.documents.map(function (x) {
+          var st = { available: '<span style="color:#166534">✓ you have it</span>', missing: '<span style="color:#b91c1c">✕ you said you don\'t have it</span>', unknown: '<span style="color:#94a3b8">not recorded</span>' }[x.status];
+          return '<div class="ym-req"><div style="flex:1">' + esc(x.name) + (x.mandatory ? '' : ' <span style="font-size:11px;color:#94a3b8">(if applicable)</span>') + '</div><div style="font-size:12px">' + st + '</div></div>';
+        }).join('');
+      }
+      if (d.notes && d.notes.admin && d.notes.admin.length) html += '<div class="ym-sec">Good to know</div><ul style="font-size:12.5px;color:#475569;padding-left:18px;margin:0">' + d.notes.admin.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+      $('ym-d-body').innerHTML = html;
+      var foot = $('ym-d-foot'); foot.innerHTML = '';
+      var qs = (d.questionnaire && d.questionnaire.questions) || [];
+      if (qs.length) {
+        var b = document.createElement('button'); b.className = 'ym-btn primary';
+        b.textContent = 'Answer ' + plural(qs.length, 'question') + ' to confirm';
+        b.onclick = function () { Q.open({ questionnaire: d.questionnaire }, { mode: 'scheme', schemeId: d.id, onDone: function (nd) { Details.render(nd); } }); };
+        foot.appendChild(b);
+      }
+      if (!d.reviewed && d.analysis !== 'unavailable') {
+        var a = document.createElement('button'); a.className = 'ym-btn soft'; a.textContent = 'Analyse full guidelines now';
+        a.onclick = function () { Details.open(d.id, true); };
+        foot.appendChild(a);
+      }
+      if (d.application_link && /^https?:\/\//i.test(d.application_link)) {
+        var l = document.createElement('a'); l.className = 'ym-btn ghost'; l.textContent = 'Official page ↗'; l.href = d.application_link; l.target = '_blank'; l.rel = 'noopener';
+        foot.appendChild(l);
+      }
+    }
+  };
+
+  // ================================================================== STRICT AUDIT (chat)
+  var Audit = {
+    state: null,
+    start: function () {
+      window._isAuditMode = true;
+      Audit.state = { step: 'finding', schemeId: null, current: null, skipped: {} };
+      var cb = $('chatbox'); if (cb && cb.style.display === 'none' && typeof window.toggleChat === 'function') window.toggleChat();
+      var msgs = $('chat-messages'); if (msgs) msgs.innerHTML = '';
+      Audit.say('Which scheme would you like me to audit? Type its name below. I\'ll use everything already in your profile and only ask what is still missing.');
+      Audit.enableInput('Type a scheme name…');
+    },
+    say: function (html, who) {
+      var c = $('chat-messages'); if (!c) return;
+      var d = document.createElement('div'); d.className = 'message ' + (who || 'bot'); d.innerHTML = html;
+      c.appendChild(d); c.scrollTop = c.scrollHeight; return d;
+    },
+    typing: function () { return typeof window.addTypingMsg === 'function' ? window.addTypingMsg() : null; },
+    untype: function (id) { var el = id && $(id); if (el) el.remove(); },
+    enableInput: function (ph) { var i = $('chat-input'); if (i) { i.disabled = false; i.placeholder = ph || 'Type your message...'; i.focus(); } },
+    disableInput: function (ph) { var i = $('chat-input'); if (i) { i.disabled = true; i.placeholder = ph || 'Choose an option above...'; } },
+    buttons: function (opts, cb) {
+      var c = $('chat-messages'); var wrap = document.createElement('div'); wrap.style.textAlign = 'right';
+      opts.forEach(function (o) {
+        var b = document.createElement('button'); b.textContent = o.label;
+        b.style.cssText = 'display:inline-block;min-width:90px;margin:5px 0 5px 8px;padding:8px 14px;border-radius:12px;border:1.5px solid #1a56db;background:#fff;color:#1a56db;font-size:12.5px;font-weight:700;cursor:pointer';
+        b.onclick = function () { wrap.querySelectorAll('button').forEach(function (x) { x.disabled = true; x.style.opacity = '.5'; }); b.style.opacity = '1'; b.style.background = '#1a56db'; b.style.color = '#fff'; cb(o); };
+        wrap.appendChild(b);
+      });
+      c.appendChild(wrap); c.scrollTop = c.scrollHeight;
+    },
+    handle: async function (msg) {
+      var st = Audit.state; if (!st) return Audit.start();
+      if (st.step === 'finding') return Audit.find({ query: msg });
+      if (st.step === 'answering' && st.current) {
+        var q = st.current;
+        var v = msg.trim();
+        if (/^skip$/i.test(v)) { st.skipped[q.attribute] = true; return Audit.next(st.detail); }
+        if (q.input === 'number') { var n = Number(v.replace(/[,₹\s]/g, '')); if (isNaN(n)) { Audit.say('Please enter a number (or type "skip").'); return; } v = n; }
+        return Audit.answer(q, v);
+      }
+    },
+    find: async function (body) {
+      var t = Audit.typing();
+      try {
+        var d = await api('POST', '/api/v2/strict-audit/start', body);
+        Audit.untype(t);
+        if (d.multiple) {
+          Audit.say('I found several schemes. Which one do you mean?');
+          Audit.buttons(d.schemes.map(function (s) { return { label: s.name, id: s.id }; }), function (o) { Audit.find({ scheme_id: o.id }); });
+          return;
+        }
+        Audit.state.schemeId = d.id; Audit.state.detail = d;
+        var known = (d.requirements || []).filter(function (r) { return r.mandatory && r.status !== 'unknown'; }).length;
+        Audit.say('<b>' + esc(d.name) + '</b><br><small>' + (d.reviewed ? 'I read the full guidelines.' : 'Full guidelines analysis: ' + esc(d.analysis)) + ' ' +
+          (known ? 'I already checked ' + plural(known, 'condition') + ' using your saved profile.' : '') + '</small>');
+        Audit.next(d);
+      } catch (e) {
+        Audit.untype(t);
+        Audit.say(esc(e.status === 404 ? 'I couldn\'t find a scheme with that name. Try another name.' : ('Something went wrong: ' + e.message)));
+      }
+    },
+    next: function (d) {
+      var st = Audit.state; st.detail = d;
+      var qs = ((d.questionnaire && d.questionnaire.questions) || []).filter(function (q) { return !st.skipped[q.attribute] && !(q.show_if && st.skipped[q.show_if.attribute]); });
+      if (d.status === 'possible' && qs.length) {
+        var q = qs[0]; st.current = q; st.step = 'answering';
+        Audit.say(esc(q.text) + (q.note ? '<br><small>' + esc(q.note) + '</small>' : ''));
+        var qopts = q.options || [];
+        var opts = (qopts.length && (q.input === 'yesno' || (q.input === 'choice' && qopts.length <= 10))) ? qopts.slice() : null;
+        if (opts) {
+          opts.push({ label: 'Skip', value: '__skip__' });
+          Audit.disableInput();
+          Audit.buttons(opts, function (o) {
+            if (o.value === '__skip__') { st.skipped[q.attribute] = true; Audit.next(st.detail); return; }
+            Audit.answer(q, o.value, o.label);
+          });
+        } else Audit.enableInput(q.input === 'number' ? 'Type a number (or "skip")…' : 'Type your answer (or "skip")…');
+        return;
+      }
+      Audit.verdict(d);
+    },
+    answer: async function (q, value, label) {
+      Audit.say(esc(label != null ? label : String(value)), 'user');
+      var t = Audit.typing();
+      try {
+        var res = await api('POST', '/api/v2/strict-audit/answer', { scheme_id: Audit.state.schemeId, answers: [{ attribute: q.attribute, value: value, question: q.text }] });
+        Audit.untype(t);
+        Audit.next(res.scheme);
+      } catch (e) {
+        Audit.untype(t);
+        var errs = e.data && e.data.errors;
+        Audit.say(esc(errs ? errs[Object.keys(errs)[0]] : ('Could not save that answer: ' + e.message)));
+      }
+    },
+    verdict: function (d) {
+      var color = { eligible: '#10b981', possible: '#f59e0b', ineligible: '#ef4444' }[d.status];
+      var title = { eligible: '✅ Eligible', possible: '🟡 Possibly eligible', ineligible: '❌ Not eligible' }[d.status];
+      var lines = '';
+      if (d.status === 'ineligible') lines = d.blocking.slice(0, 3).map(function (b) { return '• ' + esc(b.description); }).join('<br>');
+      else if (d.status === 'possible') lines = (d.reason_code === 'full_review_pending' || d.reason_code === 'review_incomplete') ? 'You meet every condition I could check; the full guidelines still need to be verified.' :
+        'Still unknown:<br>' + d.unresolved.slice(0, 4).map(function (u) { return '• ' + esc(u.description); }).join('<br>');
+      else lines = 'You meet every eligibility condition in the guidelines.';
+      var el = Audit.say('<strong>' + title + '</strong><br><small>' + lines + '</small><br><small style="color:#64748b">Your answers are saved to your profile and used for all future matches.</small>');
+      if (el) { el.style.borderLeft = '4px solid ' + color; el.style.background = color + '10'; }
+      Audit.buttons([{ label: 'View details', k: 'd' }, { label: 'Audit another scheme', k: 'a' }], function (o) { if (o.k === 'd') Details.open(d.id); else Audit.start(); });
+      window._isAuditMode = false; Audit.state.step = 'done';
+      Audit.enableInput('Type your message...');
+      Matches.refresh(true);
+    }
+  };
+
+  // ================================================================== ANSWER SHEETS (print / scan)
+  var Sheet = {
+    print: async function (scope, schemeId) {
+      try {
+        var s = await api('POST', '/api/v2/sheets', { scope: scope || 'matches', scheme_id: schemeId || null });
+        // Pages are rendered by the server with corner markers + an encoded sheet code, so that the
+        // scanner can measure every bubble exactly. Print them as images, never re-layout in HTML.
+        var html = '';
+        for (var p = 1; p <= (s.pages || 1); p++) {
+          html += '<img src="/api/v2/sheets/' + encodeURIComponent(s.code) + '/page/' + p + '.png" alt="Answer sheet page ' + p +
+            '" style="display:block;width:100%;max-width:820px;margin:0 auto 16px;border:1px solid #e2e8f0;' + (p < s.pages ? 'page-break-after:always;' : '') + '">';
+        }
+        html += '<p class="no-print" style="font-size:12px;color:#64748b;text-align:center">Sheet ' + esc(s.code) + ' · ' + plural(s.items.length, 'question') +
+          ' on ' + plural(s.pages || 1, 'page') + '. Print, fill with a dark pen, then use “Upload sheet” to send a photo of each page.</p>';
+        var host = $('omr-sheet-content'), modal = $('omr-modal');
+        if (host && modal) {
+          host.innerHTML = html;
+          modal.style.display = 'flex'; document.body.style.overflow = 'hidden';
+        } else {
+          var w = window.open('', '_blank'); w.document.write('<html><head><title>' + s.code + '</title></head><body>' + html + '</body></html>'); w.document.close(); w.print();
+        }
+        toast('Answer sheet ' + s.code + ' is ready to print', 'success');
+      } catch (e) { toast((e.data && e.data.message) || ('Could not create the sheet: ' + e.message), 'error'); }
+    },
+    upload: function () {
+      var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = async function () {
+        var file = inp.files && inp.files[0]; if (!file) return;
+        var ov = overlay('<div style="text-align:center;padding:30px 10px"><div class="ym-spin"></div><div style="font-weight:800;font-size:16px;color:#0f172a;margin-bottom:6px">Reading your answer sheet…</div>' +
+          '<div style="font-size:13px;color:#64748b">We read every answer twice and only save the ones that are clear.</div></div>', { noClose: true });
+        try {
+          var fd = new FormData(); fd.append('file', file);
+          var res = await fetch('/api/v2/sheets/scan', { method: 'POST', credentials: 'include', body: fd });
+          var d = await res.json();
+          ov.close();
+          if (!res.ok) { toast(d.message || 'Could not read the sheet', 'error'); return; }
+          if (d.matches) Matches.render(d.matches);
+          Sheet.result(d);
+        } catch (e) { ov.close(); toast('Upload failed: ' + e.message, 'error'); }
+      };
+      inp.click();
+    },
+    result: function (d) {
+      var li = function (arr, fn) { return arr.length ? '<ul style="font-size:13px;color:#334155;padding-left:18px;margin:4px 0 0">' + arr.map(fn).join('') + '</ul>' : ''; };
+      var html = '<div class="ym-modal-head"><div><h3>Sheet ' + esc(d.sheet_code) + ' · page ' + d.page + ' of ' + d.pages + ' scanned</h3><small>' + d.saved.length + ' of ' + d.total_questions + ' answers on this page saved to your profile</small></div><button class="ym-x">✕</button></div><div class="ym-modal-body">' +
+        (d.saved.length ? '<div class="ym-sec">Saved</div>' + li(d.saved, function (s) { return '<li>Q' + s.no + ': ' + esc(s.question) + ' → <b>' + esc(s.display) + '</b></li>'; }) : '') +
+        (d.needs_confirmation.length ? '<div class="ym-sec" style="color:#92400e">Please confirm (not saved)</div>' + li(d.needs_confirmation, function (s) { return '<li>Q' + s.no + ': ' + esc(s.question) + ' <span style="color:#92400e">— ' + esc(s.reason) + '</span></li>'; }) : '') +
+        (d.unanswered.length ? '<div class="ym-sec">Left blank</div><div style="font-size:13px;color:#64748b">' + d.unanswered.map(function (s) { return 'Q' + s.no; }).join(', ') + '</div>' : '') +
+        '</div><div class="ym-modal-foot" id="ym-s-foot"></div>';
+      var ov = overlay(html); ov.querySelector('.ym-x').onclick = function () { ov.close(); };
+      var foot = ov.querySelector('#ym-s-foot');
+      if (d.needs_confirmation.length) {
+        var b = document.createElement('button'); b.className = 'ym-btn primary'; b.textContent = 'Confirm ' + plural(d.needs_confirmation.length, 'answer') + ' now';
+        b.onclick = async function () {
+          ov.close();
+          var m = await Matches.refresh(true);
+          var want = {}; d.needs_confirmation.forEach(function (x) { want[x.attribute] = true; });
+          var qs = (m && m.questionnaire && m.questionnaire.questions || []).filter(function (q) { return want[q.attribute]; });
+          if (qs.length) Q.open({ questionnaire: { questions: qs }, summary: m.summary }); else toast('Those questions are no longer needed', 'success');
+        };
+        foot.appendChild(b);
+      }
+      var c = document.createElement('button'); c.className = 'ym-btn ghost'; c.textContent = 'Done'; c.onclick = function () { ov.close(); }; foot.appendChild(c);
+    }
+  };
+
+  // Offer print / upload inside the questionnaire footer
+  var _origShow = Q.show;
+  Q.show = function (delta) {
+    _origShow(delta);
+    var foot = $('ym-q-foot'); if (!foot || Q.mode !== 'matches' || !Q.queue.length) return;
+    var p = document.createElement('button'); p.className = 'ym-btn ghost'; p.textContent = '🖨 Print as sheet'; p.title = 'Answer on paper and upload a photo later';
+    p.onclick = function () { Sheet.print('matches'); };
+    var u = document.createElement('button'); u.className = 'ym-btn ghost'; u.textContent = '📤 Upload filled sheet';
+    u.onclick = function () { if (Q.ov) Q.ov.close(); Sheet.upload(); };
+    foot.insertBefore(u, foot.firstChild); foot.insertBefore(p, foot.firstChild);
+  };
+
+  // ================================================================== wiring
+  window.YM = { __loaded: true, api: api, profile: Profile, matches: Matches, q: Q, details: Details, audit: Audit, sheet: Sheet };
+
+  // Dashboard-only wiring (other pages, e.g. All Schemes, keep their own scheme-info modal and
+  // only use YM.details for the eligibility check).
+  var ON_DASHBOARD = !!document.getElementById('eligibleGrid') || /dashboard/.test(location.pathname);
+
+  function wireDashboard() {
+    window.openOMRQuestionnaire = function () { return Sheet.print('matches'); };
+    window.showSchemeDetails = function (id) { return Details.open(id); };
+    window.startStrictAudit = Audit.start;
+    window.handleAuditMessage = function (msg) { return Audit.handle(msg); };
+    window.runPhase2 = function () { return Matches.run(); };
+    window.runPhase3 = function () { return Q.open(); };
+    window.switchEligTab = function (t) { Matches.setTab({ guaranteed: 'eligible', might: 'possible' }[t] || t); };
+  }
+
+  function boot() {
+    if (!$('eligibleGrid')) return;
+    Matches.boot();
+  }
+  if (ON_DASHBOARD) {
+    wireDashboard();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
+    else setTimeout(boot, 0);
+    // the legacy dashboard closure re-assigns some globals on DOMContentLoaded; take them back
+    window.addEventListener('load', function () { wireDashboard(); Matches.ensureTabs(); });
+  }
+})();
