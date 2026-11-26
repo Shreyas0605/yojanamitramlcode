@@ -585,7 +585,7 @@ def _normalise_value(attr: A.Attr, op: str, value: Any) -> Any:
     return out[0] if len(out) == 1 else out
 
 
-def run_extraction(scheme, conditions: list) -> "M.SchemeRequirementSet":
+def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.SchemeRequirementSet":
     """Call the LLM, validate, verify evidence and persist a requirement set (status ok|failed)."""
     sections = scheme_sections(scheme)
     corpus = Corpus(sections)
@@ -604,6 +604,10 @@ def run_extraction(scheme, conditions: list) -> "M.SchemeRequirementSet":
                                      max_tokens=12000, timeout=240, extra_validate=validator)
 
     try:
+        if release_db:
+            # background workers: don't hold a pooled DB connection during a 10-60 s AI call
+            # (everything needed is already in memory; later writes open a fresh connection)
+            M.db.session.close()
         res = _call(prompt)
         ex: Extraction = res.data
         bad = [r for r in ex.requirements if not corpus.supports(r.evidence)]
@@ -765,7 +769,8 @@ def latest_set(scheme_id: int):
     return RS.query.filter_by(scheme_id=scheme_id).order_by(RS.id.desc()).first()
 
 
-def ensure_requirement_set(scheme, conditions: Optional[list] = None, *, force: bool = False):
+def ensure_requirement_set(scheme, conditions: Optional[list] = None, *, force: bool = False,
+                           release_db: bool = False):
     """Return a current requirement set for `scheme`, extracting one if needed (may return a failed row)."""
     if conditions is None:
         conditions = list(M.Condition.query.filter_by(scheme_id=scheme.id).all())
@@ -778,7 +783,7 @@ def ensure_requirement_set(scheme, conditions: Optional[list] = None, *, force: 
             return row  # failed recently: don't hammer the provider
     if not llm.available():
         return row if (row is not None and row.text_hash == thash) else None
-    return run_extraction(scheme, conditions)
+    return run_extraction(scheme, conditions, release_db=release_db)
 
 
 # --------------------------------------------------------------------------- #
@@ -936,7 +941,7 @@ class ExtractionQueue:
                     for attempt in range(3):             # provider outages: wait and try again
                         if scheme is None:
                             break
-                        row = ensure_requirement_set(scheme, force=sid in self._force)
+                        row = ensure_requirement_set(scheme, force=sid in self._force, release_db=True)
                         if row is not None:
                             break
                         time.sleep(30 * (attempt + 1))

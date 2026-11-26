@@ -88,6 +88,8 @@ elif db_url.startswith("postgresql://"):
 
 app.config['SQLALCHEMY_DATABASE_URI'] = db_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+# room for background scheme-analysis workers alongside web requests
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_size': 20, 'max_overflow': 20, 'pool_pre_ping': True}
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable static file caching for development
 
 
