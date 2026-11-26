@@ -14,7 +14,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
   <link href="style.css?v=2" rel="stylesheet" />
   <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet" />
-<script src="js/ym-theme.js?v=1"></script>
+  <script src="js/ym-theme.js?v=1"></script>
   <style>
     *,
     *::before,
@@ -258,7 +258,7 @@
       z-index: 10000;
     }
 
-    #utility-bar button {
+    #utility-bar button:not(.ym-theme-switch) {
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -271,7 +271,7 @@
       position: relative;
     }
 
-    #utility-bar button:hover {
+    #utility-bar button:not(.ym-theme-switch):hover {
       background: rgba(255, 255, 255, 0.08);
     }
 
