@@ -29,8 +29,8 @@ from typing import Any, Iterable, Optional
 from . import attributes as A
 from . import extraction, inference, llm, questionnaire, store
 from .attributes import REGISTRY, STATIC
-from .logic import (MET, NA, NOT_MET, UNKNOWN, evaluate_requirement, evaluate_tree, failing_requirements,
-                    relevant_unknowns, NOT_APPLICABLE, Interval)
+from .logic import (MET, NA, NOT_MET, UNKNOWN, ReqOutcome, evaluate_requirement, evaluate_tree,
+                    failing_requirements, relevant_unknowns, NOT_APPLICABLE, Interval)
 from .models import M
 from .structured import build_structured
 
@@ -128,8 +128,8 @@ class SchemeIndex:
             conds.setdefault(c.scheme_id, []).append(c)
         sets = {}
         for r in M.SchemeRequirementSet.query.filter(M.SchemeRequirementSet.scheme_id.in_(ids)).order_by(M.SchemeRequirementSet.id).all():
-            sets[r.scheme_id] = r
-        fresh = {s.id: self._entry(s, conds.get(s.id, []), sets.get(s.id)) for s in schemes if s.is_active}
+            sets.setdefault(r.scheme_id, []).append(r)
+        fresh = {s.id: self._entry(s, conds.get(s.id, []), sets.get(s.id, [])) for s in schemes if s.is_active}
         with self._lock:
             entries = dict(self._entries)        # copy-on-write: readers iterate a stable dict
             for s in schemes:
@@ -141,15 +141,15 @@ class SchemeIndex:
             self._sig = self._signature()
             self._recompute_content_sig()
 
-    def _entry(self, s, conds, setrow) -> Entry:
+    def _entry(self, s, conds, rows) -> Entry:
+        """`rows`: this scheme's requirement-set rows (oldest first)."""
         structured = build_structured(s.id, conds)
         th = extraction.text_hash(s, conds)
-        aiset, failed = None, False
-        if setrow is not None and setrow.text_hash == th:
-            if setrow.status == "ok":
-                aiset = extraction.parse_set(setrow)
-            else:
-                failed = True
+        current = [r for r in (rows or []) if r.text_hash == th]
+        ok = next((r for r in reversed(current) if r.status == "ok"), None)
+        aiset = extraction.parse_set(ok) if ok is not None else None
+        # analysis has failed for good after two attempts: decide from summary data + questions
+        failed = ok is None and sum(1 for r in current if r.status == "failed") >= 2
         eff = extraction.combine(structured, aiset)
         states = set()
         for rq in structured["requirements"].values():
@@ -166,13 +166,13 @@ class SchemeIndex:
         conds: dict[int, list] = {}
         for c in M.Condition.query.all():
             conds.setdefault(c.scheme_id, []).append(c)
-        sets: dict[int, Any] = {}
+        sets: dict[int, list] = {}
         for r in M.SchemeRequirementSet.query.order_by(M.SchemeRequirementSet.id).all():
-            sets[r.scheme_id] = r
+            sets.setdefault(r.scheme_id, []).append(r)
         out = {}
         for s in schemes:
             try:
-                out[s.id] = self._entry(s, conds.get(s.id, []), sets.get(s.id))
+                out[s.id] = self._entry(s, conds.get(s.id, []), sets.get(s.id, []))
             except Exception as e:  # a single bad scheme must never break matching
                 log.warning("scheme %s skipped in index: %s", s.id, e)
         log.info("scheme index built: %d schemes in %.2fs", len(out), time.time() - t0)
@@ -222,72 +222,87 @@ def _fact_brief(snap: store.Snapshot, attr_id: str) -> Optional[dict]:
             "source": f.source, "stale": f.stale, "conflict": f.conflict, "explanation": f.explanation}
 
 
+def _needs_condition_question(rq: dict, o, snap: store.Snapshot) -> bool:
+    """An UNKNOWN requirement that no profile question can settle: ask about the condition itself."""
+    if o.status != UNKNOWN:
+        return False
+    if not rq.get("askable", True) or rq.get("needs_review"):
+        return True                                    # unclear legacy value / condition the AI couldn't quote
+    attr_id = o.blocking_attr or rq["attribute"]
+    a = REGISTRY.get(attr_id)
+    if a is None or (a.id in A.DERIVED_ONLY and not a.ask_via):
+        return True
+    f = snap.get(attr_id)
+    return f is not None and f.usable                  # already answered, but the answer can't decide it
+
+
 def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) -> dict:
     eff = entry.effective
-    statuses, outcomes = {}, {}
+    # A scheme is decidable once its full text was analysed — or when analysis has failed for good,
+    # in which case its summary data (structured conditions) plus questions decide, clearly labelled.
+    decidable = eff["reviewed"] or entry.review_failed
+    statuses, outcomes, cond_attr = {}, {}, {}
     for rid, req in eff["requirements"].items():
         o = evaluate_requirement(req, snap.lookup)
+        if decidable and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
+            cid = A.condition_attr_id(req["description"])
+            cond_attr[rid] = cid
+            v, usable = snap.lookup(cid)
+            if usable and isinstance(v, bool):        # the user told us whether they meet it
+                o = ReqOutcome(MET if v else NOT_MET, [cid])
+            else:
+                o = ReqOutcome(UNKNOWN, [cid], blocking_attr=cid)
         outcomes[rid] = o
         statuses[rid] = o.status if req.get("mandatory", True) else NA
-    st_logic, contested = eff.get("structured_logic"), eff.get("contested") or set()
+    st_logic = eff.get("structured_logic")
     tree = {"op": "all", "items": [eff["logic"]] + ([st_logic] if st_logic else [])}
-    ai_root = evaluate_tree(eff["logic"], statuses)
-    st_root = evaluate_tree(st_logic, statuses) if st_logic else MET
+    root = evaluate_tree(tree, statuses)
 
     def _block(rid):
         rq = eff["requirements"][rid]
-        return {"id": rid, "description": rq["description"], "attribute": rq["attribute"],
+        return {"id": rid, "description": A.condition_text(rq["description"]), "attribute": rq["attribute"],
                 "acquirable": bool(rq.get("acquirable")), "source": rq.get("source"),
                 "evidence": rq.get("evidence", "")[:300]}
 
-    def _unres(rid, review=False):
+    def _unres(rid):
         rq = eff["requirements"][rid]
-        return {"id": rid, "description": rq["description"] + (" (official guidelines and our records disagree — "
-                                                               "please verify)" if review else ""),
+        cond = rid in cond_attr
+        return {"id": rid, "description": A.condition_text(rq["description"]),
                 "attribute": outcomes[rid].blocking_attr or rq["attribute"],
-                "askable": (not review) and bool(rq.get("askable", True)) and bool(rq.get("user_answerable", True)),
-                "needs_review": review or bool(rq.get("needs_review"))}
+                "askable": cond or (bool(rq.get("askable", True)) and bool(rq.get("user_answerable", True))),
+                "needs_review": (not cond) and bool(rq.get("needs_review")),
+                "condition": cond}
 
     blocking, unresolved = [], []
-    st_fails = failing_requirements(st_logic, statuses) if st_logic and st_root == NOT_MET else []
-    hard_fails = [r for r in st_fails if r not in contested]
-    if ai_root == NOT_MET or hard_fails:
+    if root == NOT_MET:
         status, reason_code = INELIGIBLE, "requirement_not_met"
-        fails = (failing_requirements(eff["logic"], statuses) if ai_root == NOT_MET else []) + hard_fails
-        blocking = [_block(rid) for rid in dict.fromkeys(fails)]
-    elif st_fails:
-        # only disputed legacy conditions fail while the reviewed guidelines don't: never decide alone
-        status, reason_code = POSSIBLE, "sources_disagree"
-        unresolved = [_unres(rid, review=True) for rid in dict.fromkeys(st_fails)]
-        if ai_root == UNKNOWN:
-            unresolved += [_unres(rid) for rid in relevant_unknowns(eff["logic"], statuses)]
-    else:
-        root = evaluate_tree(tree, statuses)
-        if root == UNKNOWN:
-            status = POSSIBLE
-            unresolved = [_unres(rid) for rid in relevant_unknowns(tree, statuses)]
-            if unresolved and all(u["needs_review"] for u in unresolved):
-                reason_code = "full_review_pending"   # only unclear legacy data is missing
-            else:
-                reason_code = "information_needed"
-        elif eff["reviewed"] and eff["complete"]:
-            status, reason_code = ELIGIBLE, "all_requirements_met"
+        blocking = [_block(rid) for rid in dict.fromkeys(failing_requirements(tree, statuses))]
+    elif root == UNKNOWN:
+        status = POSSIBLE
+        unresolved = [_unres(rid) for rid in relevant_unknowns(tree, statuses)]
+        if not decidable and all(u["needs_review"] for u in unresolved):
+            reason_code = "full_review_pending"           # only unclear legacy data is missing
         else:
-            status = POSSIBLE
-            reason_code = "full_review_pending" if not eff["reviewed"] else "review_incomplete"
+            reason_code = "information_needed"
+    elif decidable:
+        status, reason_code = ELIGIBLE, "all_requirements_met"
+    else:
+        status, reason_code = POSSIBLE, "full_review_pending"
 
     out = {"id": entry.id, "name": entry.name, "category": entry.category, "status": status,
-           "reason_code": reason_code, "reviewed": eff["reviewed"], "blocking": blocking, "unresolved": unresolved,
+           "reason_code": reason_code, "reviewed": eff["reviewed"], "basis": "guidelines" if eff["reviewed"] else
+           ("summary" if entry.review_failed else "pending"), "blocking": blocking, "unresolved": unresolved,
            "state_specific": bool(entry.states)}
     if detail:
         reqs = []
         for rid, rq in eff["requirements"].items():
             o = outcomes[rid]
             facts = [b for b in (_fact_brief(snap, a) for a in o.attrs) if b]
-            reqs.append({"id": rid, "description": rq["description"], "category": rq.get("category", "other"),
+            reqs.append({"id": rid, "description": A.condition_text(rq["description"]),
+                         "category": rq.get("category", "other"),
                          "kind": rq.get("kind", "inclusion"), "mandatory": rq.get("mandatory", True),
                          "status": o.status, "attribute": rq["attribute"], "evidence": rq.get("evidence", ""),
-                         "source": rq.get("source"), "needs_review": bool(rq.get("needs_review")),
+                         "source": rq.get("source"), "needs_review": bool(rq.get("needs_review")) and rid not in cond_attr,
                          "acquirable": bool(rq.get("acquirable")), "user_answerable": rq.get("user_answerable", True),
                          "facts": facts})
         out.update({"requirements": reqs, "logic": tree, "summary": eff.get("summary", ""),
@@ -547,7 +562,7 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
         return None
     if entry is None:  # inactive scheme: build an ad-hoc entry
         INDEX.refresh_schemes([scheme_id])
-        entry = INDEX.ensure().get(scheme_id) or INDEX._entry(scheme, M.Condition.query.filter_by(scheme_id=scheme_id).all(), extraction.latest_set(scheme_id))
+        entry = INDEX.ensure().get(scheme_id) or INDEX._entry(scheme, M.Condition.query.filter_by(scheme_id=scheme_id).all(), M.SchemeRequirementSet.query.filter_by(scheme_id=scheme_id).order_by(M.SchemeRequirementSet.id).all())
     analysis = "complete" if entry.effective["reviewed"] else "pending"
     if not entry.effective["reviewed"] and llm.available() and not entry.review_failed:
         if analyse:

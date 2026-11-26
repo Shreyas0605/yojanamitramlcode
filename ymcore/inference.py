@@ -105,7 +105,7 @@ def candidates(snap: Snapshot, attr_ids) -> list:
     out = []
     for aid in attr_ids:
         a = REGISTRY.get(aid)
-        if a is None or a.id in NEVER_INFER or snap.get(a.id) is not None:
+        if a is None or a.id in NEVER_INFER or a.category == "condition" or snap.get(a.id) is not None:
             continue
         # Only scheme-specific custom facts are inferred. Built-in facts (is_unemployed, is_farmer, ...)
         # have explicit, reviewed derivation rules; an LLM must not stretch them (live testing showed

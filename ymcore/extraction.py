@@ -39,7 +39,7 @@ from .models import M
 log = logging.getLogger("ymcore.extraction")
 
 EXTRACTION_VERSION = "ym-req-v2"
-FIELD_LIMITS = {"description": 6000, "eligibility": 12000, "exclusions": 5000, "benefits": 2000,
+FIELD_LIMITS = {"description": 8000, "eligibility": 20000, "exclusions": 6000, "benefits": 2000,
                 "documents_required": 2500, "application_process": 2500, "target_audience": 500}
 # Fields whose truncation could hide an eligibility condition (truncation => review incomplete)
 CRITICAL_FIELDS = ("description", "eligibility", "exclusions")
@@ -213,6 +213,7 @@ class Extraction(_Base):
     structured_review: List[Review] = []
     documents: List[Document] = []
     administrative_notes: List[str] = []
+    open_to_all: bool = False
     summary: str = Field(default="", max_length=2000)
 
     @field_validator("summary", mode="before")
@@ -322,6 +323,7 @@ _SCHEMA_HINT = """{
                          "evidence": "<exact quote>", "note": "short reason"}],
   "documents": [{"name": "Income certificate", "mandatory": true}],
   "administrative_notes": ["selection is by a district committee"],
+  "open_to_all": false,
   "summary": "one short sentence: who the scheme is for"
 }"""
 
@@ -339,7 +341,8 @@ _RULES = """RULES
 10. Put required documents in "documents". Treat a certificate or registration as a requirement only when the text makes holding it a condition of eligibility.
 11. Review EVERY structured condition by id: "supported", "partially_supported", "incorrect" (the text contradicts it or it misreads the text) or "not_applicable" (not a condition on the applicant). Quote the text as evidence. Reference supported conditions from the requirement that represents them via "structured_condition_ids".
 12. BE CONCISE — the whole JSON must stay well under 1500 words: descriptions at most 15 words, evidence quotes at most 25 words, at most 15 requirements, administrative_notes at most 5 short items, summary one sentence (written last). Simple English an ordinary citizen understands; never repeat a requirement.
-13. If the scheme is for organisations/companies/institutions, set beneficiary_type accordingly and still describe what an individual applicant would need."""
+13. If the scheme is for organisations/companies/institutions, set beneficiary_type accordingly and still describe what an individual applicant would need.
+14. Set "open_to_all": true ONLY if the text explicitly says anyone/every citizen can benefit with no conditions at all; then requirements may be empty. Otherwise list the conditions."""
 
 
 def _relevant_dynamic(sections: dict, limit: int = 40) -> list:
@@ -614,7 +617,12 @@ def run_extraction(scheme, conditions: list) -> "M.SchemeRequirementSet":
             except llm.LLMUnavailable:
                 pass
     except llm.LLMUnavailable as e:
-        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed", error=str(e)[:2000])
+        msg = str(e)
+        if "invalid output" not in msg and "produced invalid output" not in msg:
+            # the provider was unreachable/paused — not a failed analysis; the caller retries later
+            log.warning("extraction for scheme %s deferred: %s", scheme.id, msg[:200])
+            return None
+        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed", error=msg[:2000])
         M.db.session.add(row)
         M.db.session.commit()
         return row
@@ -681,8 +689,14 @@ def run_extraction(scheme, conditions: list) -> "M.SchemeRequirementSet":
         logic = {"op": "all", "items": [logic] + missing}
 
     # completeness: a reviewed set may only confirm eligibility when it really captured conditions
-    if not any(rq["mandatory"] and rq.get("user_answerable", True) for rq in reqs.values()):
-        _incomplete("no individual eligibility conditions were identified")
+    if not any(rq["mandatory"] and rq.get("user_answerable", True) for rq in reqs.values()) and not ex.open_to_all:
+        # an empty result is far more likely an extraction miss than a scheme without conditions:
+        # record it as a failed attempt (retried later) instead of declaring everyone eligible
+        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed",
+                 error="no eligibility conditions were extracted (and the scheme was not marked open to all)")
+        M.db.session.add(row)
+        M.db.session.commit()
+        return row
     if ex.beneficiary_type == "organisation":
         _incomplete("the scheme is meant for organisations")
     if truncated_fields(scheme):
@@ -783,21 +797,31 @@ def parse_set(row) -> Optional[dict]:
         return None
 
 
+ORG_REQUIREMENT = {
+    "id": "ORG", "description": "This scheme is meant for organisations (companies, NGOs, institutions, "
+                                "government bodies), not for individuals",
+    "category": "other", "kind": "inclusion", "negate": False, "subject": "applicant", "mandatory": True,
+    "attribute": "applies_as_organisation", "operator": "is_true", "value": None, "applies_when": None,
+    "evidence": "", "source": "ai", "structured_ids": [], "user_answerable": True, "acquirable": False,
+    "askable": True,
+}
+
+
 def combine(structured: dict, aiset: Optional[dict]) -> dict:
     """
     Effective requirements for a scheme.
 
-    Without a reviewed set: the structured conditions alone (the scheme can't be ELIGIBLE yet).
-    With a reviewed set:
-      * `logic` is the reviewed (AI) logic tree;
-      * `structured_logic` keeps every legacy structured condition that the reviewed set does not
-        provably replace. A condition is replaced only when (a) an AI requirement on the SAME
-        canonical attribute explicitly links it, or (b) the review rejected it with a verified,
-        relevant quote (override_accepted);
-      * `contested` lists kept conditions the reviewer disputed or re-modelled with a different
-        attribute. If a contested condition fails while the reviewed logic does not, the scheme is
-        POSSIBLE ("sources disagree") — the AI can never turn a deterministic rejection into
-        ELIGIBLE, and a doubtful legacy condition never silently rejects.
+    Without a reviewed set: the structured (legacy) conditions alone — the scheme can't be
+    confirmed eligible until its full text has been analysed.
+
+    With a reviewed set, the AI requirements (each backed by a verified quote) form the logic,
+    and every legacy structured condition is handled by one simple rule:
+      * removed   if the reviewer rejected it with a verified, relevant quote (override_accepted);
+      * replaced  if an AI requirement explicitly links it AND is about the same fact (same
+                  attribute family, e.g. legacy is_government_employee vs AI occupation in [...]);
+      * enforced  otherwise, as an additional mandatory condition (a deterministic rejection
+                  is never dropped without evidence).
+    Organisation-only schemes get the shared question "applying for an organisation?".
     """
     if not aiset:
         return {"requirements": structured["requirements"], "logic": structured["logic"], "structured_logic": None,
@@ -810,24 +834,24 @@ def combine(structured: dict, aiset: Optional[dict]) -> dict:
             link_attr.setdefault(sid, set()).add(REGISTRY.resolve(rq["attribute"]))
 
     reqs = dict(aiset["requirements"])
-    kept_items, contested = [], set()
+    logic = aiset["logic"]
+    if aiset["notes"].get("beneficiary_type") == "organisation":
+        reqs["ORG"] = dict(ORG_REQUIREMENT)
+        logic = {"op": "all", "items": ([logic] if logic.get("items") else []) + ["ORG"]}
+
+    kept_items = []
     for item in structured["logic"].get("items", []):
         rids = tree_requirement_ids(item)
         keep_rids = []
         for rid in rids:
             rq = structured["requirements"][rid]
-            attr = REGISTRY.resolve(rq["attribute"])
+            fam = family_of(REGISTRY.resolve(rq["attribute"]))
             sids = rq["structured_ids"]
             if any(review.get(s, {}).get("override_accepted") for s in sids):
-                continue                                         # verified as wrong: removed
-            if any(attr in link_attr.get(s, ()) for s in sids):
-                continue                                         # replaced by an AI requirement on the same fact
+                continue                                   # verified as wrong: removed
+            if any(a in fam for s in sids for a in link_attr.get(s, ())):
+                continue                                   # re-expressed by an AI requirement on the same fact
             keep_rids.append(rid)
-            verdicts = {review[s]["verdict"] for s in sids if s in review}
-            fam = family_of(attr)
-            remodelled = any(a in fam for s in sids for a in link_attr.get(s, ()))   # same fact, other attribute
-            if (verdicts & {"incorrect", "not_applicable", "partially_supported"}) or remodelled:
-                contested.add(rid)
         if not keep_rids:
             continue
         for rid in keep_rids:
@@ -840,10 +864,11 @@ def combine(structured: dict, aiset: Optional[dict]) -> dict:
     for rid, rq in structured["requirements"].items():  # optional structured items, shown for information
         if not rq["mandatory"] and rid not in reqs:
             reqs[rid] = rq
-    return {"requirements": reqs, "logic": aiset["logic"],
+    # Every open point of a reviewed set is now resolvable by a question (organisation question,
+    # condition questions for unverifiable/unclear conditions), so a reviewed set is decisive.
+    return {"requirements": reqs, "logic": logic,
             "structured_logic": {"op": "all", "items": kept_items} if kept_items else None,
-            "contested": contested, "reviewed": True,
-            "complete": bool(aiset["notes"].get("complete", True)), "documents": aiset["documents"],
+            "contested": set(), "reviewed": True, "complete": True, "documents": aiset["documents"],
             "summary": aiset["summary"], "notes": aiset["notes"], "set_id": aiset["set_id"]}
 
 
@@ -861,6 +886,7 @@ class ExtractionQueue:
         self._app = None
         self._executor = None
         self._priority_executor = None
+        self._force: set = set()          # schemes to re-analyse even after a recent failure
         self._workers = int(os.getenv("YM_EXTRACTION_WORKERS", "4"))
 
     def init_app(self, app):
@@ -873,8 +899,8 @@ class ExtractionQueue:
             # a separate lane so a user waiting on one scheme never queues behind bulk/background work
             self._priority_executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="ym-extract-prio")
 
-    def submit(self, scheme_ids, priority: bool = False) -> int:
-        if self._app is None or not llm.available() or os.getenv("YM_DISABLE_QUEUE") == "1":
+    def submit(self, scheme_ids, priority: bool = False, force: bool = False) -> int:
+        if self._app is None or not llm.enabled() or os.getenv("YM_DISABLE_QUEUE") == "1":
             return 0
         added = 0
         with self._lock:
@@ -883,6 +909,8 @@ class ExtractionQueue:
             for sid in scheme_ids:
                 if sid in self._running or (sid in self._queued and not priority):
                     continue
+                if force:
+                    self._force.add(sid)
                 self._queued.add(sid)
                 added += 1
                 pool.submit(self._work, sid)
@@ -895,11 +923,24 @@ class ExtractionQueue:
             self._queued.discard(sid)
             self._running.add(sid)
         try:
+            # A provider pause (circuit open after a burst of errors) must not discard queued work:
+            # wait for it to recover (up to 30 minutes) before attempting this scheme.
+            waited = 0
+            while not llm.available() and waited < 1800:
+                time.sleep(10)
+                waited += 10
             with self._app.app_context():
                 try:
                     scheme = M.Scheme.query.get(sid)
+                    row = None
+                    for attempt in range(3):             # provider outages: wait and try again
+                        if scheme is None:
+                            break
+                        row = ensure_requirement_set(scheme, force=sid in self._force)
+                        if row is not None:
+                            break
+                        time.sleep(30 * (attempt + 1))
                     if scheme is not None:
-                        row = ensure_requirement_set(scheme)
                         with self._lock:
                             if row is not None and row.status == "ok":
                                 self._done += 1
@@ -915,6 +956,7 @@ class ExtractionQueue:
         finally:
             with self._lock:
                 self._running.discard(sid)
+                self._force.discard(sid)
 
     def is_busy(self, sid: int) -> bool:
         with self._lock:

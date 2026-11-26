@@ -461,6 +461,9 @@ _ATTRS: list[Attr] = [
          "occupation", ttl_days=YEAR, column="is_woman_entrepreneur", codec="yesno", applicable_if=_F, na_value=False),
     Attr("is_pensioner", "Receives a pension", BOOL, "Are you currently receiving any pension?", "occupation",
          ttl_days=YEAR, column="is_pensioner", codec="yesno"),
+    Attr("applies_as_organisation", "Applying for an organisation", BOOL,
+         "Are you applying on behalf of an organisation — such as a company, startup, NGO, cooperative, school, "
+         "institution or government body — rather than as an individual?", "occupation", ttl_days=YEAR),
     Attr("is_ex_serviceman_or_dependent", "Ex-serviceman or dependant", BOOL,
          "Are you an ex-serviceman or a dependant of an ex-serviceman?", "family",
          column="is_ex_serviceman_or_dependent", codec="yesno"),
@@ -636,7 +639,10 @@ class Registry:
 
     def get(self, attr_id: str) -> Optional[Attr]:
         attr_id = self.resolve(attr_id)
-        return STATIC.get(attr_id) or self._dynamic.get(attr_id)
+        a = STATIC.get(attr_id) or self._dynamic.get(attr_id)
+        if a is None and attr_id and attr_id.startswith(COND_PREFIX):
+            a = condition_attr(attr_id)
+        return a
 
     def exists(self, attr_id: str) -> bool:
         return self.get(attr_id) is not None
@@ -651,6 +657,37 @@ class Registry:
 
 
 REGISTRY = Registry()
+
+# --------------------------------------------------------------------------- #
+# Condition answers: when a scheme condition can't be decided from a profile attribute
+# (unclear legacy data, a condition the AI could not quote, a free-text answer that doesn't
+# settle it), the user is asked directly "Do you meet this requirement?". The answer is stored
+# under an id derived from the condition's wording, so the same condition in other schemes
+# re-uses it. Yes = the requirement is met.
+# --------------------------------------------------------------------------- #
+COND_PREFIX = "x_cond_"
+_COND_CACHE: dict = {}
+
+
+def condition_text(description: str) -> str:
+    s = re.sub(r"\s*\((to be verified|could not be verified)\)\s*$", "", str(description or "").strip(), flags=re.I)
+    s = re.sub(r"\s*\(official guidelines and our records disagree.*\)\s*$", "", s, flags=re.I)
+    return s.strip().rstrip(".")
+
+
+def condition_attr_id(description: str) -> str:
+    import hashlib
+    norm = re.sub(r"[^a-z0-9]+", " ", condition_text(description).lower()).strip()
+    return COND_PREFIX + hashlib.sha1(norm.encode()).hexdigest()[:12]
+
+
+def condition_attr(attr_id: str) -> Attr:
+    a = _COND_CACHE.get(attr_id)
+    if a is None:
+        a = Attr(id=attr_id, label="Scheme condition", type=BOOL, question="Do you meet this requirement?",
+                 category="condition", ttl_days=TWO_YEARS, dynamic=True, inferable=False)
+        _COND_CACHE[attr_id] = a
+    return a
 
 
 def attr_from_definition(row: dict) -> Attr:

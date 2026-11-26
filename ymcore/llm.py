@@ -214,7 +214,17 @@ class NvidiaProvider(Provider):
         return content
 
 
-_PROVIDERS: dict[str, Provider] = {"gemini": GeminiProvider(), "nvidia": NvidiaProvider()}
+class NvidiaAltProvider(NvidiaProvider):
+    """A second NVIDIA model, tried when the primary one keeps producing invalid output."""
+    name = "nvidia_alt"
+
+    @property
+    def model(self) -> str:
+        return os.getenv("YM_NVIDIA_ALT_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b"
+
+
+_PROVIDERS: dict[str, Provider] = {"gemini": GeminiProvider(), "nvidia": NvidiaProvider(),
+                                   "nvidia_alt": NvidiaAltProvider()}
 
 # Test hook: a callable(system, prompt, purpose) -> str that replaces all providers.
 _test_responder: Optional[Callable[[str, str, str], str]] = None
@@ -373,7 +383,7 @@ def generate_json(
         _bump("failures", purpose)
         raise LLMUnavailable(f"test responder produced invalid output: {last}")
 
-    order = [s.strip() for s in os.getenv("YM_LLM_ORDER", "gemini,nvidia").split(",") if s.strip()]
+    order = [s.strip() for s in os.getenv("YM_LLM_ORDER", "gemini,nvidia,nvidia_alt").split(",") if s.strip()]
     for pname in order:
         provider = _PROVIDERS.get(pname)
         if provider is None or not provider.configured():
@@ -394,6 +404,7 @@ def generate_json(
             except _TransientError as e:
                 provider.circuit.record_failure(str(e))
                 errors.append(f"{pname}: {str(e)[:120]}")
+                log.warning("LLM %s transient error for %s (attempt %d): %s", pname, purpose, attempt, str(e)[:200])
                 if provider.circuit.is_open():
                     break
                 time.sleep(min(8.0, 1.5 * attempt))

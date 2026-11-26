@@ -396,13 +396,22 @@
     renderBanner: function (s) {
       var grid = $('eligibleGrid'); if (!grid) return;
       var b = $('ym-profile-banner');
-      var sparse = (s.profile_facts || 0) < 6;
-      var conflicts = s.conflicts || 0;
-      if (!sparse && !conflicts) { if (b) b.remove(); return; }
+      var d = Matches.data || {};
+      var nq = (d.questionnaire && d.questionnaire.questions || []).length;
+      var pending = (d.possible || []).filter(function (r) { return r.basis === 'pending'; }).length;
+      var html = null;
+      if ((s.profile_facts || 0) < 6) {
+        html = '<span>Your profile has only a few details, so most schemes can\'t be decided yet. Completing it lets us confirm your matches.</span><button class="ym-btn primary" style="margin-left:auto" onclick="openEditProfileModal()">Complete profile</button>';
+      } else if (s.conflicts) {
+        html = '<span>Some answers in your profile contradict each other, so the affected schemes are on hold.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Fix now</button>';
+      } else if (nq) {
+        html = '<span>' + plural(nq, 'question') + (d.questionnaire.deferred ? ' (and more after these)' : '') + ' will decide your remaining schemes.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Answer now</button>';
+      } else if (pending) {
+        html = '<span>All your questions are answered. ' + plural(pending, 'scheme') + ' are still having their official guidelines read — they will be decided automatically (and we will ask you if anything else is needed).</span>';
+      }
+      if (!html) { if (b) b.remove(); return; }
       if (!b) { b = document.createElement('div'); b.id = 'ym-profile-banner'; b.className = 'ym-banner'; grid.parentNode.insertBefore(b, grid); }
-      b.innerHTML = sparse ?
-        '<span>Your profile has only a few details, so most schemes can\'t be decided yet. Completing it lets us confirm your matches.</span><button class="ym-btn primary" style="margin-left:auto" onclick="openEditProfileModal()">Complete profile</button>' :
-        '<span>Some answers in your profile contradict each other, so the affected schemes are on hold.</span><button class="ym-btn primary" style="margin-left:auto" onclick="YM.q.open()">Fix now</button>';
+      b.innerHTML = html;
     },
     renderStats: function () {
       var s = (Matches.data && Matches.data.summary) || {};
@@ -450,13 +459,16 @@
     var chip = { eligible: '✓ Fully eligible', possible: '? Possibly eligible', ineligible: '✕ Not eligible' }[r.status];
     var why = '';
     if (r.status === 'possible') {
-      if (r.reason_code === 'full_review_pending' || r.reason_code === 'review_incomplete') why = 'We are still verifying this scheme\'s full guidelines.';
+      if (r.basis === 'pending') why = 'We are still reading this scheme\'s official guidelines — it will be decided automatically.';
       else why = 'Needs: ' + r.unresolved.slice(0, 2).map(function (u) { return esc(u.description); }).join('; ') + (r.unresolved.length > 2 ? ' (+' + (r.unresolved.length - 2) + ' more)' : '');
     } else if (r.status === 'ineligible' && r.blocking.length) {
       var b = r.blocking[0];
       why = (b.acquirable ? 'You can become eligible: ' : 'Reason: ') + esc(b.description);
     } else if (r.status === 'eligible') {
       why = 'You meet every eligibility condition in the scheme guidelines.';
+    }
+    if (r.basis === 'summary' && r.status !== 'possible') {
+      why += ' <i>(decided from the scheme summary — the official guidelines could not be analysed automatically)</i>';
     }
     w.innerHTML = '<div class="ym-card-body">' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="ym-chip ' + r.status + '">' + chip + '</span>' +
@@ -583,7 +595,11 @@
         body.innerHTML = '<div style="text-align:center;padding:20px 6px"><div style="font-size:34px">✅</div>' +
           '<div style="font-weight:800;font-size:17px;color:#0f172a;margin:6px 0">Thank you — your answers are saved</div>' +
           '<div style="font-size:13px;color:#475569">' + (s.eligible || 0) + ' fully eligible · ' + (s.possible || 0) + ' possibly eligible · ' + (s.ineligible || 0) + ' not eligible</div>' +
-          (s.analysis_in_progress ? '<div style="font-size:12px;color:#64748b;margin-top:8px">' + s.analysis_in_progress + ' schemes are still being analysed — results update automatically.</div>' : '') + '</div>';
+          (function () {
+            var pend = (d.possible || []).filter(function (r) { return r.basis === 'pending'; }).length;
+            return pend ? '<div style="font-size:12px;color:#64748b;margin-top:8px">' + plural(pend, 'scheme') +
+              ' are still having their official guidelines read — they will be decided automatically.</div>' : '';
+          })() + '</div>';
         var ok = document.createElement('button'); ok.className = 'ym-btn primary'; ok.textContent = 'See my matches';
         ok.onclick = function () { Q.ov.close(); Matches.setTab('eligible'); };
         foot.appendChild(ok);

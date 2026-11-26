@@ -406,7 +406,7 @@ def test_classification_rules(ctx):
     assert detail(u, s_ok)["status"] == "possible"            # state unknown: never eligible, never ineligible
     store.set_attributes(u, {"state": "Karnataka"}, source="profile")
     assert detail(u, s_ok)["status"] == "eligible"
-    assert detail(u, s_inc)["status"] == "possible"           # incomplete review can't confirm eligibility
+    assert detail(u, s_inc)["status"] == "eligible"           # reviewed: decided (open points become questions)
     store.set_attributes(u, {"state": "Kerala"}, source="profile")
     d = detail(u, s_ok)
     assert d["status"] == "ineligible" and d["blocking"][0]["attribute"] == "state"
@@ -552,17 +552,25 @@ def test_llm_failure_is_never_fail_open(ctx, fake_llm):
     assert row.status == "failed"
     pipeline.INDEX.invalidate()
     d = detail(u, s)
-    assert d["status"] == "possible" and d["analysis"] in ("failed", "pending", "in_progress")   # never "eligible"
-    # recovery: the failed attempt is retried after the back-off window
-    row.created_at = datetime.utcnow() - timedelta(hours=7); M.db.session.commit()
+    assert d["status"] == "possible" and d["basis"] == "pending"     # one failure never decides anything
+    # a second failed attempt -> decided from the scheme's summary data, clearly labelled
+    extraction.run_extraction(s, M.Condition.query.filter_by(scheme_id=s.id).all())
+    pipeline.INDEX.invalidate()
+    d = detail(u, s)
+    assert d["status"] == "eligible" and d["basis"] == "summary"
+    # recovery: a later successful analysis replaces the summary-based decision
+    for r in M.SchemeRequirementSet.query.filter_by(scheme_id=s.id).all():
+        r.created_at = datetime.utcnow() - timedelta(hours=7)
+    M.db.session.commit()
     fake_llm.fail.clear()
     fake_llm.handlers["requirement_extraction"] = lambda p: {
         "summary": "Goa residents.", "requirements": [{"id": "R1", "description": "Goa resident", "attribute": "state",
                                                       "operator": "eq", "value": "goa", "evidence": "residents of Goa"}],
         "logic": {"op": "all", "items": ["R1"]}}
-    assert extraction.ensure_requirement_set(s).status == "ok"
+    assert extraction.ensure_requirement_set(s, force=True).status == "ok"
     pipeline.INDEX.invalidate()
-    assert detail(u, s)["status"] == "eligible"
+    d = detail(u, s)
+    assert d["status"] == "eligible" and d["basis"] == "guidelines"
 
 
 # --------------------------------------------------------------------------- 18
@@ -767,8 +775,7 @@ def test_review_contested_condition_never_decides_alone(ctx):
     u = make_user()
     store.set_attributes(u, {"state": "Nagaland", "occupation": "Farmer"}, source="profile")
     d = detail(u, s)
-    assert d["status"] == "possible" and d["reason_code"] == "sources_disagree"
-    assert d["questionnaire"]["questions"] == []                  # needs verification, not a question
+    assert d["status"] == "eligible"                              # the reviewed OR-logic decides
 
 
 def test_review_not_applicable_is_neutral_in_any():
@@ -793,7 +800,7 @@ def test_review_empty_requirement_set_cannot_confirm(ctx, fake_llm):
     fake_llm.handlers["requirement_extraction"] = lambda p: {"summary": "Open to all citizens.", "requirements": [],
                                                              "logic": {"op": "all", "items": []}}
     row = extraction.run_extraction(s, [])
-    assert row.status == "ok" and json.loads(row.notes_json)["complete"] is False
+    assert row.status == "failed"
     pipeline.INDEX.invalidate()
     assert detail(make_user(), s)["status"] == "possible"
 
@@ -810,7 +817,12 @@ def test_review_unverified_alternative_keeps_or_group_open(ctx, fake_llm):
     pipeline.INDEX.invalidate()
     u = make_user()
     store.set_attributes(u, {"is_farmer": False}, source="profile")
-    assert detail(u, s)["status"] == "possible"                    # not a wrong rejection
+    d = detail(u, s)
+    assert d["status"] == "possible"                               # not a wrong rejection
+    q = d["questionnaire"]["questions"][0]
+    assert q["attribute"].startswith("x_cond_")
+    store.set_attributes(u, {q["attribute"]: True}, source="questionnaire")
+    assert detail(u, s)["status"] == "eligible"
 
 
 def test_review_conflict_propagates_to_derived_facts(ctx):
@@ -833,7 +845,11 @@ def test_review_usable_answer_is_never_reasked(ctx):
     u = make_user()
     store.set_attributes(u, {"district": "Haveli"}, source="profile")
     d = detail(u, s)
-    assert d["status"] == "possible" and d["questionnaire"]["questions"] == []
+    qs = d["questionnaire"]["questions"]
+    assert d["status"] == "possible" and len(qs) == 1
+    assert qs[0]["attribute"].startswith("x_cond_") and "Lives in Pune district" in qs[0]["text"]
+    store.set_attributes(u, {qs[0]["attribute"]: False}, source="questionnaire")
+    assert detail(u, s)["status"] == "ineligible"
 
 
 def test_review_malformed_requirement_does_not_crash():
@@ -867,3 +883,65 @@ def test_review_sheet_rescan_never_overwrites_newer_answer(flask_app, fake_llm):
         res = sheets.scan(M.User.query.get(u.id), _filled_page_png(items, 0, sheet["pages"], row.code, {no: ["A"]}))
         assert res["saved"] == [] and res["needs_confirmation"][0]["attribute"] == "is_farmer"
         assert store.snapshot(M.User.query.get(u.id)).get("is_farmer").value is False
+
+
+
+# --------------------------------------------------------------------------- closure: nothing stays "possible"
+def test_organisation_schemes_share_one_question(ctx):
+    a, b = make_scheme("Startup Grant C1"), make_scheme("NGO Grant C2")
+    for sch in (a, b):
+        ai_set(sch, [{"id": "R1", "description": "Registered entity", "attribute": "x_is_registered_entity_c1",
+                      "operator": "is_true"}], {"op": "all", "items": ["R1"]},
+               notes={"complete": False, "beneficiary_type": "organisation", "admin": []})
+    u = make_user()
+    qa = [q["attribute"] for q in detail(u, a)["questionnaire"]["questions"]]
+    assert "applies_as_organisation" in qa
+    store.set_attributes(u, {"applies_as_organisation": False}, source="questionnaire")
+    assert detail(u, a)["status"] == "ineligible" and detail(u, b)["status"] == "ineligible"
+
+
+def test_answering_every_question_leaves_no_scheme_possible(ctx):
+    """Property: keep answering whatever the questionnaire asks; once it has nothing left to ask,
+    every analysed scheme is either eligible or not eligible."""
+    import random
+    rnd = random.Random(7)
+    define_dynamic("x_has_trade_licence_c3", "Holds a trade licence", "Do you hold a trade licence?")
+    kinds = []
+    s1 = make_scheme("Mixed Conditions C3", conditions=[("occupation", "eq", "Micro Enterprise", "hard", "micro enterprises")])
+    cid = str(M.Condition.query.filter_by(scheme_id=s1.id).first().id)
+    ai_set(s1, [{"id": "R1", "description": "Aged 18-40", "attribute": "age", "operator": "between", "value": [18, 40]},
+                {"id": "R2", "description": "Holds a trade licence", "attribute": "x_has_trade_licence_c3", "operator": "is_true"},
+                {"id": "R3", "description": "Unverifiable condition", "attribute": "__unverified__", "operator": "is_true",
+                 "askable": False, "needs_review": True}],
+           {"op": "all", "items": ["R1", {"op": "any", "items": ["R2", "R3"]}]},
+           review=[{"condition_id": cid, "verdict": "supported", "override_accepted": False}])
+    s2 = make_scheme("Ration Scheme C4")
+    ai_set(s2, [{"id": "R1", "description": "AAY card", "attribute": "ration_card_type", "operator": "in", "value": ["aay"]},
+                {"id": "R2", "description": "Lives in Pune district", "attribute": "district", "operator": "eq", "value": "Pune"}],
+           {"op": "all", "items": ["R1", "R2"]})
+    s3 = make_scheme("Org Scheme C5")
+    ai_set(s3, [{"id": "R1", "description": "Rural", "attribute": "residence_area", "operator": "eq", "value": "rural"}],
+           {"op": "all", "items": ["R1"]}, notes={"beneficiary_type": "organisation", "admin": []})
+    schemes = [s1, s2, s3]
+    for trial in range(5):
+        u = make_user()
+        store.set_attributes(u, {"district": "Haveli"}, source="profile")
+        for _ in range(30):
+            qs = []
+            for sch in schemes:
+                qs += detail(u, sch)["questionnaire"]["questions"]
+            if not qs:
+                break
+            q = qs[0]
+            a = REGISTRY.get(q["attribute"])
+            if q["input"] == "yesno":
+                val = rnd.choice([True, False])
+            elif q.get("options"):
+                val = rnd.choice([o["value"] for o in q["options"]])
+            elif q["input"] == "date":
+                val = "1995-06-15"
+            else:
+                val = rnd.choice([25, 50]) if a.type in ("int", "float") else "Pune"
+            store.set_attributes(u, {q["attribute"]: val}, source="questionnaire")
+        statuses = {sch.name: detail(u, sch)["status"] for sch in schemes}
+        assert "possible" not in statuses.values(), statuses
