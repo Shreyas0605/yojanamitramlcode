@@ -112,7 +112,7 @@ def allowed_file(filename):
 # ----------------- Gemini AI Setup -----------------
 # The key is read from the environment (.env) only — never hardcode or print secrets.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-print(f"GEMINI_API_KEY loaded: {'…' + GEMINI_API_KEY[-4:] if GEMINI_API_KEY else 'NOT SET'}")
+print(f"GEMINI_API_KEY: {'configured' if GEMINI_API_KEY else 'NOT SET'}")
 
 # Rate limiter for premium tier (1000 RPM)
 class RateLimiter:

@@ -89,7 +89,7 @@ def define_models(db, User, Scheme, Condition):
         scheme_id = db.Column(db.Integer, db.ForeignKey("scheme.id", ondelete="CASCADE"), nullable=False, index=True)
         text_hash = db.Column(db.String(64), nullable=False, index=True)
         version = db.Column(db.Integer, nullable=False, default=1)
-        status = db.Column(db.String(16), nullable=False)          # ok | failed
+        status = db.Column(db.String(16), nullable=False)          # ok | incomplete | failed
         requirements_json = db.Column(db.Text, nullable=True)
         logic_json = db.Column(db.Text, nullable=True)
         documents_json = db.Column(db.Text, nullable=True)

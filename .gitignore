@@ -84,3 +84,6 @@ diag_*.py
 # OS
 .DS_Store
 Thumbs.db
+
+# Extraction-overhaul benchmark artifacts (public scheme texts, ground truth, metrics; scanned: no secrets)
+!stress_test/overhaul/**/*.json

@@ -128,7 +128,7 @@ meta = {"extraction_version": extraction.EXTRACTION_VERSION, "total_schemes": le
         "incomplete_count": sum(1 for r in ordered if r["status"] == "incomplete"),
         "failed_count": sum(1 for r in ordered if r["status"] == "failed"),
         "deferred_count": sum(1 for r in ordered if r["status"] == "deferred"),
-        "db_path": _DB, "elapsed_s": round(time.time() - t_start, 1), "llm_stats": llm.stats(),
+        "db_path": os.path.basename(_DB), "elapsed_s": round(time.time() - t_start, 1), "llm_stats": llm.stats(),
         "provider_order": os.getenv("YM_LLM_ORDER", llm.DEFAULT_ORDER), "chunk_chars": extraction.CHUNK_CHARS,
         "verify_rounds": extraction.VERIFY_ROUNDS, "field_limits": None}
 json.dump({"meta": meta, "results": ordered}, open(args.out, "w", encoding="utf-8"), indent=1, default=str)

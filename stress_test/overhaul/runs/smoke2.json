@@ -1,0 +1,2356 @@
+{
+ "meta": {
+  "extraction_version": "ym-req-v3",
+  "total_schemes": 5,
+  "ok_count": 5,
+  "incomplete_count": 0,
+  "failed_count": 0,
+  "deferred_count": 0,
+  "db_path": "C:/Users/<user>/AppData/Local/Temp/ym_bench_2ajjtq6e/bench.db",
+  "elapsed_s": 25.5,
+  "llm_stats": {
+   "calls": 14,
+   "ok": 14,
+   "invalid_output": 0,
+   "failures": 0,
+   "by_purpose": {
+    "requirement_extraction": {
+     "calls": 5,
+     "ok": 5
+    },
+    "requirement_correction": {
+     "calls": 2,
+     "ok": 2
+    },
+    "requirement_verification": {
+     "calls": 6,
+     "ok": 6
+    },
+    "requirement_repair": {
+     "calls": 1,
+     "ok": 1
+    }
+   },
+   "providers": {
+    "nvidia": {
+     "configured": true,
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "circuit_open": false,
+     "last_error": ""
+    },
+    "gemini": {
+     "configured": true,
+     "model": "gemini-flash-latest",
+     "circuit_open": false,
+     "last_error": ""
+    },
+    "anthropic": {
+     "configured": false,
+     "model": "claude-opus-5-5",
+     "circuit_open": false,
+     "last_error": ""
+    },
+    "nvidia_alt": {
+     "configured": true,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "circuit_open": false,
+     "last_error": ""
+    }
+   },
+   "enabled": true
+  },
+  "provider_order": "nvidia,gemini,anthropic,nvidia_alt",
+  "chunk_chars": 20000,
+  "verify_rounds": 2,
+  "field_limits": null
+ },
+ "results": [
+  {
+   "scheme_code": "ST01",
+   "scheme_id": 1,
+   "name": "Karnataka Yuva Nidhi Stipend Scheme",
+   "elapsed_s": 8.23,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "67688e6123ecf93ad814be38e5f1e7fe603d5769317489f392014f86c21c0851",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 9,
+    "units_candidate": 6,
+    "chunks": 1,
+    "unit_status": {
+     "S3": "background",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S6": "requirement",
+     "S7": "requirement",
+     "S9": "document"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 1,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 426,
+    "truncated": false,
+    "unit_chars": 410,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 7.38,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 0.83,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must be a permanent resident (domicile) of Karnataka",
+     "condition_text": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "category": "residence",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "applies_when": null,
+     "evidence": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Applicant must be a permanent resident (domicile) of Karnataka",
+     "condition_text": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "category": "residence",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "is_domicile_of_state",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant age must be between 18 and 35 years",
+     "condition_text": "The applicant must be between 18 and 35 years of age.",
+     "category": "age",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      35.0
+     ],
+     "applies_when": null,
+     "evidence": "The applicant must be between 18 and 35 years of age.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R4": {
+     "id": "R4",
+     "description": "Annual family income must be at most Rs 300000",
+     "condition_text": "Annual family income must not exceed Rs. 3,00,000.",
+     "category": "income",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "household",
+     "mandatory": true,
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 300000.0,
+     "applies_when": null,
+     "evidence": "Annual family income must not exceed Rs. 3,00,000.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R5": {
+     "id": "R5",
+     "description": "Applicant must currently be unemployed",
+     "condition_text": "The applicant must currently be unemployed.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "employment_status",
+     "operator": "eq",
+     "value": "unemployed",
+     "applies_when": null,
+     "evidence": "The applicant must currently be unemployed.",
+     "units": [
+      "S7"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Aadhaar Card",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Domicile Certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Income Certificate",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Monthly unemployment allowance for educated youth aged 18-35 who are permanent residents of Karnataka, currently unemployed, and have annual family income not exceeding Rs 300000.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 5,
+   "questions_generated": [
+    {
+     "id": "q_state",
+     "attribute": "state",
+     "kind": "ask",
+     "text": "Which state or union territory do you live in?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "andhra_pradesh",
+       "label": "Andhra Pradesh"
+      },
+      {
+       "value": "arunachal_pradesh",
+       "label": "Arunachal Pradesh"
+      },
+      {
+       "value": "assam",
+       "label": "Assam"
+      },
+      {
+       "value": "bihar",
+       "label": "Bihar"
+      },
+      {
+       "value": "chhattisgarh",
+       "label": "Chhattisgarh"
+      },
+      {
+       "value": "goa",
+       "label": "Goa"
+      },
+      {
+       "value": "gujarat",
+       "label": "Gujarat"
+      },
+      {
+       "value": "haryana",
+       "label": "Haryana"
+      },
+      {
+       "value": "himachal_pradesh",
+       "label": "Himachal Pradesh"
+      },
+      {
+       "value": "jharkhand",
+       "label": "Jharkhand"
+      },
+      {
+       "value": "karnataka",
+       "label": "Karnataka"
+      },
+      {
+       "value": "kerala",
+       "label": "Kerala"
+      },
+      {
+       "value": "madhya_pradesh",
+       "label": "Madhya Pradesh"
+      },
+      {
+       "value": "maharashtra",
+       "label": "Maharashtra"
+      },
+      {
+       "value": "manipur",
+       "label": "Manipur"
+      },
+      {
+       "value": "meghalaya",
+       "label": "Meghalaya"
+      },
+      {
+       "value": "mizoram",
+       "label": "Mizoram"
+      },
+      {
+       "value": "nagaland",
+       "label": "Nagaland"
+      },
+      {
+       "value": "odisha",
+       "label": "Odisha"
+      },
+      {
+       "value": "punjab",
+       "label": "Punjab"
+      },
+      {
+       "value": "rajasthan",
+       "label": "Rajasthan"
+      },
+      {
+       "value": "sikkim",
+       "label": "Sikkim"
+      },
+      {
+       "value": "tamil_nadu",
+       "label": "Tamil Nadu"
+      },
+      {
+       "value": "telangana",
+       "label": "Telangana"
+      },
+      {
+       "value": "tripura",
+       "label": "Tripura"
+      },
+      {
+       "value": "uttar_pradesh",
+       "label": "Uttar Pradesh"
+      },
+      {
+       "value": "uttarakhand",
+       "label": "Uttarakhand"
+      },
+      {
+       "value": "west_bengal",
+       "label": "West Bengal"
+      },
+      {
+       "value": "andaman_nicobar",
+       "label": "Andaman & Nicobar Islands"
+      },
+      {
+       "value": "chandigarh",
+       "label": "Chandigarh"
+      },
+      {
+       "value": "dnh_dd",
+       "label": "Dadra & Nagar Haveli and Daman & Diu"
+      },
+      {
+       "value": "delhi",
+       "label": "Delhi"
+      },
+      {
+       "value": "jammu_kashmir",
+       "label": "Jammu & Kashmir"
+      },
+      {
+       "value": "ladakh",
+       "label": "Ladakh"
+      },
+      {
+       "value": "lakshadweep",
+       "label": "Lakshadweep"
+      },
+      {
+       "value": "puducherry",
+       "label": "Puducherry"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "Karnataka Yuva Nidhi Stipend Scheme"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a permanent resident (domicile) of Karnataka"
+     ]
+    },
+    {
+     "id": "q_is_domicile_of_state",
+     "attribute": "is_domicile_of_state",
+     "kind": "ask",
+     "text": "Are you a permanent resident (domicile) of the state you live in?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "Karnataka Yuva Nidhi Stipend Scheme"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a permanent resident (domicile) of Karnataka"
+     ]
+    },
+    {
+     "id": "q_date_of_birth",
+     "attribute": "date_of_birth",
+     "kind": "ask",
+     "text": "What is your date of birth?",
+     "input": "date",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "Karnataka Yuva Nidhi Stipend Scheme"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant age must be between 18 and 35 years"
+     ]
+    },
+    {
+     "id": "q_annual_family_income",
+     "attribute": "annual_family_income",
+     "kind": "ask",
+     "text": "What is your family's total annual income from all sources (in rupees)?",
+     "input": "number",
+     "help": "",
+     "note": "",
+     "unit": "\u20b9 per year",
+     "min": 0,
+     "max": 10000000000.0,
+     "show_if": null,
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "Karnataka Yuva Nidhi Stipend Scheme"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Annual family income must be at most Rs 300000"
+     ]
+    },
+    {
+     "id": "q_employment_status",
+     "attribute": "employment_status",
+     "kind": "ask",
+     "text": "What is your current employment status?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "full_time",
+       "label": "Full-Time Employed"
+      },
+      {
+       "value": "part_time",
+       "label": "Part-Time Employed"
+      },
+      {
+       "value": "self_employed",
+       "label": "Self-Employed"
+      },
+      {
+       "value": "unemployed",
+       "label": "Unemployed"
+      },
+      {
+       "value": "student",
+       "label": "Student"
+      },
+      {
+       "value": "retired",
+       "label": "Retired"
+      },
+      {
+       "value": "homemaker",
+       "label": "Homemaker"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "Karnataka Yuva Nidhi Stipend Scheme"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must currently be unemployed"
+     ]
+    }
+   ]
+  },
+  {
+   "scheme_code": "ST09",
+   "scheme_id": 2,
+   "name": "Matsya Boat Engine Safety Retrofit",
+   "elapsed_s": 12.08,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "5e884bdc62ba178dbf3e44cd0919b3d6b508f439bd757226bd1c85cd3d3f344d",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 8,
+    "units_candidate": 4,
+    "chunks": 1,
+    "unit_status": {
+     "S3": "not_a_condition (verified)",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S6": "requirement"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 1,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [
+       "S3"
+      ],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 397,
+    "truncated": false,
+    "unit_chars": 382,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 6.06,
+      "errors": []
+     },
+     {
+      "stage": "correct",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 5.04,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 0.96,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Must hold a valid marine fishing licence issued by the Fisheries Department",
+     "condition_text": "Applicant must hold a valid marine fishing licence issued by the Fisheries Department.",
+     "category": "certification",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_has_valid_marine_fishing_licence_issued_by_fisheries_department",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must hold a valid marine fishing licence issued by the Fisheries Department.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": true,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Must have at least 3 years of active sea-fishing experience",
+     "condition_text": "Applicant must have at least 3 years of active sea-fishing experience.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_has_at_least_3_years_active_sea_fishing_experience",
+     "operator": "gte",
+     "value": 3.0,
+     "applies_when": null,
+     "evidence": "Applicant must have at least 3 years of active sea-fishing experience.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Boat length must be at most 12 metres",
+     "condition_text": "Applicant's boat length must not exceed 12 metres.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_boat_length_metres",
+     "operator": "lte",
+     "value": 12.0,
+     "applies_when": null,
+     "evidence": "Applicant's boat length must not exceed 12 metres.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Fishing licence",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Boat registration",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Financial aid for licensed traditional marine fishers with at least 3 years of active sea-fishing experience and a boat not exceeding 12 metres.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [
+    {
+     "id": "x_has_valid_marine_fishing_licence_issued_by_fisheries_department",
+     "label": "Holds a valid marine fishing licence issued by the Fisheries Department",
+     "data_type": "bool",
+     "question": "Do you hold a valid marine fishing licence issued by the Fisheries Department?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    },
+    {
+     "id": "x_has_at_least_3_years_active_sea_fishing_experience",
+     "label": "Has at least 3 years of active sea-fishing experience",
+     "data_type": "int",
+     "question": "Do you have at least 3 years of active sea-fishing experience?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    },
+    {
+     "id": "x_boat_length_metres",
+     "label": "Boat length in metres",
+     "data_type": "float",
+     "question": "What is the length of your boat in metres?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    }
+   ],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 3,
+   "questions_generated": [
+    {
+     "id": "q_x_has_valid_marine_fishing_licence_issued_by_fisheries_department",
+     "attribute": "x_has_valid_marine_fishing_licence_issued_by_fisheries_department",
+     "kind": "ask",
+     "text": "Do you hold a valid marine fishing licence issued by the Fisheries Department?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Matsya Boat Engine Safety Retrofit"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Must hold a valid marine fishing licence issued by the Fisheries Department"
+     ]
+    },
+    {
+     "id": "q_x_has_at_least_3_years_active_sea_fishing_experience",
+     "attribute": "x_has_at_least_3_years_active_sea_fishing_experience",
+     "kind": "ask",
+     "text": "Do you have at least 3 years of active sea-fishing experience?",
+     "input": "number",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Matsya Boat Engine Safety Retrofit"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Must have at least 3 years of active sea-fishing experience"
+     ]
+    },
+    {
+     "id": "q_x_boat_length_metres",
+     "attribute": "x_boat_length_metres",
+     "kind": "ask",
+     "text": "What is the length of your boat in metres?",
+     "input": "number",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Matsya Boat Engine Safety Retrofit"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Boat length must be at most 12 metres"
+     ]
+    }
+   ]
+  },
+  {
+   "scheme_code": "ST15",
+   "scheme_id": 3,
+   "name": "Yuva Tech & Skill Placement Incentive",
+   "elapsed_s": 25.49,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "1a37a7ddd25b880865433e5e131e43181b084b5fe5ae95860b6c64e457f25005",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 8,
+    "units_candidate": 6,
+    "chunks": 1,
+    "unit_status": {
+     "S2": "background",
+     "S3": "background",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S6": "requirement",
+     "S8": "document"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 2,
+      "initial_wrong": [
+       {
+        "id": "R4",
+        "problem": "text says earning less than Rs. 1,50,000 annually; verbatim yes/no attribute does not contain the threshold and lets the applicant self-certify without checking the fact"
+       },
+       {
+        "id": "R5",
+        "problem": "verbatim yes/no attribute does not contain the conditions and lets the applicant self-certify without checking Diploma/certificate or work experience"
+       }
+      ],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 495,
+    "truncated": false,
+    "unit_chars": 480,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 10.62,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 2.53,
+      "errors": []
+     },
+     {
+      "stage": "repair",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 11.36,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 0.96,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must be a resident of Karnataka",
+     "condition_text": "Applicant must be a resident of Karnataka AND belong to SC, ST, or OBC category.",
+     "category": "residence",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "applies_when": null,
+     "evidence": "Applicant must be a resident of Karnataka AND belong to SC, ST, or OBC category.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Applicant must be a permanent resident (domicile) of Karnataka",
+     "condition_text": "Applicant must be a resident of Karnataka AND belong to SC, ST, or OBC category.",
+     "category": "domicile",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "is_domicile_of_state",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must be a resident of Karnataka AND belong to SC, ST, or OBC category.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must belong to SC, ST, or OBC category",
+     "condition_text": "Applicant must be a resident of Karnataka AND belong to SC, ST, or OBC category.",
+     "category": "social_category",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "applies_when": null,
+     "evidence": "Applicant must be a resident of Karnataka AND belong to SC, ST, or OBC category.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R4": {
+     "id": "R4",
+     "description": "Applicant must be unemployed",
+     "condition_text": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "employment_status",
+     "operator": "eq",
+     "value": "unemployed",
+     "applies_when": null,
+     "evidence": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R5": {
+     "id": "R5",
+     "description": "Applicant must have annual income less than Rs. 1,50,000",
+     "condition_text": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually.",
+     "category": "income",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "annual_income",
+     "operator": "lt",
+     "value": 150000.0,
+     "applies_when": null,
+     "evidence": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R6": {
+     "id": "R6",
+     "description": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "condition_text": "Applicant must possess a Diploma OR a recognised skill certificate, AND have at least one year of relevant work experience.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must possess a Diploma OR a recognised skill certificate, AND have at least one year of relevant work experience.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "procedural",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R7": {
+     "id": "R7",
+     "description": "Applicant must have at least one year of relevant work experience",
+     "condition_text": "Applicant must possess a Diploma OR a recognised skill certificate, AND have at least one year of relevant work experience.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_has_at_least_one_year_of_relevant_work_experience",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must possess a Diploma OR a recognised skill certificate, AND have at least one year of relevant work experience.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3",
+     {
+      "op": "any",
+      "items": [
+       "R4",
+       "R5"
+      ]
+     },
+     "R6",
+     "R7"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Caste certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Diploma or Skill certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Experience letter",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Placement grant for Karnataka residents belonging to SC, ST, or OBC who are unemployed or earn under Rs. 1,50,000 annually and hold a Diploma or skill certificate with at least one year of relevant work experience.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [
+    {
+     "id": "x_has_at_least_one_year_of_relevant_work_experience",
+     "label": "Has at least one year of relevant work experience",
+     "data_type": "bool",
+     "question": "Do you have at least one year of relevant work experience?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    }
+   ],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 7,
+   "questions_generated": [
+    {
+     "id": "q_state",
+     "attribute": "state",
+     "kind": "ask",
+     "text": "Which state or union territory do you live in?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "andhra_pradesh",
+       "label": "Andhra Pradesh"
+      },
+      {
+       "value": "arunachal_pradesh",
+       "label": "Arunachal Pradesh"
+      },
+      {
+       "value": "assam",
+       "label": "Assam"
+      },
+      {
+       "value": "bihar",
+       "label": "Bihar"
+      },
+      {
+       "value": "chhattisgarh",
+       "label": "Chhattisgarh"
+      },
+      {
+       "value": "goa",
+       "label": "Goa"
+      },
+      {
+       "value": "gujarat",
+       "label": "Gujarat"
+      },
+      {
+       "value": "haryana",
+       "label": "Haryana"
+      },
+      {
+       "value": "himachal_pradesh",
+       "label": "Himachal Pradesh"
+      },
+      {
+       "value": "jharkhand",
+       "label": "Jharkhand"
+      },
+      {
+       "value": "karnataka",
+       "label": "Karnataka"
+      },
+      {
+       "value": "kerala",
+       "label": "Kerala"
+      },
+      {
+       "value": "madhya_pradesh",
+       "label": "Madhya Pradesh"
+      },
+      {
+       "value": "maharashtra",
+       "label": "Maharashtra"
+      },
+      {
+       "value": "manipur",
+       "label": "Manipur"
+      },
+      {
+       "value": "meghalaya",
+       "label": "Meghalaya"
+      },
+      {
+       "value": "mizoram",
+       "label": "Mizoram"
+      },
+      {
+       "value": "nagaland",
+       "label": "Nagaland"
+      },
+      {
+       "value": "odisha",
+       "label": "Odisha"
+      },
+      {
+       "value": "punjab",
+       "label": "Punjab"
+      },
+      {
+       "value": "rajasthan",
+       "label": "Rajasthan"
+      },
+      {
+       "value": "sikkim",
+       "label": "Sikkim"
+      },
+      {
+       "value": "tamil_nadu",
+       "label": "Tamil Nadu"
+      },
+      {
+       "value": "telangana",
+       "label": "Telangana"
+      },
+      {
+       "value": "tripura",
+       "label": "Tripura"
+      },
+      {
+       "value": "uttar_pradesh",
+       "label": "Uttar Pradesh"
+      },
+      {
+       "value": "uttarakhand",
+       "label": "Uttarakhand"
+      },
+      {
+       "value": "west_bengal",
+       "label": "West Bengal"
+      },
+      {
+       "value": "andaman_nicobar",
+       "label": "Andaman & Nicobar Islands"
+      },
+      {
+       "value": "chandigarh",
+       "label": "Chandigarh"
+      },
+      {
+       "value": "dnh_dd",
+       "label": "Dadra & Nagar Haveli and Daman & Diu"
+      },
+      {
+       "value": "delhi",
+       "label": "Delhi"
+      },
+      {
+       "value": "jammu_kashmir",
+       "label": "Jammu & Kashmir"
+      },
+      {
+       "value": "ladakh",
+       "label": "Ladakh"
+      },
+      {
+       "value": "lakshadweep",
+       "label": "Lakshadweep"
+      },
+      {
+       "value": "puducherry",
+       "label": "Puducherry"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a resident of Karnataka"
+     ]
+    },
+    {
+     "id": "q_is_domicile_of_state",
+     "attribute": "is_domicile_of_state",
+     "kind": "ask",
+     "text": "Are you a permanent resident (domicile) of the state you live in?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a permanent resident (domicile) of Karnataka"
+     ]
+    },
+    {
+     "id": "q_social_category",
+     "attribute": "social_category",
+     "kind": "ask",
+     "text": "Which social category do you belong to?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "general",
+       "label": "General"
+      },
+      {
+       "value": "obc",
+       "label": "OBC"
+      },
+      {
+       "value": "obc_ii",
+       "label": "OBC-II"
+      },
+      {
+       "value": "sc",
+       "label": "SC"
+      },
+      {
+       "value": "st",
+       "label": "ST"
+      },
+      {
+       "value": "nt",
+       "label": "NT (Nomadic Tribe)"
+      },
+      {
+       "value": "vjnt",
+       "label": "VJNT"
+      },
+      {
+       "value": "dnc",
+       "label": "DNC"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must belong to SC, ST, or OBC category"
+     ]
+    },
+    {
+     "id": "q_employment_status",
+     "attribute": "employment_status",
+     "kind": "ask",
+     "text": "What is your current employment status?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "full_time",
+       "label": "Full-Time Employed"
+      },
+      {
+       "value": "part_time",
+       "label": "Part-Time Employed"
+      },
+      {
+       "value": "self_employed",
+       "label": "Self-Employed"
+      },
+      {
+       "value": "unemployed",
+       "label": "Unemployed"
+      },
+      {
+       "value": "student",
+       "label": "Student"
+      },
+      {
+       "value": "retired",
+       "label": "Retired"
+      },
+      {
+       "value": "homemaker",
+       "label": "Homemaker"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be unemployed"
+     ]
+    },
+    {
+     "id": "q_annual_income",
+     "attribute": "annual_income",
+     "kind": "ask",
+     "text": "What is your own annual income (in rupees)?",
+     "input": "number",
+     "help": "",
+     "note": "",
+     "unit": "\u20b9 per year",
+     "min": 0,
+     "max": 10000000000.0,
+     "show_if": null,
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must have annual income less than Rs. 1,50,000"
+     ]
+    },
+    {
+     "id": "q_x_cond_a816f725e897",
+     "attribute": "x_cond_a816f725e897",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must possess a Diploma OR a recognised skill certificate, AND have at least one year of relevant work experience\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must possess a Diploma OR a recognised skill certificate, AND have at least one year of relevant work experience"
+     ]
+    },
+    {
+     "id": "q_x_has_at_least_one_year_of_relevant_work_experience",
+     "attribute": "x_has_at_least_one_year_of_relevant_work_experience",
+     "kind": "ask",
+     "text": "Do you have at least one year of relevant work experience?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 3,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must have at least one year of relevant work experience"
+     ]
+    }
+   ]
+  },
+  {
+   "scheme_code": "ST20",
+   "scheme_id": 4,
+   "name": "Small Farmer Micro-Credit Interest Subvention",
+   "elapsed_s": 7.73,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "b9d5d2c2d2a3ed2fed7fbe2022abf51c97d3b900e41e28a028bb70b296d2804f",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [
+     "Interest subvention for small/marginal non-defaulting farmers."
+    ],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 10,
+    "units_candidate": 8,
+    "chunks": 1,
+    "unit_status": {
+     "S2": "background",
+     "S3": "not_a_condition",
+     "S4": "requirement",
+     "S5": "not_a_condition",
+     "S6": "requirement",
+     "S7": "requirement",
+     "S8": "requirement",
+     "S10": "document"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 1,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 434,
+    "truncated": false,
+    "unit_chars": 415,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 6.92,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 0.79,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must be a farmer",
+     "condition_text": "Applicant must be a farmer.",
+     "category": "occupation",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must be a farmer.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Agricultural land must be at most 2 hectares (4.94 acres)",
+     "condition_text": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "category": "land_property",
+     "kind": "exclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 4.94,
+     "applies_when": null,
+     "evidence": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "units": [
+      "S6"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must not have any history of bank loan default",
+     "condition_text": "Applicant must not have any history of bank loan default.",
+     "category": "other",
+     "kind": "exclusion",
+     "negate": true,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "loan_default_history",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not have any history of bank loan default.",
+     "units": [
+      "S7"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R4": {
+     "id": "R4",
+     "description": "Applicant must not receive any other state agricultural interest subsidy",
+     "condition_text": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "category": "other",
+     "kind": "exclusion",
+     "negate": true,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_receives_other_state_agricultural_interest_subsidy",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "units": [
+      "S8"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Land record",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Bank no-dues certificate",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Interest subvention for small/marginal non-defaulting farmers who own up to 2 hectares of land, have no loan default history, and do not receive any other state agricultural interest subsidy.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [
+    {
+     "id": "x_receives_other_state_agricultural_interest_subsidy",
+     "label": "Receives any other state agricultural interest subsidy",
+     "data_type": "bool",
+     "question": "Is the applicant receiving any other state agricultural interest subsidy?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    }
+   ],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 4,
+   "questions_generated": [
+    {
+     "id": "q_is_farmer",
+     "attribute": "is_farmer",
+     "kind": "ask",
+     "text": "Are you a farmer (do you cultivate land)?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 4,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a farmer"
+     ]
+    },
+    {
+     "id": "q_owns_agricultural_land",
+     "attribute": "owns_agricultural_land",
+     "kind": "ask",
+     "text": "Do you or your family own agricultural land?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 4,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": []
+    },
+    {
+     "id": "q_land_size_acres",
+     "attribute": "land_size_acres",
+     "kind": "ask",
+     "text": "How much agricultural land do you own (in acres)?",
+     "input": "number",
+     "help": "",
+     "note": "",
+     "unit": "acres",
+     "min": 0,
+     "max": 100000,
+     "show_if": {
+      "attribute": "owns_agricultural_land",
+      "op": "is_true",
+      "value": null
+     },
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 4,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Agricultural land must be at most 2 hectares (4.94 acres)"
+     ]
+    },
+    {
+     "id": "q_loan_default_history",
+     "attribute": "loan_default_history",
+     "kind": "ask",
+     "text": "Have you ever been declared a defaulter on a bank loan?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 4,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not have any history of bank loan default"
+     ]
+    },
+    {
+     "id": "q_x_receives_other_state_agricultural_interest_subsidy",
+     "attribute": "x_receives_other_state_agricultural_interest_subsidy",
+     "kind": "ask",
+     "text": "Is the applicant receiving any other state agricultural interest subsidy?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 4,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not receive any other state agricultural interest subsidy"
+     ]
+    }
+   ]
+  },
+  {
+   "scheme_code": "ST24",
+   "scheme_id": 5,
+   "name": "Agri-Enterprise Viability Fund",
+   "elapsed_s": 11.27,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "60cebc0f935f6a64867a6e06d22ba495cd817d7d46f9e90cbfce60e3f574af00",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [
+     "project proposal must be approved by the district committee"
+    ],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 8,
+    "units_candidate": 5,
+    "chunks": 1,
+    "unit_status": {
+     "S3": "not_a_condition (verified)",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S6": "requirement",
+     "S7": "benefit"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 1,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [
+       "S3"
+      ],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 456,
+    "truncated": false,
+    "unit_chars": 441,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 6.44,
+      "errors": []
+     },
+     {
+      "stage": "correct",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 4.01,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 0.81,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must demonstrate financial capacity to contribute their 25% promoter share",
+     "condition_text": "Applicant must demonstrate financial capacity to contribute their 25% promoter share.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must demonstrate financial capacity to contribute their 25% promoter share.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "subjective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Applicant should have a satisfactory project proposal approved by the district committee",
+     "condition_text": "Applicant should have a satisfactory project proposal approved by the district committee.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant should have a satisfactory project proposal approved by the district committee.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "subjective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must fulfil additional conditions prescribed by the competent authority",
+     "condition_text": "Applicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "subjective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   },
+   "documents": [
+    {
+     "name": "DPR",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Bank solvency letter",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "The Agri-Enterprise Viability Fund provides a matching grant to individuals who can contribute a 25% promoter share and have a district-committee-approved project proposal.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 3,
+   "questions_generated": [
+    {
+     "id": "q_x_cond_28a87eb42c7a",
+     "attribute": "x_cond_28a87eb42c7a",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must demonstrate financial capacity to contribute their 25% promoter share\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 5,
+       "name": "Agri-Enterprise Viability Fund"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must demonstrate financial capacity to contribute their 25% promoter share"
+     ]
+    },
+    {
+     "id": "q_x_cond_ccdd00ead329",
+     "attribute": "x_cond_ccdd00ead329",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant should have a satisfactory project proposal approved by the district committee\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 5,
+       "name": "Agri-Enterprise Viability Fund"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant should have a satisfactory project proposal approved by the district committee"
+     ]
+    },
+    {
+     "id": "q_x_cond_dd55b270be70",
+     "attribute": "x_cond_dd55b270be70",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 5,
+       "name": "Agri-Enterprise Viability Fund"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time"
+     ]
+    }
+   ]
+  }
+ ]
+}

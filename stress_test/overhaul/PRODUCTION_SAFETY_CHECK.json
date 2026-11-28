@@ -1,0 +1,96 @@
+{
+ "before": {
+  "scheme": 4249,
+  "condition": null,
+  "user": 10,
+  "ym_user_attribute": 187,
+  "ym_user_attribute_history": 203,
+  "ym_scheme_requirements": 4364,
+  "ym_attribute_definition": 4594,
+  "scheme_clarifications": 1,
+  "ym_questionnaire_sheet": 0,
+  "ym_match_run": 0,
+  "user_attribute_checksum": "4d44968b526066ca",
+  "scheme_checksum": "169e78e179c19ea8"
+ },
+ "index": {
+  "schemes": 4235,
+  "complete_sets": 0,
+  "reviewed_sets": 0,
+  "extraction_version": "ym-req-v3"
+ },
+ "api_samples": [
+  {
+   "summary": {
+    "analysis_in_progress": 0,
+    "awaiting_review": 125,
+    "conflicts": 0,
+    "eligible": 0,
+    "ineligible": 4097,
+    "possible": 138,
+    "profile_facts": 40,
+    "total": 4235
+   },
+   "questions": 4
+  },
+  {
+   "summary": {
+    "analysis_in_progress": 0,
+    "awaiting_review": 43,
+    "conflicts": 0,
+    "eligible": 0,
+    "ineligible": 3698,
+    "possible": 537,
+    "profile_facts": 6,
+    "total": 4235
+   },
+   "questions": 39
+  },
+  {
+   "summary": {
+    "analysis_in_progress": 0,
+    "awaiting_review": 59,
+    "conflicts": 0,
+    "eligible": 0,
+    "ineligible": 4047,
+    "possible": 188,
+    "profile_facts": 19,
+    "total": 4235
+   },
+   "questions": 17
+  }
+ ],
+ "users_checked": 7,
+ "eligible_verdicts_during_transition": 0,
+ "api_endpoints_ok_for_users": 3,
+ "errors": [],
+ "after": {
+  "scheme": 4249,
+  "condition": null,
+  "user": 10,
+  "ym_user_attribute": 187,
+  "ym_user_attribute_history": 203,
+  "ym_scheme_requirements": 4364,
+  "ym_attribute_definition": 4594,
+  "scheme_clarifications": 1,
+  "ym_questionnaire_sheet": 0,
+  "ym_match_run": 0,
+  "user_attribute_checksum": "4d44968b526066ca",
+  "scheme_checksum": "169e78e179c19ea8"
+ },
+ "production_untouched": true,
+ "copy_after": {
+  "scheme": 4249,
+  "condition": null,
+  "user": 10,
+  "ym_user_attribute": 187,
+  "ym_user_attribute_history": 203,
+  "ym_scheme_requirements": 4364,
+  "ym_attribute_definition": 4594,
+  "scheme_clarifications": 1,
+  "ym_questionnaire_sheet": 0,
+  "ym_match_run": 3,
+  "user_attribute_checksum": "4d44968b526066ca",
+  "scheme_checksum": "169e78e179c19ea8"
+ }
+}
