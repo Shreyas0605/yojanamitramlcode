@@ -387,7 +387,8 @@ def text_hash(scheme, conditions: list) -> str:
 
 
 def _norm_text(s: str) -> str:
-    s = (s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    import html as _html
+    s = _html.unescape(s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = re.sub(r"[^a-z0-9₹%]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -487,9 +488,9 @@ _RULES = """RULES
 9. ALTERNATIVES: every alternative joined by "or"/"either" becomes its own requirement inside {"op": "any"} (or one "in" list when all alternatives are values of one attribute). Never drop an alternative.
 10. CONDITIONS AND EXCEPTIONS: a rule that applies only to some applicants gets "applies_when" (catalogue attribute only), e.g. income limit for General category -> applies_when {"attribute": "social_category", "operator": "eq", "value": "general"}. A relaxation ("for SC/ST the upper age limit is 50") makes TWO requirements: the general rule with applies_when social_category not_in [sc, st] and the relaxed rule with applies_when social_category in [sc, st]. "If married, the spouse must ..." -> applies_when marital_status eq married. "This condition shall not apply where X" / "except where X" / "unless X": X is an ALTERNATIVE to that condition -> {"op": "any", "items": [<the condition>, <X with rule "must">]} (or applies_when with X on the condition). NEVER write X as a separate "must_not" requirement. applies_when may use a custom x_ attribute defined by another requirement in your answer.
 10b. Selection or quota rules about other people ("only one applicant per family", "not more than two children of the same parents") become a fact about the applicant's family with rule "must_not", e.g. "x_another_family_member_already_selected_under_scheme" or "x_two_siblings_already_receive_this_scholarship"; never a question the applicant cannot answer.
-11. GEOGRAPHY: when a condition names a state (or several), add attribute "state" with eq/in, e.g. "permanent resident of Karnataka" -> state eq karnataka AND is_domicile_of_state is_true. Districts/blocks: use district/block_taluk or an x_ attribute.
+11. GEOGRAPHY: when a condition names a state (or several), add attribute "state" with eq/in, e.g. "permanent resident of Karnataka" -> state eq karnataka AND is_domicile_of_state is_true. A scheme of one state government ("introduced by the Government of Kerala", "implemented in the North Eastern States of ...") is for residents of that state/those states: add state eq/in even when the state appears only in the description. A residence condition about ANOTHER person (the father's domicile at enrolment) is a custom fact about that person, never the applicant's state. Districts/blocks: use district/block_taluk or an x_ attribute.
 12. DOCUMENTS: a bank account linked/seeded with Aadhaar -> "aadhaar_bank_linked" is_true. A document with a qualifier (issued within N months, valid for N days, current account) needs an x_ attribute that includes the qualifier. A plain list of papers to submit goes to "documents" (status "document"); a paper is a requirement only when the text makes holding it a condition.
-13. "mandatory": false only for preference, priority or weightage. "acquirable": true when the applicant could easily obtain it (e.g. open a bank account).
+13. "mandatory": false only for preference, priority or weightage ("priority will be given to ..."). A step that can only be completed if the applicant has something ("only if you have a family ID can you register") IS a condition. "No member of the household, including the applicant, ..." covers the applicant AND the family (two requirements, or one attribute that clearly includes the applicant). "acquirable": true when the applicant could easily obtain it (e.g. open a bank account).
 14. Income: annual_family_income unless the text clearly means the applicant's own income (annual_income). Convert to rupees per year (1 lakh = 100000; monthly x 12). Land: acres (1 hectare = 2.47105 acres). Ages in completed years. Education: education_level is the highest level already COMPLETED (ordinal values, e.g. gte "higher_secondary"); "currently studying/enrolled in <a course or level>" needs an x_ attribute that names it (e.g. "Currently enrolled in a postgraduate course"), never just education_status or is_student.
 14b. Name custom attributes as POSITIVE facts ("Convicted of financial fraud", not "Not convicted ...") and express negation with rule "must_not".
 15. "logic": combine ALL mandatory requirement ids with {"op": "all"|"any", "items": [...]}.
@@ -849,6 +850,8 @@ def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict
             nl = G.negative_label_problem(r.new_attribute.label, r.new_attribute.question)
             if nl:
                 add(r.id, nl)
+        if r.mandatory and G.preference_only(text):
+            add(r.id, "this is a preference/priority, not an eligibility condition: set mandatory false")
         subj = G.subjective_words(text)
         if subj and (str(r.attribute).startswith("x_") or r.new_attribute is not None):
             add(r.id, f"the condition is a judgement ({', '.join(subj)}): set nature \"subjective\" and attribute "
@@ -1445,6 +1448,36 @@ def _unit_repair(reqs: dict, notes: dict) -> None:
             notes.setdefault("guard_repairs", []).append({"id": rid, "unit": "hectare->acre", "value": rq["value"]})
 
 
+def _scheme_geo(units: list, reqs: dict, logic: dict, notes: dict) -> dict:
+    """A scheme of one state government (or one implemented only in named states) is for residents of
+    that state/those states unless the text opens it to others. Added only when no requirement already
+    restricts the state."""
+    if any(rq.get("attribute") == "state" and not rq.get("negate") for rq in reqs.values()):
+        return logic
+    found, evidence, unit_ids = set(), "", []
+    for u in units:
+        if u.section not in ("name", "description", "target_audience"):
+            continue
+        st = G.scheme_states(u.text)
+        if st:
+            found |= st
+            evidence = evidence or u.text
+            unit_ids.append(u.id)
+    if not found or G.open_to_all_states(" ".join(u.text for u in units)):
+        return logic
+    gid = "GEO_SCHEME"
+    reqs[gid] = {"id": gid, "description": "Applicant must live in " + ", ".join(
+                    STATIC["state"].option_label(x) for x in sorted(found)),
+                 "condition_text": evidence[:300], "category": "residence", "kind": "inclusion", "negate": False,
+                 "subject": "applicant", "mandatory": True, "attribute": "state", "operator": "in",
+                 "value": sorted(found), "applies_when": None, "evidence": evidence[:300], "units": unit_ids[:3],
+                 "section": next((u.section for u in units if u.id in unit_ids), ""), "nature": "objective",
+                 "source": "geo_scheme", "structured_ids": [], "user_answerable": True, "acquirable": False,
+                 "askable": True}
+    notes.setdefault("guard_repairs", []).append({"id": gid, "states": sorted(found), "scheme_level": True})
+    return {"op": "all", "items": [logic, gid]}
+
+
 # --------------------------------------------------------------------------- #
 # Whole-scheme extraction
 # --------------------------------------------------------------------------- #
@@ -1574,7 +1607,15 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
     if missing:
         logic = {"op": "all", "items": [logic] + missing}
     logic = _geo_repair(all_reqs, logic, notes)
+    logic = _scheme_geo(units, all_reqs, logic, notes)
     _unit_repair(all_reqs, notes)
+    for rid, rq in all_reqs.items():
+        # a preference ("priority will be given to ...") never decides eligibility
+        if rq.get("mandatory", True) and G.preference_only(rq.get("condition_text") or rq.get("evidence") or ""):
+            rq["mandatory"] = False
+            notes.setdefault("guard_repairs", []).append({"id": rid, "made_optional": "preference wording"})
+    logic = prune_tree(logic, {k for k, rq in all_reqs.items() if rq.get("mandatory", True)}) or \
+        {"op": "all", "items": []}
 
     beneficiary = "organisation" if "organisation" in benef else ("mixed" if "mixed" in benef else (benef[0] if benef else "individual"))
     notes["beneficiary_type"] = beneficiary

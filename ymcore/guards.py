@@ -276,6 +276,46 @@ def exception_clause(text: str) -> bool:
     return bool(_EXCEPTION.search(text or ""))
 
 
+_PREFERENCE = re.compile(r"\b(priority|preference|preferred|preferential|weightage|precedence)\b", re.IGNORECASE)
+_NOT_PREFERENCE = re.compile(r"\b(must|mandatory|compulsory|required|eligible only|only (?:those|applicants|for)|"
+                             r"priority households?|priority sector|phh)\b", re.IGNORECASE)
+
+
+def preference_only(text: str) -> bool:
+    """'Priority will be given to ...' is a preference — never a condition that can reject anyone."""
+    return bool(_PREFERENCE.search(text or "")) and not _NOT_PREFERENCE.search(text or "")
+
+
+_GOVT_OF = re.compile(r"\b(?:government|govt\.?)\s+of\s+(?:the\s+)?(?:state\s+of\s+)?([a-z& ]{3,40}?)(?=[,.;:()]|\s+(?:and|has|is|was|"
+                      r"through|in|for|under|to|with)\b|$)", re.IGNORECASE)
+_STATE_GOVT = re.compile(r"\b([a-z ]{3,30}?)\s+(?:state\s+)?(?:government|govt\.?)\b", re.IGNORECASE)
+_IMPLEMENTED_IN = re.compile(r"\b(?:implemented|applicable|available|operational|launched|introduced)\s+(?:only\s+)?in\s+"
+                             r"(?:the\s+)?(?:north[- ]eastern\s+|eastern\s+|hilly\s+)?(?:states?\s+(?:of\s+)?)?([^.;]{3,200})",
+                             re.IGNORECASE)
+_OPEN_ALL = re.compile(r"\b(all states|any state|all over india|across (?:the )?(?:country|india)|throughout (?:the )?"
+                       r"(?:country|india)|pan[- ]india|all (?:the )?states and union territories|nationwide|every state|"
+                       r"all union territories)\b", re.IGNORECASE)
+
+
+def scheme_states(text: str) -> set:
+    """States a scheme belongs to, read from implementing-government phrases only
+    ("Government of Kerala", "Kerala State Government", "implemented in the States of Assam, ...")."""
+    out = set()
+    for rx in (_GOVT_OF, _STATE_GOVT):
+        for m in rx.finditer(text or ""):
+            before = (text or "")[max(0, m.start() - 40):m.start()].lower()
+            if re.search(r"\b(employee|employees|employed|servant|servants|service|pension|pensioner|retired)\b", before):
+                continue          # "an employee of the Government of Karnataka" is not a residence rule
+            out |= states_in(m.group(1))
+    for m in _IMPLEMENTED_IN.finditer(text or ""):
+        out |= states_in(m.group(1))
+    return out
+
+
+def open_to_all_states(text: str) -> bool:
+    return bool(_OPEN_ALL.search(text or ""))
+
+
 RESIDENCE_ATTRS = {"state", "is_domicile_of_state", "has_domicile_certificate", "years_in_state", "is_rural",
                    "is_urban", "residence_area", "district", "block_taluk", "is_citizen"}
 _RESIDENCE_WORDS = re.compile(r"\b(resident|residents|residing|reside|resides|domicile|domiciled|native|"

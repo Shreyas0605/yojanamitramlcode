@@ -368,7 +368,11 @@ def text_overlap(gt_text: str, req: dict) -> float:
 def candidates(cond: dict, reqs: dict, threshold: float = 0.6) -> list:
     out = []
     src = cond["source_text"]
+    want = reg_attr(cond.get("expected_attribute"))
     for rid, rq in reqs.items():
+        if want in ("applies_as_organisation", "state") and rq.get("attribute") == want and                 rq.get("source") in ("ai", "geo_scheme", "geo_guard", None) and (rid == "ORG" or want == "state"):
+            out.append((rid, rq, 1.0))          # scheme-level requirements (organisation / residence) by attribute
+            continue
         ov = text_overlap(src, rq)
         ev = norm(rq.get("evidence", "") + " " + rq.get("condition_text", ""))
         if ov >= threshold or (norm(src) and norm(src) in ev):
@@ -425,7 +429,11 @@ def dynamic_attr_ok(cond: dict, attr: Optional[A.Attr], *, reused: bool = False)
     # the attribute must be ABOUT this condition: its salient words overlap this condition's text at least
     # as much as any other condition of the scheme (a quote covering several conditions must not credit one
     # condition's attribute to another)
-    if lab_sal:
+    cond_sal = {t for t in content_toks(cond["source_text"]) if t not in GENERIC_LABEL}
+    covered = bool(cond_sal) and len(cond_sal & lab_all) / len(cond_sal) >= 0.67
+    # an attribute that names (at least 2/3 of) this condition's own words is about it — also when it ANDs it
+    # with another condition into one question ("handloom weaver deriving 50% of income from weaving")
+    if lab_sal and not covered:
         mine = len(lab_sal & src)
         sib = SCHEME_SIBLINGS.get(cond.get("condition_id"), set())   # OR alternatives may share one question
         best_other = max((len(lab_sal & toks(o["source_text"])) for o in SCHEME_CONDS
@@ -864,11 +872,18 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
                 per_cond[c["condition_id"]] = {"label": "missed", "detail": "scheme not extracted"}
             per_scheme[code] = {"status": "missing"}
             continue
-        reqs = r.get("requirements") or {}
+        reqs = dict(r.get("requirements") or {})
+        if (r.get("notes") or {}).get("beneficiary_type") == "organisation" and "ORG" not in reqs:
+            # combine() adds the shared "applying for an organisation?" requirement at evaluation time
+            reqs["ORG"] = {"id": "ORG", "description": "Applying for an organisation", "attribute": "applies_as_organisation",
+                           "operator": "is_true", "value": None, "mandatory": True, "evidence": "", "source": "ai",
+                           "condition_text": "registered organisation"}
+            r = {**r, "requirements": reqs, "logic": {"op": "all", "items": [r.get("logic") or {"op": "all", "items": []},
+                                                                           "ORG"]}}
         full = " \n ".join(str(s.get(k) or "") for k in SECTIONS)
         for rid, rq in reqs.items():
             req_total += 1
-            if rq.get("attribute") == "ORG" or rid == "ORG" or rq.get("source") in ("structured",):
+            if rq.get("attribute") == "ORG" or rid == "ORG" or rq.get("source") in ("structured", "geo_scheme"):
                 req_traced += 1
                 continue
             if evidence_supported(rq.get("evidence", "") or rq.get("condition_text", ""), full):

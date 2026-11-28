@@ -10,6 +10,7 @@ are split into chunks of whole units (never mid-unit) that are analysed separate
 from __future__ import annotations
 
 import hashlib
+import html
 import re
 from dataclasses import dataclass
 from typing import Iterable
@@ -50,7 +51,9 @@ def html_to_text(s) -> str:
     s = re.sub(r"(?i)<\s*(br|/p|/li|/div|/tr|/h[1-6])\s*/?>", "\n", s)
     s = re.sub(r"(?i)<\s*li[^>]*>", "\n• ", s)
     s = re.sub(r"<[^>]+>", " ", s)
-    s = s.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    # every HTML entity (&#39; &quot; &rsquo; ...): scheme texts copied from portals contain them, and a
+    # model quoting "applicant's" must match the source "applicant&#39;s"
+    s = html.unescape(html.unescape(s)).replace("\xa0", " ")
     s = re.sub(r"[ \t\r\f\v]+", " ", s)
     s = re.sub(r"\n\s*", "\n", s)
     return s.strip()
