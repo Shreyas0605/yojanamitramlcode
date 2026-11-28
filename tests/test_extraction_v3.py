@@ -781,3 +781,36 @@ def test_organisation_qualifier_is_not_reduced_to_being_an_organisation(ctx, fak
     assert corr and "only means applying for an organisation" in corr[0]
     r1 = json.loads(row.requirements_json)["R1"]
     assert r1["attribute"] == extraction.CONDITION_ATTR             # any NGO would otherwise pass
+
+
+def test_condition_wording_in_process_unit_is_sent_back(ctx, fake_llm):
+    s = make_scheme("Family ID V35", eligibility="Applicant must be a construction worker.")
+    s.application_process = "If you have a family ID, then only you can move to the next step for registration."
+    M.db.session.commit()
+
+    def ext(prompt):
+        out = _payload([_req("R1", "Applicant must be a construction worker.", "is_construction_worker")])
+        units = re.findall(r"\[(S\d+)\]\* (.*)", prompt)
+        out["unit_status"] = {uid: ("process" if "family ID" in t else "requirement") for uid, t in units}
+        return out
+    fake_llm.handlers["requirement_extraction"] = ext
+    _run(s)
+    corr = [p for pur, p in fake_llm.calls if pur == "requirement_correction"]
+    assert corr and "reads like a condition" in corr[0]
+
+
+def test_extraction_deciding_organisation_gets_no_extra_org_question(ctx):
+    s = make_scheme("Individuals Only V36")
+    ai_set(s, [{"id": "R1", "description": "Applicant must be an individual", "attribute": "applies_as_organisation",
+                "operator": "is_false"}], {"op": "all", "items": ["R1"]},
+           notes={"complete": True, "beneficiary_type": "organisation", "admin": []})
+    u = make_user()
+    store.set_attributes(u, {"applies_as_organisation": False}, source="questionnaire")
+    assert detail(u, s)["status"] == "eligible"                     # no contradictory "must be an organisation"
+
+
+def test_non_governmental_is_not_a_negated_label():
+    from ymcore import guards as G
+    assert G.negative_label_problem("Registered non-governmental organisation", "Is it a registered NGO?") is None
+    assert G.negative_label_problem("Implements projects without passing grants", "Does it?") is None
+    assert G.negative_label_problem("Not convicted of fraud", "Have you not been convicted?") is not None
