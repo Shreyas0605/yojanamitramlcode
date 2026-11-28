@@ -20,3 +20,4 @@ cloudinary
 pydantic
 numpy
 opencv-python-headless
+anthropic>=2.14
