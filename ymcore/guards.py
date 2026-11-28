@@ -465,6 +465,23 @@ def negative_label_problem(label: str, question: str) -> Optional[str]:
     return None
 
 
+_ORG_QUALIFIER = re.compile(r"\b(registered|engaged|working|operating|incorporated|established|experience|"
+                            r"under (?:the )?\w+ act|for the welfare|in the field|sector)\b", re.IGNORECASE)
+
+
+def organisation_problem(attr_id: str, text: str) -> Optional[str]:
+    """'applies_as_organisation' only says "applying for an organisation"; any further qualification
+    (registered under an act, engaged in a field, years of operation) needs its own attribute."""
+    if attr_id != "applies_as_organisation":
+        return None
+    m = _ORG_QUALIFIER.search(text or "")
+    if not m:
+        return None
+    return (f"'applies_as_organisation' only means applying for an organisation; the condition also requires "
+            f"\"{m.group(0)} ...\" - split it: keep applies_as_organisation AND add an x_ attribute (rule 'must') "
+            f"that names the qualification (e.g. 'Organisation is engaged in the welfare of Scheduled Tribes').")
+
+
 def subjective_words(text: str) -> list:
     return sorted({m.group(0).lower() for m in _SUBJECTIVE.finditer(text or "")})
 

@@ -335,7 +335,7 @@ def answer_for(question, reqs, conds, sc, logic):
         return DEFAULT_PROFILE[aid]
     # find the requirement(s) behind the question
     rel = [rq for rq in reqs.values() if rq.get("attribute") == aid or pipeline.condition_key(rq) == aid]
-    texts = [rq.get("condition_text") or rq.get("evidence") or rq.get("description") or "" for rq in rel]
+    texts = [t for rq in rel for t in (rq.get("condition_text"), rq.get("evidence"), rq.get("description")) if t]
     texts += [r for r in question.get("reasons") or []]
     cs = []
     for t in texts:

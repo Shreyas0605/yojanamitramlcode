@@ -26,7 +26,11 @@ CUE = re.compile(
     r"income|earning|resident|residing|domicile|citizen\w*|categor\w*|caste|sc|st|obc|ews|bpl|widow\w*|"
     r"disab\w*|wom[ae]n|girls?|farmers?|students?|minimum|maximum|at least|below|above|exceed\w*|between|"
     r"upto|up to|holding|own\w*|possess\w*|registered|member\w*|valid|required|requirement\w*|condition\w*|"
-    r"criteria|criterion|qualif\w*|excluded|exclusion|ineligible|not eligible|limit\w*|should have|must have)\b",
+    r"criteria|criterion|qualif\w*|excluded|exclusion|ineligible|not eligible|limit\w*|should have|must have|"
+    r"fisher\w*|fishermen|weaver\w*|artisan\w*|craftsm\w*|labou?rer\w*|workers?|vendors?|entrepreneur\w*|youth|"
+    r"girls?|boys?|children|elderly|senior citizens?|pensioners?|tribal\w*|minorit\w*|landless|households?|"
+    r"famil\w+|organi[sz]ations?|ngos?|fpos?|cooperative\w*|societ\w+|shgs?|meant for|intended for|aimed at|"
+    r"aims to|for the benefit of|targeted at|benefit\w*|support\w*)\b",
     re.IGNORECASE)
 STATUSES = ("requirement", "benefit", "process", "document", "background", "not_a_condition")
 
