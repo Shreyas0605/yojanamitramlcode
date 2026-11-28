@@ -1508,6 +1508,8 @@ def _document_requirements(docs: list, units: list, reqs: dict, logic: dict, not
     for d in docs:
         if not d.get("mandatory", True) or _DOC_CONDITIONAL.search(d.get("name", "")):
             continue
+        if re.search(r"\bor\b|/|\beither\b", d.get("name", ""), re.IGNORECASE):
+            continue        # "caste certificate or BPL card": alternatives stay a checklist item, never one gate
         flag = document_flag(d.get("name", ""))
         if not flag or flag in used or (flag == "has_bank_account" and "aadhaar_bank_linked" in used):
             continue

@@ -814,3 +814,17 @@ def test_non_governmental_is_not_a_negated_label():
     assert G.negative_label_problem("Registered non-governmental organisation", "Is it a registered NGO?") is None
     assert G.negative_label_problem("Implements projects without passing grants", "Does it?") is None
     assert G.negative_label_problem("Not convicted of fraud", "Have you not been convicted?") is not None
+
+
+def test_document_with_alternatives_is_not_a_single_gate(ctx, fake_llm):
+    s = make_scheme("Docs Alt V37", eligibility="Applicant must be a woman.")
+    s.documents_required = "Caste certificate or BPL card"
+    M.db.session.commit()
+
+    def ext(prompt):
+        out = _payload([_req("R1", "Applicant must be a woman.", "gender", "eq", "female")])
+        out["documents"] = [{"name": "Caste certificate or BPL card", "mandatory": True}]
+        return out
+    fake_llm.handlers["requirement_extraction"] = with_units(ext)
+    row = _run(s)
+    assert not any(r["attribute"] == "has_caste_certificate" for r in json.loads(row.requirements_json).values())
