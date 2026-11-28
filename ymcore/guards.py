@@ -494,6 +494,17 @@ def undertaking(text: str) -> bool:
     return bool(_UNDERTAKING.search(text or ""))
 
 
+_STRONG = re.compile(r"\b(?:must|should|shall)\s+(?:be|have|possess|hold|belong|reside|own|not|also)\b|"
+                     r"\bonly\s+(?:those|applicants?|candidates?|you|if|such)\b|\bthen\s+only\b|\bminimum\s+of\b|"
+                     r"\bat\s+least\b|\bnot\s+more\s+than\b|\bnot\s+less\s+than\b|\bnot\s+exceed|\b(?:in)?eligible\b|"
+                     r"\bmandatory\b|\bcompulsory\b", re.IGNORECASE)
+
+
+def strong_condition_wording(text: str) -> bool:
+    """Wording that normally states a condition on the applicant."""
+    return bool(_STRONG.search(text or ""))
+
+
 def subjective_words(text: str) -> list:
     return sorted({m.group(0).lower() for m in _SUBJECTIVE.finditer(text or "")})
 

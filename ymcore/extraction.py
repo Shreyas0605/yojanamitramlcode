@@ -888,6 +888,13 @@ def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict
                           "exception fact (rule 'must') in an {\"op\": \"any\"} group together with the condition it "
                           "relaxes, or give that condition applies_when with the exception fact. Never 'must_not'.")
     for uid, st in ex.unit_status.items():
+        u = units_by_id.get(uid)
+        if u is not None and st in ("process", "background", "benefit", "not_a_condition") and \
+                u.section not in ("benefits", "name") and G.strong_condition_wording(u.text) and uid not in cited:
+            add("*", f"unit {uid} is marked \"{st}\" but reads like a condition (\"{u.text[:140]}\") — if it "
+                     f"restricts who can benefit (e.g. 'only those with a family ID can register', 'a minimum of 90 "
+                     f"days of work'), add it as a requirement; otherwise keep the status")
+    for uid, st in ex.unit_status.items():
         if st == "requirement" and uid not in cited and uid in units_by_id:
             add("*", f"unit {uid} is marked \"requirement\" but no requirement cites it — add its condition(s) "
                      f"or correct its status")
