@@ -514,7 +514,7 @@ def source_threshold(text: str, value) -> Optional[tuple]:
 
 _COMPARATIVE_NEG = re.compile(r"\b(?:not|no)\s+(?:less|more|fewer|greater|lower|higher)\s+than\b|\bnot\s+"
                               r"(?:exceeding|exceed|below|above|under|over)\b", re.IGNORECASE)
-_NEGW = re.compile(r"\b(not|no|never|without|non)\b", re.IGNORECASE)
+_NEGW = re.compile(r"\b(?:not|never)\b|n't\b|\bno\b(?![.\-])", re.IGNORECASE)   # "without"/"non-" are not negations
 
 
 def negated_label(text: str) -> bool:

@@ -1868,7 +1868,8 @@ def combine(structured: dict, aiset: Optional[dict]) -> dict:
 
     reqs = dict(aiset["requirements"])
     logic = aiset["logic"]
-    if aiset["notes"].get("beneficiary_type") == "organisation":
+    if aiset["notes"].get("beneficiary_type") == "organisation" and             not any(rq.get("attribute") == "applies_as_organisation" for rq in reqs.values()):
+        # the shared organisation question — unless the requirements already decide who may apply
         reqs["ORG"] = dict(ORG_REQUIREMENT)
         logic = {"op": "all", "items": ([logic] if logic.get("items") else []) + ["ORG"]}
 

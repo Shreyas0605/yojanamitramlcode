@@ -69,7 +69,7 @@ codes = set(c for c in args.codes.split(",") if c)
 by_code = {r["scheme_code"]: r for r in res["results"]}
 FIELDS = ("description", "eligibility", "exclusions", "benefits", "documents_required", "application_process",
           "target_audience")
-NEG = re.compile(r"\b(not|no|never|without|non)\b", re.IGNORECASE)
+NEG = re.compile(r"\b(?:not|never)\b|n't\b|\bno\b(?![.\-])", re.IGNORECASE)
 
 
 # --------------------------------------------------------------------------- ground truth helpers
@@ -350,7 +350,8 @@ def answer_for(question, reqs, conds, sc, logic):
             if aid.startswith(A.COND_PREFIX):
                 return not bool(rq.get("exclusion_form"))
             if a is not None and a.type == A.BOOL:
-                return not bool(rq.get("negate"))
+                # the value that makes this (non-ground-truth) requirement met: is_true/is_false and must/must_not
+                return (rq.get("operator") != "is_false") != bool(rq.get("negate"))
         return None
     if aid.startswith(A.COND_PREFIX):
         # the quoted text is answered from the applicant's knowledge; an unknown part matters only when
@@ -487,6 +488,7 @@ def run_scenario(scheme, entry_id, reqs, conds, logic, sc, user):
         history.append(pipeline.scheme_detail(user, entry_id, analyse=False)["status"])
     final = pipeline.scheme_detail(user, entry_id, analyse=False)
     return {"first": first["status"], "final": final["status"], "reason": final["reason_code"], "history": history,
+            "blocking": [(b.get("id"), (b.get("description") or "")[:90]) for b in final.get("blocking", [])][:4],
             "unanswered": [q["attribute"] for q in final.get("questionnaire", {}).get("questions", [])]}
 
 

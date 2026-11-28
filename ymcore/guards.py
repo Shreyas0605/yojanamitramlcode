@@ -453,7 +453,7 @@ def education_level_problem(req: dict, text: str) -> Optional[str]:
             f"postgraduate course'); education_level is only the highest level already COMPLETED.")
 
 
-_NEG_WORD = re.compile(r"\b(not|never|no|without|non)\b", re.IGNORECASE)
+_NEG_WORD = re.compile(r"\b(?:not|never)\b|n't\b|\bno\b(?![.\-])", re.IGNORECASE)   # "without"/"non-" are fine
 
 
 def negative_label_problem(label: str, question: str) -> Optional[str]:
