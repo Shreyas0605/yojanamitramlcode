@@ -57,7 +57,7 @@ from ymcore import attributes as A  # noqa: E402
 from ymcore import logic as L  # noqa: E402
 from ymcore import pipeline, store  # noqa: E402
 from ymcore.models import M  # noqa: E402
-import scorer as SC  # noqa: E402
+import extraction_scorer as SC  # noqa: E402
 
 assert "yojanamitra.db" not in str(pkg.app.config.get("SQLALCHEMY_DATABASE_URI")), "refusing to use production DB"
 sys.stdout.reconfigure(encoding="utf-8")
@@ -159,8 +159,9 @@ def condition_truth_from_facts(c, facts):
 
 # --------------------------------------------------------------------------- scenario building
 class Scenario:
-    def __init__(self, kind, truth, facts, withheld=(), note=""):
+    def __init__(self, kind, truth, facts, withheld=(), note="", base=None):
         self.kind, self.truth, self.facts, self.withheld, self.note = kind, truth, facts, set(withheld), note
+        self.base = base or {}
 
 
 def build_facts(scheme, conds, truth, persona):
@@ -174,13 +175,16 @@ def build_facts(scheme, conds, truth, persona):
             continue
         pv, fv = test_values(c)
         facts[attr_id] = registry_value(attr_id, pv if truth[c["condition_id"]] else fv)
+    base = dict(facts)
     facts = SC.expand(facts)
     actual = {}
     for c in conds:
         cid = c["condition_id"]
         attr_id = SC.reg_attr(c.get("expected_attribute"))
         if attr_id and A.REGISTRY.get(attr_id) is not None and not c.get("fallback_appropriate"):
-            t = condition_truth_from_facts(c, facts) if truth.get(cid) is not None else None
+            # the truth the applicant's facts actually imply (also for a "withheld" condition whose fact
+            # follows from another one, e.g. an Aadhaar-linked bank account implies having Aadhaar)
+            t = condition_truth_from_facts(c, facts)
             actual[cid] = t if t is not None else truth.get(cid)
         else:
             aw = c.get("applies_when")
@@ -191,12 +195,25 @@ def build_facts(scheme, conds, truth, persona):
                     actual[cid] = "na"
                     continue
             actual[cid] = truth.get(cid)
-    return facts, actual
+    return facts, actual, base
 
 
 def personas(conds):
-    """Profiles for conditional rules: one per distinct applies_when (it applies), plus none."""
-    out = [{}]
+    """Profiles for conditional rules: one per distinct applies_when (it applies), plus a base persona
+    where none applies (its applies_when attributes get a value that switches the rule off)."""
+    base = {}
+    for c in conds:
+        aw = c.get("applies_when")
+        if not aw:
+            continue
+        attr = SC.reg_attr(aw["attribute"])
+        try:
+            _, fv = SC.attr_worlds(attr, aw["operator"], aw.get("value"))
+            if fv and attr not in base:
+                base[attr] = registry_value(attr, fv[0])
+        except Exception:
+            pass
+    out = [base]
     seen = set()
     for c in conds:
         aw = c.get("applies_when")
@@ -209,7 +226,7 @@ def personas(conds):
         attr = SC.reg_attr(aw["attribute"])
         try:
             pv, _ = SC.attr_worlds(attr, aw["operator"], aw.get("value"))
-            out.append({attr: registry_value(attr, pv[0])})
+            out.append({**base, attr: registry_value(attr, pv[0])})
         except Exception:
             pass
     return out
@@ -224,23 +241,25 @@ def scenarios_for(scheme):
     out = []
     for pi, persona in enumerate(personas(mand)):
         base = {i: True for i in ids}
-        f, act = build_facts(scheme, mand, base, persona)
-        out.append(Scenario("all_pass", act, f, note=f"persona {pi}"))
+        f, act, b = build_facts(scheme, mand, base, persona)
+        out.append(Scenario("all_pass", act, f, note=f"persona {pi}", base=b))
         if pi:
             continue
         for c in ids[: args.max_per_type * 3]:
             t = dict(base)
             t[c] = False
-            f, act = build_facts(scheme, mand, t, persona)
-            out.append(Scenario("fail_one", act, f, note=c))
+            f, act, b = build_facts(scheme, mand, t, persona)
+            out.append(Scenario("fail_one", act, f, note=c, base=b))
         for c in ids[: args.max_per_type * 3]:
             t = dict(base)
             t[c] = None                              # the applicant never supplies this condition's facts
-            f, act = build_facts(scheme, mand, t, persona)
+            f, act, b = build_facts(scheme, mand, t, persona)
             act = dict(act)
-            if act.get(c) != "na":
+            cinfo = next(x for x in mand if x["condition_id"] == c)
+            derivable = SC.reg_attr(cinfo.get("expected_attribute")) in f
+            if act.get(c) != "na" and not derivable:
                 act[c] = None
-            out.append(Scenario("missing_one", act, f, withheld=[c], note=c))
+            out.append(Scenario("missing_one", act, f, withheld=[c], note=c, base=b))
         groups = {frozenset(v) for v in SC.gt_any_siblings(logic).values()}
         for g in groups:
             g = sorted(g)
@@ -248,26 +267,26 @@ def scenarios_for(scheme):
                 t = dict(base)
                 for x in g:
                     t[x] = (x == keep)
-                f, act = build_facts(scheme, mand, t, persona)
-                out.append(Scenario("one_or_branch", act, f, note=keep))
+                f, act, b = build_facts(scheme, mand, t, persona)
+                out.append(Scenario("one_or_branch", act, f, note=keep, base=b))
             t = dict(base)
             for x in g:
                 t[x] = False
-            f, act = build_facts(scheme, mand, t, persona)
-            out.append(Scenario("all_or_fail", act, f, note=",".join(g)))
+            f, act, b = build_facts(scheme, mand, t, persona)
+            out.append(Scenario("all_or_fail", act, f, note=",".join(g), base=b))
         for _ in range(min(args.max_per_type, 2 ** min(len(ids), 6))):
             t = {i: rnd.random() > 0.3 for i in ids}
-            f, act = build_facts(scheme, mand, t, persona)
-            out.append(Scenario("nested", act, f))
+            f, act, b = build_facts(scheme, mand, t, persona)
+            out.append(Scenario("nested", act, f, base=b))
         age_conds = [c for c in mand if SC.reg_attr(c.get("expected_attribute")) == "age"]
         if age_conds:
-            f, act = build_facts(scheme, mand, base, persona)
-            out.append(Scenario("conflict", act, f, note="age vs date of birth"))
-        reg_conds = [c for c in mand if SC.reg_attr(c.get("expected_attribute")) in
-                     ("annual_family_income", "annual_income", "state", "social_category", "land_size_acres")]
+            f, act, b = build_facts(scheme, mand, base, persona)
+            out.append(Scenario("conflict", act, f, note="age vs date of birth", base=b))
+        reg_conds = [c for c in mand if SC.reg_attr(c.get("expected_attribute")) not in (None, "age", "date_of_birth")
+                     and getattr(A.REGISTRY.get(SC.reg_attr(c.get("expected_attribute"))), "ttl_days", None)]
         if reg_conds:
-            f, act = build_facts(scheme, mand, base, persona)
-            out.append(Scenario("stale", act, f, note=SC.reg_attr(reg_conds[0].get("expected_attribute"))))
+            f, act, b = build_facts(scheme, mand, base, persona)
+            out.append(Scenario("stale", act, f, note=SC.reg_attr(reg_conds[0].get("expected_attribute")), base=b))
     return conds, logic, out
 
 
@@ -275,11 +294,13 @@ def scenarios_for(scheme):
 def map_text_to_conds(text, conds):
     """Ground-truth conditions a requirement/quote is about (best overlap)."""
     scored = []
+    tt = SC.content_toks(text)
     for c in conds:
         ov = SC.text_overlap(c["source_text"], {"evidence": text})
         if ov >= 0.6 or SC.norm(c["source_text"]) in SC.norm(text):
-            scored.append((ov, c))
-    return [c for _, c in sorted(scored, key=lambda x: -x[0])]
+            scored.append((ov, len(SC.content_toks(c["source_text"]) & tt), c))
+    # ties on the overlap ratio are broken by how many words are shared ("land ... 2 hectares" beats "farmer")
+    return [c for _, _, c in sorted(scored, key=lambda x: (-x[0], -x[1]))]
 
 
 def joined_truth(cs, truth, logic):
@@ -291,12 +312,27 @@ def joined_truth(cs, truth, logic):
     return True if v == "na" else v
 
 
+NEUTRAL: list = []
+# Facts every real applicant knows; used only for attributes that no ground-truth condition of the scheme
+# constrains (e.g. the category asked for an SC/ST age relaxation the ground truth does not list).
+DEFAULT_PROFILE = {"social_category": "general", "marital_status": "never_married", "is_disabled": False,
+                   "religion": "hindu", "is_ex_serviceman_or_dependent": False, "residence_area": "urban",
+                   "is_widow": False, "is_minority": False, "is_tribal": False, "is_bpl": False,
+                   "is_government_employee": False, "is_income_tax_payer": False}
+
+
 def answer_for(question, reqs, conds, sc, logic):
     """The applicant's truthful answer to one question, or None (skip)."""
     aid = question["attribute"]
     a = A.REGISTRY.get(aid)
     if aid in sc.facts:
         return sc.facts[aid]
+    constrained = {SC.reg_attr(c.get("expected_attribute")) for c in conds}
+    parents = {getattr(A.REGISTRY.get(x), "applicable_if", {}).get("attr") for x in constrained
+               if x and getattr(A.REGISTRY.get(x), "applicable_if", None)}
+    if aid in DEFAULT_PROFILE and aid not in constrained and aid not in parents:
+        NEUTRAL.append(aid)                     # a fact the ground truth leaves open: a neutral, common value
+        return DEFAULT_PROFILE[aid]
     # find the requirement(s) behind the question
     rel = [rq for rq in reqs.values() if rq.get("attribute") == aid or pipeline.condition_key(rq) == aid]
     texts = [rq.get("condition_text") or rq.get("evidence") or rq.get("description") or "" for rq in rel]
@@ -307,6 +343,14 @@ def answer_for(question, reqs, conds, sc, logic):
             if c not in cs:
                 cs.append(c)
     if not cs:
+        # a requirement the ground truth does not list (an extra, real condition): answered neutrally,
+        # i.e. so that it is met — counted separately so it never hides a mapped error
+        NEUTRAL.append(aid)
+        for rq in rel:
+            if aid.startswith(A.COND_PREFIX):
+                return not bool(rq.get("exclusion_form"))
+            if a is not None and a.type == A.BOOL:
+                return not bool(rq.get("negate"))
         return None
     if aid.startswith(A.COND_PREFIX):
         # the quoted text is answered from the applicant's knowledge; an unknown part matters only when
@@ -317,11 +361,25 @@ def answer_for(question, reqs, conds, sc, logic):
         excl = any(rq.get("exclusion_form") for rq in rel) or question["text"].startswith("Does this apply")
         return (not t) if excl else bool(t)
     if a is not None and a.dynamic:
-        # a custom attribute names ONE fact: pick the condition its own label/question talks about
         lab = a.label + " " + (a.question or "")
-        ranked = sorted(cs, key=lambda c: -len(SC.content_toks(c["source_text"]) & SC.content_toks(lab)))
-        cs = ranked
+        labt = SC.content_toks(lab)
+        def _ct(c):
+            return SC.content_toks(c["source_text"] + " " + (c.get("expected_question_intent") or ""))
+        covered = [c for c in cs if _ct(c) and len(_ct(c) & labt) >= 2 and len(_ct(c) & labt) / len(_ct(c)) >= 0.67]
+        positive = all(c.get("polarity") != "negative" and c.get("expected_operator") != "is_false" for c in covered)
+        if len(covered) >= 2 and positive and a.type == A.BOOL and not NEG.search(lab):
+            # one yes/no question covering several conditions ("you OR your spouse is a registered farmer"):
+            # answered with the ground-truth logic over exactly those conditions
+            t = joined_truth(covered, sc.truth, logic)
+            return None if t is None else bool(t)
+        # otherwise a custom attribute names ONE fact: pick the condition its own label/question talks about
+        cs = sorted(cs, key=lambda c: -len(SC.content_toks(c["source_text"]) & labt))
+    exact = [x for x in cs if SC.reg_attr(x.get("expected_attribute")) == aid]
+    if exact:
+        cs = exact + [x for x in cs if x not in exact]
     c = cs[0]
+    if os.getenv("YM_E2E_DEBUG"):
+        print("DEBUG map", aid, [x["condition_id"] for x in cs], sc.truth.get(c["condition_id"]), flush=True)
     if c["condition_id"] in sc.withheld:
         return None                                       # the "missing" applicant never answers it
     t = sc.truth.get(c["condition_id"])
@@ -350,6 +408,18 @@ def answer_for(question, reqs, conds, sc, logic):
 
 def run_scenario(scheme, entry_id, reqs, conds, logic, sc, user):
     facts = {k: v for k, v in sc.facts.items() if A.REGISTRY.get(k) is not None and k not in A.DERIVED_ONLY}
+    # facts the store derives itself (is_rural from residence_area, is_unemployed from employment status, ...)
+    # are left to the store, exactly as for a real user — so they also inherit staleness and conflicts
+    from types import SimpleNamespace
+    derivable = set()
+    for _ in range(3):
+        got = store._derive(lambda a: SimpleNamespace(value=facts[a]) if a in facts and a not in derivable else None)
+        new = {d[0] for d in got} - derivable
+        if not new:
+            break
+        derivable |= new
+    base_keys = set(getattr(sc, "base", {}) or {})
+    facts = {k: v for k, v in facts.items() if k not in derivable or k in base_keys}
     if sc.kind == "conflict":
         facts["age"] = 25
         facts["date_of_birth"] = (date.today().replace(year=date.today().year - 45)).isoformat()
@@ -358,12 +428,19 @@ def run_scenario(scheme, entry_id, reqs, conds, logic, sc, user):
     except Exception as e:
         return {"error": f"profile: {e}"}
     if sc.kind == "stale":
-        for row in M.UserAttribute.query.filter_by(user_id=user.id, attr_id=sc.note).all():
+        dependent = set(SC.expand({sc.note: sc.facts.get(sc.note)})) if sc.note in sc.facts else {sc.note}
+        for row in M.UserAttribute.query.filter(M.UserAttribute.user_id == user.id,
+                                                M.UserAttribute.attr_id.in_(list(dependent | {sc.note}))).all():
             old = datetime.utcnow() - timedelta(days=3650)
             row.updated_at = old
             if hasattr(row, "confirmed_at"):
                 row.confirmed_at = old
         M.db.session.commit()
+    if sc.kind == "stale":
+        snap = store.snapshot(user)
+        f = snap.get(sc.note)
+        if f is None or not f.stale:
+            return {"error": f"stale scenario not realisable for {sc.note}"}
     first = pipeline.scheme_detail(user, entry_id, analyse=False)
     history = [first["status"]]
     answered = set()
@@ -389,16 +466,22 @@ def run_scenario(scheme, entry_id, reqs, conds, logic, sc, user):
                     todo[rule["attr"]] = bool(v) if not isinstance(v, (int, float)) or isinstance(v, bool) else v > 0
                 elif rule.get("op", "eq") == "eq" and rule.get("value") is not None:
                     todo[rule["attr"]] = rule["value"]
+        todo = dict(sorted(todo.items(), key=lambda kv: 0 if any(
+            getattr(A.REGISTRY.get(k2), "applicable_if", None) and A.REGISTRY.get(k2).applicable_if.get("attr") == kv[0]
+            for k2 in todo) else 1))
         if sc.kind == "stale" and sc.note in sc.facts:
             todo.setdefault(sc.note, sc.facts[sc.note])     # re-confirming the outdated answer
+        if os.getenv("YM_E2E_DEBUG"):
+            print("DEBUG", sc.kind, [q["attribute"] for q in qs], "->", todo, flush=True)
         if not todo:
             break
         try:
             store.set_attributes(user, todo, source="questionnaire", confirm=tuple(todo))
         except TypeError:
             store.set_attributes(user, todo, source="questionnaire")
-        except Exception:
-            pass
+        except Exception as e:
+            if os.getenv("YM_E2E_DEBUG"):
+                print("DEBUG save failed", type(e).__name__, e, flush=True)
         history.append(pipeline.scheme_detail(user, entry_id, analyse=False)["status"])
     final = pipeline.scheme_detail(user, entry_id, analyse=False)
     return {"first": first["status"], "final": final["status"], "reason": final["reason_code"], "history": history,
@@ -444,7 +527,9 @@ with pkg.app.app_context():
             M.db.session.add(u)
             M.db.session.commit()
             exp = expected_status(logic, sc.truth)
+            NEUTRAL.clear()
             got = run_scenario(sdef, s.id, r["requirements"], conds, logic, sc, u)
+            got["neutral_answers"] = len(NEUTRAL)
             row_out = {"scheme": code, "kind": sc.kind, "note": sc.note, "expected": exp, **got,
                        "set_status": r["status"]}
             if "final" in got:

@@ -1293,6 +1293,9 @@ def _verify_and_repair(scheme, conditions, units, part, ex, soft, res, trace, no
         if not (st == "requirement" or (st == "document" and in_conditions)):
             continue
         text = units_by_id[u].text.strip()
+        if len(re.findall(r"[A-Za-z]{2,}", text)) < 3:
+            info["uncited_cleared"].append(u)          # a list marker or fragment, not a condition
+            continue
         if text.endswith(":") or _INTRO.search(text):
             info["uncited_cleared"].append(u)
             continue
@@ -1449,6 +1452,64 @@ def _unit_repair(reqs: dict, notes: dict) -> None:
         if changed:
             rq["value"] = new if isinstance(rq["value"], list) else new[0]
             notes.setdefault("guard_repairs", []).append({"id": rid, "unit": "hectare->acre", "value": rq["value"]})
+
+
+_DOC_CONDITIONAL = re.compile(r"\(\s*if\b|\bif applicable\b|\bwhere applicable\b|\bwherever applicable\b|"
+                              r"\bin case of\b|\bif any\b|\boptional\b|\bfor (?:sc|st|obc|ews|minority|pwd|disabled)\b|"
+                              r"\bif (?:sc|st|obc|any|available|applicable|required)\b", re.IGNORECASE)
+
+
+def document_flag(name: str) -> Optional[str]:
+    """The yes/no profile fact for a named document ("Valid PAN card" -> has_pan_card)."""
+    n = (name or "").lower()
+    if "aadhaar" in n and re.search(r"\b(link|linked|seed|seeded)\b", n) and re.search(r"bank|passbook|account", n):
+        return "aadhaar_bank_linked"
+    docs = STATIC["documents_available"]
+    k = A._key(name)
+    for o in docs.options:
+        words = [A._key(o.label)] + [A._key(s) for s in o.synonyms]
+        if any(w and w in k for w in words):
+            return A.DOCUMENT_FLAGS.get(o.value)
+    return None
+
+
+def _document_requirements(docs: list, units: list, reqs: dict, logic: dict, notes: dict) -> dict:
+    """A mandatory document that maps to a profile fact becomes an (acquirable) requirement: an applicant
+    without a required PAN card is not 'fully eligible'. Conditional documents ("caste certificate (if
+    SC/ST)") and untraceable names stay on the readiness checklist only."""
+    used = {rq.get("attribute") for rq in reqs.values()}
+    added = []
+    for d in docs:
+        if not d.get("mandatory", True) or _DOC_CONDITIONAL.search(d.get("name", "")):
+            continue
+        flag = document_flag(d.get("name", ""))
+        if not flag or flag in used or (flag == "has_bank_account" and "aadhaar_bank_linked" in used):
+            continue
+        quote = d.get("evidence") or d.get("name", "")
+        loc = locate_units(quote, units) or locate_units(d.get("name", ""), units)
+        if not loc:
+            continue
+        unit = next(u for u in units if u.id == loc[0])
+        # a condition attached to THIS document in the source ("PAN card (if applicable)")
+        name = d.get("name", "")
+        pos = unit.text.lower().find(name.lower()[:20])
+        if pos >= 0:
+            tail = re.split(r"[,;\n]|\band\b", unit.text[pos + len(name):pos + len(name) + 40])[0]
+            if _DOC_CONDITIONAL.search(unit.text[pos:pos + len(name)] + tail):
+                continue
+        rid = f"DOC_{flag}"
+        reqs[rid] = {"id": rid, "description": f"Must have: {d['name']}", "condition_text": d["name"],
+                     "category": "documents", "kind": "inclusion", "negate": False, "subject": "applicant",
+                     "mandatory": True, "attribute": flag, "operator": "is_true", "value": None, "applies_when": None,
+                     "evidence": quote[:300], "units": loc, "section": unit.section, "nature": "objective",
+                     "source": "document", "structured_ids": [], "user_answerable": True, "acquirable": True,
+                     "askable": True}
+        used.add(flag)
+        added.append(rid)
+    if added:
+        notes.setdefault("guard_repairs", []).append({"documents_as_requirements": added})
+        logic = {"op": "all", "items": [logic] + added}
+    return logic
 
 
 def _scheme_geo(units: list, reqs: dict, logic: dict, notes: dict) -> dict:
@@ -1654,6 +1715,7 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
             continue
         seen.add(k)
         docs.append({"name": d.name, "mandatory": d.mandatory, "evidence": d.evidence[:300]})
+    logic = _document_requirements(docs, units, all_reqs, logic, notes)
     notes["admin"] = notes["admin"][:20]
     notes["provenance"] = trace.calls
     status = "ok" if notes["complete"] else "incomplete"

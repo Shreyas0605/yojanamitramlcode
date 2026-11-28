@@ -9,7 +9,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import scorer  # noqa: E402
+import extraction_scorer as scorer  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("gt")

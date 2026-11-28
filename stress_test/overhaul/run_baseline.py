@@ -3,7 +3,7 @@ Reads the ORIGINAL deliverables (never modifies them); writes BASELINE_RECOMPUTE
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import scorer  # noqa: E402
+import extraction_scorer as scorer  # noqa: E402
 
 ST = os.path.dirname(HERE)
 src = sys.argv[1] if len(sys.argv) > 1 else ST

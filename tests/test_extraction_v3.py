@@ -712,3 +712,29 @@ def test_preferences_are_not_in_the_logic_tree(ctx, fake_llm):
     u = make_user()
     store.set_attributes(u, {"is_farmer": True, "gender": "Male"}, source="profile")
     assert detail(u, s)["status"] == "eligible"
+
+
+def test_required_document_gates_eligibility_but_conditional_one_does_not(ctx, fake_llm):
+    s = make_scheme("PAN Scheme V32", eligibility="Applicant must be a farmer.")
+    s.documents_required = "Valid PAN card, Caste certificate (if SC/ST)"
+    M.db.session.commit()
+
+    def ext(prompt):
+        out = _payload([_req("R1", "Applicant must be a farmer.", "is_farmer")])
+        out["documents"] = [{"name": "Valid PAN card", "mandatory": True},
+                            {"name": "Caste certificate (if SC/ST)", "mandatory": True}]
+        return out
+    fake_llm.handlers["requirement_extraction"] = with_units(ext)
+    row = _run(s)
+    reqs = json.loads(row.requirements_json)
+    assert reqs["DOC_has_pan_card"]["acquirable"] is True
+    assert not any(r["attribute"] == "has_caste_certificate" for r in reqs.values())
+    u = make_user()
+    store.set_attributes(u, {"is_farmer": True}, source="profile")
+    d = detail(u, s)
+    assert d["status"] == "possible" and d["questionnaire"]["questions"][0]["attribute"] == "has_pan_card"
+    store.set_attributes(u, {"has_pan_card": False}, source="questionnaire")
+    d = detail(u, s)
+    assert d["status"] == "ineligible" and d["blocking"][0]["acquirable"] is True    # obtainable: shown as such
+    store.set_attributes(u, {"has_pan_card": True}, source="questionnaire")
+    assert detail(u, s)["status"] == "eligible"
