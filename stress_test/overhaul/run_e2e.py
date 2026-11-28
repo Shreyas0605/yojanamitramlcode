@@ -416,7 +416,16 @@ def answer_for(question, reqs, conds, sc, logic):
             t = joined_truth(covered, sc.truth, logic)
             return None if t is None else bool(t)
         # otherwise a custom attribute names ONE fact: pick the condition its own label/question talks about
-        cs = sorted(cs, key=lambda c: -len(SC.content_toks(c["source_text"]) & labt))
+        sal = SC.salient_label_toks(a.label)
+        related = [c for c in cs if not sal or sal & SC.toks(c["source_text"] + " " + (c.get("dynamic_meaning") or ""))]
+        if not related:
+            # the requirement is about something the ground truth does not list: answered neutrally
+            NEUTRAL.append(aid)
+            for rq in rel:
+                if a.type == A.BOOL:
+                    return (rq.get("operator") != "is_false") != bool(rq.get("negate"))
+            return None
+        cs = sorted(related, key=lambda c: -len(SC.content_toks(c["source_text"]) & labt))
     exact = [x for x in cs if SC.reg_attr(x.get("expected_attribute")) == aid]
     if exact:
         cs = exact + [x for x in cs if x not in exact]
@@ -436,8 +445,14 @@ def answer_for(question, reqs, conds, sc, logic):
         num = pv if t else fv
         if not isinstance(num, (int, float)) or isinstance(num, bool):
             return None
-        if "hectare" in c["source_text"].lower() and "acre" in ((a.unit or "") + aid):
+        gt_in_hectares = not c.get("expected_attribute") or "hectare" in str(c.get("dynamic_meaning") or "").lower()
+        if gt_in_hectares and "hectare" in c["source_text"].lower() and "acre" in ((a.unit or "") + aid):
             num = num * SC.HECTARE_TO_ACRE
+        unit_text = ((a.unit or "") + " " + a.label + " " + (a.question or "") + " " + aid).lower()
+        if "crore" in unit_text and num >= 100000:
+            num = num / 10000000.0
+        elif "lakh" in unit_text and num >= 1000:
+            num = num / 100000.0
         return num
     if a is not None and a.type == A.BOOL:
         op = c.get("expected_operator")
@@ -445,6 +460,11 @@ def answer_for(question, reqs, conds, sc, logic):
         label = (a.label + " " + (a.question or ""))
         if op in ("gt", "gte", "lt", "lte") and not SC.label_true_means_allowed(label, op):
             fact = not t                                                  # "earns more than ..." names the violating side
+        excl = re.search(r"\b(not eligible|ineligible|excluded|cannot apply|not allowed|shall not|will not be)\b",
+                         c["source_text"], re.IGNORECASE)
+        if c.get("polarity") == "negative" and op not in ("is_false",) and excl and not c.get("dynamic_meaning") and \
+                len(SC.content_toks(a.label) & SC.content_toks(c["source_text"])) >= 2:
+            fact = not t      # the label names the excluded group ("individual or unregistered team")
         label_neg = SC.negated_label(a.label or label)
         fact_neg = SC.negated_label(c.get("dynamic_meaning") or "") and op != "is_false"
         return (not fact) if (label_neg and not fact_neg) else fact

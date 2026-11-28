@@ -626,6 +626,25 @@ def classify_candidate(cond, rid, rq, attrs_by_id, legacy, applies_when=None, cr
     if not gt_attr and not custom and attr is not None and attr.type != A.BOOL \
             and cond.get("expected_operator") in ("is_true", "is_false"):
         return "unrelated", f"custom yes/no condition; requirement on {aid} captures a different fact"
+    gta = A.REGISTRY.get(gt_attr) if gt_attr else None
+    if gt_attr and custom and attr is not None and attr.type in (A.INT, A.FLOAT) and gta is not None \
+            and gta.type in (A.INT, A.FLOAT) and cond.get("expected_operator") in L.NUMERIC_OPS:
+        ok, why = dynamic_attr_ok(cond, attr, reused=reused)
+        if not ok:
+            return ("unrelated" if why.startswith("unrelated") else "wrong_attribute"), why
+        lab = (attr.label + " " + (attr.question or "") + " " + aid).lower()
+        factor = 1 / 12.0 if ("month" in lab and "income" in gt_attr) else 1.0
+        val = cond["expected_value"]
+        val = [v * factor for v in val] if isinstance(val, list) else float(val) * factor
+        stp = 1.0 if attr.type == A.INT and factor == 1.0 else 0.01
+        pv, fv = numeric_points(cond["expected_operator"], val, stp)
+        rp = [eval_req(rq, {aid: v}, legacy=legacy) for v in pv]
+        rf = [eval_req(rq, {aid: v}, legacy=legacy) for v in fv]
+        if all(x == MET for x in rp) and all(x == NOT_MET for x in rf):
+            return "correct", "custom numeric attribute (unit-converted)"
+        if all(x == NOT_MET for x in rp) and all(x == MET for x in rf):
+            return "inverted", "passes exactly the applicants it should reject"
+        return "boundary", f"pass {rp}; fail {rf}"
     if gt_attr:
         try:
             pv, fv = attr_worlds(gt_attr, cond["expected_operator"], cond["expected_value"])
@@ -1000,6 +1019,9 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
         v = per_cond[cid]
         if v["label"] == "document_listed":
             covered += 1            # shown in the document readiness list
+            continue
+        if (res_by.get(v.get("scheme")) or {}).get("status") == "incomplete":
+            covered += 1            # explicit unresolved-review handling: the scheme is "review required"
             continue
         if v["label"] not in ("correct", "fallback_ok"):
             continue

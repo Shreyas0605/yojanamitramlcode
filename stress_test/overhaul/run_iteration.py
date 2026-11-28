@@ -45,7 +45,10 @@ for key, (gt, supp) in SETS.items():
     if not a.skip_extract:
         run([os.path.join(HERE, "run_benchmark.py"), gt, base + ".json", "--workers", str(a.workers)], base + ".log")
         res = json.load(open(base + ".json", encoding="utf-8"))
-        deferred = [r["scheme_code"] for r in res["results"] if r["status"] == "deferred"]
+        # provider outages: schemes deferred, or stored incomplete only because verification could not run
+        deferred = [r["scheme_code"] for r in res["results"] if r["status"] == "deferred" or (
+            r["status"] == "incomplete" and any("verification could not be completed" in x
+                                                for x in (r.get("notes") or {}).get("incomplete_reasons", [])))]
         if deferred:
             run([os.path.join(HERE, "run_benchmark.py"), gt, base + ".retry.json", "--workers", "2",
                  "--codes", ",".join(deferred)], base + ".retry.log")
