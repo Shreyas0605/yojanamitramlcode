@@ -312,7 +312,42 @@ def joined_truth(cs, truth, logic):
     return True if v == "na" else v
 
 
+BENEFICIARY: dict = {}
 NEUTRAL: list = []
+
+
+def neutral_value(aid, reqs, beneficiary):
+    """For a fact that no ground-truth condition constrains but extracted requirements depend on (an extra,
+    real condition the ground truth does not list — e.g. 'rural households'): the value that meets every
+    such requirement, found by evaluating them (including facts the store derives from the answer)."""
+    from types import SimpleNamespace
+    from ymcore import extraction as _ex
+    a = A.REGISTRY.get(aid)
+    pool = list(reqs.values())
+    if aid == "applies_as_organisation" and beneficiary == "organisation":
+        pool.append(_ex.ORG_REQUIREMENT)
+    dep = []
+    for rq in pool:
+        ra = A.REGISTRY.resolve(rq.get("attribute") or "")
+        rattr = A.REGISTRY.get(ra)
+        if ra == aid or (rattr is not None and getattr(rattr, "ask_via", None) == aid):
+            dep.append(rq)
+    if not dep or a is None:
+        return None
+    if a.type == A.BOOL:
+        options = [True, False]
+    elif a.options:
+        options = [o.value for o in a.options]
+    else:
+        return None
+    for v in options:
+        facts = {aid: v}
+        for d in store._derive(lambda x: SimpleNamespace(value=facts[x]) if x in facts else None):
+            facts.setdefault(d[0], d[1])
+        lookup = lambda x: (facts[x], True) if x in facts else (None, False)  # noqa: E731
+        if all(L.evaluate_requirement(rq, lookup).status in (L.MET, L.NA) for rq in dep):
+            return v
+    return None
 # Facts every real applicant knows; used only for attributes that no ground-truth condition of the scheme
 # constrains (e.g. the category asked for an SC/ST age relaxation the ground truth does not list).
 DEFAULT_PROFILE = {"social_category": "general", "marital_status": "never_married", "is_disabled": False,
@@ -330,6 +365,13 @@ def answer_for(question, reqs, conds, sc, logic):
     constrained = {SC.reg_attr(c.get("expected_attribute")) for c in conds}
     parents = {getattr(A.REGISTRY.get(x), "applicable_if", {}).get("attr") for x in constrained
                if x and getattr(A.REGISTRY.get(x), "applicable_if", None)}
+    if aid not in constrained and aid not in parents and not aid.startswith(A.COND_PREFIX):
+        nv = neutral_value(aid, reqs, BENEFICIARY.get("type"))
+        if nv is not None and not any(c for t in [rq.get("condition_text") or "" for rq in reqs.values()
+                                                  if A.REGISTRY.resolve(rq.get("attribute") or "") == aid]
+                                      for c in map_text_to_conds(t, conds)):
+            NEUTRAL.append(aid)
+            return nv
     if aid in DEFAULT_PROFILE and aid not in constrained and aid not in parents:
         NEUTRAL.append(aid)                     # a fact the ground truth leaves open: a neutral, common value
         return DEFAULT_PROFILE[aid]
@@ -525,6 +567,7 @@ with pkg.app.app_context():
         M.db.session.commit()
         pipeline.INDEX.invalidate()
         conds, logic, scs = scenarios_for(sdef)
+        BENEFICIARY["type"] = (r.get("notes") or {}).get("beneficiary_type")
         for sc in scs:
             u = M.User(name="E2E", email=f"e2e_{uuid.uuid4().hex[:10]}@example.com",
                        password_hash=generate_password_hash("x"))
