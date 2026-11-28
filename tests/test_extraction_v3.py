@@ -769,3 +769,15 @@ def test_applies_when_definition_is_not_a_condition_for_everyone(ctx, fake_llm):
     assert detail(u, s)["status"] == "ineligible"
     store.set_attributes(u, {"x_fpo_hilly_v33": True}, source="questionnaire")
     assert detail(u, s)["status"] == "eligible"          # hilly FPO: 100 is enough
+
+
+def test_organisation_qualifier_is_not_reduced_to_being_an_organisation(ctx, fake_llm):
+    text = "The applicant should be a registered NGO engaged in the welfare of Scheduled Tribes."
+    s = make_scheme("NGO Grant V34", eligibility=text)
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _payload([
+        _req("R1", text, "applies_as_organisation")]))
+    row = _run(s)
+    corr = [p for pur, p in fake_llm.calls if pur == "requirement_correction"]
+    assert corr and "only means applying for an organisation" in corr[0]
+    r1 = json.loads(row.requirements_json)["R1"]
+    assert r1["attribute"] == extraction.CONDITION_ATTR             # any NGO would otherwise pass

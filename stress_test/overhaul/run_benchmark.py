@@ -75,7 +75,7 @@ def work(sdef):
         t0 = time.time()
         err = None
         row = None
-        for attempt in range(3):
+        for attempt in range(6):
             try:
                 row = extraction.run_extraction(s, [])
             except Exception as e:  # never let one scheme stop the benchmark
@@ -84,7 +84,7 @@ def work(sdef):
                 row = None
             if row is not None:
                 break
-            time.sleep(20 * (attempt + 1))          # provider unavailable: wait and retry
+            time.sleep(min(240, 30 * (2 ** attempt)))   # provider unavailable (rate limit/outage): back off
         elapsed = time.time() - t0
         out = {"scheme_code": code, "scheme_id": s.id, "name": s.name, "elapsed_s": round(elapsed, 2)}
         if row is None:
