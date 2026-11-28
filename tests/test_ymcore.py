@@ -212,6 +212,20 @@ _SCHEME_TEXT = ("The applicant must be a permanent resident of Goa. Applicants m
                 "The applicant must hold a valid registration with the Goa Khadi and Village Industries Board.")
 
 
+def with_units(fn):
+    """Wrap an extraction payload builder: give every candidate unit (marked * in the prompt) an explicit
+    status, as the v3 schema requires. Units cited by a requirement are re-marked 'requirement'."""
+    import re as _re
+
+    def handler(prompt):
+        out = fn(prompt) if callable(fn) else fn
+        out = dict(out)
+        if "unit_status" not in out:
+            out["unit_status"] = {m: "background" for m in _re.findall(r"\[(S\d+)\]\*", prompt)}
+        return out
+    return handler
+
+
 def _extraction_payload(cid_age, evidence_age="aged between 18 and 35 years"):
     return {
         "summary": "Support for young Goan artisans.", "beneficiary_type": "individual",
@@ -244,7 +258,7 @@ def test_extraction_validation_and_evidence(ctx, fake_llm):
     s = make_scheme("Goa Artisan Grant T5", eligibility=_SCHEME_TEXT,
                     conditions=[("age", "gte", 18.0, "hard", "aged between 18 and 35 years")])
     cid = str(M.Condition.query.filter_by(scheme_id=s.id).first().id)
-    fake_llm.handlers["requirement_extraction"] = lambda p: _extraction_payload(cid)
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _extraction_payload(cid))
     row = extraction.run_extraction(s, M.Condition.query.filter_by(scheme_id=s.id).all())
     assert row.status == "ok"
     reqs = json.loads(row.requirements_json)
@@ -255,12 +269,16 @@ def test_extraction_validation_and_evidence(ctx, fake_llm):
     s2 = make_scheme("Goa Artisan Grant T5b", eligibility=_SCHEME_TEXT,
                      conditions=[("age", "gte", 18.0, "hard", "aged between 18 and 35 years")])
     cid2 = str(M.Condition.query.filter_by(scheme_id=s2.id).first().id)
-    fake_llm.handlers["requirement_extraction"] = lambda p: _extraction_payload(cid2, evidence_age="must be a young person of good character")
+    fake_llm.handlers["requirement_extraction"] = with_units(
+        lambda p: _extraction_payload(cid2, evidence_age="must be a young person of good character"))
     row2 = extraction.run_extraction(s2, M.Condition.query.filter_by(scheme_id=s2.id).all())
     notes = json.loads(row2.notes_json)
-    r2 = json.loads(row2.requirements_json)["R2"]          # kept as an open, non-askable placeholder
-    assert r2["needs_review"] and not r2["askable"] and notes["complete"] is False
-    assert fake_llm.count("requirement_extraction") == 3          # one corrective retry for the bad quote
+    # an untraceable requirement is never trusted: the set is stored INCOMPLETE (never decisive)
+    assert row2.status == "incomplete" and notes["complete"] is False
+    assert "R2" not in json.loads(row2.requirements_json)
+    assert any(d["id"] == "R2" for d in notes["dropped"])
+    assert fake_llm.count("requirement_correction") >= 1          # a correction round with the exact problem
+    assert any("not an exact quote" in p for pur, p in fake_llm.calls if pur == "requirement_correction")
 
 
 def test_extraction_rejects_double_negative_and_subject_misuse(ctx, fake_llm):
@@ -281,7 +299,7 @@ def test_extraction_rejects_double_negative_and_subject_misuse(ctx, fake_llm):
     def handler(prompt):
         seen.append(prompt)
         return bad if len(seen) == 1 else good
-    fake_llm.handlers["requirement_extraction"] = handler
+    fake_llm.handlers["requirement_extraction"] = with_units(handler)
     row = extraction.run_extraction(s, [])
     assert row.status == "ok"
     assert "double negative" in seen[1] and "describes the applicant" in seen[1]
@@ -406,7 +424,8 @@ def test_classification_rules(ctx):
     assert detail(u, s_ok)["status"] == "possible"            # state unknown: never eligible, never ineligible
     store.set_attributes(u, {"state": "Karnataka"}, source="profile")
     assert detail(u, s_ok)["status"] == "eligible"
-    assert detail(u, s_inc)["status"] == "eligible"           # reviewed: decided (open points become questions)
+    d_inc = detail(u, s_inc)                                  # incomplete analysis: never decisive
+    assert d_inc["status"] == "possible" and d_inc["reason_code"] == "review_required"
     store.set_attributes(u, {"state": "Kerala"}, source="profile")
     d = detail(u, s_ok)
     assert d["status"] == "ineligible" and d["blocking"][0]["attribute"] == "state"
@@ -590,20 +609,23 @@ def test_llm_failure_is_never_fail_open(ctx, fake_llm):
     pipeline.INDEX.invalidate()
     d = detail(u, s)
     assert d["status"] == "possible" and d["basis"] == "pending"     # one failure never decides anything
-    # a second failed attempt -> decided from the scheme's summary data, clearly labelled
+    # a second failed attempt: labelled "analysis failed"; summary data alone can never confirm eligibility
     extraction.run_extraction(s, M.Condition.query.filter_by(scheme_id=s.id).all())
     pipeline.INDEX.invalidate()
     d = detail(u, s)
-    assert d["status"] == "eligible" and d["basis"] == "summary"
+    assert d["status"] == "possible" and d["basis"] == "summary" and d["reason_code"] == "analysis_failed"
+    store.set_attributes(u, {"state": "Kerala"}, source="profile")
+    assert detail(u, s)["status"] == "ineligible"                   # ...but a clear rejection still shows
+    store.set_attributes(u, {"state": "Goa"}, source="profile")
     # recovery: a later successful analysis replaces the summary-based decision
     for r in M.SchemeRequirementSet.query.filter_by(scheme_id=s.id).all():
         r.created_at = datetime.utcnow() - timedelta(hours=7)
     M.db.session.commit()
     fake_llm.fail.clear()
-    fake_llm.handlers["requirement_extraction"] = lambda p: {
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: {
         "summary": "Goa residents.", "requirements": [{"id": "R1", "description": "Goa resident", "attribute": "state",
                                                       "operator": "eq", "value": "goa", "evidence": "residents of Goa"}],
-        "logic": {"op": "all", "items": ["R1"]}}
+        "logic": {"op": "all", "items": ["R1"]}})
     assert extraction.ensure_requirement_set(s, force=True).status == "ok"
     pipeline.INDEX.invalidate()
     d = detail(u, s)
@@ -834,8 +856,8 @@ def test_review_legacy_zero_columns_are_not_reimported(ctx):
 
 def test_review_empty_requirement_set_cannot_confirm(ctx, fake_llm):
     s = make_scheme("Open Scheme R5", eligibility="Anyone may apply.")
-    fake_llm.handlers["requirement_extraction"] = lambda p: {"summary": "Open to all citizens.", "requirements": [],
-                                                             "logic": {"op": "all", "items": []}}
+    fake_llm.handlers["requirement_extraction"] = with_units({"summary": "Open to all citizens.", "requirements": [],
+                                                              "logic": {"op": "all", "items": []}})
     row = extraction.run_extraction(s, [])
     assert row.status == "failed"
     pipeline.INDEX.invalidate()
@@ -844,22 +866,22 @@ def test_review_empty_requirement_set_cannot_confirm(ctx, fake_llm):
 
 def test_review_unverified_alternative_keeps_or_group_open(ctx, fake_llm):
     s = make_scheme("Either Way R6", eligibility="Farmers are eligible.")
-    fake_llm.handlers["requirement_extraction"] = lambda p: {"summary": "Farmers or fishers.", "requirements": [
+    fake_llm.handlers["requirement_extraction"] = with_units({"summary": "Farmers or fishers.", "requirements": [
         {"id": "R1", "description": "Farmer", "attribute": "is_farmer", "operator": "is_true",
          "evidence": "Farmers are eligible"},
         {"id": "R2", "description": "Fisher", "attribute": "is_fisherman", "operator": "is_true",
          "evidence": "fishers too (invented)"}],
-        "logic": {"op": "any", "items": ["R1", "R2"]}}
-    extraction.run_extraction(s, [])
+        "logic": {"op": "any", "items": ["R1", "R2"]}})
+    row = extraction.run_extraction(s, [])
+    assert row.status == "incomplete"
     pipeline.INDEX.invalidate()
     u = make_user()
     store.set_attributes(u, {"is_farmer": False}, source="profile")
     d = detail(u, s)
-    assert d["status"] == "possible"                               # not a wrong rejection
-    q = d["questionnaire"]["questions"][0]
-    assert q["attribute"].startswith("x_cond_")
-    store.set_attributes(u, {q["attribute"]: True}, source="questionnaire")
-    assert detail(u, s)["status"] == "eligible"
+    # the OR group lost a branch it cannot trace: no wrong rejection, no eligibility — review required
+    assert d["status"] == "possible" and d["reason_code"] == "review_required"
+    store.set_attributes(u, {"is_farmer": True}, source="profile")
+    assert detail(u, s)["status"] == "possible"                    # an incomplete analysis is never decisive
 
 
 def test_review_conflict_propagates_to_derived_facts(ctx):
@@ -929,7 +951,7 @@ def test_organisation_schemes_share_one_question(ctx):
     for sch in (a, b):
         ai_set(sch, [{"id": "R1", "description": "Registered entity", "attribute": "x_is_registered_entity_c1",
                       "operator": "is_true"}], {"op": "all", "items": ["R1"]},
-               notes={"complete": False, "beneficiary_type": "organisation", "admin": []})
+               notes={"complete": True, "beneficiary_type": "organisation", "admin": []})
     u = make_user()
     qa = [q["attribute"] for q in detail(u, a)["questionnaire"]["questions"]]
     assert "applies_as_organisation" in qa

@@ -124,6 +124,8 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
             elif kind == "clarify" and slot["kind"] != "clarify":
                 slot["kind"], slot["note"] = kind, note
             slot["schemes"][u["scheme_id"]] = u["scheme_name"]
+            if req.get("exclusion_form"):
+                slot["exclusion"] = True
             if u.get("requirement", {}).get("subject") == "child":
                 slot["child_requirement"] = True
             desc = req.get("description")
@@ -196,9 +198,17 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
     for slot in final:
         q = question_for(slot["attr"], kind=slot["kind"], snap=snap, note=slot["note"])
         if slot["attr"].category == "condition" and slot["reasons"]:
-            # a scheme condition asked directly: "Yes" means the user meets it
-            q["text"] = f"Do you meet this requirement? “{A.condition_text(slot['reasons'][0])}”"
-            q["help"] = "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition."
+            quote = A.condition_text(slot["reasons"][0])
+            if slot.get("exclusion"):
+                # the scheme text describes who is EXCLUDED: "Yes" means the exclusion applies
+                q["text"] = f"Does this apply to you? “{quote}”"
+                q["help"] = ("This is an exclusion in the scheme rules: answer Yes if it describes you (the scheme "
+                             "then does not apply to you). Your answer is saved and re-used for the same condition.")
+            else:
+                # a scheme condition asked directly, in the scheme's own words: "Yes" means the user meets it
+                q["text"] = f"Do you meet this requirement? “{quote}”"
+                q["help"] = ("Answer Yes only if this is true for you. Your answer is saved and re-used for every "
+                             "scheme with the same condition.")
         q["show_if"] = slot.get("show_if")
         q["schemes"] = [{"id": sid, "name": name} for sid, name in list(slot["schemes"].items())[:8]]
         q["scheme_count"] = len(slot["schemes"])

@@ -303,9 +303,11 @@ Lookup = Callable[[str], tuple]   # attr_id -> (value_or_None, usable: bool)
 
 
 def evaluate_requirement(req: dict, lookup: Lookup) -> ReqOutcome:
-    """Evaluate one requirement dict against facts provided by `lookup`."""
-    if not req.get("user_answerable", True):
-        return ReqOutcome(NA)
+    """Evaluate one requirement dict against facts provided by `lookup`.
+
+    A requirement the applicant cannot answer from their profile (user_answerable=false,
+    subjective/procedural, '__condition__') is NOT "not applicable": it evaluates to UNKNOWN
+    here and the pipeline asks it verbatim. Only applies_when can make a requirement NA."""
     aw = req.get("applies_when")
     if aw:
         aw_attr_id = REGISTRY.resolve(aw.get("attribute"))

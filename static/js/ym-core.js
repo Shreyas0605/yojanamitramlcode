@@ -1299,8 +1299,8 @@
           subBtn.textContent = 'Re-evaluating…';
           try {
             var res = await api('POST', '/api/readiness/re-evaluate', { scheme_id: schemeId, answers: answers, batch_mode: true });
-            var label = res.verdict === 'ELIGIBLE' ? 'Eligible' : (res.verdict === 'INELIGIBLE' ? 'Not eligible' : (res.verdict || 'Updated'));
-            toast('Evaluation complete: ' + label, res.verdict === 'INELIGIBLE' ? 'error' : 'success');
+            var label = res.verdict === 'ELIGIBLE' ? 'Eligible' : (res.verdict === 'INELIGIBLE' ? 'Not eligible' : 'Answers saved — more information is still needed');
+            toast(res.verdict === 'POSSIBLE' ? label : 'Evaluation complete: ' + label, res.verdict === 'INELIGIBLE' ? 'error' : 'success');
             if (res.scheme) Details.render(res.scheme, { openReadiness: false });
             else Details.open(schemeId, false, { openReadiness: false });
             Matches.refresh(true);

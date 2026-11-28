@@ -4496,9 +4496,6 @@ def readiness_reevaluate():
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
 
-    if not GEMINI_API_KEY and not os.getenv('NVIDIA_API_KEY', ''):
-        return jsonify({'error': 'AI service not configured'}), 503
-
     user = db.session.get(User, user_id)
     if not user:
         return jsonify({'error': 'User not found'}), 404
@@ -4526,58 +4523,10 @@ def readiness_reevaluate():
 
     iteration_count = db.session.query(db.func.count(SchemeClarification.id)).filter_by(user_id=user_id, scheme_id=scheme_id).scalar() or 0
 
-    # 2. Re-Evaluate Prompt Execution
-    user_data = user.to_dict().get('profile', {})
-    BLOCKED_KEYS = {'name', 'email', 'mobile', 'aadhaar', 'pan', 'dob', 'id', 'aadhaarLinkedBank'}
-    profile_safe = {k: v for k, v in user_data.items() if v and k not in BLOCKED_KEYS and 'Number' not in k}
-    prior_clarifications = SchemeClarification.query.filter_by(user_id=user_id, scheme_id=scheme_id).all()
-    prior_text = "\n".join([f"Q: {c.question_text} \nA: {c.answer_text}" for c in prior_clarifications]) if prior_clarifications else "None"
-    
-    new_answers_text = "\n".join([f"Q: {a.get('question')} \nA: {a.get('answer')}" for a in answers])
-
-    prompt = f"""You are a strict Indian government scheme eligibility auditor.
-The applicant was previously 'Possibly Eligible' due to partial gaps.
-Their new answers are provided below. Issue a final verdict: ELIGIBLE or INELIGIBLE.
-
-SCHEME: {scheme.name}
-Eligibility details: {scheme.eligibility[:400]}
-Exclusions: {scheme.exclusions[:200] if scheme.exclusions else 'None'}
-
-USER PROFILE:
-{json.dumps(profile_safe, indent=2)}
-
-PRIOR CLARIFICATIONS:
-{prior_text}
-
-NEW ANSWERS:
-{new_answers_text}
-
-Return ONLY a valid JSON object. No markdown.
-{{"verdict": "ELIGIBLE", "justification": "..."}}"""
-
-    verdict = None
-    justification = ""
-    if GEMINI_API_KEY:
-        try:
-            if 'gemini_limiter' in globals():
-                gemini_limiter.wait()
-            response = model.generate_content(prompt)
-            text = response.text.strip()
-            text = re.sub(r'^```(?:json)?|```$', '', text, flags=re.MULTILINE).strip()
-            res_json = json.loads(text)
-            v = str(res_json.get("verdict", "")).upper()
-            if v in ("ELIGIBLE", "INELIGIBLE"):
-                verdict = v
-                justification = res_json.get("justification", "")
-        except Exception as e:
-            logger.warning(f"Gemini re-evaluate fallback triggered: {e}")
-
-    if verdict not in ("ELIGIBLE", "INELIGIBLE"):
-        # Deterministic fallback based on user's submitted answers
-        neg = any(str(a.get('answer', '')).strip().lower() in ('no', 'false', 'n', 'none') for a in answers)
-        verdict = "INELIGIBLE" if neg else "ELIGIBLE"
-        justification = "Evaluated from your confirmed readiness answers."
-
+    # 2. The verdict comes from the eligibility engine only. Readiness answers are free-form
+    #    replies to AI-generated questions: they are stored for the record, but an AI verdict written
+    #    from a short excerpt (or a "no answer was 'no'" fallback) must never declare anyone eligible.
+    verdict = "RECORDED"
     # 3. Store answers into database isolated from structured Profile
     for a in answers:
         q_hash = a.get('question_id', '')
@@ -4611,12 +4560,18 @@ Return ONLY a valid JSON object. No markdown.
     except Exception as e:
         logger.warning(f"scheme_detail refresh failed after re-evaluate: {e}")
 
+    engine_status = (updated_scheme or {}).get("status")
+    verdict = {"eligible": "ELIGIBLE", "ineligible": "INELIGIBLE"}.get(engine_status, "POSSIBLE")
+    justification = {
+        "ELIGIBLE": "Every requirement of the scheme is met by your saved answers.",
+        "INELIGIBLE": "At least one requirement of the scheme is not met.",
+    }.get(verdict, "Your answers were saved. Some requirements still need information (see the questions).")
     return jsonify({
         "status": "resolved",
         "scheme_id": scheme_id,
         "verdict": verdict,
         "justification": justification,
-        "new_match_score": 95 if verdict == 'ELIGIBLE' else 40,
+        "new_match_score": 95 if verdict == 'ELIGIBLE' else (40 if verdict == 'INELIGIBLE' else 60),
         "scheme": updated_scheme,
     }), 200
 

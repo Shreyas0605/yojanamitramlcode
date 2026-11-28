@@ -146,9 +146,10 @@ class SchemeIndex:
         structured = build_structured(s.id, conds)
         th = extraction.text_hash(s, conds)
         current = [r for r in (rows or []) if r.text_hash == th]
-        ok = next((r for r in reversed(current) if r.status == "ok"), None)
+        # the latest complete analysis wins; otherwise the latest incomplete one (shown, never decisive)
+        ok = next((r for r in reversed(current) if r.status == "ok"), None) or             next((r for r in reversed(current) if r.status == "incomplete"), None)
         aiset = extraction.parse_set(ok) if ok is not None else None
-        # analysis has failed for good after two attempts: decide from summary data + questions
+        # analysis has failed repeatedly: labelled as such (summary data can reject, never confirm)
         failed = ok is None and sum(1 for r in current if r.status == "failed") >= 2
         eff = extraction.combine(structured, aiset)
         states = set()
@@ -222,10 +223,23 @@ def _fact_brief(snap: store.Snapshot, attr_id: str) -> Optional[dict]:
             "source": f.source, "stale": f.stale, "conflict": f.conflict, "explanation": f.explanation}
 
 
+def is_verbatim_condition(rq: dict) -> bool:
+    """Requirements that are always asked verbatim (no profile fact can settle them)."""
+    return (rq.get("attribute") in (extraction.CONDITION_ATTR, "__unverified__") or bool(rq.get("condition"))
+            or rq.get("nature") == "subjective" or not rq.get("user_answerable", True))
+
+
+def condition_key(rq: dict) -> str:
+    text = rq.get("condition_text") or rq.get("description") or ""
+    return A.condition_attr_id(text, bool(rq.get("exclusion_form")))
+
+
 def _needs_condition_question(rq: dict, o, snap: store.Snapshot) -> bool:
     """An UNKNOWN requirement that no profile question can settle: ask about the condition itself."""
     if o.status != UNKNOWN:
         return False
+    if is_verbatim_condition(rq):
+        return True
     if not rq.get("askable", True) or rq.get("needs_review"):
         return True                                    # unclear legacy value / condition the AI couldn't quote
     attr_id = o.blocking_attr or rq["attribute"]
@@ -236,11 +250,23 @@ def _needs_condition_question(rq: dict, o, snap: store.Snapshot) -> bool:
     return f is not None and f.usable                  # already answered, but the answer can't decide it
 
 
-def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) -> dict:
+def _undecided_reason(entry: Entry) -> str:
     eff = entry.effective
-    # A scheme is decidable once its full text was analysed — or when analysis has failed for good,
-    # in which case its summary data (structured conditions) plus questions decide, clearly labelled.
-    decidable = eff["reviewed"] or entry.review_failed
+    if eff["reviewed"] and not eff.get("complete"):
+        return "review_required"          # analysed, but the analysis is incomplete: never decisive
+    if entry.review_failed:
+        return "analysis_failed"
+    return "full_review_pending"
+
+
+def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) -> dict:
+    full = entry.effective
+    # Only a COMPLETE analysis of the full guidelines can decide a scheme. Pending, failed and
+    # incomplete analyses are evaluated on the summary (structured) conditions alone: they can
+    # show a clear rejection, but can never make the applicant eligible.
+    decidable = bool(full.get("complete"))
+    eff = full if decidable else {"requirements": entry.structured["requirements"],
+                                  "logic": entry.structured["logic"], "structured_logic": None}
     statuses, outcomes, cond_attr = {}, {}, {}
     children, children_known = snap.lookup("num_children")
     for rid, req in eff["requirements"].items():
@@ -249,11 +275,12 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
         else:
             o = evaluate_requirement(req, snap.lookup)
         if decidable and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
-            cid = A.condition_attr_id(req["description"])
+            cid = condition_key(req)
             cond_attr[rid] = cid
             v, usable = snap.lookup(cid)
             if usable and isinstance(v, bool):        # the user told us whether they meet it
-                o = ReqOutcome(MET if v else NOT_MET, [cid])
+                met = (not v) if req.get("exclusion_form") else v   # exclusion form: Yes = excluded
+                o = ReqOutcome(MET if met else NOT_MET, [cid])
             else:
                 o = ReqOutcome(UNKNOWN, [cid], blocking_attr=cid)
         outcomes[rid] = o
@@ -262,42 +289,48 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     tree = {"op": "all", "items": [eff["logic"]] + ([st_logic] if st_logic else [])}
     root = evaluate_tree(tree, statuses)
 
+    def _text(rq):
+        return A.condition_text(rq.get("condition_text") if rq.get("condition") and rq.get("condition_text")
+                                else rq["description"])
+
     def _block(rid):
         rq = eff["requirements"][rid]
-        return {"id": rid, "description": A.condition_text(rq["description"]), "attribute": rq["attribute"],
+        return {"id": rid, "description": _text(rq), "attribute": rq["attribute"],
                 "acquirable": bool(rq.get("acquirable")), "source": rq.get("source"),
                 "evidence": rq.get("evidence", "")[:300]}
 
     def _unres(rid):
         rq = eff["requirements"][rid]
         cond = rid in cond_attr
-        return {"id": rid, "description": A.condition_text(rq["description"]),
+        return {"id": rid, "description": (A.condition_text(rq.get("condition_text") or rq["description"])
+                                           if cond else A.condition_text(rq["description"])),
                 "attribute": outcomes[rid].blocking_attr or rq["attribute"],
                 "subject": rq.get("subject", "applicant"),
                 "askable": cond or (bool(rq.get("askable", True)) and bool(rq.get("user_answerable", True))),
                 "needs_review": (not cond) and bool(rq.get("needs_review")),
-                "condition": cond}
+                "condition": cond, "exclusion_form": cond and bool(rq.get("exclusion_form"))}
 
     blocking, unresolved = [], []
     if root == NOT_MET:
         status, reason_code = INELIGIBLE, "requirement_not_met"
         blocking = [_block(rid) for rid in dict.fromkeys(failing_requirements(tree, statuses))]
-    elif root == UNKNOWN:
-        status = POSSIBLE
+    elif decidable and root == UNKNOWN:
+        status, reason_code = POSSIBLE, "information_needed"
         unresolved = [_unres(rid) for rid in relevant_unknowns(tree, statuses)]
-        if not decidable and all(u["needs_review"] for u in unresolved):
-            reason_code = "full_review_pending"           # only unclear legacy data is missing
-        else:
-            reason_code = "information_needed"
     elif decidable:
         status, reason_code = ELIGIBLE, "all_requirements_met"
     else:
-        status, reason_code = POSSIBLE, "full_review_pending"
+        status, reason_code = POSSIBLE, _undecided_reason(entry)
+        if root == UNKNOWN:
+            unresolved = [_unres(rid) for rid in relevant_unknowns(tree, statuses)]
+            if reason_code == "full_review_pending" and not all(u["needs_review"] for u in unresolved):
+                reason_code = "information_needed"
 
+    basis = "guidelines" if decidable else ("incomplete" if full["reviewed"] else
+                                            ("summary" if entry.review_failed else "pending"))
     out = {"id": entry.id, "name": entry.name, "category": entry.category, "status": status,
-           "reason_code": reason_code, "reviewed": eff["reviewed"], "basis": "guidelines" if eff["reviewed"] else
-           ("summary" if entry.review_failed else "pending"), "blocking": blocking, "unresolved": unresolved,
-           "state_specific": bool(entry.states)}
+           "reason_code": reason_code, "reviewed": decidable, "basis": basis, "blocking": blocking,
+           "unresolved": unresolved, "state_specific": bool(entry.states)}
     if detail:
         reqs = []
         for rid, rq in eff["requirements"].items():
@@ -347,63 +380,16 @@ def _sort_key(r: dict, user_state):
     return (0 if r["state_specific"] else 1, r["name"].lower())
 
 
-def _clarification_verdicts(user_id: Optional[int], scheme_id: Optional[int] = None) -> dict:
-    """Return {scheme_id: (verdict, reason)} from saved scheme_clarification rows."""
-    if not user_id or M.db is None:
-        return {}
-    try:
-        sql = "SELECT scheme_id, ai_verdict, question_text, answer_text FROM scheme_clarification WHERE user_id = :uid"
-        params = {"uid": int(user_id)}
-        if scheme_id is not None:
-            sql += " AND scheme_id = :sid"
-            params["sid"] = int(scheme_id)
-        sql += " ORDER BY resolved_at ASC, id ASC"
-        rows = M.db.session.execute(M.db.text(sql), params).fetchall()
-        out = {}
-        for row in rows:
-            sid, ai_verdict, q_text, a_text = row[0], row[1], row[2], row[3]
-            v = (ai_verdict or "").strip().upper()
-            if v in ("ELIGIBLE", "INELIGIBLE"):
-                reason = f"{q_text}: {a_text}" if q_text and a_text else ""
-                out[int(sid)] = (v, reason)
-        return out
-    except Exception:
-        return {}
-
-
-def _apply_clarification_verdict(r: dict, verdicts: dict) -> dict:
-    info = verdicts.get(r.get("id"))
-    if not info:
-        return r
-    verdict, reason = info
-    if verdict == "ELIGIBLE":
-        r["status"] = ELIGIBLE
-        r["reason_code"] = "readiness_verified"
-        r["blocking"] = []
-        r["unresolved"] = []
-    elif verdict == "INELIGIBLE":
-        r["status"] = INELIGIBLE
-        r["reason_code"] = "readiness_rejected"
-        if not r.get("blocking"):
-            r["blocking"] = [{
-                "id": "clarification",
-                "description": reason or "Did not meet scheme readiness criteria.",
-                "attribute": "clarification",
-                "acquirable": False,
-                "source": "readiness",
-                "evidence": "",
-            }]
-        r["unresolved"] = []
-    return r
+# Readiness-audit clarifications (scheme_clarifications) are stored by app.py for display only.
+# They never override the engine's verdict: an AI verdict written from a 400-character excerpt
+# cannot outrank the full requirement analysis in either direction.
 
 
 def classify_all(snap: store.Snapshot, entries: dict) -> dict:
     res = {ELIGIBLE: [], POSSIBLE: [], INELIGIBLE: []}
-    verdicts = _clarification_verdicts(getattr(snap, "user_id", None))
     for e in list(entries.values()):          # iterate a snapshot: background refreshes may swap entries
         try:
             r = evaluate_entry(e, snap)
-            r = _apply_clarification_verdict(r, verdicts)
         except Exception as ex:               # one malformed scheme must never break everyone's matching
             log.warning("evaluation failed for scheme %s: %s", e.id, ex)
             r = {"id": e.id, "name": e.name, "category": e.category, "status": POSSIBLE,
@@ -455,7 +441,8 @@ def _unresolved_items(results: dict) -> list:
         for u in r["unresolved"]:
             items.append({"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
                           "requirement": {"description": u["description"], "askable": u["askable"],
-                                          "user_answerable": True}})
+                                          "user_answerable": True, "exclusion_form": u.get("exclusion_form", False),
+                                          "subject": u.get("subject", "applicant")}})
     return items
 
 
@@ -529,7 +516,7 @@ def _finish(user, snap, results, entries, *, exclude, question_limit, meta) -> d
         results[k].sort(key=lambda r: _sort_key(r, None))
     results[POSSIBLE].sort(key=lambda r: (r["reason_code"] == "full_review_pending", len(r["unresolved"]),
                                           0 if r["state_specific"] else 1, r["name"].lower()))
-    results[INELIGIBLE].sort(key=lambda r: (0 if r.get("reason_code") == "readiness_rejected" else 1, len(r["blocking"]), r["name"].lower()))
+    results[INELIGIBLE].sort(key=lambda r: (len(r["blocking"]), r["name"].lower()))
     summary = {"eligible": len(results[ELIGIBLE]), "possible": len(results[POSSIBLE]),
                "ineligible": len(results[INELIGIBLE]), "total": sum(len(v) for v in results.values()),
                "awaiting_review": len(awaiting), "analysis_in_progress": len(set(awaiting) & pending),
@@ -621,14 +608,15 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
     if entry is None:  # inactive scheme: build an ad-hoc entry
         INDEX.refresh_schemes([scheme_id])
         entry = INDEX.ensure().get(scheme_id) or INDEX._entry(scheme, M.Condition.query.filter_by(scheme_id=scheme_id).all(), M.SchemeRequirementSet.query.filter_by(scheme_id=scheme_id).order_by(M.SchemeRequirementSet.id).all())
-    analysis = "complete" if entry.effective["reviewed"] else "pending"
+    analysis = "complete" if entry.effective.get("complete") else (
+        "incomplete" if entry.effective["reviewed"] else "pending")
     if not entry.effective["reviewed"] and llm.available() and not entry.review_failed:
         if analyse:
             extraction.QUEUE.submit([scheme_id], priority=True)
             _wait_for([scheme_id], wait_s)
             INDEX.refresh_schemes([scheme_id])
             entry = INDEX.ensure().get(scheme_id, entry)
-            analysis = "complete" if entry.effective["reviewed"] else (
+            analysis = "complete" if entry.effective.get("complete") else "incomplete" if entry.effective["reviewed"] else (
                 "in_progress" if extraction.QUEUE.is_busy(scheme_id) else "failed")
         else:
             extraction.QUEUE.submit([scheme_id], priority=True)   # the user is looking at it
@@ -649,11 +637,10 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
         except Exception as e:
             M.db.session.rollback()
             log.warning("inference failed: %s", e)
-    verdicts = _clarification_verdicts(user.id, scheme_id=scheme_id)
-    r = _apply_clarification_verdict(r, verdicts)
     items = [{"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
               "requirement": {"description": u["description"], "askable": u["askable"], "user_answerable": True,
-                              "subject": u.get("subject", "applicant")}}
+                              "subject": u.get("subject", "applicant"),
+                              "exclusion_form": u.get("exclusion_form", False)}}
              for u in r["unresolved"]]
     r["questionnaire"] = questionnaire.build(items, snap, limit=question_limit) if r["status"] == POSSIBLE else {"questions": [], "total": 0}
     r["analysis"] = analysis

@@ -1,7 +1,9 @@
 """
 LLM provider abstraction with strict structured output.
 
-* Gemini is the primary provider; NVIDIA (OpenAI-compatible) is the automatic fallback.
+* Provider chain (YM_LLM_ORDER, default "nvidia,gemini,anthropic,nvidia_alt"): NVIDIA NIM first,
+  then Gemini, then the Claude API (only when Anthropic credentials exist), then a second
+  NVIDIA model. Unconfigured providers are skipped; a provider whose circuit is open is skipped.
 * Every call asks for JSON, parses it defensively and validates it against a pydantic
   model. Invalid output is retried with the validation errors fed back to the model.
 * A per-provider circuit breaker stops hammering a provider that is failing
@@ -16,7 +18,10 @@ YM_GEMINI_MODEL       default "gemini-flash-latest"
 NVIDIA_API_KEY        NVIDIA NIM key (required for the NVIDIA provider)
 YM_NVIDIA_MODEL       default: $NVIDIA_MODEL or "mistralai/mistral-nemotron"
 YM_NVIDIA_THINKING    "1" to keep the model's reasoning mode on (slower)
-YM_LLM_ORDER          provider order, default "gemini,nvidia"
+ANTHROPIC_API_KEY     Claude API key (optional; the Claude tier is skipped without it)
+YM_ANTHROPIC_MODEL    default "claude-opus-5-5"
+YM_ANTHROPIC_EFFORT   default "high"
+YM_LLM_ORDER          provider order, default "nvidia,gemini,anthropic,nvidia_alt"
 YM_LLM_DISABLED       "1" disables all LLM calls (deterministic-only mode)
 """
 from __future__ import annotations
@@ -24,6 +29,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import random
 import re
 import threading
 import time
@@ -44,7 +50,37 @@ class _AuthError(RuntimeError):
 
 
 class _TransientError(RuntimeError):
-    pass
+    """Retryable on the same provider (timeouts, 429, 5xx, connection errors)."""
+
+    def __init__(self, msg, category: str = "transient"):
+        super().__init__(msg)
+        self.category = category
+
+
+class _SkipProvider(RuntimeError):
+    """Not retryable on this provider for this request (bad request, refusal): try the next one."""
+
+    def __init__(self, msg, category: str = "bad_request"):
+        super().__init__(msg)
+        self.category = category
+
+
+class _Truncated(RuntimeError):
+    """The output hit the token limit before the JSON ended."""
+
+
+def _classify(msg: str, status=None) -> str:
+    low = (msg or "").lower()
+    if status == 429 or "rate limit" in low or "too many requests" in low or "quota" in low:
+        return "rate_limit"
+    if "timed out" in low or "timeout" in low:
+        return "timeout"
+    if (isinstance(status, int) and status >= 500) or "502" in low or "503" in low or "504" in low \
+            or "overloaded" in low:
+        return "server_error"
+    if "connection" in low:
+        return "connection"
+    return "transient"
 
 
 # --------------------------------------------------------------------------- #
@@ -139,11 +175,18 @@ class GeminiProvider(Provider):
             if "api key not valid" in low or "permission" in low or "api_key_invalid" in low \
                     or "unauthenticated" in low or "403" in low or "401" in low:
                 raise _AuthError(msg) from e
-            raise _TransientError(msg) from e
+            if "400" in low and "invalid" in low:
+                raise _SkipProvider(msg) from e
+            raise _TransientError(msg, _classify(msg)) from e
         try:
+            cand = resp.candidates[0] if getattr(resp, "candidates", None) else None
+            if cand is not None and str(getattr(cand, "finish_reason", "")).upper().endswith("MAX_TOKENS"):
+                raise _Truncated("Gemini output hit the token limit")
             return resp.text
+        except _Truncated:
+            raise
         except Exception as e:  # blocked / empty candidate
-            raise _TransientError(f"empty Gemini response: {e}") from e
+            raise _SkipProvider(f"empty or blocked Gemini response: {e}", "refusal") from e
 
 
 class NvidiaProvider(Provider):
@@ -207,10 +250,15 @@ class NvidiaProvider(Provider):
             status = getattr(e, "status_code", None)
             if status in (401, 403) or "unauthorized" in msg.lower() or "invalid api key" in msg.lower():
                 raise _AuthError(msg) from e
-            raise _TransientError(msg) from e
-        content = (resp.choices[0].message.content or "") if resp.choices else ""
+            if status in (400, 404, 413, 422):
+                raise _SkipProvider(msg) from e
+            raise _TransientError(msg, _classify(msg, status)) from e
+        choice = resp.choices[0] if resp.choices else None
+        content = (choice.message.content or "") if choice else ""
+        if choice is not None and getattr(choice, "finish_reason", None) == "length":
+            raise _Truncated("NVIDIA output hit the token limit")
         if not content.strip():
-            raise _TransientError("empty NVIDIA response")
+            raise _TransientError("empty NVIDIA response", "empty")
         return content
 
 
@@ -223,8 +271,82 @@ class NvidiaAltProvider(NvidiaProvider):
         return os.getenv("YM_NVIDIA_ALT_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b"
 
 
-_PROVIDERS: dict[str, Provider] = {"gemini": GeminiProvider(), "nvidia": NvidiaProvider(),
-                                   "nvidia_alt": NvidiaAltProvider()}
+class AnthropicProvider(Provider):
+    """Claude API through the official Anthropic SDK. Used only when credentials exist
+    (ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN); never assumed."""
+    name = "anthropic"
+
+    def __init__(self):
+        super().__init__()
+        self._client = None
+        self._client_key = None
+        self._lock = threading.Lock()
+
+    @property
+    def model(self) -> str:
+        return os.getenv("YM_ANTHROPIC_MODEL") or "claude-opus-5-5"
+
+    def configured(self) -> bool:
+        return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"))
+
+    def _get_client(self):
+        key = os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")
+        with self._lock:
+            if self._client is None or key != self._client_key:
+                import anthropic
+                # retries are handled by generate_json (with provenance), not inside the SDK
+                self._client = anthropic.Anthropic(max_retries=0)
+                self._client_key = key
+            return self._client
+
+    def complete(self, system, prompt, *, temperature, max_tokens, timeout, images=None):
+        import anthropic
+        client = self._get_client()
+        content: Any = prompt
+        if images:
+            import base64
+            content = [{"type": "image", "source": {"type": "base64", "media_type": mime,
+                                                    "data": base64.standard_b64encode(data).decode()}}
+                       for data, mime in images] + [{"type": "text", "text": prompt}]
+        # Claude Opus 5.5: thinking is always on (effort is the control) and sampling parameters
+        # are not accepted, so `temperature` is not sent. Server-side refusal fallback is enabled.
+        kwargs = dict(model=self.model, max_tokens=max(int(max_tokens), 16000),
+                      messages=[{"role": "user", "content": content}],
+                      output_config={"effort": os.getenv("YM_ANTHROPIC_EFFORT", "high")},
+                      betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+        if system:
+            kwargs["system"] = system
+        try:
+            resp = client.with_options(timeout=timeout).beta.messages.create(**kwargs)
+        except anthropic.AuthenticationError as e:
+            raise _AuthError(str(e)) from e
+        except anthropic.PermissionDeniedError as e:
+            raise _AuthError(str(e)) from e
+        except anthropic.RateLimitError as e:
+            raise _TransientError(str(e), "rate_limit") from e
+        except anthropic.BadRequestError as e:
+            raise _SkipProvider(str(e), "bad_request") from e
+        except anthropic.APITimeoutError as e:
+            raise _TransientError(str(e), "timeout") from e
+        except anthropic.APIConnectionError as e:
+            raise _TransientError(str(e), "connection") from e
+        except anthropic.APIStatusError as e:
+            if e.status_code >= 500:
+                raise _TransientError(str(e), "server_error") from e
+            raise _SkipProvider(str(e), f"http_{e.status_code}") from e
+        if resp.stop_reason == "refusal":
+            raise _SkipProvider("Claude declined the request", "refusal")
+        if resp.stop_reason == "max_tokens":
+            raise _Truncated("Claude output hit the token limit")
+        text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text")
+        if not text.strip():
+            raise _TransientError("empty Claude response", "empty")
+        return text
+
+
+_PROVIDERS: dict[str, Provider] = {"nvidia": NvidiaProvider(), "gemini": GeminiProvider(),
+                                   "anthropic": AnthropicProvider(), "nvidia_alt": NvidiaAltProvider()}
+DEFAULT_ORDER = "nvidia,gemini,anthropic,nvidia_alt"
 
 # Test hook: a callable(system, prompt, purpose) -> str that replaces all providers.
 _test_responder: Optional[Callable[[str, str, str], str]] = None
@@ -329,6 +451,7 @@ class LLMResult:
     attempts: int
     latency_s: float
     raw: str = field(repr=False, default="")
+    errors: list = field(default_factory=list)      # provenance: what failed before this success
 
 
 def generate_json(
@@ -383,48 +506,74 @@ def generate_json(
         _bump("failures", purpose)
         raise LLMUnavailable(f"test responder produced invalid output: {last}")
 
-    order = [s.strip() for s in os.getenv("YM_LLM_ORDER", "gemini,nvidia,nvidia_alt").split(",") if s.strip()]
+    order = [x.strip() for x in os.getenv("YM_LLM_ORDER", DEFAULT_ORDER).split(",") if x.strip()]
+    rnd = random.Random()
     for pname in order:
         provider = _PROVIDERS.get(pname)
         if provider is None or not provider.configured():
             continue
         if provider.circuit.is_open():
-            errors.append(f"{pname}: circuit open ({provider.circuit.last_error[:80]})")
+            errors.append(f"{pname}: circuit_open ({provider.circuit.last_error[:80]})")
             continue
         current_prompt = prompt
-        for attempt in range(1, max_attempts + 1):
+        tokens = max_tokens
+        transient = 0
+        attempt = 0
+        while attempt < max_attempts:
+            attempt += 1
             try:
                 raw = provider.complete(system, current_prompt, temperature=temperature,
-                                        max_tokens=max_tokens, timeout=timeout, images=images)
+                                        max_tokens=tokens, timeout=timeout, images=images)
             except _AuthError as e:
                 provider.circuit.record_failure(str(e), auth=True)
-                errors.append(f"{pname}: auth error")
+                errors.append(f"{pname}: auth_error")
                 log.warning("LLM %s auth failure; circuit opened", pname)
                 break
+            except _SkipProvider as e:
+                errors.append(f"{pname}: {e.category}: {str(e)[:120]}")
+                log.warning("LLM %s skipped for %s (%s): %s", pname, purpose, e.category, str(e)[:200])
+                break
+            except _Truncated as e:
+                _bump("invalid_output", purpose)
+                errors.append(f"{pname}: truncated at {tokens} tokens")
+                tokens = min(int(tokens * 1.6), 32000)
+                current_prompt = (prompt + "\n\nYOUR PREVIOUS ANSWER WAS CUT OFF before the JSON ended. Keep EVERY "
+                                  "item but write shorter text (short descriptions and quotes, no extra prose).")
+                continue
             except _TransientError as e:
                 provider.circuit.record_failure(str(e))
-                errors.append(f"{pname}: {str(e)[:120]}")
-                log.warning("LLM %s transient error for %s (attempt %d): %s", pname, purpose, attempt, str(e)[:200])
+                errors.append(f"{pname}: {e.category}: {str(e)[:120]}")
+                log.warning("LLM %s %s for %s (attempt %d): %s", pname, e.category, purpose, attempt, str(e)[:200])
                 if provider.circuit.is_open():
                     break
-                time.sleep(min(8.0, 1.5 * attempt))
+                transient += 1
+                if transient <= 3:
+                    attempt -= 1             # transient failures don't use up the validation attempts
+                time.sleep(min(20.0, 2.0 * (2 ** (transient - 1))) * (0.75 + 0.5 * rnd.random()))
+                if transient > 3:
+                    break
                 continue
             try:
                 obj = _validate(raw)
             except (ValidationError, ValueError, json.JSONDecodeError) as e:
                 _bump("invalid_output", purpose)
                 msg = _format_validation_error(e) if isinstance(e, ValidationError) else str(e)
-                errors.append(f"{pname}: invalid output ({msg[:120]})")
+                errors.append(f"{pname}: invalid_output ({msg[:120]})")
                 log.info("LLM %s returned invalid output for %s (attempt %d): %s", pname, purpose, attempt,
                          msg[:400].replace("\n", " | "))
                 if "nterminated" in msg or "Expecting" in msg or "no JSON" in msg:
-                    msg += ("\nYour previous answer was CUT OFF before the JSON ended. Write a much SHORTER answer: "
-                            "fewer requirements, shorter descriptions and quotes, no extra text.")
-                current_prompt = (prompt + "\n\nYOUR PREVIOUS OUTPUT WAS INVALID:\n" + msg[:1500] +
+                    tokens = min(int(tokens * 1.6), 32000)
+                    msg += ("\nYour previous answer was CUT OFF before the JSON ended. Keep EVERY item but write "
+                            "shorter text (short descriptions and quotes, no extra prose).")
+                current_prompt = (prompt + "\n\nYOUR PREVIOUS OUTPUT WAS INVALID:\n" + msg[:2500] +
                                   "\nReturn the corrected, complete JSON object only.")
                 continue
             provider.circuit.record_success()
             _bump("ok", purpose)
-            return LLMResult(obj, pname, provider.model, attempt, time.time() - t0, raw)
+            return LLMResult(obj, pname, provider.model, attempt, time.time() - t0, raw, list(errors))
     _bump("failures", purpose)
+    # "invalid output" = a provider answered but never validly (a real extraction failure);
+    # anything else = no provider could be reached (the caller defers and retries later).
+    if any("invalid_output" in e or "truncated" in e for e in errors):
+        raise LLMUnavailable("produced invalid output: " + "; ".join(errors)[:3000])
     raise LLMUnavailable("; ".join(errors) or "no provider configured")

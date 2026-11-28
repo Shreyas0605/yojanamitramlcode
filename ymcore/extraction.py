@@ -1,19 +1,29 @@
 """
-LLM requirement extraction from the complete scheme text.
+Multi-pass requirement extraction from the COMPLETE scheme text (ym-req-v3).
 
-For each scheme the model reads name, description, eligibility, exclusions, benefits,
-documents and application process together with the legacy structured conditions, and
-returns individually identifiable requirements (attribute + operator + value + evidence),
-a logic tree (all/any), a documents list and a verdict on every structured condition.
+    1. segment   the full text (no truncation) into numbered units S1..Sn; units that may hold
+                 a condition are "candidates"; long schemes are split into chunks of whole units
+    2. extract   (LLM) every condition -> requirement (attribute + operator + value), each citing
+                 its source unit(s) with a verbatim quote; every candidate unit gets a status.
+                 There is no limit on the number of requirements.
+       hard validation inside the retry loop: schema, catalogue attributes, operator/value types,
+                 negation (must_not only with positive operators), unit ids, unit accounting
+    3. guards    deterministic checks (numeric direction & strictness, geography, document
+                 qualifiers, subjective wording, look-alike attribute reuse, evidence location)
+                 -> one correction round with the precise problems
+    4. verify    (LLM, independent prompt) reads every requirement back in plain language
+                 ("PASSES when land <= 4.94 acres") against the source units, lists wrong
+                 requirements, missing conditions and logic problems -> up to two repair rounds
+    5. settle    anything still disputed is asked VERBATIM as a condition question (a faithful,
+                 safe representation); missing conditions found by the verifier are added the
+                 same way; a broken logic tree or unaccounted text keeps the set INCOMPLETE.
 
-Safety rails
-  * strict pydantic schema + semantic validation (attribute ids, operators, option values),
-    with the problems fed back to the model on retry;
-  * every requirement must quote the scheme text; quotes are verified against the actual
-    text and unsupported requirements are dropped (and the set marked incomplete);
-  * a structured condition is overridden only when the model's verdict is backed by a
-    verified quote, or the condition's own source quote does not exist in the text;
-  * structured conditions the model neither linked nor validly overrode stay in force.
+Rules that cannot be broken by any model output:
+  * no silent truncation, no requirement cap;
+  * an incomplete or failed extraction is never stored or treated as complete;
+  * a mandatory condition is never "not applicable" because the applicant cannot answer it;
+  * every requirement carries traceable evidence (verbatim quote + unit ids + section);
+  * every candidate unit carries an explicit processing status.
 """
 from __future__ import annotations
 
@@ -26,23 +36,24 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
-from typing import Any, List, Literal, Optional, Union
+from typing import Any, Dict, List, Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from . import attributes as A
+from . import guards as G
 from . import llm
+from . import segment as SEG
 from .attributes import REGISTRY, STATIC, InvalidValue, normalize, slugify
 from .logic import OPERATORS, prune_tree, tree_requirement_ids
 from .models import M
 
 log = logging.getLogger("ymcore.extraction")
 
-EXTRACTION_VERSION = "ym-req-v2"
-FIELD_LIMITS = {"description": 8000, "eligibility": 20000, "exclusions": 6000, "benefits": 2000,
-                "documents_required": 2500, "application_process": 2500, "target_audience": 500}
-# Fields whose truncation could hide an eligibility condition (truncation => review incomplete)
-CRITICAL_FIELDS = ("description", "eligibility", "exclusions")
+EXTRACTION_VERSION = "ym-req-v3"
+CHUNK_CHARS = int(os.getenv("YM_EXTRACTION_CHUNK_CHARS", "20000"))
+VERIFY_ROUNDS = int(os.getenv("YM_VERIFY_ROUNDS", "2"))
+CONDITION_ATTR = "__condition__"          # asked verbatim ("Do you meet this requirement?")
 _llm_sem = threading.BoundedSemaphore(int(os.getenv("YM_LLM_CONCURRENCY", "4")))
 
 CATEGORIES = ["age", "income", "social_category", "gender", "marital_status", "citizenship", "domicile",
@@ -59,11 +70,18 @@ class _Base(BaseModel):
 
 
 class NewAttribute(_Base):
-    label: str = Field(min_length=3, max_length=160)
+    label: str = Field(min_length=3, max_length=200)
     data_type: Literal["bool", "int", "float", "enum", "multi_enum", "date", "text"] = "bool"
     question: str = Field(min_length=8, max_length=300)
     options: List[dict] = []
     unit: Optional[str] = None
+
+    @field_validator("data_type", mode="before")
+    @classmethod
+    def _dt(cls, v):
+        s = str(v or "bool").strip().lower()
+        return {"boolean": "bool", "integer": "int", "number": "float", "numeric": "float", "string": "text",
+                "multi": "multi_enum", "multiselect": "multi_enum", "list": "multi_enum"}.get(s, s)
 
 
 _OP_SYNONYMS = {"==": "eq", "=": "eq", "equals": "eq", "equal": "eq", "is": "eq", "!=": "neq", "not_equals": "neq",
@@ -92,40 +110,69 @@ class Cond(_Base):
         return _norm_op(v)
 
 
+def _as_id_list(v) -> list:
+    if v is None:
+        return []
+    if isinstance(v, (str, int)):
+        return [x for x in re.split(r"[\s,;]+", str(v)) if x]
+    return [str(x).strip() for x in v if str(x).strip()]
+
+
 class Requirement(_Base):
-    id: str = Field(min_length=1, max_length=20)
+    id: str = Field(min_length=1, max_length=24)
+    units: List[str] = []
+    evidence: str = Field(min_length=3)
+    condition_text: str = ""
     description: str = Field(min_length=3)
+    nature: Literal["objective", "subjective", "procedural"] = "objective"
     category: str = "other"
     kind: Literal["inclusion", "exclusion"] = "inclusion"   # display label only
     rule: Literal["must", "must_not"] = "must"
     subject: Literal["applicant", "child", "spouse", "parent", "household", "other"] = "applicant"
     mandatory: bool = True
-    attribute: str = Field(min_length=2, max_length=120)
+    attribute: str = Field(default=CONDITION_ATTR, min_length=2, max_length=120)
     new_attribute: Optional[NewAttribute] = None
-    operator: str
+    operator: str = "is_true"
     value: Any = None
     applies_when: Optional[Cond] = None
-    evidence: str = Field(min_length=3)
     structured_condition_ids: List[str] = []
-    user_answerable: bool = True
     acquirable: bool = False
 
-    # Cosmetic normalisation only (spellings / synonyms / length); semantics are validated separately.
+    @field_validator("units", "structured_condition_ids", mode="before")
+    @classmethod
+    def _ids(cls, v):
+        return [x.upper() if re.match(r"^[sScC]\d+$", x) else x for x in _as_id_list(v)]
+
     @field_validator("description", mode="before")
     @classmethod
     def _desc(cls, v):
         return str(v or "").strip()[:300]
 
-    @field_validator("evidence", mode="before")
+    @field_validator("evidence", "condition_text", mode="before")
     @classmethod
     def _ev(cls, v):
-        # a trimmed quote is still a verbatim quote (a prefix of the original)
-        return str(v or "").strip()[:500]
+        return str(v or "").strip()[:600]
 
     @field_validator("operator", mode="before")
     @classmethod
     def _op(cls, v):
-        return _norm_op(v)
+        return _norm_op(v) or "is_true"
+
+    @field_validator("attribute", mode="before")
+    @classmethod
+    def _attr(cls, v):
+        s = str(v or "").strip()
+        return s or CONDITION_ATTR
+
+    @field_validator("nature", mode="before")
+    @classmethod
+    def _nature(cls, v):
+        s = str(v or "objective").strip().lower()
+        if s.startswith(("subj", "discre", "judg", "qualit")):
+            return "subjective"
+        if s.startswith(("proced", "process", "approv", "select", "official", "admin")):
+            return "procedural"
+        return "objective"
 
     @field_validator("kind", mode="before")
     @classmethod
@@ -154,14 +201,21 @@ class Requirement(_Base):
             return "parent"
         return "other"
 
-    @field_validator("structured_condition_ids", mode="before")
+    @field_validator("applies_when", mode="before")
     @classmethod
-    def _sids(cls, v):
-        if v is None:
-            return []
-        if isinstance(v, (str, int)):
-            return [str(v)]
-        return [str(x) for x in v]
+    def _aw(cls, v):
+        if v in (None, "", {}, [], "null", "none"):
+            return None
+        if isinstance(v, list):
+            v = v[0] if v else None
+        if isinstance(v, dict) and "attribute" not in v:
+            for k in ("attr", "field", "name"):
+                if k in v:
+                    v = {**v, "attribute": v[k]}
+                    break
+        if isinstance(v, dict) and not v.get("attribute"):
+            return None
+        return v
 
 
 class Node(_Base):
@@ -171,6 +225,8 @@ class Node(_Base):
     @model_validator(mode="before")
     @classmethod
     def _shape(cls, data):
+        if isinstance(data, list):
+            data = {"op": "all", "items": data}
         if isinstance(data, dict):
             op = str(data.get("op") or data.get("operator") or "all").lower()
             op = {"and": "all", "or": "any", "every": "all", "either": "any", "one_of": "any"}.get(op, op)
@@ -190,14 +246,14 @@ Node.model_rebuild()
 
 class Review(_Base):
     condition_id: str
+    verdict: Literal["supported", "partially_supported", "incorrect", "not_applicable"]
+    evidence: str = ""
+    note: str = ""
 
     @field_validator("condition_id", mode="before")
     @classmethod
     def _cid(cls, v):
         return str(v).strip()
-    verdict: Literal["supported", "partially_supported", "incorrect", "not_applicable"]
-    evidence: str = ""
-    note: str = ""
 
 
 class Document(_Base):
@@ -210,11 +266,32 @@ class Extraction(_Base):
     beneficiary_type: Literal["individual", "family", "organisation", "mixed"] = "individual"
     requirements: List[Requirement]
     logic: Node
+    unit_status: Dict[str, str] = {}
     structured_review: List[Review] = []
     documents: List[Document] = []
     administrative_notes: List[str] = []
     open_to_all: bool = False
     summary: str = Field(default="", max_length=2000)
+
+    @field_validator("unit_status", mode="before")
+    @classmethod
+    def _us(cls, v):
+        out = {}
+        if isinstance(v, list):
+            for it in v:
+                if isinstance(it, dict) and (it.get("id") or it.get("unit")):
+                    out[str(it.get("id") or it.get("unit"))] = it.get("status", "")
+            v = out
+        res = {}
+        for k, s in (v or {}).items():
+            st = str(s or "").strip().lower().replace(" ", "_").replace("-", "_")
+            st = {"condition": "requirement", "requirements": "requirement", "eligibility": "requirement",
+                  "exclusion": "requirement", "benefits": "benefit", "procedure": "process", "documents": "document",
+                  "info": "background", "information": "background", "context": "background",
+                  "none": "not_a_condition", "other": "not_a_condition", "irrelevant": "not_a_condition",
+                  "not_condition": "not_a_condition"}.get(st, st)
+            res[str(k).strip().upper()] = st
+        return res
 
     @field_validator("summary", mode="before")
     @classmethod
@@ -224,54 +301,81 @@ class Extraction(_Base):
     @field_validator("administrative_notes", mode="before")
     @classmethod
     def _notes(cls, v):
-        return [str(x)[:200] for x in (v or [])][:5]
+        return [str(x)[:300] for x in (v or [])][:12]
 
     @field_validator("documents", mode="before")
     @classmethod
     def _docs(cls, v):
-        return list(v or [])[:20]
+        return list(v or [])[:40]
+
+
+# Independent verification
+class Finding(_Base):
+    id: str
+    verdict: Literal["ok", "wrong"] = "ok"
+    problem: str = ""
+
+    @field_validator("verdict", mode="before")
+    @classmethod
+    def _v(cls, v):
+        s = str(v or "ok").strip().lower()
+        return "ok" if s in ("ok", "correct", "fine", "faithful", "yes", "true", "valid") else "wrong"
+
+
+class Missing(_Base):
+    quote: str = Field(min_length=3)
+    relation: Literal["and", "or"] = "and"
+    with_id: Optional[str] = None
+
+    @field_validator("relation", mode="before")
+    @classmethod
+    def _rel(cls, v):
+        return "or" if str(v or "and").strip().lower() in ("or", "any", "alternative", "either") else "and"
+
+
+class Verification(_Base):
+    findings: List[Finding] = []
+    missing: List[Missing] = []
+    logic_ok: bool = True
+    logic_problem: str = ""
 
 
 # --------------------------------------------------------------------------- #
 # Text helpers
 # --------------------------------------------------------------------------- #
 def _clean(s: Any) -> str:
-    if not s:
-        return ""
-    s = str(s)
-    s = re.sub(r"<[^>]+>", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+    return SEG.clean(s)
 
 
 def scheme_sections(scheme) -> dict:
-    out = {"name": _clean(scheme.name), "category": _clean(getattr(scheme, "category", ""))}
-    for f, lim in FIELD_LIMITS.items():
-        out[f] = _clean(getattr(scheme, f, ""))[:lim]
-    return out
+    """Every section of the scheme, complete (no limits)."""
+    return SEG.scheme_sections(scheme)
 
 
 def truncated_fields(scheme) -> list:
-    return [f for f in CRITICAL_FIELDS if len(_clean(getattr(scheme, f, ""))) > FIELD_LIMITS[f]]
+    """Kept for API compatibility: nothing is ever truncated any more."""
+    return []
 
 
 def text_hash(scheme, conditions: list) -> str:
     h = hashlib.sha256(EXTRACTION_VERSION.encode())
-    for k, v in scheme_sections(scheme).items():
-        h.update(f"{k}={v}\n".encode())
+    h.update(SEG.text_fingerprint(scheme_sections(scheme)).encode())
     for c in sorted(conditions, key=lambda c: str(c.id)):
         h.update(f"{c.id}|{c.field}|{c.operator}|{c.value}|{c.condition_type}\n".encode())
     return h.hexdigest()
 
 
 def _norm_text(s: str) -> str:
-    s = s.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    s = (s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = re.sub(r"[^a-z0-9₹%]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
 class Corpus:
-    def __init__(self, sections: dict):
-        self.text = _norm_text(" \n ".join(v for v in sections.values() if v))
+    def __init__(self, texts):
+        if isinstance(texts, dict):
+            texts = list(texts.values())
+        self.text = _norm_text(" \n ".join(v for v in texts if v))
         words = self.text.split()
         self.trigrams = {" ".join(words[i:i + 3]) for i in range(max(0, len(words) - 2))}
         self.words = set(words)
@@ -284,41 +388,64 @@ class Corpus:
             return True
         w = q.split()
         if len(w) < 3:
-            return all(x in self.words for x in w) and len(w) > 0 and q in self.text
+            return False
         tris = [" ".join(w[i:i + 3]) for i in range(len(w) - 2)]
         hit = sum(1 for t in tris if t in self.trigrams)
         return hit / len(tris) >= 0.8
+
+
+def locate_units(quote: str, units: list) -> list:
+    """Ids of the units that contain a quote (a quote may span adjacent units)."""
+    q = _norm_text(quote)
+    if not q:
+        return []
+    hits = [u.id for u in units if q in _norm_text(u.text)]
+    if hits:
+        return hits[:1]
+    for i, u in enumerate(units):
+        if Corpus([u.text]).supports(quote):
+            return [u.id]
+        if i + 1 < len(units) and Corpus([u.text, units[i + 1].text]).supports(quote):
+            return [u.id, units[i + 1].id]
+    return []
 
 
 # --------------------------------------------------------------------------- #
 # Prompt
 # --------------------------------------------------------------------------- #
 SYSTEM = ("You are an expert analyst of Indian government welfare schemes. You convert scheme text into "
-          "precise, machine-checkable eligibility requirements for individual citizens. You never invent "
-          "requirements that the text does not state. You answer with a single JSON object only.")
+          "precise, machine-checkable eligibility requirements. You never invent requirements, never drop one, "
+          "and never change a limit, a direction or a qualifier. You answer with a single JSON object only.")
 
 _SCHEMA_HINT = """{
   "beneficiary_type": "individual | family | organisation | mixed",
+  "unit_status": {"S2": "background", "S3": "requirement", "S4": "requirement", "S5": "benefit"},
   "requirements": [
-    {"id": "R1", "description": "Applicant must be between 18 and 40 years old", "category": "age",
+    {"id": "R1", "units": ["S3"], "evidence": "<exact quote>", "condition_text": "<exact words of just this condition>",
+     "description": "Applicant must be between 18 and 40 years old", "nature": "objective", "category": "age",
      "kind": "inclusion", "rule": "must", "subject": "applicant", "mandatory": true, "attribute": "age",
-     "operator": "between", "value": [18, 40], "applies_when": null, "evidence": "<exact quote>",
-     "structured_condition_ids": ["C1"], "user_answerable": true, "acquirable": false, "new_attribute": null},
-    {"id": "R2", "description": "Applicant must not be a government employee", "category": "occupation",
+     "operator": "between", "value": [18, 40], "applies_when": null, "structured_condition_ids": ["C1"],
+     "acquirable": false, "new_attribute": null},
+    {"id": "R2", "units": ["S4"], "evidence": "<exact quote>", "condition_text": "must not own agricultural land exceeding 2 hectares",
+     "description": "Agricultural land must be at most 2 hectares (4.94 acres)", "nature": "objective",
+     "category": "land_property", "kind": "exclusion", "rule": "must", "subject": "applicant", "mandatory": true,
+     "attribute": "land_size_acres", "operator": "lte", "value": 4.94},
+    {"id": "R3", "units": ["S4"], "evidence": "<exact quote>", "condition_text": "Government employees are not eligible",
+     "description": "Applicant must not be a government employee", "nature": "objective", "category": "occupation",
      "kind": "exclusion", "rule": "must_not", "subject": "applicant", "mandatory": true,
-     "attribute": "is_government_employee", "operator": "is_true", "value": null, "evidence": "<exact quote>"},
-    {"id": "R3", "description": "Must hold a valid registration with the State Khadi Board", "category": "certification",
+     "attribute": "is_government_employee", "operator": "is_true", "value": null},
+    {"id": "R4", "units": ["S6"], "evidence": "<exact quote>", "condition_text": "hold a valid marine fishing licence",
+     "description": "Must hold a valid marine fishing licence", "nature": "objective", "category": "certification",
      "kind": "inclusion", "rule": "must", "subject": "applicant", "mandatory": true,
-     "attribute": "x_registered_with_khadi_board", "operator": "is_true", "value": null, "evidence": "<exact quote>",
-     "new_attribute": {"label": "Registered with the State Khadi & Village Industries Board", "data_type": "bool",
-                       "question": "Are you registered with your State Khadi and Village Industries Board?"}},
-    {"id": "R4", "description": "The account is opened for a girl child below 10 years of age", "category": "family",
-     "kind": "inclusion", "rule": "must", "subject": "child", "mandatory": true,
-     "attribute": "x_has_daughter_below_10_years", "operator": "is_true", "value": null, "evidence": "<exact quote>",
-     "new_attribute": {"label": "Has a daughter below 10 years of age", "data_type": "bool",
-                       "question": "Do you have a daughter who is below 10 years of age?"}}
+     "attribute": "x_has_valid_marine_fishing_licence", "operator": "is_true", "value": null,
+     "new_attribute": {"label": "Holds a valid marine fishing licence", "data_type": "bool",
+                       "question": "Do you hold a valid marine fishing licence?"}},
+    {"id": "R5", "units": ["S7"], "evidence": "<exact quote>", "condition_text": "genuine commitment to rural development",
+     "description": "Must show genuine commitment to rural development", "nature": "subjective",
+     "category": "other", "kind": "inclusion", "rule": "must", "subject": "applicant", "mandatory": true,
+     "attribute": "__condition__", "operator": "is_true", "value": null}
   ],
-  "logic": {"op": "all", "items": ["R1", "R2", {"op": "any", "items": ["R3", "R4"]}]},
+  "logic": {"op": "all", "items": ["R1", "R2", "R3", {"op": "any", "items": ["R4", "R5"]}]},
   "structured_review": [{"condition_id": "C1", "verdict": "supported | partially_supported | incorrect | not_applicable",
                          "evidence": "<exact quote>", "note": "short reason"}],
   "documents": [{"name": "Income certificate", "mandatory": true}],
@@ -328,59 +455,72 @@ _SCHEMA_HINT = """{
 }"""
 
 _RULES = """RULES
-1. Use ONLY the scheme text. Every requirement needs "evidence": an exact quote (3-40 words) copied verbatim from the scheme text.
-2. "attribute": use an id from the ATTRIBUTE CATALOGUE whenever one captures the meaning. Only when none fits, create a new attribute: id starting with "x_" plus "new_attribute" (label, data_type, a simple question). New attributes must be reusable facts about a person (e.g. "x_registered_with_khadi_board"), never scheme-specific. Prefer data_type "bool". Reuse an EXISTING CUSTOM ATTRIBUTE when it means exactly the same thing.
-3. "operator": eq, in, gt, gte, lt, lte, between ([min, max]), is_true, contains_any, contains_all (prefer these positive operators; neq, not_in, is_false, not_contains exist but must never be combined with rule "must_not"). Enum values must be option values from the catalogue.
-4. "rule": "must" = the applicant must be in the state described by attribute+operator+value; "must_not" = the applicant must NOT be in that state (use it for exclusions, e.g. "not a government employee" -> attribute is_government_employee, operator is_true, rule must_not). Never write double negatives. "kind" is only a label: "exclusion" for exclusion clauses, otherwise "inclusion".
-4b. "subject": who the condition is about — "applicant", "child", "spouse", "parent", "household" or "other". When it is NOT about the applicant (e.g. the girl child an account is opened for, or the student's father), do NOT use the applicant's own attributes such as age, gender, date_of_birth, marital_status, education_level, occupation or is_disabled. Instead use or create an attribute describing the applicant's situation, e.g. "x_has_daughter_below_10_years", "x_father_is_construction_worker". Family-level income or ration-card conditions use subject "household" with the normal catalogue attributes. A person's own profile facts must never be substituted for a different beneficiary: an adult/UG student's education or age does NOT establish the class, age or status of their child. Before creating a question, verify that its wording asks about the same person described by the scheme requirement. If the subject cannot be represented faithfully, flag for review instead of asking a misleading question.
-5. "logic": combine ALL mandatory requirement ids with {"op": "all"|"any", "items": [...]}. Use "any" for alternatives (e.g. "SC or ST", separate beneficiary categories such as "employees OR general residents").
-6. "applies_when": for conditional requirements only (e.g. an income limit that applies only to General category applicants; "if married ...").
-7. mandatory=false for preferences, priority or weightage. user_answerable=false for things an applicant cannot know or control (selection by committee, availability of funds, quotas, deadlines). acquirable=true when the applicant could easily obtain it (e.g. open a bank account).
-8. Income: use annual_family_income unless the text clearly means the applicant's own income (annual_income). Convert to rupees per year (1 lakh = 100000; monthly limits x 12, mention it in the description).
-9. Ages are completed years. Use the education_level ordinal values for education (e.g. gte "higher_secondary").
-10. Put required documents in "documents". Treat a certificate or registration as a requirement only when the text makes holding it a condition of eligibility.
-11. Review EVERY structured condition by id: "supported", "partially_supported", "incorrect" (the text contradicts it or it misreads the text) or "not_applicable" (not a condition on the applicant). Quote the text as evidence. Reference supported conditions from the requirement that represents them via "structured_condition_ids".
-12. BE CONCISE — the whole JSON must stay well under 1500 words: descriptions at most 15 words, evidence quotes at most 25 words, at most 15 requirements, administrative_notes at most 5 short items, summary one sentence (written last). Simple English an ordinary citizen understands; never repeat a requirement.
-13. If the scheme is for organisations/companies/institutions, set beneficiary_type accordingly and still describe what an individual applicant would need.
-14. Set "open_to_all": true ONLY if the text explicitly says anyone/every citizen can benefit with no conditions at all; then requirements may be empty. Otherwise list the conditions."""
+1. Use ONLY the scheme text. List EVERY eligibility condition and exclusion — there is NO limit on the number of requirements. Never drop a condition to save space; keep wording short instead.
+2. Traceability: "units" = the id(s) of the unit(s) the condition comes from; "evidence" = an exact quote (3-40 words) copied verbatim from those units; "condition_text" = the exact words of just this one condition, copied verbatim.
+3. "unit_status": give EVERY unit marked * one status: "requirement" (it states at least one condition — then some requirement must cite it), "benefit", "process" (application steps/timelines), "document" (a plain list of papers to submit), "background", "not_a_condition".
+4. "nature": "objective" = a fact the applicant can state (age, income, caste, residence, land, a membership, a certificate, an experience, a past benefit). "subjective" = a judgement (genuine, commitment, sufficient, satisfactory, significant, viable, deserving, indigent, demonstrate, "as may be prescribed", discretion of an authority) -> attribute "__condition__" (it is asked verbatim; NEVER create an attribute for it). "procedural" = a selection/approval step done by an authority (selected/approved/recommended/verified by ...) -> attribute "__condition__" unless it is a plain fact the applicant already has.
+5. "attribute": use an id from the ATTRIBUTE CATALOGUE whenever one captures the FULL meaning. Otherwise create a new attribute: id starting with "x_" plus "new_attribute" (label, data_type, a simple question). The label and question must name the exact fact with every qualifier: the activity and object ("sea fishing" is not "agriculture"; an "LPG connection" is not an "electricity connection"), numbers, durations, recency ("issued within the last 6 months"), account type ("current account"). Reuse an EXISTING CUSTOM ATTRIBUTE only if its question asks about exactly the same fact; when in doubt, create a new one. Prefer data_type "bool" (put the threshold in the question) or a number with a unit.
+6. "operator": eq, in, gt, gte, lt, lte, between ([min, max], inclusive), is_true, contains_any, contains_all (also neq, not_in, is_false, not_contains). Enum values must be option values from the catalogue.
+7. NEGATION: "rule" is "must" or "must_not". "must_not" may ONLY be used with is_true, eq, in, contains_any (e.g. "not a government employee" -> is_government_employee, is_true, must_not). Numeric limits ALWAYS use rule "must" with the ALLOWED range: "must not own land exceeding 2 hectares" -> land_size_acres lte 4.94; "below Rs 2,50,000" -> lt 250000; "up to"/"not exceeding"/"not more than" -> lte; "at least"/"not less than"/"minimum" -> gte; "above"/"more than" -> gt. "kind" is only a display label ("exclusion" for exclusion clauses).
+8. "subject": who the condition is about: "applicant", "child", "spouse", "parent", "household" or "other". For a condition about another person never use the applicant's own attributes (age, gender, date_of_birth, marital_status, education_level, occupation, is_disabled ...); create an x_ attribute describing the applicant's situation (e.g. "x_has_daughter_below_10_years"). Family income / ration card use subject "household" with the catalogue attributes.
+9. ALTERNATIVES: every alternative joined by "or"/"either" becomes its own requirement inside {"op": "any"} (or one "in" list when all alternatives are values of one attribute). Never drop an alternative.
+10. CONDITIONS AND EXCEPTIONS: a rule that applies only to some applicants gets "applies_when" (catalogue attribute only), e.g. income limit for General category -> applies_when {"attribute": "social_category", "operator": "eq", "value": "general"}. A relaxation ("for SC/ST the upper age limit is 50") makes TWO requirements: the general rule with applies_when social_category not_in [sc, st] and the relaxed rule with applies_when social_category in [sc, st]. "If married, the spouse must ..." -> applies_when marital_status eq married.
+11. GEOGRAPHY: when a condition names a state (or several), add attribute "state" with eq/in, e.g. "permanent resident of Karnataka" -> state eq karnataka AND is_domicile_of_state is_true. Districts/blocks: use district/block_taluk or an x_ attribute.
+12. DOCUMENTS: a bank account linked/seeded with Aadhaar -> "aadhaar_bank_linked" is_true. A document with a qualifier (issued within N months, valid for N days, current account) needs an x_ attribute that includes the qualifier. A plain list of papers to submit goes to "documents" (status "document"); a paper is a requirement only when the text makes holding it a condition.
+13. "mandatory": false only for preference, priority or weightage. "acquirable": true when the applicant could easily obtain it (e.g. open a bank account).
+14. Income: annual_family_income unless the text clearly means the applicant's own income (annual_income). Convert to rupees per year (1 lakh = 100000; monthly x 12). Land: acres (1 hectare = 2.47105 acres). Ages in completed years. Education: education_level ordinal values (e.g. gte "higher_secondary").
+15. "logic": combine ALL mandatory requirement ids with {"op": "all"|"any", "items": [...]}.
+16. Review EVERY structured condition by id: "supported", "partially_supported", "incorrect" (the text contradicts it) or "not_applicable"; quote the text as evidence; reference supported ones via "structured_condition_ids".
+17. Organisation schemes: set beneficiary_type "organisation" and still list the conditions. "open_to_all": true ONLY if the text explicitly says anyone can benefit without conditions.
+18. Keep text short: description <= 15 words, evidence <= 30 words, summary one sentence (written last)."""
 
 
-def _relevant_dynamic(sections: dict, limit: int = 40) -> list:
-    words = set(_norm_text(" ".join(sections.values())).split())
+def _relevant_dynamic(text: str, limit: int = 30) -> list:
+    words = set(_norm_text(text).split())
     scored = []
     for a in REGISTRY.dynamic():
-        aw = set(_norm_text(a.label + " " + a.question).split()) - {"the", "a", "of", "you", "do", "are", "your", "in", "or", "and", "to"}
+        if a.id.startswith(A.COND_PREFIX):
+            continue
+        aw = set(_norm_text(a.label + " " + (a.question or "")).split()) - {
+            "the", "a", "of", "you", "do", "are", "your", "in", "or", "and", "to", "have", "has", "is", "any"}
         if not aw:
             continue
         s = len(aw & words) / len(aw)
-        if s >= 0.4:
+        if s >= 0.5:
             scored.append((s, a))
     scored.sort(key=lambda x: -x[0])
     return [a for _, a in scored[:limit]]
 
 
-def build_prompt(scheme, conditions: list, sections: dict) -> str:
-    static = [a for a in STATIC.values() if a.id not in A.DERIVED_ONLY or a.id in ("is_widow", "is_rural", "is_urban", "is_senior_citizen")]
-    dyn = _relevant_dynamic(sections)
+def build_prompt(scheme, conditions: list, units: list, part: tuple = (1, 1)) -> str:
+    static = [a for a in STATIC.values() if a.id not in A.DERIVED_ONLY or a.id in ("is_widow", "is_senior_citizen")]
+    body = SEG.render_units(units)
+    dyn = _relevant_dynamic(body)
     cond_lines = []
     for i, c in enumerate(conditions):
         cond_lines.append(f"C{i + 1} | {c.field} | {c.operator} | {str(c.value)[:160]} | {(c.condition_type or 'hard')} | "
                           f"\"{(c.source_fragment or '')[:160]}\"")
+    k, n = part
+    head = ("TASK\nRead every numbered unit of the scheme below (units marked * may contain conditions). "
+            "Give every * unit a status and turn EVERY eligibility condition into a requirement.")
+    if n > 1:
+        head += (f"\nThis is PART {k} OF {n} of a long scheme (scheme: {_clean(scheme.name)}). The other parts are "
+                 f"analysed separately: list the conditions stated in THIS part only.")
     parts = [
-        "TASK\nList every eligibility requirement and exclusion of the scheme below as structured requirements.",
-        _RULES,
+        head, _RULES,
         "OUTPUT FORMAT (JSON)\n" + _SCHEMA_HINT,
         "ATTRIBUTE CATALOGUE (id (type: options) — meaning)\n" + A.catalog_for_prompt(static),
-        "EXISTING CUSTOM ATTRIBUTES\n" + (A.catalog_for_prompt(dyn) if dyn else "(none)"),
-        "STRUCTURED CONDITIONS (id | field | operator | value | type | source quote) — produced earlier by an automatic "
-        "extractor and may contain errors\n" + ("\n".join(cond_lines) if cond_lines else "(none)"),
-        "SCHEME\n" + "\n".join(f"{k.replace('_', ' ').title()}: {v}" for k, v in sections.items() if v),
+        "EXISTING CUSTOM ATTRIBUTES (reuse only for exactly the same fact)\n" +
+        (A.catalog_for_prompt(dyn) if dyn else "(none)"),
+        "STRUCTURED CONDITIONS (id | field | operator | value | type | source quote) — produced earlier by an "
+        "automatic extractor and may contain errors\n" + ("\n".join(cond_lines) if cond_lines else "(none)"),
+        "SCHEME UNITS\n" + body,
     ]
     return "\n\n".join(parts)
 
 
 # --------------------------------------------------------------------------- #
-# Semantic validation
+# Hard (schema-level) validation — inside the LLM retry loop
 # --------------------------------------------------------------------------- #
 _OPS_BY_TYPE = {
     A.BOOL: {"is_true", "is_false", "eq", "neq"},
@@ -392,16 +532,12 @@ _OPS_BY_TYPE = {
     A.DATE: {"eq", "gt", "gte", "lt", "lte"},
 }
 _X_ID = re.compile(r"^x_[a-z0-9_]{3,90}$")
-_NEGATIVE_OPS = {"is_false", "neq", "not_in", "not_contains"}
-# Facts about the applicant that must not be used for conditions about another person.
 APPLICANT_PERSONAL = {"age", "date_of_birth", "gender", "marital_status", "education_level", "education_status",
                       "occupation", "employment_status", "is_disabled", "disability_percentage", "disability_type",
                       "is_student", "is_widow", "is_single_woman", "is_senior_citizen", "is_minor", "is_pregnant",
                       "is_lactating_mother", "current_course", "exam_percentage", "year_of_study", "is_orphan",
                       "is_transgender", "institution_type", "is_farmer", "is_government_employee",
                       "is_construction_worker", "is_unemployed", "is_self_employed"}
-# Attributes describing the same underlying aspect (used to recognise structured conditions the
-# reviewed requirement set already represents with a different attribute).
 FAMILIES = [
     {"occupation", "employment_status", "is_farmer", "is_government_employee", "is_unemployed", "is_self_employed",
      "is_construction_worker", "is_bocw_registered", "is_fisherman", "is_artisan", "is_weaver", "is_street_vendor",
@@ -418,6 +554,7 @@ FAMILIES = [
     {"gender", "is_transgender", "is_woman_entrepreneur", "is_pregnant", "is_lactating_mother"},
     {"owns_agricultural_land", "land_size_acres", "is_landless", "has_land_records"},
     {"num_children", "num_daughters", "num_sons", "has_girl_child"},
+    {"has_bank_account", "aadhaar_bank_linked"},
 ]
 
 
@@ -478,7 +615,14 @@ def _check_condition(attr: A.Attr, op: str, value: Any, where: str, problems: li
             problems.append(f"{where}: value {v!r} is not valid for '{attr.id}'" + (f" (options: {opts})" if opts else ""))
 
 
-def make_validator(structured_ids: set):
+def is_condition_req(r) -> bool:
+    attr = r.attribute if hasattr(r, "attribute") else r.get("attribute")
+    nature = r.nature if hasattr(r, "nature") else r.get("nature", "objective")
+    return attr == CONDITION_ATTR or nature == "subjective" or (nature == "procedural" and not str(attr).startswith("x_")
+                                                               and REGISTRY.get(attr) is None)
+
+
+def make_validator(unit_ids: set, candidate_ids: set):
     def validate(ex: Extraction):
         problems = []
         ids = [r.id for r in ex.requirements]
@@ -490,18 +634,25 @@ def make_validator(structured_ids: set):
                 problems.append(f"logic references unknown requirement id '{rid}'")
         defined = {r.attribute: r.new_attribute for r in ex.requirements if r.new_attribute is not None}
         for r in ex.requirements:
+            bad_units = [u for u in r.units if u not in unit_ids]
+            if bad_units:
+                problems.append(f"{r.id}: unknown unit id(s) {bad_units} — cite ids from the SCHEME UNITS")
+            if r.category not in CATEGORIES:
+                r.category = "other"
+            if is_condition_req(r):
+                continue
             attr = _attr_for(r.attribute, r.new_attribute or defined.get(r.attribute))
             if attr is None:
-                problems.append(f"{r.id}: unknown attribute '{r.attribute}' — use a catalogue id, or an id starting "
-                                f"with x_ together with new_attribute")
+                problems.append(f"{r.id}: unknown attribute '{r.attribute}' — use a catalogue id, an id starting "
+                                f"with x_ together with new_attribute, or \"__condition__\" for subjective/procedural")
                 continue
             _check_condition(attr, r.operator, r.value, r.id, problems)
             if r.new_attribute and r.new_attribute.data_type in ("enum", "multi_enum") and len(r.new_attribute.options) < 2:
                 problems.append(f"{r.id}: new_attribute of type {r.new_attribute.data_type} must list its options "
                                 f"([{{\"value\": ..., \"label\": ...}}, ...]) — or use data_type bool")
-            if r.rule == "must_not" and r.operator in _NEGATIVE_OPS:
-                problems.append(f"{r.id}: double negative — rule 'must_not' with operator '{r.operator}'. "
-                                f"Use rule 'must' with '{r.operator}', or 'must_not' with the positive operator.")
+            neg = G.negation_problem({"rule": r.rule, "operator": r.operator})
+            if neg:
+                problems.append(f"{r.id}: {neg}")
             if r.subject not in ("applicant", "household") and REGISTRY.resolve(r.attribute) in APPLICANT_PERSONAL:
                 problems.append(f"{r.id}: the condition is about the {r.subject}, but '{r.attribute}' describes the "
                                 f"applicant. Use or create an x_ attribute describing the applicant's situation "
@@ -512,39 +663,42 @@ def make_validator(structured_ids: set):
                     problems.append(f"{r.id}.applies_when: attribute must be a catalogue id")
                 else:
                     _check_condition(aw, r.applies_when.operator, r.applies_when.value, f"{r.id}.applies_when", problems)
-            if r.category not in CATEGORIES:
-                r.category = "other"
+        missing_status = sorted((candidate_ids - set(ex.unit_status)), key=lambda x: int(x[1:]))
+        if missing_status:
+            problems.append("unit_status is missing for units: " + ", ".join(missing_status[:60]) +
+                            " — give every unit marked * a status")
+        bad_status = [k for k, v in ex.unit_status.items() if k in unit_ids and v not in SEG.STATUSES]
+        if bad_status:
+            problems.append(f"invalid unit_status values for {bad_status[:10]} (allowed: {', '.join(SEG.STATUSES)})")
         if problems:
-            raise ValueError("\n".join(problems[:20]))
+            raise ValueError("\n".join(problems[:25]))
     return validate
 
 
 # --------------------------------------------------------------------------- #
-# Persistence of dynamic attributes
+# Dynamic attributes
 # --------------------------------------------------------------------------- #
-def _tokens(s: str) -> set:
-    stop = {"the", "a", "an", "of", "you", "do", "are", "your", "in", "or", "and", "to", "is", "with", "have", "has", "x"}
-    return {w for w in _norm_text(s).replace("_", " ").split() if w not in stop}
+def _same_fact(a_label: str, b_label: str) -> bool:
+    """Exact-same-fact test for merging definitions: identical salient words and numbers."""
+    return G.salient(a_label) == G.salient(b_label) and G.numbers_mentioned(a_label) == G.numbers_mentioned(b_label)
 
 
 def register_dynamic_attribute(proposed_id: str, new: NewAttribute, scheme_id: Optional[int]) -> str:
-    """Create (or reuse an equivalent) dynamic attribute definition; returns the id to use."""
+    """Create (or reuse an identical) dynamic attribute definition; returns the id to use."""
     AD = M.AttributeDefinition
-    aid = proposed_id if _X_ID.match(proposed_id) else "x_" + slugify(new.label, 80)
+    aid = proposed_id if _X_ID.match(proposed_id or "") else "x_" + slugify(new.label, 80)
     existing = AD.query.get(aid)
     if existing is not None:
-        if existing.data_type == new.data_type:
+        if existing.data_type == new.data_type and _same_fact(existing.label, new.label):
             return existing.merged_into or existing.id
-        aid = (aid[:84] + "_" + new.data_type)[:90]
-        existing = AD.query.get(aid)
-        if existing is not None:
-            return existing.merged_into or existing.id
-    lt = _tokens(new.label)
+        # same id, different meaning: never overwrite — make the id unique
+        base = aid[:80]
+        n = 2
+        while AD.query.get(f"{base}_{n}") is not None:
+            n += 1
+        aid = f"{base}_{n}"
     for a in REGISTRY.dynamic():
-        if a.type != new.data_type:
-            continue
-        at = _tokens(a.label)
-        if lt and at and len(lt & at) / len(lt | at) >= 0.8:
+        if a.type == new.data_type and not a.id.startswith(A.COND_PREFIX) and _same_fact(a.label, new.label):
             return a.id
     opts = []
     for o in new.options:
@@ -559,9 +713,6 @@ def register_dynamic_attribute(proposed_id: str, new: NewAttribute, scheme_id: O
     return aid
 
 
-# --------------------------------------------------------------------------- #
-# Extraction
-# --------------------------------------------------------------------------- #
 def _normalise_value(attr: A.Attr, op: str, value: Any) -> Any:
     if op in ("is_true", "is_false") or value is None:
         return None
@@ -585,88 +736,245 @@ def _normalise_value(attr: A.Attr, op: str, value: Any) -> Any:
     return out[0] if len(out) == 1 else out
 
 
-def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.SchemeRequirementSet":
-    """Call the LLM, validate, verify evidence and persist a requirement set (status ok|failed)."""
-    sections = scheme_sections(scheme)
-    corpus = Corpus(sections)
-    sids = {str(c.id) for c in conditions}
-    cond_by_id = {str(c.id): c for c in conditions}
-    alias = {f"C{i + 1}": str(c.id) for i, c in enumerate(conditions)}       # short ids used in the prompt
-    unalias = lambda x: alias.get(str(x).strip().upper(), str(x).strip())
-    thash = text_hash(scheme, conditions)
-    prompt = build_prompt(scheme, conditions, sections)
-    validator = make_validator(sids)
-    RS = M.SchemeRequirementSet
+# --------------------------------------------------------------------------- #
+# Soft (semantic) guards
+# --------------------------------------------------------------------------- #
+_EXCLUSION_FORM = re.compile(r"\b(excluded|not eligible|ineligible|disqualified|debarred|shall not be eligible|"
+                             r"will not be eligible|cannot apply|can not apply|not be considered)\b", re.IGNORECASE)
 
-    def _call(p):
-        with _llm_sem:
-            return llm.generate_json(system=SYSTEM, prompt=p, schema=Extraction, purpose="requirement_extraction",
-                                     max_tokens=12000, timeout=240, extra_validate=validator)
 
-    try:
-        if release_db:
-            # background workers: don't hold a pooled DB connection during a 10-60 s AI call
-            # (everything needed is already in memory; later writes open a fresh connection)
-            M.db.session.close()
-        res = _call(prompt)
-        ex: Extraction = res.data
-        bad = [r for r in ex.requirements if not corpus.supports(r.evidence)]
-        if bad:
-            fb = "\n".join(f"- {r.id}: \"{r.evidence[:200]}\"" for r in bad[:10])
-            try:
-                res2 = _call(prompt + "\n\nSome evidence quotes were not found word-for-word in the scheme text:\n" + fb +
-                             "\nCopy evidence exactly from the scheme text, or remove a requirement the text does not state."
-                             " Return the complete corrected JSON.")
-                ex, res = res2.data, res2
-            except llm.LLMUnavailable:
-                pass
-    except llm.LLMUnavailable as e:
-        msg = str(e)
-        if "invalid output" not in msg and "produced invalid output" not in msg:
-            # the provider was unreachable/paused — not a failed analysis; the caller retries later
-            log.warning("extraction for scheme %s deferred: %s", scheme.id, msg[:200])
-            return None
-        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed", error=msg[:2000])
-        M.db.session.add(row)
-        M.db.session.commit()
-        return row
+def _section_of(unit_ids: list, units_by_id: dict) -> str:
+    for u in unit_ids:
+        if u in units_by_id:
+            return units_by_id[u].section
+    return ""
 
-    notes = {"dropped": [], "admin": ex.administrative_notes[:20], "beneficiary_type": ex.beneficiary_type,
-             "complete": True, "overrides_rejected": [], "incomplete_reasons": []}
 
-    def _incomplete(reason):
-        notes["complete"] = False
-        if reason not in notes["incomplete_reasons"]:
-            notes["incomplete_reasons"].append(reason)
+def _req_text(r) -> str:
+    return (r.condition_text or r.evidence or "").strip()
 
-    def _placeholder(r, reason):
-        """A requirement we could not verify stays in the logic as an open, non-askable condition:
-        it can never be silently dropped from an OR group (which could create a wrong rejection)
-        nor from an AND group (which could create a wrong 'eligible')."""
-        notes["dropped"].append({"id": r.id, "description": r.description, "reason": reason})
-        if r.mandatory:
-            _incomplete("some conditions could not be verified automatically")
-            reqs[r.id] = {"id": r.id, "description": r.description.strip(), "category": r.category,
-                          "kind": r.kind, "negate": False, "subject": r.subject, "mandatory": True,
-                          "attribute": "__unverified__", "operator": "is_true", "value": None, "applies_when": None,
-                          "evidence": "", "source": "ai", "structured_ids": [], "user_answerable": True,
-                          "acquirable": False, "askable": False, "needs_review": True}
 
-    reqs: dict[str, dict] = {}
+def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict:
+    """{requirement id (or '*'): [problem, ...]} from the deterministic guards. Also re-locates
+    evidence to the units that really contain it (traceability)."""
+    units_by_id = {u.id: u for u in units}
+    corpus = Corpus([u.text for u in units])
+    defined = {r.attribute for r in ex.requirements if r.new_attribute is not None}
+    out: dict = {}
+
+    def add(rid, msg):
+        out.setdefault(rid, []).append(msg)
+
+    constrained_states = set()
     for r in ex.requirements:
-        if not corpus.supports(r.evidence):
-            _placeholder(r, "evidence not found in scheme text")
+        if REGISTRY.resolve(r.attribute) == "state" and r.operator in ("eq", "in") and r.rule == "must":
+            vals = r.value if isinstance(r.value, list) else [r.value]
+            for v in vals:
+                try:
+                    constrained_states.add(normalize(STATIC["state"], v))
+                except Exception:
+                    pass
+    cited = set()
+    for r in ex.requirements:
+        ev_ok = corpus.supports(r.evidence)
+        ct_ok = (not r.condition_text) or corpus.supports(r.condition_text)
+        if not ev_ok:
+            add(r.id, f"evidence \"{r.evidence[:120]}\" is not an exact quote from the scheme units — copy it word for word")
+        if r.condition_text and not ct_ok:
+            add(r.id, f"condition_text \"{r.condition_text[:120]}\" is not copied word for word from the scheme units")
+        loc = locate_units(r.evidence if ev_ok else r.condition_text, units)
+        if loc:
+            r.units = loc
+        cited |= set(r.units)
+        if is_condition_req(r):
+            continue
+        text = _req_text(r)
+        section = _section_of(r.units, units_by_id)
+        aid = REGISTRY.resolve(r.attribute)
+        attr = REGISTRY.get(aid) or _attr_for(r.attribute, r.new_attribute)
+        p = G.numeric_direction_problem({"operator": r.operator, "value": r.value}, text,
+                                        negative_context=(section == "exclusions"))
+        if p:
+            add(r.id, p)
+        missing_states = G.geography_problem({"attribute": aid}, text, constrained_states)
+        if missing_states:
+            add(r.id, f"the condition names {', '.join(sorted(missing_states))} but no requirement restricts "
+                      f"\"state\" to it — add attribute state eq/in {sorted(missing_states)}")
+        q = G.qualifier_problem({"attribute": aid}, text, attr)
+        if q:
+            add(r.id, q)
+        subj = G.subjective_words(text)
+        if subj and (str(r.attribute).startswith("x_") or r.new_attribute is not None):
+            add(r.id, f"the condition is a judgement ({', '.join(subj)}): set nature \"subjective\" and attribute "
+                      f"\"__condition__\" (it will be asked verbatim) instead of creating an attribute")
+        if str(r.attribute).startswith("x_") and r.attribute not in defined and attr is not None and attr.dynamic:
+            rp = G.reuse_problem(attr, text + " " + r.description)
+            if rp:
+                add(r.id, rp)
+    for uid, st in ex.unit_status.items():
+        if st == "requirement" and uid not in cited and uid in units_by_id:
+            add("*", f"unit {uid} is marked \"requirement\" but no requirement cites it — add its condition(s) "
+                     f"or correct its status")
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Verification (independent reading-back)
+# --------------------------------------------------------------------------- #
+SYSTEM_VERIFY = ("You are a meticulous auditor. You compare machine-readable eligibility rules with the official "
+                 "scheme text and report every place where an applicant would be classified differently from what "
+                 "the text says. You answer with a single JSON object only.")
+
+_OP_WORDS = {"eq": "is", "neq": "is not", "in": "is one of", "not_in": "is none of", "gt": ">", "gte": "≥",
+             "lt": "<", "lte": "≤", "between": "is between (inclusive)", "contains_any": "includes any of",
+             "contains_all": "includes all of", "not_contains": "includes none of"}
+
+
+def _value_words(attr: Optional[A.Attr], value) -> str:
+    if value is None:
+        return ""
+    vals = value if isinstance(value, list) else [value]
+    out = []
+    for v in vals:
+        if attr is not None and attr.options:
+            out.append(attr.option_label(v) if hasattr(attr, "option_label") else str(v))
+        else:
+            out.append(f"{v:g}" if isinstance(v, float) else str(v))
+    unit = f" {attr.unit}" if attr is not None and attr.unit else ""
+    return (" and ".join(out) if isinstance(value, list) and len(out) == 2 and len(vals) == 2 else ", ".join(out)) + unit
+
+
+def render_requirement(rid: str, rq: dict, attr_objs: Optional[dict] = None) -> str:
+    attr_objs = attr_objs or {}
+    units = ",".join(rq.get("units") or [])
+    if rq.get("attribute") == CONDITION_ATTR:
+        form = "Does this apply to you? (Yes = EXCLUDED)" if rq.get("exclusion_form") else \
+            "Do you meet this requirement? (Yes = meets it)"
+        line = f"{rid} [{units}] asked verbatim: {form} “{rq.get('condition_text') or rq.get('evidence')}”"
+    else:
+        attr = attr_objs.get(rq["attribute"]) or REGISTRY.get(rq["attribute"])
+        label = attr.label if attr else rq["attribute"]
+        op = rq.get("operator")
+        if op in ("is_true", "is_false"):
+            want = (op == "is_true") != bool(rq.get("negate"))
+            cond = f"'{label}' is {'YES' if want else 'NO'}"
+        else:
+            cond = f"'{label}' {_OP_WORDS.get(op, op)} {_value_words(attr, rq.get('value'))}"
+            if rq.get("negate"):
+                cond = f"NOT ({cond})"
+        line = f"{rid} [{units}] PASSES when {cond}."
+        if attr is not None and attr.question:
+            line += f" Question shown to the applicant: \"{attr.question}\""
+    aw = rq.get("applies_when")
+    if aw:
+        a2 = REGISTRY.get(aw.get("attribute"))
+        line += (f" ONLY APPLIES when '{a2.label if a2 else aw.get('attribute')}' {_OP_WORDS.get(aw.get('operator'), aw.get('operator'))} "
+                 f"{_value_words(a2, aw.get('value'))}; otherwise ignored.")
+    if not rq.get("mandatory", True):
+        line += " (preference only — not required)"
+    if rq.get("subject") not in (None, "applicant"):
+        line += f" (about the {rq.get('subject')})"
+    line += f" Quote: \"{(rq.get('evidence') or '')[:200]}\""
+    return line
+
+
+def render_logic(node) -> str:
+    if isinstance(node, str):
+        return node
+    if isinstance(node, dict) and "req" in node:
+        return node["req"]
+    items = [render_logic(i) for i in node.get("items") or []]
+    return ("ALL of [" if node.get("op", "all") == "all" else "ANY of [") + ", ".join(items) + "]"
+
+
+def build_verify_prompt(units: list, reqs: dict, logic: dict, flags: dict, attr_objs: Optional[dict] = None) -> str:
+    lines = [render_requirement(rid, rq, attr_objs) for rid, rq in reqs.items()]
+    flag_lines = [f"- {k}: {'; '.join(v)}" for k, v in flags.items()]
+    return "\n\n".join([
+        "TASK\nCheck the machine-readable requirements below against the scheme units. For EACH requirement decide "
+        "\"ok\" or \"wrong\". It is wrong when an applicant could be classified differently from the text: a different "
+        "person (applicant vs child/spouse/household); a different fact or domain (sea fishing vs agriculture, LPG vs "
+        "electricity); a reversed direction or a different threshold, unit or strictness (below = strictly less; up "
+        "to / not exceeding = at most); a lost qualifier (a named state or district, duration, recency, Aadhaar "
+        "linkage, account type); a lost alternative ('or') or condition ('if', 'unless', 'except', relaxations); an "
+        "invented condition; a preference made mandatory or the reverse. Do not object to wording that does not "
+        "change who qualifies. Questions asked verbatim are ok when the quote is the right condition.\n"
+        "Then list every condition in the units marked * that NO requirement represents (\"missing\"): copy its exact "
+        "words; relation \"or\" + with_id when it is an alternative to an existing requirement, otherwise \"and\".\n"
+        "Finally check the logic tree (ALL = every item needed, ANY = one is enough) against the text.",
+        "OUTPUT FORMAT (JSON)\n{\"findings\": [{\"id\": \"R1\", \"verdict\": \"ok\"}, {\"id\": \"R2\", \"verdict\": \"wrong\", "
+        "\"problem\": \"text says at most 2 hectares; rule passes above 4.94 acres\"}], \"missing\": [{\"quote\": "
+        "\"<exact words>\", \"relation\": \"or\", \"with_id\": \"R3\"}], \"logic_ok\": true, \"logic_problem\": \"\"}",
+        "SCHEME UNITS\n" + SEG.render_units(units),
+        "REQUIREMENTS\n" + "\n".join(lines),
+        "LOGIC\n" + render_logic(logic),
+        "AUTOMATIC CHECKS FLAGGED (decide whether they are real)\n" + ("\n".join(flag_lines) if flag_lines else "(none)"),
+    ])
+
+
+# --------------------------------------------------------------------------- #
+# Building the stored requirement dicts from a validated extraction
+# --------------------------------------------------------------------------- #
+def _condition_dict(rid, *, description, condition_text, evidence, units, units_by_id, nature="objective",
+                    category="other", kind="inclusion", subject="applicant", mandatory=True, source="ai",
+                    structured_ids=(), reason=None, converted_from=None, acquirable=False):
+    text = (condition_text or evidence or description).strip()
+    section = _section_of(units, units_by_id)
+    exclusion = bool(_EXCLUSION_FORM.search(text)) or (section == "exclusions" and not re.search(
+        r"\b(must|should|shall)\b", text, re.IGNORECASE))
+    d = {"id": rid, "description": description.strip(), "condition_text": text, "category": category,
+         "kind": kind, "negate": False, "subject": subject, "mandatory": mandatory, "attribute": CONDITION_ATTR,
+         "operator": "is_true", "value": None, "applies_when": None, "evidence": evidence.strip(),
+         "units": list(units), "section": section, "nature": nature, "source": source,
+         "structured_ids": list(structured_ids), "user_answerable": nature == "objective",
+         "acquirable": acquirable, "askable": True, "condition": True, "exclusion_form": exclusion}
+    if reason:
+        d["conversion_reason"] = reason
+    if converted_from:
+        d["converted_from"] = converted_from
+    return d
+
+
+def _materialise(ex: Extraction, units: list, scheme_id: Optional[int], unalias, sids: set, prefix: str = "",
+                 register: bool = True, attr_objs: Optional[dict] = None) -> tuple:
+    """-> (requirements dict, logic, problems list). Registers new dynamic attributes only when
+    `register` (the final settled set); verification rounds use in-memory definitions (`attr_objs`)."""
+    units_by_id = {u.id: u for u in units}
+    reqs: dict = {}
+    problems = []
+    defined = {r.attribute: r.new_attribute for r in ex.requirements if r.new_attribute is not None}
+    for r in ex.requirements:
+        rid = prefix + r.id
+        st_ids = [unalias(x) for x in r.structured_condition_ids if unalias(x) in sids]
+        if is_condition_req(r):
+            reqs[rid] = _condition_dict(rid, description=r.description, condition_text=r.condition_text,
+                                        evidence=r.evidence, units=r.units, units_by_id=units_by_id,
+                                        nature=r.nature if r.nature != "objective" else "procedural",
+                                        category=r.category, kind=r.kind, subject=r.subject, mandatory=r.mandatory,
+                                        structured_ids=st_ids, acquirable=r.acquirable)
             continue
         attr_id = REGISTRY.resolve(r.attribute)
-        if REGISTRY.get(attr_id) is None:
-            new_def = r.new_attribute or next((x.new_attribute for x in ex.requirements
-                                                if x.attribute == r.attribute and x.new_attribute), None)
-            attr_id = register_dynamic_attribute(r.attribute, new_def, scheme.id)
         attr = REGISTRY.get(attr_id)
+        if attr is None:
+            new_def = r.new_attribute or defined.get(r.attribute)
+            if new_def is None:
+                problems.append(f"{rid}: unknown attribute")
+                continue
+            if register:
+                attr_id = register_dynamic_attribute(r.attribute, new_def, scheme_id)
+                attr = REGISTRY.get(attr_id)
+            else:
+                attr = _attr_for(r.attribute, new_def)
+            if attr_objs is not None and attr is not None:
+                attr_objs[attr_id] = attr
         try:
             value = _normalise_value(attr, r.operator, r.value)
         except (InvalidValue, TypeError, ValueError) as e:
-            _placeholder(r, f"invalid value: {e}")
+            problems.append(f"{rid}: invalid value ({e})")
+            reqs[rid] = _condition_dict(rid, description=r.description, condition_text=r.condition_text,
+                                        evidence=r.evidence, units=r.units, units_by_id=units_by_id,
+                                        category=r.category, kind=r.kind, subject=r.subject, mandatory=r.mandatory,
+                                        structured_ids=st_ids, reason="invalid value", converted_from=attr_id)
             continue
         aw = None
         if r.applies_when:
@@ -674,58 +982,408 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
             try:
                 aw = {"attribute": aw_attr.id, "operator": r.applies_when.operator,
                       "value": _normalise_value(aw_attr, r.applies_when.operator, r.applies_when.value)}
-            except (InvalidValue, TypeError, ValueError):
-                _placeholder(r, "invalid applies_when")
+            except (InvalidValue, TypeError, ValueError, AttributeError) as e:
+                problems.append(f"{rid}: invalid applies_when ({e})")
+                reqs[rid] = _condition_dict(rid, description=r.description, condition_text=r.condition_text,
+                                            evidence=r.evidence, units=r.units, units_by_id=units_by_id,
+                                            category=r.category, kind=r.kind, subject=r.subject, mandatory=r.mandatory,
+                                            structured_ids=st_ids, reason="invalid applies_when", converted_from=attr_id)
                 continue
-        reqs[r.id] = {
-            "id": r.id, "description": r.description.strip(), "category": r.category, "kind": r.kind,
-            "negate": r.rule == "must_not", "subject": r.subject,
-            "mandatory": r.mandatory, "attribute": attr_id, "operator": r.operator, "value": value,
-            "applies_when": aw, "evidence": r.evidence.strip(), "source": "ai",
-            "structured_ids": [unalias(x) for x in r.structured_condition_ids if unalias(x) in sids],
-            "user_answerable": r.user_answerable, "acquirable": r.acquirable, "askable": True,
+        reqs[rid] = {
+            "id": rid, "description": r.description.strip(), "condition_text": _req_text(r), "category": r.category,
+            "kind": r.kind, "negate": r.rule == "must_not", "subject": r.subject, "mandatory": r.mandatory,
+            "attribute": attr_id, "operator": r.operator, "value": value, "applies_when": aw,
+            "evidence": r.evidence.strip(), "units": list(r.units), "section": _section_of(r.units, units_by_id),
+            "nature": r.nature, "source": "ai", "structured_ids": st_ids, "user_answerable": True,
+            "acquirable": r.acquirable, "askable": True,
         }
+    logic = ex.logic.model_dump()
+    if prefix:
+        logic = _prefix_tree(logic, prefix)
+    return reqs, logic, problems
 
-    logic = prune_tree(ex.logic.model_dump(), set(reqs)) or {"op": "all", "items": []}
-    in_tree = set(tree_requirement_ids(logic))
-    missing = [rid for rid, rq in reqs.items() if rq["mandatory"] and rid not in in_tree]
-    if missing:
-        logic = {"op": "all", "items": [logic] + missing}
 
-    # completeness: a reviewed set may only confirm eligibility when it really captured conditions
-    if not any(rq["mandatory"] and rq.get("user_answerable", True) for rq in reqs.values()) and not ex.open_to_all:
-        # an empty result is far more likely an extraction miss than a scheme without conditions:
-        # record it as a failed attempt (retried later) instead of declaring everyone eligible
-        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed",
-                 error="no eligibility conditions were extracted (and the scheme was not marked open to all)")
+def _prefix_tree(node, prefix):
+    if isinstance(node, str):
+        return prefix + node
+    if isinstance(node, dict) and "req" in node:
+        return {"req": prefix + node["req"]}
+    return {"op": node.get("op", "all"), "items": [_prefix_tree(i, prefix) for i in node.get("items") or []]}
+
+
+def _replace_in_tree(node, rid, new_node):
+    if isinstance(node, str):
+        return new_node if node == rid else node
+    if isinstance(node, dict) and "req" in node:
+        return new_node if node["req"] == rid else node
+    return {"op": node.get("op", "all"), "items": [_replace_in_tree(i, rid, new_node) for i in node.get("items") or []]}
+
+
+# --------------------------------------------------------------------------- #
+# The multi-pass extraction of one chunk
+# --------------------------------------------------------------------------- #
+class _Trace:
+    def __init__(self):
+        self.calls = []
+
+    def add(self, stage, res: Optional["llm.LLMResult"], ok=True, error=None, chunk=1):
+        self.calls.append({"stage": stage, "chunk": chunk, "ok": ok,
+                           "provider": getattr(res, "provider", None), "model": getattr(res, "model", None),
+                           "attempts": getattr(res, "attempts", None),
+                           "latency_s": round(getattr(res, "latency_s", 0.0) or 0.0, 2),
+                           "errors": (getattr(res, "errors", None) or [])[:6] if res else ([str(error)[:300]] if error else [])})
+
+
+def _call(prompt: str, schema, validator, purpose: str, *, max_tokens=16000, timeout=300, system=SYSTEM):
+    with _llm_sem:
+        return llm.generate_json(system=system, prompt=prompt, schema=schema, purpose=purpose,
+                                 max_tokens=max_tokens, timeout=timeout, extra_validate=validator, max_attempts=3)
+
+
+def _extract_chunk(scheme, conditions, units, part, trace: _Trace, notes: dict) -> Optional[tuple]:
+    """-> (Extraction, soft problems dict, verifier findings) or None when the provider is unavailable.
+    Raises llm.LLMUnavailable('invalid output ...') when no valid extraction could be produced."""
+    unit_ids = {u.id for u in units}
+    candidate_ids = {u.id for u in units if u.candidate}
+    validator = make_validator(unit_ids, candidate_ids)
+    prompt = build_prompt(scheme, conditions, units, part)
+    res = _call(prompt, Extraction, validator, "requirement_extraction")
+    trace.add("extract", res, chunk=part[0])
+    ex: Extraction = res.data
+    soft = soft_problems(ex, units, scheme.id)
+    if soft:
+        fb = "\n".join(f"- {k}: {m}" for k, ms in soft.items() for m in ms)
+        try:
+            res2 = _call(prompt + "\n\nYOUR PREVIOUS JSON:\n" + res.raw[:30000] +
+                         "\n\nAUTOMATIC CHECKS FOUND THESE PROBLEMS:\n" + fb[:6000] +
+                         "\nFix exactly these problems (keep everything else unchanged) and return the complete "
+                         "corrected JSON.", Extraction, validator, "requirement_correction")
+            trace.add("correct", res2, chunk=part[0])
+            ex, res = res2.data, res2
+            soft = soft_problems(ex, units, scheme.id)
+        except llm.LLMUnavailable as e:
+            trace.add("correct", None, ok=False, error=e, chunk=part[0])
+    return ex, soft, res
+
+
+def _verify_and_repair(scheme, conditions, units, part, ex, soft, res, trace, notes, unalias, sids, prefix):
+    """Verification rounds; returns (reqs, logic, settled info)."""
+    unit_ids = {u.id for u in units}
+    candidate_ids = {u.id for u in units if u.candidate}
+    units_by_id = {u.id: u for u in units}
+    corpus = Corpus([u.text for u in units])
+    validator = make_validator(unit_ids, candidate_ids)
+    prompt = build_prompt(scheme, conditions, units, part)
+    info = {"rounds": 0, "initial_wrong": [], "final_wrong": [], "missing_added": [], "converted": [],
+            "logic_problem": "", "verified": False}
+    ver = None
+    for rnd in range(VERIFY_ROUNDS + 1):
+        attr_objs: dict = {}
+        reqs, logic, mat_problems = _materialise(ex, units, scheme.id, unalias, sids, register=False,
+                                                 attr_objs=attr_objs)
+        flags = {k: v for k, v in soft.items()}
+        for p in mat_problems:
+            flags.setdefault("*", []).append(p)
+        try:
+            vres = _call(build_verify_prompt(units, reqs, logic, flags, attr_objs), Verification, None,
+                         "requirement_verification",
+                         max_tokens=6000, timeout=240, system=SYSTEM_VERIFY)
+            trace.add("verify", vres, chunk=part[0])
+            ver = vres.data
+        except llm.LLMUnavailable as e:
+            trace.add("verify", None, ok=False, error=e, chunk=part[0])
+            ver = None
+            break
+        info["rounds"] = rnd + 1
+        wrong = [f for f in ver.findings if f.verdict == "wrong" and f.id in reqs]
+        missing = [m for m in ver.missing if corpus.supports(m.quote)]
+        if rnd == 0:
+            info["initial_wrong"] = [{"id": f.id, "problem": f.problem[:300]} for f in wrong]
+        if not wrong and not missing and ver.logic_ok:
+            info["verified"] = True
+            break
+        if rnd == VERIFY_ROUNDS:
+            break
+        fb = [f"- {f.id}: {f.problem}" for f in wrong]
+        fb += [f"- MISSING condition (relation {m.relation}{' with ' + m.with_id if m.with_id else ''}): \"{m.quote}\""
+               for m in missing]
+        if not ver.logic_ok:
+            fb.append(f"- LOGIC: {ver.logic_problem}")
+        try:
+            rres = _call(prompt + "\n\nYOUR PREVIOUS JSON:\n" + res.raw[:30000] +
+                         "\n\nAN INDEPENDENT REVIEW FOUND THESE PROBLEMS:\n" + "\n".join(fb)[:6000] +
+                         "\nFix these problems (add every missing condition, keep everything that is correct) and "
+                         "return the complete corrected JSON.", Extraction, validator, "requirement_repair")
+            trace.add("repair", rres, chunk=part[0])
+            ex, res = rres.data, rres
+            soft = soft_problems(ex, units, scheme.id)
+        except llm.LLMUnavailable as e:
+            trace.add("repair", None, ok=False, error=e, chunk=part[0])
+            break
+
+    final_attrs: dict = {}
+    reqs, logic, mat_problems = _materialise(ex, units, scheme.id, unalias, sids, prefix, register=False,
+                                             attr_objs=final_attrs)
+    if ver is None:
+        info["unverified_reason"] = "verification unavailable"
+        _register_kept(reqs, ex, prefix, scheme.id)
+        return ex, reqs, logic, info, soft
+    # settle: requirements still judged wrong (or still failing a guard the verifier upheld) -> verbatim question
+    wrong_ids = {prefix + f.id for f in ver.findings if f.verdict == "wrong"}
+    guard_ids = {prefix + k for k in soft if k != "*"}
+    for rid in sorted((wrong_ids | guard_ids) & set(reqs)):
+        rq = reqs[rid]
+        if rq.get("attribute") == CONDITION_ATTR:
+            continue
+        why = next((f.problem for f in ver.findings if prefix + f.id == rid and f.verdict == "wrong"), "") or \
+            "; ".join(soft.get(rid[len(prefix):], []))
+        # a guard flag the verifier explicitly accepted as ok is kept — except unverifiable evidence
+        if rid not in wrong_ids and not any("not an exact quote" in m or "not copied" in m
+                                            for m in soft.get(rid[len(prefix):], [])) \
+                and not _hard_guard(soft.get(rid[len(prefix):], [])):
+            continue
+        reqs[rid] = _condition_dict(rid, description=rq["description"], condition_text=rq.get("condition_text") or "",
+                                    evidence=rq.get("evidence", ""), units=rq.get("units", []), units_by_id=units_by_id,
+                                    category=rq.get("category", "other"), kind=rq.get("kind", "inclusion"),
+                                    subject=rq.get("subject", "applicant"), mandatory=rq.get("mandatory", True),
+                                    structured_ids=rq.get("structured_ids", []), reason=why[:300],
+                                    converted_from=rq.get("attribute"))
+        info["converted"].append({"id": rid, "reason": why[:300]})
+    info["final_wrong"] = [{"id": prefix + f.id, "problem": f.problem[:300]} for f in ver.findings if f.verdict == "wrong"]
+    # missing conditions the verifier found (verbatim quotes) are added as verbatim questions
+    n = 0
+    for m in ver.missing:
+        if not corpus.supports(m.quote):
+            continue
+        n += 1
+        rid = f"{prefix}V{n}"
+        loc = locate_units(m.quote, units)
+        reqs[rid] = _condition_dict(rid, description=m.quote[:200], condition_text=m.quote, evidence=m.quote,
+                                    units=loc, units_by_id=units_by_id, source="verifier",
+                                    reason="condition found missing by verification")
+        target = prefix + m.with_id if m.with_id else None
+        if m.relation == "or" and target and target in reqs:
+            logic = _replace_in_tree(logic, target, {"op": "any", "items": [target, rid]})
+        else:
+            logic = {"op": "all", "items": [logic, rid]}
+        info["missing_added"].append({"id": rid, "quote": m.quote[:300], "relation": m.relation, "with": m.with_id})
+    if not ver.logic_ok:
+        info["logic_problem"] = ver.logic_problem[:500]
+    _register_kept(reqs, ex, prefix, scheme.id)
+    return ex, reqs, logic, info, soft
+
+
+def _register_kept(reqs: dict, ex: Extraction, prefix: str, scheme_id) -> None:
+    """Persist the new custom attributes of the requirements that survived settling (a requirement
+    converted to a verbatim question never leaves an orphan attribute definition behind)."""
+    defs = {r.attribute: r.new_attribute for r in ex.requirements if r.new_attribute is not None}
+    for rid, rq in reqs.items():
+        aid = rq.get("attribute")
+        if not aid or aid == CONDITION_ATTR or REGISTRY.get(aid) is not None:
+            continue
+        new_def = defs.get(aid)
+        if new_def is None:
+            continue
+        rq["attribute"] = register_dynamic_attribute(aid, new_def, scheme_id)
+
+
+def _hard_guard(msgs: list) -> bool:
+    """Guard problems that are decided by the words alone (kept even if the verifier disagrees)."""
+    return any(("direction is inverted" in m) or ("qualifier" in m and "lost" in m) or ("is a judgement" in m)
+               or ("Do not reuse it" in m) for m in msgs)
+
+
+# --------------------------------------------------------------------------- #
+# Deterministic geography repair (after the model rounds)
+# --------------------------------------------------------------------------- #
+_GEO_NEG = re.compile(r"\b(except|other than|outside|excluding|not from|not a resident|non[- ]resident|migrant)\b",
+                      re.IGNORECASE)
+
+
+def _geo_repair(reqs: dict, logic: dict, notes: dict) -> dict:
+    constrained = set()
+    for rq in reqs.values():
+        if rq.get("attribute") == "state" and rq.get("operator") in ("eq", "in") and not rq.get("negate"):
+            vals = rq["value"] if isinstance(rq["value"], list) else [rq["value"]]
+            constrained |= set(vals)
+    added = 0
+    for rid, rq in list(reqs.items()):
+        if rq.get("attribute") in (CONDITION_ATTR, "state") or rq.get("negate"):
+            continue
+        text = rq.get("condition_text") or rq.get("evidence") or ""
+        missing = G.geography_problem({"attribute": rq.get("attribute")}, text, constrained)
+        if not missing or _GEO_NEG.search(text):
+            continue
+        added += 1
+        gid = f"{rid}_STATE"
+        reqs[gid] = {"id": gid, "description": "Applicant must live in " + ", ".join(
+                        STATIC["state"].option_label(s) for s in sorted(missing)),
+                     "condition_text": text, "category": "residence", "kind": "inclusion", "negate": False,
+                     "subject": rq.get("subject", "applicant"), "mandatory": rq.get("mandatory", True),
+                     "attribute": "state", "operator": "in", "value": sorted(missing), "applies_when": rq.get("applies_when"),
+                     "evidence": rq.get("evidence", ""), "units": rq.get("units", []), "section": rq.get("section", ""),
+                     "nature": "objective", "source": "geo_guard", "structured_ids": [], "user_answerable": True,
+                     "acquirable": False, "askable": True}
+        logic = _replace_in_tree(logic, rid, {"op": "all", "items": [rid, gid]})
+        constrained |= missing
+        notes.setdefault("guard_repairs", []).append({"id": gid, "states": sorted(missing), "from": rid})
+    return logic
+
+
+# --------------------------------------------------------------------------- #
+# Whole-scheme extraction
+# --------------------------------------------------------------------------- #
+def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.SchemeRequirementSet":
+    """Multi-pass extraction; persists a requirement set with status ok | incomplete | failed
+    (returns None when the provider is unavailable — the caller retries later)."""
+    sections = scheme_sections(scheme)
+    units = SEG.segment(sections)
+    parts = SEG.chunks(units, CHUNK_CHARS)
+    corpus = Corpus([u.text for u in units])
+    sids = {str(c.id) for c in conditions}
+    cond_by_id = {str(c.id): c for c in conditions}
+    alias = {f"C{i + 1}": str(c.id) for i, c in enumerate(conditions)}
+    unalias = lambda x: alias.get(str(x).strip().upper(), str(x).strip())     # noqa: E731
+    thash = text_hash(scheme, conditions)
+    RS = M.SchemeRequirementSet
+    trace = _Trace()
+    notes = {"version": EXTRACTION_VERSION, "dropped": [], "admin": [], "beneficiary_type": "individual",
+             "complete": True, "overrides_rejected": [], "incomplete_reasons": [],
+             "units_total": len(units), "units_candidate": sum(1 for u in units if u.candidate),
+             "chunks": len(parts), "unit_status": {}, "unaccounted_units": [], "verification": [],
+             "source_chars": sum(len(u.text) for u in units), "truncated": False}
+
+    def _incomplete(reason):
+        notes["complete"] = False
+        if reason not in notes["incomplete_reasons"]:
+            notes["incomplete_reasons"].append(reason)
+
+    # Invariant: segmentation never loses text (every non-space character is inside some unit).
+    full = SEG.full_text(sections)
+    squash = lambda t: re.sub(r"\s+", "", t)                                  # noqa: E731
+    notes["source_chars"] = len(full)
+    notes["unit_chars"] = sum(len(u.text) for u in units)
+    if len(squash("".join(u.text for u in units))) < len(squash(full)):
+        _incomplete("part of the scheme text was not segmented")
+        notes["truncated"] = True
+    if release_db:
+        # background workers: don't hold a pooled DB connection during the AI calls
+        M.db.session.close()
+    all_reqs: dict = {}
+    logics = []
+    reviews = []
+    documents = []
+    summaries = []
+    benef = []
+    open_all = []
+    try:
+        for k, chunk_units in enumerate(parts, start=1):
+            part = (k, len(parts))
+            prefix = f"P{k}_" if len(parts) > 1 else ""
+            got = _extract_chunk(scheme, conditions, chunk_units, part, trace, notes)
+            ex, soft, res = got
+            ex, reqs, logic, info, soft = _verify_and_repair(scheme, conditions, chunk_units, part, ex, soft, res,
+                                                             trace, notes, unalias, sids, prefix)
+            info["chunk"] = k
+            notes["verification"].append(info)
+            if not info.get("verified") and info.get("unverified_reason"):
+                _incomplete("independent verification could not be completed")
+            if info.get("logic_problem"):
+                _incomplete("verification disputes the logic: " + info["logic_problem"][:200])
+            # unit accounting
+            cand = [u.id for u in chunk_units if u.candidate]
+            status = {u: ex.unit_status.get(u) for u in cand}
+            cited = {x for rq in reqs.values() for x in rq.get("units", [])}
+            for u in cited:
+                status[u] = "requirement"
+            notes["unit_status"].update({u: s for u, s in status.items() if s})
+            unacc = [u for u, s in status.items() if not s]
+            uncited = [u for u, s in status.items() if s == "requirement" and u not in cited]
+            if unacc:
+                notes["unaccounted_units"].extend(unacc)
+                _incomplete("some text units were not accounted for")
+            if uncited:
+                notes["unaccounted_units"].extend(uncited)
+                _incomplete("some condition units are not represented by a requirement")
+            for rid, rq in reqs.items():
+                if not rq.get("evidence") or not corpus.supports(rq.get("evidence") or rq.get("condition_text", "")):
+                    if not corpus.supports(rq.get("condition_text", "")):
+                        _incomplete("a requirement could not be traced to the scheme text")
+                        notes["dropped"].append({"id": rid, "description": rq.get("description"),
+                                                 "reason": "evidence not found in scheme text"})
+            all_reqs.update(reqs)
+            logics.append(logic)
+            reviews.extend(ex.structured_review)
+            documents.extend(ex.documents)
+            notes["admin"].extend(ex.administrative_notes)
+            summaries.append(ex.summary)
+            benef.append(ex.beneficiary_type)
+            open_all.append(ex.open_to_all)
+    except llm.LLMUnavailable as e:
+        msg = str(e)
+        if "invalid output" not in msg:
+            log.warning("extraction for scheme %s deferred: %s", scheme.id, msg[:200])
+            return None
+        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed", error=msg[:2000],
+                 notes_json=json.dumps({"version": EXTRACTION_VERSION, "provenance": trace.calls}))
         M.db.session.add(row)
         M.db.session.commit()
         return row
-    if ex.beneficiary_type == "organisation":
-        _incomplete("the scheme is meant for organisations")
-    if truncated_fields(scheme):
-        _incomplete("the scheme text was too long to analyse completely")
 
-    review = []
-    for rv in ex.structured_review:
-        rv.condition_id = unalias(rv.condition_id)
-        c = cond_by_id.get(rv.condition_id)
+    # drop requirements whose evidence is untraceable (recorded above; the set is already incomplete)
+    untraced = {d["id"] for d in notes["dropped"]}
+    for rid in untraced:
+        all_reqs.pop(rid, None)
+    logic = {"op": "all", "items": logics} if len(logics) > 1 else (logics[0] if logics else {"op": "all", "items": []})
+    logic = prune_tree(logic, set(all_reqs)) or {"op": "all", "items": []}
+    in_tree = set(tree_requirement_ids(logic))
+    missing = [rid for rid, rq in all_reqs.items() if rq["mandatory"] and rid not in in_tree]
+    if missing:
+        logic = {"op": "all", "items": [logic] + missing}
+    logic = _geo_repair(all_reqs, logic, notes)
+
+    beneficiary = "organisation" if "organisation" in benef else ("mixed" if "mixed" in benef else (benef[0] if benef else "individual"))
+    notes["beneficiary_type"] = beneficiary
+    if not any(rq["mandatory"] for rq in all_reqs.values()) and not any(open_all):
+        row = RS(scheme_id=scheme.id, text_hash=thash, status="failed",
+                 error="no eligibility conditions were extracted (and the scheme was not marked open to all)",
+                 notes_json=json.dumps({"version": EXTRACTION_VERSION, "provenance": trace.calls}))
+        M.db.session.add(row)
+        M.db.session.commit()
+        return row
+
+    review_by: dict = {}
+    for rv in reviews:
+        cid = unalias(rv.condition_id)
+        c = cond_by_id.get(cid)
         if c is None:
-            continue                                  # an id the model invented: ignore the entry
+            continue
         accepted = False
         if rv.verdict in ("incorrect", "not_applicable"):
-            # an override needs a verbatim quote that is actually about this condition
-            if c is not None and corpus.supports(rv.evidence) and _evidence_concerns(rv.evidence, c):
+            if corpus.supports(rv.evidence) and _evidence_concerns(rv.evidence, c):
                 accepted = True
             else:
-                notes["overrides_rejected"].append(rv.condition_id)
-        review.append({"condition_id": rv.condition_id, "verdict": rv.verdict, "evidence": rv.evidence[:400],
-                       "note": rv.note[:300], "override_accepted": accepted})
-    documents = [{"name": d.name, "mandatory": d.mandatory, "evidence": d.evidence[:300]} for d in ex.documents[:30]]
-
-    row = RS(scheme_id=scheme.id, text_hash=thash, status="ok", requirements_json=json.dumps(reqs),
-             logic_json=json.dumps(logic), documents_json=json.dumps(documents), review_json=json.dumps(review),
-             notes_json=json.dumps(notes), summary=ex.summary[:1200], provider=res.provider, model=res.model)
+                notes["overrides_rejected"].append(cid)
+        prev = review_by.get(cid)
+        if prev is not None and (prev["verdict"] in ("supported", "partially_supported") or not accepted):
+            continue        # a chunk that supports the condition wins over one that rejects it
+        review_by[cid] = {"condition_id": cid, "verdict": rv.verdict, "evidence": rv.evidence[:400],
+                          "note": rv.note[:300], "override_accepted": accepted}
+    docs, seen = [], set()
+    for d in documents:
+        k = _norm_text(d.name)
+        if k in seen:
+            continue
+        seen.add(k)
+        docs.append({"name": d.name, "mandatory": d.mandatory, "evidence": d.evidence[:300]})
+    notes["admin"] = notes["admin"][:20]
+    notes["provenance"] = trace.calls
+    status = "ok" if notes["complete"] else "incomplete"
+    last = next((c for c in reversed(trace.calls) if c.get("provider")), {})
+    row = RS(scheme_id=scheme.id, text_hash=thash, status=status, requirements_json=json.dumps(all_reqs),
+             logic_json=json.dumps(logic), documents_json=json.dumps(docs), review_json=json.dumps(list(review_by.values())),
+             notes_json=json.dumps(notes), summary=" ".join(s for s in summaries if s)[:1200],
+             provider=last.get("provider"), model=last.get("model"))
     M.db.session.add(row)
     M.db.session.commit()
     return row
@@ -771,7 +1429,8 @@ def latest_set(scheme_id: int):
 
 def ensure_requirement_set(scheme, conditions: Optional[list] = None, *, force: bool = False,
                            release_db: bool = False):
-    """Return a current requirement set for `scheme`, extracting one if needed (may return a failed row)."""
+    """Return a current requirement set for `scheme`, extracting one if needed (may return a failed
+    or incomplete row; those are retried after a back-off)."""
     if conditions is None:
         conditions = list(M.Condition.query.filter_by(scheme_id=scheme.id).all())
     thash = text_hash(scheme, conditions)
@@ -780,7 +1439,7 @@ def ensure_requirement_set(scheme, conditions: Optional[list] = None, *, force: 
         if row.status == "ok":
             return row
         if row.created_at and row.created_at > datetime.utcnow() - timedelta(hours=6):
-            return row  # failed recently: don't hammer the provider
+            return row  # failed/incomplete recently: don't hammer the provider
     if not llm.available():
         return row if (row is not None and row.text_hash == thash) else None
     return run_extraction(scheme, conditions, release_db=release_db)
@@ -790,12 +1449,14 @@ def ensure_requirement_set(scheme, conditions: Optional[list] = None, *, force: 
 # Combining structured conditions with a reviewed requirement set
 # --------------------------------------------------------------------------- #
 def parse_set(row) -> Optional[dict]:
-    if row is None or row.status != "ok":
+    if row is None or row.status not in ("ok", "incomplete"):
         return None
     try:
+        notes = json.loads(row.notes_json or "{}")
         return {"requirements": json.loads(row.requirements_json or "{}"), "logic": json.loads(row.logic_json or "{}"),
                 "documents": json.loads(row.documents_json or "[]"), "review": json.loads(row.review_json or "[]"),
-                "notes": json.loads(row.notes_json or "{}"), "summary": row.summary or "", "set_id": row.id,
+                "notes": notes, "summary": row.summary or "", "set_id": row.id, "status": row.status,
+                "complete": row.status == "ok" and notes.get("complete", True) is not False,
                 "text_hash": row.text_hash, "provider": row.provider, "model": row.model,
                 "created_at": row.created_at.isoformat() + "Z" if row.created_at else None}
     except Exception:
@@ -822,18 +1483,17 @@ def combine(structured: dict, aiset: Optional[dict]) -> dict:
     With a reviewed set, the AI requirements (each backed by a verified quote) form the logic,
     and every legacy structured condition is handled by one simple rule:
       * removed   if the reviewer rejected it with a verified, relevant quote (override_accepted);
-      * replaced  if an AI requirement explicitly links it AND is about the same fact (same
-                  attribute family, e.g. legacy is_government_employee vs AI occupation in [...]);
-      * enforced  otherwise, as an additional mandatory condition (a deterministic rejection
-                  is never dropped without evidence).
-    Organisation-only schemes get the shared question "applying for an organisation?".
+      * replaced  if an AI requirement explicitly links it AND is about the same fact;
+      * enforced  otherwise, as an additional mandatory condition.
+    `complete` is True only when the extraction itself was complete (status ok, every unit
+    accounted for, verification done) — an incomplete analysis is never decisive.
     """
     if not aiset:
         return {"requirements": structured["requirements"], "logic": structured["logic"], "structured_logic": None,
                 "contested": set(), "reviewed": False, "complete": False, "documents": [], "summary": "",
                 "notes": {}, "set_id": None}
     review = {r["condition_id"]: r for r in aiset["review"]}
-    link_attr = {}       # structured condition id -> canonical attributes of the AI requirements linking it
+    link_attr = {}
     for rq in aiset["requirements"].values():
         for sid in rq.get("structured_ids", []):
             link_attr.setdefault(sid, set()).add(REGISTRY.resolve(rq["attribute"]))
@@ -853,9 +1513,9 @@ def combine(structured: dict, aiset: Optional[dict]) -> dict:
             fam = family_of(REGISTRY.resolve(rq["attribute"]))
             sids = rq["structured_ids"]
             if any(review.get(s, {}).get("override_accepted") for s in sids):
-                continue                                   # verified as wrong: removed
+                continue
             if any(a in fam for s in sids for a in link_attr.get(s, ())):
-                continue                                   # re-expressed by an AI requirement on the same fact
+                continue
             keep_rids.append(rid)
         if not keep_rids:
             continue
@@ -863,17 +1523,17 @@ def combine(structured: dict, aiset: Optional[dict]) -> dict:
             reqs[rid] = structured["requirements"][rid]
         if len(keep_rids) == len(rids):
             kept_items.append(item)
-        else:  # keep the surviving members individually, preserving the group's operator
+        else:
             kept_items.append({"op": item.get("op", "all"), "items": [{"req": r} for r in keep_rids]}
                               if "items" in item else {"req": keep_rids[0]})
-    for rid, rq in structured["requirements"].items():  # optional structured items, shown for information
+    for rid, rq in structured["requirements"].items():
         if not rq["mandatory"] and rid not in reqs:
             reqs[rid] = rq
-    # Every open point of a reviewed set is now resolvable by a question (organisation question,
-    # condition questions for unverifiable/unclear conditions), so a reviewed set is decisive.
+    complete = bool(aiset.get("complete", aiset.get("status", "ok") == "ok" and
+                         aiset["notes"].get("complete", True) is not False))
     return {"requirements": reqs, "logic": logic,
             "structured_logic": {"op": "all", "items": kept_items} if kept_items else None,
-            "contested": set(), "reviewed": True, "complete": True, "documents": aiset["documents"],
+            "contested": set(), "reviewed": True, "complete": complete, "documents": aiset["documents"],
             "summary": aiset["summary"], "notes": aiset["notes"], "set_id": aiset["set_id"]}
 
 
@@ -891,7 +1551,7 @@ class ExtractionQueue:
         self._app = None
         self._executor = None
         self._priority_executor = None
-        self._force: set = set()          # schemes to re-analyse even after a recent failure
+        self._force: set = set()
         self._workers = int(os.getenv("YM_EXTRACTION_WORKERS", "4"))
 
     def init_app(self, app):
@@ -901,7 +1561,6 @@ class ExtractionQueue:
         if self._executor is None:
             self._executor = ThreadPoolExecutor(max_workers=self._workers, thread_name_prefix="ym-extract")
         if self._priority_executor is None:
-            # a separate lane so a user waiting on one scheme never queues behind bulk/background work
             self._priority_executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="ym-extract-prio")
 
     def submit(self, scheme_ids, priority: bool = False, force: bool = False) -> int:
@@ -923,13 +1582,11 @@ class ExtractionQueue:
 
     def _work(self, sid: int):
         with self._lock:
-            if sid in self._running:          # already being analysed via the other lane
+            if sid in self._running:
                 return
             self._queued.discard(sid)
             self._running.add(sid)
         try:
-            # A provider pause (circuit open after a burst of errors) must not discard queued work:
-            # wait for it to recover (up to 30 minutes) before attempting this scheme.
             waited = 0
             while not llm.available() and waited < 1800:
                 time.sleep(10)
@@ -938,7 +1595,7 @@ class ExtractionQueue:
                 try:
                     scheme = M.Scheme.query.get(sid)
                     row = None
-                    for attempt in range(3):             # provider outages: wait and try again
+                    for attempt in range(3):
                         if scheme is None:
                             break
                         row = ensure_requirement_set(scheme, force=sid in self._force, release_db=True)

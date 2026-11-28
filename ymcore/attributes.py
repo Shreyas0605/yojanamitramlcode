@@ -382,6 +382,8 @@ _ATTRS: list[Attr] = [
          applicable_if={"attr": "has_ration_card", "op": "is_true"}, na_value="none"),
     Attr("has_bank_account", "Has a bank account", BOOL, "Do you have a bank account in your own name?",
          "economic", ttl_days=THREE_YEARS, column="bank_account_available", codec="yesno"),
+    Attr("aadhaar_bank_linked", "Bank account linked (seeded) with Aadhaar", BOOL,
+         "Is your bank account linked (seeded) with your Aadhaar number?", "economic", ttl_days=THREE_YEARS),
     Attr("has_aadhaar", "Has Aadhaar", BOOL, "Do you have an Aadhaar card?", "documents",
          column="aadhaar_available", codec="yesno"),
     Attr("has_income_certificate", "Has an income certificate", BOOL,
@@ -685,9 +687,13 @@ def condition_text(description: str) -> str:
     return s.strip().rstrip(".")
 
 
-def condition_attr_id(description: str) -> str:
+def condition_attr_id(description: str, exclusion: bool = False) -> str:
+    """Stable id for a condition asked verbatim. `exclusion`: the text describes who is EXCLUDED
+    (asked as "Does this apply to you?", Yes = excluded), kept apart from the requirement form."""
     import hashlib
     norm = re.sub(r"[^a-z0-9]+", " ", condition_text(description).lower()).strip()
+    if exclusion:
+        norm = "exclusion: " + norm
     return COND_PREFIX + hashlib.sha1(norm.encode()).hexdigest()[:12]
 
 

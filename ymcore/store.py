@@ -339,6 +339,11 @@ def _derive(get) -> list:
         out.append(("owns_agricultural_land", True, ["land_size_acres"], f"You own {land:g} acres"))
     if v("is_landless") is True:
         out.append(("owns_agricultural_land", False, ["is_landless"], "You are landless"))
+    if v("aadhaar_bank_linked") is True:
+        out.append(("has_bank_account", True, ["aadhaar_bank_linked"], "Your bank account is linked with Aadhaar"))
+        out.append(("has_aadhaar", True, ["aadhaar_bank_linked"], "Your bank account is linked with Aadhaar"))
+    if v("has_bank_account") is False:
+        out.append(("aadhaar_bank_linked", False, ["has_bank_account"], "You do not have a bank account"))
 
     nc, nd = v("num_children"), v("num_daughters")
     if nc == 0:

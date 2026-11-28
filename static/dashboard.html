@@ -10878,15 +10878,20 @@
           if (contextualAnswers.length > 0) {
             // We dispatch evaluating each scheme_id in the pool for these answers
             // using our new Batch Re-evaluation Endpoint
+            var _reeval = [];
             for (const s_id of _rqSchemeIds) {
-              await fetch('/api/readiness/re-evaluate', {
+              var _r = await fetch('/api/readiness/re-evaluate', {
                 method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ scheme_id: s_id, answers: contextualAnswers, batch_mode: true })
               });
+              var _j = {};
+              try { _j = await _r.json(); } catch (e) { _j = {}; }
+              _reeval.push({ scheme_id: s_id, scheme_name: (_j.scheme && _j.scheme.name) || ("Scheme " + s_id),
+                             new_status: _j.verdict || "POSSIBLE", reason: _j.justification || "" });
             }
-            // If there were only contextual answers, simulate a 'data' response to avoid breaking frontend logic
+            // Only contextual answers: report the eligibility engine's verdict for each scheme (never assumed)
             if (!data.impact_analysis) {
-              data = { impact_analysis: _rqSchemeIds.map(id => ({ scheme_id: id, scheme_name: "Scheme " + id, new_status: "ELIGIBLE", reason: "Contextual conditions resolved." })) };
+              data = { impact_analysis: _reeval };
             }
           }
 
