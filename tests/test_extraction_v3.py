@@ -738,3 +738,34 @@ def test_required_document_gates_eligibility_but_conditional_one_does_not(ctx, f
     assert d["status"] == "ineligible" and d["blocking"][0]["acquirable"] is True    # obtainable: shown as such
     store.set_attributes(u, {"has_pan_card": True}, source="questionnaire")
     assert detail(u, s)["status"] == "eligible"
+
+
+def test_applies_when_definition_is_not_a_condition_for_everyone(ctx, fake_llm):
+    text = ("The FPO must have a minimum of 300 shareholder members. In the case of FPOs operating in hilly areas, "
+            "the minimum is 100 shareholder members.")
+    s = make_scheme("FPO Grant V33", eligibility=text)
+    hilly = {"label": "FPO operates in hilly areas", "data_type": "bool",
+             "question": "Does your FPO operate in hilly areas?"}
+    members = {"label": "Number of FPO shareholder members", "data_type": "int",
+               "question": "How many shareholder members does your FPO have?"}
+
+    def ext(prompt):
+        return _payload([
+            _req("R1", "The FPO must have a minimum of 300 shareholder members.", "x_fpo_members_v33", "gte", 300,
+                 new_attribute=members, applies_when={"attribute": "x_fpo_hilly_v33", "operator": "is_false"}),
+            _req("R2", "In the case of FPOs operating in hilly areas, the minimum is 100 shareholder members.",
+                 "x_fpo_members_v33", "gte", 100, applies_when={"attribute": "x_fpo_hilly_v33", "operator": "is_true"}),
+            # the helper requirement that only DEFINES the hilly fact; deliberately outside the logic tree
+            _req("R3", "FPOs operating in hilly areas", "x_fpo_hilly_v33", new_attribute=hilly)],
+            {"op": "any", "items": ["R1", "R2"]})
+    fake_llm.handlers["requirement_extraction"] = with_units(ext)
+    row = _run(s)
+    reqs = json.loads(row.requirements_json)
+    assert "R3" not in reqs and "R3" not in json.dumps(json.loads(row.logic_json))
+    u = make_user()
+    store.set_attributes(u, {"x_fpo_hilly_v33": False, "x_fpo_members_v33": 350}, source="questionnaire")
+    assert detail(u, s)["status"] == "eligible"          # plains FPO with 350 members: not required to be hilly
+    store.set_attributes(u, {"x_fpo_members_v33": 150}, source="questionnaire")
+    assert detail(u, s)["status"] == "ineligible"
+    store.set_attributes(u, {"x_fpo_hilly_v33": True}, source="questionnaire")
+    assert detail(u, s)["status"] == "eligible"          # hilly FPO: 100 is enough
