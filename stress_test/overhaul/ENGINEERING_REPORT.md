@@ -1,7 +1,7 @@
 # YojanaMitra — AI Extraction Accuracy & Eligibility Reliability Overhaul
 
-Engineering report for the `extraction-overhaul` branch (local; not pushed, not deployed).
-Baseline: tag `baseline-pre-overhaul` (= `ea080a3`). Extraction version `ym-req-v2` → `ym-req-v3`.
+Engineering report for the overhaul, committed directly on `main` and pushed (not deployed).
+Baseline: commit `ea080a3` (the last commit before the overhaul). Extraction version `ym-req-v2` → `ym-req-v3`.
 
 Every number below is reproducible from files in `stress_test/overhaul/` (commands in §9). Nothing was
 adjusted by hand: the original stress-test deliverables were never modified, the original ground truth is
@@ -11,11 +11,11 @@ used unchanged as the immutable baseline, and the same scorer version grades the
 is now 100% (mandatory recall 70.8% → 100%, logic 53.3% → 100%, subjective handling 0% → 100%), no
 incomplete extraction is marked complete, and 723 simulated applicants produce **0 false ELIGIBLE** and 0
 false rejections. On the new, much harder 27-scheme / 290-condition benchmark (real catalogue texts up to 35k
-characters) the criteria are **not** met: mandatory recall is 88.8% and 17 of 1,028 simulated applicants are
-wrongly told they are eligible. 11 of those are real extraction errors (conditions not captured, one limit
-lost, one wrong AND/OR grouping) in four schemes; the other 6 are artefacts of the rule-based simulator. None
-comes from the logic engine. Details in §11. Seven of the 27 extended schemes end safely as "review
-required". Nothing was deployed.
+characters) the criteria are **not** met: in the final run (iter6) mandatory recall is 90.9% and 21 of 1,028
+simulated applicants are wrongly told they are eligible. 15 of those are real extraction errors (conditions
+not captured or inverted) in five schemes; the other 6 are artefacts of the rule-based simulator. None comes
+from the logic engine. Details in §11. Eight of the 27 extended schemes end safely as "review required".
+Nothing was deployed.
 
 ---
 
@@ -232,7 +232,8 @@ with the final simulator, earlier E2E rows used earlier simulator versions.
 | iter1 extended | 80.1% | 92.5% | 25.9% | 29.6% | 88.3% | 82.9% | 50.0% | 80.8% | 100% | 0 | – |
 | iter3 extended (transitional code) | 89.5% | 94.5% | 33.3% | 33.3% | 95.0% | 92.4% | 60.0% | 92.0% | 99.2% | 0 | 629/1028, FE 25 |
 | iter4 extended | 83.6% | 95.3% | 37.0% | 37.0% | 80.0% | 88.6% | 55.0% | 85.7% | 99.5% | 0 | 592/956, FE 24 |
-| **iter5 extended** | **88.8%** | **94.2%** | **25.9%** | **29.6%** | **93.3%** | **89.2%** | **80.0%** | **93.4%** | **100%** | **0** | **715/1028 †, FE 17** |
+| iter5 extended | 88.8% | 94.2% | 25.9% | 29.6% | 93.3% | 89.2% | 80.0% | 93.4% | 100% | 0 | 715/1028 †, FE 17 |
+| **iter6 extended** | **90.9%** | **95.7%** | **37.0%** | **37.0%** | **95.0%** | **93.7%** | **75.0%** | **94.4%** | **100%** | **0** | **673/1028 †, FE 21** |
 
 Iteration log (what each round found → what changed): iter1 — the new pipeline vs the baseline; course level
 lost, uncited condition units, hectare rounding → guards. iter2 — exception clauses (false ELIGIBLE),
@@ -241,8 +242,9 @@ entities, preferences, scheme-level residency, documents as acquirable requireme
 carriers appended as conditions, verifier/coverage interaction, segmentation of list numbers. iter5 —
 beneficiary groups in descriptions, organisation qualifiers, future undertakings, condition wording in
 process units, contradictory organisation question, document alternatives. iter6 — final measurement of the
-pushed code (original benchmark complete; the extended half was still running under NVIDIA rate limits when
-this report was written — its results will be added in a follow-up commit).
+pushed engine (commit `86e1236`; later commits changed only the scorer, simulator, report and run tooling).
+Extraction is an LLM step and varies between runs: XT05 and XT13 fail in both iter5 and iter6 (systematic),
+while XT14 and XT23 failed in iter5 but not in iter6, and XT06, XT19 and XT22 the other way round.
 
 End-to-end profile types (iter6 original, 723 applicants): all-pass 33, fail-one 168, missing-one 168, nested
 312, conflicting data 12, stale data 21, one OR branch 6, all OR branches failing 3 — **0 false ELIGIBLE, 0
@@ -270,9 +272,10 @@ Original stress test (immutable ground truth), final code:
 | False ELIGIBLE in ground-truth tests | 0 | – | **0 / 723** | yes |
 | Regression test failures | 0 | – | **0 / 82** | yes |
 
-Independent extended benchmark (latest complete run, iter5): recall 88.8%, semantic 94.2%, negative 93.3%,
-custom 89.2%, subjective 80%, question coverage/unresolved 93.4%, evidence 100%, incomplete→complete 0,
-structural logic 77.8%, **false ELIGIBLE 17 / 1,028** → the criteria are **not** met on this benchmark (§11).
+Independent extended benchmark (final run, iter6): recall 90.9%, semantic 95.7%, negative 95.0%,
+custom 93.7%, subjective 75%, question coverage/unresolved 94.4%, evidence 100%, incomplete→complete 0,
+structural logic 85.2%, **false ELIGIBLE 21 / 1,028** (15 real) → the criteria are **not** met on this
+benchmark (§11).
 
 Efficiency (Phase 10; accuracy first, no validation pass removed): original benchmark 2.6 LLM calls and 16 s of
 LLM time per scheme (median); extended 5.7 calls and ~2 minutes (long, complex schemes; repairs). Existing
@@ -284,32 +287,40 @@ workers; HTTP 429 responses are retried with backoff, never recorded as analysis
 
 ## 11. Remaining unresolved cases
 
-The 17 false ELIGIBLE outcomes in the extended benchmark (iter5, final simulator), each traced individually:
+The 21 false ELIGIBLE outcomes in the extended benchmark (iter6, final simulator), each traced individually:
 
-**Real extraction errors (11, four schemes)** — conditions the extractor did not capture correctly and the
-verifier did not report:
+**Real extraction errors (15, five schemes)**: conditions the extractor did not capture correctly and the
+verifier did not report.
 
 | Scheme | Source wording | What went wrong | E2E cases |
 |---|---|---|---|
-| XT05 (real) | "enhance incomes and livelihoods of the **marine fishers**", "for marine fishing in the **coastal districts of Odisha**" | beneficiary group stated only in the description; the eligibility list never names it; not extracted | 5 |
-| XT13 (synthetic) | account "in the name of a **girl child**" | subject is the child; not represented | 2 |
-| XT14 (synthetic) | resident of Odisha AND (rural OR (semi-urban AND SHG member)) | grouped as "Odisha OR (…)": an urban Odisha resident passes; the verifier did not catch it | 3 |
-| XT23 (real) | "…not treated as ineligible merely because he or she owns agricultural land, **provided that such land does not exceed 1 hectare**" | the 1-hectare limit was lost | 1 |
+| XT05 (real) | "enhance incomes and livelihoods of the **marine fishers**", "for marine fishing in the **coastal districts of Odisha**" | beneficiary group stated only in the description; the eligibility list never names it; not extracted (also in iter5) | 5 |
+| XT06 (synthetic) | "should be a widow, divorced **woman**, or abandoned **woman**" | marital status kept, gender lost: a divorced man passes | 3 |
+| XT13 (synthetic) | account "in the name of a **girl child**"; "restricted to **two girl children** per family" | subject is the child, not represented (also in iter5); the two-children limit is inverted | 3 |
+| XT19 (real) | "No member of the household, **including the applicant**, should be paying income tax" | mapped to "Does any member of your family pay income tax?": an applicant who pays it can answer no | 2 |
+| XT22 (synthetic) | "must be an **individual** entrepreneur" | recorded only as beneficiary type "individual"; no requirement rejects an organisation (the engine adds an organisation question only for organisation-only schemes) | 2 |
 
-**Simulator artefacts (6)** — the extraction is correct; the rule-based simulated applicant answered wrongly:
-XT17 (2) and XT24 (2), where one yes/no question merges two conditions ("handloom weaver deriving ≥ 50% of
-household income from weaving") and the simulator answered from one of them; XT05 missing-information cases
-(2), where a neutral answer to an extra extracted requirement ("subsidy released to the Aadhaar-linked bank
-account") let the store derive the very facts the applicant was meant to withhold.
+**Simulator artefacts (6)**: the scorer rates these requirements correct; the rule-based simulated
+applicant answered wrongly. XT17 (2) and XT24 (3): one yes/no question merges two conditions ("handloom
+weaver deriving ≥ 50% of household income from weaving"; "son or daughter of an ex-serviceman who retired as
+a JCO or Other Rank"), and the simulator answers from the condition the applicant meets. XT22 (1): the rule
+is phrased "turnover **exceeds** ₹40 lakh → GST registration required" and the simulator answers the
+inverted-side question the wrong way round.
 
-Schemes left **incomplete** (safe — never decisive, retried by the batch job): XT02, XT03, XT04, XT07, XT08,
-XT19, XT22 in iter5 (mostly logic disputes raised by the verifier, several of them correct catches, some
-false alarms on `applies_when` logic) and ST29 in iter6 original (a verifier false alarm).
+Schemes left **incomplete** (safe: never decisive, retried by the batch job): XT03, XT04, XT08, XT09, XT14,
+XT15, XT18, XT26 in iter6 (seven logic disputes raised by the verifier, most of them correct catches such as
+alternatives placed under ALL, exceptions treated as exclusions and conditional rules applied to everyone;
+XT09 has condition units without a requirement) and ST29 in iter6 original (a verifier false alarm).
 
-False rejections that remain in the extended E2E (19) are mostly **simulator** limitations, not engine errors:
-XT12 (13) — "Farmers of Marathwada districts … are not covered" is correctly extracted, but the rule-based
-simulator cannot know Vidarbha districts are not in Marathwada; XT09 (3) — mapping ambiguity in a real
-loan-waiver scheme; 3 others in XT06/XT20.
+False rejections in the extended E2E (44): **7 real**, 37 simulator.
+* Real: XT13 (3), where the inverted two-girl-children limit and its twins exception reject applicants who
+  qualify. XT07 (4), where rules for special cases ("second daughter's marriage only after 3 years",
+  "second marriage if the first ended in separation") block applicants they do not concern.
+* Simulator: XT02 (24), where the extracted "must have been **awarded** a Ph.D./MTech/…" (a real sentence in
+  the source) is matched by the simulator to the ground-truth exclusion "those **pursuing** a
+  Ph.D./MTech/… are not eligible", because both list the same degrees, so every qualified applicant answers
+  "no". XT12 (13): "Farmers of Marathwada districts … are not covered" is correctly extracted, but the
+  simulator cannot know Vidarbha districts are not in Marathwada (same as iter5).
 
 Ground-truth disputes (not applied; 21 raised by the independent author for the original set, e.g. ST04-C04
 "single" is not a vocabulary value, ST20-C02/ST26-C03 stored in hectares, ST28-C05 ignores the SC/ST age
@@ -321,11 +332,11 @@ child, 3 years) accept every second-child application). See `benchmark/README.md
 
 1. **Recall on long, real, multi-category schemes is below 100%.** A condition that the extractor omits and
    the independent verifier also misses can still yield a false ELIGIBLE. Unit accounting, the
-   condition-wording check and the verifier reduce this risk (extended recall 80% → 89%) but do not
+   condition-wording check and the verifier reduce this risk (extended recall 80% → 91%) but do not
    eliminate it. The extended benchmark shows the residual risk concretely (§11).
 2. **The verifier is itself an LLM** (same NVIDIA family): it produces false alarms (making sets incomplete —
-   safe but less useful) and misses some errors (XT14). A stronger verifier (e.g. the Claude tier once
-   credentials exist, via `YM_VERIFY_ORDER`) is the most direct improvement.
+   safe but less useful) and misses some errors (XT06, XT13, XT19, XT22 in iter6). A stronger verifier
+   (e.g. the Claude tier once credentials exist, via `YM_VERIFY_ORDER`) is the most direct improvement.
 3. **Claude API tier untested live**: implemented with the official SDK and covered by unit tests with stub
    providers; no Anthropic credential exists in this environment.
 4. **Gemini key revoked**; the chain effectively runs on NVIDIA, whose rate limits slow full-catalogue
@@ -343,6 +354,9 @@ child, 3 years) accept every second-child application). See `benchmark/README.md
    behaviourally, but question wording can differ across re-analyses.
 9. **Transition period**: after deployment every scheme is "analysis pending" until re-analysed (safe but
    less useful), see §13.
+10. **Individual-only schemes do not reject organisations**: the engine adds an "applying for an
+    organisation?" requirement only to organisation-only schemes. When the text says "must be an individual"
+    and the extractor records it only as the beneficiary type, an organisation passes (XT22, §11).
 
 ---
 
@@ -370,7 +384,7 @@ Production-safety checks performed (Phase 12):
 * Failed, incomplete and pending extractions cannot produce ELIGIBLE (unit and regression tests, E2E, and the
   production-copy check).
 
-1. Review and merge `extraction-overhaul` (local branch; push when approved).
+1. The code is already on `main`; review it before deploying (deployment is a separate, manual step).
 2. `pip install -r requirements.txt` (adds `anthropic`). Optional: set `ANTHROPIC_API_KEY` to enable the Claude tier.
 3. Run `python -m pytest -q tests` (must be green).
 4. **Back up `instance/yojanamitra.db`.**
@@ -382,7 +396,8 @@ Production-safety checks performed (Phase 12):
 
 ## 14. Rollback instructions
 
-* Code: `git checkout baseline-pre-overhaul` (or revert the branch merge).
+* Code: on `main`, `git revert --no-edit ea080a3..<last overhaul commit>` (adds undo commits; no history
+  rewrite, no branch). To inspect the old code only: `git show ea080a3:<path>`.
 * Data: nothing destructive was done — v2 requirement sets are still in `ym_scheme_requirements` and are used
   again automatically by the old code (their text hashes match the old version). v3 rows can stay (ignored by
   the old code) or be removed with `DELETE FROM ym_scheme_requirements WHERE notes_json LIKE '%ym-req-v3%'`.
