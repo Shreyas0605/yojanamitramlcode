@@ -1,0 +1,1344 @@
+{
+ "meta": {
+  "extraction_version": "ym-req-v3",
+  "total_schemes": 2,
+  "ok_count": 2,
+  "incomplete_count": 0,
+  "failed_count": 0,
+  "deferred_count": 0,
+  "db_path": "bench.db",
+  "elapsed_s": 34.0,
+  "llm_stats": {
+   "calls": 5,
+   "ok": 5,
+   "invalid_output": 0,
+   "failures": 0,
+   "by_purpose": {
+    "requirement_extraction": {
+     "calls": 2,
+     "ok": 2
+    },
+    "requirement_verification": {
+     "calls": 2,
+     "ok": 2
+    },
+    "requirement_correction": {
+     "calls": 1,
+     "ok": 1
+    }
+   },
+   "providers": {
+    "nvidia": {
+     "configured": true,
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "circuit_open": true,
+     "last_error": "Error code: 429"
+    },
+    "gemini": {
+     "configured": true,
+     "model": "gemini-flash-latest",
+     "circuit_open": true,
+     "last_error": "400 API key not valid. Please pass a valid API key. [reason: \"API_KEY_INVALID\"\ndomain: \"googleapis.com\"\nmetadata {\n  key: \"service\"\n  value: \"generativelanguage.googleapis.com\"\n}\n, locale: \"en-US\"\nmessage: \"API key not valid. Please pass a valid API key.\"\n]"
+    },
+    "anthropic": {
+     "configured": false,
+     "model": "claude-opus-5-5",
+     "circuit_open": false,
+     "last_error": ""
+    },
+    "nvidia_alt": {
+     "configured": true,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "circuit_open": false,
+     "last_error": ""
+    }
+   },
+   "enabled": true
+  },
+  "provider_order": "nvidia,gemini,anthropic,nvidia_alt",
+  "chunk_chars": 20000,
+  "verify_rounds": 2,
+  "field_limits": null
+ },
+ "results": [
+  {
+   "scheme_code": "ST14",
+   "scheme_id": 1,
+   "name": "MSME Mudra Collateral Guarantee",
+   "elapsed_s": 8.99,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "dc16e3f22f07bfc798ab200cba1699ba24e0ce4970288de51141c1e8aa3f76e6",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [
+     "85% credit guarantee provided"
+    ],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 7,
+    "units_candidate": 4,
+    "chunks": 1,
+    "unit_status": {
+     "S2": "background",
+     "S3": "requirement",
+     "S4": "requirement",
+     "S5": "requirement"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 1,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [],
+      "unit_coverage_added": [],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 352,
+    "truncated": false,
+    "unit_chars": 338,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 7.16,
+      "errors": [
+       "nvidia: rate_limit: Error code: 429"
+      ]
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 1.81,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must possess a valid PAN card",
+     "condition_text": "Applicant must possess a valid PAN card.",
+     "category": "certification",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "has_pan_card",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must possess a valid PAN card.",
+     "units": [
+      "S3"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": true,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Applicant must hold a valid GST registration certificate or Udyam registration",
+     "condition_text": "Applicant must hold a valid GST registration certificate OR Udyam registration.",
+     "category": "certification",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must hold a valid GST registration certificate OR Udyam registration.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "procedural",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": true,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must maintain an active current bank account",
+     "condition_text": "Applicant must maintain an active current bank account.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_has_active_current_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must maintain an active current bank account.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": true,
+     "askable": true
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   },
+   "documents": [
+    {
+     "name": "PAN Card",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "GST or Udyam Certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Bank Statement",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Guarantee cover for tax-registered micro-enterprises with PAN, GST or Udyam registration, and an active current bank account.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [
+    {
+     "id": "x_has_active_current_bank_account",
+     "label": "Holds an active current bank account",
+     "data_type": "bool",
+     "question": "Do you maintain an active current bank account?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    }
+   ],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 3,
+   "questions_generated": [
+    {
+     "id": "q_has_pan_card",
+     "attribute": "has_pan_card",
+     "kind": "ask",
+     "text": "Do you have a PAN card?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "MSME Mudra Collateral Guarantee"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must possess a valid PAN card"
+     ]
+    },
+    {
+     "id": "q_x_cond_e095dd5804e8",
+     "attribute": "x_cond_e095dd5804e8",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must hold a valid GST registration certificate OR Udyam registration\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "MSME Mudra Collateral Guarantee"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must hold a valid GST registration certificate OR Udyam registration"
+     ]
+    },
+    {
+     "id": "q_x_has_active_current_bank_account",
+     "attribute": "x_has_active_current_bank_account",
+     "kind": "ask",
+     "text": "Do you maintain an active current bank account?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 1,
+       "name": "MSME Mudra Collateral Guarantee"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must maintain an active current bank account"
+     ]
+    }
+   ]
+  },
+  {
+   "scheme_code": "ST15",
+   "scheme_id": 2,
+   "name": "Yuva Tech & Skill Placement Incentive",
+   "elapsed_s": 33.93,
+   "status": "ok",
+   "provider": "nvidia_alt",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "error": null,
+   "text_hash": "1a37a7ddd25b880865433e5e131e43181b084b5fe5ae95860b6c64e457f25005",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 7,
+    "units_candidate": 5,
+    "chunks": 1,
+    "unit_status": {
+     "S2": "background",
+     "S3": "requirement",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S7": "document"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 1,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": true,
+      "uncited_cleared": [],
+      "unit_coverage_added": [],
+      "chunk": 1
+     }
+    ],
+    "source_chars": 495,
+    "truncated": false,
+    "unit_chars": 481,
+    "guard_repairs": [
+     {
+      "documents_as_requirements": [
+       "DOC_has_caste_certificate"
+      ]
+     }
+    ],
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 12.07,
+      "errors": []
+     },
+     {
+      "stage": "correct",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 10.94,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia_alt",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "attempts": 1,
+      "latency_s": 10.89,
+      "errors": [
+       "nvidia: rate_limit: Error code: 429",
+       "nvidia: rate_limit: Error code: 429",
+       "nvidia: rate_limit: Error code: 429",
+       "gemini: auth_error"
+      ]
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must be a resident of Karnataka",
+     "condition_text": "Applicant must be a resident of Karnataka",
+     "category": "residence",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "applies_when": null,
+     "evidence": "Applicant must be a resident of Karnataka",
+     "units": [
+      "S3"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Applicant must belong to SC, ST, or OBC category",
+     "condition_text": "belong to SC, ST, or OBC category",
+     "category": "social_category",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "applies_when": null,
+     "evidence": "belong to SC, ST, or OBC category",
+     "units": [
+      "S3"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must be unemployed or have annual income below Rs. 1,50,000",
+     "condition_text": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+     "category": "income",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "procedural",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R4": {
+     "id": "R4",
+     "description": "Applicant must be unemployed",
+     "condition_text": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "employment_status",
+     "operator": "eq",
+     "value": "unemployed",
+     "applies_when": null,
+     "evidence": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R5": {
+     "id": "R5",
+     "description": "Applicant annual income must be less than Rs. 1,50,000",
+     "condition_text": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+     "category": "income",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "annual_income",
+     "operator": "lt",
+     "value": 150000.0,
+     "applies_when": null,
+     "evidence": "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R6": {
+     "id": "R6",
+     "description": "Applicant must possess a Diploma or a recognised skill certificate",
+     "condition_text": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "category": "education",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "procedural",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R7": {
+     "id": "R7",
+     "description": "Applicant must possess a Diploma",
+     "condition_text": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "category": "education",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "education_level",
+     "operator": "eq",
+     "value": "diploma",
+     "applies_when": null,
+     "evidence": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R8": {
+     "id": "R8",
+     "description": "Applicant must possess a recognised skill certificate",
+     "condition_text": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "category": "certification",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_has_recognised_skill_certificate",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must possess a Diploma OR a recognised skill certificate",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R9": {
+     "id": "R9",
+     "description": "Applicant must have at least one year of relevant work experience",
+     "condition_text": "have at least one year of relevant work experience",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_has_at_least_one_year_relevant_work_experience",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "AND have at least one year of relevant work experience",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "DOC_has_caste_certificate": {
+     "id": "DOC_has_caste_certificate",
+     "description": "Must have: Caste certificate",
+     "condition_text": "Caste certificate",
+     "category": "documents",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "has_caste_certificate",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Caste certificate",
+     "units": [
+      "S7"
+     ],
+     "section": "documents_required",
+     "nature": "objective",
+     "source": "document",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": true,
+     "askable": true
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     {
+      "op": "all",
+      "items": [
+       "R1",
+       "R2",
+       {
+        "op": "any",
+        "items": [
+         "R3",
+         "R4",
+         "R5"
+        ]
+       },
+       {
+        "op": "any",
+        "items": [
+         "R6",
+         "R7",
+         "R8"
+        ]
+       },
+       "R9"
+      ]
+     },
+     "DOC_has_caste_certificate"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Caste certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Diploma or Skill certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Experience letter",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Placement grant for unemployed or low-income residents of Karnataka belonging to SC, ST, or OBC categories who hold a Diploma or recognised skill certificate and have at least one year of relevant work experience.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [
+    {
+     "id": "x_has_recognised_skill_certificate",
+     "label": "Holds a recognised skill certificate",
+     "data_type": "bool",
+     "question": "Do you hold a recognised skill certificate?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    },
+    {
+     "id": "x_has_at_least_one_year_relevant_work_experience",
+     "label": "Has at least one year of relevant work experience",
+     "data_type": "bool",
+     "question": "Do you have at least one year of relevant work experience?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    }
+   ],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 10,
+   "questions_generated": [
+    {
+     "id": "q_state",
+     "attribute": "state",
+     "kind": "ask",
+     "text": "Which state or union territory do you live in?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "andhra_pradesh",
+       "label": "Andhra Pradesh"
+      },
+      {
+       "value": "arunachal_pradesh",
+       "label": "Arunachal Pradesh"
+      },
+      {
+       "value": "assam",
+       "label": "Assam"
+      },
+      {
+       "value": "bihar",
+       "label": "Bihar"
+      },
+      {
+       "value": "chhattisgarh",
+       "label": "Chhattisgarh"
+      },
+      {
+       "value": "goa",
+       "label": "Goa"
+      },
+      {
+       "value": "gujarat",
+       "label": "Gujarat"
+      },
+      {
+       "value": "haryana",
+       "label": "Haryana"
+      },
+      {
+       "value": "himachal_pradesh",
+       "label": "Himachal Pradesh"
+      },
+      {
+       "value": "jharkhand",
+       "label": "Jharkhand"
+      },
+      {
+       "value": "karnataka",
+       "label": "Karnataka"
+      },
+      {
+       "value": "kerala",
+       "label": "Kerala"
+      },
+      {
+       "value": "madhya_pradesh",
+       "label": "Madhya Pradesh"
+      },
+      {
+       "value": "maharashtra",
+       "label": "Maharashtra"
+      },
+      {
+       "value": "manipur",
+       "label": "Manipur"
+      },
+      {
+       "value": "meghalaya",
+       "label": "Meghalaya"
+      },
+      {
+       "value": "mizoram",
+       "label": "Mizoram"
+      },
+      {
+       "value": "nagaland",
+       "label": "Nagaland"
+      },
+      {
+       "value": "odisha",
+       "label": "Odisha"
+      },
+      {
+       "value": "punjab",
+       "label": "Punjab"
+      },
+      {
+       "value": "rajasthan",
+       "label": "Rajasthan"
+      },
+      {
+       "value": "sikkim",
+       "label": "Sikkim"
+      },
+      {
+       "value": "tamil_nadu",
+       "label": "Tamil Nadu"
+      },
+      {
+       "value": "telangana",
+       "label": "Telangana"
+      },
+      {
+       "value": "tripura",
+       "label": "Tripura"
+      },
+      {
+       "value": "uttar_pradesh",
+       "label": "Uttar Pradesh"
+      },
+      {
+       "value": "uttarakhand",
+       "label": "Uttarakhand"
+      },
+      {
+       "value": "west_bengal",
+       "label": "West Bengal"
+      },
+      {
+       "value": "andaman_nicobar",
+       "label": "Andaman & Nicobar Islands"
+      },
+      {
+       "value": "chandigarh",
+       "label": "Chandigarh"
+      },
+      {
+       "value": "dnh_dd",
+       "label": "Dadra & Nagar Haveli and Daman & Diu"
+      },
+      {
+       "value": "delhi",
+       "label": "Delhi"
+      },
+      {
+       "value": "jammu_kashmir",
+       "label": "Jammu & Kashmir"
+      },
+      {
+       "value": "ladakh",
+       "label": "Ladakh"
+      },
+      {
+       "value": "lakshadweep",
+       "label": "Lakshadweep"
+      },
+      {
+       "value": "puducherry",
+       "label": "Puducherry"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a resident of Karnataka"
+     ]
+    },
+    {
+     "id": "q_social_category",
+     "attribute": "social_category",
+     "kind": "ask",
+     "text": "Which social category do you belong to?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "general",
+       "label": "General"
+      },
+      {
+       "value": "obc",
+       "label": "OBC"
+      },
+      {
+       "value": "obc_ii",
+       "label": "OBC-II"
+      },
+      {
+       "value": "sc",
+       "label": "SC"
+      },
+      {
+       "value": "st",
+       "label": "ST"
+      },
+      {
+       "value": "nt",
+       "label": "NT (Nomadic Tribe)"
+      },
+      {
+       "value": "vjnt",
+       "label": "VJNT"
+      },
+      {
+       "value": "dnc",
+       "label": "DNC"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must belong to SC, ST, or OBC category"
+     ]
+    },
+    {
+     "id": "q_x_cond_c544ff137b2e",
+     "attribute": "x_cond_c544ff137b2e",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must be either unemployed OR earning less than Rs. 1,50,000 annually\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually"
+     ]
+    },
+    {
+     "id": "q_employment_status",
+     "attribute": "employment_status",
+     "kind": "ask",
+     "text": "What is your current employment status?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "full_time",
+       "label": "Full-Time Employed"
+      },
+      {
+       "value": "part_time",
+       "label": "Part-Time Employed"
+      },
+      {
+       "value": "self_employed",
+       "label": "Self-Employed"
+      },
+      {
+       "value": "unemployed",
+       "label": "Unemployed"
+      },
+      {
+       "value": "student",
+       "label": "Student"
+      },
+      {
+       "value": "retired",
+       "label": "Retired"
+      },
+      {
+       "value": "homemaker",
+       "label": "Homemaker"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be unemployed"
+     ]
+    },
+    {
+     "id": "q_annual_income",
+     "attribute": "annual_income",
+     "kind": "ask",
+     "text": "What is your own annual income (in rupees)?",
+     "input": "number",
+     "help": "",
+     "note": "",
+     "unit": "\u20b9 per year",
+     "min": 0,
+     "max": 10000000000.0,
+     "show_if": null,
+     "options": null,
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant annual income must be less than Rs. 1,50,000"
+     ]
+    },
+    {
+     "id": "q_x_cond_aed75fc88da2",
+     "attribute": "x_cond_aed75fc88da2",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must possess a Diploma OR a recognised skill certificate\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must possess a Diploma OR a recognised skill certificate"
+     ]
+    },
+    {
+     "id": "q_education_level",
+     "attribute": "education_level",
+     "kind": "ask",
+     "text": "What is your highest education level (or the level you are currently studying at)?",
+     "input": "choice",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": "none",
+       "label": "No Formal Education"
+      },
+      {
+       "value": "primary",
+       "label": "Primary (1st-5th)"
+      },
+      {
+       "value": "upper_primary",
+       "label": "Upper Primary (6th-8th)"
+      },
+      {
+       "value": "secondary",
+       "label": "Secondary (10th Pass)"
+      },
+      {
+       "value": "higher_secondary",
+       "label": "Higher Secondary (12th Pass)"
+      },
+      {
+       "value": "diploma",
+       "label": "Diploma / ITI"
+      },
+      {
+       "value": "graduate",
+       "label": "Graduation (UG)"
+      },
+      {
+       "value": "postgraduate",
+       "label": "Post Graduation (PG)"
+      },
+      {
+       "value": "doctorate",
+       "label": "PhD / Doctorate"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must possess a Diploma"
+     ]
+    },
+    {
+     "id": "q_x_has_recognised_skill_certificate",
+     "attribute": "x_has_recognised_skill_certificate",
+     "kind": "ask",
+     "text": "Do you hold a recognised skill certificate?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must possess a recognised skill certificate"
+     ]
+    },
+    {
+     "id": "q_x_has_at_least_one_year_relevant_work_experience",
+     "attribute": "x_has_at_least_one_year_relevant_work_experience",
+     "kind": "ask",
+     "text": "Do you have at least one year of relevant work experience?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must have at least one year of relevant work experience"
+     ]
+    },
+    {
+     "id": "q_has_caste_certificate",
+     "attribute": "has_caste_certificate",
+     "kind": "ask",
+     "text": "Do you have a valid caste certificate?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Yuva Tech & Skill Placement Incentive"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Must have: Caste certificate"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5299 @@
+{
+ "metrics": {
+  "conditions": 169,
+  "label_counts": {
+   "correct": 149,
+   "fallback_ok": 19,
+   "missed": 1
+  },
+  "mandatory_recall": {
+   "numerator": 168,
+   "denominator": 168,
+   "rate": 1.0
+  },
+  "semantic_correctness_of_extracted": {
+   "numerator": 168,
+   "denominator": 168,
+   "rate": 1.0
+  },
+  "per_scheme_complete_coverage": {
+   "numerator": 30,
+   "denominator": 30,
+   "rate": 1.0
+  },
+  "logic_correctness": {
+   "numerator": 30,
+   "denominator": 30,
+   "rate": 1.0
+  },
+  "logic_structural_correctness": {
+   "numerator": 30,
+   "denominator": 30,
+   "rate": 1.0
+  },
+  "negative_conditions": {
+   "numerator": 27,
+   "denominator": 27,
+   "rate": 1.0
+  },
+  "custom_attributes": {
+   "numerator": 68,
+   "denominator": 68,
+   "rate": 1.0
+  },
+  "subjective_handling": {
+   "numerator": 11,
+   "denominator": 11,
+   "rate": 1.0
+  },
+  "question_coverage_or_unresolved": {
+   "numerator": 168,
+   "denominator": 168,
+   "rate": 1.0
+  },
+  "evidence_traceability": {
+   "numerator": 201,
+   "denominator": 201,
+   "rate": 1.0
+  },
+  "requirement_precision": {
+   "numerator": 165,
+   "denominator": 201,
+   "rate": 0.8209
+  },
+  "incomplete_marked_complete": [],
+  "total_extracted_requirements": 201
+ },
+ "conditions": {
+  "ST01-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "is_domicile_of_state",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "permanent resident (domicile) of Karnataka"
+  },
+  "ST01-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      35.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 18 and 35 years of age"
+  },
+  "ST01-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 300000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 3,00,000"
+  },
+  "ST01-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "employment_status",
+     "operator": "eq",
+     "value": "unemployed",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must currently be unemployed"
+  },
+  "ST02-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a woman"
+  },
+  "ST02-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "belong to SC, ST, or OBC category"
+  },
+  "ST02-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 250000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must be below Rs. 2,50,000"
+  },
+  "ST02-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 21.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least 21 years old"
+  },
+  "ST03-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "citizen of India"
+  },
+  "ST03-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 60.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "60 years of age or above"
+  },
+  "ST03-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_rural",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "reside in a rural area"
+  },
+  "ST03-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "ration_card_type",
+     "operator": "eq",
+     "value": "bpl",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "DOC_has_ration_card",
+     "attribute": "has_ration_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 0.75
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "hold a BPL ration card"
+  },
+  "ST04-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_currently_enrolled_in_postgraduate_course",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "currently enrolled in a Postgraduate course"
+  },
+  "ST04-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "maharashtra",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "resident of Maharashtra"
+  },
+  "ST04-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 800000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 8,00,000"
+  },
+  "ST04-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "never_married",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be unmarried"
+  },
+  "ST05-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "resident of Karnataka"
+  },
+  "ST05-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 300000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must be below Rs. 3,00,000"
+  },
+  "ST05-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_has_at_least_two_years_of_prior_agricultural_experience",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least two years of prior agricultural experience"
+  },
+  "ST05-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_has_valid_agricultural_training_certificate",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid agricultural training certificate"
+  },
+  "ST05-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "x_has_hands_on_experience_operating_agricultural_machinery",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "hands-on experience operating agricultural machinery"
+  },
+  "ST06-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_has_completed_certified_skill_development_programme",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST06",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a certified skill development programme"
+  },
+  "ST06-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_has_completed_recognised_apprenticeship_at_least_6_months",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST06",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a recognised apprenticeship of at least 6 months"
+  },
+  "ST06-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      40.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST06",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 18 and 40 years of age"
+  },
+  "ST07-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_is_member_of_recognised_cooperative_society",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST07",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "registered as a member with a recognised cooperative society"
+  },
+  "ST07-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_owns_at_least_3_milch_cattle",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST07",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "own at least 3 milch cattle"
+  },
+  "ST07-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_has_supplied_milk_to_cooperative_for_at_least_12_consecutive_months",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST07",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "supplied milk to the cooperative for at least 12 consecutive months"
+  },
+  "ST08-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_participated_in_government_sponsored_entrepreneurship_programme",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST08",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "participated in a government-sponsored entrepreneurship programme"
+  },
+  "ST08-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_has_valid_professional_licence_or_trade_registration",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST08",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "possess a valid professional licence or trade registration"
+  },
+  "ST08-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_enterprise_registered_within_last_24_months",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST08",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "enterprise must be registered within the last 24 months"
+  },
+  "ST09-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_has_valid_marine_fishing_licence_issued_by_fisheries_department",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST09",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "hold a valid marine fishing licence"
+  },
+  "ST09-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_active_sea_fishing_experience_years",
+     "operator": "gte",
+     "value": 3.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST09",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 3 years of active sea-fishing experience"
+  },
+  "ST09-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_boat_length_metres",
+     "operator": "lte",
+     "value": 12.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST09",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "boat length must not exceed 12 metres"
+  },
+  "ST10-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_has_functional_borewell_or_open_well_on_farm",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST10",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "functional borewell or open well on their farm"
+  },
+  "ST10-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_has_grid_connected_agricultural_electricity_connection",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST10",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not already have a grid-connected agricultural electricity connection"
+  },
+  "ST10-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_uses_micro_irrigation_drip_or_sprinkler_on_irrigated_plot",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST10",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must use micro-irrigation (drip or sprinkler)"
+  },
+  "ST11-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_has_income_certificate_issued_within_last_6_months",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid income certificate issued within the last six months"
+  },
+  "ST11-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 200000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 2,00,000"
+  },
+  "ST11-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_has_caste_certificate_issued_by_competent_authority",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "caste certificate issued by a competent authority"
+  },
+  "ST11-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st"
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "belong to SC or ST category"
+  },
+  "ST12-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "disability_percentage",
+     "operator": "gte",
+     "value": 40.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST12",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "disability percentage of 40% or more"
+  },
+  "ST12-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_has_valid_udid_or_disability_certificate_from_medical_board",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "DOC_has_disability_certificate",
+     "attribute": "has_disability_certificate",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 0.75
+    }
+   ],
+   "scheme": "ST12",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid UDID or disability certificate"
+  },
+  "ST12-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST12",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "bank account linked to Aadhaar"
+  },
+  "ST13-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST13",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a farmer"
+  },
+  "ST13-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_has_valid_land_ownership_document",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "DOC_has_land_records",
+     "attribute": "has_land_records",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 0.75
+    }
+   ],
+   "scheme": "ST13",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid land ownership document"
+  },
+  "ST13-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "has_aadhaar",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST13",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "possess an Aadhaar card"
+  },
+  "ST14-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "has_pan_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST14",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid PAN card"
+  },
+  "ST14-C02": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST14",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid GST registration certificate OR Udyam registration"
+  },
+  "ST14-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_has_active_current_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST14",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "active current bank account"
+  },
+  "ST15-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "resident of Karnataka"
+  },
+  "ST15-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "belong to SC, ST, or OBC category"
+  },
+  "ST15-C03": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "either unemployed"
+  },
+  "ST15-C04": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "earning less than Rs. 1,50,000 annually"
+  },
+  "ST15-C05": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "possess a Diploma"
+  },
+  "ST15-C06": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "recognised skill certificate"
+  },
+  "ST15-C07": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "x_has_at_least_one_year_of_relevant_work_experience",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least one year of relevant work experience"
+  },
+  "ST16-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_applicant_or_spouse_registered_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 0.0
+    },
+    {
+     "req": "R3",
+     "attribute": "x_spouse_aadhaar_linked_to_farm_record",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "unrelated: attribute is about aadhaar, link, record, spouse",
+     "overlap": 0.0
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "applicant"
+  },
+  "ST16-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_applicant_or_spouse_registered_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "x_spouse_aadhaar_linked_to_farm_record",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "applicant's spouse must be a registered farmer"
+  },
+  "ST16-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 5.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Total family agricultural landholding must not exceed 5 acres"
+  },
+  "ST16-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_spouse_aadhaar_linked_to_farm_record",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "If the applicant is married, the spouse's Aadhaar must also be linked"
+  },
+  "ST17-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_is_full_time_college_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "full-time college student"
+  },
+  "ST17-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 250000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 600000.0,
+     "negate": false,
+     "label": "dropped_na",
+     "detail": "evaluates as not applicable",
+     "overlap": 0.62
+    }
+   ],
+   "scheme": "ST17",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "For General category applicants, annual family income must not exceed Rs. 2,50,000"
+  },
+  "ST17-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 600000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "SC/ST/OBC applicants qualify up to an annual family income of Rs. 6,00,000"
+  },
+  "ST17-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "exam_percentage",
+     "operator": "gte",
+     "value": 60.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 60% marks in the previous qualifying examination"
+  },
+  "ST18-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_is_widow_or_divorced_separated_single_woman",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST18",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "widow OR a divorced/separated single woman"
+  },
+  "ST18-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_has_dependent_child_below_18_years",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST18",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least one dependent child aged below 18"
+  },
+  "ST18-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_income_tax_payer",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST18",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must NOT be an income tax payer"
+  },
+  "ST19-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_owns_residential_house",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "own a residential house"
+  },
+  "ST19-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_has_active_domestic_electricity_connection",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "active domestic electricity connection"
+  },
+  "ST19-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_has_received_same_solar_subsidy_previously",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not have received the same solar subsidy previously"
+  },
+  "ST19-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "x_is_central_or_state_government_employee",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must not be employed in any central or state government organisation"
+  },
+  "ST19-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "x_has_received_pm_surya_ghar_yojana_assistance",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "already received assistance under PM Surya Ghar Yojana are excluded"
+  },
+  "ST20-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 4.9421,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "x_receiving_other_state_agricultural_interest_subsidy",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a farmer"
+  },
+  "ST20-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 4.9421,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not own agricultural land exceeding 2 hectares"
+  },
+  "ST20-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "loan_default_history",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must not have any history of bank loan default"
+  },
+  "ST20-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_receiving_other_state_agricultural_interest_subsidy",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not be receiving any other state agricultural interest subsidy"
+  },
+  "ST21-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      40.0
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "x_is_unorganised_sector_worker",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "unorganised sector worker"
+  },
+  "ST21-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      40.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "x_is_unorganised_sector_worker",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "unrelated: attribute is about sector, unorganis, worker",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged 18 to 40"
+  },
+  "ST21-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "annual_income",
+     "operator": "lte",
+     "value": 180000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Monthly income must be Rs. 15,000 or less"
+  },
+  "ST21-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_covered_under_epfo_esic_or_nps",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must NOT be covered under EPFO, ESIC, or NPS"
+  },
+  "ST21-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "family_member_income_tax_payer",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "No family member should be an income tax payer"
+  },
+  "ST22-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18.0,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "adult woman"
+  },
+  "ST22-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged 18 years or above"
+  },
+  "ST22-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "x_household_has_lpg_connection_from_any_omc",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "Household must NOT already have an LPG connection"
+  },
+  "ST22-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_applicant_owns_four_wheeler_motorised_vehicle",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not own a four-wheeler motorised vehicle"
+  },
+  "ST23-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "education_level",
+     "operator": "gte",
+     "value": "graduate",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      21.0,
+      32.0
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a graduate"
+  },
+  "ST23-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "education_level",
+     "operator": "gte",
+     "value": "graduate",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      21.0,
+      32.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged 21 to 32"
+  },
+  "ST23-C03": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "demonstrate a genuine commitment to rural development"
+  },
+  "ST23-C04": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "sufficient practical knowledge of agricultural activities"
+  },
+  "ST23-C05": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "actively involved in community development"
+  },
+  "ST24-C01": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST24",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "demonstrate financial capacity to contribute their 25% promoter share"
+  },
+  "ST24-C02": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST24",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "satisfactory project proposal approved by the district committee"
+  },
+  "ST24-C03": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST24",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "fulfil such additional conditions as may be prescribed by the competent authority"
+  },
+  "ST25-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 55.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST25",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least 55 years old"
+  },
+  "ST25-C02": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST25",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "significant and recognised contribution to traditional folk arts"
+  },
+  "ST25-C03": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST25",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "indigent circumstances requiring financial support"
+  },
+  "ST26-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_has_at_least_two_years_of_prior_agricultural_experience",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "minimum of 2 years of farming experience"
+  },
+  "ST26-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 300000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must be strictly below Rs. 3,00,000"
+  },
+  "ST26-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 4.9421,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "agricultural landholding must not exceed 2 hectares"
+  },
+  "ST26-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_training_attendance_at_least_75_percent",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 75% attendance in the training programme"
+  },
+  "ST27-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "x_skill_certificate_valid_for_at_least_90_days_from_application",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST27",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "skill certificate must remain valid for at least 90 days"
+  },
+  "ST27-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "x_training_completed_within_previous_3_years",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST27",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed the training within the previous 3 years"
+  },
+  "ST27-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      45.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST27",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged between 18 and 45 years inclusive"
+  },
+  "ST28-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_rural",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "citizens of India"
+  },
+  "ST28-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_rural",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "residing in rural areas"
+  },
+  "ST28-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "karnataka",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_rural",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Karnataka"
+  },
+  "ST28-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "x_has_aadhaar_linked_savings_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "DOC_aadhaar_bank_linked",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 0.6
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "savings bank account linked with Aadhaar"
+  },
+  "ST28-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      21.0,
+      45.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      21.0,
+      50.0
+     ],
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 0.8
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 21 and 45 years of age"
+  },
+  "ST28-C06": {
+   "label": "correct",
+   "detail": "",
+   "best": "R7",
+   "candidates": [
+    {
+     "req": "R7",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 400000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 4,00,000"
+  },
+  "ST28-C07": {
+   "label": "correct",
+   "detail": "",
+   "best": "R8",
+   "candidates": [
+    {
+     "req": "R8",
+     "attribute": "education_level",
+     "operator": "gte",
+     "value": "secondary",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least Class 10 (secondary) education"
+  },
+  "ST28-C08": {
+   "label": "correct",
+   "detail": "",
+   "best": "R9",
+   "candidates": [
+    {
+     "req": "R9",
+     "attribute": "x_has_at_least_two_years_of_prior_agricultural_experience",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 2 years of prior agricultural experience"
+  },
+  "ST28-C09": {
+   "label": "correct",
+   "detail": "",
+   "best": "R10",
+   "candidates": [
+    {
+     "req": "R10",
+     "attribute": "x_has_valid_agricultural_training_certificate_from_recognised_kvk",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid agricultural training certificate"
+  },
+  "ST28-C10": {
+   "label": "correct",
+   "detail": "",
+   "best": "R11",
+   "candidates": [
+    {
+     "req": "R11",
+     "attribute": "x_is_registered_member_of_fpo_or_cooperative_society",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "registered member of a Farmer Producer Organisation (FPO) or cooperative society"
+  },
+  "ST28-C11": {
+   "label": "correct",
+   "detail": "",
+   "best": "R13",
+   "candidates": [
+    {
+     "req": "R13",
+     "attribute": "x_has_valid_soil_health_card_for_their_plot",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid soil health card"
+  },
+  "ST28-C12": {
+   "label": "correct",
+   "detail": "",
+   "best": "R14",
+   "candidates": [
+    {
+     "req": "R14",
+     "attribute": "x_owns_or_leases_agricultural_land_between_0_5_and_5_acres",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "own or lease agricultural land between 0.5 and 5 acres"
+  },
+  "ST28-C13": {
+   "label": "correct",
+   "detail": "",
+   "best": "R15",
+   "candidates": [
+    {
+     "req": "R15",
+     "attribute": "x_has_completed_a_certified_business_management_workshop",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a certified business management workshop"
+  },
+  "ST28-C14": {
+   "label": "correct",
+   "detail": "",
+   "best": "R16",
+   "candidates": [
+    {
+     "req": "R16",
+     "attribute": "x_attendance_during_pre_sanction_orientation_at_least_80_percent",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 80% attendance during the pre-sanction orientation"
+  },
+  "ST28-C15": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R17",
+   "candidates": [
+    {
+     "req": "R17",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "commit to adopting organic or zero-budget natural farming practices"
+  },
+  "ST28-C16": {
+   "label": "correct",
+   "detail": "",
+   "best": "R18",
+   "candidates": [
+    {
+     "req": "R18",
+     "attribute": "x_has_access_to_an_assured_irrigation_source_borewell_canal_or_farm_pond",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "assured irrigation source"
+  },
+  "ST28-C17": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": false,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Preference is given to women applicants"
+  },
+  "ST28-C18": {
+   "label": "correct",
+   "detail": "",
+   "best": "R12",
+   "candidates": [
+    {
+     "req": "R12",
+     "attribute": "x_fpo_membership_active_for_at_least_6_months_prior_to_application",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "FPO membership must be active for at least 6 months"
+  },
+  "ST28-C19": {
+   "label": "correct",
+   "detail": "",
+   "best": "R19",
+   "candidates": [
+    {
+     "req": "R19",
+     "attribute": "x_convicted_of_financial_fraud",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "not have been convicted of any financial fraud"
+  },
+  "ST28-C20": {
+   "label": "correct",
+   "detail": "",
+   "best": "R20",
+   "candidates": [
+    {
+     "req": "R20",
+     "attribute": "is_government_employee",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Government employees (central, state, or PSU) are strictly excluded"
+  },
+  "ST28-C21": {
+   "label": "correct",
+   "detail": "",
+   "best": "R21",
+   "candidates": [
+    {
+     "req": "R21",
+     "attribute": "is_income_tax_payer",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Income tax payers are not eligible"
+  },
+  "ST28-C22": {
+   "label": "correct",
+   "detail": "",
+   "best": "R22",
+   "candidates": [
+    {
+     "req": "R22",
+     "attribute": "x_has_previously_defaulted_on_any_agricultural_bank_loan",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "previously defaulted on any agricultural bank loan are excluded"
+  },
+  "ST28-C23": {
+   "label": "correct",
+   "detail": "",
+   "best": "R23",
+   "candidates": [
+    {
+     "req": "R23",
+     "attribute": "x_availed_capital_subsidy_under_rkvy_in_the_last_5_years",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "already availed capital subsidy under RKVY in the last 5 years are excluded"
+  },
+  "ST28-C24": {
+   "label": "correct",
+   "detail": "",
+   "best": "DOC_has_pan_card",
+   "candidates": [
+    {
+     "req": "R13",
+     "attribute": "x_has_valid_soil_health_card_for_their_plot",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "unrelated: attribute is about health, plot, soil",
+     "overlap": 0.67
+    },
+    {
+     "req": "DOC_has_pan_card",
+     "attribute": "has_pan_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Valid PAN card"
+  },
+  "ST29-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "P1_R1",
+   "candidates": [
+    {
+     "req": "P1_R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "P1_R2",
+     "attribute": "state",
+     "operator": "in",
+     "value": [
+      "tamil_nadu",
+      "karnataka",
+      "maharashtra"
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "P1_R3",
+     "attribute": "is_domicile_of_state",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Indian citizens"
+  },
+  "ST29-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "P1_R2",
+   "candidates": [
+    {
+     "req": "P1_R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "P1_R2",
+     "attribute": "state",
+     "operator": "in",
+     "value": [
+      "tamil_nadu",
+      "karnataka",
+      "maharashtra"
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "P1_R3",
+     "attribute": "is_domicile_of_state",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Tamil Nadu, Karnataka, or Maharashtra"
+  },
+  "ST29-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R1",
+   "candidates": [
+    {
+     "req": "P2_R1",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      30.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged between 18 and 30 years"
+  },
+  "ST29-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R2",
+   "candidates": [
+    {
+     "req": "P2_R2",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 600000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 6,00,000"
+  },
+  "ST29-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R3",
+   "candidates": [
+    {
+     "req": "P2_R3",
+     "attribute": "x_has_iti_diploma_or_engineering_degree",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "hold an ITI, Diploma, or Engineering degree"
+  },
+  "ST29-C06": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R4",
+   "candidates": [
+    {
+     "req": "P2_R4",
+     "attribute": "exam_percentage",
+     "operator": "gte",
+     "value": 60.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 60% aggregate marks"
+  },
+  "ST29-C07": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R5",
+   "candidates": [
+    {
+     "req": "P2_R5",
+     "attribute": "x_currently_enrolled_in_full_time_regular_degree_course",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must NOT currently be enrolled in a full-time regular degree course"
+  },
+  "ST29-C08": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R6",
+   "candidates": [
+    {
+     "req": "P2_R6",
+     "attribute": "x_has_completed_foundational_safety_orientation_module",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a foundational safety orientation module"
+  },
+  "ST29-C09": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "P2_R7",
+   "candidates": [
+    {
+     "req": "P2_R7",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "willing to relocate to an approved industrial cluster"
+  },
+  "ST29-C10": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R8",
+   "candidates": [
+    {
+     "req": "P2_R8",
+     "attribute": "has_aadhaar",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "P2_R9",
+     "attribute": "has_pan_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid Aadhaar card"
+  },
+  "ST29-C11": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R9",
+   "candidates": [
+    {
+     "req": "P2_R8",
+     "attribute": "has_aadhaar",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    },
+    {
+     "req": "P2_R9",
+     "attribute": "has_pan_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid PAN card"
+  },
+  "ST29-C12": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R10",
+   "candidates": [
+    {
+     "req": "P2_R10",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "bank account linked with Aadhaar"
+  },
+  "ST29-C13": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R11",
+   "candidates": [
+    {
+     "req": "P2_R11",
+     "attribute": "x_registered_on_national_apprenticeship_portal",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "registered on the National Apprenticeship Portal"
+  },
+  "ST29-C14": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R12",
+   "candidates": [
+    {
+     "req": "P2_R12",
+     "attribute": "x_has_undergone_apprenticeship_under_apprentices_act_earlier",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not have undergone an apprenticeship under the Apprentices Act earlier"
+  },
+  "ST29-C15": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R13",
+   "candidates": [
+    {
+     "req": "P2_R13",
+     "attribute": "x_prior_formal_full_time_work_experience_months",
+     "operator": "lte",
+     "value": 12.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not have prior formal full-time work experience exceeding 12 months"
+  },
+  "ST29-C16": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "P2_R14",
+   "candidates": [
+    {
+     "req": "P2_R14",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "pass the medical fitness test"
+  },
+  "ST29-C17": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R15",
+   "candidates": [
+    {
+     "req": "P2_R15",
+     "attribute": "x_monthly_shop_floor_attendance_percentage",
+     "operator": "gte",
+     "value": 85.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "maintain 85% monthly attendance"
+  },
+  "ST29-C18": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R16",
+   "candidates": [
+    {
+     "req": "P2_R16",
+     "attribute": "x_has_valid_police_verification_certificate",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid police verification certificate"
+  },
+  "ST29-C19": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R19",
+   "candidates": [
+    {
+     "req": "P2_R19",
+     "attribute": "x_is_family_member_of_director_in_host_establishment",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "not be a family member of a director in the host establishment"
+  },
+  "ST29-C20": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R20",
+   "candidates": [
+    {
+     "req": "P2_R16",
+     "attribute": "x_has_valid_police_verification_certificate",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "unrelated: attribute is about police, verification",
+     "overlap": 0.67
+    },
+    {
+     "req": "P2_R20",
+     "attribute": "has_domicile_certificate",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid domicile certificate"
+  },
+  "ST29-C21": {
+   "label": "correct",
+   "detail": "",
+   "best": "P2_R21",
+   "candidates": [
+    {
+     "req": "P2_R21",
+     "attribute": "x_is_employee_of_central_or_state_government_department",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Employees of central or state government departments are excluded"
+  },
+  "ST30-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a woman"
+  },
+  "ST30-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "st",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Scheduled Tribe (ST) category"
+  },
+  "ST30-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      50.0
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 18 and 50 years of age"
+  },
+  "ST30-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 300000.0,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 3,00,000"
+  },
+  "ST30-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "x_is_active_member_of_registered_shg_for_at_least_1_year",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "active member of a registered Self-Help Group (SHG) for at least 1 year"
+  },
+  "ST30-C06": {
+   "label": "correct",
+   "detail": "",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "x_has_completed_recognised_craft_or_enterprise_training_course",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a recognised craft or enterprise training course"
+  },
+  "ST30-C07": {
+   "label": "correct",
+   "detail": "",
+   "best": "R7",
+   "candidates": [
+    {
+     "req": "R7",
+     "attribute": "x_has_valid_artisan_identity_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid Artisan Identity Card"
+  },
+  "ST30-C08": {
+   "label": "correct",
+   "detail": "",
+   "best": "R8",
+   "candidates": [
+    {
+     "req": "R8",
+     "attribute": "has_caste_certificate",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R9",
+     "attribute": "x_has_income_certificate_issued_within_last_6_months",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "unrelated: attribute is about income, issu, last, within",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid Caste Certificate"
+  },
+  "ST30-C09": {
+   "label": "correct",
+   "detail": "",
+   "best": "R9",
+   "candidates": [
+    {
+     "req": "R9",
+     "attribute": "x_has_income_certificate_issued_within_last_6_months",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid Income Certificate issued within the last 6 months"
+  },
+  "ST30-C10": {
+   "label": "correct",
+   "detail": "",
+   "best": "R10",
+   "candidates": [
+    {
+     "req": "R10",
+     "attribute": "x_has_aadhaar_linked_savings_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Aadhaar-linked savings bank account"
+  },
+  "ST30-C11": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R20",
+   "candidates": [
+    {
+     "req": "R20",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "viable business plan approved by the Block Development Officer"
+  },
+  "ST30-C12": {
+   "label": "correct",
+   "detail": "",
+   "best": "R11",
+   "candidates": [
+    {
+     "req": "R11",
+     "attribute": "x_enterprise_operates_in_rural_or_semi_urban_area",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "rural or semi-urban area"
+  },
+  "ST30-C13": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R12",
+   "candidates": [
+    {
+     "req": "R12",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "commit to employing at least 2 local women artisans"
+  },
+  "ST30-C14": {
+   "label": "correct",
+   "detail": "",
+   "best": "R13",
+   "candidates": [
+    {
+     "req": "R13",
+     "attribute": "is_income_tax_payer",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "not be an income tax payer"
+  },
+  "ST30-C15": {
+   "label": "correct",
+   "detail": "",
+   "best": "R14",
+   "candidates": [
+    {
+     "req": "R14",
+     "attribute": "x_has_defaulted_on_any_shg_or_bank_micro_loan",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "not have defaulted on any SHG or bank micro-loan"
+  },
+  "ST30-C16": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R15",
+   "candidates": [
+    {
+     "req": "R15",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "attend the 7-day financial literacy bootcamp"
+  },
+  "ST30-C17": {
+   "label": "correct",
+   "detail": "",
+   "best": "R16",
+   "candidates": [
+    {
+     "req": "R16",
+     "attribute": "x_has_valid_udyam_registration",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid Udyam Registration"
+  },
+  "ST30-C18": {
+   "label": "correct",
+   "detail": "",
+   "best": "R17",
+   "candidates": [
+    {
+     "req": "R17",
+     "attribute": "x_is_employed_in_government_or_psu_job",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "not be employed in any government or PSU job"
+  },
+  "ST30-C19": {
+   "label": "correct",
+   "detail": "",
+   "best": "R18",
+   "candidates": [
+    {
+     "req": "R18",
+     "attribute": "x_has_received_central_craft_toolkit_grant_in_last_3_years",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "not have received a central craft toolkit grant in the last 3 years"
+  },
+  "ST30-C20": {
+   "label": "correct",
+   "detail": "",
+   "best": "DOC_has_pan_card",
+   "candidates": [
+    {
+     "req": "U1",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    },
+    {
+     "req": "DOC_has_pan_card",
+     "attribute": "has_pan_card",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "panchayat recommendation"
+  },
+  "ST30-C21": {
+   "label": "correct",
+   "detail": "",
+   "best": "R19",
+   "candidates": [
+    {
+     "req": "R19",
+     "attribute": "x_is_existing_beneficiary_of_stand_up_india_loan_greater_than_rs_10_lakh",
+     "operator": "is_true",
+     "value": null,
+     "negate": true,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "beneficiaries of Stand-Up India loan > Rs. 10 lakh are excluded"
+  }
+ },
+ "schemes": {
+  "ST01": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 8,
+   "questions": 8,
+   "q_reasons": [
+    "Annual family income at most Rs 300000",
+    "Applicant age between 18 and 35 years",
+    "Applicant must be a permanent resident (domicile) of Karnataka",
+    "Applicant must currently be unemployed",
+    "Must have: Aadhaar Card",
+    "Must have: Domicile Certificate",
+    "Must have: Income Certificate"
+   ]
+  },
+  "ST02": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 7,
+   "questions": 7,
+   "q_reasons": [
+    "Annual family income must be below Rs. 250,000",
+    "Applicant must be a woman",
+    "Applicant must be at least 21 years old",
+    "Applicant must belong to SC, ST, or OBC category",
+    "Must have: Bank Passbook",
+    "Must have: Caste Certificate",
+    "Must have: Income Certificate"
+   ]
+  },
+  "ST03": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 5,
+   "questions": 5,
+   "q_reasons": [
+    "Applicant must be an Indian citizen",
+    "Applicant must be at least 60 years old",
+    "Applicant must hold a BPL ration card",
+    "Applicant must live in a rural area",
+    "Must have: BPL Ration Card"
+   ]
+  },
+  "ST04": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 5,
+   "questions": 5,
+   "q_reasons": [
+    "Annual family income must be at most Rs 8,00,000",
+    "Applicant must be a resident of Maharashtra",
+    "Applicant must be currently enrolled in a postgraduate course",
+    "Applicant must be unmarried",
+    "Must have: Income certificate"
+   ]
+  },
+  "ST05": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 6,
+   "q_reasons": [
+    "Annual family income must be below Rs 300000",
+    "Applicant must be a resident of Karnataka",
+    "Applicant must have at least two years of prior agricultural experience",
+    "Applicant must have hands-on experience operating agricultural machinery",
+    "Applicant must hold a valid agricultural training certificate",
+    "Must have: Experience declaration"
+   ]
+  },
+  "ST06": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant age must be between 18 and 40 years",
+    "Applicant must have completed a certified skill development programme",
+    "Applicant must have completed a recognised apprenticeship of at least 6 months"
+   ]
+  },
+  "ST07": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant must be a member of a recognised cooperative society",
+    "Applicant must have supplied milk to the cooperative for at least 12 consecutive months",
+    "Applicant must own at least 3 milch cattle"
+   ]
+  },
+  "ST08": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 4,
+   "questions": 4,
+   "q_reasons": [
+    "Applicant must have participated in a government-sponsored entrepreneurship programme",
+    "Applicant must possess a valid professional licence or trade registration",
+    "Enterprise must be registered within the last 24 months",
+    "Must have: Udyam registration"
+   ]
+  },
+  "ST09": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 4,
+   "questions": 4,
+   "q_reasons": [
+    "Boat length must be at most 12 metres",
+    "Must have at least 3 years of active sea-fishing experience",
+    "Must have: Boat registration",
+    "Must hold a valid marine fishing licence issued by the Fisheries Department"
+   ]
+  },
+  "ST10": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant must have a functional borewell or open well on their farm",
+    "Applicant must not have a grid-connected agricultural electricity connection",
+    "Applicant must use micro-irrigation (drip or sprinkler) on the irrigated plot"
+   ]
+  },
+  "ST11": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 6,
+   "q_reasons": [
+    "Annual family income must be at most Rs. 2,00,000",
+    "Applicant must hold a caste certificate issued by a competent authority",
+    "Applicant must hold an income certificate issued within the last six months",
+    "Applicant's social category must be SC or ST",
+    "Must have: Caste Certificate",
+    "Must have: Income Certificate (within 6 months)"
+   ]
+  },
+  "ST12": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 4,
+   "questions": 5,
+   "q_reasons": [
+    "Disability percentage must be at least 40%",
+    "Must have an Aadhaar-linked bank account for DBT",
+    "Must have: UDID / Disability Certificate",
+    "Must hold a valid UDID or disability certificate issued by a medical board"
+   ]
+  },
+  "ST13": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 4,
+   "questions": 4,
+   "q_reasons": [
+    "Applicant must be a farmer",
+    "Must have: RTC / Land Ownership Document",
+    "Must hold a valid land ownership document (RTC / Pahani / Patta)",
+    "Must possess an Aadhaar card"
+   ]
+  },
+  "ST14": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant must hold a valid GST registration certificate OR Udyam registration",
+    "Applicant must maintain an active current bank account",
+    "Applicant must possess a valid PAN card"
+   ]
+  },
+  "ST15": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 57
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 57
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 6,
+   "q_reasons": [
+    "Applicant must be a resident of Karnataka",
+    "Applicant must be either unemployed OR earning less than Rs. 1,50,000 annually",
+    "Applicant must belong to SC, ST, or OBC category",
+    "Applicant must have at least one year of relevant work experience",
+    "Applicant must possess a Diploma OR a recognised skill certificate",
+    "Must have: Caste certificate"
+   ]
+  },
+  "ST16": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 24
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 24
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 4,
+   "questions": 5,
+   "q_reasons": [
+    "Applicant or spouse must be a registered farmer",
+    "If married, spouse's Aadhaar must be linked to the farm record",
+    "Must have: Land record",
+    "Total family agricultural landholding must be at most 5 acres"
+   ]
+  },
+  "ST17": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 20
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 20
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 5,
+   "q_reasons": [
+    "Annual family income must be at most Rs. 2,50,000 for General category",
+    "Annual family income must be at most Rs. 6,00,000 for SC/ST/OBC category",
+    "Applicant must be a full-time college student",
+    "Marks in last qualifying exam must be at least 60%",
+    "Must have: Caste Certificate",
+    "Must have: Income Certificate"
+   ]
+  },
+  "ST18": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant must be a widow or a divorced/separated single woman",
+    "Applicant must have at least one dependent child below 18 years",
+    "Applicant must not be an income tax payer"
+   ]
+  },
+  "ST19": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 6,
+   "q_reasons": [
+    "Applicant must be a first-time residential beneficiary",
+    "Applicant must have an active domestic electricity connection",
+    "Applicant must not be employed in any central or state government organisation",
+    "Applicant must not have received assistance under PM Surya Ghar Yojana",
+    "Applicant must not have received the same solar subsidy previously",
+    "Applicant must own a residential house"
+   ]
+  },
+  "ST20": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 5,
+   "questions": 6,
+   "q_reasons": [
+    "Agricultural land must be at most 2 hectares (4.94 acres)",
+    "Applicant must be a farmer",
+    "Applicant must not be receiving any other state agricultural interest subsidy",
+    "Applicant must not have any history of bank loan default",
+    "Must have: Land record"
+   ]
+  },
+  "ST21": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 6,
+   "q_reasons": [
+    "Applicant must be an unorganised sector worker",
+    "Applicant must be an unorganised sector worker aged 18 to 40 years",
+    "Applicant must not be covered under EPFO, ESIC, or NPS",
+    "Monthly income must be at most Rs. 15,000",
+    "Must have: Aadhaar",
+    "No family member must be an income tax payer"
+   ]
+  },
+  "ST22": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 6,
+   "q_reasons": [
+    "Applicant must be a woman",
+    "Applicant must be a woman aged at least 18 years",
+    "Applicant must not own a four-wheeler motorised vehicle",
+    "Household must not already have an LPG connection from any OMC",
+    "Must have: Aadhaar",
+    "Must have: Ration Card"
+   ]
+  },
+  "ST23": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 5,
+   "questions": 5,
+   "q_reasons": [
+    "Applicant age must be between 21 and 32 years",
+    "Applicant must be a graduate aged between 21 and 32 years",
+    "Applicant must be actively involved in community development",
+    "Applicant must have sufficient practical knowledge of agricultural activities",
+    "Applicant should demonstrate a genuine commitment to rural development"
+   ]
+  },
+  "ST24": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant must demonstrate financial capacity to contribute their 25% promoter share",
+    "Applicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time",
+    "Applicant should have a satisfactory project proposal approved by the district committee"
+   ]
+  },
+  "ST25": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant must be at least 55 years old",
+    "Applicant should be in indigent circumstances requiring financial support",
+    "Applicant should have made a significant and recognised contribution to traditional folk arts"
+   ]
+  },
+  "ST26": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 6,
+   "questions": 7,
+   "q_reasons": [
+    "Agricultural landholding must be at most 2 hectares (4.94 acres)",
+    "Annual family income must be below Rs. 3,00,000",
+    "Applicant must have at least 2 years of farming experience",
+    "Applicant must have at least 75% attendance in the training programme",
+    "Must have: Income certificate",
+    "Must have: Land record"
+   ]
+  },
+  "ST27": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 3,
+   "questions": 3,
+   "q_reasons": [
+    "Applicant age between 18 and 45 years inclusive",
+    "Skill certificate must remain valid for at least 90 days from application date",
+    "Training completed within previous 3 years"
+   ]
+  },
+  "ST28": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 120
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 120
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 25,
+   "questions": 24,
+   "q_reasons": [
+    "Agricultural land owned or leased must be between 0.5 and 5 acres",
+    "Annual family income must be at most Rs 400000",
+    "Applicant age must be between 21 and 45 years",
+    "Applicant must be an Indian citizen",
+    "Applicant must live in a rural area",
+    "Applicant must reside in rural areas of Karnataka",
+    "Education level must be at least secondary",
+    "FPO membership must be active for at least 6 months prior to application",
+    "Must be a registered member of an FPO or cooperative society",
+    "Must have access to an assured irrigation source",
+    "Must have at least two years of prior agricultural experience",
+    "Must have completed a certified business management workshop",
+    "Must have: Aadhaar-linked bank passbook",
+    "Must have: Valid PAN card",
+    "Must hold a valid agricultural training certificate from a recognised KVK",
+    "Must hold an active savings bank account linked with Aadhaar",
+    "Must maintain at least 80% attendance during the pre-sanction orientation",
+    "Must not be a government employee",
+    "Must not have availed capital subsidy under RKVY in the last 5 years",
+    "Must not have been convicted of any financial fraud",
+    "Must not have previously defaulted on any agricultural bank loan",
+    "Must not pay income tax",
+    "Must possess a valid soil health card for their plot",
+    "SC/ST applicants age must be between 21 and 50 years",
+    "commit to adopting organic or zero-budget natural farming practices"
+   ]
+  },
+  "ST29": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 118
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 118
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 25,
+   "questions": 25,
+   "q_reasons": [
+    "Aggregate marks at least 60 percent",
+    "Annual family income at most Rs 6,00,000",
+    "Applicant age between 18 and 30 years",
+    "Applicant completed a foundational safety orientation module",
+    "Applicant has a personal bank account linked with Aadhaar",
+    "Applicant has a valid Aadhaar card",
+    "Applicant has a valid PAN card",
+    "Applicant has a valid police verification certificate",
+    "Applicant has not undergone an apprenticeship under the Apprentices Act earlier",
+    "Applicant holds a valid domicile certificate",
+    "Applicant holds an ITI, Diploma, or Engineering degree",
+    "Applicant is not a family member of a director in the host establishment",
+    "Applicant is not an employee of central or state government departments",
+    "Applicant maintains at least 85 percent monthly attendance at the shop floor",
+    "Applicant must be a permanent resident (domicile) of Tamil Nadu, Karnataka, or Maharashtra",
+    "Applicant must be an Indian citizen domiciled in Tamil Nadu, Karnataka, or Maharashtra",
+    "Applicant must be domiciled in Tamil Nadu, Karnataka, or Maharashtra",
+    "Applicant must be willing to relocate to an approved industrial cluster",
+    "Applicant must pass the medical fitness test prescribed by the host industry",
+    "Applicant not dismissed for misconduct from any prior apprenticeship",
+    "Applicant not enrolled in a full-time regular degree course",
+    "Applicant registered on the National Apprenticeship Portal",
+    "Applicant with benchmark disability age at most 35 years",
+    "Applicant without benchmark disability age at most 30 years",
+    "Prior formal full-time work experience at most 12 months"
+   ]
+  },
+  "ST30": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 118
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 118
+   },
+   "status": "ok",
+   "notes_complete": true,
+   "marked_complete": true,
+   "requirements": 24,
+   "questions": 24,
+   "q_reasons": [
+    "20. Applicant must submit two passport-size photographs and a local panchayat recommendation",
+    "Annual family income must be at most Rs. 300,000",
+    "Applicant age must be between 18 and 50 years",
+    "Applicant must attend the 7-day financial literacy bootcamp",
+    "Applicant must be a woman",
+    "Applicant must be an active member of a registered SHG for at least 1 year",
+    "Applicant must belong to Scheduled Tribe (ST) category",
+    "Applicant must commit to employing at least 2 local women artisans",
+    "Applicant must have a viable business plan approved by the Block Development Officer",
+    "Applicant must have an Aadhaar-linked savings bank account",
+    "Applicant must have completed a recognised craft or enterprise training course",
+    "Applicant must hold a valid Caste Certificate",
+    "Applicant must hold an income certificate issued within the last 6 months",
+    "Applicant must not be an existing beneficiary of Stand-Up India loan greater than Rs. 10 lakh",
+    "Applicant must not be an income tax payer",
+    "Applicant must not be employed in any government or PSU job",
+    "Applicant must not have defaulted on any SHG or bank micro-loan",
+    "Applicant must not have received a central craft toolkit grant in the last 3 years",
+    "Applicant must possess a valid Artisan Identity Card",
+    "Applicant must possess a valid Udyam Registration",
+    "Enterprise must operate in a rural or semi-urban area",
+    "Must have: Income Certificate",
+    "Must have: Local panchayat recommendation",
+    "Must have: SHG Passbook"
+   ]
+  }
+ },
+ "legacy_semantics": false,
+ "extraction_version": "ym-req-v3"
+}

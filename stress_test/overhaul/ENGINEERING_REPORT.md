@@ -7,7 +7,17 @@ Every number below is reproducible from files in `stress_test/overhaul/` (comman
 adjusted by hand: the original stress-test deliverables were never modified, the original ground truth is
 used unchanged as the immutable baseline, and the same scorer version grades the old and the new runs.
 
-<!-- SECTIONS 9-12 ARE FILLED FROM THE FINAL RUNS -->
+**Outcome in one paragraph.** On the original 30-scheme / 169-condition stress test every acceptance metric
+is now 100% (mandatory recall 70.8% → 100%, logic 53.3% → 100%, subjective handling 0% → 100%), no
+incomplete extraction is marked complete, and 723 simulated applicants produce **0 false ELIGIBLE** and 0
+false rejections. On the new, much harder 27-scheme / 290-condition benchmark (real catalogue texts up to 35k
+characters) the criteria are **not** met: mandatory recall is 88.8% and 17 of 1,028 simulated applicants are
+wrongly told they are eligible. 11 of those are real extraction errors (conditions not captured, one limit
+lost, one wrong AND/OR grouping) in four schemes; the other 6 are artefacts of the rule-based simulator. None
+comes from the logic engine. Details in §11. Seven of the 27 extended schemes end safely as "review
+required". Nothing was deployed.
+
+---
 
 ---
 
@@ -189,9 +199,176 @@ validation feedback retries, circuit breaker, and provenance (`provider`, `model
 `errors`) stored per stage in `notes_json.provenance`. Verification can use its own order
 (`YM_VERIFY_ORDER`).
 
+## 9. Test iterations and results
+
+Reproduce any iteration (fresh temporary database, live provider chain, scoring, end-to-end, aggregation):
+
+```
+python -I stress_test/overhaul/run_iteration.py iterN --workers 3
+python -I stress_test/overhaul/run_score.py <GT.json> <results.json> [--supplement ...]   # score one file
+python -I stress_test/overhaul/run_e2e.py   <GT.json> <results.json> <out.json> [--supplement ...]
+python -m pytest -q tests                                                                 # 82 tests
+```
+
+Benchmarks: the **original** stress test (30 schemes, 169 conditions; immutable) and an **independent
+extended** benchmark written before any new extraction by a separate agent that never saw the extractor or
+any extraction output (27 schemes, 290 conditions: 10 real catalogue schemes incl. five > 8,000 chars, 17
+synthetic hard cases incl. two of 30–35k chars; 57 schemes / 459 conditions combined). Its builder scripts,
+checker (`check_benchmark.py`: PASS, 0 errors) and README are in `benchmark/`.
+
+All rows below are scored with the **same final scorer** (`ITERATION_METRICS.md` is regenerated from the run
+files by `aggregate.py`). E2E = simulated applicants through the real pipeline; rows marked † were simulated
+with the final simulator, earlier E2E rows used earlier simulator versions.
+
+| Run | Mand. recall | Semantic | Coverage/scheme | Logic | Negative | Custom | Subjective | Q-coverage | Evidence | Incompl.→complete | E2E (match, false ELIGIBLE) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **v2 baseline** | 70.8% | 83.9% | 53.3% | 53.3% | 77.8% | 64.7% | 0% | 70.8% | 100% | 1 | – |
+| iter1 original | 98.8% | 99.4% | 93.3% | 86.7% | 100% | 98.5% | 100% | 98.8% | 100% | 0 | – |
+| iter2 original | 99.4% | 100% | 96.7% | 90.0% | 100% | 98.5% | 100% | 99.4% | 100% | 0 | – |
+| iter3 original | 99.4% | 100% | 96.7% | 93.3% | 100% | 98.5% | 100% | 99.4% | 100% | 0 | 687/723, FE 4 |
+| iter4 original | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | 722/723, FE 0 |
+| iter5 original | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | 709/723, FE 0 |
+| **iter6 original** | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** | **0** | **685/723 †, FE 0, false rejections 0** |
+| iter1 extended | 80.1% | 92.5% | 25.9% | 29.6% | 88.3% | 82.9% | 50.0% | 80.8% | 100% | 0 | – |
+| iter3 extended (transitional code) | 89.5% | 94.5% | 33.3% | 33.3% | 95.0% | 92.4% | 60.0% | 92.0% | 99.2% | 0 | 629/1028, FE 25 |
+| iter4 extended | 83.6% | 95.3% | 37.0% | 37.0% | 80.0% | 88.6% | 55.0% | 85.7% | 99.5% | 0 | 592/956, FE 24 |
+| **iter5 extended** | **88.8%** | **94.2%** | **25.9%** | **29.6%** | **93.3%** | **89.2%** | **80.0%** | **93.4%** | **100%** | **0** | **715/1028 †, FE 17** |
+
+Iteration log (what each round found → what changed): iter1 — the new pipeline vs the baseline; course level
+lost, uncited condition units, hectare rounding → guards. iter2 — exception clauses (false ELIGIBLE),
+geography for other persons, salvage, preferences, documents in eligibility, hallucinations. iter3 — HTML
+entities, preferences, scheme-level residency, documents as acquirable requirements. iter4 — definition
+carriers appended as conditions, verifier/coverage interaction, segmentation of list numbers. iter5 —
+beneficiary groups in descriptions, organisation qualifiers, future undertakings, condition wording in
+process units, contradictory organisation question, document alternatives. iter6 — final measurement of the
+pushed code (original benchmark complete; the extended half was still running under NVIDIA rate limits when
+this report was written — its results will be added in a follow-up commit).
+
+End-to-end profile types (iter6 original, 723 applicants): all-pass 33, fail-one 168, missing-one 168, nested
+312, conflicting data 12, stale data 21, one OR branch 6, all OR branches failing 3 — **0 false ELIGIBLE, 0
+false rejections, 0 decisions on stale or conflicting data**; the 38 unresolved are all ST29, whose set the
+verifier left incomplete (safe).
+
+Regression suite: `tests/test_ymcore.py` (40, updated where they asserted the old unsafe behaviour) and
+`tests/test_extraction_v3.py` (42, one or more per failure class) — **82 passed**.
+
+## 10. Final metrics compared against the original baseline
+
+Original stress test (immutable ground truth), final code:
+
+| Criterion | Target | v2 baseline | Final | Met |
+|---|---|---|---|---|
+| Mandatory condition extraction recall | 100% | 70.8% (119/168) | **100% (168/168)** | yes |
+| Mandatory condition semantic correctness | 100% | 83.9% | **100% (169/169)** | yes |
+| Mandatory condition coverage per scheme | 100% | 53.3% | **100% (30/30)** | yes |
+| AND / OR / NOT logical correctness | 100% | 53.3% | **100% (30/30)** | yes |
+| Critical negative-condition correctness | 100% | 77.8% | **100% (27/27)** | yes |
+| Custom attribute semantic correctness | 100% | 64.7% | **100% (68/68)** | yes |
+| Question coverage or explicit unresolved handling | 100% | 70.8% | **100% (168/168)** | yes |
+| Source evidence traceability | 100% | 100% | **100% (202/202)** | yes |
+| Incomplete extraction marked complete | 0 | 1 (ST29) | **0** | yes |
+| False ELIGIBLE in ground-truth tests | 0 | – | **0 / 723** | yes |
+| Regression test failures | 0 | – | **0 / 82** | yes |
+
+Independent extended benchmark (latest complete run, iter5): recall 88.8%, semantic 94.2%, negative 93.3%,
+custom 89.2%, subjective 80%, question coverage/unresolved 93.4%, evidence 100%, incomplete→complete 0,
+structural logic 77.8%, **false ELIGIBLE 17 / 1,028** → the criteria are **not** met on this benchmark (§11).
+
+Efficiency (Phase 10; accuracy first, no validation pass removed): original benchmark 2.6 LLM calls and 16 s of
+LLM time per scheme (median); extended 5.7 calls and ~2 minutes (long, complex schemes; repairs). Existing
+caching kept: requirement sets are cached per text + version, dynamic attributes are reused only for the same
+fact, the background queue runs extraction off the request path, verification can be routed to its own
+provider order, and guards fix most issues in one correction round instead of extra verification rounds.
+Real-catalogue throughput under the NVIDIA account's rate limit was roughly 2–6 schemes per minute with 3–6
+workers; HTTP 429 responses are retried with backoff, never recorded as analysis failures.
+
+## 11. Remaining unresolved cases
+
+The 17 false ELIGIBLE outcomes in the extended benchmark (iter5, final simulator), each traced individually:
+
+**Real extraction errors (11, four schemes)** — conditions the extractor did not capture correctly and the
+verifier did not report:
+
+| Scheme | Source wording | What went wrong | E2E cases |
+|---|---|---|---|
+| XT05 (real) | "enhance incomes and livelihoods of the **marine fishers**", "for marine fishing in the **coastal districts of Odisha**" | beneficiary group stated only in the description; the eligibility list never names it; not extracted | 5 |
+| XT13 (synthetic) | account "in the name of a **girl child**" | subject is the child; not represented | 2 |
+| XT14 (synthetic) | resident of Odisha AND (rural OR (semi-urban AND SHG member)) | grouped as "Odisha OR (…)": an urban Odisha resident passes; the verifier did not catch it | 3 |
+| XT23 (real) | "…not treated as ineligible merely because he or she owns agricultural land, **provided that such land does not exceed 1 hectare**" | the 1-hectare limit was lost | 1 |
+
+**Simulator artefacts (6)** — the extraction is correct; the rule-based simulated applicant answered wrongly:
+XT17 (2) and XT24 (2), where one yes/no question merges two conditions ("handloom weaver deriving ≥ 50% of
+household income from weaving") and the simulator answered from one of them; XT05 missing-information cases
+(2), where a neutral answer to an extra extracted requirement ("subsidy released to the Aadhaar-linked bank
+account") let the store derive the very facts the applicant was meant to withhold.
+
+Schemes left **incomplete** (safe — never decisive, retried by the batch job): XT02, XT03, XT04, XT07, XT08,
+XT19, XT22 in iter5 (mostly logic disputes raised by the verifier, several of them correct catches, some
+false alarms on `applies_when` logic) and ST29 in iter6 original (a verifier false alarm).
+
+False rejections that remain in the extended E2E (19) are mostly **simulator** limitations, not engine errors:
+XT12 (13) — "Farmers of Marathwada districts … are not covered" is correctly extracted, but the rule-based
+simulator cannot know Vidarbha districts are not in Marathwada; XT09 (3) — mapping ambiguity in a real
+loan-waiver scheme; 3 others in XT06/XT20.
+
+Ground-truth disputes (not applied; 21 raised by the independent author for the original set, e.g. ST04-C04
+"single" is not a vocabulary value, ST20-C02/ST26-C03 stored in hectares, ST28-C05 ignores the SC/ST age
+relaxation, ST29-C03 ignores the disability age relaxation; plus XT07-C08, whose polarity makes ANY(second
+child, 3 years) accept every second-child application). See `benchmark/README.md` and
+`ORIGINAL_GT_SUPPLEMENT.json → disputes`.
+
+## 12. Known limitations
+
+1. **Recall on long, real, multi-category schemes is below 100%.** A condition that the extractor omits and
+   the independent verifier also misses can still yield a false ELIGIBLE. Unit accounting, the
+   condition-wording check and the verifier reduce this risk (extended recall 80% → 89%) but do not
+   eliminate it. The extended benchmark shows the residual risk concretely (§11).
+2. **The verifier is itself an LLM** (same NVIDIA family): it produces false alarms (making sets incomplete —
+   safe but less useful) and misses some errors (XT14). A stronger verifier (e.g. the Claude tier once
+   credentials exist, via `YM_VERIFY_ORDER`) is the most direct improvement.
+3. **Claude API tier untested live**: implemented with the official SDK and covered by unit tests with stub
+   providers; no Anthropic credential exists in this environment.
+4. **Gemini key revoked**; the chain effectively runs on NVIDIA, whose rate limits slow full-catalogue
+   re-analysis (plan hours).
+5. **Simulator is rule-based**: answers requiring world knowledge (district ↔ region) or ambiguous wording
+   mappings are approximated; such cases are listed rather than tuned away. Its neutral answers for conditions
+   the ground truth does not list are counted per scenario (`neutral_answers`).
+6. **Documents now gate eligibility** when they map to a profile fact (PAN, Aadhaar, Aadhaar-seeded account,
+   caste/income/domicile/disability certificate, ration card, land records, voter ID). This is stricter than
+   before (users will be asked e.g. "Do you have a PAN card?"); conditional and alternative documents stay on
+   the checklist.
+7. **Custom-attribute duplication**: the model sometimes creates a custom fact for a standard one (e.g. monthly
+   income instead of annual income × 12). Behaviour is equivalent, but cross-scheme reuse is lost.
+8. **Repeatability**: temperature 0, yet attribute ids and phrasing vary between runs; correctness is checked
+   behaviourally, but question wording can differ across re-analyses.
+9. **Transition period**: after deployment every scheme is "analysis pending" until re-analysed (safe but
+   less useful), see §13.
+
 ---
 
 ## 13. Deployment instructions (for review — nothing was deployed)
+
+Production-safety checks performed (Phase 12):
+
+* All tests: 82 passed (existing + new extraction, matching, questionnaire, OMR, API-safety tests).
+* Benchmarks only ever ran in fresh temporary SQLite databases; the runner refuses a production URL.
+* `prod_copy_check.py` ran the new code on a **copy** of `instance/yojanamitra.db`: all 4,235 schemes load,
+  every existing v2 set correctly stops matching (0 complete), 7 real users were evaluated with **0
+  authoritative ELIGIBLE verdicts during the transition**, `/api/v2/profile`, `/api/v2/matches` and
+  `/api/v2/schemes/<id>/eligibility` answered 200, and the production file was verified **byte-identical**
+  before/after (row counts of schemes, users, profile answers and history; checksums; modification time) —
+  see `PRODUCTION_SAFETY_CHECK.json`.
+* No migration is needed (§6); frontend changes are labels and engine-verdict wiring only (JS syntax-checked,
+  all inline scripts of `dashboard.html` parse).
+* No secrets in code, reports or run outputs (pattern scan); app start-up no longer prints any key characters;
+  local Windows paths were redacted from committed run files.
+* Incident, disclosed: during debugging an ad-hoc `import scorer` resolved to the project's own root-level
+  `scorer.py`, which starts the app; with the relative `DATABASE_URL` it created an **empty** database under
+  `stress_test/overhaul/instance/` (0 schemes, 0 users) and empty upload folders. They were deleted, the
+  production database was confirmed untouched (timestamp unchanged), and the harness module was renamed
+  `extraction_scorer.py` so this cannot recur.
+* Failed, incomplete and pending extractions cannot produce ELIGIBLE (unit and regression tests, E2E, and the
+  production-copy check).
 
 1. Review and merge `extraction-overhaul` (local branch; push when approved).
 2. `pip install -r requirements.txt` (adds `anthropic`). Optional: set `ANTHROPIC_API_KEY` to enable the Claude tier.

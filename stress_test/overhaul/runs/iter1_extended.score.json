@@ -2,46 +2,51 @@
  "metrics": {
   "conditions": 290,
   "label_counts": {
-   "correct": 185,
-   "fallback_ok": 35,
+   "correct": 199,
+   "fallback_ok": 34,
    "partial": 2,
-   "not_discriminating": 2,
+   "not_discriminating": 5,
    "boundary": 1,
-   "inverted": 10,
-   "wrong_attribute": 6,
+   "inverted": 3,
+   "wrong_attribute": 1,
    "self_assessed": 6,
-   "unscorable": 4,
-   "missed": 39
+   "unscorable": 1,
+   "missed": 38
   },
   "mandatory_recall": {
-   "numerator": 216,
+   "numerator": 229,
    "denominator": 286,
-   "rate": 0.7552
+   "rate": 0.8007
   },
   "semantic_correctness_of_extracted": {
-   "numerator": 220,
-   "denominator": 251,
-   "rate": 0.8765
+   "numerator": 233,
+   "denominator": 252,
+   "rate": 0.9246
   },
   "per_scheme_complete_coverage": {
-   "numerator": 5,
+   "numerator": 7,
    "denominator": 27,
-   "rate": 0.1852
+   "rate": 0.2593
   },
   "logic_correctness": {
-   "numerator": 5,
+   "numerator": 8,
    "denominator": 27,
-   "rate": 0.1852
+   "rate": 0.2963
+  },
+  "logic_structural_correctness": {
+   "numerator": 23,
+   "denominator": 27,
+   "rate": 0.8519
   },
   "negative_conditions": {
-   "numerator": 48,
+   "numerator": 53,
    "denominator": 60,
-   "rate": 0.8
+   "rate": 0.8833
   },
   "custom_attributes": {
-   "numerator": 119,
+   "numerator": 131,
    "denominator": 158,
-   "rate": 0.7532
+   "rate": 0.8291
   },
   "subjective_handling": {
    "numerator": 10,
@@ -49,9 +54,9 @@
    "rate": 0.5
   },
   "question_coverage_or_unresolved": {
-   "numerator": 168,
+   "numerator": 231,
    "denominator": 286,
-   "rate": 0.5874
+   "rate": 0.8077
   },
   "evidence_traceability": {
    "numerator": 312,
@@ -59,9 +64,9 @@
    "rate": 1.0
   },
   "requirement_precision": {
-   "numerator": 197,
+   "numerator": 208,
    "denominator": 312,
-   "rate": 0.6314
+   "rate": 0.6667
   },
   "incomplete_marked_complete": [],
   "total_extracted_requirements": 312
@@ -839,8 +844,8 @@
    "source_text": "The applicants holding or had availed any funding under Women specific scheme of DST or any other funding agency are also not eligible to apply"
   },
   "XT02-C18": {
-   "label": "wrong_attribute",
-   "detail": "attribute does not cover: ['agriculture', 'medical']",
+   "label": "correct",
+   "detail": "",
    "best": "R43",
    "candidates": [
     {
@@ -859,8 +864,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['agriculture', 'medical']",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     },
     {
@@ -870,7 +875,7 @@
      "value": null,
      "negate": false,
      "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['agriculture', 'fishing']",
+     "detail": "attribute does not cover the alternative: ['fishing']",
      "overlap": 0.6
     },
     {
@@ -880,7 +885,7 @@
      "value": null,
      "negate": false,
      "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['agriculture', 'fishing', 'medical']",
+     "detail": "attribute does not cover the alternative: ['fishing']",
      "overlap": 0.6
     },
     {
@@ -890,7 +895,7 @@
      "value": null,
      "negate": false,
      "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['fishing', 'medical']",
+     "detail": "attribute does not cover the alternative: ['fishing']",
      "overlap": 0.6
     }
    ],
@@ -1867,8 +1872,8 @@
    "source_text": "should not have received any financial assistance from Government /any Agency towards the purchase of any new boat/engine in the last 5 Years"
   },
   "XT05-C06": {
-   "label": "wrong_attribute",
-   "detail": "attribute does not cover: ['fishing']",
+   "label": "correct",
+   "detail": "",
    "best": "R6",
    "candidates": [
     {
@@ -1887,8 +1892,8 @@
      "operator": "is_true",
      "value": null,
      "negate": true,
-     "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['fishing']",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -2319,8 +2324,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "correct",
-     "detail": "",
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
      "overlap": 0.8
     },
     {
@@ -2877,8 +2882,8 @@
    "source_text": "who are availing of the existing 50% Power subsidy scheme"
   },
   "XT09-C08": {
-   "label": "wrong_attribute",
-   "detail": "attribute does not cover: ['weaving']",
+   "label": "correct",
+   "detail": "",
    "best": "R11",
    "candidates": [
     {
@@ -2887,8 +2892,8 @@
      "operator": "is_true",
      "value": null,
      "negate": true,
-     "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['weaving']",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -3054,7 +3059,7 @@
   "XT11-C01": {
    "label": "correct",
    "detail": "",
-   "best": "R1_STATE",
+   "best": "R1",
    "candidates": [
     {
      "req": "R1",
@@ -3062,8 +3067,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     },
     {
@@ -3108,9 +3113,9 @@
    "source_text": "must be a domicile of Kerala"
   },
   "XT11-C02": {
-   "label": "fallback_ok",
-   "detail": "asked verbatim as a condition question",
-   "best": "R2",
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
    "candidates": [
     {
      "req": "R1",
@@ -3118,8 +3123,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     },
     {
@@ -3499,8 +3504,8 @@
    "source_text": "Vidarbha region of Maharashtra"
   },
   "XT12-C03": {
-   "label": "unscorable",
-   "detail": "no worlds: no worlds for district in ['amravati', 'akola', 'buldhana', 'washim', 'yavatmal', 'wardha', 'nagpur']",
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
    "best": "R1",
    "candidates": [
     {
@@ -3517,8 +3522,8 @@
       "Nagpur"
      ],
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['amravati', 'akola', 'buldhana', 'washim', 'yavatmal', 'wardha', 'nagpur']",
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
      "overlap": 1.0
     },
     {
@@ -3527,8 +3532,8 @@
      "operator": "eq",
      "value": "maharashtra",
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['amravati', 'akola', 'buldhana', 'washim', 'yavatmal', 'wardha', 'nagpur']",
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
      "overlap": 1.0
     },
     {
@@ -3537,8 +3542,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['amravati', 'akola', 'buldhana', 'washim', 'yavatmal', 'wardha', 'nagpur']",
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
      "overlap": 1.0
     }
    ],
@@ -5067,8 +5072,8 @@
    "source_text": "must hold a valid Weaver Identity Card issued for handloom weavers"
   },
   "XT17-C05": {
-   "label": "wrong_attribute",
-   "detail": "attribute does not cover: ['fpo', 'shg']",
+   "label": "correct",
+   "detail": "",
    "best": "R4",
    "candidates": [
     {
@@ -5077,8 +5082,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['fpo', 'shg']",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -5159,8 +5164,8 @@
    "source_text": "district of Uttar Pradesh"
   },
   "XT17-C08": {
-   "label": "unscorable",
-   "detail": "no worlds: no worlds for district in ['varanasi', 'mau', 'ambedkar nagar', 'barabanki']",
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
    "best": "R7",
    "candidates": [
     {
@@ -5174,8 +5179,8 @@
       "Barabanki"
      ],
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['varanasi', 'mau', 'ambedkar nagar', 'barabanki']",
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
      "overlap": 1.0
     },
     {
@@ -5186,8 +5191,8 @@
       "uttar_pradesh"
      ],
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['varanasi', 'mau', 'ambedkar nagar', 'barabanki']",
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
      "overlap": 1.0
     }
    ],
@@ -5350,8 +5355,8 @@
    "source_text": "the minimum shall be 100 shareholder members"
   },
   "XT18-C06": {
-   "label": "wrong_attribute",
-   "detail": "attribute does not cover: ['fpo']",
+   "label": "correct",
+   "detail": "",
    "best": "R4",
    "candidates": [
     {
@@ -5360,8 +5365,8 @@
      "operator": "gte",
      "value": 50.0,
      "negate": false,
-     "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['fpo']",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -5678,8 +5683,8 @@
    "source_text": "in a house that has been fully damaged by a natural calamity"
   },
   "XT19-C06": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "P1_R5",
    "candidates": [
     {
@@ -5688,8 +5693,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -5774,8 +5779,8 @@
    "source_text": "The household must not own a motorised four-wheeler"
   },
   "XT19-C10": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "P2_R4",
    "candidates": [
     {
@@ -5784,8 +5789,8 @@
      "operator": "is_true",
      "value": null,
      "negate": true,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -6161,8 +6166,8 @@
    "source_text": "Students in full-time or part-time paid employment are not eligible"
   },
   "XT20-C09": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "P2_R4",
    "candidates": [
     {
@@ -6171,8 +6176,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -6291,8 +6296,8 @@
    "source_text": "must be a resident of West Bengal"
   },
   "XT21-C02": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "R2",
    "candidates": [
     {
@@ -6311,8 +6316,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -6325,8 +6330,8 @@
    "source_text": "a practising folk artist"
   },
   "XT21-C03": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "R2",
    "candidates": [
     {
@@ -6345,8 +6350,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -6407,8 +6412,8 @@
    "source_text": "personal income from all sources must not exceed \u20b94,000 per month"
   },
   "XT21-C06": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "R5",
    "candidates": [
     {
@@ -6417,8 +6422,8 @@
      "operator": "is_true",
      "value": null,
      "negate": true,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -7096,8 +7101,8 @@
    "source_text": "The applicant's father must have been a domicile of Punjab at the time of his enrolment in the Armed Forces"
   },
   "XT24-C04": {
-   "label": "inverted",
-   "detail": "passes exactly the applicants it should reject",
+   "label": "correct",
+   "detail": "",
    "best": "R3",
    "candidates": [
     {
@@ -7106,8 +7111,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "inverted",
-     "detail": "passes exactly the applicants it should reject",
+     "label": "correct",
+     "detail": "",
      "overlap": 1.0
     }
    ],
@@ -7236,8 +7241,9 @@
    "source_text": "must be pursuing a full-time graduate or postgraduate course in a recognised institution"
   },
   "XT24-C09": {
-   "label": "missed",
-   "detail": "covering requirements are about other facts",
+   "label": "correct",
+   "detail": "custom numeric attribute (unit-converted)",
+   "best": "R8",
    "candidates": [
     {
      "req": "R8",
@@ -7245,8 +7251,8 @@
      "operator": "lte",
      "value": 300000.0,
      "negate": false,
-     "label": "unrelated",
-     "detail": "requirement does not depend on the condition's facts",
+     "label": "correct",
+     "detail": "custom numeric attribute (unit-converted)",
      "overlap": 1.0
     }
    ],
@@ -7332,8 +7338,8 @@
    "source_text": "Rayalaseema districts of Andhra Pradesh"
   },
   "XT25-C02": {
-   "label": "unscorable",
-   "detail": "no worlds: no worlds for district in ['anantapur', 'kurnool', 'ysr kadapa', 'chittoor']",
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
    "best": "R1",
    "candidates": [
     {
@@ -7347,8 +7353,8 @@
       "Chittoor"
      ],
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['anantapur', 'kurnool', 'ysr kadapa', 'chittoor']",
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
      "overlap": 1.0
     },
     {
@@ -7357,8 +7363,8 @@
      "operator": "eq",
      "value": "andhra_pradesh",
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['anantapur', 'kurnool', 'ysr kadapa', 'chittoor']",
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
      "overlap": 1.0
     },
     {
@@ -7367,8 +7373,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "unscorable",
-     "detail": "no worlds: no worlds for district in ['anantapur', 'kurnool', 'ysr kadapa', 'chittoor']",
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
      "overlap": 1.0
     }
    ],
@@ -7984,6 +7990,11 @@
     ],
     "n_scenarios": 67
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 56
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -8009,14 +8020,6 @@
      {
       "persona": null,
       "scenario": {
-       "XT02-C18": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
        "XT02-C19": false
       },
       "expected": false,
@@ -8024,6 +8027,11 @@
      }
     ],
     "n_scenarios": 117
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 115
    },
    "status": "incomplete",
    "notes_complete": false,
@@ -8035,6 +8043,28 @@
   "XT03": {
    "complete_coverage": true,
    "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "XT03-C06": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT03-C07": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 107
+   },
+   "logic_structural": {
     "correct": false,
     "mismatches": [
      {
@@ -8124,6 +8154,28 @@
     ],
     "n_scenarios": 115
    },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "XT04-C16": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT04-C17": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 110
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -8158,14 +8210,6 @@
      {
       "persona": null,
       "scenario": {
-       "XT05-C06": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
        "XT05-C08": false
       },
       "expected": false,
@@ -8178,28 +8222,14 @@
       },
       "expected": false,
       "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT05-C06": false,
-       "XT05-C09": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT05-C06": false,
-       "XT05-C08": false,
-       "XT05-C09": false
-      },
-      "expected": false,
-      "actual": "met"
      }
     ],
     "n_scenarios": 78
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 56
    },
    "status": "ok",
    "notes_complete": true,
@@ -8267,6 +8297,11 @@
     ],
     "n_scenarios": 64
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
    "status": "incomplete",
    "notes_complete": false,
    "marked_complete": false,
@@ -8289,6 +8324,11 @@
      }
     ],
     "n_scenarios": 78
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 67
    },
    "status": "ok",
    "notes_complete": true,
@@ -8362,6 +8402,11 @@
     ],
     "n_scenarios": 79
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 57
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -8393,14 +8438,19 @@
      {
       "persona": null,
       "scenario": {
-       "XT09-C01": false,
-       "XT09-C03": false,
-       "XT09-C04": false,
-       "XT09-C07": false,
        "XT09-C08": false
       },
-      "expected": false,
-      "actual": "met"
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT09-C06": false,
+       "XT09-C08": false
+      },
+      "expected": true,
+      "actual": "not_met"
      },
      {
       "persona": null,
@@ -8415,26 +8465,69 @@
       "persona": null,
       "scenario": {
        "XT09-C03": false,
-       "XT09-C05": false,
+       "XT09-C04": false,
        "XT09-C06": false,
-       "XT09-C07": false,
        "XT09-C08": false
       },
-      "expected": false,
-      "actual": "met"
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 67
+   },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "XT09-C08": false
+      },
+      "expected": true,
+      "actual": "not_met"
      },
      {
       "persona": null,
       "scenario": {
-       "XT09-C01": false,
-       "XT09-C04": false,
-       "XT09-C06": false
+       "XT09-C03": false,
+       "XT09-C05": false,
+       "XT09-C08": false
       },
-      "expected": false,
-      "actual": "met"
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT09-C05": false,
+       "XT09-C07": false,
+       "XT09-C08": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT09-C03": false,
+       "XT09-C08": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT09-C03": false,
+       "XT09-C06": false,
+       "XT09-C07": false,
+       "XT09-C08": false
+      },
+      "expected": true,
+      "actual": "not_met"
      }
     ],
-    "n_scenarios": 67
+    "n_scenarios": 56
    },
    "status": "incomplete",
    "notes_complete": false,
@@ -8446,6 +8539,11 @@
   "XT10": {
    "complete_coverage": false,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 64
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 64
@@ -8467,6 +8565,11 @@
   "XT11": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 78
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 78
@@ -8533,6 +8636,11 @@
     ],
     "n_scenarios": 174
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 134
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -8576,6 +8684,11 @@
      }
     ],
     "n_scenarios": 79
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 59
    },
    "status": "ok",
    "notes_complete": true,
@@ -8654,6 +8767,11 @@
     ],
     "n_scenarios": 111
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 111
+   },
    "status": "incomplete",
    "notes_complete": false,
    "marked_complete": false,
@@ -8664,6 +8782,11 @@
   "XT15": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 344
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 344
@@ -8691,6 +8814,11 @@
     ],
     "n_scenarios": 56
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 64
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -8712,14 +8840,6 @@
      {
       "persona": null,
       "scenario": {
-       "XT17-C05": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
        "XT17-C08": false
       },
       "expected": false,
@@ -8727,6 +8847,11 @@
      }
     ],
     "n_scenarios": 67
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 56
    },
    "status": "ok",
    "notes_complete": true,
@@ -8747,28 +8872,14 @@
   "XT18": {
    "complete_coverage": false,
    "logic": {
-    "correct": false,
-    "mismatches": [
-     {
-      "persona": null,
-      "scenario": {
-       "XT18-C06": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT18-C04": false,
-       "XT18-C05": false,
-       "XT18-C06": false
-      },
-      "expected": false,
-      "actual": "met"
-     }
-    ],
+    "correct": true,
+    "mismatches": [],
     "n_scenarios": 102
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 97
    },
    "status": "ok",
    "notes_complete": true,
@@ -8799,7 +8910,7 @@
      {
       "persona": null,
       "scenario": {
-       "XT19-C07": false
+       "XT19-C06": false
       },
       "expected": true,
       "actual": "not_met"
@@ -8807,10 +8918,10 @@
      {
       "persona": null,
       "scenario": {
-       "XT19-C10": false
+       "XT19-C07": false
       },
-      "expected": false,
-      "actual": "met"
+      "expected": true,
+      "actual": "not_met"
      },
      {
       "persona": null,
@@ -8831,6 +8942,28 @@
      }
     ],
     "n_scenarios": 111
+   },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "XT19-C06": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "XT19-C07": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 107
    },
    "status": "ok",
    "notes_complete": true,
@@ -8855,35 +8988,15 @@
    ]
   },
   "XT20": {
-   "complete_coverage": false,
+   "complete_coverage": true,
    "logic": {
-    "correct": false,
-    "mismatches": [
-     {
-      "persona": null,
-      "scenario": {
-       "XT20-C09": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": "{\"a\": \"social_category\", \"o\": \"in\", \"v\": [\"general\", \"obc\", \"obc_ii\", \"nt\", \"vjnt\", \"dnc\"]}",
-      "scenario": {
-       "XT20-C09": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": "{\"a\": \"social_category\", \"o\": \"in\", \"v\": [\"sc\", \"st\"]}",
-      "scenario": {
-       "XT20-C09": false
-      },
-      "expected": false,
-      "actual": "met"
-     }
-    ],
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 259
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
     "n_scenarios": 259
    },
    "status": "incomplete",
@@ -8894,53 +9007,15 @@
    "q_reasons": []
   },
   "XT21": {
-   "complete_coverage": false,
+   "complete_coverage": true,
    "logic": {
-    "correct": false,
-    "mismatches": [
-     {
-      "persona": null,
-      "scenario": {
-       "XT21-C02": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT21-C03": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT21-C06": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT21-C02": false,
-       "XT21-C06": false
-      },
-      "expected": false,
-      "actual": "met"
-     },
-     {
-      "persona": null,
-      "scenario": {
-       "XT21-C03": false,
-       "XT21-C06": false
-      },
-      "expected": false,
-      "actual": "met"
-     }
-    ],
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 96
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
     "n_scenarios": 96
    },
    "status": "ok",
@@ -9009,6 +9084,11 @@
     ],
     "n_scenarios": 217
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "failed",
    "notes_complete": null,
    "marked_complete": false,
@@ -9019,6 +9099,11 @@
   "XT23": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 193
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 193
@@ -9050,23 +9135,26 @@
      {
       "persona": null,
       "scenario": {
-       "XT24-C09": false,
-       "XT24-C10": false
+       "XT24-C04": false
       },
-      "expected": false,
-      "actual": "met"
+      "expected": true,
+      "actual": "not_met"
      },
      {
       "persona": null,
       "scenario": {
-       "XT24-C04": false,
-       "XT24-C05": false
+       "XT24-C09": false
       },
-      "expected": false,
-      "actual": "met"
+      "expected": true,
+      "actual": "not_met"
      }
     ],
     "n_scenarios": 97
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 73
    },
    "status": "ok",
    "notes_complete": true,
@@ -9126,6 +9214,11 @@
      }
     ],
     "n_scenarios": 79
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 67
    },
    "status": "ok",
    "notes_complete": true,
@@ -9194,6 +9287,11 @@
     ],
     "n_scenarios": 97
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 3
+   },
    "status": "failed",
    "notes_complete": null,
    "marked_complete": false,
@@ -9204,6 +9302,11 @@
   "XT27": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 78
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 78

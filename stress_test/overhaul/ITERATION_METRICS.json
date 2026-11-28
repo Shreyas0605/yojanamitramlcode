@@ -1,0 +1,1192 @@
+[
+ {
+  "run": "iter1_extended",
+  "conditions": 290,
+  "label_counts": {
+   "correct": 199,
+   "fallback_ok": 34,
+   "partial": 2,
+   "not_discriminating": 5,
+   "boundary": 1,
+   "inverted": 3,
+   "wrong_attribute": 1,
+   "self_assessed": 6,
+   "unscorable": 1,
+   "missed": 38
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 312,
+  "mandatory_recall": 0.8007,
+  "mandatory_recall_ratio": "229/286",
+  "semantic_correctness_of_extracted": 0.9246,
+  "semantic_correctness_of_extracted_ratio": "233/252",
+  "per_scheme_complete_coverage": 0.2593,
+  "per_scheme_complete_coverage_ratio": "7/27",
+  "logic_correctness": 0.2963,
+  "logic_correctness_ratio": "8/27",
+  "negative_conditions": 0.8833,
+  "negative_conditions_ratio": "53/60",
+  "custom_attributes": 0.8291,
+  "custom_attributes_ratio": "131/158",
+  "subjective_handling": 0.5,
+  "subjective_handling_ratio": "10/20",
+  "question_coverage_or_unresolved": 0.8077,
+  "question_coverage_or_unresolved_ratio": "231/286",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "312/312",
+  "requirement_precision": 0.6667,
+  "requirement_precision_ratio": "208/312",
+  "efficiency": {
+   "schemes": 27,
+   "status": {
+    "ok": 19,
+    "incomplete": 6,
+    "failed": 2
+   },
+   "calls_per_scheme_mean": 4.85,
+   "calls_per_scheme_max": 13,
+   "llm_seconds_per_scheme_median": 53.9,
+   "wall_seconds_per_scheme_median": 60.6,
+   "run_elapsed_s": 592.4,
+   "calls_by_stage": {
+    "extract": 28,
+    "verify": 60,
+    "repair": 32,
+    "correct": 11
+   },
+   "calls_by_provider": {
+    "nvidia": 130,
+    "nvidia_alt": 1
+   }
+  }
+ },
+ {
+  "run": "iter1_original",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 145,
+   "fallback_ok": 21,
+   "document_listed": 1,
+   "boundary": 1,
+   "missed": 1
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 174,
+  "mandatory_recall": 0.9881,
+  "mandatory_recall_ratio": "166/168",
+  "semantic_correctness_of_extracted": 0.994,
+  "semantic_correctness_of_extracted_ratio": "167/168",
+  "per_scheme_complete_coverage": 0.9333,
+  "per_scheme_complete_coverage_ratio": "28/30",
+  "logic_correctness": 0.8667,
+  "logic_correctness_ratio": "26/30",
+  "negative_conditions": 1.0,
+  "negative_conditions_ratio": "27/27",
+  "custom_attributes": 0.9853,
+  "custom_attributes_ratio": "67/68",
+  "subjective_handling": 1.0,
+  "subjective_handling_ratio": "11/11",
+  "question_coverage_or_unresolved": 0.9881,
+  "question_coverage_or_unresolved_ratio": "166/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "174/174",
+  "requirement_precision": 0.9368,
+  "requirement_precision_ratio": "163/174",
+  "efficiency": {
+   "schemes": 30,
+   "status": {
+    "ok": 30
+   },
+   "calls_per_scheme_mean": 3.47,
+   "calls_per_scheme_max": 7,
+   "llm_seconds_per_scheme_median": 12.9,
+   "wall_seconds_per_scheme_median": 12.9,
+   "run_elapsed_s": 227.7,
+   "calls_by_stage": {
+    "extract": 31,
+    "verify": 42,
+    "repair": 11,
+    "correct": 20
+   },
+   "calls_by_provider": {
+    "nvidia": 103,
+    "nvidia_alt": 1
+   }
+  }
+ },
+ {
+  "run": "iter2_original",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 149,
+   "fallback_ok": 18,
+   "document_listed": 1,
+   "missed": 1
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 189,
+  "mandatory_recall": 0.994,
+  "mandatory_recall_ratio": "167/168",
+  "semantic_correctness_of_extracted": 1.0,
+  "semantic_correctness_of_extracted_ratio": "168/168",
+  "per_scheme_complete_coverage": 0.9667,
+  "per_scheme_complete_coverage_ratio": "29/30",
+  "logic_correctness": 0.9,
+  "logic_correctness_ratio": "27/30",
+  "negative_conditions": 1.0,
+  "negative_conditions_ratio": "27/27",
+  "custom_attributes": 0.9853,
+  "custom_attributes_ratio": "67/68",
+  "subjective_handling": 1.0,
+  "subjective_handling_ratio": "11/11",
+  "question_coverage_or_unresolved": 0.994,
+  "question_coverage_or_unresolved_ratio": "167/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "189/189",
+  "requirement_precision": 0.873,
+  "requirement_precision_ratio": "165/189",
+  "efficiency": {
+   "schemes": 30,
+   "status": {
+    "ok": 29,
+    "incomplete": 1
+   },
+   "calls_per_scheme_mean": 3.43,
+   "calls_per_scheme_max": 7,
+   "llm_seconds_per_scheme_median": 12.9,
+   "wall_seconds_per_scheme_median": 13.0,
+   "run_elapsed_s": 188.8,
+   "calls_by_stage": {
+    "extract": 31,
+    "correct": 21,
+    "verify": 41,
+    "repair": 10
+   },
+   "calls_by_provider": {
+    "nvidia": 102,
+    "nvidia_alt": 1
+   }
+  }
+ },
+ {
+  "run": "iter3_extended",
+  "conditions": 290,
+  "label_counts": {
+   "correct": 216,
+   "fallback_ok": 42,
+   "document_listed": 2,
+   "partial": 2,
+   "not_discriminating": 3,
+   "boundary": 2,
+   "inverted": 2,
+   "wrong_attribute": 1,
+   "self_assessed": 5,
+   "missed": 15
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 360,
+  "mandatory_recall": 0.8951,
+  "mandatory_recall_ratio": "256/286",
+  "semantic_correctness_of_extracted": 0.9455,
+  "semantic_correctness_of_extracted_ratio": "260/275",
+  "per_scheme_complete_coverage": 0.3333,
+  "per_scheme_complete_coverage_ratio": "9/27",
+  "logic_correctness": 0.3333,
+  "logic_correctness_ratio": "9/27",
+  "negative_conditions": 0.95,
+  "negative_conditions_ratio": "57/60",
+  "custom_attributes": 0.9241,
+  "custom_attributes_ratio": "146/158",
+  "subjective_handling": 0.6,
+  "subjective_handling_ratio": "12/20",
+  "question_coverage_or_unresolved": 0.9196,
+  "question_coverage_or_unresolved_ratio": "263/286",
+  "evidence_traceability": 0.9972,
+  "evidence_traceability_ratio": "359/360",
+  "requirement_precision": 0.6472,
+  "requirement_precision_ratio": "233/360",
+  "efficiency": {
+   "schemes": 27,
+   "status": {
+    "ok": 21,
+    "incomplete": 6
+   },
+   "calls_per_scheme_mean": 5.52,
+   "calls_per_scheme_max": 10,
+   "llm_seconds_per_scheme_median": 77.7,
+   "wall_seconds_per_scheme_median": 82.4,
+   "run_elapsed_s": 1307.1,
+   "calls_by_stage": {
+    "extract": 30,
+    "verify": 61,
+    "repair": 32,
+    "salvage": 2,
+    "correct": 24
+   },
+   "calls_by_provider": {
+    "nvidia": 140,
+    "nvidia_alt": 6
+   }
+  },
+  "e2e": {
+   "n": 1028,
+   "match": 629,
+   "false_eligible": 25,
+   "false_ineligible": 125,
+   "unresolved": 249,
+   "premature_decision": 0,
+   "errors": 0
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 37,
+    "match": 14,
+    "false_eligible": 0,
+    "false_ineligible": 10,
+    "unresolved": 13,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 286,
+    "match": 176,
+    "false_eligible": 12,
+    "false_ineligible": 16,
+    "unresolved": 82,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 286,
+    "match": 160,
+    "false_eligible": 9,
+    "false_ineligible": 75,
+    "unresolved": 42,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 324,
+    "match": 248,
+    "false_eligible": 3,
+    "false_ineligible": 1,
+    "unresolved": 72,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 14,
+    "match": 5,
+    "false_eligible": 0,
+    "false_ineligible": 4,
+    "unresolved": 5,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 25,
+    "match": 12,
+    "false_eligible": 0,
+    "false_ineligible": 7,
+    "unresolved": 6,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 36,
+    "match": 5,
+    "false_eligible": 0,
+    "false_ineligible": 11,
+    "unresolved": 20,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 20,
+    "match": 9,
+    "false_eligible": 1,
+    "false_ineligible": 1,
+    "unresolved": 9,
+    "premature_decision": 0,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "run": "iter3_original",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 148,
+   "fallback_ok": 18,
+   "document_listed": 1,
+   "missed": 2
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 183,
+  "mandatory_recall": 0.994,
+  "mandatory_recall_ratio": "167/168",
+  "semantic_correctness_of_extracted": 1.0,
+  "semantic_correctness_of_extracted_ratio": "167/167",
+  "per_scheme_complete_coverage": 0.9667,
+  "per_scheme_complete_coverage_ratio": "29/30",
+  "logic_correctness": 0.9333,
+  "logic_correctness_ratio": "28/30",
+  "negative_conditions": 1.0,
+  "negative_conditions_ratio": "27/27",
+  "custom_attributes": 0.9853,
+  "custom_attributes_ratio": "67/68",
+  "subjective_handling": 1.0,
+  "subjective_handling_ratio": "11/11",
+  "question_coverage_or_unresolved": 0.994,
+  "question_coverage_or_unresolved_ratio": "167/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "183/183",
+  "requirement_precision": 0.9016,
+  "requirement_precision_ratio": "165/183",
+  "efficiency": {
+   "schemes": 30,
+   "status": {
+    "ok": 29,
+    "incomplete": 1
+   },
+   "calls_per_scheme_mean": 3.33,
+   "calls_per_scheme_max": 7,
+   "llm_seconds_per_scheme_median": 11.6,
+   "wall_seconds_per_scheme_median": 11.6,
+   "run_elapsed_s": 176.4,
+   "calls_by_stage": {
+    "extract": 31,
+    "verify": 43,
+    "repair": 12,
+    "correct": 14
+   },
+   "calls_by_provider": {
+    "nvidia": 99,
+    "nvidia_alt": 1
+   }
+  },
+  "e2e": {
+   "n": 723,
+   "match": 687,
+   "false_eligible": 4,
+   "false_ineligible": 0,
+   "unresolved": 32,
+   "premature_decision": 0,
+   "errors": 0
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 33,
+    "match": 32,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 168,
+    "match": 158,
+    "false_eligible": 2,
+    "false_ineligible": 0,
+    "unresolved": 8,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 168,
+    "match": 162,
+    "false_eligible": 2,
+    "false_ineligible": 0,
+    "unresolved": 4,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 312,
+    "match": 300,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 12,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 12,
+    "match": 12,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 21,
+    "match": 20,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 6,
+    "match": 2,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 4,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 3,
+    "match": 1,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 2,
+    "premature_decision": 0,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "run": "iter4_extended",
+  "conditions": 290,
+  "label_counts": {
+   "correct": 211,
+   "fallback_ok": 31,
+   "document_listed": 1,
+   "partial": 2,
+   "not_discriminating": 2,
+   "wrong_attribute": 1,
+   "self_assessed": 5,
+   "not_mandatory": 2,
+   "missed": 35
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 392,
+  "mandatory_recall": 0.8357,
+  "mandatory_recall_ratio": "239/286",
+  "semantic_correctness_of_extracted": 0.9529,
+  "semantic_correctness_of_extracted_ratio": "243/255",
+  "per_scheme_complete_coverage": 0.3704,
+  "per_scheme_complete_coverage_ratio": "10/27",
+  "logic_correctness": 0.3704,
+  "logic_correctness_ratio": "10/27",
+  "negative_conditions": 0.8,
+  "negative_conditions_ratio": "48/60",
+  "custom_attributes": 0.8861,
+  "custom_attributes_ratio": "140/158",
+  "subjective_handling": 0.55,
+  "subjective_handling_ratio": "11/20",
+  "question_coverage_or_unresolved": 0.8566,
+  "question_coverage_or_unresolved_ratio": "245/286",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "392/392",
+  "requirement_precision": 0.5561,
+  "requirement_precision_ratio": "218/392",
+  "efficiency": {
+   "schemes": 27,
+   "status": {
+    "ok": 18,
+    "incomplete": 7,
+    "deferred": 2
+   },
+   "calls_per_scheme_mean": 5.33,
+   "calls_per_scheme_max": 14,
+   "llm_seconds_per_scheme_median": 68.7,
+   "wall_seconds_per_scheme_median": 102.7,
+   "run_elapsed_s": 850.8,
+   "calls_by_stage": {
+    "extract": 28,
+    "verify": 64,
+    "repair": 37,
+    "correct": 15
+   },
+   "calls_by_provider": {
+    "nvidia": 123,
+    "nvidia_alt": 20
+   }
+  },
+  "e2e": {
+   "n": 956,
+   "match": 592,
+   "false_eligible": 24,
+   "false_ineligible": 51,
+   "unresolved": 287,
+   "premature_decision": 0,
+   "errors": 2
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 34,
+    "match": 14,
+    "false_eligible": 0,
+    "false_ineligible": 2,
+    "unresolved": 18,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 266,
+    "match": 159,
+    "false_eligible": 10,
+    "false_ineligible": 8,
+    "unresolved": 89,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 266,
+    "match": 180,
+    "false_eligible": 10,
+    "false_ineligible": 26,
+    "unresolved": 50,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 300,
+    "match": 196,
+    "false_eligible": 4,
+    "false_ineligible": 6,
+    "unresolved": 94,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 12,
+    "match": 6,
+    "false_eligible": 0,
+    "false_ineligible": 2,
+    "unresolved": 4,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 23,
+    "match": 13,
+    "false_eligible": 0,
+    "false_ineligible": 1,
+    "unresolved": 9,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 34,
+    "match": 14,
+    "false_eligible": 0,
+    "false_ineligible": 5,
+    "unresolved": 15,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 19,
+    "match": 10,
+    "false_eligible": 0,
+    "false_ineligible": 1,
+    "unresolved": 8,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "extraction": {
+    "n": 2,
+    "match": 0,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 2
+   }
+  }
+ },
+ {
+  "run": "iter4_original",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 149,
+   "fallback_ok": 19,
+   "missed": 1
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 201,
+  "mandatory_recall": 1.0,
+  "mandatory_recall_ratio": "168/168",
+  "semantic_correctness_of_extracted": 1.0,
+  "semantic_correctness_of_extracted_ratio": "168/168",
+  "per_scheme_complete_coverage": 1.0,
+  "per_scheme_complete_coverage_ratio": "30/30",
+  "logic_correctness": 1.0,
+  "logic_correctness_ratio": "30/30",
+  "negative_conditions": 1.0,
+  "negative_conditions_ratio": "27/27",
+  "custom_attributes": 1.0,
+  "custom_attributes_ratio": "68/68",
+  "subjective_handling": 1.0,
+  "subjective_handling_ratio": "11/11",
+  "question_coverage_or_unresolved": 1.0,
+  "question_coverage_or_unresolved_ratio": "168/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "201/201",
+  "requirement_precision": 0.8209,
+  "requirement_precision_ratio": "165/201",
+  "efficiency": {
+   "schemes": 30,
+   "status": {
+    "ok": 30
+   },
+   "calls_per_scheme_mean": 2.6,
+   "calls_per_scheme_max": 7,
+   "llm_seconds_per_scheme_median": 7.6,
+   "wall_seconds_per_scheme_median": 7.6,
+   "run_elapsed_s": 173.5,
+   "calls_by_stage": {
+    "extract": 31,
+    "verify": 37,
+    "repair": 6,
+    "correct": 4
+   },
+   "calls_by_provider": {
+    "nvidia": 78
+   }
+  },
+  "e2e": {
+   "n": 723,
+   "match": 722,
+   "false_eligible": 0,
+   "false_ineligible": 0,
+   "unresolved": 1,
+   "premature_decision": 0,
+   "errors": 0
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 33,
+    "match": 33,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 168,
+    "match": 167,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 168,
+    "match": 168,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 312,
+    "match": 312,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 12,
+    "match": 12,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 21,
+    "match": 21,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 6,
+    "match": 6,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 3,
+    "match": 3,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "run": "iter5_extended",
+  "conditions": 290,
+  "label_counts": {
+   "correct": 229,
+   "fallback_ok": 29,
+   "partial": 2,
+   "not_discriminating": 5,
+   "boundary": 2,
+   "inverted": 3,
+   "wrong_attribute": 1,
+   "self_assessed": 1,
+   "not_mandatory": 1,
+   "unscorable": 1,
+   "missed": 16
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 415,
+  "mandatory_recall": 0.8881,
+  "mandatory_recall_ratio": "254/286",
+  "semantic_correctness_of_extracted": 0.9416,
+  "semantic_correctness_of_extracted_ratio": "258/274",
+  "per_scheme_complete_coverage": 0.2593,
+  "per_scheme_complete_coverage_ratio": "7/27",
+  "logic_correctness": 0.2963,
+  "logic_correctness_ratio": "8/27",
+  "negative_conditions": 0.9333,
+  "negative_conditions_ratio": "56/60",
+  "custom_attributes": 0.8924,
+  "custom_attributes_ratio": "141/158",
+  "subjective_handling": 0.8,
+  "subjective_handling_ratio": "16/20",
+  "question_coverage_or_unresolved": 0.9336,
+  "question_coverage_or_unresolved_ratio": "267/286",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "415/415",
+  "requirement_precision": 0.5735,
+  "requirement_precision_ratio": "238/415",
+  "efficiency": {
+   "schemes": 27,
+   "status": {
+    "ok": 20,
+    "incomplete": 7
+   },
+   "calls_per_scheme_mean": 5.7,
+   "calls_per_scheme_max": 10,
+   "llm_seconds_per_scheme_median": 128.2,
+   "wall_seconds_per_scheme_median": 128.8,
+   "run_elapsed_s": 1650.6,
+   "calls_by_stage": {
+    "extract": 30,
+    "verify": 66,
+    "repair": 36,
+    "correct": 20,
+    "salvage": 2
+   },
+   "calls_by_provider": {
+    "nvidia": 83,
+    "nvidia_alt": 69
+   }
+  },
+  "e2e": {
+   "n": 1028,
+   "match": 715,
+   "false_eligible": 17,
+   "false_ineligible": 19,
+   "unresolved": 277,
+   "premature_decision": 0,
+   "errors": 0
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 37,
+    "match": 24,
+    "false_eligible": 0,
+    "false_ineligible": 3,
+    "unresolved": 10,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 286,
+    "match": 171,
+    "false_eligible": 8,
+    "false_ineligible": 2,
+    "unresolved": 105,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 286,
+    "match": 238,
+    "false_eligible": 8,
+    "false_ineligible": 11,
+    "unresolved": 29,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 324,
+    "match": 228,
+    "false_eligible": 1,
+    "false_ineligible": 2,
+    "unresolved": 93,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 14,
+    "match": 11,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 3,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 25,
+    "match": 17,
+    "false_eligible": 0,
+    "false_ineligible": 1,
+    "unresolved": 7,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 36,
+    "match": 16,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 20,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 20,
+    "match": 10,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 10,
+    "premature_decision": 0,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "run": "iter5_original",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 147,
+   "fallback_ok": 21,
+   "missed": 1
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 202,
+  "mandatory_recall": 1.0,
+  "mandatory_recall_ratio": "168/168",
+  "semantic_correctness_of_extracted": 1.0,
+  "semantic_correctness_of_extracted_ratio": "168/168",
+  "per_scheme_complete_coverage": 1.0,
+  "per_scheme_complete_coverage_ratio": "30/30",
+  "logic_correctness": 1.0,
+  "logic_correctness_ratio": "30/30",
+  "negative_conditions": 1.0,
+  "negative_conditions_ratio": "27/27",
+  "custom_attributes": 1.0,
+  "custom_attributes_ratio": "68/68",
+  "subjective_handling": 1.0,
+  "subjective_handling_ratio": "11/11",
+  "question_coverage_or_unresolved": 1.0,
+  "question_coverage_or_unresolved_ratio": "168/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "202/202",
+  "requirement_precision": 0.8168,
+  "requirement_precision_ratio": "165/202",
+  "efficiency": {
+   "schemes": 30,
+   "status": {
+    "ok": 29,
+    "incomplete": 1
+   },
+   "calls_per_scheme_mean": 3,
+   "calls_per_scheme_max": 8,
+   "llm_seconds_per_scheme_median": 18.7,
+   "wall_seconds_per_scheme_median": 18.7,
+   "run_elapsed_s": 400.6,
+   "calls_by_stage": {
+    "extract": 31,
+    "verify": 42,
+    "repair": 11,
+    "correct": 6
+   },
+   "calls_by_provider": {
+    "nvidia": 37,
+    "nvidia_alt": 53
+   }
+  },
+  "e2e": {
+   "n": 723,
+   "match": 709,
+   "false_eligible": 0,
+   "false_ineligible": 0,
+   "unresolved": 14,
+   "premature_decision": 0,
+   "errors": 0
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 33,
+    "match": 32,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 168,
+    "match": 164,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 4,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 168,
+    "match": 168,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 312,
+    "match": 304,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 8,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 12,
+    "match": 12,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 21,
+    "match": 20,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 6,
+    "match": 6,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 3,
+    "match": 3,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "run": "iter6_original",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 153,
+   "fallback_ok": 16
+  },
+  "incomplete_marked_complete": [],
+  "requirements": 202,
+  "mandatory_recall": 1.0,
+  "mandatory_recall_ratio": "168/168",
+  "semantic_correctness_of_extracted": 1.0,
+  "semantic_correctness_of_extracted_ratio": "169/169",
+  "per_scheme_complete_coverage": 1.0,
+  "per_scheme_complete_coverage_ratio": "30/30",
+  "logic_correctness": 1.0,
+  "logic_correctness_ratio": "30/30",
+  "negative_conditions": 1.0,
+  "negative_conditions_ratio": "27/27",
+  "custom_attributes": 1.0,
+  "custom_attributes_ratio": "68/68",
+  "subjective_handling": 1.0,
+  "subjective_handling_ratio": "11/11",
+  "question_coverage_or_unresolved": 1.0,
+  "question_coverage_or_unresolved_ratio": "168/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "202/202",
+  "requirement_precision": 0.8317,
+  "requirement_precision_ratio": "168/202",
+  "efficiency": {
+   "schemes": 30,
+   "status": {
+    "ok": 29,
+    "incomplete": 1
+   },
+   "calls_per_scheme_mean": 2.6,
+   "calls_per_scheme_max": 8,
+   "llm_seconds_per_scheme_median": 16.1,
+   "wall_seconds_per_scheme_median": 16.2,
+   "run_elapsed_s": 10311.6,
+   "calls_by_stage": {
+    "extract": 31,
+    "verify": 37,
+    "repair": 6,
+    "correct": 4
+   },
+   "calls_by_provider": {
+    "nvidia": 38,
+    "nvidia_alt": 40
+   }
+  },
+  "e2e": {
+   "n": 723,
+   "match": 685,
+   "false_eligible": 0,
+   "false_ineligible": 0,
+   "unresolved": 38,
+   "premature_decision": 0,
+   "errors": 0
+  },
+  "e2e_by_kind": {
+   "all_pass": {
+    "n": 33,
+    "match": 32,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "fail_one": {
+    "n": 168,
+    "match": 147,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 21,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "missing_one": {
+    "n": 168,
+    "match": 166,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 2,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "nested": {
+    "n": 312,
+    "match": 300,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 12,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "conflict": {
+    "n": 12,
+    "match": 11,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "stale": {
+    "n": 21,
+    "match": 20,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 1,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "one_or_branch": {
+    "n": 6,
+    "match": 6,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   },
+   "all_or_fail": {
+    "n": 3,
+    "match": 3,
+    "false_eligible": 0,
+    "false_ineligible": 0,
+    "unresolved": 0,
+    "premature_decision": 0,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "run": "BASELINE_RECOMPUTED",
+  "conditions": 169,
+  "label_counts": {
+   "correct": 119,
+   "document_listed": 1,
+   "not_discriminating": 7,
+   "inverted": 1,
+   "wrong_attribute": 4,
+   "self_assessed": 9,
+   "dropped_na": 2,
+   "missed": 26
+  },
+  "incomplete_marked_complete": [
+   "ST29"
+  ],
+  "requirements": 146,
+  "mandatory_recall": 0.7083,
+  "mandatory_recall_ratio": "119/168",
+  "semantic_correctness_of_extracted": 0.8392,
+  "semantic_correctness_of_extracted_ratio": "120/143",
+  "per_scheme_complete_coverage": 0.5333,
+  "per_scheme_complete_coverage_ratio": "16/30",
+  "logic_correctness": 0.5333,
+  "logic_correctness_ratio": "16/30",
+  "negative_conditions": 0.7778,
+  "negative_conditions_ratio": "21/27",
+  "custom_attributes": 0.6471,
+  "custom_attributes_ratio": "44/68",
+  "subjective_handling": 0.0,
+  "subjective_handling_ratio": "0/11",
+  "question_coverage_or_unresolved": 0.7083,
+  "question_coverage_or_unresolved_ratio": "119/168",
+  "evidence_traceability": 1.0,
+  "evidence_traceability_ratio": "146/146",
+  "requirement_precision": 0.8082,
+  "requirement_precision_ratio": "118/146"
+ }
+]

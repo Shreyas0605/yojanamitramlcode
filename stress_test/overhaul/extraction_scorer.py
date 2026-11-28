@@ -70,7 +70,9 @@ _STOP = {"the", "a", "an", "of", "and", "or", "to", "in", "on", "for", "by", "wi
 
 
 def norm(s: str) -> str:
-    s = (s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    import html as _html
+    # HTML entities (&#39; in copied portal text) are the same characters as the decoded quote
+    s = _html.unescape(s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = re.sub(r"[^a-z0-9%₹]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 

@@ -23,9 +23,14 @@
    "rate": 0.9667
   },
   "logic_correctness": {
-   "numerator": 28,
+   "numerator": 27,
    "denominator": 30,
-   "rate": 0.9333
+   "rate": 0.9
+  },
+  "logic_structural_correctness": {
+   "numerator": 29,
+   "denominator": 30,
+   "rate": 0.9667
   },
   "negative_conditions": {
    "numerator": 27,
@@ -43,9 +48,9 @@
    "rate": 1.0
   },
   "question_coverage_or_unresolved": {
-   "numerator": 164,
+   "numerator": 167,
    "denominator": 168,
-   "rate": 0.9762
+   "rate": 0.994
   },
   "evidence_traceability": {
    "numerator": 189,
@@ -4536,6 +4541,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4551,6 +4561,11 @@
   "ST02": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 16
@@ -4574,6 +4589,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4589,6 +4609,11 @@
   "ST04": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 16
@@ -4609,6 +4634,11 @@
   "ST05": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4634,6 +4664,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4653,6 +4688,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4667,6 +4707,11 @@
   "ST08": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -4690,6 +4735,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4709,6 +4759,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "incomplete",
    "notes_complete": false,
    "marked_complete": false,
@@ -4719,6 +4774,11 @@
   "ST11": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 16
@@ -4742,6 +4802,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4756,6 +4821,11 @@
   "ST13": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -4775,6 +4845,11 @@
   "ST14": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -4799,6 +4874,11 @@
     "mismatches": [],
     "n_scenarios": 57
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 57
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4817,8 +4897,47 @@
   "ST16": {
    "complete_coverage": true,
    "logic": {
-    "correct": true,
-    "mismatches": [],
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 24
+   },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
     "n_scenarios": 24
    },
    "status": "ok",
@@ -4835,6 +4954,11 @@
   "ST17": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 20
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 20
@@ -4858,6 +4982,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4874,6 +5003,11 @@
   "ST19": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4899,6 +5033,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4914,6 +5053,11 @@
   "ST21": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4939,6 +5083,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4954,6 +5103,11 @@
   "ST23": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4979,6 +5133,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4994,6 +5153,11 @@
   "ST25": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -5016,6 +5180,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -5032,6 +5201,11 @@
   "ST27": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -5063,6 +5237,11 @@
      }
     ],
     "n_scenarios": 120
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 119
    },
    "status": "ok",
    "notes_complete": true,
@@ -5098,6 +5277,11 @@
   "ST29": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 118
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 118
@@ -5149,6 +5333,11 @@
      }
     ],
     "n_scenarios": 118
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 117
    },
    "status": "ok",
    "notes_complete": true,

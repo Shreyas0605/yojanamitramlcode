@@ -48,9 +48,9 @@
    "rate": 1.0
   },
   "question_coverage_or_unresolved": {
-   "numerator": 161,
+   "numerator": 167,
    "denominator": 168,
-   "rate": 0.9583
+   "rate": 0.994
   },
   "evidence_traceability": {
    "numerator": 183,

@@ -449,6 +449,12 @@ def answer_for(question, reqs, conds, sc, logic):
         if gt_in_hectares and "hectare" in c["source_text"].lower() and "acre" in ((a.unit or "") + aid):
             num = num * SC.HECTARE_TO_ACRE
         unit_text = ((a.unit or "") + " " + a.label + " " + (a.question or "") + " " + aid).lower()
+        if "month" in unit_text and "income" in str(c.get("expected_attribute") or ""):
+            num = num / 12.0              # the question asks the MONTHLY amount of an annual ground-truth income
+            if a.type == A.INT:           # whole rupees, rounded to stay on the tested side of the limit
+                import math
+                upper = op in ("lte", "lt")
+                num = (math.floor(num) if upper else math.ceil(num)) if t else (math.ceil(num) if upper else math.floor(num))
         if "crore" in unit_text and num >= 100000:
             num = num / 10000000.0
         elif "lakh" in unit_text and num >= 1000:

@@ -2,8 +2,8 @@
  "metrics": {
   "conditions": 169,
   "label_counts": {
-   "correct": 144,
-   "fallback_ok": 22,
+   "correct": 145,
+   "fallback_ok": 21,
    "document_listed": 1,
    "boundary": 1,
    "missed": 1
@@ -24,9 +24,14 @@
    "rate": 0.9333
   },
   "logic_correctness": {
-   "numerator": 27,
+   "numerator": 26,
    "denominator": 30,
-   "rate": 0.9
+   "rate": 0.8667
+  },
+  "logic_structural_correctness": {
+   "numerator": 29,
+   "denominator": 30,
+   "rate": 0.9667
   },
   "negative_conditions": {
    "numerator": 27,
@@ -49,17 +54,17 @@
    "rate": 0.9881
   },
   "evidence_traceability": {
-   "numerator": 173,
-   "denominator": 173,
+   "numerator": 174,
+   "denominator": 174,
    "rate": 1.0
   },
   "requirement_precision": {
    "numerator": 163,
-   "denominator": 173,
-   "rate": 0.9422
+   "denominator": 174,
+   "rate": 0.9368
   },
   "incomplete_marked_complete": [],
-  "total_extracted_requirements": 173
+  "total_extracted_requirements": 174
  },
  "conditions": {
   "ST01-C01": {
@@ -1562,9 +1567,9 @@
    "source_text": "applicant"
   },
   "ST16-C02": {
-   "label": "fallback_ok",
-   "detail": "asked verbatim as a condition question",
-   "best": "R1",
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
    "candidates": [
     {
      "req": "R1",
@@ -1582,8 +1587,8 @@
      "operator": "is_true",
      "value": null,
      "negate": false,
-     "label": "unrelated",
-     "detail": "unrelated: attribute is about aadhaar, link, record",
+     "label": "correct",
+     "detail": "",
      "overlap": 0.67
     }
    ],
@@ -1986,8 +1991,8 @@
      "operator": "is_true",
      "value": null,
      "negate": true,
-     "label": "unrelated",
-     "detail": "unrelated: attribute is about interest, receiv, subsidy",
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
      "overlap": 1.0
     }
    ],
@@ -4547,6 +4552,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4566,6 +4576,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4581,6 +4596,11 @@
   "ST03": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 16
@@ -4613,6 +4633,11 @@
     ],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4629,6 +4654,11 @@
   "ST05": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4653,6 +4683,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4667,6 +4702,11 @@
   "ST07": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -4689,6 +4729,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4703,6 +4748,11 @@
   "ST09": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -4725,6 +4775,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4739,6 +4794,11 @@
   "ST11": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 16
@@ -4762,6 +4822,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4776,6 +4841,11 @@
   "ST13": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -4798,10 +4868,15 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
-   "requirements": 3,
+   "requirements": 4,
    "questions": 4,
    "q_reasons": [
     "Applicant must hold a valid GST registration certificate OR Udyam registration",
@@ -4813,6 +4888,11 @@
   "ST15": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 57
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 57
@@ -4834,8 +4914,47 @@
   "ST16": {
    "complete_coverage": true,
    "logic": {
-    "correct": true,
-    "mismatches": [],
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 24
+   },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
     "n_scenarios": 24
    },
    "status": "ok",
@@ -4852,6 +4971,11 @@
   "ST17": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 20
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 20
@@ -4875,6 +4999,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4889,6 +5018,11 @@
   "ST19": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4914,6 +5048,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4929,6 +5068,11 @@
   "ST21": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4953,6 +5097,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -4968,6 +5117,11 @@
   "ST23": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 32
@@ -4992,6 +5146,11 @@
     "mismatches": [],
     "n_scenarios": 8
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -5006,6 +5165,11 @@
   "ST25": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -5028,6 +5192,11 @@
     "mismatches": [],
     "n_scenarios": 16
    },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 16
+   },
    "status": "ok",
    "notes_complete": true,
    "marked_complete": true,
@@ -5043,6 +5212,11 @@
   "ST27": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 8
@@ -5073,6 +5247,11 @@
      }
     ],
     "n_scenarios": 120
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 119
    },
    "status": "ok",
    "notes_complete": true,
@@ -5109,6 +5288,11 @@
   "ST29": {
    "complete_coverage": true,
    "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 118
+   },
+   "logic_structural": {
     "correct": true,
     "mismatches": [],
     "n_scenarios": 118
@@ -5160,6 +5344,11 @@
      }
     ],
     "n_scenarios": 118
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 117
    },
    "status": "ok",
    "notes_complete": true,
