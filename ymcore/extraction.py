@@ -861,6 +861,11 @@ def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict
             if rp:
                 add(r.id, rp)
     parent = _parent_ops(ex.logic.model_dump())
+    aw_used = {r.applies_when.attribute for r in ex.requirements if r.applies_when}
+    for r in ex.requirements:
+        if r.mandatory and r.id not in parent and r.attribute not in aw_used:
+            add(r.id, "this requirement is not in the logic tree — put it where it belongs (ALL / ANY group); "
+                      "only a requirement that merely defines a fact used by applies_when may stay outside")
     for r in ex.requirements:
         text = _req_text(r)
         if G.exception_clause(text):
@@ -1668,6 +1673,15 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
     logic = prune_tree(logic, {k for k, rq in all_reqs.items() if rq.get("mandatory", True)}) or {"op": "all", "items": []}
     in_tree = set(tree_requirement_ids(logic))
     missing = [rid for rid, rq in all_reqs.items() if rq["mandatory"] and rid not in in_tree]
+    # A requirement outside the tree whose fact is only used by another rule's applies_when is the
+    # DEFINITION of that fact ("operates in hilly areas" for "100 members in hilly areas, else 300"),
+    # not a condition for everyone: it is never appended.
+    aw_attrs = {(rq.get("applies_when") or {}).get("attribute") for rq in all_reqs.values() if rq.get("applies_when")}
+    carriers = [rid for rid in missing if all_reqs[rid].get("attribute") in aw_attrs]
+    for rid in carriers:
+        notes.setdefault("definitions", []).append({"id": rid, "attribute": all_reqs[rid]["attribute"]})
+        all_reqs.pop(rid)
+    missing = [rid for rid in missing if rid not in carriers]
     if missing:
         logic = {"op": "all", "items": [logic] + missing}
     logic = _geo_repair(all_reqs, logic, notes)

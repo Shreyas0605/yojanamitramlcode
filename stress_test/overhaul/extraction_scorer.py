@@ -749,7 +749,8 @@ def _aw_key(aw) -> Optional[str]:
     return json.dumps({"a": reg_attr(aw.get("attribute")), "o": aw.get("operator"), "v": aw.get("value")}, sort_keys=True)
 
 
-def score_logic(scheme_gt: dict, logic_gt, cond_scores: dict, result: dict, legacy: bool, csupp=None) -> dict:
+def score_logic(scheme_gt: dict, logic_gt, cond_scores: dict, result: dict, legacy: bool, csupp=None,
+                structural: bool = False) -> dict:
     """Map each GT condition to its best requirement, then compare tree outcomes.
 
     Conditional rules (applies_when) are simulated per PERSONA: in each persona only the conditional
@@ -769,9 +770,26 @@ def score_logic(scheme_gt: dict, logic_gt, cond_scores: dict, result: dict, lega
         sc = cond_scores.get(cid, {})
         if sc.get("label") in ("correct", "fallback_ok", "partial") and sc.get("best"):
             req_conds.setdefault(sc["best"], []).append(cid)
+    # a verbatim question stands for every condition its quoted text contains (e.g. "must be unmarried
+    # except for those enrolled in PG" covers the rule AND its exception)
+    for rid, rq in reqs.items():
+        if not is_condition_question(rq):
+            continue
+        qt = norm(rq.get("condition_text") or rq.get("evidence") or "")
+        qtok = content_toks(qt)
+        for c in conds:
+            ct = content_toks(c["source_text"])
+            if c["condition_id"] in req_conds.get(rid, []):
+                continue
+            if norm(c["source_text"]) in qt or (ct and len(ct & qtok) / len(ct) >= 0.9):
+                req_conds.setdefault(rid, []).append(c["condition_id"])
     mism, n = [], 0
+    unrepresented = {cid for cid in cond_ids if not any(cid in v for v in req_conds.values())}
     for persona in personas:
         na = {cid for cid, k in aw_of.items() if k and k != persona}
+        if structural:
+            # structure only: conditions the extraction did not represent are left out (counted by recall)
+            na |= unrepresented
         active = [c for c in cond_ids if c not in na]
         for s0 in scenarios(active, logic_gt):
             n += 1
@@ -913,9 +931,10 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
         ok_all = all(cs[c["condition_id"]]["label"] in ("correct", "fallback_ok", "document_listed") for c in mand)
         logic_gt = ssupp.get("logic") or s.get("logic")
         lg = score_logic(s, logic_gt, cs, r, legacy, csupp) if logic_gt else None
+        lgs = score_logic(s, logic_gt, cs, r, legacy, csupp, structural=True) if logic_gt else None
         questions = r.get("questions_generated") or []
         q_reasons = {q_r for q in questions for q_r in (q.get("reasons") or [])}
-        per_scheme[code] = {"complete_coverage": ok_all, "logic": lg, "status": r.get("status"),
+        per_scheme[code] = {"complete_coverage": ok_all, "logic": lg, "logic_structural": lgs, "status": r.get("status"),
                             "notes_complete": notes.get("complete"), "marked_complete": marked_complete,
                             "requirements": len(reqs), "questions": len(questions),
                             "q_reasons": sorted(q_reasons)}
@@ -948,6 +967,7 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
     subj = [v for v in per_cond.values() if v.get("fallback")]
     matched = [v for v in per_cond.values() if v["label"] not in ("missed",)]
     logic_rows = [p["logic"] for p in per_scheme.values() if p.get("logic")]
+    logic_struct = [p["logic_structural"] for p in per_scheme.values() if p.get("logic_structural")]
     metrics = {
         "conditions": len(per_cond),
         "label_counts": {k: labels.count(k) for k in sorted(set(labels), key=lambda x: (RANK + ["missed"]).index(x))},
@@ -956,6 +976,8 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
         "per_scheme_complete_coverage": frac(sum(1 for p in per_scheme.values() if p.get("complete_coverage")),
                                              len(per_scheme)),
         "logic_correctness": frac(sum(1 for x in logic_rows if x["correct"]), len(logic_rows)) if logic_rows else None,
+        "logic_structural_correctness": frac(sum(1 for x in logic_struct if x["correct"]), len(logic_struct))
+        if logic_struct else None,
         "negative_conditions": frac(sum(1 for v in neg if v["label"] in good), len(neg)),
         "custom_attributes": frac(sum(1 for v in dyn if v["label"] in good), len(dyn)),
         "subjective_handling": frac(sum(1 for v in subj if v["label"] == "fallback_ok"), len(subj)),

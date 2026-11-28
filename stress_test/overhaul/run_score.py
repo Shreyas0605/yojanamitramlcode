@@ -36,6 +36,6 @@ if not a.quiet:
         if v["label"] not in ("correct", "fallback_ok", "document_listed"):
             print(f"{cid:9s} {v['label']:18s} {str(v.get('detail',''))[:80]:80s} | {v['source_text'][:60]}")
     for code, p in out["schemes"].items():
-        lg = p.get("logic")
+        lg = p.get("logic_structural")
         if lg and not lg["correct"]:
-            print("LOGIC", code, json.dumps(lg["mismatches"][:2])[:400])
+            print("STRUCT", code, json.dumps(lg["mismatches"][:2])[:400])
