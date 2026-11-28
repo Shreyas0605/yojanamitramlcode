@@ -33,9 +33,9 @@ BUBBLE_R = 15
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"   # 32 symbols, no 0/O/1/I
 CELL, GAP = 16, 4
 CODE_BITS = 30 + 4 + 12              # 6 symbols x 5 bits, page (4 bits), CRC-12 (12 bits)
-CONTENT_TOP_FIRST, CONTENT_TOP = 300, 170
-CONTENT_BOTTOM = PAGE_H - MARGIN - MARK - 30
-TEXT_X, OPT_X = 70, 120
+CONTENT_TOP_FIRST, CONTENT_TOP = 315, 160
+CONTENT_BOTTOM = PAGE_H - MARGIN - MARK - 40
+TEXT_X, OPT_X = 76, 114
 
 FILLED, EMPTY = 0.42, 0.16           # ink-coverage thresholds for a bubble's inner disk
 
@@ -122,18 +122,18 @@ def layout(items: list) -> int:
     qfont, ofont, nfont = _font(22, True), _font(20), _font(17)
     page, y = 0, CONTENT_TOP_FIRST
     for it in items:
-        lines = _wrap(f"Q{it['no']}. " + it["text"], qfont, PAGE_W - TEXT_X - 90)
+        lines = _wrap(f"{it['no']}.  " + it["text"], qfont, PAGE_W - TEXT_X - 90)
         notes = []
         if it.get("note"):
             notes += _wrap(it["note"], nfont, PAGE_W - OPT_X - 90)
         if it.get("show_if"):
-            notes.append(f"Answer only if you marked {' or '.join(it['show_if']['letters'])} in Q{it['show_if']['no']}.")
+            notes.append(f"Answer only if you marked '{' or '.join(it['show_if']['letters'])}' in Q{it['show_if']['no']}.")
         if it["input"] == "multi":
             notes.append("Tick ALL that apply.")
         # option rows
         rows, x, row = [], OPT_X, []
         for o in it.get("options") or []:
-            w = 2 * BUBBLE_R + 12 + ofont.getlength(f"{o['letter']}  {o['label']}") + 34
+            w = 2 * BUBBLE_R + 10 + ofont.getlength(f"{o['letter']}. {o['label']}") + 34
             if row and x + w > PAGE_W - 80:
                 rows.append(row)
                 row, x = [], OPT_X
@@ -161,53 +161,78 @@ def layout(items: list) -> int:
     return page + 1
 
 
+def _draw_centered(d, text: str, y: int, font, fill):
+    w = font.getlength(text)
+    d.text(((PAGE_W - w) / 2.0, y), text, font=font, fill=fill)
+
+
 def draw_page(items: list, page: int, pages: int, code: str, applicant: str, date_text: str):
     from PIL import Image, ImageDraw
-    img = Image.new("L", (PAGE_W, PAGE_H), 255)
+    img = Image.new("RGB", (PAGE_W, PAGE_H), (255, 255, 255))
     d = ImageDraw.Draw(img)
+
+    # Subtle brand watermark in the center (kept ultra-light so grayscale ink detection is unaffected)
+    wm_size = 520
+    wm_x0 = (PAGE_W - wm_size) // 2
+    wm_y0 = 760
+    d.rounded_rectangle([wm_x0, wm_y0, wm_x0 + wm_size, wm_y0 + wm_size], radius=110, fill=(255, 246, 238))
+    wm_font = _font(230, True)
+    wm_w = wm_font.getlength("YM")
+    d.text(((PAGE_W - wm_w) / 2.0, wm_y0 + 135), "YM", font=wm_font, fill=(255, 255, 255))
+
+    # Scanner alignment corner squares & binary code bar (must stay solid black)
     for x, y in marker_boxes():
-        d.rectangle([x, y, x + MARK - 1, y + MARK - 1], fill=0)
+        d.rectangle([x, y, x + MARK - 1, y + MARK - 1], fill=(0, 0, 0))
     for (x, y), bit in zip(_code_cells(), [1] + encode_bits(code, page) + [1]):
         if bit:
-            d.rectangle([x, y, x + CELL - 1, y + CELL - 1], fill=0)
-    top = MARGIN + MARK + 14
-    d.text((TEXT_X, top), "YOJANAMITRA ANSWER SHEET", font=_font(30, True), fill=0)
-    d.text((PAGE_W - 420, top + 2), f"{code}   page {page + 1} of {pages}", font=_font(24, True), fill=0)
-    d.text((TEXT_X, top + 42), f"Applicant: {applicant.upper()[:40]}    Printed: {date_text}", font=_font(19), fill=0)
+            d.rectangle([x, y, x + CELL - 1, y + CELL - 1], fill=(0, 0, 0))
+
+    # Centered YojanaMitra header matching the reference answer sheet
     if page == 0:
-        instr = ("HOW TO FILL: completely fill ONE circle per question with a dark pen (blue or black). Leave a question "
-                 "blank if you don't know. Write numbers clearly inside the box. Don't fold or write on the black squares. "
-                 "Take a straight, well-lit photo of each page with all four black corner squares visible.")
-        yy = top + 78
-        for line in _wrap(instr, _font(17), PAGE_W - 2 * TEXT_X):
-            d.text((TEXT_X, yy), line, font=_font(17), fill=0)
-            yy += 22
+        bx0 = (PAGE_W - 64) // 2
+        by0 = 104
+        d.rounded_rectangle([bx0, by0, bx0 + 64, by0 + 64], radius=14, fill=(249, 115, 22))
+        bfont = _font(26, True)
+        bw = bfont.getlength("YM")
+        d.text(((PAGE_W - bw) / 2.0, by0 + 18), "YM", font=bfont, fill=(255, 255, 255))
+        _draw_centered(d, "YojanaMitra", 178, _font(38, True), (17, 24, 39))
+        _draw_centered(d, "Questionnaire Answer Sheet", 224, _font(22, True), (17, 24, 39))
+        meta = f"{code}  ·  Page {page + 1} of {pages}" + (f"  ·  {applicant[:28]}" if applicant else "")
+        _draw_centered(d, meta, 256, _font(14), (100, 116, 139))
+        d.line([(TEXT_X, 286), (PAGE_W - TEXT_X, 286)], fill=(30, 41, 59), width=2)
+    else:
+        _draw_centered(d, f"YojanaMitra  ·  Questionnaire Answer Sheet  ({code} · Page {page + 1} of {pages})",
+                       106, _font(20, True), (17, 24, 39))
+        d.line([(TEXT_X, 140), (PAGE_W - TEXT_X, 140)], fill=(30, 41, 59), width=2)
+
     qfont, ofont, nfont = _font(22, True), _font(20), _font(17)
     for it in items:
         if it.get("page") != page:
             continue
         y = it["text_y"]
         for line in it["_lines"]:
-            d.text((TEXT_X, y), line, font=qfont, fill=0)
+            d.text((TEXT_X, y), line, font=qfont, fill=(17, 24, 39))
             y += 30
         for line in it["_notes"]:
-            d.text((OPT_X, y), line, font=nfont, fill=60)
+            d.text((OPT_X, y), line, font=nfont, fill=(71, 85, 105))
             y += 24
         if it.get("bubbles"):
             labels = {o["letter"]: o["label"] for o in it["options"]}
             for letter, (cx, cy) in it["bubbles"].items():
-                d.ellipse([cx - BUBBLE_R, cy - BUBBLE_R, cx + BUBBLE_R, cy + BUBBLE_R], outline=0, width=3)
-                d.text((cx + BUBBLE_R + 10, cy - 12), f"{letter}  {labels[letter]}", font=ofont, fill=0)
+                d.ellipse([cx - BUBBLE_R, cy - BUBBLE_R, cx + BUBBLE_R, cy + BUBBLE_R], outline=(30, 41, 59), width=2)
+                d.text((cx + BUBBLE_R + 10, cy - 12), f"{letter}. {labels[letter]}", font=ofont, fill=(17, 24, 39))
         elif it.get("box"):
             x0, y0, x1, y1 = it["box"]
-            d.rectangle([x0, y0, x1, y1], outline=0, width=3)
+            d.rectangle([x0, y0, x1, y1], outline=(30, 41, 59), width=2)
             hint = {"number": "number" + (f" ({it['unit']})" if it.get("unit") else ""), "date": "date: DD / MM / YYYY"}.get(
                 it.get("write_type"), "write your answer")
-            d.text((x1 + 14, y0 + 18), hint, font=nfont, fill=90)
-    # footer sits between the bottom markers with clear space around them (text touching a marker
-    # would merge with it and could break alignment)
-    d.text((MARGIN + MARK + 30, PAGE_H - MARGIN - MARK // 2 - 9), f"{code} · page {page + 1}/{pages} · "
-           f"do not write on the black squares", font=_font(15), fill=90)
+            d.text((x1 + 14, y0 + 18), hint, font=nfont, fill=(100, 116, 139))
+
+    # Bottom divider & scanner instructions safely between bottom corner markers
+    div_y = PAGE_H - MARGIN - MARK - 22
+    d.line([(TEXT_X, div_y), (PAGE_W - TEXT_X, div_y)], fill=(30, 41, 59), width=2)
+    _draw_centered(d, f"{code}  ·  Page {page + 1}/{pages}  ·  Fill circles completely with a dark pen  ·  Keep all 4 corner squares visible",
+                   PAGE_H - MARGIN - MARK // 2 - 9, _font(14), (100, 116, 139))
     return img
 
 

@@ -68,4 +68,11 @@
   } else {
     mountSwitch();
   }
+
+  if (!document.querySelector('script[src*="ym-tooltip.js"]')) {
+    var ts = document.createElement('script');
+    ts.src = 'js/ym-tooltip.js?v=1';
+    ts.defer = true;
+    document.head.appendChild(ts);
+  }
 })();

@@ -16,42 +16,42 @@
            DESIGN TOKENS
         ═══════════════════════════════════════════════════ */
         :root {
-            --bg: #0b0d14;
-            --bg-2: #10131e;
-            --surface: #151929;
-            --surface-2: #1c2036;
-            --surface-3: #222840;
-            --border: rgba(255, 255, 255, 0.07);
-            --border-hi: rgba(255, 255, 255, 0.13);
+            --bg: #09090b;
+            --bg-2: #111113;
+            --surface: #141416;
+            --surface-2: #1c1c1f;
+            --surface-3: #26262a;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hi: rgba(255, 255, 255, 0.15);
 
-            --accent: #5c6ef8;
-            --accent-d: #4454e0;
-            --accent-gl: rgba(92, 110, 248, 0.18);
-            --accent-gl2: rgba(92, 110, 248, 0.08);
+            --accent: #f97316;
+            --accent-d: #ea580c;
+            --accent-gl: rgba(249, 115, 22, 0.18);
+            --accent-gl2: rgba(249, 115, 22, 0.09);
 
-            --green: #22c55e;
-            --green-gl: rgba(34, 197, 94, 0.12);
-            --amber: #f59e0b;
-            --amber-gl: rgba(245, 158, 11, 0.12);
-            --red: #ef4444;
-            --red-gl: rgba(239, 68, 68, 0.12);
-            --cyan: #22d3ee;
-            --cyan-gl: rgba(34, 211, 238, 0.10);
-            --purple: #a78bfa;
-            --purple-gl: rgba(167, 139, 250, 0.12);
+            --green: #34d399;
+            --green-gl: rgba(16, 185, 129, 0.14);
+            --amber: #fbbf24;
+            --amber-gl: rgba(251, 191, 36, 0.14);
+            --red: #f87171;
+            --red-gl: rgba(248, 113, 113, 0.14);
+            --cyan: #38bdf8;
+            --cyan-gl: rgba(56, 189, 248, 0.12);
+            --purple: #fb923c;
+            --purple-gl: rgba(249, 115, 22, 0.14);
 
-            --text: #e2e8f8;
-            --text-2: #94a3c4;
-            --text-3: #4f607f;
+            --text: #f5f5f7;
+            --text-2: #a1a1aa;
+            --text-3: #71717a;
 
             --sidebar-w: 248px;
             --header-h: 60px;
-            --radius: 12px;
-            --radius-lg: 18px;
+            --radius: 14px;
+            --radius-lg: 20px;
 
-            --font-display: 'Syne', sans-serif;
-            --font-body: 'DM Sans', sans-serif;
-            --font-mono: 'DM Mono', monospace;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+            --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
         }
 
         *,
@@ -112,8 +112,8 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(92, 110, 248, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(92, 110, 248, 0.04) 1px, transparent 1px);
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 48px 48px;
             animation: gridPan 20s linear infinite;
         }
@@ -266,7 +266,7 @@
             place-items: center;
             cursor: pointer;
             transition: background 0.18s, transform 0.15s;
-            box-shadow: 0 8px 24px rgba(92, 110, 248, 0.4);
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.38);
         }
 
         .login-arrow:hover {
@@ -703,15 +703,15 @@
         }
 
         .btn-ym-primary {
-            background: var(--accent);
+            background: linear-gradient(135deg, #f97316, #ea580c);
             color: white;
-            box-shadow: 0 4px 16px rgba(92, 110, 248, 0.3);
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3);
         }
 
         .btn-ym-primary:hover {
             background: var(--accent-d);
             transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(92, 110, 248, 0.4);
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.38);
             color: white;
         }
 
@@ -757,7 +757,7 @@
             padding: 9px 18px !important;
             color: white !important;
             transition: all 0.18s !important;
-            box-shadow: 0 4px 16px rgba(92, 110, 248, 0.3) !important;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3) !important;
         }
 
         .btn-primary:hover {
@@ -1451,65 +1451,89 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-    
-    @media (max-width: 768px) {
-      /* Kill all media and images */
-      img, video, canvas, iframe, picture, figure, .hero-image, .story-image, .scrolly-container { 
-        display: none !important; 
-        background-image: none !important;
-      }
-      
-      /* Flatten backgrounds to solid colors to prevent image loading */
-      * { 
-        background-image: none !important; 
-      }
-      
-      body, html {
-        background-color: #0b1a16 !important; /* solid dark theme */
-        color: #ffffff !important;
-        overflow-x: hidden !important;
-        width: 100% !important;
-        max-width: 100vw !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
 
-      /* Clean up grids and layout */
-      .container, section, .hero-container, .dashboard-container {
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-      
-      .grid-2, .grid-3, .row, .col-md-6, .col-md-4, .col-lg-3, .col-lg-4, .col-lg-8 {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-      }
+        @media (max-width: 768px) {
 
-      /* Fix the menu */
-      #global-header nav, #global-header .header-actions { 
-        display: none !important; 
-      }
-      .hamburger-btn { 
-        display: flex !important; 
-        flex-direction: column !important;
-        justify-content: space-around !important;
-        width: 30px !important;
-        height: 25px !important;
-        background: transparent !important;
-        border: none !important;
-        z-index: 100000 !important;
-      }
-      .hamburger-btn .bar {
-        width: 100% !important;
-        height: 3px !important;
-        background-color: #ffffff !important;
-        border-radius: 2px !important;
-      }
-    }
-</style>
+            /* Kill all media and images */
+            img,
+            video,
+            canvas,
+            iframe,
+            picture,
+            figure,
+            .hero-image,
+            .story-image,
+            .scrolly-container {
+                display: none !important;
+                background-image: none !important;
+            }
+
+            /* Flatten backgrounds to solid colors to prevent image loading */
+            * {
+                background-image: none !important;
+            }
+
+            body,
+            html {
+                background-color: #0b1a16 !important;
+                /* solid dark theme */
+                color: #ffffff !important;
+                overflow-x: hidden !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Clean up grids and layout */
+            .container,
+            section,
+            .hero-container,
+            .dashboard-container {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .grid-2,
+            .grid-3,
+            .row,
+            .col-md-6,
+            .col-md-4,
+            .col-lg-3,
+            .col-lg-4,
+            .col-lg-8 {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+            }
+
+            /* Fix the menu */
+            #global-header nav,
+            #global-header .header-actions {
+                display: none !important;
+            }
+
+            .hamburger-btn {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-around !important;
+                width: 30px !important;
+                height: 25px !important;
+                background: transparent !important;
+                border: none !important;
+                z-index: 100000 !important;
+            }
+
+            .hamburger-btn .bar {
+                width: 100% !important;
+                height: 3px !important;
+                background-color: #ffffff !important;
+                border-radius: 2px !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -2616,11 +2640,12 @@
                                         <th>State</th>
                                         <th>Joined</th>
                                         <th>Status</th>
+                                        <th style="width:96px;text-align:right;">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="dash-users-tbody">
                                     <tr>
-                                        <td colspan="6" class="text-center py-4" style="color:var(--text-3);">Loading…
+                                        <td colspan="7" class="text-center py-4" style="color:var(--text-3);">Loading…
                                         </td>
                                     </tr>
                                 </tbody>
@@ -2662,11 +2687,12 @@
                                         <th>Documents</th>
                                         <th>Joined</th>
                                         <th>Status</th>
+                                        <th style="width:96px;text-align:right;">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="users-table-body">
                                     <tr>
-                                        <td colspan="8" class="text-center py-5">
+                                        <td colspan="9" class="text-center py-5">
                                             <div class="spinner-border" style="width:28px;height:28px;"></div>
                                             <div class="mt-2" style="font-size:12.5px;color:var(--text-3);">Loading
                                                 users…</div>
@@ -3579,12 +3605,13 @@
                         <td style="color:var(--text-2);">${u.profile?.state || u.state || '—'}</td>
                         <td style="color:var(--text-3);font-size:12px;">${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—'}</td>
                         <td><span class="ym-badge ${u.isAdmin ? 'ym-badge-purple' : 'ym-badge-green'}">${u.isAdmin ? 'Admin' : 'User'}</span></td>
+                        <td style="text-align:right;"><button class="btn-ym btn-ym-danger" style="padding:5px 10px;font-size:11.5px;" onclick="deleteUserAccount(${u.id}, '${String(u.email || u.name || 'this user').replace(/'/g, "\\'")}')"><i class="fas fa-trash-alt"></i> Delete</button></td>
                     </tr>`).join('');
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4" style="color:var(--text-3);">No users found</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4" style="color:var(--text-3);">No users found</td></tr>';
                 }
             } catch (e) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4" style="color:var(--text-3);">Could not load users — <code>/api/admin/users</code> endpoint needed</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4" style="color:var(--text-3);">Could not load users — <code>/api/admin/users</code> endpoint needed</td></tr>';
             }
         }
 
@@ -3597,7 +3624,7 @@
             currentUserPage = page;
             const tbody = document.getElementById('users-table-body');
             if (!tbody) return;
-            tbody.innerHTML = '<tr><td colspan="8" class="text-center py-5"><div class="spinner-border" style="width:28px;height:28px;"></div><div class="mt-2" style="font-size:12.5px;color:var(--text-3);">Loading users…</div></td></tr>';
+            tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5"><div class="spinner-border" style="width:28px;height:28px;"></div><div class="mt-2" style="font-size:12.5px;color:var(--text-3);">Loading users…</div></td></tr>';
             try {
                 const res = await fetch(`/api/admin/users?page=${page}&limit=${USERS_PER_PAGE}`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -3606,14 +3633,14 @@
                 allUsersCache = users;
                 renderUsers(users, page, data.total_items, data.total_pages);
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-5" style="color:#fca5a5;">Could not load users: ${e.message}<br><small style="color:var(--text-3);">Make sure <code>/api/admin/users</code> endpoint exists</small></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center py-5" style="color:#fca5a5;">Could not load users: ${e.message}<br><small style="color:var(--text-3);">Make sure <code>/api/admin/users</code> endpoint exists</small></td></tr>`;
             }
         }
 
         function renderUsers(users, page, totalItems, totalPages) {
             const tbody = document.getElementById('users-table-body');
             if (!users || !users.length) {
-                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-5" style="color:var(--text-3);">No users found</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5" style="color:var(--text-3);">No users found</td></tr>';
                 return;
             }
             tbody.innerHTML = users.map((u, i) => {
@@ -3636,6 +3663,7 @@
                 <td style="color:var(--text-2);">${docCount}</td>
                 <td style="font-size:12px;color:var(--text-3);">${joined}</td>
                 <td>${badge}</td>
+                <td style="text-align:right;"><button class="btn-ym btn-ym-danger" style="padding:5px 10px;font-size:11.5px;" onclick="deleteUserAccount(${u.id}, '${String(u.email || u.name || 'this user').replace(/'/g, "\\'")}')"><i class="fas fa-trash-alt"></i> Delete</button></td>
             </tr>`;
             }).join('');
 
@@ -3645,6 +3673,23 @@
                 `Page ${page} of ${pages}  ·  ${total} total users`;
             document.getElementById('btn-prev-users').disabled = page <= 1;
             document.getElementById('btn-next-users').disabled = page >= pages;
+        }
+
+        async function deleteUserAccount(userId, label) {
+            if (!confirm(`Permanently delete ${label} and all their profile, document, and questionnaire records? This cannot be undone.`)) return;
+            try {
+                const res = await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || `Failed to delete user (HTTP ${res.status})`);
+                    return;
+                }
+                loadUsers(currentUserPage);
+                loadDashboardUsers();
+                if (typeof loadDashboard === 'function') loadDashboard();
+            } catch (e) {
+                alert('Network error deleting user: ' + e.message);
+            }
         }
 
         function changeUserPage(delta) { loadUsers(currentUserPage + delta); }
@@ -3677,6 +3722,7 @@
     </script>
     <script src="js/chatbot.js"></script>
     <script src="js/ai_toggle.js?v=3"></script>
+    <script src="js/ym-apple-select.js"></script>
 </body>
 
 </html>

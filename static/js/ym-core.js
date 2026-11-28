@@ -147,26 +147,59 @@
     },
     fullscreen: function (opts) {
       opts = opts || {};
+      var phrases = (opts.phrases && opts.phrases.length) ? opts.phrases : [
+        'Analyzing your citizen profile',
+        'Scanning central & state schemes',
+        'Verifying eligibility rules',
+        'Ranking high-fidelity matches'
+      ];
       var ov = document.createElement('div');
       ov.className = 'ym-fullscreen-matching';
-      if (opts.badge) {
-        var b = document.createElement('div');
-        b.className = 'ym-rt-badge';
-        b.textContent = opts.badge;
-        ov.appendChild(b);
-      }
-      var rt = YMReasoning.create(opts);
-      ov.appendChild(rt);
+
+      var box = document.createElement('div');
+      box.className = 'ms-container';
+      box.style.height = '280px';
+
+      var list = document.createElement('div');
+      list.className = 'ms-list';
+      list.style.top = '104px';
+      list.style.transform = 'translateY(0px)';
+
+      var steps = phrases.map(function (text, i) {
+        var step = document.createElement('div');
+        step.className = 'ms-step' + (i === 0 ? ' active' : '');
+        step.innerHTML =
+          '<div class="ms-step-dot"><svg class="ms-checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>' +
+          '<div class="ms-step-label">' + esc(text) + '…</div>';
+        list.appendChild(step);
+        return step;
+      });
+      box.appendChild(list);
+      ov.appendChild(box);
+
       if (opts.subtitle) {
         var sub = document.createElement('div');
         sub.className = 'ym-rt-sub';
+        sub.style.marginTop = '14px';
         sub.textContent = opts.subtitle;
         ov.appendChild(sub);
       }
+
+      var idx = 0;
+      var stepTimer = steps.length > 1 ? setInterval(function () {
+        if (idx < steps.length - 1) {
+          steps[idx].classList.remove('active');
+          steps[idx].classList.add('complete');
+          idx++;
+          steps[idx].classList.add('active');
+          list.style.transform = 'translateY(' + (idx * -46) + 'px)';
+        }
+      }, Math.max(700, opts.interval || 1300)) : null;
+
       document.body.appendChild(ov);
       return {
         close: function () {
-          rt._destroy();
+          if (stepTimer) clearInterval(stepTimer);
           if (ov.parentNode) ov.parentNode.removeChild(ov);
         }
       };
@@ -391,7 +424,7 @@
 
   // ================================================================== MATCHES
   var Matches = {
-    data: null, tab: 'eligible', pollTimer: null, lastDone: null, busy: false, skipped: {},
+    data: null, tab: 'eligible', search: '', pollTimer: null, lastDone: null, busy: false, skipped: {},
     boot: async function () {
       var btn = $('find-matches-btn'); if (btn) btn.style.display = 'flex';
       Matches.ensureTabs();
@@ -448,7 +481,7 @@
         } else toast('Matches updated', 'success');
       } catch (e) {
         ov.close();
-        toast(e.status === 409 ? 'Already updating your matches…' : ('Matching failed: ' + e.message), 'error');
+        if (e.status !== 409) toast('Matching failed: ' + e.message, 'error');
       } finally { Matches.busy = false; }
     },
     maybePoll: function (d) {
@@ -485,6 +518,23 @@
       Matches.setTab(Matches.tab, true);
       Matches.renderStats();
       Matches.renderBanner(s);
+      Matches.renderAuditPrompt(d);
+    },
+    renderAuditPrompt: function (d) {
+      var grid = $('eligibleGrid'); if (!grid) return;
+      var s = (d && d.summary) || {};
+      var total = (s.eligible || 0) + (s.possible || 0) + (s.ineligible || 0);
+      var p = $('ym-audit-prompt');
+      if (!total) { if (p) p.remove(); return; }
+      if (!p) {
+        p = document.createElement('div');
+        p.id = 'ym-audit-prompt';
+        p.className = 'ym-banner ym-audit-prompt';
+        grid.parentNode.insertBefore(p, grid);
+      }
+      p.innerHTML = '<span>Feel like you are missing out on schemes you think you are eligible for?</span>' +
+        '<button type="button" class="ym-btn primary" style="margin-left:auto">Run an audit</button>';
+      p.querySelector('button').onclick = function () { Audit.start(); };
     },
     renderBanner: function (s) {
       var grid = $('eligibleGrid'); if (!grid) return;
@@ -514,17 +564,71 @@
       var note = $('might-note'); if (note) { note.classList.toggle('visible', tab === 'possible'); note.style.display = tab === 'possible' ? 'flex' : 'none'; }
       Matches.renderGrid();
     },
+    renderSearchBar: function () {
+      var grid = $('eligibleGrid'); if (!grid) return;
+      var wrap = $('ym-matches-search-wrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'ym-matches-search-wrap';
+        wrap.className = 'ym-matches-search-wrap';
+        wrap.innerHTML =
+          '<svg class="ym-ms-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
+          '<input type="search" id="ym-matches-search" placeholder="Search schemes in this section…" autocomplete="off" />' +
+          '<button type="button" id="ym-matches-search-clear" aria-label="Clear search" style="display:none">✕</button>';
+        grid.parentNode.insertBefore(wrap, grid);
+        var inp = $('ym-matches-search');
+        var clr = $('ym-matches-search-clear');
+        inp.addEventListener('input', function () {
+          Matches.search = inp.value || '';
+          clr.style.display = Matches.search ? 'grid' : 'none';
+          Matches.renderGrid();
+        });
+        clr.onclick = function () {
+          inp.value = '';
+          Matches.search = '';
+          clr.style.display = 'none';
+          Matches.renderGrid();
+          inp.focus();
+        };
+      }
+      var inpEl = $('ym-matches-search');
+      if (inpEl) {
+        var ph = {
+          eligible: 'Search Fully Eligible schemes…',
+          possible: 'Search Possibly Eligible schemes…',
+          ineligible: 'Search Not Eligible schemes…'
+        }[Matches.tab] || 'Search schemes…';
+        inpEl.placeholder = ph;
+      }
+    },
     renderGrid: function () {
       var grid = $('eligibleGrid'); if (!grid) return;
+      Matches.renderSearchBar();
       var d = Matches.data; grid.innerHTML = '';
       if (!d) { grid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:#64748b">Loading your matches…</div>'; return; }
-      var list = d[Matches.tab] || [];
+      var rawList = d[Matches.tab] || [];
+      var q = (Matches.search || '').trim().toLowerCase();
+      var list = q ? rawList.filter(function (r) {
+        return ((r.name || '') + ' ' + (r.category || '') + ' ' + (r.summary || r.description || '')).toLowerCase().indexOf(q) >= 0;
+      }) : rawList;
       if (!list.length) {
-        var msg = { eligible: 'No scheme is fully confirmed yet.', possible: 'Nothing pending — every scheme has a definite answer.', ineligible: 'No schemes ruled out.' }[Matches.tab];
-        var hint = Matches.tab === 'eligible' && (d.summary.possible || 0) ?
-          '<p style="margin-top:8px">You have ' + d.summary.possible + ' possible matches. <a href="#" onclick="YM.matches.setTab(\'possible\');return false;">See them</a> or click <b>Find my matches</b> to analyse them.</p>' : '';
-        grid.innerHTML = '<div style="grid-column:1/-1;padding:46px 20px;text-align:center;border:1.5px dashed #e2e8f0;border-radius:16px;background:rgba(255,255,255,.7)"><h4 style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px">' + msg + '</h4>' +
-          '<p style="font-size:13.5px;color:#64748b;max-width:460px;margin:0 auto">Keep your profile complete — every answer is saved and re-used for all schemes.</p>' + hint + '</div>';
+        if (q) {
+          grid.innerHTML = '<div class="ym-empty-state"><h4 style="font-size:16px;font-weight:600;margin-bottom:6px">No matching schemes found</h4>' +
+            '<p style="font-size:13px;max-width:420px;margin:0 auto">No schemes in this section match "' + esc(Matches.search.trim()) + '".</p></div>';
+          return;
+        }
+        if (Matches.tab === 'eligible') {
+          var posCount = (d.summary && d.summary.possible) || 0;
+          var line1 = posCount ? 'We found <b>' + posCount + ' schemes that may match your profile.</b>' : 'Keep your profile complete — every answer is saved and re-used for all schemes.';
+          var line2 = 'Click <b>Find My Matches</b> to check which schemes you are eligible for and discover the benefits available to you.';
+          grid.innerHTML = '<div class="ym-empty-state"><h4 style="font-size:17px;font-weight:700;margin-bottom:8px">No schemes confirmed yet</h4>' +
+            '<p style="font-size:13.5px;max-width:480px;margin:0 auto 6px">' + line1 + '</p>' +
+            '<p style="font-size:13.5px;max-width:480px;margin:0 auto">' + line2 + '</p></div>';
+          return;
+        }
+        var msg = { possible: 'Nothing pending — every scheme has a definite answer.', ineligible: 'No schemes ruled out.' }[Matches.tab];
+        grid.innerHTML = '<div class="ym-empty-state"><h4 style="font-size:17px;font-weight:700;margin-bottom:6px">' + msg + '</h4>' +
+          '<p style="font-size:13.5px;max-width:460px;margin:0 auto">Keep your profile complete — every answer is saved and re-used for all schemes.</p></div>';
         return;
       }
       var frag = document.createDocumentFragment();
@@ -532,8 +636,8 @@
       grid.appendChild(frag);
       if (list.length > 120) {
         var more = document.createElement('div');
-        more.style.cssText = 'grid-column:1/-1;text-align:center;font-size:12.5px;color:#64748b;padding:10px';
-        more.textContent = 'Showing 120 of ' + list.length + ' schemes.';
+        more.style.cssText = 'grid-column:1/-1;text-align:center;font-size:12.5px;color:#8b8d93;padding:10px';
+        more.textContent = 'Showing 120 of ' + list.length + ' schemes — use the search bar above to find a specific scheme.';
         grid.appendChild(more);
       }
     }
@@ -560,7 +664,7 @@
 
     w.querySelector('[data-action="details"]').onclick = function () {
       if (handlers.onDetails) handlers.onDetails(r);
-      else Details.open(r.id, false, { autoAsk: r.status === 'possible' });
+      else Details.open(r.id);
     };
     return w;
   }
@@ -588,7 +692,7 @@
 
   // ================================================================== QUESTIONNAIRE
   var Q = {
-    ov: null, queue: [], answered: 0, mode: 'matches', schemeId: null, lastSummary: null, pending: null,
+    ov: null, queue: [], page: 0, pageSize: 10, answers: {}, answered: 0, mode: 'matches', schemeId: null, lastSummary: null,
     open: function (matchesPayload, opts) {
       opts = opts || {};
       Q.mode = opts.mode || 'matches';
@@ -596,13 +700,32 @@
       Q.onDone = opts.onDone || null;
       var src = matchesPayload || Matches.data;
       Q.queue = Q.filter((src && src.questionnaire && src.questionnaire.questions) || []);
+      Q.page = 0;
+      Q.answers = {};
       Q.answered = 0;
       Q.lastSummary = src && src.summary ? Object.assign({}, src.summary) : null;
       if (Q.ov) Q.ov.close();
-      Q.ov = overlay('<div class="ym-modal-head"><div><h3>' + (Q.mode === 'scheme' ? 'Check this scheme' : 'A few quick questions') + '</h3>' +
-        '<small>Only what we can\'t work out from your profile. Every answer is saved for all schemes.</small></div>' +
-        '<button class="ym-x" aria-label="Close">✕</button></div><div class="ym-modal-body" id="ym-q-body"></div>' +
-        '<div class="ym-modal-foot" id="ym-q-foot"></div>', { onClose: function () { Q.ov = null; } });
+      Q.ov = overlay(
+        '<div class="ym-modal-head ym-q-head">' +
+        '  <div>' +
+        '    <div class="ym-q-kicker">YOJANAMITRA</div>' +
+        '    <h3>Questionnaire</h3>' +
+        '    <small>' + (Q.mode === 'scheme' ? 'Scheme Eligibility Check' : 'Scheme Eligibility Check') + '</small>' +
+        '  </div>' +
+        '  <div class="ym-q-head-right">' +
+        '    <div class="ym-q-page-info">' +
+        '      <div id="ym-q-page-lbl">Page 1 of 1</div>' +
+        '      <div class="ym-q-prog-track"><div id="ym-q-prog-fill" style="width:0%"></div></div>' +
+        '    </div>' +
+        '    <button class="ym-x" aria-label="Close">✕</button>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="ym-modal-body ym-q-body" id="ym-q-body"></div>' +
+        '<div class="ym-modal-foot ym-q-foot" id="ym-q-foot"></div>',
+        { onClose: function () { Q.ov = null; } }
+      );
+      var modalEl = Q.ov.querySelector('.ym-modal');
+      if (modalEl) modalEl.classList.add('ym-q-modal');
       Q.ov.querySelector('.ym-x').onclick = function () { Q.finish(true); };
       Q.show();
     },
@@ -616,23 +739,180 @@
     show: function (delta) {
       var body = $('ym-q-body'), foot = $('ym-q-foot');
       if (!body) return;
-      var q = Q.queue[0];
-      if (!q) { Q.finish(false); return; }
-      var total = Q.answered + Q.queue.length;
-      var pct = Math.round(100 * Q.answered / Math.max(1, total));
-      var why = q.scheme_count ? 'This decides ' + plural(q.scheme_count, 'scheme') + (q.schemes && q.schemes.length ? ': ' + q.schemes.slice(0, 3).map(function (s) { return esc(s.name); }).join(', ') + (q.scheme_count > 3 ? '…' : '') : '') : '';
-      body.innerHTML = '<div class="ym-progress"><div style="width:' + pct + '%"></div></div>' +
-        (delta ? '<div class="ym-delta">' + delta + '</div>' : '') +
-        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#94a3b8;font-weight:700"><span>QUESTION ' + (Q.answered + 1) + ' OF ' + total + (q.kind === 'confirm' ? ' · PLEASE CONFIRM' : q.kind === 'clarify' ? ' · NEEDS CLARIFICATION' : '') + '</span><span>' + plural(Q.queue.length, 'question') + ' left</span></div>' +
-        (q.note ? '<div class="ym-q-note">' + esc(q.note) + '</div>' : '') +
-        '<div class="ym-q-text">' + esc(q.text) + '</div><div id="ym-q-input"></div>' +
-        (q.help ? '<div class="ym-q-why">' + esc(q.help) + '</div>' : '') +
-        (why ? '<div class="ym-q-why">' + why + '</div>' : '');
+      if (!Q.queue.length) { Q.finish(false); return; }
+
+      var totalPages = Math.max(1, Math.ceil(Q.queue.length / Q.pageSize));
+      if (Q.page >= totalPages) Q.page = totalPages - 1;
+      if (Q.page < 0) Q.page = 0;
+
+      var start = Q.page * Q.pageSize;
+      var slice = Q.queue.slice(start, start + Q.pageSize);
+      var pct = Math.round(((Q.page + 1) / totalPages) * 100);
+
+      var pageLbl = $('ym-q-page-lbl');
+      if (pageLbl) pageLbl.textContent = 'Page ' + (Q.page + 1) + ' of ' + totalPages;
+      var progFill = $('ym-q-prog-fill');
+      if (progFill) progFill.style.width = pct + '%';
+
+      body.innerHTML = (delta ? '<div class="ym-delta">' + delta + '</div>' : '');
+
+      slice.forEach(function (q, idx) {
+        var qNum = start + idx + 1;
+        var row = document.createElement('div');
+        row.className = 'ym-q-row';
+
+        var opts = (q.options || []).slice();
+        var isInlineRadio = q.input === 'yesno' || (q.input === 'choice' && opts.length > 0 && opts.length <= 12);
+        var isCompact = isInlineRadio && opts.length <= 3;
+
+        if (isCompact) row.classList.add('compact');
+
+        var left = document.createElement('div');
+        left.className = 'ym-q-row-main';
+        left.innerHTML = '<span class="ym-q-num">Q' + qNum + '</span><span class="ym-q-qtext">' + esc(q.text) + '</span>';
+        row.appendChild(left);
+
+        var ctrl = document.createElement('div');
+        ctrl.className = 'ym-q-row-opts';
+
+        if (isInlineRadio) {
+          var withSkip = opts.concat([{ label: 'Not sure', value: '__skip__' }]);
+          withSkip.forEach(function (o) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ym-q-radio';
+            var cur = Q.answers[q.attribute];
+            if ((cur !== undefined && cur === o.value) || (o.value === '__skip__' && Matches.skipped[q.attribute])) {
+              b.classList.add('sel');
+            }
+            b.innerHTML = '<span class="ym-q-dot"></span><span>' + esc(o.label) + '</span>';
+            b.onclick = function () {
+              ctrl.querySelectorAll('.ym-q-radio').forEach(function (x) { x.classList.remove('sel'); });
+              b.classList.add('sel');
+              if (o.value === '__skip__') {
+                delete Q.answers[q.attribute];
+                Matches.skipped[q.attribute] = true;
+              } else {
+                delete Matches.skipped[q.attribute];
+                Q.answers[q.attribute] = o.value;
+              }
+            };
+            ctrl.appendChild(b);
+          });
+        } else if (q.input === 'choice' && opts.length > 12) {
+          var sel = document.createElement('select');
+          sel.className = 'ym-input';
+          sel.innerHTML = '<option value="">Select…</option>' + opts.map(function (o, i) { return '<option value="' + i + '">' + esc(o.label) + '</option>'; }).join('');
+          if (Q.answers[q.attribute] !== undefined) {
+            var foundIdx = opts.findIndex(function (o) { return o.value === Q.answers[q.attribute]; });
+            if (foundIdx >= 0) sel.value = String(foundIdx);
+          }
+          sel.onchange = function () {
+            if (sel.value === '') delete Q.answers[q.attribute];
+            else Q.answers[q.attribute] = opts[+sel.value].value;
+          };
+          ctrl.appendChild(sel);
+        } else if (q.input === 'date') {
+          var wrap = document.createElement('div');
+          wrap.className = 'ym-q-date-wrap';
+          var dinp = document.createElement('input');
+          dinp.className = 'ym-input ym-q-date-inp';
+          dinp.type = 'text';
+          dinp.readOnly = true;
+          dinp.placeholder = 'Select date…';
+          if (Q.answers[q.attribute] !== undefined) dinp.value = String(Q.answers[q.attribute]);
+          var openWheel = function () {
+            if (typeof window.openAppleDateWheel === 'function') {
+              window.openAppleDateWheel(dinp, function (iso) {
+                dinp.value = iso;
+                Q.answers[q.attribute] = iso;
+              });
+            }
+          };
+          dinp.onclick = openWheel;
+          var ico = document.createElement('i');
+          ico.className = 'far fa-calendar ym-q-date-ico';
+          wrap.appendChild(dinp);
+          wrap.appendChild(ico);
+          ctrl.appendChild(wrap);
+        } else {
+          var inp = document.createElement('input');
+          inp.className = 'ym-input';
+          inp.type = q.input === 'number' ? 'number' : 'text';
+          inp.placeholder = q.input === 'number' ? 'Enter number…' : 'Enter answer…';
+          if (Q.answers[q.attribute] !== undefined) inp.value = String(Q.answers[q.attribute]);
+          inp.oninput = function () {
+            var v = inp.value.trim();
+            if (!v) delete Q.answers[q.attribute];
+            else Q.answers[q.attribute] = q.input === 'number' ? Number(v) : v;
+          };
+          ctrl.appendChild(inp);
+        }
+
+        row.appendChild(ctrl);
+        body.appendChild(row);
+      });
+
       foot.innerHTML = '';
-      var skip = document.createElement('button'); skip.className = 'ym-btn ghost'; skip.textContent = 'I don\'t know / skip';
-      skip.onclick = function () { Matches.skipped[q.attribute] = true; Q.queue.shift(); Q.queue = Q.filter(Q.queue); Q.show(); };
-      foot.appendChild(skip);
-      renderInput($('ym-q-input'), q, foot, function (value) { Q.submit(q, value); });
+      var leftFoot = document.createElement('div');
+      leftFoot.className = 'ym-q-foot-left';
+
+      var prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'ym-btn ghost';
+      prev.textContent = '← Previous';
+      prev.disabled = Q.page === 0;
+      prev.onclick = function () {
+        if (Q.page > 0) { Q.page--; Q.show(); body.scrollTop = 0; }
+      };
+      leftFoot.appendChild(prev);
+
+      var rightFoot = document.createElement('div');
+      rightFoot.className = 'ym-q-foot-right';
+
+      var isLast = Q.page >= totalPages - 1;
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'ym-btn ym-q-next';
+      next.textContent = isLast ? 'Save & Finish →' : 'Next →';
+      next.onclick = async function () {
+        var batch = [];
+        slice.forEach(function (q) {
+          if (Q.answers[q.attribute] !== undefined) {
+            batch.push({ attribute: q.attribute, value: Q.answers[q.attribute], question: q.text });
+          }
+        });
+        if (batch.length) {
+          next.disabled = true;
+          next.textContent = 'Saving…';
+          try {
+            var res = await api('POST', '/api/v2/answers', {
+              answers: batch,
+              exclude: Object.keys(Matches.skipped),
+              rerun: false,
+              context: Q.mode === 'scheme' ? { scheme_id: Q.schemeId } : {}
+            });
+            Q.answered += batch.length;
+            if (Q.mode === 'scheme' && res.scheme && Q.onDone) Q.onDone(res.scheme, true);
+          } catch (e) {
+            toast('Could not save answers: ' + e.message, 'error');
+            next.disabled = false;
+            next.textContent = isLast ? 'Save & Finish →' : 'Next →';
+            return;
+          }
+        }
+        if (isLast) {
+          Q.finish(false);
+        } else {
+          Q.page++;
+          Q.show();
+          body.scrollTop = 0;
+        }
+      };
+      rightFoot.appendChild(next);
+
+      foot.appendChild(leftFoot);
+      foot.appendChild(rightFoot);
     },
     submit: async function (q, value) {
       var body = $('ym-q-body');
@@ -777,10 +1057,125 @@
         var d = await api('GET', '/api/v2/schemes/' + id + '/eligibility' + (analyse ? '?analyse=1' : ''));
         Details.render(d, opts);
       } catch (e) {
+        if (e.status === 401) {
+          try {
+            var pub = await api('GET', '/api/schemes/' + id);
+            if (pub && pub.scheme) {
+              Details.renderPublic(pub.scheme);
+              return;
+            }
+          } catch (pubErr) { /* fall through to login prompt */ }
+        }
         $('ym-d-body').innerHTML = e.status === 401 ?
           '<p style="font-size:14px;color:#A1A1A6">Please <a href="auth.html#login" style="color:#FFFFFF;text-decoration:underline">log in</a> to check your eligibility. ' +
           'Your saved profile is used so you only answer what is still needed.</p>' :
           '<p style="color:#FFFFFF">Could not load this scheme: ' + esc(e.message) + '</p>';
+      }
+    },
+    splitItems: function (raw) {
+      if (!raw) return [];
+      var cleaned = String(raw)
+        .replace(/<\s*br\s*\/?\s*>/gi, '\n')
+        .replace(/\*\*|__|`/g, '')
+        // Drop standalone boolean artifacts ("True", "False") from scraped scheme data
+        .replace(/^\s*(?:true|false)\s*$/gim, '')
+        // Attach standalone punctuation (".", ",", ";", ":") back onto the preceding line
+        .replace(/\n+\s*([.,;:!?])/g, '$1')
+        // Join "Step N:" label-only lines with their step text
+        .replace(/(?:^|\n)\s*(Step\s+\d+\s*[:\-–]?)\s*\n+/gi, '\n$1 ');
+
+      // Rejoin mid-sentence line breaks (e.g. "...to the\nDistrict Social Security Officer.")
+      var rawLines = cleaned.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+      var merged = [];
+      for (var i = 0; i < rawLines.length; i++) {
+        var line = rawLines[i];
+        var startsNewItem = /^(?:[-*•●▪>#]|\d+[.)]|[ivxlcdm]+[.)]|step\s+\d+\b)/i.test(line);
+        if (merged.length && !startsNewItem) {
+          var prev = merged[merged.length - 1];
+          // Merge if previous line ended mid-sentence (no terminal punctuation)
+          if (!/[.!?:;]$/.test(prev) || /[,(\/\-]$/.test(prev)) {
+            merged[merged.length - 1] = prev + ' ' + line;
+            continue;
+          }
+        }
+        merged.push(line);
+      }
+
+      var seen = {};
+      var items = merged.join('\n')
+        .split(/\n+|\s*[•●▪]\s*|\s+(?=(?:\d+[.)]|[ivxlcdm]+[.)]|Step\s+\d+[:\-–])\s+)/i)
+        .map(function (item) {
+          return item
+            .replace(/^\s*(?:[-*•>#]+\s*)+/g, '')
+            .replace(/^\s*(?:\d+[.)]|[ivxlcdm]+[.)])\s+/i, '')
+            .replace(/\s+([.,;:!?])/g, '$1')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+        })
+        .filter(function (item) {
+          if (!item) return false;
+          if (/^(?:true|false)$/i.test(item)) return false;
+          if (/^[.,;:!?'"()\[\]\-–—*_#>\s]+$/.test(item)) return false;
+          var key = item.toLowerCase();
+          if (seen[key]) return false;
+          seen[key] = true;
+          return true;
+        });
+      if (!items.length) {
+        var fallback = String(raw).replace(/[*_#>`]/g, '').replace(/^\s*(?:true|false)\s*$/gim, '').trim();
+        if (fallback && !/^[.,;:!?\s]+$/.test(fallback)) items = [fallback];
+      }
+      return items;
+    },
+    renderPublic: function (s) {
+      if (!Details.ov || !s) return;
+      $('ym-d-title').textContent = s.name || 'Scheme Details';
+      $('ym-d-sub').textContent = s.category || 'General';
+      var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
+        '<span class="ym-chip possible" style="font-size:13px;padding:5px 13px">Guest preview</span>' +
+        '<span class="ym-cat-pill">Log in to check personal eligibility</span>' +
+        '</div>';
+      if (s.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(s.description) + '</p>';
+      var benefitItems = Details.splitItems(s.benefits);
+      if (benefitItems.length) {
+        html += '<div class="ym-sec">Benefits</div>' + benefitItems.map(function (item) {
+          return '<div class="ym-req"><div class="ic na">✦</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
+        }).join('');
+      }
+      var eligItems = Details.splitItems(s.eligibility);
+      if (eligItems.length) {
+        html += '<div class="ym-sec">Eligibility conditions</div>' + eligItems.map(function (item) {
+          return '<div class="ym-req"><div class="ic na">•</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
+        }).join('');
+      }
+      var cr = s.criteria || {};
+      var docItems = Details.splitItems(cr.documentsRequired);
+      if (docItems.length) {
+        html += '<div class="ym-sec">Documents required</div>' + docItems.map(function (item) {
+          return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(item) + '</div></div>';
+        }).join('');
+      }
+      var procItems = Details.splitItems(cr.applicationProcess);
+      if (procItems.length) {
+        html += '<div class="ym-sec">How to apply</div>' + procItems.map(function (item) {
+          return '<div class="ym-req"><div class="ic na">→</div><div style="flex:1"><div style="font-size:15px">' + esc(item) + '</div></div></div>';
+        }).join('');
+      }
+      $('ym-d-body').innerHTML = html;
+      var foot = $('ym-d-foot'); foot.innerHTML = '';
+      var loginBtn = document.createElement('a');
+      loginBtn.className = 'ym-btn primary';
+      loginBtn.textContent = 'Log in to check eligibility';
+      loginBtn.href = 'auth.html#login';
+      foot.appendChild(loginBtn);
+      if (s.applicationLink && /^https?:\/\//i.test(s.applicationLink)) {
+        var l = document.createElement('a');
+        l.className = 'ym-btn ghost';
+        l.textContent = 'Official page ↗';
+        l.href = s.applicationLink;
+        l.target = '_blank';
+        l.rel = 'noopener';
+        foot.appendChild(l);
       }
     },
     runReadiness: async function (schemeId) {
@@ -845,8 +1240,14 @@
             (detail ? '<div style="font-size:12px;color:#A1A1A6;margin-top:4px">' + esc(detail) + '</div>' : '');
           if (it.question && it.question_id) {
             hasQ = true;
-            html += '<div style="font-size:12px;color:#FFFFFF;margin-top:8px">' + esc(it.question) + '</div>' +
-              '<input type="text" class="ym-readiness-ans" data-qid="' + esc(it.question_id) + '" data-qtitle="' + encodeURIComponent(title) + '" data-qtext="' + encodeURIComponent(it.question) + '" placeholder="Enter your answer..." />';
+            var optsList = Array.isArray(it.options) && it.options.length ? it.options : ['Yes', 'No'];
+            html += '<div class="ym-readiness-q" data-qid="' + esc(it.question_id) + '" data-qtitle="' + encodeURIComponent(title) + '" data-qtext="' + encodeURIComponent(it.question) + '">' +
+              '<div style="font-size:12.5px;font-weight:500;color:#FFFFFF;margin-top:10px">' + esc(it.question) + '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' +
+              optsList.map(function (opt) {
+                return '<button type="button" class="ym-audit-btn ym-readiness-opt" data-val="' + esc(opt) + '">' + esc(opt) + '</button>';
+              }).join('') +
+              '</div></div>';
           }
           html += '</div>';
         });
@@ -866,28 +1267,43 @@
       html += '</div>';
       host.innerHTML = html;
 
+      host.querySelectorAll('.ym-readiness-q').forEach(function (qBox) {
+        qBox.querySelectorAll('.ym-readiness-opt').forEach(function (btn) {
+          btn.onclick = function () {
+            qBox.querySelectorAll('.ym-readiness-opt').forEach(function (b) { b.classList.remove('sel'); });
+            btn.classList.add('sel');
+            qBox.dataset.selected = btn.dataset.val;
+          };
+        });
+      });
+
       var subBtn = $('ym-d-readiness-submit');
       if (subBtn) {
         subBtn.onclick = async function () {
-          var inputs = host.querySelectorAll('.ym-readiness-ans');
+          var qBoxes = host.querySelectorAll('.ym-readiness-q');
           var answers = [];
-          inputs.forEach(function (inp) {
-            if (inp.value.trim()) {
-              answers.push({
-                question_id: inp.dataset.qid,
-                original_gap: decodeURIComponent(inp.dataset.qtitle),
-                question: decodeURIComponent(inp.dataset.qtext),
-                answer: inp.value.trim()
-              });
-            }
+          var missing = 0;
+          qBoxes.forEach(function (qBox) {
+            var val = (qBox.dataset.selected || '').trim();
+            if (!val) { missing++; return; }
+            answers.push({
+              question_id: qBox.dataset.qid,
+              original_gap: decodeURIComponent(qBox.dataset.qtitle),
+              question: decodeURIComponent(qBox.dataset.qtext),
+              answer: val
+            });
           });
-          if (!answers.length) return toast('Please provide at least one answer.', 'error');
+          if (!answers.length) return toast('Please select an answer for the questions above.', 'error');
+          if (missing > 0) return toast('Please answer all ' + qBoxes.length + ' questions so eligibility can be finalized.', 'error');
           subBtn.disabled = true;
           subBtn.textContent = 'Re-evaluating…';
           try {
             var res = await api('POST', '/api/readiness/re-evaluate', { scheme_id: schemeId, answers: answers, batch_mode: true });
-            toast('Evaluation complete: ' + (res.verdict || 'Updated'), 'success');
-            Details.open(schemeId, false, { openReadiness: true });
+            var label = res.verdict === 'ELIGIBLE' ? 'Eligible' : (res.verdict === 'INELIGIBLE' ? 'Not eligible' : (res.verdict || 'Updated'));
+            toast('Evaluation complete: ' + label, res.verdict === 'INELIGIBLE' ? 'error' : 'success');
+            if (res.scheme) Details.render(res.scheme, { openReadiness: false });
+            else Details.open(schemeId, false, { openReadiness: false });
+            Matches.refresh(true);
           } catch (e) {
             toast('Submission failed: ' + e.message, 'error');
             subBtn.disabled = false;
@@ -901,25 +1317,14 @@
       if (!Details.ov) return;
       $('ym-d-title').textContent = d.name;
       $('ym-d-sub').textContent = d.category || 'General';
-      var label = { eligible: '✓ You are fully eligible', possible: '? You may be eligible', ineligible: '✕ You are not eligible' }[d.status];
+      var label = { eligible: 'You are fully eligible', possible: 'You may be eligible', ineligible: 'You are not eligible' }[d.status];
       var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
         '<span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 13px">' + label + '</span>' +
         (d.reviewed ? '<span class="ym-cat-pill">Full guidelines analysed</span>' : '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>') +
         '</div>';
       if (d.summary || d.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(d.summary || d.description) + '</p>';
-      if (d.benefits) {
-        var benefitItems = String(d.benefits).replace(/<\s*br\s*\/?\s*>/gi, '\n')
-          .split(/\n+|\s*[•●▪]\s*|\s+(?=(?:\d+[.)]|[ivxlcdm]+[.)])\s+)/i)
-          .map(function (item) {
-            return item
-              .replace(/^\s*(?:[-*•>#]+\s*)+/g, '')
-              .replace(/^\s*(?:\d+[.)]|[ivxlcdm]+[.)])\s+/i, '')
-              .replace(/\*\*|__|`/g, '')
-              .replace(/\s{2,}/g, ' ')
-              .trim();
-          })
-          .filter(function (item) { return item && !/^[-*_#>\s]+$/.test(item); });
-        if (!benefitItems.length) benefitItems = [String(d.benefits).replace(/[*_#>`]/g, '').trim()];
+      var benefitItems = Details.splitItems(d.benefits);
+      if (benefitItems.length) {
         html += '<div class="ym-sec">Benefits</div>';
         benefitItems.forEach(function (item) {
           html += '<div class="ym-req"><div class="ic na">✦</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
@@ -937,12 +1342,33 @@
           html += '<div class="ym-req"><div class="ic ' + r.status + '">' + ICON[r.status] + '</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(r.description) +
             (r.needs_review ? ' <span style="font-size:12px;color:#8b8d93">(to be verified)</span>' : '') + '</div></div></div>';
         });
+      } else {
+        var eligItems = Details.splitItems(d.eligibility_text || d.eligibility);
+        if (eligItems.length) {
+          html += '<div class="ym-sec">Eligibility conditions</div>';
+          eligItems.forEach(function (item) {
+            html += '<div class="ym-req"><div class="ic na">•</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
+          });
+        }
       }
       if (opt.length) html += '<div class="ym-sec">Preferences (not required)</div>' + opt.map(function (r) { return '<div class="ym-req"><div class="ic na">•</div><div style="font-size:15px">' + esc(r.description) + '</div></div>'; }).join('');
       if (d.documents && d.documents.length) {
         html += '<div class="ym-sec">Documents</div>' + d.documents.map(function (x) {
           var st = { available: '<span style="color:var(--lg-green, #4ade80)">✓ you have it</span>', missing: '<span style="color:#a2a4a9">✕ missing</span>', unknown: '<span style="color:#8b8d93">not recorded</span>' }[x.status];
           return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(x.name) + (x.mandatory ? '' : ' <span style="font-size:12px;color:#8b8d93">(if applicable)</span>') + '</div><div style="font-size:13px">' + st + '</div></div>';
+        }).join('');
+      } else {
+        var docFallback = Details.splitItems(d.documents_required);
+        if (docFallback.length) {
+          html += '<div class="ym-sec">Documents required</div>' + docFallback.map(function (item) {
+            return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(item) + '</div></div>';
+          }).join('');
+        }
+      }
+      var procItems = Details.splitItems(d.application_process);
+      if (procItems.length) {
+        html += '<div class="ym-sec">How to apply</div>' + procItems.map(function (item) {
+          return '<div class="ym-req"><div class="ic na">→</div><div style="flex:1"><div style="font-size:15px">' + esc(item) + '</div></div></div>';
         }).join('');
       }
       if (d.notes && d.notes.admin && d.notes.admin.length) html += '<div class="ym-sec">Good to know</div><ul style="font-size:14px;color:#a2a4a9;padding-left:18px;margin:0">' + d.notes.admin.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
@@ -983,11 +1409,84 @@
   // ================================================================== STRICT AUDIT (chat)
   var Audit = {
     state: null,
+    _suggestSeq: 0,
+    _suggestTimer: null,
+    hideSuggest: function () {
+      var box = $('ym-audit-suggest');
+      if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+    },
+    bindSuggest: function () {
+      var inp = $('chat-input');
+      if (!inp || inp._ymSuggestBound) return;
+      inp._ymSuggestBound = true;
+      var area = inp.closest('.chat-input-area');
+      if (area && !$('ym-audit-suggest')) {
+        var box = document.createElement('div');
+        box.id = 'ym-audit-suggest';
+        box.className = 'ym-audit-suggest';
+        box.style.display = 'none';
+        area.insertBefore(box, area.firstChild);
+      }
+      inp.addEventListener('input', function () {
+        clearTimeout(Audit._suggestTimer);
+        if (!window._isAuditMode || !Audit.state || Audit.state.step !== 'finding') {
+          Audit.hideSuggest();
+          return;
+        }
+        var q = (inp.value || '').trim();
+        if (q.length < 2) { Audit.hideSuggest(); return; }
+        Audit._suggestTimer = setTimeout(async function () {
+          var seq = ++Audit._suggestSeq;
+          try {
+            var res = await api('GET', '/api/schemes?q=' + encodeURIComponent(q) + '&limit=20');
+            if (seq !== Audit._suggestSeq || !window._isAuditMode || !Audit.state || Audit.state.step !== 'finding') return;
+            var rawList = (res && res.schemes) || [];
+            var ql = q.toLowerCase();
+            rawList.sort(function (a, b) {
+              var an = (a.name || '').toLowerCase(), bn = (b.name || '').toLowerCase();
+              var aStarts = an.indexOf(ql) === 0 ? 0 : (an.indexOf(ql) >= 0 ? 1 : 2);
+              var bStarts = bn.indexOf(ql) === 0 ? 0 : (bn.indexOf(ql) >= 0 ? 1 : 2);
+              return aStarts - bStarts;
+            });
+            var list = rawList.slice(0, 6);
+            var box = $('ym-audit-suggest');
+            if (!box) return;
+            if (!list.length) { Audit.hideSuggest(); return; }
+            box.innerHTML = '';
+            list.forEach(function (s) {
+              var btn = document.createElement('div');
+              btn.setAttribute('role', 'button');
+              btn.setAttribute('tabindex', '0');
+              btn.className = 'ym-audit-item';
+              btn.innerHTML = '<span class="ym-audit-item-name">' + esc(s.name) + '</span>' +
+                (s.category ? '<span class="ym-audit-item-cat">' + esc(s.category) + '</span>' : '');
+              btn.onclick = function () {
+                Audit.hideSuggest();
+                inp.value = '';
+                Audit.say(esc(s.name), 'user');
+                Audit.find({ scheme_id: s.id });
+              };
+              btn.onkeydown = function (ev) {
+                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); btn.onclick(); }
+              };
+              box.appendChild(btn);
+            });
+            box.style.display = 'block';
+          } catch (e) { Audit.hideSuggest(); }
+        }, 180);
+      });
+      document.addEventListener('click', function (e) {
+        var box = $('ym-audit-suggest');
+        if (box && e.target !== inp && !box.contains(e.target)) Audit.hideSuggest();
+      });
+    },
     start: function () {
       window._isAuditMode = true;
-      Audit.state = { step: 'finding', schemeId: null, current: null, skipped: {} };
+      Audit.state = { step: 'finding', schemeId: null, current: null, skipped: {}, answeredAny: false };
       var cb = $('chatbox'); if (cb && cb.style.display === 'none' && typeof window.toggleChat === 'function') window.toggleChat();
       var msgs = $('chat-messages'); if (msgs) msgs.innerHTML = '';
+      Audit.hideSuggest();
+      Audit.bindSuggest();
       Audit.say('Which scheme would you like me to audit? Type its name below. I\'ll use everything already in your profile and only ask what is still missing.');
       Audit.enableInput('Type a scheme name…');
     },
@@ -1001,16 +1500,23 @@
     enableInput: function (ph) { var i = $('chat-input'); if (i) { i.disabled = false; i.placeholder = ph || 'Type your message...'; i.focus(); } },
     disableInput: function (ph) { var i = $('chat-input'); if (i) { i.disabled = true; i.placeholder = ph || 'Choose an option above...'; } },
     buttons: function (opts, cb) {
-      var c = $('chat-messages'); var wrap = document.createElement('div'); wrap.style.textAlign = 'right';
+      var c = $('chat-messages'); var wrap = document.createElement('div'); wrap.className = 'ym-audit-actions';
       opts.forEach(function (o) {
-        var b = document.createElement('button'); b.textContent = o.label;
-        b.style.cssText = 'display:inline-block;min-width:90px;margin:5px 0 5px 8px;padding:8px 14px;border-radius:12px;border:1.5px solid #1a56db;background:#fff;color:#1a56db;font-size:12.5px;font-weight:700;cursor:pointer';
-        b.onclick = function () { wrap.querySelectorAll('button').forEach(function (x) { x.disabled = true; x.style.opacity = '.5'; }); b.style.opacity = '1'; b.style.background = '#1a56db'; b.style.color = '#fff'; cb(o); };
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o.label;
+        b.className = 'ym-audit-btn' + (o.primary ? ' primary' : '');
+        b.onclick = function () {
+          wrap.querySelectorAll('button').forEach(function (x) { x.disabled = true; x.classList.remove('sel'); });
+          b.classList.add('sel');
+          cb(o);
+        };
         wrap.appendChild(b);
       });
       c.appendChild(wrap); c.scrollTop = c.scrollHeight;
     },
     handle: async function (msg) {
+      Audit.hideSuggest();
       var st = Audit.state; if (!st) return Audit.start();
       if (st.step === 'finding') return Audit.find({ query: msg });
       if (st.step === 'answering' && st.current) {
@@ -1018,7 +1524,7 @@
         var v = msg.trim();
         if (/^skip$/i.test(v)) { st.skipped[q.attribute] = true; return Audit.next(st.detail); }
         if (q.input === 'number') { var n = Number(v.replace(/[,₹\s]/g, '')); if (isNaN(n)) { Audit.say('Please enter a number (or type "skip").'); return; } v = n; }
-        return Audit.answer(q, v);
+        return Audit.answer(q, v, null, true);
       }
     },
     find: async function (body) {
@@ -1033,8 +1539,10 @@
         }
         Audit.state.schemeId = d.id; Audit.state.detail = d;
         var known = (d.requirements || []).filter(function (r) { return r.mandatory && r.status !== 'unknown'; }).length;
-        Audit.say('<b>' + esc(d.name) + '</b><br><small>' + (d.reviewed ? 'I read the full guidelines.' : 'Full guidelines analysis: ' + esc(d.analysis)) + ' ' +
-          (known ? 'I already checked ' + plural(known, 'condition') + ' using your saved profile.' : '') + '</small>');
+        var statusNote = d.reviewed ? 'I read the full guidelines.' :
+          (d.analysis === 'failed' ? 'Automatic guideline extraction failed for this scheme.' : 'Full guidelines analysis: ' + esc(d.analysis) + '.');
+        Audit.say('<b>' + esc(d.name) + '</b><br><small>' + statusNote +
+          (known ? ' I already checked ' + plural(known, 'condition') + ' using your saved profile.' : '') + '</small>');
         Audit.next(d);
       } catch (e) {
         Audit.untype(t);
@@ -1061,8 +1569,9 @@
       }
       Audit.verdict(d);
     },
-    answer: async function (q, value, label) {
-      Audit.say(esc(label != null ? label : String(value)), 'user');
+    answer: async function (q, value, label, skipEcho) {
+      Audit.state.answeredAny = true;
+      if (!skipEcho) Audit.say(esc(label != null ? label : String(value)), 'user');
       var t = Audit.typing();
       try {
         var res = await api('POST', '/api/v2/strict-audit/answer', { scheme_id: Audit.state.schemeId, answers: [{ attribute: q.attribute, value: value, question: q.text }] });
@@ -1075,16 +1584,26 @@
       }
     },
     verdict: function (d) {
-      var color = { eligible: '#10b981', possible: '#f59e0b', ineligible: '#ef4444' }[d.status];
-      var title = { eligible: '✅ Eligible', possible: '🟡 Possibly eligible', ineligible: '❌ Not eligible' }[d.status];
+      var title = { eligible: 'Eligible', possible: 'Needs verification', ineligible: 'Not eligible' }[d.status] || 'Result';
+      var known = (d.requirements || []).filter(function (r) { return r.mandatory && r.status !== 'unknown'; }).length;
       var lines = '';
       if (d.status === 'ineligible') lines = d.blocking.slice(0, 3).map(function (b) { return '• ' + esc(b.description); }).join('<br>');
-      else if (d.status === 'possible') lines = (d.reason_code === 'full_review_pending' || d.reason_code === 'review_incomplete') ? 'You meet every condition I could check; the full guidelines still need to be verified.' :
-        'Still unknown:<br>' + d.unresolved.slice(0, 4).map(function (u) { return '• ' + esc(u.description); }).join('<br>');
+      else if (d.status === 'possible') {
+        if (d.analysis === 'failed' && !known) {
+          lines = 'I couldn\'t extract the eligibility questions for this scheme right now, so nothing was checked against your profile. Click <b>View details</b> to read the eligibility rules.';
+        } else if (d.reason_code === 'full_review_pending' || d.reason_code === 'review_incomplete') {
+          lines = known ?
+            'You meet the ' + plural(known, 'condition') + ' I could check; the full guidelines still need to be verified.' :
+            'The full guidelines for this scheme could not be verified yet, so no conditions were checked.';
+        } else {
+          lines = 'Still unknown:<br>' + d.unresolved.slice(0, 4).map(function (u) { return '• ' + esc(u.description); }).join('<br>');
+        }
+      }
       else lines = 'You meet every eligibility condition in the guidelines.';
-      var el = Audit.say('<strong>' + title + '</strong><br><small>' + lines + '</small><br><small style="color:#64748b">Your answers are saved to your profile and used for all future matches.</small>');
-      if (el) { el.style.borderLeft = '4px solid ' + color; el.style.background = color + '10'; }
-      Audit.buttons([{ label: 'View details', k: 'd' }, { label: 'Audit another scheme', k: 'a' }], function (o) { if (o.k === 'd') Details.open(d.id); else Audit.start(); });
+      var savedNote = (Audit.state && Audit.state.answeredAny) ? '<div class="ym-audit-saved">Your answers are saved to your profile and used for all future matches.</div>' : '';
+      var el = Audit.say('<div class="ym-audit-pill ' + esc(d.status) + '">' + title + '</div><div class="ym-audit-body">' + lines + '</div>' + savedNote);
+      if (el) el.classList.add('ym-audit-verdict', d.status);
+      Audit.buttons([{ label: 'View details', k: 'd', primary: true }, { label: 'Audit another scheme', k: 'a' }], function (o) { if (o.k === 'd') Details.open(d.id); else Audit.start(); });
       window._isAuditMode = false; Audit.state.step = 'done';
       Audit.enableInput('Type your message...');
       Matches.refresh(true);
@@ -1094,8 +1613,19 @@
   // ================================================================== ANSWER SHEETS (print / scan)
   var Sheet = {
     print: async function (scope, schemeId) {
+      var ov = YMReasoning.fullscreen({
+        phrases: [
+          'Creating personalised questions for you',
+          'Grouping high-impact eligibility items',
+          'Formatting your printable answer sheet',
+          'Preparing bubble markers',
+          'Almost done'
+        ],
+        subtitle: 'Building your personalised OMR answer sheet. This may take a few moments.'
+      });
       try {
         var s = await api('POST', '/api/v2/sheets', { scope: scope || 'matches', scheme_id: schemeId || null });
+        ov.close();
         // Pages are rendered by the server with corner markers + an encoded sheet code, so that the
         // scanner can measure every bubble exactly. Print them as images, never re-layout in HTML.
         var html = '';
@@ -1113,7 +1643,7 @@
           var w = window.open('', '_blank'); w.document.write('<html><head><title>' + s.code + '</title></head><body>' + html + '</body></html>'); w.document.close(); w.print();
         }
         toast('Answer sheet ' + s.code + ' is ready to print', 'success');
-      } catch (e) { toast((e.data && e.data.message) || ('Could not create the sheet: ' + e.message), 'error'); }
+      } catch (e) { ov.close(); toast((e.data && e.data.message) || ('Could not create the sheet: ' + e.message), 'error'); }
     },
     upload: function () {
       var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
@@ -1166,7 +1696,8 @@
     p.onclick = function () { Sheet.print('matches'); };
     var u = document.createElement('button'); u.className = 'ym-btn ghost'; u.textContent = 'Upload filled sheet';
     u.onclick = function () { if (Q.ov) Q.ov.close(); Sheet.upload(); };
-    foot.insertBefore(u, foot.firstChild); foot.insertBefore(p, foot.firstChild);
+    var lf = foot.querySelector('.ym-q-foot-left') || foot;
+    lf.appendChild(p); lf.appendChild(u);
   };
 
   // ================================================================== wiring

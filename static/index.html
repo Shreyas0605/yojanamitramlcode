@@ -148,19 +148,10 @@
         }
 
         #post-hero-wrapper .mock-card,
-        #post-hero-wrapper .floating-white-card,
-        #post-hero-wrapper .panel2,
-        #post-hero-wrapper .sc2,
-        #post-hero-wrapper .score2 {
+        #post-hero-wrapper .floating-white-card {
             background: rgba(255, 255, 255, 0.88) !important;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-        }
-
-        #post-hero-wrapper .dashboard-mock.bg2 {
-            background: rgba(255, 255, 255, 0.65) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
         }
 
         #post-hero-wrapper .cta-card {
@@ -207,8 +198,9 @@
         }
 
         #post-hero-wrapper footer .logo-mark {
-            background: #000 !important;
+            background: linear-gradient(135deg, #f97316, #ea580c) !important;
             color: #fff !important;
+            box-shadow: 0 4px 14px rgba(241, 90, 36, 0.35) !important;
         }
 
 
@@ -227,12 +219,27 @@
             /* Solid Cream Background */
         }
 
-        .hero::after { content: none !important; }
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -120px;
+            height: 140px;
+            background: linear-gradient(to bottom,
+                    rgba(251, 250, 247, 0) 0%,
+                    #fbfaf7 20%,
+                    rgba(251, 250, 247, 0.85) 50%,
+                    rgba(251, 250, 247, 0.35) 80%,
+                    rgba(251, 250, 247, 0) 100%);
+            pointer-events: none;
+            z-index: 3;
+        }
 
         .hero-bg-image {
             position: absolute;
             top: 0;
-            right: 0;
+            right: 2%;
             width: 70%;
             height: 100%;
             background-image:
@@ -241,8 +248,8 @@
                     rgba(251, 250, 247, 0.75) 14%,
                     rgba(251, 250, 247, 0.0) 34%),
                 linear-gradient(to left,
-                    rgba(251, 250, 247, 0.0) 0%,
-                    rgba(251, 250, 247, 0.0) 100%),
+                    #fbfaf7 0%,
+                    rgba(251, 250, 247, 0.0) 4%),
                 url('/static/img/hero.png?v=2');
             background-size: cover;
             background-position: right top;
@@ -414,8 +421,8 @@
         }
 
         .trust-strip-label {
-            color: #1d1d1f !important;
-            opacity: 1;
+            color: #5c3a21 !important;
+            opacity: 0.7;
         }
 
         .logo-pill {
@@ -3038,6 +3045,98 @@
 
         let chatbotHTML=` <div class="chatbot-fab-container">< !-- Round button with headset icon --><button class="chat-toggle-btn" onclick="toggleChat()" title="Ask YojanaMitra AI"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10a7 7 0 0 1 14 0" stroke="white" stroke-width="1.9" stroke-linecap="round" /><rect x="3" y="10" width="3.5" height="5.5" rx="1.5" fill="white" /><rect x="17.5" y="10" width="3.5" height="5.5" rx="1.5" fill="white" /><path d="M21 16c0 2-1.5 3.5-3.5 3.5H13" stroke="white" stroke-width="1.9" stroke-linecap="round" /><circle cx="12" cy="19.5" r="1.2" fill="white" /></svg></button>
     </style>
+    <style>
+        *,
+        *::before,
+        *::after {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+
+        *::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        #translate-panel,
+        #translate-panel-header {
+            background: rgba(24, 24, 27, 0.94) !important;
+            backdrop-filter: blur(28px) saturate(185%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+        }
+
+        #translate-panel .tp-header,
+        #translate-panel-header .tp-header {
+            color: rgba(244, 244, 246, 0.5) !important;
+        }
+
+        #translate-panel .tp-lang,
+        #translate-panel-header .tp-lang {
+            color: #f4f4f6 !important;
+            border-radius: 10px !important;
+        }
+
+        #translate-panel .tp-lang:hover,
+        #translate-panel-header .tp-lang:hover {
+            background: rgba(255, 255, 255, 0.09) !important;
+            color: #fff !important;
+        }
+
+        #translate-panel .tp-lang.active,
+        #translate-panel-header .tp-lang.active {
+            background: #f4f4f6 !important;
+            color: #0b0c10 !important;
+        }
+
+        #translate-panel .tp-divider,
+        #translate-panel-header .tp-divider {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .ym-floating-tooltip {
+            position: fixed;
+            z-index: 10200;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 8px 13px;
+            border-radius: 10px;
+            background: #f4f4f6;
+            color: #0b0c10;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+            opacity: 0;
+            transition: opacity 0.15s ease-out;
+            will-change: left, top, transform, opacity;
+        }
+
+        .ym-floating-tooltip.visible {
+            opacity: 1;
+        }
+
+        .ym-floating-tooltip .ym-ft-title {
+            white-space: nowrap;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .ym-floating-tooltip .ym-ft-desc {
+            max-width: 28ch;
+            white-space: normal;
+            font-size: 11.5px;
+            font-weight: 400;
+            line-height: 1.35;
+            opacity: 0.72;
+        }
+    </style>
+    <script src="js/ym-tooltip.js?v=1" defer></script>
+    <script src="js/ym-gauge.js?v=1" defer></script>
+    <script src="js/ym-home-live.js?v=1" defer></script>
 </head>
 
 <body>
@@ -3289,25 +3388,26 @@
                 return clamp((st - top) / scrollable, 0, 1);
             }
 
-            // Ease the scrub target and serialize seeks. Scroll events can arrive
-            // faster than the browser can decode frames; seeking every event causes stutter.
-            var targetProg = 0, displayProg = 0, framePending = false, pendingTime = null;
-            var lastSeekAt = 0;
-            var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // Seek guard using browser-native video.seeking — no fastSeek (causes keyframe jumps)
+            var pendingTime = null;
 
-            function applyProg(prog, forceSeek) {
+            video.addEventListener('seeked', function () {
+                if (pendingTime !== null) {
+                    var t = pendingTime;
+                    pendingTime = null;
+                    try { video.currentTime = t; } catch (e) { }
+                }
+            });
+
+            function applyProg(prog) {
                 if (video.readyState >= 2 && video.duration && isFinite(video.duration)) {
                     var t = prog * video.duration;
-                    var now = performance.now();
-                    if (Math.abs(video.currentTime - t) > 0.015) {
+                    if (Math.abs(video.currentTime - t) > 0.004) {
                         if (video.seeking) {
                             pendingTime = t; // store latest; seeked will apply it
-                        } else if (forceSeek || now - lastSeekAt >= 45) {
-                            pendingTime = null;
-                            lastSeekAt = now;
-                            try { video.currentTime = t; } catch (e) { }
                         } else {
-                            pendingTime = t;
+                            pendingTime = null;
+                            try { video.currentTime = t; } catch (e) { }
                         }
                     }
                 }
@@ -3318,43 +3418,25 @@
                 section.style.pointerEvents = prog >= 1 ? 'none' : 'auto';
             }
 
-            function animateScrub() {
-                var delta = targetProg - displayProg;
-                displayProg = Math.abs(delta) < 0.0008 ? targetProg : displayProg + delta * (reducedMotion ? 1 : 0.16);
-                applyProg(displayProg, false);
-                if (Math.abs(targetProg - displayProg) > 0.0008 || pendingTime !== null || video.seeking) {
-                    requestAnimationFrame(animateScrub);
-                } else {
-                    framePending = false;
-                }
-            }
-
-            function scheduleScrub() {
-                targetProg = getScrollProg();
-                if (!framePending) {
-                    framePending = true;
-                    requestAnimationFrame(animateScrub);
-                }
-            }
-
-            video.addEventListener('seeked', function () {
-                if (pendingTime !== null && !framePending) scheduleScrub();
-            });
-
-            // One easing loop coalesces rapid scroll updates into smooth frame changes.
+            // rAF-throttled scroll handler — one DOM write per frame max
+            var rafPending = false;
             function onScroll() {
-                scheduleScrub();
+                if (rafPending) return;
+                rafPending = true;
+                requestAnimationFrame(function () {
+                    applyProg(getScrollProg());
+                    rafPending = false;
+                });
             }
 
             window.addEventListener('scroll', onScroll, { passive: true });
-            video.addEventListener('loadedmetadata', function () { scheduleScrub(); });
+            video.addEventListener('loadedmetadata', function () { applyProg(getScrollProg()); });
 
             // Wait for full layout to settle before initialising
             // (fixes load-vs-refresh inconsistency caused by CSS injecting late)
             function init() {
                 if (window.scrollY < 10) window.scrollTo(0, 0);
-                targetProg = displayProg = getScrollProg();
-                applyProg(displayProg, true);
+                applyProg(getScrollProg());
             }
             if (document.readyState === 'complete') {
                 setTimeout(init, 150);
@@ -3967,14 +4049,32 @@
                 step of the application process.</p>
 
             <style>
-                .bg2 {
-                    background: #cfe0d6;
-                    padding: 24px;
-                    border-radius: 20px;
-                    font-family: 'Inter', system-ui, sans-serif;
+                .bg2,
+                .dashboard-mock.bg2 {
+                    position: relative;
+                    background: linear-gradient(145deg, rgba(28, 29, 34, 0.94), rgba(14, 15, 18, 0.96)) !important;
+                    backdrop-filter: blur(28px) saturate(185%) !important;
+                    -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+                    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04), inset 1px 0 0 rgba(255, 255, 255, 0.08), 0 30px 70px rgba(0, 0, 0, 0.5) !important;
+                    padding: 26px !important;
+                    border-radius: 26px !important;
+                    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+                    color: #f4f4f6 !important;
+                    overflow: hidden;
+                }
+
+                .bg2::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                    pointer-events: none;
+                    background: linear-gradient(125deg, rgba(255, 255, 255, 0.10) 0%, transparent 38%);
                 }
 
                 .top-row2 {
+                    position: relative;
                     display: grid;
                     grid-template-columns: 1fr 1fr 1fr 1.2fr;
                     gap: 14px;
@@ -3982,17 +4082,20 @@
                 }
 
                 .sc2 {
-                    background: #fff;
-                    border-radius: 16px;
+                    background: rgba(255, 255, 255, 0.055);
+                    border-radius: 18px;
                     padding: 20px 22px;
-                    border: 1px solid #deeae2;
+                    border: 1px solid rgba(255, 255, 255, 0.10);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
                     text-align: left;
                 }
 
                 .sc2-label {
                     font-size: 11px;
-                    font-weight: 700;
-                    color: #1e293b !important;
+                    font-weight: 600;
+                    color: rgba(244, 244, 246, 0.64) !important;
                     letter-spacing: .08em;
                     text-transform: uppercase;
                     margin-bottom: 8px;
@@ -4000,37 +4103,41 @@
 
                 .sc2-val {
                     font-size: 30px;
-                    font-weight: 800;
-                    color: #0f172a !important;
+                    font-weight: 700;
+                    color: #f4f4f6 !important;
                     letter-spacing: -1px;
                     line-height: 1;
                 }
 
                 .sc2-bar {
-                    height: 4px;
-                    background: #eaf3ed;
-                    border-radius: 2px;
-                    margin-top: 10px;
+                    height: 5px;
+                    background: rgba(255, 255, 255, 0.14);
+                    border-radius: 5px;
+                    margin-top: 12px;
+                    overflow: hidden;
                 }
 
                 .sc2-fill {
-                    height: 4px;
-                    background: #1a3ce8;
-                    border-radius: 2px;
+                    height: 100%;
+                    background: #f4f4f6;
+                    border-radius: 5px;
                 }
 
                 .sc2-sub {
-                    font-size: 11px;
-                    color: #475569 !important;
-                    margin-top: 6px;
-                    font-weight: 600;
+                    font-size: 11.5px;
+                    color: rgba(244, 244, 246, 0.48) !important;
+                    margin-top: 7px;
+                    font-weight: 500;
                 }
 
                 .score2 {
-                    background: #ffffff !important;
-                    border-radius: 16px;
+                    background: rgba(255, 255, 255, 0.055) !important;
+                    border-radius: 18px;
                     padding: 20px 22px;
-                    border: 1px solid #deeae2;
+                    border: 1px solid rgba(255, 255, 255, 0.10);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
                     display: flex;
                     align-items: center;
                     gap: 16px;
@@ -4056,49 +4163,54 @@
                     align-items: center;
                     justify-content: center;
                     font-size: 16px;
-                    font-weight: 800;
-                    color: #0f172a !important;
+                    font-weight: 700;
+                    color: #f4f4f6 !important;
                 }
 
                 .sr2-label {
                     font-size: 11px;
-                    color: rgba(255, 255, 255, .6);
-                    letter-spacing: .06em;
+                    font-weight: 600;
+                    color: rgba(244, 244, 246, 0.64) !important;
+                    letter-spacing: .08em;
                     text-transform: uppercase;
-                    margin-bottom: 3px;
+                    margin-bottom: 4px;
                 }
 
                 .sr2-grade {
                     font-size: 22px;
-                    font-weight: 800;
-                    color: #0f172a !important;
+                    font-weight: 700;
+                    color: #f4f4f6 !important;
                     letter-spacing: -.5px;
                     line-height: 1;
                 }
 
                 .sr2-sub {
-                    font-size: 11px;
-                    color: rgba(255, 255, 255, 0.95) !important;
-                    margin-top: 2px;
+                    font-size: 11.5px;
+                    color: rgba(244, 244, 246, 0.48) !important;
+                    margin-top: 5px;
                 }
 
                 .bottom-row2 {
+                    position: relative;
                     display: grid;
                     grid-template-columns: 1.1fr 1fr 1fr;
                     gap: 14px;
                 }
 
                 .panel2 {
-                    background: #fff;
-                    border-radius: 16px;
-                    border: 1px solid #deeae2;
+                    background: rgba(255, 255, 255, 0.055);
+                    border-radius: 18px;
+                    border: 1px solid rgba(255, 255, 255, 0.10);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
                     overflow: hidden;
                     text-align: left;
                 }
 
                 .ph2 {
-                    padding: 16px 18px 12px;
-                    border-bottom: 1px solid #f0f7f2;
+                    padding: 16px 18px 13px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -4106,15 +4218,15 @@
                 }
 
                 .ph2-title {
-                    font-size: 13px;
-                    font-weight: 700;
-                    color: #0f1f1a;
+                    font-size: 13.5px;
+                    font-weight: 600;
+                    color: #f4f4f6;
                 }
 
                 .ph2-link {
-                    font-size: 11px;
-                    color: #1a3ce8;
-                    font-weight: 600;
+                    font-size: 11.5px;
+                    color: rgba(244, 244, 246, 0.66);
+                    font-weight: 500;
                     cursor: pointer;
                 }
 
@@ -4123,8 +4235,8 @@
                 }
 
                 .dl-row {
-                    padding: 12px 18px;
-                    border-bottom: 1px solid #f5f9f6;
+                    padding: 11px 18px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
                     display: flex;
                     align-items: center;
                     gap: 12px;
@@ -4137,65 +4249,71 @@
                 .dl-urgency {
                     width: 36px;
                     height: 36px;
-                    border-radius: 10px;
+                    border-radius: 11px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
                     font-size: 11px;
-                    font-weight: 800;
+                    font-weight: 700;
                 }
 
                 .dl-red {
-                    background: #fff0f0;
-                    color: #c0392b;
+                    background: rgba(255, 90, 80, 0.16);
+                    border: 1px solid rgba(255, 138, 128, 0.35);
+                    color: #ff8a80;
                 }
 
                 .dl-amber {
-                    background: #fff8e6;
-                    color: #b07800;
+                    background: rgba(255, 190, 60, 0.16);
+                    border: 1px solid rgba(255, 209, 102, 0.35);
+                    color: #ffd166;
                 }
 
                 .dl-green {
-                    background: #e6f5ec;
-                    color: #1a6e3a;
+                    background: rgba(52, 211, 130, 0.16);
+                    border: 1px solid rgba(110, 231, 161, 0.35);
+                    color: #6ee7a1;
                 }
 
                 .dl-name {
-                    font-size: 12px;
+                    font-size: 12.5px;
                     font-weight: 600;
-                    color: #1a2e24;
+                    color: #f4f4f6;
                     margin: 0;
-                    line-height: 1.2;
+                    line-height: 1.25;
                 }
 
                 .dl-date {
                     font-size: 11px;
-                    color: #475569 !important;
+                    color: rgba(244, 244, 246, 0.48) !important;
                     margin-top: 2px;
                 }
 
                 .dl-badge {
                     margin-left: auto;
-                    font-size: 10px;
-                    font-weight: 700;
-                    padding: 3px 8px;
-                    border-radius: 6px;
+                    font-size: 10.5px;
+                    font-weight: 600;
+                    padding: 3px 9px;
+                    border-radius: 999px;
                 }
 
                 .db-red {
-                    background: #fff0f0;
-                    color: #c0392b;
+                    background: rgba(255, 90, 80, 0.16);
+                    border: 1px solid rgba(255, 138, 128, 0.4);
+                    color: #ff8a80;
                 }
 
                 .db-amber {
-                    background: #fff8e6;
-                    color: #b07800;
+                    background: rgba(255, 190, 60, 0.16);
+                    border: 1px solid rgba(255, 209, 102, 0.4);
+                    color: #ffd166;
                 }
 
                 .db-green {
-                    background: #e6f5ec;
-                    color: #1a6e3a;
+                    background: rgba(52, 211, 130, 0.16);
+                    border: 1px solid rgba(110, 231, 161, 0.4);
+                    color: #6ee7a1;
                 }
 
                 .benefit-rows {
@@ -4207,7 +4325,7 @@
                     align-items: center;
                     justify-content: space-between;
                     padding: 10px 18px;
-                    border-bottom: 1px solid #f5f9f6;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
                 }
 
                 .br-row:last-child {
@@ -4215,26 +4333,26 @@
                 }
 
                 .br-name {
-                    font-size: 12px;
+                    font-size: 12.5px;
                     font-weight: 600;
-                    color: #1a2e24;
+                    color: #f4f4f6;
                 }
 
                 .br-cat {
-                    font-size: 10px;
-                    color: #475569 !important;
-                    margin-top: 1px;
+                    font-size: 10.5px;
+                    color: rgba(244, 244, 246, 0.48) !important;
+                    margin-top: 2px;
                 }
 
                 .br-amt {
                     font-size: 13px;
-                    font-weight: 800;
-                    color: #1a3ce8;
+                    font-weight: 700;
+                    color: #f4f4f6;
                 }
 
                 .br-freq {
-                    font-size: 10px;
-                    color: #475569 !important;
+                    font-size: 10.5px;
+                    color: rgba(244, 244, 246, 0.48) !important;
                 }
 
                 .disc-list {
@@ -4246,7 +4364,7 @@
                     align-items: center;
                     justify-content: space-between;
                     padding: 10px 18px;
-                    border-bottom: 1px solid #f5f9f6;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
                 }
 
                 .disc-row:last-child {
@@ -4254,23 +4372,23 @@
                 }
 
                 .disc-name {
-                    font-size: 12px;
-                    color: #1a2e24;
+                    font-size: 12.5px;
+                    color: #f4f4f6;
                     font-weight: 600;
                 }
 
                 .disc-tag {
-                    font-size: 10px;
-                    font-weight: 700;
-                    padding: 3px 9px;
-                    border-radius: 6px;
-                    background: #e8edff;
-                    color: #1a3ce8;
+                    font-size: 10.5px;
+                    font-weight: 600;
+                    padding: 3px 10px;
+                    border-radius: 999px;
+                    background: rgba(255, 255, 255, 0.07);
+                    border: 1px solid rgba(255, 255, 255, 0.14);
+                    color: rgba(244, 244, 246, 0.72);
                 }
             </style>
 
-            <div class="dashboard-mock reveal bg2"
-                style="border:none; box-shadow:none; max-width:1100px; margin:0 auto;">
+            <div class="dashboard-mock reveal bg2" style="max-width:1100px; margin:0 auto;">
                 <div class="top-row2">
                     <div class="sc2">
                         <div class="sc2-label">Matched schemes</div>
@@ -4297,19 +4415,14 @@
                         <div class="sc2-sub">₹0 claimed so far</div>
                     </div>
                     <div class="score2">
-                        <div class="sr2-ring">
-                            <svg viewBox="0 0 64 64">
-                                <circle cx="32" cy="32" r="26" fill="none" stroke="#eaf3ed" stroke-width="7" />
-                                <circle cx="32" cy="32" r="26" fill="none" stroke="#1a3ce8" stroke-width="7"
-                                    stroke-dasharray="163.4" stroke-dashoffset="8" stroke-linecap="round"
-                                    transform="rotate(-90 32 32)" />
-                            </svg>
-                            <div class="sr2-inner" style="color:#0f172a !important;">95</div>
+                        <div class="sr2-ring ym-gauge" data-value="95" data-size="68" data-primary="success"
+                            data-tooltip="Profile Score · 95%"
+                            data-tooltip-desc="Profile 94% complete — Excellent match readiness.">
                         </div>
                         <div>
-                            <div class="sr2-label" style="color:#475569 !important;">Profile score</div>
+                            <div class="sr2-label">Profile score</div>
                             <div class="sr2-grade">Excellent</div>
-                            <div class="sr2-sub" style="color:#64748b !important;">Profile 94% complete</div>
+                            <div class="sr2-sub">Profile 94% complete</div>
                         </div>
                     </div>
                 </div>
@@ -5355,189 +5468,309 @@
             })();
         </script>
 
-        <!-- ── SECTION 2: Portal Assistant ── -->
-        <section class="cin-section reveal" id="portal-assistant-section">
-            <div class="cin-layout portal-layout">
+        <!-- ── SECTION 2: Portal Assistant + Footer (Continuous Grid) ── -->
+        <div class="cin-dark-end">
+            <section class="cin-section reveal" id="portal-assistant-section">
+                <div class="cin-layout portal-layout">
 
-                <!-- LEFT text pane (order:2 via CSS) -->
-                <div class="cin-pane-text">
-                    <div class="cin-wm">4</div>
-                    <span class="cin-eyebrow">Portal Assistant — Autofill</span>
-                    <h2>Complete government forms<br><span class="cin-orange">in minutes.</span></h2>
-                    <div class="cin-rule"></div>
-                    <p class="cin-desc">Simplify the application process on official government sites. Our Portal Helper
-                        provides a side-by-side interface to copy-paste your verified profile data into official forms.
-                    </p>
+                    <!-- LEFT text pane (order:2 via CSS) -->
+                    <div class="cin-pane-text">
+                        <div class="cin-wm">4</div>
+                        <span class="cin-eyebrow">Portal Assistant — Autofill</span>
+                        <h2>Complete government forms<br><span class="cin-orange">in minutes.</span></h2>
+                        <div class="cin-rule"></div>
+                        <p class="cin-desc">Simplify the application process on official government sites. Our Portal
+                            Helper
+                            provides a side-by-side interface to copy-paste your verified profile data into official
+                            forms.
+                        </p>
 
-                    <div class="cin-feats-2">
-                        <div class="cin-feat-item">
-                            <div class="cin-feat-icon">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E35A1E"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="8" height="18" rx="1" />
-                                    <rect x="13" y="3" width="8" height="18" rx="1" />
-                                </svg>
+                        <div class="cin-feats-2">
+                            <div class="cin-feat-item">
+                                <div class="cin-feat-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E35A1E"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="8" height="18" rx="1" />
+                                        <rect x="13" y="3" width="8" height="18" rx="1" />
+                                    </svg>
+                                </div>
+                                <h5>Side-by-Side View</h5>
+                                <p>Your profile data alongside the official form — no tab switching.</p>
                             </div>
-                            <h5>Side-by-Side View</h5>
-                            <p>Your profile data alongside the official form — no tab switching.</p>
-                        </div>
-                        <div class="cin-feat-item">
-                            <div class="cin-feat-icon">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E35A1E"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
+                            <div class="cin-feat-item">
+                                <div class="cin-feat-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E35A1E"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                </div>
+                                <h5>One-Click Copy</h5>
+                                <p>Copy Aadhaar, income data, and address to any form field instantly.</p>
                             </div>
-                            <h5>One-Click Copy</h5>
-                            <p>Copy Aadhaar, income data, and address to any form field instantly.</p>
                         </div>
+
+                        <a href="/dashboard" class="cin-btn">Launch Portal Helper →</a>
                     </div>
 
-                    <a href="/dashboard" class="cin-btn">Launch Portal Helper →</a>
-                </div>
+                    <!-- RIGHT visual pane (order:1 via CSS — renders on LEFT) -->
+                    <div class="cin-pane-visual">
+                        <div class="cin-portal-hd">
+                            <div>
+                                <div class="cin-portal-num">4 fields</div>
+                                <div class="cin-portal-sub">Ready to fill</div>
+                            </div>
+                            <div class="cin-verified">
+                                <span class="cin-v-dot"></span>
+                                All data verified
+                            </div>
+                        </div>
 
-                <!-- RIGHT visual pane (order:1 via CSS — renders on LEFT) -->
-                <div class="cin-pane-visual">
-                    <div class="cin-portal-hd">
-                        <div>
-                            <div class="cin-portal-num">4 fields</div>
-                            <div class="cin-portal-sub">Ready to fill</div>
-                        </div>
-                        <div class="cin-verified">
-                            <span class="cin-v-dot"></span>
-                            All data verified
-                        </div>
-                    </div>
-
-                    <div class="cin-fields">
-                        <div class="cin-field-row">
-                            <span class="cin-field-lbl">Full Name</span>
-                            <span class="cin-field-val">Aryan Sharma</span>
-                            <button class="cin-copy" onclick="cinCopy(this,'Aryan Sharma')">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
-                                Copy
-                            </button>
-                        </div>
-                        <div class="cin-field-row">
-                            <span class="cin-field-lbl">Aadhaar Number</span>
-                            <span class="cin-field-val">XXXX XXXX 4821</span>
-                            <button class="cin-copy" onclick="cinCopy(this,'XXXX XXXX 4821')">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
-                                Copy
-                            </button>
-                        </div>
-                        <div class="cin-field-row">
-                            <span class="cin-field-lbl">Annual Income</span>
-                            <span class="cin-field-val">₹1,80,000</span>
-                            <button class="cin-copy" onclick="cinCopy(this,'1,80,000')">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
-                                Copy
-                            </button>
-                        </div>
-                        <div class="cin-field-row">
-                            <span class="cin-field-lbl">Address</span>
-                            <span class="cin-field-val">12, MG Road, Bengaluru</span>
-                            <button class="cin-copy" onclick="cinCopy(this,'12, MG Road, Bengaluru')">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
-                                Copy
-                            </button>
+                        <div class="cin-fields">
+                            <div class="cin-field-row">
+                                <span class="cin-field-lbl">Full Name</span>
+                                <span class="cin-field-val">Aryan Sharma</span>
+                                <button class="cin-copy" onclick="cinCopy(this,'Aryan Sharma')">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="cin-field-row">
+                                <span class="cin-field-lbl">Aadhaar Number</span>
+                                <span class="cin-field-val">XXXX XXXX 4821</span>
+                                <button class="cin-copy" onclick="cinCopy(this,'XXXX XXXX 4821')">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="cin-field-row">
+                                <span class="cin-field-lbl">Annual Income</span>
+                                <span class="cin-field-val">₹1,80,000</span>
+                                <button class="cin-copy" onclick="cinCopy(this,'1,80,000')">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="cin-field-row">
+                                <span class="cin-field-lbl">Address</span>
+                                <span class="cin-field-val">12, MG Road, Bengaluru</span>
+                                <button class="cin-copy" onclick="cinCopy(this,'12, MG Road, Bengaluru')">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <script>
-            function cinCopy(btn, text) {
-                navigator.clipboard.writeText(text).then(function () {
-                    btn.classList.add('copied');
-                    const svg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-                    btn.innerHTML = svg + ' Copied';
-                    setTimeout(function () {
-                        btn.classList.remove('copied');
-                        btn.innerHTML = svg + ' Copy';
-                    }, 2000);
-                }).catch(function () {
-                    btn.textContent = '✓ Copied';
-                    setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
-                });
-            }
-        </script>
+            <script>
+                function cinCopy(btn, text) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        btn.classList.add('copied');
+                        const svg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+                        btn.innerHTML = svg + ' Copied';
+                        setTimeout(function () {
+                            btn.classList.remove('copied');
+                            btn.innerHTML = svg + ' Copy';
+                        }, 2000);
+                    }).catch(function () {
+                        btn.textContent = '✓ Copied';
+                        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+                    });
+                }
+            </script>
 
-        <!-- ════════════════════════ FOOTER ════════════════════════ -->
-        <footer>
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="logo">
-                        <div class="logo-mark" style="width:30px;height:30px;font-size:0.6rem">YM</div>
-                        YojanaMitra
+            <!-- ════════════════════════ FOOTER ════════════════════════ -->
+            <style>
+                .cin-section {
+                    background-color: #111111 !important;
+                    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L0 0 0 40' fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='1'/%3E%3C/svg%3E") !important;
+                    background-size: 40px 40px !important;
+                }
+
+                .cin-section .cin-pane-text,
+                .cin-section .cin-pane-visual,
+                .cin-layout.portal-layout .cin-pane-visual {
+                    background-color: transparent !important;
+                    background-image: none !important;
+                }
+
+                .cin-dark-end {
+                    background-color: #111111;
+                    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L0 0 0 40' fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='1'/%3E%3C/svg%3E");
+                    background-size: 40px 40px;
+                }
+
+                .cin-dark-end .cin-section,
+                .cin-dark-end .cin-pane-text,
+                .cin-dark-end .cin-pane-visual,
+                #post-hero-wrapper .cin-dark-end footer.ym-footer16 {
+                    background-color: transparent !important;
+                    background-image: none !important;
+                }
+
+                #post-hero-wrapper footer.ym-footer16 {
+                    color: #f4f4f6 !important;
+                    padding: 72px 24px 56px;
+                    border-top: none !important;
+                }
+
+                .ym-footer16-inner {
+                    max-width: 896px;
+                    margin: 0 auto;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 28px;
+                }
+
+                #post-hero-wrapper footer.ym-footer16 .ym-footer16-brand {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-weight: 700;
+                    font-size: 16px;
+                    letter-spacing: -0.02em;
+                    color: #f4f4f6 !important;
+                    text-decoration: none;
+                }
+
+                .ym-footer16-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 8px 24px;
+                }
+
+                #post-hero-wrapper footer.ym-footer16 .ym-footer16-nav a {
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: rgba(244, 244, 246, 0.65) !important;
+                    text-decoration: none;
+                    transition: color 0.15s ease;
+                }
+
+                #post-hero-wrapper footer.ym-footer16 .ym-footer16-nav a:hover {
+                    color: #ffffff !important;
+                }
+
+                .ym-footer16-socials {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                #post-hero-wrapper footer.ym-footer16 .ym-footer16-social {
+                    display: grid;
+                    place-items: center;
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 999px;
+                    border: 1px solid rgba(255, 255, 255, 0.14);
+                    background: rgba(255, 255, 255, 0.06);
+                    backdrop-filter: blur(10px);
+                    color: rgba(244, 244, 246, 0.72) !important;
+                    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+                }
+
+                #post-hero-wrapper footer.ym-footer16 .ym-footer16-social:hover {
+                    background: #f4f4f6;
+                    border-color: #f4f4f6;
+                    color: #111111 !important;
+                }
+
+                .ym-footer16-social svg {
+                    width: 15px;
+                    height: 15px;
+                    fill: currentColor;
+                }
+
+                .ym-footer16-divider {
+                    height: 1px;
+                    width: 100%;
+                    background: rgba(255, 255, 255, 0.12);
+                }
+
+                #post-hero-wrapper footer.ym-footer16 .ym-footer16-copy {
+                    text-align: center;
+                    font-size: 12px;
+                    color: rgba(244, 244, 246, 0.55) !important;
+                    margin: 0;
+                }
+            </style>
+            <footer class="ym-footer16">
+                <div class="ym-footer16-inner">
+                    <a href="/" class="ym-footer16-brand">
+                        <span class="logo-mark"
+                            style="width:28px;height:28px;font-size:0.62rem;border-radius:8px;display:grid;place-items:center;">YM</span>
+                        <span>YojanaMitra</span>
+                    </a>
+
+                    <nav class="ym-footer16-nav" aria-label="Footer navigation">
+                        <a href="/">Home</a>
+                        <a href="/all-schemes">All Schemes</a>
+                        <a href="/vault.html">My Vault</a>
+                        <a href="#eligibility">Check Eligibility</a>
+                        <a href="/dashboard.html">My Dashboard</a>
+                    </nav>
+
+                    <div class="ym-footer16-socials">
+                        <a href="mailto:support@yojanamitra.in" aria-label="Gmail" data-tooltip="Gmail"
+                            class="ym-footer16-social">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.google.com" target="_blank" rel="noopener" aria-label="Google"
+                            data-tooltip="Google" class="ym-footer16-social">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"
+                            data-tooltip="WhatsApp" class="ym-footer16-social">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.08c-.24.69-1.41 1.32-1.95 1.4-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.65-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.39Z" />
+                            </svg>
+                        </a>
                     </div>
-                    <p>YojanaMitra is an independent AI platform. We provide guidance and direct links to official
-                        government
-                        portals for final application submission. Your data is never shared without explicit consent.
+
+                    <div class="ym-footer16-divider"></div>
+
+                    <p class="ym-footer16-copy">
+                        &copy; <span id="ym-footer-year"></span> YojanaMitra. Independent AI platform — not affiliated
+                        with
+                        any government body.
                     </p>
-                    <div class="social-row">
-                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#"><i class="fa-solid fa-envelope"></i></a>
-                    </div>
-                    <a href="#eligibility" class="btn btn-primary" style="font-size:0.9rem">Check Eligibility</a>
                 </div>
-
-                <div class="footer-col">
-                    <h5>Platform</h5>
-                    <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/all-schemes">All Schemes</a></li>
-                        <li><a href="/vault.html">My Vault</a></li>
-                        <li><a href="#">About Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h5>Resources</h5>
-                    <ul>
-                        <li><a href="#">Help & Support</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Regulatory Notice</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h5>Data Sources</h5>
-                    <ul>
-                        <li><a href="#">Seva Sindhu</a></li>
-                        <li><a href="#">MyScheme India</a></li>
-                        <li><a href="#">NSP Portal</a></li>
-                        <li><a href="#">PM Portals</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>© 2025 YojanaMitra. Independent AI platform - not affiliated with any government body.</p>
-                <p>Powered by Gemini AI</p>
-            </div>
-        </footer>
+                <script>
+                    (function () {
+                        var y = document.getElementById('ym-footer-year');
+                        if (y) y.textContent = new Date().getFullYear();
+                    })();
+                </script>
+            </footer>
+        </div><!-- /.cin-dark-end -->
     </div><!-- /#post-hero-wrapper -->
     <!-- Google Translate -->
     <script type="text/javascript">
@@ -5650,7 +5883,8 @@
             <button onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="chat-messages" id="chat-messages">
-            <div class="message bot">Hello! I'm your official AI assistant. How can I help you navigate government
+            <div class="message bot">Hello! I'm your official AI assistant. How can I help you navigate
+                government
                 schemes
                 today?</div>
         </div>
@@ -5666,7 +5900,8 @@
                     </svg>
                 </button>
             </div>
-            <div style="text-align:center;margin-top:4px;font-size:9px;color:#94a3b8;">Verbatim AI responses may vary.
+            <div style="text-align:center;margin-top:4px;font-size:9px;color:#94a3b8;">Verbatim AI responses may
+                vary.
                 Powered
                 by Gemini.</div>
         </div>
@@ -6024,7 +6259,7 @@
     </script>
     <script src="js/ai_toggle.js?v=3"></script>
     <script src="js/mobile_menu.js?v=2"></script>
-    <script src="js/ym-chat-theme.js"></script>
+    <script src="js/ym-apple-select.js"></script>
 </body>
 
 </html>

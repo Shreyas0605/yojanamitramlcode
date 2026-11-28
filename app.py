@@ -3141,7 +3141,11 @@ def analyze_scheme_readiness_ai(scheme_id):
                 item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
                 if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
                     item['type'] = 'warning'
-                if item.get('type') in ['warning', 'partial'] and item.get('question'):
+                if item.get('type') in ['warning', 'partial']:
+                    if not item.get('question'):
+                        item['question'] = f"Do you meet this requirement: {item['title']}?"
+                    if not isinstance(item.get('options'), list) or not item.get('options'):
+                        item['options'] = ['Yes', 'No']
                     h_str = f"{scheme_id}_{item.get('title','')}_{item.get('question','')}".encode('utf-8')
                     item['question_id'] = hashlib.md5(h_str).hexdigest()
                 normalized_items.append(item)
@@ -4321,7 +4325,7 @@ def readiness_reclassify():
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
 
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not os.getenv('NVIDIA_API_KEY', ''):
         return jsonify({'error': 'AI service not configured'}), 503
 
     user = db.session.get(User, user_id)
@@ -4492,7 +4496,7 @@ def readiness_reevaluate():
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
 
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not os.getenv('NVIDIA_API_KEY', ''):
         return jsonify({'error': 'AI service not configured'}), 503
 
     user = db.session.get(User, user_id)
@@ -4520,10 +4524,7 @@ def readiness_reevaluate():
         if recent_answers and (now - recent_answers.resolved_at).total_seconds() < 10:
             return jsonify({"status": "throttled", "reason": "cooldown", "retry_after": 10}), 429
 
-    iteration_count = db.session.query(db.func.count(SchemeClarification.id)).filter_by(user_id=user_id, scheme_id=scheme_id).scalar()
-    MAX_ITERATIONS = 3
-    if iteration_count >= MAX_ITERATIONS:
-        return jsonify({"status": "throttled", "reason": "max_iterations_exceeded"}), 429
+    iteration_count = db.session.query(db.func.count(SchemeClarification.id)).filter_by(user_id=user_id, scheme_id=scheme_id).scalar() or 0
 
     # 2. Re-Evaluate Prompt Execution
     user_data = user.to_dict().get('profile', {})
@@ -4554,25 +4555,42 @@ NEW ANSWERS:
 Return ONLY a valid JSON object. No markdown.
 {{"verdict": "ELIGIBLE", "justification": "..."}}"""
 
-    try:
-        if 'gemini_limiter' in globals():
-            gemini_limiter.wait()
-        response = model.generate_content(prompt)
-        text = response.text.strip()
-        text = re.sub(r'^```(?:json)?|```$', '', text, flags=re.MULTILINE).strip()
-        res_json = json.loads(text)
-        verdict = res_json.get("verdict", "ELIGIBLE").upper()
-    except Exception as e:
-        logger.error(f"Re-evaluate API Error: {e}")
-        return jsonify({'error': 'AI evaluation failed'}), 500
+    verdict = None
+    justification = ""
+    if GEMINI_API_KEY:
+        try:
+            if 'gemini_limiter' in globals():
+                gemini_limiter.wait()
+            response = model.generate_content(prompt)
+            text = response.text.strip()
+            text = re.sub(r'^```(?:json)?|```$', '', text, flags=re.MULTILINE).strip()
+            res_json = json.loads(text)
+            v = str(res_json.get("verdict", "")).upper()
+            if v in ("ELIGIBLE", "INELIGIBLE"):
+                verdict = v
+                justification = res_json.get("justification", "")
+        except Exception as e:
+            logger.warning(f"Gemini re-evaluate fallback triggered: {e}")
+
+    if verdict not in ("ELIGIBLE", "INELIGIBLE"):
+        # Deterministic fallback based on user's submitted answers
+        neg = any(str(a.get('answer', '')).strip().lower() in ('no', 'false', 'n', 'none') for a in answers)
+        verdict = "INELIGIBLE" if neg else "ELIGIBLE"
+        justification = "Evaluated from your confirmed readiness answers."
 
     # 3. Store answers into database isolated from structured Profile
     for a in answers:
         q_hash = a.get('question_id', '')
-        if not q_hash: continue
-        
+        if not q_hash:
+            continue
         existing = SchemeClarification.query.filter_by(user_id=user_id, scheme_id=scheme_id, question_id_hash=q_hash).first()
-        if not existing:
+        if existing:
+            existing.question_text = a.get('question', existing.question_text)
+            existing.answer_text = a.get('answer', '')
+            existing.ai_verdict = verdict
+            existing.resolved_at = now
+            existing.iteration_count = (existing.iteration_count or 0) + 1
+        else:
             clar = SchemeClarification(
                 user_id=user_id,
                 scheme_id=scheme_id,
@@ -4583,15 +4601,23 @@ Return ONLY a valid JSON object. No markdown.
                 iteration_count=iteration_count + 1
             )
             db.session.add(clar)
-    
+
     db.session.commit()
+
+    updated_scheme = None
+    try:
+        from ymcore import pipeline as _ym_pipeline
+        updated_scheme = _ym_pipeline.scheme_detail(user, int(scheme_id), analyse=False)
+    except Exception as e:
+        logger.warning(f"scheme_detail refresh failed after re-evaluate: {e}")
 
     return jsonify({
         "status": "resolved",
         "scheme_id": scheme_id,
         "verdict": verdict,
+        "justification": justification,
         "new_match_score": 95 if verdict == 'ELIGIBLE' else 40,
-        "remaining_iterations": MAX_ITERATIONS - (iteration_count + 1)
+        "scheme": updated_scheme,
     }), 200
 
 
@@ -5000,89 +5026,166 @@ def admin_delete_test_users():
         return jsonify({'error': str(e)}), 500
 
 
+@app.route('/api/admin/users/<int:user_id>', methods=['DELETE'])
+def admin_delete_user(user_id):
+    """Delete a user and all of their associated records across all tables."""
+    if session.get('user_type') != 'admin':
+        return jsonify({'error': 'Unauthorized'}), 403
+    if session.get('user_id') == user_id:
+        return jsonify({'error': 'Cannot delete your own active admin account'}), 400
+
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+
+    email = user.email
+    try:
+        for table in reversed(db.metadata.sorted_tables):
+            if table.name != User.__tablename__ and 'user_id' in table.c:
+                db.session.execute(table.delete().where(table.c.user_id == user_id))
+        db.session.delete(user)
+        db.session.commit()
+        return jsonify({'message': f'Deleted user {email} and all records', 'deleted_id': user_id}), 200
+    except Exception as e:
+        db.session.rollback()
+        print(f"[ADMIN] Error deleting user {user_id}: {e}")
+        return jsonify({'error': str(e)}), 500
+
+
 @app.route('/api/predictive/lifecycle', methods=['GET'])
 def lifecycle_forecast():
-    """Predict future eligibility using new engine (v6)"""
+    """Re-evaluate the saved profile and explain defensible future opportunities."""
     user_id = session.get('user_id')
     if not user_id:
         return jsonify({'error': 'Login to access all features', 'is_guest': True}), 200
 
     user = db.session.get(User, user_id)
-    if not user or user.age is None:
-        return jsonify({'error': 'Please complete your profile first (Age is required)', 'incomplete_profile': True}), 200
-
-    class LifecycleUser:
-        """Temporary user wrapper that supports age override for lifecycle forecasting."""
-        def __init__(self, real_user, age_override=None):
-            self._real = real_user
-            self._age = age_override if age_override is not None else (real_user.age or 0)
-            self.profile_attrs = getattr(real_user, 'profile_attrs', [])
-            self.documents = getattr(real_user, 'documents', [])
-            self.profile_version = 1
-
-        @property
-        def age(self):
-            return self._age
-
-        def get_profile_dict(self):
-            base = self._real.get_profile_dict().copy()
-            base['age'] = self._age
-            base['is_senior_citizen'] = self._age >= 60
-            return base
-
-        def bump_profile_version(self):
-            self.profile_version += 1
+    if not user:
+        return jsonify({'error': 'Profile not found', 'incomplete_profile': True}), 200
 
     try:
         from app.engine_compat import get_orchestrator
         orch = get_orchestrator(app.config)
-        all_schemes = Scheme.query.all()
+        from datetime import date, timedelta
+        from app.engine.eligibility import evaluate_single
 
-        DASHBOARD_THRESHOLD = 0.70
+        today = date.today()
+        all_schemes = Scheme.query.filter_by(is_active=True).all()
+        profile = user.get_profile_dict()
+        # Prefer DOB for the age used by scheme rules; stored age can be stale.
+        dob = None
+        if user.dob:
+            try:
+                dob = date.fromisoformat(user.dob[:10])
+                profile['age'] = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
+            except (ValueError, TypeError):
+                dob = None
 
-        current_user = LifecycleUser(user)
-        ranked_current, _ = orch.evaluate_all(current_user, all_schemes, use_cache=False)
-        current_eligible_ids = {
-            int(r.scheme_id) for r in ranked_current if r.confidence >= DASHBOARD_THRESHOLD
-        }
-        current_count = len(current_eligible_ids)
+        class ForecastProfile:
+            def __init__(self, real_user, current_profile):
+                self._real = real_user
+                self.id = real_user.id
+                self.profile_version = real_user.profile_version
+                self.profile_attrs = getattr(real_user, 'profile_attrs', [])
+                self.documents = getattr(real_user, 'documents', [])
+                self.age = current_profile.get('age')
+            def get_profile_dict(self):
+                return profile
+        forecast_user = ForecastProfile(user, profile)
 
-        forecast_results = {
-            'now': {'count': current_count, 'score': min(100, current_count * 8)},
-            'milestones': []
-        }
+        ineligible, possible, eligible, forecast = [], [], [], []
+        for scheme in all_schemes:
+            # Use the same orchestrator and rule rows as recommendations.
+            result = orch.evaluate_single_scheme(scheme, forecast_user, use_cache=False)
+            conds = list(scheme.conditions)
+            details = [{'field': c.field, 'operator': c.operator, 'value': c.parsed_value,
+                        'status': evaluate_single(c, profile).status,
+                        'reason': evaluate_single(c, profile).reason,
+                        'source': c.source_fragment or c.notes or c.source,
+                        'ambiguous': bool(c.is_ambiguous)} for c in conds]
+            base = {'id': scheme.id, 'name': scheme.name, 'description': scheme.description or '',
+                    'category': scheme.category, 'status': result.result,
+                    'confidence': result.confidence, 'reason': result.blocking_reason or '',
+                    'missing_fields': result.missing_fields or [], 'conditions': details,
+                    'documents': scheme.documents_required or '',
+                    'rule_source': next((d['source'] for d in details if d['source']), 'Scheme eligibility conditions')}
+            if result.result == 'eligible':
+                eligible.append(base)
+                continue
+            if result.result == 'possible':
+                possible.append(base)
+            else:
+                ineligible.append(base)
 
-        for years_ahead in [1, 2, 3, 5]:
-            future_user = LifecycleUser(user, age_override=(user.age or 0) + years_ahead)
-            ranked_future, _ = orch.evaluate_all(future_user, all_schemes, use_cache=False)
-            future_ids = {
-                int(r.scheme_id) for r in ranked_future if r.confidence >= DASHBOARD_THRESHOLD
-            }
+            failed = [d for d in details if d['status'] == 'fail']
+            unknown = [d for d in details if d['status'] == 'unknown']
+            age_conditions = [d for d in failed if d['field'] in ('age', 'age_min', 'age_max', 'age_min_for_overdraft', 'age_max_for_overdraft')]
+            age_date = None
+            age_blockers = []
+            if dob:
+                for cond in age_conditions:
+                    try:
+                        val = cond['value']
+                        if isinstance(val, (list, tuple)):
+                            continue
+                        if cond['operator'] == 'gte' and int(profile['age']) < int(val):
+                            candidate = dob.replace(year=dob.year + int(val))
+                            if candidate <= today:
+                                candidate = candidate.replace(year=candidate.year + 1)
+                            age_date = max(age_date, candidate) if age_date else candidate
+                            age_blockers.append(cond)
+                        elif cond['operator'] == 'lte' and int(profile['age']) > int(val):
+                            age_blockers.append(cond)  # max age already passed is not reversible
+                    except (ValueError, TypeError, OverflowError):
+                        continue
+            # Date-based forecast only when every known failed requirement is an age threshold,
+            # no unknown requirements remain, and the age window remains open at that date.
+            future_age = (age_date.year - dob.year - ((age_date.month, age_date.day) < (dob.month, dob.day))) if age_date and dob else profile.get('age', 0)
+            # Check maximum age limits at the projected date as well as today's age.
+            max_age_ok = True
+            if age_date:
+                for cond in details:
+                    if cond['field'] in ('age', 'age_max', 'age_max_for_overdraft') and cond['operator'] == 'lte':
+                        try:
+                            if future_age > int(cond['value']):
+                                max_age_ok = False
+                        except (ValueError, TypeError):
+                            max_age_ok = False
+            if age_date and age_blockers and max_age_ok and not unknown and len(age_blockers) == len(failed):
+                days = (age_date - today).days
+                if 0 < days <= 1825:
+                    window = '1_year' if days <= 365 else ('3_years' if days <= 1095 else '5_years')
+                    forecast.append({**base, 'window': window, 'eligibility_date': age_date.isoformat(),
+                        'forecast_type': 'date_based', 'condition': 'Minimum age requirement will be met',
+                        'uncertainty': 'All remaining scheme conditions must still be met at application time.',
+                        'timeline_days': days})
+            elif failed or unknown:
+                # Keep changeable/unknown circumstances explicitly conditional; do not assign
+                # an invented date or count them as dated opportunities in the 1/3/5-year totals.
+                changeable = {'education', 'education_level', 'highest_education_level', 'employment_status',
+                    'occupation', 'annual_income', 'family_income', 'income', 'marital_status',
+                    'total_family_members', 'num_daughters', 'land_size_acres', 'own_agricultural_land',
+                    'is_farmer', 'is_landless', 'is_student'}
+                if any(d['field'] in changeable for d in failed):
+                    forecast.append({**base, 'window': 'conditional', 'eligibility_date': None,
+                        'forecast_type': 'conditional', 'condition': 'A profile milestone or circumstance must change',
+                        'uncertainty': 'No reliable date can be calculated from the saved profile.'})
 
-            newly_eligible_ids = future_ids - current_eligible_ids
-            newly_eligible_schemes = []
-            for sid in newly_eligible_ids:
-                s = next((x for x in all_schemes if x.id == sid), None)
-                if s:
-                    newly_eligible_schemes.append({
-                        'id': s.id,
-                        'name': s.name,
-                        'category': s.category,
-                        'benefit_score': calculate_benefit_score(s)
-                    })
-            newly_eligible_schemes.sort(key=lambda x: x['benefit_score'], reverse=True)
-
-            total = len(future_ids)
-            forecast_results['milestones'].append({
-                'label': f"{years_ahead} YEAR{'S' if years_ahead > 1 else ''}",
-                'newCount': len(newly_eligible_schemes),
-                'totalCount': total,
-                'score': min(100, total * 8),
-                'topScheme': newly_eligible_schemes[0]['name'] if newly_eligible_schemes else None,
-                'years': years_ahead
-            })
-
-        return jsonify(forecast_results), 200
+        forecast.sort(key=lambda x: (x.get('timeline_days', 99999), x['name'].lower()))
+        windows = {k: [x for x in forecast if x['window'] == k] for k in ('1_year', '3_years', '5_years')}
+        return jsonify({'generated_at': today.isoformat(), 'profile_version': user.profile_version,
+            'profile_complete': bool(dob or user.age is not None),
+            'now': {'count': len(eligible), 'score': min(100, len(eligible) * 8)},
+            'counts': {'eligible': len(eligible), 'possibly_eligible': len(possible),
+                       'future': len(forecast), 'within_1_year': len(windows['1_year']),
+                       'within_3_years': len(windows['3_years']), 'within_5_years': len(windows['5_years'])},
+            'milestones': [{'label': label, 'years': years, 'newCount': len(windows[key]),
+                'totalCount': len(eligible) + sum(len(windows[k]) for k in ('1_year','3_years','5_years') if ('1_year','3_years','5_years').index(k) <= ('1_year','3_years','5_years').index(key)),
+                'score': min(100, len(eligible) * 8), 'topScheme': windows[key][0]['name'] if windows[key] else None,
+                'schemes': windows[key]} for key, label, years in [('1_year','WITHIN 1 YEAR',1),('3_years','WITHIN 3 YEARS',3),('5_years','WITHIN 5 YEARS',5)]],
+            'conditional': [x for x in forecast if x['window'] == 'conditional'],
+            'eligible': eligible, 'possibly_eligible': possible, 'rejected': ineligible,
+            'profile_updates_needed': sorted({f for x in possible for f in (x.get('missing_fields') or [])})}), 200
 
     except Exception as e:
         logger.error(f"lifecycle_forecast error: {e}")
@@ -6524,6 +6627,65 @@ def test_notifications():
         "success": success
     }), 200
 
+def _portal_helper_running():
+    import socket
+    try:
+        with socket.create_connection(('127.0.0.1', 33262), timeout=0.35):
+            return True
+    except OSError:
+        return False
+
+
+def start_portal_helper_if_needed():
+    if _portal_helper_running():
+        return True
+    desktop_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'desktop_app')
+    if not os.path.isdir(desktop_dir):
+        return False
+    try:
+        import subprocess
+        electron_exe = os.path.join(desktop_dir, 'node_modules', 'electron', 'dist', 'electron.exe')
+        if os.name == 'nt' and os.path.isfile(electron_exe):
+            flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'DETACHED_PROCESS', 0)
+            subprocess.Popen(
+                [electron_exe, '.'],
+                cwd=desktop_dir,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                close_fds=True,
+                creationflags=flags,
+            )
+        else:
+            npm_cmd = 'npm.cmd' if os.name == 'nt' else 'npm'
+            subprocess.Popen(
+                [npm_cmd, 'start'],
+                cwd=desktop_dir,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                close_fds=True,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+            )
+        return True
+    except Exception as e:
+        logger.warning(f"Failed to start Portal Helper desktop app: {e}")
+        return False
+
+
+@app.route('/api/portal-helper/start', methods=['POST'])
+def api_start_portal_helper():
+    ok = start_portal_helper_if_needed()
+    return jsonify({'started': ok}), (200 if ok else 500)
+
+
+# ── Custom 404 page for web routes ──
+@app.errorhandler(404)
+def not_found_error(error):
+    if request.path.startswith('/api/'):
+        return jsonify({'error': 'not_found'}), 404
+    return send_from_directory(app.static_folder, '404.html'), 404
+
 # ── Initialize DB (runs on import — needed for gunicorn/Render) ──
 init_db()
 
@@ -6551,6 +6713,10 @@ if __name__ == '__main__':
     print("Automated Scheme Detection: ENABLED", flush=True)
     print("Terminal Monitoring: ACTIVE (Logs will appear below)", flush=True)
     
+    if os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
+        if start_portal_helper_if_needed():
+            print("Portal Helper desktop app: STARTED", flush=True)
+
     # Threaded dev server (forking processes is unsupported on Windows and would split the in-memory
     # scheme index and background analysis queue across processes)
     print("Starting Flask development server (threaded)...", flush=True)

@@ -2463,8 +2463,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: #eef0fe;
-      color: #3b4cf8;
+      background: rgba(249, 115, 22, 0.14);
+      color: #f97316;
+      border: 1px solid rgba(249, 115, 22, 0.28);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .6px;
@@ -2478,7 +2479,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #3b4cf8;
+      background: #f97316;
       flex-shrink: 0
     }
 
@@ -2958,45 +2959,35 @@
 
     #ep-toast {
       position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      left: 50%;
-      right: auto;
-      bottom: auto;
-      background: rgba(28, 28, 30, .94);
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
       color: #fff;
       padding: 12px 18px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 14px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
-      z-index: 2147483647;
-      max-width: min(520px, calc(100vw - 32px));
-      text-align: center;
-      -webkit-backdrop-filter: blur(24px);
-      backdrop-filter: blur(24px);
-      box-shadow: 0 12px 36px rgba(0,0,0,.35);
+      z-index: 9999;
       display: flex;
       align-items: center;
       gap: 8px;
-      transform: translate(-50%, -12px);
+      transform: translateY(80px);
       opacity: 0;
       transition: all .3s cubic-bezier(.16, 1, .3, 1);
       pointer-events: none
     }
 
     #ep-toast.show {
-      transform: translate(-50%, 0);
+      transform: translateY(0);
       opacity: 1
     }
 
     #ep-toast.success {
-      border-color: rgba(48,209,88,.38);
-      box-shadow: 0 12px 36px rgba(0,0,0,.35), 0 0 0 1px rgba(48,209,88,.12)
+      background: #059669
     }
 
     #ep-toast.error {
-      border-color: rgba(255,69,58,.42);
-      box-shadow: 0 12px 36px rgba(0,0,0,.35), 0 0 0 1px rgba(255,69,58,.12)
+      background: #dc2626
     }
 
     /* ═══════════════════════════════
@@ -3338,11 +3329,13 @@
       width: 10px;
       height: 10px;
       color: white;
+      opacity: 0;
       stroke-dasharray: 20;
       stroke-dashoffset: 20;
     }
 
     .ms-step.complete .ms-checkmark {
+      opacity: 1;
       animation: ms-checkmark-draw 0.4s forwards ease-out;
     }
 
@@ -3505,34 +3498,65 @@
     .omr-modal-actions {
       position: fixed;
       top: 20px;
-      right: 40px;
+      right: 32px;
       display: flex;
-      gap: 15px;
+      align-items: center;
+      gap: 10px;
       z-index: 200001;
     }
 
     .omr-btn {
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      border: none;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-      transition: all 0.2s;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
     }
 
     .omr-btn-print {
-      background: #22c55e;
-      color: white;
+      padding: 10px 18px;
+      background: rgba(28, 28, 30, 0.78);
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .omr-btn-print:hover {
+      background: rgba(44, 44, 46, 0.92);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
     }
 
     .omr-btn-close {
-      background: #ef4444;
-      color: white;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      background: rgba(28, 28, 30, 0.78);
+      color: rgba(245, 245, 247, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
+    }
+
+    .omr-btn-close:hover {
+      background: rgba(58, 58, 60, 0.92);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
     }
 
     .omr-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .omr-btn:active {
+      transform: scale(0.97);
     }
 
     @media (max-width: 768px) {
@@ -5312,11 +5336,36 @@
 
     <!-- Scheme cards grid — 3 columns full width -->
     <div class="sg" id="eligibleGrid">
-      <div style="grid-column:1/-1;padding:40px;text-align:center;" id="schemes-loading-placeholder">
-        <div
-          style="width:24px;height:24px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px;">
+      <div style="grid-column:1/-1;padding:44px 16px;text-align:center;" id="schemes-loading-placeholder">
+        <div id="inline-ym-reasoning-host" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
         </div>
-        <div style="font-size:13px;color:var(--muted);font-weight:500;">Loading your matched schemes…</div>
+        <script>
+          (function () {
+            function mount() {
+              var host = document.getElementById('inline-ym-reasoning-host');
+              if (!host || host.childElementCount) return;
+              if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
+                var rt = window.YMReasoning.create({
+                  phrases: [
+                    'Loading your citizen profile',
+                    'Scanning central & state schemes',
+                    'Verifying document requirements',
+                    'Ranking your matched schemes'
+                  ],
+                  interval: 1500
+                });
+                rt.style.fontSize = '18px';
+                host.appendChild(rt);
+                var sub = document.createElement('div');
+                sub.className = 'ym-rt-sub';
+                sub.textContent = 'Reading full scheme guidelines for your profile. This may take a few moments.';
+                host.appendChild(sub);
+              }
+            }
+            if (window.YMReasoning) mount();
+            else window.addEventListener('DOMContentLoaded', mount);
+          })();
+        </script>
       </div>
     </div>
   </div><!-- /schemes-section -->
@@ -6856,11 +6905,11 @@
         if (existing) existing.remove();
         var toast = document.createElement('div');
         toast.id = 'app-toast';
-        toast.style.cssText = 'position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-12px);background:rgba(28,28,30,.94);color:#f5f5f7;padding:12px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.35);z-index:2147483647;opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;max-width:min(520px,calc(100vw - 32px));text-align:center;white-space:normal;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);';
+        toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.18);z-index:9999;opacity:0;transition:opacity .25s ease;pointer-events:none;white-space:nowrap;';
         toast.textContent = message;
         document.body.appendChild(toast);
-        requestAnimationFrame(function () { toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)'; });
-        setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,-12px)'; setTimeout(function () { toast.remove(); }, 300); }, 3500);
+        requestAnimationFrame(function () { toast.style.opacity = '1'; });
+        setTimeout(function () { toast.style.opacity = '0'; setTimeout(function () { toast.remove(); }, 300); }, 3500);
       }
       window.showToast = showToast;
 
@@ -8475,14 +8524,31 @@
 
     function launchElectronPortalHelper() {
       // 1. Fetch latest profile data from Flask (browser has the session cookies)
+      function pushToElectron(profile) {
+        return fetch('http://127.0.0.1:33262/launch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile: profile || {} })
+        });
+      }
       fetch('/api/profile')
         .then(function (r) { return r.json(); })
         .then(function (data) {
-          // 2. Push the data to the Electron local server
-          return fetch('http://127.0.0.1:33262/launch', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ profile: data.profile || {} })
+          var prof = data.profile || {};
+          return pushToElectron(prof).catch(function () {
+            return fetch('/api/portal-helper/start', { method: 'POST' })
+              .then(function () {
+                var attempts = 0;
+                function retry() {
+                  return new Promise(function (res) { setTimeout(res, 700); })
+                    .then(function () { return pushToElectron(prof); })
+                    .catch(function (err) {
+                      if (++attempts < 8) return retry();
+                      throw err;
+                    });
+                }
+                return retry();
+              });
           });
         })
         .then(function () {
@@ -8490,9 +8556,7 @@
         })
         .catch(function (err) {
           console.error("Portal Helper launch failed:", err);
-          if (confirm('The Portal Helper desktop app is not running.\n\nWould you like to start it?')) {
-            window.open('https://github.com/yojanamitra/portal-helper', '_blank');
-          }
+          showToast('Could not start Portal Helper desktop app', 'error');
         });
     }
     window.launchElectronPortalHelper = launchElectronPortalHelper;
@@ -9678,7 +9742,7 @@
           var toast = document.getElementById('ep-toast');
           if (toast) {
             toast.textContent = outcome === 'Approved' ? '🎉 Congratulations! Approval recorded.' : 'Thank you — outcome recorded and will improve matching accuracy.';
-            toast.style.cssText = 'display:block;position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;transform:translate(-50%,0);background:rgba(28,28,30,.94);color:#f5f5f7;padding:12px 20px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:13px;font-weight:600;z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,.35);';
+            toast.style.cssText = 'display:block;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;max-width:420px;text-align:center;';
             setTimeout(function () { toast.style.display = 'none'; }, 5000);
           }
         }
@@ -11800,6 +11864,7 @@ void main() {
     </script>
     <script src="js/ai_toggle.js?v=3"></script>
     <script src="js/ym-core.js?v=3"></script>
+    <script src="js/ym-date-wheel.js?v=1"></script>
     <script src="js/mobile_menu.js?v=2"></script>
     <script>
       /* Interactive GradientWaves renderer for the 2-column Bento card */
@@ -11878,6 +11943,7 @@ void main() {
         draw();
       })();
     </script>
+    <script src="js/ym-apple-select.js"></script>
 </body>
 
 </html>

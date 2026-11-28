@@ -347,11 +347,63 @@ def _sort_key(r: dict, user_state):
     return (0 if r["state_specific"] else 1, r["name"].lower())
 
 
+def _clarification_verdicts(user_id: Optional[int], scheme_id: Optional[int] = None) -> dict:
+    """Return {scheme_id: (verdict, reason)} from saved scheme_clarification rows."""
+    if not user_id or M.db is None:
+        return {}
+    try:
+        sql = "SELECT scheme_id, ai_verdict, question_text, answer_text FROM scheme_clarification WHERE user_id = :uid"
+        params = {"uid": int(user_id)}
+        if scheme_id is not None:
+            sql += " AND scheme_id = :sid"
+            params["sid"] = int(scheme_id)
+        sql += " ORDER BY resolved_at ASC, id ASC"
+        rows = M.db.session.execute(M.db.text(sql), params).fetchall()
+        out = {}
+        for row in rows:
+            sid, ai_verdict, q_text, a_text = row[0], row[1], row[2], row[3]
+            v = (ai_verdict or "").strip().upper()
+            if v in ("ELIGIBLE", "INELIGIBLE"):
+                reason = f"{q_text}: {a_text}" if q_text and a_text else ""
+                out[int(sid)] = (v, reason)
+        return out
+    except Exception:
+        return {}
+
+
+def _apply_clarification_verdict(r: dict, verdicts: dict) -> dict:
+    info = verdicts.get(r.get("id"))
+    if not info:
+        return r
+    verdict, reason = info
+    if verdict == "ELIGIBLE":
+        r["status"] = ELIGIBLE
+        r["reason_code"] = "readiness_verified"
+        r["blocking"] = []
+        r["unresolved"] = []
+    elif verdict == "INELIGIBLE":
+        r["status"] = INELIGIBLE
+        r["reason_code"] = "readiness_rejected"
+        if not r.get("blocking"):
+            r["blocking"] = [{
+                "id": "clarification",
+                "description": reason or "Did not meet scheme readiness criteria.",
+                "attribute": "clarification",
+                "acquirable": False,
+                "source": "readiness",
+                "evidence": "",
+            }]
+        r["unresolved"] = []
+    return r
+
+
 def classify_all(snap: store.Snapshot, entries: dict) -> dict:
     res = {ELIGIBLE: [], POSSIBLE: [], INELIGIBLE: []}
+    verdicts = _clarification_verdicts(getattr(snap, "user_id", None))
     for e in list(entries.values()):          # iterate a snapshot: background refreshes may swap entries
         try:
             r = evaluate_entry(e, snap)
+            r = _apply_clarification_verdict(r, verdicts)
         except Exception as ex:               # one malformed scheme must never break everyone's matching
             log.warning("evaluation failed for scheme %s: %s", e.id, ex)
             r = {"id": e.id, "name": e.name, "category": e.category, "status": POSSIBLE,
@@ -477,7 +529,7 @@ def _finish(user, snap, results, entries, *, exclude, question_limit, meta) -> d
         results[k].sort(key=lambda r: _sort_key(r, None))
     results[POSSIBLE].sort(key=lambda r: (r["reason_code"] == "full_review_pending", len(r["unresolved"]),
                                           0 if r["state_specific"] else 1, r["name"].lower()))
-    results[INELIGIBLE].sort(key=lambda r: (len(r["blocking"]), r["name"].lower()))
+    results[INELIGIBLE].sort(key=lambda r: (0 if r.get("reason_code") == "readiness_rejected" else 1, len(r["blocking"]), r["name"].lower()))
     summary = {"eligible": len(results[ELIGIBLE]), "possible": len(results[POSSIBLE]),
                "ineligible": len(results[INELIGIBLE]), "total": sum(len(v) for v in results.values()),
                "awaiting_review": len(awaiting), "analysis_in_progress": len(set(awaiting) & pending),
@@ -487,7 +539,7 @@ def _finish(user, snap, results, entries, *, exclude, question_limit, meta) -> d
         "summary": summary,
         "eligible": [_public_result(r, entries) for r in results[ELIGIBLE]],
         "possible": [_public_result(r, entries) for r in results[POSSIBLE]],
-        "ineligible": [_public_result(r, entries) for r in results[INELIGIBLE][:300]],
+        "ineligible": [_public_result(r, entries) for r in results[INELIGIBLE]],
         "questionnaire": qn,
         "conflicts": [c.public() for c in snap.conflicts],
         "profile_fingerprint": snap.fingerprint,
@@ -597,12 +649,17 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
         except Exception as e:
             M.db.session.rollback()
             log.warning("inference failed: %s", e)
+    verdicts = _clarification_verdicts(user.id, scheme_id=scheme_id)
+    r = _apply_clarification_verdict(r, verdicts)
     items = [{"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
               "requirement": {"description": u["description"], "askable": u["askable"], "user_answerable": True,
                               "subject": u.get("subject", "applicant")}}
              for u in r["unresolved"]]
-    r["questionnaire"] = questionnaire.build(items, snap, limit=question_limit)
+    r["questionnaire"] = questionnaire.build(items, snap, limit=question_limit) if r["status"] == POSSIBLE else {"questions": [], "total": 0}
     r["analysis"] = analysis
+    r["eligibility_text"] = getattr(scheme, "eligibility", None) or ""
+    r["application_process"] = getattr(scheme, "application_process", None) or ""
+    r["documents_required"] = getattr(scheme, "documents_required", None) or ""
     r["conflicts"] = [c.public() for c in snap.conflicts if any(
         a in {u["attribute"] for u in r["unresolved"]} for a in c.attrs)]
     return r
