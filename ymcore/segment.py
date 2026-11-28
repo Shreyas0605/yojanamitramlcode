@@ -92,6 +92,24 @@ def _pieces(text: str) -> list:
             continue
         for p in _split_sentences(line):
             pieces.append(p)
+    # A list number glued to the end of the previous sentence ("... PSU job. 19.") belongs to the next item.
+    moved, carry = [], ""
+    marker = r"\(?(?:\d{1,2}|[a-z]|[ivx]{1,4})[.)]"
+    for p in pieces:
+        if carry:
+            p = carry + " " + p
+            carry = ""
+        if re.fullmatch(marker, p.strip(), re.IGNORECASE):
+            carry = p.strip()
+            continue
+        m = re.search(r"([.;:!?])\s+(" + marker + r")$", p, re.IGNORECASE)
+        if m:
+            carry = m.group(2)
+            p = p[:m.start(2)].strip()
+        moved.append(p)
+    if carry:
+        moved.append(carry)
+    pieces = moved
     # Fold dangling fragments ("and", "or", a lone heading of 1-2 words) into a neighbour.
     merged: list = []
     for p in pieces:
