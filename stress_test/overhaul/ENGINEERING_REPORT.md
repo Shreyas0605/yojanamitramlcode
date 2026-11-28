@@ -90,7 +90,13 @@ Postgraduate course" → any student); exception clauses written as negated alte
 for every non-casualty applicant in XT24); helper "definition" requirements appended to the logic as
 conditions for everyone (XT18/XT26); HTML entities making correct quotes untraceable (real catalogue text);
 preferences extracted as mandatory; documents listed among eligibility conditions; the verifier/coverage
-interaction that let one condition fall between two checks; readiness verdicts bypassing the engine.
+interaction that let one condition fall between two checks; readiness verdicts bypassing the engine;
+beneficiary groups stated only in the description ("for marine fishers in the coastal districts of Odisha");
+generic `applies_as_organisation` swallowing an organisation's qualifications ("NGO engaged in ST welfare");
+future undertakings ("will agree to sign an MoU") stored as reusable facts; condition sentences labelled
+"process" in the application steps ("only if you have a family ID can you register"); a contradictory
+organisation question when the extraction already decided who may apply; label negation checks that read
+"non-governmental" or "without passing grants" as negations.
 
 ## 4. New architecture and implementation decisions
 
@@ -154,8 +160,9 @@ extraction version is part of the text hash they simply stop matching (see §13)
 
 Inside the extractor: hard schema/semantic validation; deterministic guards (direction & strictness with
 clause negation and exclusion context, negation rule, geography incl. other-person/time detection,
-qualifiers, subjective wording, reuse, exceptions, education level, negative labels, preferences, orphan
-requirements, evidence relocation); lossless-segmentation invariant; unit accounting; independent
+qualifiers, subjective wording, future undertakings, reuse, exceptions, education level, organisation
+qualifiers, negative labels, preferences, orphan and over-applied requirements, condition wording in units
+labelled process/background, evidence relocation); lossless-segmentation invariant; unit accounting; independent
 verification with repair; settle rules; salvage; definition-carrier removal; exact hectare conversion.
 
 Evaluation harness (independent of the extractor's own checks):

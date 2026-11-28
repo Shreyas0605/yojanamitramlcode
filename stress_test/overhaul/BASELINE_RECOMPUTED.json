@@ -2926,7 +2926,7 @@
   },
   "ST28-C10": {
    "label": "wrong_attribute",
-   "detail": "attribute does not cover: ['agriculture', 'fpo']",
+   "detail": "attribute does not cover the alternative: ['fpo']",
    "best": "R6",
    "candidates": [
     {
@@ -2936,7 +2936,7 @@
      "value": null,
      "negate": false,
      "label": "wrong_attribute",
-     "detail": "attribute does not cover: ['agriculture', 'fpo']",
+     "detail": "attribute does not cover the alternative: ['fpo']",
      "overlap": 1.0
     }
    ],
