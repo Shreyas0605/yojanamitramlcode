@@ -339,6 +339,16 @@ class Verification(_Base):
     logic_ok: bool = True
     logic_problem: str = ""
 
+    @model_validator(mode="before")
+    @classmethod
+    def _drop_empty(cls, data):
+        # an empty or one-word "missing" quote carries no information: ignore it instead of failing
+        if isinstance(data, dict):
+            miss = data.get("missing") or []
+            data = {**data, "missing": [m for m in miss if isinstance(m, dict) and len(str(m.get("quote") or "").strip()) >= 3]}
+            data["findings"] = [f for f in (data.get("findings") or []) if isinstance(f, dict) and f.get("id")]
+        return data
+
 
 # --------------------------------------------------------------------------- #
 # Text helpers
@@ -468,7 +478,8 @@ _RULES = """RULES
 11. GEOGRAPHY: when a condition names a state (or several), add attribute "state" with eq/in, e.g. "permanent resident of Karnataka" -> state eq karnataka AND is_domicile_of_state is_true. Districts/blocks: use district/block_taluk or an x_ attribute.
 12. DOCUMENTS: a bank account linked/seeded with Aadhaar -> "aadhaar_bank_linked" is_true. A document with a qualifier (issued within N months, valid for N days, current account) needs an x_ attribute that includes the qualifier. A plain list of papers to submit goes to "documents" (status "document"); a paper is a requirement only when the text makes holding it a condition.
 13. "mandatory": false only for preference, priority or weightage. "acquirable": true when the applicant could easily obtain it (e.g. open a bank account).
-14. Income: annual_family_income unless the text clearly means the applicant's own income (annual_income). Convert to rupees per year (1 lakh = 100000; monthly x 12). Land: acres (1 hectare = 2.47105 acres). Ages in completed years. Education: education_level ordinal values (e.g. gte "higher_secondary").
+14. Income: annual_family_income unless the text clearly means the applicant's own income (annual_income). Convert to rupees per year (1 lakh = 100000; monthly x 12). Land: acres (1 hectare = 2.47105 acres). Ages in completed years. Education: education_level is the highest level already COMPLETED (ordinal values, e.g. gte "higher_secondary"); "currently studying/enrolled in <a course or level>" needs an x_ attribute that names it (e.g. "Currently enrolled in a postgraduate course"), never just education_status or is_student.
+14b. Name custom attributes as POSITIVE facts ("Convicted of financial fraud", not "Not convicted ...") and express negation with rule "must_not".
 15. "logic": combine ALL mandatory requirement ids with {"op": "all"|"any", "items": [...]}.
 16. Review EVERY structured condition by id: "supported", "partially_supported", "incorrect" (the text contradicts it) or "not_applicable"; quote the text as evidence; reference supported ones via "structured_condition_ids".
 17. Organisation schemes: set beneficiary_type "organisation" and still list the conditions. "open_to_all": true ONLY if the text explicitly says anyone can benefit without conditions.
@@ -803,6 +814,13 @@ def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict
         q = G.qualifier_problem({"attribute": aid}, text, attr)
         if q:
             add(r.id, q)
+        lvl = G.education_level_problem({"attribute": aid}, text)
+        if lvl:
+            add(r.id, lvl)
+        if r.new_attribute is not None:
+            nl = G.negative_label_problem(r.new_attribute.label, r.new_attribute.question)
+            if nl:
+                add(r.id, nl)
         subj = G.subjective_words(text)
         if subj and (str(r.attribute).startswith("x_") or r.new_attribute is not None):
             add(r.id, f"the condition is a judgement ({', '.join(subj)}): set nature \"subjective\" and attribute "
@@ -891,17 +909,26 @@ def build_verify_prompt(units: list, reqs: dict, logic: dict, flags: dict, attr_
     lines = [render_requirement(rid, rq, attr_objs) for rid, rq in reqs.items()]
     flag_lines = [f"- {k}: {'; '.join(v)}" for k, v in flags.items()]
     return "\n\n".join([
-        "TASK\nCheck the machine-readable requirements below against the scheme units. For EACH requirement decide "
-        "\"ok\" or \"wrong\". It is wrong when an applicant could be classified differently from the text: a different "
-        "person (applicant vs child/spouse/household); a different fact or domain (sea fishing vs agriculture, LPG vs "
-        "electricity); a reversed direction or a different threshold, unit or strictness (below = strictly less; up "
-        "to / not exceeding = at most); a lost qualifier (a named state or district, duration, recency, Aadhaar "
-        "linkage, account type); a lost alternative ('or') or condition ('if', 'unless', 'except', relaxations); an "
-        "invented condition; a preference made mandatory or the reverse. Do not object to wording that does not "
-        "change who qualifies. Questions asked verbatim are ok when the quote is the right condition.\n"
-        "Then list every condition in the units marked * that NO requirement represents (\"missing\"): copy its exact "
-        "words; relation \"or\" + with_id when it is an alternative to an existing requirement, otherwise \"and\".\n"
-        "Finally check the logic tree (ALL = every item needed, ANY = one is enough) against the text.",
+        "TASK\nCheck the machine-readable requirements below against the scheme units. Judge the requirements "
+        "TOGETHER: a condition may be expressed by several requirements combined with ALL (e.g. 'permanent resident of "
+        "Karnataka' = 'State is Karnataka' AND 'permanent resident of the state'), and that is correct. For EACH "
+        "requirement decide \"ok\" or \"wrong\". It is wrong ONLY when an applicant could be classified differently "
+        "from the text: a different person (applicant vs child/spouse/household); a different fact or domain (sea "
+        "fishing vs agriculture, LPG vs electricity); a reversed direction or a different threshold or strictness "
+        "(below = strictly less; up to / not exceeding = at most; at least = minimum); a qualifier lost by the whole set "
+        "(a named state or district, duration, recency, Aadhaar linkage, account type); a lost alternative ('or') or "
+        "condition ('if', 'unless', 'except', relaxations); an invented condition; a preference made mandatory or the "
+        "reverse. Unit conversions are CORRECT and expected: amounts are in rupees per year (monthly x 12, 1 lakh = "
+        "100000), land in acres (1 hectare = 2.47105 acres, so '2 hectares' = 4.94 acres), age in years. A yes/no "
+        "attribute that already contains the threshold in its question is correct. Questions asked verbatim are ok when "
+        "the quote is the right condition. Do not object to wording that does not change who qualifies.\n"
+        "Then list every condition in the units marked * that NO requirement represents (\"missing\"). Before listing "
+        "one, check every requirement: if any requirement (alone or together with others) already covers it, it is NOT "
+        "missing. A plain list of documents to submit, a benefit, or an application step is not a missing condition. "
+        "Copy the exact words of the missing condition only; relation \"or\" + with_id when it is an alternative to an "
+        "existing requirement, otherwise \"and\".\n"
+        "Finally check the logic tree (ALL = every item needed, ANY = one is enough) against the text; several "
+        "requirements for one condition under ALL are fine.",
         "OUTPUT FORMAT (JSON)\n{\"findings\": [{\"id\": \"R1\", \"verdict\": \"ok\"}, {\"id\": \"R2\", \"verdict\": \"wrong\", "
         "\"problem\": \"text says at most 2 hectares; rule passes above 4.94 acres\"}], \"missing\": [{\"quote\": "
         "\"<exact words>\", \"relation\": \"or\", \"with_id\": \"R3\"}], \"logic_ok\": true, \"logic_problem\": \"\"}",
@@ -1034,10 +1061,11 @@ class _Trace:
                            "errors": (getattr(res, "errors", None) or [])[:6] if res else ([str(error)[:300]] if error else [])})
 
 
-def _call(prompt: str, schema, validator, purpose: str, *, max_tokens=16000, timeout=300, system=SYSTEM):
+def _call(prompt: str, schema, validator, purpose: str, *, max_tokens=16000, timeout=300, system=SYSTEM, order=None):
     with _llm_sem:
         return llm.generate_json(system=system, prompt=prompt, schema=schema, purpose=purpose,
-                                 max_tokens=max_tokens, timeout=timeout, extra_validate=validator, max_attempts=3)
+                                 max_tokens=max_tokens, timeout=timeout, extra_validate=validator, max_attempts=3,
+                                 order=order)
 
 
 def _extract_chunk(scheme, conditions, units, part, trace: _Trace, notes: dict) -> Optional[tuple]:
@@ -1086,7 +1114,7 @@ def _verify_and_repair(scheme, conditions, units, part, ex, soft, res, trace, no
             flags.setdefault("*", []).append(p)
         try:
             vres = _call(build_verify_prompt(units, reqs, logic, flags, attr_objs), Verification, None,
-                         "requirement_verification",
+                         "requirement_verification", order=os.getenv("YM_VERIFY_ORDER") or None,
                          max_tokens=6000, timeout=240, system=SYSTEM_VERIFY)
             trace.add("verify", vres, chunk=part[0])
             ver = vres.data
@@ -1096,7 +1124,8 @@ def _verify_and_repair(scheme, conditions, units, part, ex, soft, res, trace, no
             break
         info["rounds"] = rnd + 1
         wrong = [f for f in ver.findings if f.verdict == "wrong" and f.id in reqs]
-        missing = [m for m in ver.missing if corpus.supports(m.quote)]
+        missing = [m for m in ver.missing if corpus.supports(m.quote) and
+                   _really_missing(m, reqs, units, ex.unit_status)]
         if rnd == 0:
             info["initial_wrong"] = [{"id": f.id, "problem": f.problem[:300]} for f in wrong]
         if not wrong and not missing and ver.logic_ok:
@@ -1112,8 +1141,10 @@ def _verify_and_repair(scheme, conditions, units, part, ex, soft, res, trace, no
         try:
             rres = _call(prompt + "\n\nYOUR PREVIOUS JSON:\n" + res.raw[:30000] +
                          "\n\nAN INDEPENDENT REVIEW FOUND THESE PROBLEMS:\n" + "\n".join(fb)[:6000] +
-                         "\nFix these problems (add every missing condition, keep everything that is correct) and "
-                         "return the complete corrected JSON.", Extraction, validator, "requirement_repair")
+                         "\nFix the real problems (add every condition that is truly missing, keep everything that "
+                         "is correct). If a finding is mistaken — e.g. it objects to a correct unit conversion or to a "
+                         "condition split over several requirements — keep your requirement unchanged. Return the "
+                         "complete corrected JSON.", Extraction, validator, "requirement_repair")
             trace.add("repair", rres, chunk=part[0])
             ex, res = rres.data, rres
             soft = soft_problems(ex, units, scheme.id)
@@ -1150,10 +1181,35 @@ def _verify_and_repair(scheme, conditions, units, part, ex, soft, res, trace, no
                                     converted_from=rq.get("attribute"))
         info["converted"].append({"id": rid, "reason": why[:300]})
     info["final_wrong"] = [{"id": prefix + f.id, "problem": f.problem[:300]} for f in ver.findings if f.verdict == "wrong"]
+    # Units the extractor itself marked "requirement" but no requirement cites:
+    #   * an introductory line ("... the following conditions:") is cleared;
+    #   * a unit that may hold an ALTERNATIVE ("alternatively", "either", "also eligible") stays
+    #     unaccounted (the set becomes incomplete: adding it with AND could wrongly reject);
+    #   * any other unit is asked VERBATIM (never silently dropped).
+    flagged = {loc for m in ver.missing for loc in locate_units(m.quote, units)}
+    cited_now = {x for rq in reqs.values() for x in rq.get("units", [])}
+    info["uncited_cleared"], info["unit_coverage_added"] = [], []
+    k = 0
+    for u, st in ex.unit_status.items():
+        if st != "requirement" or u in flagged or u in cited_now or u not in units_by_id:
+            continue
+        text = units_by_id[u].text.strip()
+        if text.endswith(":") or _INTRO.search(text):
+            info["uncited_cleared"].append(u)
+            continue
+        if _ALTERNATIVE.search(text):
+            continue
+        k += 1
+        rid = f"{prefix}U{k}"
+        reqs[rid] = _condition_dict(rid, description=text[:200], condition_text=text, evidence=text, units=[u],
+                                    units_by_id=units_by_id, source="unit_coverage",
+                                    reason="a condition unit that no requirement represented")
+        logic = {"op": "all", "items": [logic, rid]}
+        info["unit_coverage_added"].append({"id": rid, "unit": u})
     # missing conditions the verifier found (verbatim quotes) are added as verbatim questions
     n = 0
     for m in ver.missing:
-        if not corpus.supports(m.quote):
+        if not corpus.supports(m.quote) or not _really_missing(m, reqs, units, ex.unit_status):
             continue
         n += 1
         rid = f"{prefix}V{n}"
@@ -1187,10 +1243,42 @@ def _register_kept(reqs: dict, ex: Extraction, prefix: str, scheme_id) -> None:
         rq["attribute"] = register_dynamic_attribute(aid, new_def, scheme_id)
 
 
+def _content_tokens(s: str) -> set:
+    stop = {"the", "a", "an", "of", "and", "or", "to", "in", "on", "for", "by", "with", "be", "is", "are", "must",
+            "should", "shall", "have", "has", "applicant", "applicants", "their", "any", "who", "as", "at", "from",
+            "not", "no", "also", "will", "may", "it", "such", "per", "rs", "only", "either", "if", "than", "his", "her"}
+    return {w for w in _norm_text(s).split() if w not in stop and len(w) > 1}
+
+
+def _really_missing(m, reqs: dict, units: list, unit_status: dict) -> bool:
+    """A verifier 'missing' item counts only if no requirement's own condition words already cover it
+    and it is not part of a plain document list."""
+    loc = locate_units(m.quote, units)
+    if loc and all(unit_status.get(u) == "document" for u in loc):
+        return False
+    units_by_id = {u.id: u for u in units}
+    if loc and all(units_by_id[u].section == "documents_required" for u in loc if u in units_by_id):
+        return False
+    q = _content_tokens(m.quote)
+    if not q:
+        return False
+    for rq in reqs.values():
+        ct = _content_tokens(rq.get("condition_text") or "")
+        if ct and len(q & ct) / len(q) >= 0.75 and len(q & ct) / len(ct) >= 0.5:
+            return False
+    return True
+
+
+_INTRO = re.compile(r"\b(the following|as follows|as under|given below|as below|listed below|following (conditions|"
+                    r"criteria|eligibility))\b", re.IGNORECASE)
+_ALTERNATIVE = re.compile(r"\b(alternatively|either|also eligible|or else|in the alternative)\b|^\s*or\b",
+                          re.IGNORECASE)
+
+
 def _hard_guard(msgs: list) -> bool:
     """Guard problems that are decided by the words alone (kept even if the verifier disagrees)."""
     return any(("direction is inverted" in m) or ("qualifier" in m and "lost" in m) or ("is a judgement" in m)
-               or ("Do not reuse it" in m) for m in msgs)
+               or ("Do not reuse it" in m) or ("cannot express it — anyone" in m) for m in msgs)
 
 
 # --------------------------------------------------------------------------- #
@@ -1228,6 +1316,36 @@ def _geo_repair(reqs: dict, logic: dict, notes: dict) -> dict:
         constrained |= missing
         notes.setdefault("guard_repairs", []).append({"id": gid, "states": sorted(missing), "from": rid})
     return logic
+
+
+_HECTARE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:hectares?|ha\b)", re.IGNORECASE)
+HECTARE_TO_ACRE = 2.47105
+
+
+def _unit_repair(reqs: dict, notes: dict) -> None:
+    """Exact unit conversion: a limit stated in hectares is recomputed in acres from the source number
+    (a model rounding 2 ha to 4.94 acres would reject an applicant who owns exactly 2 hectares)."""
+    for rid, rq in reqs.items():
+        if rq.get("attribute") != "land_size_acres" or rq.get("operator") not in ("lt", "lte", "gt", "gte", "between"):
+            continue
+        text = (rq.get("condition_text") or "") + " " + (rq.get("evidence") or "")
+        hectares = {float(m.group(1)) for m in _HECTARE.finditer(text)}
+        if not hectares:
+            continue
+        vals = rq["value"] if isinstance(rq["value"], list) else [rq["value"]]
+        new = []
+        changed = False
+        for v in vals:
+            fixed = v
+            if isinstance(v, (int, float)):
+                for h in hectares:
+                    exact = round(h * HECTARE_TO_ACRE, 5)
+                    if exact and abs(v - exact) / exact <= 0.01 and v != exact:
+                        fixed, changed = exact, True
+            new.append(fixed)
+        if changed:
+            rq["value"] = new if isinstance(rq["value"], list) else new[0]
+            notes.setdefault("guard_repairs", []).append({"id": rid, "unit": "hectare->acre", "value": rq["value"]})
 
 
 # --------------------------------------------------------------------------- #
@@ -1298,7 +1416,11 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
                 status[u] = "requirement"
             notes["unit_status"].update({u: s for u, s in status.items() if s})
             unacc = [u for u, s in status.items() if not s]
-            uncited = [u for u, s in status.items() if s == "requirement" and u not in cited]
+            cleared = set(info.get("uncited_cleared") or [])
+            uncited = [u for u, s in status.items() if s == "requirement" and u not in cited and u not in cleared]
+            for u in cleared:
+                if status.get(u) == "requirement" and u not in cited:
+                    notes["unit_status"][u] = "not_a_condition (verified)"
             if unacc:
                 notes["unaccounted_units"].extend(unacc)
                 _incomplete("some text units were not accounted for")
@@ -1341,6 +1463,7 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
     if missing:
         logic = {"op": "all", "items": [logic] + missing}
     logic = _geo_repair(all_reqs, logic, notes)
+    _unit_repair(all_reqs, notes)
 
     beneficiary = "organisation" if "organisation" in benef else ("mixed" if "mixed" in benef else (benef[0] if benef else "individual"))
     notes["beneficiary_type"] = beneficiary

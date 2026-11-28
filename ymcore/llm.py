@@ -466,6 +466,7 @@ def generate_json(
     max_attempts: int = 3,
     extra_validate: Optional[Callable[[Any], None]] = None,
     images: Optional[list] = None,
+    order: Optional[str] = None,
 ) -> LLMResult:
     """
     Ask the configured providers for JSON matching `schema`.
@@ -506,7 +507,7 @@ def generate_json(
         _bump("failures", purpose)
         raise LLMUnavailable(f"test responder produced invalid output: {last}")
 
-    order = [x.strip() for x in os.getenv("YM_LLM_ORDER", DEFAULT_ORDER).split(",") if x.strip()]
+    order = [x.strip() for x in (order or os.getenv("YM_LLM_ORDER", DEFAULT_ORDER)).split(",") if x.strip()]
     rnd = random.Random()
     for pname in order:
         provider = _PROVIDERS.get(pname)

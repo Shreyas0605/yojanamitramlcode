@@ -398,9 +398,18 @@ def test_unaccounted_unit_makes_set_incomplete(ctx, fake_llm):
         out["unit_status"] = {uid: "requirement" for uid in re.findall(r"\[(S\d+)\]\*", prompt)}
         return out
     fake_llm.handlers["requirement_extraction"] = ext
+    # the independent verification finds the condition the extractor skipped: it is added verbatim
+    fake_llm.handlers["requirement_verification"] = _verifier([
+        {"findings": [], "missing": [{"quote": "Applicant must be a widow.", "relation": "and"}], "logic_ok": True}])
     row = _run(s)
-    notes = json.loads(row.notes_json)
-    assert row.status == "incomplete" and notes["unaccounted_units"]
+    reqs = json.loads(row.requirements_json)
+    assert any(r.get("source") == "verifier" and "widow" in r["condition_text"] for r in reqs.values())
+    # without a verification, an uncited condition unit keeps the set incomplete
+    s2 = make_scheme("Accounting V17b", eligibility="Applicant must be a woman. Applicant must be a widow.")
+    fake_llm.handlers.pop("requirement_verification")
+    fake_llm.fail.add("requirement_verification")
+    row2 = _run(s2)
+    assert row2.status == "incomplete" and json.loads(row2.notes_json)["unaccounted_units"]
 
 
 def test_missing_unit_status_is_rejected_and_retried(ctx, fake_llm):
@@ -540,3 +549,63 @@ def test_claude_provider_requires_credentials(monkeypatch):
     assert p.configured() is False and p.model == "claude-opus-5-5"
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
     assert p.configured() is True
+
+
+# --------------------------------------------------------------------------- iteration-1 findings
+def test_course_level_is_not_reduced_to_studying(ctx, fake_llm):
+    text = "Applicant must be currently enrolled in a Postgraduate course."
+    s = make_scheme("PG Scholarship V22", eligibility=text)
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _payload([
+        _req("R1", text, "education_status", "eq", "pursuing")]))
+    row = _run(s)
+    corr = [p for pur, p in fake_llm.calls if pur == "requirement_correction"]
+    assert corr and "cannot express it" in corr[0]
+    r1 = json.loads(row.requirements_json)["R1"]
+    assert r1["attribute"] == extraction.CONDITION_ATTR          # never "any student" for a PG-only scheme
+    u = make_user()
+    store.set_attributes(u, {"education_status": "pursuing"}, source="profile")
+    assert detail(u, s)["status"] == "possible"
+
+
+def test_uncited_condition_unit_is_asked_verbatim(ctx, fake_llm):
+    s = make_scheme("Panchayat V23", eligibility="Applicant must be a woman. Applicant must submit a local "
+                                                  "panchayat recommendation.")
+
+    def ext(prompt):
+        out = _payload([_req("R1", "Applicant must be a woman.", "gender", "eq", "female")])
+        out["unit_status"] = {uid: "requirement" for uid in re.findall(r"\[(S\d+)\]\*", prompt)}
+        return out
+    fake_llm.handlers["requirement_extraction"] = ext
+    row = _run(s)
+    reqs = json.loads(row.requirements_json)
+    added = [r for r in reqs.values() if r.get("source") == "unit_coverage"]
+    assert row.status == "ok" and added and "panchayat recommendation" in added[0]["condition_text"]
+    u = make_user()
+    store.set_attributes(u, {"gender": "Female"}, source="profile")
+    assert detail(u, s)["status"] == "possible"                   # the recommendation is still asked
+
+
+def test_uncited_alternative_unit_keeps_set_incomplete(ctx, fake_llm):
+    s = make_scheme("Alternative V24", eligibility="Applicant must be a farmer. Alternatively, a fisher may apply.")
+
+    def ext(prompt):
+        out = _payload([_req("R1", "Applicant must be a farmer.", "is_farmer")])
+        out["unit_status"] = {uid: "requirement" for uid in re.findall(r"\[(S\d+)\]\*", prompt)}
+        return out
+    fake_llm.handlers["requirement_extraction"] = ext
+    row = _run(s)
+    assert row.status == "incomplete"                              # never AND-ed in, never dropped
+
+
+def test_hectare_limit_is_converted_exactly(ctx, fake_llm):
+    text = "Applicant must not own agricultural land exceeding 2 hectares."
+    s = make_scheme("Exact Hectare V25", eligibility="Applicant must be a farmer. " + text)
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _payload([
+        _req("R1", "Applicant must be a farmer.", "is_farmer"),
+        _req("R2", text, "land_size_acres", "lte", 4.94)]))
+    row = _run(s)
+    r2 = json.loads(row.requirements_json)["R2"]
+    assert abs(r2["value"] - 2 * 2.47105) < 1e-6
+    u = make_user()
+    store.set_attributes(u, {"is_farmer": True, "land_size_acres": 2 * 2.47105}, source="profile")
+    assert detail(u, s)["status"] == "eligible"                    # exactly 2 hectares is allowed

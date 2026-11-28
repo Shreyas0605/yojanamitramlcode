@@ -89,9 +89,14 @@ SYN = {"farm": "agricultur", "farmer": "agricultur", "farmers": "agricultur", "l
        "metres": "metre", "meters": "metre", "meter": "metre", "connections": "connection"}
 
 
+_NUMW = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8",
+         "nine": "9", "ten": "10", "twelve": "12", "fifteen": "15", "twenty": "20", "thirty": "30"}
+
+
 def toks(s: str) -> set:
     out = set()
     for w in norm(s).split():
+        w = _NUMW.get(w, w)
         w = SYN.get(w, w)
         for p in w.split():
             out.add(stem(p))
@@ -314,6 +319,8 @@ def expand(facts: dict) -> dict:
         f.setdefault("education_status", "completed")
     if f.get("is_student") is True:
         f.setdefault("education_status", "pursuing")
+    if f.get("is_student") is False:
+        f.setdefault("education_status", "completed")
     return {k: v for k, v in f.items() if v is not None}
 
 
@@ -392,6 +399,10 @@ DOMAINS = {
 }
 
 
+SCHEME_CONDS: list = []          # the conditions of the scheme being scored (set by score())
+SCHEME_SIBLINGS: dict = {}       # condition id -> ids in the same OR group (set by score())
+
+
 def domains_of(tokens: set) -> set:
     return {d for d, words in DOMAINS.items() if tokens & words}
 
@@ -407,8 +418,21 @@ def dynamic_attr_ok(cond: dict, attr: Optional[A.Attr], *, reused: bool = False)
       domain the label lacks)."""
     if attr is None:
         return False, "attribute unknown"
-    src = toks(cond["source_text"] + " " + (cond.get("dynamic_meaning") or ""))
+    src = toks(cond["source_text"] + " " + (cond.get("dynamic_meaning") or "") + " " +
+               (cond.get("expected_question_intent") or ""))
     lab_all = toks(attr.label + " " + (attr.question or ""))
+    lab_sal = salient_label_toks(attr.label)
+    # the attribute must be ABOUT this condition: its salient words overlap this condition's text at least
+    # as much as any other condition of the scheme (a quote covering several conditions must not credit one
+    # condition's attribute to another)
+    if lab_sal:
+        mine = len(lab_sal & src)
+        sib = SCHEME_SIBLINGS.get(cond.get("condition_id"), set())   # OR alternatives may share one question
+        best_other = max((len(lab_sal & toks(o["source_text"])) for o in SCHEME_CONDS
+                          if o.get("condition_id") != cond.get("condition_id") and o.get("condition_id") not in sib),
+                         default=0)
+        if mine == 0 or mine < best_other:
+            return False, "unrelated: attribute is about " + ", ".join(sorted(lab_sal - src)[:5])
     if reused:
         lab = salient_label_toks(attr.label)
         missing = sorted(t for t in lab if t not in src)
@@ -472,9 +496,17 @@ def dyn_worlds(cond: dict, req: dict, attr: Optional[A.Attr]) -> tuple:
             return [], []
         op, val = st
     if t == A.BOOL or op in ("is_true", "is_false"):
-        if op == "is_false":
-            return [{aid: False}], [{aid: True}]
-        return [{aid: True}], [{aid: False}]
+        flip = False
+        if attr is not None:
+            lab = norm(attr.label + " " + (attr.question or ""))
+            src = norm(cond["source_text"] + " " + (cond.get("dynamic_meaning") or ""))
+            neg_lab = bool(re.search(r"\b(not|no|never|without|non)\b", lab))
+            neg_src_fact = bool(re.search(r"\b(not|no|never|without|non)\b", norm(cond.get("dynamic_meaning") or "")))
+            flip = neg_lab and not neg_src_fact
+        want = op != "is_false"
+        if flip:
+            want = not want
+        return [{aid: want}], [{aid: not want}]
     if t in (A.INT, A.FLOAT) and op in L.NUMERIC_OPS | {"eq"}:
         scale = 1.0
         src = cond["source_text"].lower()
@@ -543,7 +575,7 @@ def classify_candidate(cond, rid, rq, attrs_by_id, legacy, applies_when=None, cr
         if custom or (attr is not None and attr.dynamic):
             ok, why = dynamic_attr_ok(cond, attr, reused=reused)
             if not ok:
-                return "wrong_attribute", why
+                return ("unrelated" if why.startswith("unrelated") else "wrong_attribute"), why
         lost = qualifier_lost(cond["source_text"], (attr.label + " " + (attr.question or "")) if attr else str(aid))
         if lost:
             return "not_discriminating", lost
@@ -594,14 +626,18 @@ def score_condition(cond, reqs, attrs_by_id, legacy, supp=None, created_in=None,
     cond = {**cond, **{k: v for k, v in supp.items() if k in ("dynamic_meaning", "qualifiers")}}
     aw = supp.get("applies_when") or cond.get("applies_when")
     cands = candidates(cond, reqs)
-    if not cands and cond.get("section") == "documents_required":
+
+    def _doc_listed():
         # a document-list item: represented when the extracted document list names it
+        if cond.get("section") != "documents_required":
+            return None
         g = content_toks(cond["source_text"])
         for d in documents or []:
             if g and len(g & content_toks(d.get("name", ""))) / len(g) >= 0.6:
                 return {"label": "document_listed", "detail": f"in document list: {d.get('name')}", "candidates": []}
+        return None
     if not cands:
-        return {"label": "missed", "detail": "no requirement covers the source text", "candidates": []}
+        return _doc_listed() or {"label": "missed", "detail": "no requirement covers the source text", "candidates": []}
     rows = []
     for rid, rq, ov in cands:
         lab, det = classify_candidate(cond, rid, rq, attrs_by_id, legacy, aw, created_in, scheme_code)
@@ -609,6 +645,8 @@ def score_condition(cond, reqs, attrs_by_id, legacy, supp=None, created_in=None,
                      "value": rq.get("value"), "negate": rq.get("negate"), "label": lab, "detail": det,
                      "overlap": round(ov, 2)})
     related = [r for r in rows if r["label"] != "unrelated"]
+    if not related and _doc_listed():
+        return {**_doc_listed(), "candidates": rows}
     if not related:
         return {"label": "missed", "detail": "covering requirements are about other facts", "candidates": rows}
     best = min(related, key=lambda r: RANK.index(r["label"]))
@@ -639,6 +677,28 @@ def gt_any_siblings(node, out=None):
     for i in node.get("items", []):
         gt_any_siblings(i, out)
     return out
+
+
+def all_condition_ids(node) -> set:
+    if isinstance(node, str):
+        return {node}
+    out = set()
+    for i in (node or {}).get("items", []):
+        out |= all_condition_ids(i)
+    return out
+
+
+def sub_eval(logic, truth: dict, ids: set) -> Optional[bool]:
+    """The GT logic restricted to `ids` (all other conditions neutral)."""
+    def ev(n):
+        if isinstance(n, str):
+            return truth.get(n) if n in ids else None
+        vals = [v for v in (ev(i) for i in n.get("items", [])) if v is not None]
+        if not vals:
+            return None
+        return all(vals) if n.get("op", "all") == "all" else any(vals)
+    v = ev(logic)
+    return True if v is None else v
 
 
 def scenarios(cond_ids: list, logic, seed: int = 7, cap: int = 96) -> list:
@@ -675,43 +735,67 @@ def scenarios(cond_ids: list, logic, seed: int = 7, cap: int = 96) -> list:
     return uniq
 
 
-def score_logic(scheme_gt: dict, logic_gt, cond_scores: dict, result: dict, legacy: bool) -> dict:
-    """Map each GT condition to its best requirement, then compare tree outcomes."""
+def _aw_key(aw) -> Optional[str]:
+    if not aw:
+        return None
+    return json.dumps({"a": reg_attr(aw.get("attribute")), "o": aw.get("operator"), "v": aw.get("value")}, sort_keys=True)
+
+
+def score_logic(scheme_gt: dict, logic_gt, cond_scores: dict, result: dict, legacy: bool, csupp=None) -> dict:
+    """Map each GT condition to its best requirement, then compare tree outcomes.
+
+    Conditional rules (applies_when) are simulated per PERSONA: in each persona only the conditional
+    conditions of one kind apply and the others are not applicable (both in the ground truth and in the
+    extracted logic) — an applicant cannot be General and SC at the same time."""
+    csupp = csupp or {}
     reqs = result.get("requirements", {})
     ext_logic = result.get("logic") or {"op": "all", "items": []}
-    cond_ids = [c["condition_id"] for c in scheme_gt["ground_truth"] if c.get("mandatory", True)]
-    req_conds: dict[str, list] = {}
+    conds = [c for c in scheme_gt["ground_truth"] if c.get("mandatory", True)]
+    cond_ids = [c["condition_id"] for c in conds]
+    aw_of = {c["condition_id"]: _aw_key((csupp.get(c["condition_id"]) or {}).get("applies_when") or c.get("applies_when"))
+             for c in conds}
+    keys = sorted({k for k in aw_of.values() if k})
+    personas = [None] + keys if keys else [None]
+    req_conds: dict = {}
     for cid in cond_ids:
         sc = cond_scores.get(cid, {})
         if sc.get("label") in ("correct", "fallback_ok", "partial") and sc.get("best"):
             req_conds.setdefault(sc["best"], []).append(cid)
-    siblings = gt_any_siblings(logic_gt)
-    mism = []
-    for s in scenarios(cond_ids, logic_gt):
-        expected = gt_eval(logic_gt, s)
-        expected = True if expected is None else expected
-        statuses = {}
-        for rid, rq in reqs.items():
-            if not rq.get("mandatory", True):
-                statuses[rid] = NA
-                continue
-            if legacy and not rq.get("user_answerable", True):
-                statuses[rid] = NA
-                continue
-            cs = req_conds.get(rid)
-            if not cs:
-                statuses[rid] = MET          # unmapped extra requirement: neutral
-                continue
-            vals = [s[c] for c in cs]
-            joined_any = len(cs) > 1 and siblings.get(cs[0], set()) >= set(cs)
-            ok = any(vals) if joined_any else all(vals)
-            statuses[rid] = MET if ok else NOT_MET
-        # GT conditions with no requirement are invisible to the extracted logic
-        actual = L.evaluate_tree(ext_logic, statuses)
-        act_bool = actual == MET
-        if act_bool != expected:
-            mism.append({"scenario": {k: v for k, v in s.items() if not v}, "expected": expected, "actual": actual})
-    return {"correct": not mism, "mismatches": mism[:5], "n_scenarios": len(scenarios(cond_ids, logic_gt))}
+    mism, n = [], 0
+    for persona in personas:
+        na = {cid for cid, k in aw_of.items() if k and k != persona}
+        active = [c for c in cond_ids if c not in na]
+        for s0 in scenarios(active, logic_gt):
+            n += 1
+            s = dict(s0)
+            truth = {c: (None if c in na else s.get(c, True)) for c in cond_ids}
+            expected = gt_eval(logic_gt, truth)
+            expected = True if expected is None else expected
+            statuses = {}
+            for rid, rq in reqs.items():
+                if not rq.get("mandatory", True):
+                    statuses[rid] = NA
+                    continue
+                if legacy and not rq.get("user_answerable", True):
+                    statuses[rid] = NA
+                    continue
+                cs = req_conds.get(rid)
+                if not cs:
+                    # an unmapped extra requirement is neutral; a conditional one that belongs to another
+                    # persona is not applicable either
+                    statuses[rid] = NA
+                    continue
+                live = [c for c in cs if c not in na]
+                if not live:
+                    statuses[rid] = NA
+                    continue
+                ok = sub_eval(logic_gt, truth, set(live)) if len(live) > 1 else truth[live[0]]
+                statuses[rid] = MET if ok else NOT_MET
+            actual = L.evaluate_tree(ext_logic, statuses)
+            if (actual == MET) != expected:
+                mism.append({"persona": persona, "scenario": {k: v for k, v in s.items() if not v},
+                             "expected": expected, "actual": actual})
+    return {"correct": not mism, "mismatches": mism[:5], "n_scenarios": n}
 
 
 # --------------------------------------------------------------------------- #
@@ -790,6 +874,11 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
             if evidence_supported(rq.get("evidence", "") or rq.get("condition_text", ""), full):
                 req_traced += 1
         cs = {}
+        SCHEME_CONDS[:] = list(s["ground_truth"])
+        SCHEME_SIBLINGS.clear()
+        _lg = ssupp.get("logic") or s.get("logic")
+        if _lg:
+            SCHEME_SIBLINGS.update(gt_any_siblings(_lg))
         for c in s["ground_truth"]:
             sc = score_condition(c, reqs, attrs_by_id, legacy, csupp.get(c["condition_id"]), created_in, code,
                                  r.get("documents") or [])
@@ -808,7 +897,7 @@ def score(gt: dict, results: dict, supplement: Optional[dict] = None, *, legacy:
         mand = [c for c in s["ground_truth"] if c.get("mandatory", True)]
         ok_all = all(cs[c["condition_id"]]["label"] in ("correct", "fallback_ok", "document_listed") for c in mand)
         logic_gt = ssupp.get("logic") or s.get("logic")
-        lg = score_logic(s, logic_gt, cs, r, legacy) if logic_gt else None
+        lg = score_logic(s, logic_gt, cs, r, legacy, csupp) if logic_gt else None
         questions = r.get("questions_generated") or []
         q_reasons = {q_r for q in questions for q_r in (q.get("reasons") or [])}
         per_scheme[code] = {"complete_coverage": ok_all, "logic": lg, "status": r.get("status"),

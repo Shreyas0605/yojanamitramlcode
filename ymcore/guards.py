@@ -369,6 +369,41 @@ _SUBJECTIVE = re.compile(
     r"proven track record|interest in)\b", re.IGNORECASE)
 
 
+# --------------------------------------------------------------------------- #
+# Education level / course specificity
+# --------------------------------------------------------------------------- #
+_LEVEL = re.compile(r"\b(post[- ]?graduat\w*|pg|masters?|m\.?\s?(?:a|sc|com|tech|e|ba|phil)\b|ph\.?\s?d|doctor\w*|"
+                    r"graduat\w*|bachelor\w*|degree|undergraduate|ug|diploma|iti|polytechnic|class\s*(?:x|xii|10|12|"
+                    r"8|5)|(?:10|12)th|sslc|puc|higher secondary|secondary|matric\w*|engineering|medical|mbbs|"
+                    r"b\.?\s?(?:a|sc|com|tech|e|ed)\b|nursing|law)\b", re.IGNORECASE)
+LEVELLESS_ATTRS = {"education_status", "is_student", "institution_type", "year_of_study"}
+
+
+def education_level_problem(req: dict, text: str) -> Optional[str]:
+    """'Currently enrolled in a postgraduate course' must not become just 'is studying'."""
+    aid = A.REGISTRY.resolve(req.get("attribute") or "")
+    if aid not in LEVELLESS_ATTRS:
+        return None
+    m = _LEVEL.search(text or "")
+    if not m:
+        return None
+    return (f"the condition names a course or level (\"{m.group(0)}\") but '{aid}' cannot express it — anyone "
+            f"studying anything would pass. Use an x_ attribute that names it (e.g. 'Currently enrolled in a "
+            f"postgraduate course'); education_level is only the highest level already COMPLETED.")
+
+
+_NEG_WORD = re.compile(r"\b(not|never|no|without|non)\b", re.IGNORECASE)
+
+
+def negative_label_problem(label: str, question: str) -> Optional[str]:
+    """Custom facts are named positively; negation belongs in rule 'must_not' (no double negatives in questions)."""
+    if _NEG_WORD.search(label or "") or _NEG_WORD.search(question or ""):
+        return ("name the custom attribute as the POSITIVE fact (e.g. 'Convicted of financial fraud', question "
+                "'Have you ever been convicted of financial fraud?') and use rule 'must_not' — a question with "
+                "'not' in it confuses applicants.")
+    return None
+
+
 def subjective_words(text: str) -> list:
     return sorted({m.group(0).lower() for m in _SUBJECTIVE.finditer(text or "")})
 
