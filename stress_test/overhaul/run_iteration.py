@@ -15,6 +15,8 @@ import os
 import subprocess
 import sys
 
+# the metrics table contains non-ASCII characters (→); Windows redirects stdout as cp1252
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PY = sys.executable

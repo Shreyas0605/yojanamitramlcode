@@ -87,3 +87,6 @@ Thumbs.db
 
 # Extraction-overhaul benchmark artifacts (public scheme texts, ground truth, metrics; scanned: no secrets)
 !stress_test/overhaul/**/*.json
+
+# console captures of stress-test runs (contain local paths)
+stress_test/overhaul/runs/*.out

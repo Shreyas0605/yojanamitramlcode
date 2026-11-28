@@ -50,8 +50,8 @@ pip install -r requirements.txt
 ### Step 2: Configure Environment
 Create a `.env` file in the root directory (if not already present):
 ```env
-GEMINI_API_KEY=AIzaSyD6ZgvxesZ8ywZpycK4Fb9DrVelw4z6kIo
-SECRET_KEY=yojanamitra_premium_secret_2026
+GEMINI_API_KEY=your-gemini-api-key-here
+SECRET_KEY=change-me-to-a-long-random-string
 DATABASE_URL=sqlite:///yojanamiitra.db
 ```
 *Note: The system is already updated to use the Paid Premium Tier (1000 RPM).*
