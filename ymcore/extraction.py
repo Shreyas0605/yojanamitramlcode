@@ -856,6 +856,9 @@ def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict
                 add(r.id, nl)
         if r.mandatory and G.preference_only(text):
             add(r.id, "this is a preference/priority, not an eligibility condition: set mandatory false")
+        if G.undertaking(text) and (str(r.attribute).startswith("x_") or r.new_attribute is not None):
+            add(r.id, "this is a future undertaking or an application formality: set nature \"procedural\" and "
+                      "attribute \"__condition__\" (it will be asked verbatim) instead of creating an attribute")
         subj = G.subjective_words(text)
         if subj and (str(r.attribute).startswith("x_") or r.new_attribute is not None):
             add(r.id, f"the condition is a judgement ({', '.join(subj)}): set nature \"subjective\" and attribute "
@@ -867,6 +870,11 @@ def soft_problems(ex: Extraction, units: list, scheme_id: Optional[int]) -> dict
     parent = _parent_ops(ex.logic.model_dump())
     aw_used = {r.applies_when.attribute for r in ex.requirements if r.applies_when}
     for r in ex.requirements:
+        if r.mandatory and r.id in parent and r.attribute in aw_used and parent.get(r.id) == "all" \
+                and r.rule == "must" and r.operator == "is_true":
+            add(r.id, f"'{r.attribute}' is used by another rule's applies_when (a rule that applies only to some "
+                      f"applicants) AND is required here for everyone. If the text only uses it to select a rule "
+                      f"(e.g. 'for FPOs in hilly areas the minimum is 100'), keep it out of the logic tree.")
         if r.mandatory and r.id not in parent and r.attribute not in aw_used:
             add(r.id, "this requirement is not in the logic tree — put it where it belongs (ALL / ANY group); "
                       "only a requirement that merely defines a fact used by applies_when may stay outside")
@@ -1393,7 +1401,8 @@ def _hard_guard(msgs: list) -> bool:
     """Guard problems that are decided by the words alone (kept even if the verifier disagrees)."""
     return any(("direction is inverted" in m) or ("qualifier" in m and "lost" in m) or ("is a judgement" in m)
                or ("Do not reuse it" in m) or ("cannot express it — anyone" in m)
-               or ("only means applying for an organisation" in m) for m in msgs)
+               or ("only means applying for an organisation" in m) or ("future undertaking" in m)
+               for m in msgs)
 
 
 # --------------------------------------------------------------------------- #

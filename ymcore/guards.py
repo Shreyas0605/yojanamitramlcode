@@ -482,6 +482,18 @@ def organisation_problem(attr_id: str, text: str) -> Optional[str]:
             f"that names the qualification (e.g. 'Organisation is engaged in the welfare of Scheduled Tribes').")
 
 
+_UNDERTAKING = re.compile(r"\b(?:will|shall)\s+(?:have\s+to\s+)?(?:agree|submit|furnish|sign|undertake|provide|"
+                          r"implement|comply|execute|deposit|refund|produce|give|furnish)\b|\bundertak\w*\b|"
+                          r"\bself[- ]declaration\b|\bsubmitted\s+(?:at\s+least|before|within)\b|"
+                          r"\bmust\s+(?:be\s+)?submit\w*\s+(?:within|before|after)\b", re.IGNORECASE)
+
+
+def undertaking(text: str) -> bool:
+    """A future obligation or application formality ("will agree to sign an MoU", "shall submit details",
+    "should be submitted at least one month before") is asked verbatim, never stored as a reusable fact."""
+    return bool(_UNDERTAKING.search(text or ""))
+
+
 def subjective_words(text: str) -> list:
     return sorted({m.group(0).lower() for m in _SUBJECTIVE.finditer(text or "")})
 

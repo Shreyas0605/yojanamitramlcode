@@ -253,6 +253,9 @@ def attr_worlds(attr_id: str, op: str, value: Any) -> tuple:
             return vals, fails
         if op in ("neq", "not_in"):
             return fails, vals
+    if a is not None and a.type == A.TEXT and op in ("eq", "in"):
+        vals = [str(v).strip().lower() for v in (value if isinstance(value, list) else [value])]
+        return vals, ["some_other_place"]
     raise ValueError(f"no worlds for {attr_id} {op} {value}")
 
 
@@ -302,6 +305,10 @@ def expand(facts: dict) -> dict:
     sc = f.get("social_category")
     if sc is not None:
         f.setdefault("is_tribal", sc == "st")
+    if f.get("is_minority") is False:
+        f.setdefault("religion", "hindu")
+    if f.get("religion") is not None:
+        f.setdefault("is_minority", f["religion"] not in ("hindu",))
     if "state" in f:
         f.setdefault("is_domicile_of_state", True)
         f.setdefault("has_domicile_certificate", True)
@@ -450,7 +457,19 @@ def dynamic_attr_ok(cond: dict, attr: Optional[A.Attr], *, reused: bool = False)
     if (dl - ds) and (ds - dl):
         return False, f"domain substituted: source {sorted(ds - dl)} -> attribute {sorted(dl - ds)}"
     if ds - dl:
-        return False, f"attribute does not cover: {sorted(ds - dl)}"
+        # only a LOST ALTERNATIVE counts ("member of an FPO or a cooperative" -> cooperative only); context
+        # words the label simply leaves out ("... of the FPO") do not
+        raw = norm(cond["source_text"])
+        lost = []
+        for d in ds - dl:
+            for w in DOMAINS[d]:
+                for m in re.finditer(r"\b" + re.escape(w), raw):
+                    window = raw[max(0, m.start() - 30):m.end() + 30]
+                    if re.search(r"\bor\b", window):
+                        lost.append(d)
+                        break
+        if lost:
+            return False, f"attribute does not cover the alternative: {sorted(set(lost))}"
     return True, ""
 
 
@@ -493,6 +512,41 @@ def source_threshold(text: str, value) -> Optional[tuple]:
     return None
 
 
+_COMPARATIVE_NEG = re.compile(r"\b(?:not|no)\s+(?:less|more|fewer|greater|lower|higher)\s+than\b|\bnot\s+"
+                              r"(?:exceeding|exceed|below|above|under|over)\b", re.IGNORECASE)
+_NEGW = re.compile(r"\b(not|no|never|without|non)\b", re.IGNORECASE)
+
+
+def negated_label(text: str) -> bool:
+    """Is the yes/no fact itself negated ("has NOT been convicted")? Comparative phrases such as
+    "not less than 25 square metres" are thresholds, not negations."""
+    return bool(_NEGW.search(_COMPARATIVE_NEG.sub(" ", text or "")))
+
+
+_ABOVE = re.compile(r"\b(more than|above|exceed\w*|over|greater than|higher than)\b", re.IGNORECASE)
+_BELOW = re.compile(r"\b(less than|below|under|fewer than|lower than)\b", re.IGNORECASE)
+_AT_LEAST = re.compile(r"\b(at least|minimum|not less than|no less than|or more)\b", re.IGNORECASE)
+_AT_MOST = re.compile(r"\b(up to|upto|at most|maximum|not more than|no more than|not exceeding|or less)\b", re.IGNORECASE)
+
+
+def label_true_means_allowed(label: str, gt_op: str) -> bool:
+    """For a yes/no attribute standing for a numeric condition: does "Yes" describe the ALLOWED side?
+    "Earns more than Rs 10,000 per month" (Yes = above) vs an upper limit -> Yes is the violating side."""
+    t = label or ""
+    if _AT_LEAST.search(t):
+        side = "ge"
+    elif _AT_MOST.search(t):
+        side = "le"
+    elif _ABOVE.search(t):
+        side = "ge"
+    elif _BELOW.search(t):
+        side = "le"
+    else:
+        return True
+    allowed = "ge" if gt_op in ("gte", "gt") else ("le" if gt_op in ("lte", "lt") else None)
+    return allowed is None or side == allowed
+
+
 def dyn_worlds(cond: dict, req: dict, attr: Optional[A.Attr]) -> tuple:
     """PASS/FAIL facts for a custom condition, expressed on the candidate's own attribute."""
     aid = req["attribute"]
@@ -505,13 +559,13 @@ def dyn_worlds(cond: dict, req: dict, attr: Optional[A.Attr]) -> tuple:
         op, val = st
     if t == A.BOOL or op in ("is_true", "is_false"):
         flip = False
-        if attr is not None:
-            lab = norm(attr.label + " " + (attr.question or ""))
-            src = norm(cond["source_text"] + " " + (cond.get("dynamic_meaning") or ""))
-            neg_lab = bool(re.search(r"\b(not|no|never|without|non)\b", lab))
-            neg_src_fact = bool(re.search(r"\b(not|no|never|without|non)\b", norm(cond.get("dynamic_meaning") or "")))
-            flip = neg_lab and not neg_src_fact
         want = op != "is_false"
+        if attr is not None:
+            lab = attr.label + " " + (attr.question or "")
+            # negation is judged on the label (questions often add clarifications such as "(not a savings account)")
+            flip = negated_label(attr.label or lab) and not negated_label(cond.get("dynamic_meaning") or "")
+            if op in ("gt", "gte", "lt", "lte") and not label_true_means_allowed(lab, op):
+                want = False          # the yes/no fact names the violating side ("earns more than ...")
         if flip:
             want = not want
         return [{aid: want}], [{aid: not want}]

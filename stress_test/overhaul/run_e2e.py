@@ -397,11 +397,13 @@ def answer_for(question, reqs, conds, sc, logic):
             num = num * SC.HECTARE_TO_ACRE
         return num
     if a is not None and a.type == A.BOOL:
-        fact = t if c.get("expected_operator") != "is_false" else (not t)   # the truth of the named fact
+        op = c.get("expected_operator")
+        fact = t if op != "is_false" else (not t)                         # the truth of the named fact
         label = (a.label + " " + (a.question or ""))
-        fact_text = (c.get("dynamic_meaning") or c["source_text"])
-        label_neg = bool(NEG.search(label))
-        fact_neg = bool(NEG.search(fact_text)) and c.get("expected_operator") != "is_false"
+        if op in ("gt", "gte", "lt", "lte") and not SC.label_true_means_allowed(label, op):
+            fact = not t                                                  # "earns more than ..." names the violating side
+        label_neg = SC.negated_label(a.label or label)
+        fact_neg = SC.negated_label(c.get("dynamic_meaning") or "") and op != "is_false"
         return (not fact) if (label_neg and not fact_neg) else fact
     return None
 
