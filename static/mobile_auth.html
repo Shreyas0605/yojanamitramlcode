@@ -61,7 +61,7 @@ input,button,select{font-family:var(--font)}
 .field label{font-size:.8rem;font-weight:700;color:var(--text-2)}
 .field-wrap{position:relative}
 .field-wrap input{
-  width:100%;padding:13px 16px;border:1.5px solid var(--border);
+  width:100%;margin:5px 0;padding:13px 16px;border:1.5px solid var(--border);
   border-radius:var(--radius);font-size:.92rem;font-weight:500;
   background:#fff;color:var(--text);outline:none;
   transition:border-color .15s;
@@ -271,7 +271,7 @@ function showAlert(msg, type='error') {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 async function checkAuth() {
-  try { const r = await fetch('api/user'); if (r.ok) window.location.href = 'mobile_dashboard.html'; } catch(e){}
+  try { const r = await fetch('api/user'); if (r.ok) window.location.href = 'mobile_home.html#dash'; } catch(e){}
 }
 window.onload = () => {
   checkAuth();
@@ -283,7 +283,7 @@ document.getElementById('login-form').onsubmit = async (e) => {
   const data = Object.fromEntries(new FormData(e.target).entries());
   try {
     const r = await fetch('api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if (r.ok) { showAlert('Login successful! Welcome back.','success'); setTimeout(()=>window.location.href='mobile_dashboard.html',800); }
+    if (r.ok) { showAlert('Login successful! Welcome back.','success'); setTimeout(()=>window.location.href='mobile_home.html#dash',800); }
     else { const err = await r.json(); showAlert(err.error||'Check your credentials and try again.'); }
   } catch(e) { showAlert('System unavailable. Please try later.'); }
 };
@@ -310,7 +310,7 @@ async function initiateGoogleLogin() {
 async function handleCredentialResponse(response) {
   try {
     const r = await fetch('api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});
-    if (r.ok) { showAlert('Google login successful!','success'); setTimeout(()=>window.location.href='mobile_dashboard.html',800); }
+    if (r.ok) { showAlert('Google login successful!','success'); setTimeout(()=>window.location.href='mobile_home.html#dash',800); }
     else { const err = await r.json(); showAlert('Google verify failed: '+(err.error||'Unknown error')); }
   } catch(e) { showAlert('OAuth server unreachable.'); }
 }

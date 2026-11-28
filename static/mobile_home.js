@@ -1,0 +1,427 @@
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const icons = {
+    home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+    dash: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z',
+    list: 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',
+    vault: 'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
+    user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+    moon: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z',
+    sun: 'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2',
+    globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+    doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+    spark: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
+    check: 'M5 12l5 5 9-10',
+    chev: 'M9 5l7 7-7 7',
+    layers: 'M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+  };
+  const icon = (name, size = 22) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (icons[name] || '') + '"></path></svg>';
+  const initialTab = ({home:'home',dash:'dash',all:'all',vault:'vault',prof:'prof'})[window.location.hash.slice(1)] || 'home';
+  const state = {
+    tab: initialTab, category: '', query: '', language: 'en', visibleSchemeCount: 30,
+    catalog: [], matches: [], documents: [], user: null,
+    catalogCount: 0, matchChecked: false, selectedScheme: null, detailToken: 0, matchFilter: 'full',
+  };
+  const languages = [['en','English'],['kn','ಕನ್ನಡ'],['hi','हिन्दी'],['ta','தமிழ்'],['te','తెలుగు'],['ml','മലയാളം']];
+  const navLabels = {
+    en: ['Home','Dashboard','Schemes','Vault','Profile'],
+    kn: ['ಮುಖಪುಟ','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','ಯೋಜನೆಗಳು','ವಾಲ್ಟ್','ಪ್ರೊಫೈಲ್'],
+    hi: ['होम','डैशबोर्ड','योजनाएँ','वॉल्ट','प्रोफ़ाइल'],
+    ta: ['முகப்பு','டாஷ்போர்டு','திட்டங்கள்','வால்ட்','சுயவிவரம்'],
+    te: ['హోమ్','డాష్‌బోర్డ్','పథకాలు','వాల్ట్','ప్రొఫైల్'],
+    ml: ['ഹോം','ഡാഷ്ബോർഡ്','പദ്ധതികൾ','വോൾട്ട്','പ്രൊഫൈൽ'],
+  };
+  const decodeEntities = (value) => {
+    const node = document.createElement('textarea'); let text = String(value == null ? '' : value);
+    for (let i = 0; i < 4; i++) { node.innerHTML = text; const decoded = node.value; if (decoded === text) break; text = decoded; }
+    return text;
+  };
+  const cleanContent = (value) => decodeEntities(value)
+    .replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/(?:p|div|li|tr|h[1-6])\s*>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ').replace(/\[(.*?)\]\((https?:\/\/[^)]+)\)/gi, '$1 ($2)')
+    .replace(/&nbsp;|\u00a0/gi, ' ').replace(/&amp;/gi, '&')
+    .replace(/\*{1,3}|_{1,3}|`{1,3}|^\s{0,3}#{1,6}\s*/gm, '')
+    .replace(/^\s*>\s?/gm, '').replace(/[\t ]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const esc = (value) => decodeEntities(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const showToast = (message) => {
+    const node = document.createElement('div'); node.className = 'ts'; node.textContent = message;
+    $('#app').append(node); setTimeout(() => node.remove(), 2400);
+  };
+  const parseList = (value) => {
+    if (Array.isArray(value)) return value.flatMap((item) => parseList(item)).filter(Boolean);
+    if (value == null || value === '' || typeof value === 'boolean') return [];
+    if (typeof value === 'object') return Object.values(value).flatMap((item) => parseList(item)).filter(Boolean);
+    let text = cleanContent(value);
+    if (!text) return [];
+    if ((text.startsWith('[') && text.endsWith(']')) || (text.startsWith('{') && text.endsWith('}'))) {
+      try { return parseList(JSON.parse(text)); } catch (_) {}
+    }
+    const parts = text.split(/\r?\n|\s*[•▪●]\s*/);
+    const output = []; let pendingStep = '';
+    for (const part of parts) {
+      const clean = part.replace(/^[-*\s]+/, '').replace(/\s+/g, ' ').trim();
+      if (!clean || /^\.*$/.test(clean) || /^(?:true|false|null|undefined|n\/a)$/i.test(clean)) continue;
+      const blankStep = clean.match(/^step\s*(\d+)\s*:\s*$/i);
+      if (blankStep) { pendingStep = blankStep[1]; continue; }
+      const step = clean.match(/^step\s*(\d+)\s*:\s*(.+)$/i);
+      if (step) { output.push('Step ' + step[1] + ': ' + step[2]); pendingStep = ''; continue; }
+      if (pendingStep) { output.push('Step ' + pendingStep + ': ' + clean); pendingStep = ''; continue; }
+      if (/^(?:true|false|null|undefined|n\/a)$/i.test(clean)) continue;
+      output.push(clean);
+    }
+    return output.filter((item, index, list) => list.findIndex((candidate) => candidate.toLowerCase() === item.toLowerCase()) === index);
+  };
+  const parseSteps = (value) => {
+    const text = cleanContent(value);
+    if (!text) return [];
+    const lines = text.split(/\r?\n/).map((line) => line.replace(/^\s*[-*•▪●]+\s*/, '').trim()).filter(Boolean);
+    const result = []; let current = '', lastStep = 0;
+    const flush = () => { if (current) result.push(current.replace(/\s+/g, ' ').trim()); current = ''; };
+    for (const line of lines) {
+      if (/^(?:true|false|null|undefined|n\/a|\.)$/i.test(line)) continue;
+      const step = line.match(/^(?:\*{0,2})step\s*0*(\d+)\s*:?\s*(.*)$/i);
+      if (step) { const number = Number(step[1]); if (number <= lastStep) { flush(); break; } flush(); lastStep = number; current = 'Step ' + number + (step[2] ? ': ' + step[2] : ''); continue; }
+      if (/^(?:contact us|note)\s*:/i.test(line)) { flush(); current = line; continue; }
+      if (current) current += ' ' + line;
+      else current = line;
+    }
+    flush();
+    return result.filter((item) => !/^(?:true|false|null|undefined|n\/a)$/i.test(item));
+  };
+  const listMarkup = (items, variant) => {
+    if (!items.length) return '<p class="empty-detail">No details have been provided for this section.</p>';
+    const isSteps = variant === 'steps';
+    return '<' + (isSteps ? 'ol' : 'ul') + ' class="detail-list detail-list--' + (variant || 'plain') + '">' + items.map((item) => '<li>' + (isSteps ? '' : '<span class="detail-bullet" aria-hidden="true">' + (variant === 'benefits' ? '✓' : '•') + '</span>') + '<span>' + esc(item) + '</span></li>').join('') + '</' + (isSteps ? 'ol' : 'ul') + '>';
+  };
+  const categoryIconId = (category) => {
+    const value = String(category || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const rules = [
+      [/agri|farm|livestock|animal|dairy|fish|fisher/, 'agriculture'],
+      [/business|loan|entrepreneur|enterprise|micro.?credit/, 'business'],
+      [/child|children|nutrition|anganwadi/, 'child'],
+      [/educat|school|student|scholarship|learning/, 'education'],
+      [/employ|job|work|wage/, 'employment'], [/energy|solar|electric|power/, 'energy'],
+      [/environment|forest|climate|wildlife/, 'environment'],
+      [/financial|bank|account|inclusion|credit/, 'financial'],
+      [/food|ration|nutrition|grain/, 'food'], [/health|medical|maternal|ayush/, 'healthcare'],
+      [/housing|home|residen|shelter/, 'housing'], [/insurance|life cover|accident cover/, 'insurance'],
+      [/pension|senior|old age|retirement/, 'pension'], [/sanitation|toilet|clean|swachh/, 'sanitation'],
+      [/skill|training|vocational/, 'skill'], [/social|welfare|disabil|tribal|caste/, 'social'],
+      [/sport|athlet|game/, 'sports'], [/transport|road|vehicle|travel/, 'transport'],
+      [/urban|city|municipal/, 'urban'], [/water|irrigation|drinking/, 'water'],
+      [/women|woman|girl|female|maternity/, 'women'],
+    ];
+    return (rules.find(([pattern]) => pattern.test(value)) || [null, 'other'])[1];
+  };
+  const categoryIcon = (category) => '<svg class="category-icon" aria-hidden="true"><use href="#' + categoryIconId(category) + '"></use></svg>';
+  const schemeFrom = (row, status) => ({
+    id: row.id, name: row.name || 'Scheme', category: row.category || 'Other',
+    description: row.description || '', benefits: parseList(row.benefits),
+    eligibility: parseList(row.eligibility), applicationLink: row.applicationLink || row.application_link || '',
+    verdict: status || row.result || row.verdict || '', matchPercentage: row.matchPercentage,
+    raw: row,
+  });
+  const isDark = () => document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === 'dark'
+    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function toggleTheme() {
+    document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
+    localStorage.setItem('ym-mobile-theme', document.documentElement.dataset.theme); render();
+  }
+  const theme = localStorage.getItem('ym-mobile-theme');
+  if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+  function heading(title, subtitle) {
+    return '<div class="hd"><div><div class="page-title">' + esc(title) + '</div>' + (subtitle ? '<div class="t2">' + esc(subtitle) + '</div>' : '') + '</div><button class="icon-button" onclick="mobileLanguage()" aria-label="Language">' + icon('globe') + '</button></div>';
+  }
+  function section(title, body, index, variant, count) {
+    const countTag = count ? '<span class="section-count">' + count + '</span>' : '';
+    return '<section class="detail-section detail-section--' + variant + '"><div class="detail-section-heading"><span class="section-index">' + index + '</span><h3>' + esc(title) + '</h3>' + countTag + '</div><div class="detail-section-body">' + body + '</div></section>';
+  }
+  function home() {
+    const uploaded = state.documents;
+    const featured = state.catalog.slice(0, 4);
+    const rawProfileScore = state.user && state.user.profileScore;
+    const profileScore = rawProfileScore !== null && rawProfileScore !== undefined && rawProfileScore !== '' && Number.isFinite(Number(rawProfileScore))
+      ? Math.max(0, Math.min(100, Math.round(Number(rawProfileScore)))) + '%'
+      : '—';
+    return '<div class="hd home-heading"><div><span class="lg"><i>YM</i><span>Yojana<b>Mitra</b></span></span><div class="t2">Welfare schemes, matched to you</div></div><div class="ia"><button onclick="mobileTheme()" aria-label="Toggle theme">' + icon(isDark() ? 'sun' : 'moon') + '</button><button onclick="mobileLanguage()" aria-label="Language">' + icon('globe') + '</button></div></div>' +
+      '<div class="hero"><div class="g"><div class="hero-count">' + state.catalogCount + '</div><div class="t2">active schemes</div><div class="t2 sm hero-caption">Find the ones made for you.</div></div><div class="hero-mark" aria-label="Profile completion ' + esc(profileScore) + '"><strong>' + esc(profileScore) + '</strong><small>profile</small></div></div>' +
+      '<div class="btns"><button class="btn" onclick="mobileGo(\'dash\')">Find my matches</button><button class="btn b2" onclick="mobileGo(\'all\')">Browse all schemes</button><button class="btn b2" onclick="mobileGo(\'vault\')">Open my vault</button></div>' +
+      '<h2>Featured schemes</h2>' + (featured.length ? featured.map((scheme) => schemeCard(scheme, 'catalog')).join('') : '<div class="c p t2">Schemes are not available right now.</div>') +
+      '<h2>How it works</h2><div class="c">' + [['Add your details','Complete your profile for a better eligibility check.'],['Find your matches','Check active schemes against your profile.'],['Apply with confidence','Review requirements and documents before applying.']].map((item, i) => '<div class="row"><i class="ci">' + (i + 1) + '</i><span class="g"><b>' + item[0] + '</b><div class="t2 sm">' + item[1] + '</div></span></div>').join('') + '</div>' +
+      '<h2>Browse by category</h2><div class="cg">' + categoryCounts().map((item) => '<button class="ctile" onclick="mobileCategory(\'' + esc(item.name).replace(/&#39;/g, '\\&#39;') + '\')"><span class="scheme-icon-box category-browse-icon">' + categoryIcon(item.name) + '</span><span class="category-copy"><b>' + esc(item.name) + '</b><span class="t2 sm">' + item.count + ' schemes</span></span></button>').join('') + '</div>' +
+      '<h2>Your documents</h2><div class="c">' + (uploaded.length ? uploaded.slice(0, 5).map((doc) => '<div class="row"><span class="g">' + esc(doc.originalName || doc.docType || 'Document') + '</span><span class="t2 sm">Uploaded</span></div>').join('') : '<div class="row"><span class="g t2">No documents uploaded yet.</span><button class="bub" onclick="mobileGo(\'vault\')">Open vault</button></div>') + '</div>' +
+      '<div class="cta"><b>Ready to see what you qualify for?</b><p>Run an eligibility check using your profile.</p><button class="btn" onclick="mobileGo(\'dash\')">Find my matches</button></div>';
+  }
+  function categoryCounts() {
+    const counts = new Map(); state.catalog.forEach((scheme) => counts.set(scheme.category, (counts.get(scheme.category) || 0) + 1));
+    return Array.from(counts, ([name, count]) => ({name, count})).sort((a,b) => a.name.localeCompare(b.name));
+  }
+  function schemeCard(scheme, source) {
+    return '<button class="c sc" onclick="mobileDetail(' + Number(scheme.id || 0) + ',\'' + source + '\')"><span class="scheme-ribbon">' + icon('layers',20) + '<span>' + esc(scheme.category) + '</span></span><span class="scheme-card-main"><span class="scheme-icon-box">' + categoryIcon(scheme.category) + '</span><span class="scheme-card-copy"><b class="scheme-card-title">' + esc(scheme.name) + '</b><span class="scheme-description">' + esc(cleanContent(scheme.description)) + '</span>' + (source === 'matches' ? statusBadge(scheme) : '') + '</span><span class="scheme-chevron">' + icon('chev',20) + '</span></span></button>';
+  }
+  function schemeListMarkup(list, source) {
+    if (!list.length) return '<div class="c p t2">' + (source === 'catalog' ? 'No schemes match these filters.' : 'No schemes in this list.') + '</div>';
+    const visible = list.slice(0, state.visibleSchemeCount);
+    return visible.map((scheme) => schemeCard(scheme, source)).join('') + (list.length > visible.length ? '<button class="btn b2 load-more" onclick="mobileLoadMore(\'' + source + '\')">Show more schemes <span>' + (list.length - visible.length) + ' remaining</span></button>' : '');
+  }
+  function statusBadge(scheme) {
+    const status = String(scheme.verdict || '').toUpperCase();
+    if (status.includes('ELIGIBLE') && !status.includes('POSS')) return '<span class="bd f">Eligible</span>';
+    return '<span class="bd pb">Possibly eligible</span>';
+  }
+  function dashboard() {
+    const user = state.user || {}, matches = state.matches;
+    const name = user.name ? 'Welcome, ' + user.name : 'Your dashboard';
+    const full = matches.filter((item) => String(item.verdict).toUpperCase().includes('ELIGIBLE') && !String(item.verdict).toUpperCase().includes('POSS')).length;
+    const possible = matches.length - full;
+    const score = Number(user.profileScore);
+    const cards = state.matchChecked
+      ? [['Eligible',full],['Possibly eligible',possible],['Schemes checked',matches.length],['Profile complete',Number.isFinite(score) ? score + '%' : '—']]
+      : [['Schemes available',state.catalogCount],['Documents uploaded',state.documents.length],['Profile complete',Number.isFinite(score) ? score + '%' : '—']];
+    return heading(name, user.email || 'Sign in to see profile-based results') +
+      '<div class="btns" style="margin:12px 0 0"><button class="btn" onclick="mobileFindMatches()">Find my matches</button></div>' +
+      '<div class="gd" style="margin-top:12px">' + cards.map((item) => '<div class="c p"><div class="bn">' + esc(item[1]) + '</div><div class="t2 sm">' + esc(item[0]) + '</div></div>').join('') + '</div>' +
+      (user.profile ? '<section class="profile-summary c p"><b>Your profile</b>' + profileFacts(user.profile) + '</section>' : '') +
+      '<h2>' + (state.matchChecked ? 'Your matches' : 'Eligibility results') + '</h2>' +
+      (state.matchChecked ? '<div class="seg">' + [['full','Eligible'],['poss','Possibly eligible']].map(([key,label]) => '<button class="' + (state.matchFilter === key ? 'on' : '') + '" onclick="mobileMatchFilter(\'' + key + '\')">' + label + '</button>').join('') + '</div><input placeholder="Search matches" value="' + esc(state.query) + '" oninput="mobileSearchMatches(this.value)"><div id="match-list">' + matchList() + '</div>' : '<div class="c p"><b>No eligibility check has been run.</b><p class="t2">Sign in and run a check to see schemes evaluated against your profile.</p><button class="btn" onclick="mobileFindMatches()">Find my matches</button></div>');
+  }
+  function profileFacts(profile) {
+    const hidden = new Set(['aadhaar','aadhaar_number','pan','pan_number','bank_account_number','password','password_hash','dob']);
+    return Object.entries(profile).filter(([key,value]) => !hidden.has(key.toLowerCase()) && value !== undefined && value !== null && ((Array.isArray(value) && value.length) || (!Array.isArray(value) && value !== ''))).map(([key,value]) => {
+      const label = key.replace(/([A-Z])/g,' $1').replace(/_/g,' ').replace(/^./, (ch) => ch.toUpperCase());
+      const shown = Array.isArray(value) ? value.join(', ') : (typeof value === 'object' ? JSON.stringify(value) : value);
+      return '<div class="row"><span class="g t2">' + esc(label) + '</span><b>' + esc(shown) + '</b></div>';
+    }).join('');
+  }
+  function matchList() {
+    const list = state.matches.filter((scheme) => {
+      const verdict = String(scheme.verdict || '').toUpperCase();
+      const isFull = verdict.includes('ELIGIBLE') && !verdict.includes('POSS');
+      return (state.matchFilter === 'full' ? isFull : !isFull) && (scheme.name + scheme.category + scheme.description).toLowerCase().includes(state.query.toLowerCase());
+    });
+    return schemeListMarkup(list, 'matches');
+  }
+  function schemes() {
+    const list = state.catalog.filter((scheme) => (!state.category || scheme.category === state.category) && (scheme.name + scheme.description + scheme.benefits.join(' ')).toLowerCase().includes(state.query.toLowerCase()));
+    return heading('Schemes', 'Browse active government schemes') + '<input placeholder="Search by name or benefit" value="' + esc(state.query) + '" oninput="mobileSearchCatalog(this.value)"><div class="category-scroll">' + [''].concat(categoryCounts().map((item) => item.name)).map((category) => '<button class="bub ' + (state.category === category ? 'on' : '') + '" onclick="mobileCategory(\'' + esc(category).replace(/&#39;/g, '\\&#39;') + '\')">' + esc(category || 'All categories') + '</button>').join('') + '</div><div id="scheme-list">' + schemeListMarkup(list, 'catalog') + '</div>';
+  }
+  function vault() {
+    return heading('Vault', 'Your uploaded documents') + '<div class="c p"><b>Upload a document</b><div class="t2 sm">PDF, JPG or PNG up to 10 MB</div></div><div class="btns two"><button class="btn b2" onclick="mobilePickFile()">Choose file</button><button class="btn b2" onclick="mobileTakePhoto()">Take photo</button></div>' + (state.documents.length ? state.documents.map((doc) => '<div class="c p document-row"><span class="g"><b>' + esc(doc.originalName || doc.docType || 'Document') + '</b><span class="t2 sm">' + esc(doc.docType || '') + '</span></span><button class="bub" onclick="mobileDeleteDocument(' + Number(doc.id) + ')">Delete</button></div>').join('') : '<div class="c p t2">No documents uploaded yet. Sign in to upload and manage your documents.</div>');
+  }
+  function profile() {
+    const user = state.user || {};
+    return heading('Profile', user.email || 'Not signed in') + '<div class="c p profile-card"><b>' + esc(user.name || 'Guest') + '</b><div class="t2">' + esc(user.email || 'Sign in to manage your profile') + '</div>' + (user.mobile ? '<div class="t2">' + esc(user.mobile) + '</div>' : '') + '</div><div class="dgh">Account</div><div class="c">' + rowButton('Edit profile','mobileEditProfile()') + rowButton('Questionnaire','mobileOpenDashboard()') + rowButton('Print OMR sheet','mobileOpenOMR()') + '</div><div class="dgh">Preferences</div><div class="c"><div class="row"><span class="g">Dark mode</span><button class="sw ' + (isDark() ? 'on' : '') + '" onclick="mobileTheme()" aria-label="Dark mode"><i></i></button></div>' + rowButton('Language · ' + (languages.find((item) => item[0] === state.language)?.[1] || 'English'),'mobileLanguage()') + '</div><div class="dgh">Administration</div><div class="c">' + rowButton('Admin console','mobileOpenAdmin()') + rowButton(user.email ? 'Log out' : 'Log in',user.email ? 'mobileLogout()' : 'mobileLogin()') + '</div>';
+  }
+  function rowButton(label, action) { return '<button class="row row-button" onclick="' + action + '"><span class="g">' + esc(label) + '</span>' + icon('chev',16) + '</button>'; }
+  function render() {
+    const page = {home,dash:dashboard,all:schemes,vault,prof:profile}[state.tab] || home;
+    $('#scr').innerHTML = page(); $('#scr').scrollTop = 0; renderNav();
+  }
+  function renderNav() {
+    const keys = ['home','dash','all','vault','prof'], iconsByKey = ['home','dash','list','vault','user'];
+    $('#tb').innerHTML = keys.map((key,i) => '<button class="' + (state.tab === key ? 'on' : '') + '" onclick="mobileGo(\'' + key + '\')">' + icon(iconsByKey[i],26) + '<span>' + esc((navLabels[state.language] || navLabels.en)[i]) + '</span></button>').join('');
+  }
+  function openSheet(body, footer) {
+    const overlay = document.createElement('div'); overlay.className = 'ov on';
+    overlay.innerHTML = '<div class="sh"><div class="gr"></div><div class="sb">' + body + '</div>' + (footer ? '<div class="ft">' + footer + '</div>' : '') + '</div>';
+    overlay.addEventListener('click', (event) => { if (event.target === overlay) overlay.remove(); }); $('#app').append(overlay);
+  }
+  function closeSheet() { state.detailToken = (state.detailToken || 0) + 1; document.querySelectorAll('.ov').forEach((node) => node.remove()); }
+  function criteriaFacts(criteria) {
+    const facts = [];
+    const usable = (value) => value != null && typeof value !== 'boolean' && !/^(?:true|false|null|undefined|n\/a)$/i.test(String(value).trim());
+    if (usable(criteria.minAge) || usable(criteria.maxAge)) facts.push('Age: ' + (usable(criteria.minAge) ? criteria.minAge : 'any age') + ' to ' + (usable(criteria.maxAge) ? criteria.maxAge : 'no upper limit'));
+    if (criteria.allowedGenders && criteria.allowedGenders.length) facts.push('Gender: ' + criteria.allowedGenders.join(', '));
+    if (usable(criteria.minIncome) || usable(criteria.maxIncome)) facts.push('Income range: ' + (usable(criteria.minIncome) ? criteria.minIncome : 'no minimum') + ' to ' + (usable(criteria.maxIncome) ? criteria.maxIncome : 'no maximum'));
+    for (const [key,label] of [['allowedCastes','Social category'],['allowedStates','State'],['allowedEducation','Education'],['allowedOccupations','Occupation'],['allowedRationCardTypes','Ration card type']]) if (Array.isArray(criteria[key]) && criteria[key].length) facts.push(label + ': ' + criteria[key].join(', '));
+    if (criteria.minEducationLevel) facts.push('Minimum education: ' + criteria.minEducationLevel);
+    if (criteria.disabilityRequirement) facts.push('Disability: ' + criteria.disabilityRequirement);
+    if (criteria.residenceRequirement) facts.push('Residence: ' + criteria.residenceRequirement);
+    return facts;
+  }
+  function detailFor(scheme, checking) {
+    state.selectedScheme = scheme;
+    const raw = scheme.raw || {}, criteria = raw.criteria || {};
+    const sourceEligibility = parseList(raw.eligibility);
+    const eligibility = scheme.eligibility.length ? scheme.eligibility : (sourceEligibility.length ? sourceEligibility : criteriaFacts(criteria));
+    const benefits = (scheme.benefits.length ? scheme.benefits : parseList(raw.benefits)).filter((item) => !/name of component\s*standard of assistance|minimum time limit.*reclaiming benefits/i.test(item));
+    const documents = parseList(criteria.documentsRequired || raw.documentsRequired || raw.documents_required);
+    const summary = cleanContent(scheme.description || '');
+    const verdict = scheme.verdict ? '<div class="detail-verdict">' + statusBadge(scheme) + (scheme.matchPercentage != null ? '<span>' + esc(scheme.matchPercentage) + '% match</span>' : '') + '</div>' : '';
+    const readinessBody = checking
+      ? '<p class="t2">Checking your profile and documents…</p>'
+      : '<p class="t2">Check your profile and uploaded documents against this scheme.</p><button class="btn readiness-button" onclick="mobileReadiness(' + Number(scheme.id || 0) + ')">Analyze my readiness</button>';
+    const body = '<header class="detail-hero"><div class="detail-mark">' + categoryIcon(scheme.category) + '</div><div class="detail-heading"><div class="detail-eyebrow">Government scheme</div><h2>' + esc(scheme.name) + '</h2><span class="ct">' + esc(scheme.category) + '</span></div></header>' + verdict +
+      section('Summary', summary ? '<p class="summary-copy">' + esc(summary) + '</p>' : '<p class="empty-detail">No summary has been provided for this scheme.</p>', '01', 'summary') +
+      section('Eligibility conditions', listMarkup(eligibility, 'criteria'), '02', 'eligibility', eligibility.length || '') +
+      section('Benefits', listMarkup(benefits, 'benefits'), '03', 'benefits', benefits.length || '') +
+      section('Documents required', listMarkup(documents, 'documents'), '04', 'documents', documents.length || '') +
+      '<section class="readiness-panel"><div class="readiness-panel-heading"><span class="readiness-icon">✦</span><div><div class="detail-eyebrow">Personalized check</div><h3>Readiness analysis</h3></div></div><div id="readiness-result" class="detail-section-body">' + readinessBody + '</div></section>' +
+      (criteria.applicationProcess ? section('How to apply', listMarkup(parseSteps(criteria.applicationProcess), 'steps'), '05', 'steps') : '');
+    const apply = scheme.applicationLink ? '<button class="btn" onclick="mobileApply(' + Number(scheme.id || 0) + ')">Open official application</button>' : '';
+    openSheet(body, apply + '<button class="btn b2" onclick="mobileCloseDetail()">Close</button>');
+    if (checking) mobileReadiness(Number(scheme.id || 0));
+  }
+  async function openDetail(id, source) {
+    const token = ++state.detailToken;
+    const list = source === 'matches' ? state.matches : state.catalog;
+    const scheme = list.find((item) => Number(item.id) === Number(id));
+    if (!scheme) return;
+    detailFor(scheme, false);
+    if (!scheme.id) return;
+    try {
+      const response = await fetch('/api/schemes/' + encodeURIComponent(scheme.id), {credentials:'include'});
+      const data = await response.json();
+      if (token === state.detailToken && document.querySelector('.ov') && response.ok && data.scheme) {
+        const fresh = schemeFrom(data.scheme, scheme.verdict);
+        fresh.matchPercentage = scheme.matchPercentage;
+        const index = list.indexOf(scheme); list[index] = fresh;
+        closeSheet(); detailFor(fresh, false);
+      }
+    } catch (_) { /* Keep the catalog details if the detail endpoint is unavailable. */ }
+  }
+  function languageSheet() {
+    openSheet('<h2>Language</h2><div class="c">' + languages.map((language) => '<button class="row row-button" onclick="mobileSetLanguage(\'' + language[0] + '\')"><span class="g">' + language[1] + '</span>' + (language[0] === state.language ? icon('check',18) : '') + '</button>').join('') + '</div>');
+  }
+  async function apiUser() {
+    const response = await fetch('/api/user', {credentials:'include'});
+    if (!response.ok) return null;
+    const data = await response.json(); state.user = data.user || null; return data.user || null;
+  }
+  async function loadCatalog() {
+    try {
+      const response = await fetch('/api/schemes?limit=5000', {credentials:'include'});
+      const data = await response.json(); if (!response.ok || !Array.isArray(data.schemes)) throw Error(data.error || 'Could not load schemes');
+      state.catalog = data.schemes.map((item) => schemeFrom(item));
+      state.catalogCount = Number(data.total || data.total_items) || state.catalog.length;
+      if (state.tab === 'home' || state.tab === 'all') render();
+    } catch (error) { state.catalog = []; state.catalogCount = 0; if (state.tab === 'home' || state.tab === 'all') render(); }
+  }
+  async function loadDocuments() {
+    try {
+      const response = await fetch('/api/documents', {credentials:'include'});
+      if (!response.ok) { state.documents = []; if (state.tab === 'home' || state.tab === 'vault') render(); return; }
+      const data = await response.json(); state.documents = data.documents || [];
+    } catch (_) { state.documents = []; }
+    if (state.tab === 'home' || state.tab === 'vault' || state.tab === 'dash') render();
+  }
+  async function loadUser() {
+    try { await apiUser(); } catch (_) { state.user = null; }
+    if (state.tab === 'home' || state.tab === 'dash' || state.tab === 'prof') render();
+  }
+  async function findMatches() {
+    const user = await apiUser();
+    if (!user) { window.location.href = 'mobile_auth.html#login'; return; }
+    const profile = user.profile || {};
+    const payload = Object.assign({}, profile, {
+      income: profile.income || profile.annual_income || profile.annual_family_income,
+      annualFamilyIncome: profile.annual_family_income || profile.annual_family_income,
+      highestEducationLevel: profile.highest_education_level || profile.education,
+      education: profile.education || profile.highest_education_level,
+      employmentStatus: profile.employment_status,
+      isFarmer: profile.is_farmer,
+    });
+    try {
+      const response = await fetch('/api/check-eligibility', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data = await response.json(); if (!response.ok) throw Error(data.error || 'Eligibility check failed');
+      state.matches = (data.schemes || []).map((item) => schemeFrom(item, item.result || 'POSSIBLE'));
+      state.matchChecked = true; state.matchFilter = state.matches.some((item) => String(item.verdict).toUpperCase().includes('ELIGIBLE') && !String(item.verdict).toUpperCase().includes('POSS')) ? 'full' : 'poss'; state.tab = 'dash'; render();
+      showToast(state.matches.length + ' matching schemes found.');
+    } catch (error) { showToast(error.message || 'Could not check eligibility.'); }
+  }
+  async function readiness(id) {
+    const result = $('#readiness-result'); if (!result) return;
+    if (!state.user) {
+      try { if (!await apiUser()) { result.innerHTML = '<p class="t2">Sign in to analyze readiness using your profile and documents.</p><a class="btn" href="mobile_auth.html#login">Log in</a>'; return; } }
+      catch (_) { result.innerHTML = '<p class="t2">Sign in to analyze readiness using your profile and documents.</p><a class="btn" href="mobile_auth.html#login">Log in</a>'; return; }
+    }
+    result.innerHTML = '<p class="t2">Checking eligibility and documents…</p>';
+    try {
+      const response = await fetch('/api/schemes/' + encodeURIComponent(id) + '/readiness-ai', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'});
+      const data = await response.json(); if (!response.ok) throw Error(data.error || 'Readiness analysis failed');
+      const badge = (Number(data.score) || 0) + '% readiness';
+      const useful = (value) => value != null && typeof value !== 'boolean' && !/^(?:true|false|null|undefined|n\/a)$/i.test(String(value).trim());
+      const items = (data.items || []).filter((item) => item && (useful(item.title) || useful(item.text) || useful(item.question))).map((item) => '<div class="readiness-item ' + esc(item.type || 'info') + '"><b>' + esc(cleanContent(item.title || 'Check')) + '</b><p>' + esc(cleanContent(item.text || '')) + '</p>' + (useful(item.question) ? '<p class="readiness-question">' + esc(cleanContent(item.question)) + '</p>' : '') + '</div>').join('');
+      result.innerHTML = '<div class="readiness-score">' + badge + '</div>' + (useful(data.readiness_summary) ? '<p>' + esc(cleanContent(data.readiness_summary)) + '</p>' : '') + (items || '<p class="t2">No additional checks were returned.</p>');
+    } catch (error) { result.innerHTML = '<p class="readiness-error">' + esc(error.message || 'Readiness analysis failed') + '</p><button class="btn b2" onclick="mobileReadiness(' + Number(id) + ')">Try again</button>'; }
+  }
+  async function uploadDocument(input) {
+    const file = input.files && input.files[0]; if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { showToast('Choose a file smaller than 10 MB.'); input.value = ''; return; }
+    const data = new FormData(); data.append('file', file);
+    try {
+      const response = await fetch('/api/documents/upload', {method:'POST',credentials:'include',body:data});
+      const result = await response.json(); if (!response.ok) throw Error(result.error || 'Upload failed');
+      showToast('Document uploaded.'); await loadDocuments();
+    } catch (error) { showToast(error.message || 'Document upload failed.'); }
+    finally { input.value = ''; }
+  }
+  async function deleteDocument(id) {
+    if (!window.confirm('Delete this document?')) return;
+    try { const response = await fetch('/api/documents/' + encodeURIComponent(id), {method:'POST',credentials:'include'}); const data = await response.json(); if (!response.ok) throw Error(data.error || 'Could not delete document'); showToast('Document deleted.'); await loadDocuments(); }
+    catch (error) { showToast(error.message || 'Could not delete document.'); }
+  }
+  async function editProfile() {
+    const user = await apiUser(); if (!user) { window.location.href = 'mobile_auth.html#login'; return; }
+    const name = window.prompt('Your name', user.name || ''); if (name === null) return;
+    const email = window.prompt('Email address', user.email || ''); if (email === null) return;
+    const mobile = window.prompt('Mobile number', user.mobile || ''); if (mobile === null) return;
+    try { const response = await fetch('/api/profile', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,mobile})}); const data = await response.json(); if (!response.ok) throw Error(data.error || 'Could not save your profile'); state.user = data.user || user; render(); showToast('Profile saved.'); }
+    catch (error) { showToast(error.message || 'Could not save your profile.'); }
+  }
+  function applyScheme(id) {
+    const scheme = state.selectedScheme; const url = scheme && Number(scheme.id) === Number(id) ? scheme.applicationLink : '';
+    if (!url) { showToast('The official application link is not available for this scheme.'); return; }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  async function logout() { try { await fetch('/api/logout',{method:'POST',credentials:'include'}); } finally { window.location.href='mobile_auth.html#login'; } }
+  function go(tab) {
+    state.tab = tab; state.query = ''; if (tab !== 'all') state.category = '';
+    state.visibleSchemeCount = 30;
+    render();
+    if (tab === 'prof') loadUser(); else if (tab === 'vault') loadDocuments();
+  }
+  function updateSearch(value, target) {
+    state.query = value; const node = $(target); if (!node) return;
+    state.visibleSchemeCount = 30;
+    node.innerHTML = target === '#scheme-list'
+      ? schemeListMarkup(state.catalog.filter((scheme) => (!state.category || scheme.category === state.category) && (scheme.name + scheme.description + scheme.benefits.join(' ')).toLowerCase().includes(value.toLowerCase())), 'catalog')
+      : matchList();
+  }
+  function loadMore(source) {
+    state.visibleSchemeCount += 30;
+    const node = $(source === 'matches' ? '#match-list' : '#scheme-list'); if (!node) return;
+    if (source === 'matches') node.innerHTML = matchList();
+    else node.innerHTML = schemeListMarkup(state.catalog.filter((scheme) => (!state.category || scheme.category === state.category) && (scheme.name + scheme.description + scheme.benefits.join(' ')).toLowerCase().includes(state.query.toLowerCase())), 'catalog');
+  }
+  function handleCategory(category) { state.category = category; state.query = ''; go('all'); }
+  function setMatchFilter(filter) { state.matchFilter = filter; render(); }
+  function setLanguage(code) { state.language = code; closeSheet(); render(); }
+  window.mobileGo = go;
+  window.mobileDetail = openDetail;
+  window.mobileTheme = toggleTheme;
+  window.mobileLanguage = languageSheet;
+  window.mobileSetLanguage = setLanguage;
+  window.mobileCategory = handleCategory;
+  window.mobileSearchCatalog = (value) => updateSearch(value,'#scheme-list');
+  window.mobileSearchMatches = (value) => updateSearch(value,'#match-list');
+  window.mobileLoadMore = loadMore;
+  window.mobileMatchFilter = setMatchFilter;
+  window.mobileFindMatches = findMatches;
+  window.mobileCloseDetail = closeSheet;
+  window.mobileReadiness = readiness;
+  window.mobileApply = applyScheme;
+  window.mobilePickFile = async () => { if (!state.user && !await apiUser()) { window.location.href = 'mobile_auth.html#login'; return; } $('#doc-file-picker').click(); };
+  window.mobileTakePhoto = async () => { if (!state.user && !await apiUser()) { window.location.href = 'mobile_auth.html#login'; return; } $('#camera-file-picker').click(); };
+  window.mobileUploadDocument = uploadDocument;
+  window.mobileDeleteDocument = deleteDocument;
+  window.mobileEditProfile = editProfile;
+  window.mobileOpenDashboard = () => { window.location.href = '/dashboard'; };
+  window.mobileOpenOMR = () => { window.location.href = '/dashboard?open=omr'; };
+  window.mobileOpenAdmin = () => { window.location.href = '/admin.html'; };
+  window.mobileLogin = () => { window.location.href = 'mobile_auth.html#login'; };
+  window.mobileLogout = logout;
+  render();
+  Promise.all([loadCatalog(),loadUser(),loadDocuments()]);
+})();
