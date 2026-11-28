@@ -1320,7 +1320,9 @@
       var label = { eligible: 'You are fully eligible', possible: 'You may be eligible', ineligible: 'You are not eligible' }[d.status];
       var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
         '<span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 13px">' + label + '</span>' +
-        (d.reviewed ? '<span class="ym-cat-pill">Full guidelines analysed</span>' : '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>') +
+        (d.reviewed ? '<span class="ym-cat-pill">Full guidelines analysed</span>' :
+          (d.analysis === 'incomplete' ? '<span class="ym-cat-pill">Guidelines partly analysed · needs review</span>' :
+           '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>')) +
         '</div>';
       if (d.summary || d.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(d.summary || d.description) + '</p>';
       var benefitItems = Details.splitItems(d.benefits);
@@ -1591,6 +1593,12 @@
       else if (d.status === 'possible') {
         if (d.analysis === 'failed' && !known) {
           lines = 'I couldn\'t extract the eligibility questions for this scheme right now, so nothing was checked against your profile. Click <b>View details</b> to read the eligibility rules.';
+        } else if (d.reason_code === 'review_required') {
+          lines = 'Part of this scheme’s guidelines could not be verified completely, so I can’t confirm eligibility yet. ' +
+            'Click <b>View details</b> to read the official eligibility rules.';
+        } else if (d.reason_code === 'analysis_failed') {
+          lines = 'The full guidelines of this scheme could not be analysed, so eligibility can’t be confirmed. ' +
+            'Click <b>View details</b> to read the official eligibility rules.';
         } else if (d.reason_code === 'full_review_pending' || d.reason_code === 'review_incomplete') {
           lines = known ?
             'You meet the ' + plural(known, 'condition') + ' I could check; the full guidelines still need to be verified.' :

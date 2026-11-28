@@ -5,12 +5,14 @@ Usage (from the project root, with the venv active):
     python scripts/build_requirement_sets.py              # everything not analysed yet (resumable)
     python scripts/build_requirement_sets.py --limit 200  # only the first 200 pending schemes
     python scripts/build_requirement_sets.py --force      # re-analyse everything
+    python scripts/build_requirement_sets.py --dry-run    # only report what would be analysed
 
 Runs in rounds until nothing is left: new schemes first, then one retry for each scheme whose
-analysis failed once. A scheme whose analysis failed twice is decided from its summary data
-plus questions (and labelled as such in the app). Requirement sets are cached per scheme text;
-a scheme is re-analysed automatically when its text or structured conditions change.
-Needs GEMINI_API_KEY (preferred) and/or NVIDIA_API_KEY in .env.
+analysis failed or was incomplete. A scheme without a COMPLETE analysis is never decided
+eligible: the app shows it as "review required" / "analysis pending" (its summary data can
+show a clear rejection, never a confirmation). Requirement sets are cached per scheme text and
+extraction version; a scheme is re-analysed automatically when its text or conditions change.
+Needs NVIDIA_API_KEY (and optionally GEMINI_API_KEY / ANTHROPIC_API_KEY) in .env.
 """
 import argparse
 import os
@@ -39,7 +41,7 @@ def pending(M, extraction, force_all=False):
             continue
         elif not current:
             new.append(s.id)
-        elif sum(1 for r in current if r.status == "failed") < 2:
+        elif sum(1 for r in current if r.status in ("failed", "incomplete")) < 2:
             retry.append(s.id)
     return new, retry
 
@@ -68,6 +70,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     import app as pkg
@@ -86,6 +89,10 @@ def main():
             M.db.session.remove()
         if args.limit:
             new, retry = new[:args.limit], retry[:max(0, args.limit - len(new))]
+        if args.dry_run:
+            print(f"dry run: {len(first) + len(new)} schemes need a first analysis, {len(retry)} need a retry "
+                  f"(extraction version {extraction.EXTRACTION_VERSION}); nothing was changed")
+            return 0
         if not first and not new and not retry:
             break
         print(f"round {rnd}: {len(first)} waiting users' schemes first, then {len(new)} new, {len(retry)} retries",
@@ -104,9 +111,11 @@ def main():
         print(flush=True)
     with pkg.app.app_context():
         RS = M.SchemeRequirementSet
-        ok = M.db.session.query(M.db.func.count(M.db.func.distinct(RS.scheme_id))).filter(RS.status == "ok").scalar()
+        cnt = lambda st: M.db.session.query(M.db.func.count(M.db.func.distinct(RS.scheme_id))).filter(  # noqa: E731
+            RS.status == st).scalar()
         total = M.Scheme.query.filter(M.Scheme.is_active.is_(True)).count()
-        print(f"finished: {ok} of {total} active schemes analysed; {extraction.QUEUE.status()}")
+        print(f"finished: {cnt('ok')} of {total} active schemes completely analysed, {cnt('incomplete')} incomplete "
+              f"(review required), {cnt('failed')} with failed attempts; {extraction.QUEUE.status()}")
     return 0
 
 

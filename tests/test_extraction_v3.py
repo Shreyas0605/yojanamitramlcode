@@ -609,3 +609,106 @@ def test_hectare_limit_is_converted_exactly(ctx, fake_llm):
     u = make_user()
     store.set_attributes(u, {"is_farmer": True, "land_size_acres": 2 * 2.47105}, source="profile")
     assert detail(u, s)["status"] == "eligible"                    # exactly 2 hectares is allowed
+
+
+# --------------------------------------------------------------------------- iteration-2 findings (extended benchmark)
+_XT24 = ("The annual family income must not exceed Rs. 3,00,000. "
+         "This ceiling shall not apply where the father died in service as a battle casualty.")
+
+
+def _battle_payload(variant):
+    inc = _req("R1", "The annual family income must not exceed Rs. 3,00,000.", "annual_family_income", "lte", 300000)
+    if variant == "bad":
+        # the stress-test failure: the exception written as a negated alternative (false ELIGIBLE for everyone)
+        r2 = _req("R2", "This ceiling shall not apply where the father died in service as a battle casualty.",
+                  "x_father_died_in_service_as_battle_casualty_v26", rule="must_not",
+                  new_attribute={"label": "Father died in service as a battle casualty", "data_type": "bool",
+                                 "question": "Did your father die in service as a battle casualty?"})
+    else:
+        r2 = _req("R2", "This ceiling shall not apply where the father died in service as a battle casualty.",
+                  "x_father_died_in_service_as_battle_casualty_v26",
+                  new_attribute={"label": "Father died in service as a battle casualty", "data_type": "bool",
+                                 "question": "Did your father die in service as a battle casualty?"})
+    return _payload([inc, r2], {"op": "any", "items": ["R1", "R2"]})
+
+
+def test_negated_exception_never_produces_eligibility(ctx, fake_llm):
+    s = make_scheme("Battle Casualty V26", eligibility=_XT24)
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _battle_payload("bad"))
+    fake_llm.handlers["requirement_correction"] = with_units(lambda p: _battle_payload("bad"))   # the model insists
+    row = _run(s)
+    corr = [p for pur, p in fake_llm.calls if pur == "requirement_correction"]
+    assert corr and "is an EXCEPTION" in corr[0]
+    assert row.status == "incomplete"                               # unresolved, never decisive
+    u = make_user()
+    store.set_attributes(u, {"annual_family_income": 900000}, source="profile")
+    store.set_attributes(u, {"x_father_died_in_service_as_battle_casualty_v26": False}, source="questionnaire")
+    assert detail(u, s)["status"] != "eligible"                     # the stress-test false ELIGIBLE is impossible
+
+
+def test_corrected_exception_decides_correctly(ctx, fake_llm):
+    s = make_scheme("Battle Casualty V27", eligibility=_XT24)
+    calls = {"n": 0}
+
+    def ext(p):
+        calls["n"] += 1
+        return _battle_payload("bad" if calls["n"] == 1 else "good")
+    fake_llm.handlers["requirement_extraction"] = with_units(ext)
+    fake_llm.handlers["requirement_correction"] = with_units(ext)
+    row = _run(s)
+    assert row.status == "ok"
+    u = make_user()
+    store.set_attributes(u, {"annual_family_income": 900000}, source="profile")
+    store.set_attributes(u, {"x_father_died_in_service_as_battle_casualty_v26": False}, source="questionnaire")
+    assert detail(u, s)["status"] == "ineligible"
+    store.set_attributes(u, {"x_father_died_in_service_as_battle_casualty_v26": True}, source="questionnaire")
+    assert detail(u, s)["status"] == "eligible"                     # the exception removes the ceiling
+
+
+def test_fathers_domicile_is_not_the_applicants_residence(ctx, fake_llm):
+    text = "The applicant's father must have been a domicile of Punjab at the time of his enrolment in the Armed Forces."
+    s = make_scheme("Ex-servicemen Wards V28", eligibility=text)
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _payload([
+        _req("R1", text, "x_father_was_punjab_domicile_at_enrolment_v28", subject="parent",
+             new_attribute={"label": "Father was a domicile of Punjab at enrolment", "data_type": "bool",
+                            "question": "Was your father a domicile of Punjab when he enrolled in the Armed Forces?"})]))
+    row = _run(s)
+    assert not any(r["attribute"] == "state" for r in json.loads(row.requirements_json).values())
+
+
+def test_hard_rule_breach_is_salvaged_not_failed(ctx, fake_llm):
+    s = make_scheme("Salvage V29", eligibility="Applicant must be a woman. Applicant must hold a fishing permit.")
+    bad = _payload([_req("R1", "Applicant must be a woman.", "gender", "eq", "female"),
+                    _req("R2", "Applicant must hold a fishing permit.", "x_undefined_permit_attribute_v29")])
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: bad)       # unknown attribute, every time
+    fake_llm.handlers["requirement_extraction_salvage"] = with_units(lambda p: bad)
+    row = _run(s)
+    reqs = json.loads(row.requirements_json)
+    assert row.status == "ok" and reqs["R2"]["attribute"] == extraction.CONDITION_ATTR
+    assert reqs["R1"]["attribute"] == "gender"
+
+
+def test_document_unit_in_eligibility_is_asked_verbatim(ctx, fake_llm):
+    s = make_scheme("Docs V30", eligibility="Applicant must be a woman. Applicant must submit a local panchayat "
+                                             "recommendation.")
+
+    def ext(prompt):
+        out = _payload([_req("R1", "Applicant must be a woman.", "gender", "eq", "female")])
+        units = re.findall(r"\[(S\d+)\]\* (.*)", prompt)
+        out["unit_status"] = {uid: ("document" if "panchayat" in t else "requirement") for uid, t in units}
+        return out
+    fake_llm.handlers["requirement_extraction"] = ext
+    row = _run(s)
+    assert any("panchayat" in r["condition_text"] for r in json.loads(row.requirements_json).values())
+
+
+def test_preferences_are_not_in_the_logic_tree(ctx, fake_llm):
+    s = make_scheme("Preference V31", eligibility="Applicant must be a farmer. Preference will be given to women.")
+    fake_llm.handlers["requirement_extraction"] = with_units(lambda p: _payload([
+        _req("R1", "Applicant must be a farmer.", "is_farmer"),
+        _req("R2", "Preference will be given to women.", "gender", "eq", "female", mandatory=False)]))
+    row = _run(s)
+    assert "R2" not in json.dumps(json.loads(row.logic_json))
+    u = make_user()
+    store.set_attributes(u, {"is_farmer": True, "gender": "Male"}, source="profile")
+    assert detail(u, s)["status"] == "eligible"

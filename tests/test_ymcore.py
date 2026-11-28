@@ -865,6 +865,7 @@ def test_review_empty_requirement_set_cannot_confirm(ctx, fake_llm):
 
 
 def test_review_unverified_alternative_keeps_or_group_open(ctx, fake_llm):
+    # (a) an alternative with no source text at all is an invention: dropped, the text decides
     s = make_scheme("Either Way R6", eligibility="Farmers are eligible.")
     fake_llm.handlers["requirement_extraction"] = with_units({"summary": "Farmers or fishers.", "requirements": [
         {"id": "R1", "description": "Farmer", "attribute": "is_farmer", "operator": "is_true",
@@ -873,15 +874,30 @@ def test_review_unverified_alternative_keeps_or_group_open(ctx, fake_llm):
          "evidence": "fishers too (invented)"}],
         "logic": {"op": "any", "items": ["R1", "R2"]}})
     row = extraction.run_extraction(s, [])
-    assert row.status == "incomplete"
+    assert row.status == "ok" and "R2" not in json.loads(row.requirements_json)
+    # (b) a REAL alternative whose quote is garbled: never dropped silently -> the set stays unresolved
+    s2 = make_scheme("Either Way R6b", eligibility="Farmers are eligible. Alternatively, fishers may apply.")
+    import re as _re
+
+    def ext(prompt):
+        return {"summary": "Farmers or fishers.", "requirements": [
+            {"id": "R1", "description": "Farmer", "attribute": "is_farmer", "operator": "is_true",
+             "evidence": "Farmers are eligible"},
+            {"id": "R2", "description": "Fisher", "attribute": "is_fisherman", "operator": "is_true",
+             "evidence": "fisher people can also come"}],
+            "logic": {"op": "any", "items": ["R1", "R2"]},
+            "unit_status": {m: "requirement" for m in _re.findall(r"\[(S\d+)\]\*", prompt)}}
+    fake_llm.handlers["requirement_extraction"] = ext
+    row2 = extraction.run_extraction(s2, [])
+    assert row2.status == "incomplete"
     pipeline.INDEX.invalidate()
     u = make_user()
     store.set_attributes(u, {"is_farmer": False}, source="profile")
-    d = detail(u, s)
+    d = detail(u, s2)
     # the OR group lost a branch it cannot trace: no wrong rejection, no eligibility — review required
     assert d["status"] == "possible" and d["reason_code"] == "review_required"
     store.set_attributes(u, {"is_farmer": True}, source="profile")
-    assert detail(u, s)["status"] == "possible"                    # an incomplete analysis is never decisive
+    assert detail(u, s2)["status"] == "possible"                   # an incomplete analysis is never decisive
 
 
 def test_review_conflict_propagates_to_derived_facts(ctx):

@@ -255,6 +255,27 @@ def states_in(text: str) -> set:
     return found
 
 
+_OTHER_PERSON = re.compile(r"\b(father|mother|parent|parents|guardian|spouse|husband|wife|son|daughter|child|"
+                           r"children|ward|grandfather|grandmother|widow of|deceased)\b('s)?|\bat (?:his|her|the) "
+                           r"enrolment\b|\bat birth\b", re.IGNORECASE)
+
+
+def about_other_person(text: str) -> bool:
+    """A residence condition about someone else (the father's domicile at enrolment) or about the past
+    must not be turned into the applicant's current state of residence."""
+    return bool(_OTHER_PERSON.search(text or ""))
+
+
+_EXCEPTION = re.compile(r"\b(shall not apply|does not apply|will not apply|not applicable (?:to|where|in case|for)|"
+                        r"exempt(?:ed)? from|is exempted|are exempted|relax(?:ed|ation|able)|except (?:where|in case|"
+                        r"for|when|if)|unless|provided that|however,? (?:in case|where|for|if))\b", re.IGNORECASE)
+
+
+def exception_clause(text: str) -> bool:
+    """Does the sentence carve out an exception to another condition?"""
+    return bool(_EXCEPTION.search(text or ""))
+
+
 RESIDENCE_ATTRS = {"state", "is_domicile_of_state", "has_domicile_certificate", "years_in_state", "is_rural",
                    "is_urban", "residence_area", "district", "block_taluk", "is_citizen"}
 _RESIDENCE_WORDS = re.compile(r"\b(resident|residents|residing|reside|resides|domicile|domiciled|native|"
