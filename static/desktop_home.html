@@ -12,7 +12,7 @@
 <script>try{var _t=localStorage.getItem("ym_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <title>YojanaMitra — Every benefit you’re entitled to</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/contextual-ai-unified.css?v=2">
+<link rel="stylesheet" href="/css/contextual-ai-unified.css?v=3">
 <style>#yojanamitra-chatbot-container .chat-toggle-btn{background:linear-gradient(145deg,#ff994d,#d95814)!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:0 10px 28px rgba(217,88,20,.4),inset 0 1px 0 rgba(255,255,255,.34)!important}.chatbot-bubble{display:none!important}</style>
 <style>
 /*ROOT*/:root{--or:#d95814;--or2:#f27a2e;box-sizing:border-box;color-scheme:dark;
@@ -799,4 +799,4 @@ btn.onclick=e=>{e.stopPropagation();const open=!menu.classList.contains('open');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 fetch('/api/user',{credentials:'include'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&data.user&&authLink){authLink.href='/logout';authLink.querySelector('span').textContent='Log out';authLink.setAttribute('aria-label','Log out')}}).catch(()=>{});
 })();
-</script><script src="/js/contextual-ai-unified.js?v=2"></script><script src="/js/chatbot.js"></script><script src="/js/ym-chat-theme.js"></script></body></html>
+</script><script src="/js/contextual-ai-unified.js?v=3"></script><script src="/js/chatbot.js"></script><script src="/js/ym-chat-theme.js"></script></body></html>

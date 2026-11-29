@@ -63,6 +63,7 @@
     @media(max-width:760px){#global-header{top:8px;width:calc(100% - 16px);max-width:none;height:auto;min-height:58px;flex-wrap:wrap;padding:9px 12px!important;border-radius:18px!important;justify-content:space-between}#global-header nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}#global-header nav a{font-size:12px;padding:8px 11px}#global-header .header-actions{margin-left:auto}#global-header .btn-dashboard{font-size:11px;padding:8px 11px}.page{padding:102px 14px 50px}.page-heading{gap:15px;margin-bottom:18px}.heading-copy h1{font-size:27px}.heading-copy p{font-size:13px}.center-identity{gap:14px;padding:14px}.identity-meta{padding-left:14px;min-width:80px}.identity-place strong{font-size:12px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.stat-card{min-height:80px;padding:12px;gap:10px}.stat-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:17px}.stat-number{font-size:22px}.stat-label{font-size:11px}.stat-trend{display:none}.workspace{display:block}.side-menu{display:flex;overflow:auto;min-height:0;padding:8px;margin-bottom:14px;gap:6px}.side-button{flex:0 0 auto;width:auto;border:1px solid transparent;padding:10px 12px;border-radius:10px;font-size:12px}.side-button.active{margin:0}.side-button i{width:auto}.search-row{grid-template-columns:1fr;gap:8px}.search-label{text-align:left;padding:9px 12px}.surface{padding:15px}.surface-title h2{font-size:17px}.user-work-grid{grid-template-columns:1fr}.actions-panel{position:static}.questionnaire-title{flex-direction:column}.questionnaire-card{margin-top:8px}.records-table th,.records-table td{padding:10px 8px}.table-wrap{margin:0 -5px}}
     @media(prefers-reduced-motion:no-preference){.surface,.stat-card{transition:transform .18s ease,border-color .18s ease}.stat-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}}
   </style>
+  <link rel="stylesheet" href="/css/contextual-ai-unified.css?v=3">
 </head>
 <body>
   <header id="global-header">
@@ -453,5 +454,6 @@
     $('#eligible-user-form').addEventListener('submit', function (event) { event.preventDefault(); fetchAndPrintEligible(); });
     checkCenterAccess();
   </script>
+  <script src="/js/contextual-ai-unified.js?v=3"></script>
 </body>
 </html>

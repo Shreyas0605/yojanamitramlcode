@@ -1582,6 +1582,7 @@
         #adminQuestionnaireModal .modal-header, #adminQuestionnaireModal .modal-footer { border-color: rgba(255,255,255,.1); }
         #adminQuestionnaireModal .modal-title { font-weight: 700; }
     </style>
+  <link rel="stylesheet" href="/css/contextual-ai-unified.css?v=3">
 </head>
 
 <body>
@@ -3458,6 +3459,8 @@
         async function loadScrapeSources() {
             try {
                 const res = await fetch('api/admin/scrape-sources');
+                if (res.status === 401) { showLogin(); return; }
+                if (!res.ok) throw new Error(`Scrape sources request failed (HTTP ${res.status})`);
                 const data = await res.json();
                 const tbody = document.getElementById('scrape-sources-table-body');
 
@@ -3491,6 +3494,7 @@
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
+                if (res.status === 401) { showLogin(); return; }
                 if (res.ok) {
                     alert('Source added!');
                     bootstrap.Modal.getInstance(document.getElementById('addSourceModal')).hide();
@@ -3503,6 +3507,7 @@
             if (!confirm('Delete this scrape source?')) return;
             try {
                 const res = await fetch(`/api/admin/scrape-sources/${id}`, { method: 'DELETE' });
+                if (res.status === 401) { showLogin(); return; }
                 if (res.ok) { alert('Source deleted'); loadScrapeSources(); }
             } catch (e) { alert('Error deleting source'); }
         }
@@ -3531,7 +3536,12 @@
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ limit })
                 });
-                if (!res.ok) { alert('Error starting scrape'); updateScrapeButtonState(false); }
+                if (res.status === 401) { showLogin(); return; }
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    alert(data.message || data.error || `Error starting scrape (HTTP ${res.status})`);
+                    updateScrapeButtonState(false);
+                }
             } catch (e) { alert('Error triggering scrape'); updateScrapeButtonState(false); }
         }
 
@@ -3648,6 +3658,8 @@
             if (document.getElementById('admin-wrapper').style.display === 'none') return;
             try {
                 const res = await fetch('api/admin/scrape-status?t=' + Date.now());
+                if (res.status === 401) { showLogin(); return; }
+                if (!res.ok) throw new Error(`Scrape status request failed (HTTP ${res.status})`);
                 const data = await res.json();
                 updateScrapeButtonState(data.isRunning);
                 renderScrapeProgress(data);
@@ -3658,6 +3670,7 @@
             if (!confirm('Stop the current scraping job?')) return;
             try {
                 const res = await fetch('api/admin/stop-scrape', { method: 'POST' });
+                if (res.status === 401) { showLogin(); return; }
                 const data = await res.json();
                 if (res.ok) { alert(data.message || 'Stop signal sent.'); }
                 else { alert('Error stopping scrape: ' + (data.error || 'Unknown')); }
@@ -4241,6 +4254,7 @@
     </script>
     <script src="js/ym-apple-select.js"></script>
     <script src="js/ym-core.js?v=5"></script>
+    <script src="/js/contextual-ai-unified.js?v=3"></script>
 </body>
 
 </html>

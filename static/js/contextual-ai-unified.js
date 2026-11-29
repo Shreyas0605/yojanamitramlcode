@@ -1,6 +1,6 @@
 (function () {
     'use strict';
-    const SEL_MIN = 5, BUBBLE_R = 14;
+    const SEL_MIN = 1, BUBBLE_R = 14;
     let currentText = '', lastText = '', panelOpen = false, hidden = false, safeProfCache = null;
 
     // Cleanup existing instances to prevent duplicates
@@ -230,6 +230,8 @@
         const txt = (sel ? sel.toString() : '').trim();
         if (txt.length >= SEL_MIN && sel.rangeCount) {
             const range = sel.getRangeAt(0);
+            const anchor = sel.anchorNode && (sel.anchorNode.nodeType === Node.ELEMENT_NODE ? sel.anchorNode : sel.anchorNode.parentElement);
+            if (anchor && anchor.closest && anchor.closest('#ym-bubble, #ym-menu, #ym-panel')) return;
             const rects = range.getClientRects();
             const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
             if (!rect || (!rect.width && !rect.height)) return;
@@ -244,22 +246,32 @@
     }
     function scheduleSelectionSync(event) {
         if (event && insideAssistant(event.target)) return;
-        if (pointerSelecting) return;
         clearTimeout(selectionTimer);
-        selectionTimer = setTimeout(syncSelection, 70);
+        // Keep checking during drag selection; some modal/card components stop
+        // bubbling pointer events, which otherwise leaves the assistant hidden.
+        const syncWhenReleased = () => {
+            if (pointerSelecting) {
+                selectionTimer = setTimeout(syncWhenReleased, 40);
+                return;
+            }
+            syncSelection();
+        };
+        selectionTimer = setTimeout(syncWhenReleased, 70);
     }
     document.addEventListener('pointerdown', event => {
         if (!insideAssistant(event.target)) pointerSelecting = true;
-    }, { passive: true });
+    }, { passive: true, capture: true });
     document.addEventListener('pointerup', event => {
         pointerSelecting = false;
         scheduleSelectionSync(event);
-    }, { passive: true });
-    document.addEventListener('mouseup', scheduleSelectionSync, { passive: true });
+    }, { passive: true, capture: true });
+    document.addEventListener('mouseup', scheduleSelectionSync, { passive: true, capture: true });
     document.addEventListener('touchend', event => {
         pointerSelecting = false;
         scheduleSelectionSync(event);
-    }, { passive: true });
+    }, { passive: true, capture: true });
+    document.addEventListener('touchcancel', () => { pointerSelecting = false; scheduleSelectionSync(); }, { passive: true, capture: true });
+    document.addEventListener('keyup', scheduleSelectionSync, { passive: true, capture: true });
     document.addEventListener('selectionchange', () => scheduleSelectionSync(), { passive: true });
 
     document.addEventListener('mousedown', e => {

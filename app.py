@@ -4916,7 +4916,10 @@ def admin_login():
 
 @app.route('/api/admin/me', methods=['GET'])
 def check_admin_session():
-    if session.get('user_type') == 'admin' and session.get('admin_id'):
+    # Admins can arrive through either the dedicated admin form (admin_id) or
+    # the legacy shared login form (user_id). Validate both against the Admin
+    # table so the portal and protected admin APIs agree on session identity.
+    if _main_admin_session():
         return jsonify({'authenticated': True}), 200
     return jsonify({'authenticated': False}), 401
 
@@ -6554,16 +6557,16 @@ def mark_notification_read(notification_id):
 # ----------------- Scrape Sources Management Routes -----------------
 @app.route('/api/admin/scrape-sources', methods=['GET'])
 def get_scrape_sources():
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     sources = SchemeSource.query.all()
     return jsonify({'sources': [s.to_dict() for s in sources]}), 200
 
 @app.route('/api/admin/scrape-sources', methods=['POST'])
 def create_scrape_source():
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     data = request.json
     source = SchemeSource(
@@ -6580,8 +6583,8 @@ def create_scrape_source():
 
 @app.route('/api/admin/scrape-sources/<int:source_id>', methods=['DELETE'])
 def delete_scrape_source(source_id):
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     source = SchemeSource.query.get_or_404(source_id)
     db.session.delete(source)
@@ -6592,8 +6595,8 @@ def delete_scrape_source(source_id):
 @app.route('/api/admin/trigger-scrape', methods=['POST'])
 def trigger_manual_scrape():
     """Manually trigger scraping job"""
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     try:
         data = request.get_json() or {}
@@ -6627,8 +6630,8 @@ def trigger_manual_scrape():
 @app.route('/api/admin/stop-scrape', methods=['POST'])
 def stop_scraping():
     """Manually stop the ongoing scraping job"""
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     from scheduler import scheduler_instance
     if scheduler_instance:
@@ -6641,8 +6644,8 @@ def stop_scraping():
 @app.route('/api/admin/scrape-status', methods=['GET'])
 def get_scrape_status():
     """Check if scraping is currently running"""
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     from scheduler import scheduler_instance
     is_running = False
@@ -6654,8 +6657,8 @@ def get_scrape_status():
 @app.route('/api/admin/scrape-logs', methods=['GET'])
 def get_scrape_logs():
     """Get recent scraping history"""
-    if session.get('user_type') != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
+    if not _main_admin_session():
+        return jsonify({'error': 'not_authenticated', 'message': 'Sign in with the main admin account to manage scraping.'}), 401
     
     logs = ScrapeLog.query.order_by(ScrapeLog.scraped_at.desc()).limit(50).all()
     return jsonify({'logs': [l.to_dict() for l in logs]}), 200
