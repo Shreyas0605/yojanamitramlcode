@@ -932,7 +932,7 @@ class Scheme(db.Model):
     name = db.Column(db.String(200), nullable=False)
     description = db.Column(db.Text, nullable=False)
     category = db.Column(db.String(100))
-    target_audience = db.Column(db.String(200))
+    target_audience = db.Column(db.Text)
     benefits = db.Column(db.Text)
     eligibility = db.Column(db.Text)
     application_link = db.Column(db.String(300))
@@ -7054,6 +7054,15 @@ def init_db():
                     with db.engine.begin() as conn:
                         conn.execute(text(f'ALTER TABLE user_document ADD COLUMN file_data {binary_type}'))
                     print('  ✓ Migrated: user_document.file_data')
+            # Scheme audience values may contain the complete audience list as
+            # JSON; PostgreSQL's old VARCHAR(200) limit rejects valid catalog rows.
+            if db.engine.dialect.name == 'postgresql' and 'scheme' in insp.get_table_names():
+                scheme_columns = {col['name']: col for col in insp.get_columns('scheme')}
+                audience_column = scheme_columns.get('target_audience')
+                if audience_column and getattr(audience_column['type'], 'length', None):
+                    with db.engine.begin() as conn:
+                        conn.execute(text('ALTER TABLE scheme ALTER COLUMN target_audience TYPE TEXT'))
+                    print('  ✓ Migrated: scheme.target_audience to TEXT')
         except Exception as mig_err:
             print(f'  Migration skipped: {mig_err}')
         # ─────────────────────────────────────────────────────────────────
