@@ -929,16 +929,16 @@ class UserDocument(db.Model):
 
 class Scheme(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(200), nullable=False)
+    name = db.Column(db.Text, nullable=False)
     description = db.Column(db.Text, nullable=False)
-    category = db.Column(db.String(100))
+    category = db.Column(db.Text)
     target_audience = db.Column(db.Text)
     benefits = db.Column(db.Text)
     eligibility = db.Column(db.Text)
-    application_link = db.Column(db.String(300))
+    application_link = db.Column(db.Text)
     min_age = db.Column(db.Integer)
     max_age = db.Column(db.Integer)
-    allowed_genders = db.Column(db.String(100))   # JSON array
+    allowed_genders = db.Column(db.Text)   # JSON array
     min_income = db.Column(db.Integer)
     max_income = db.Column(db.Integer)
     allowed_occupations = db.Column(db.Text)      # JSON array
@@ -946,26 +946,26 @@ class Scheme(db.Model):
     allowed_states = db.Column(db.Text)           # JSON array
     allowed_education = db.Column(db.Text)        # JSON array
     allowed_marital_status = db.Column(db.Text)   # JSON array
-    disability_requirement = db.Column(db.String(20)) # Yes/No/Any
-    residence_requirement = db.Column(db.String(20))  # Urban/Rural/Any
+    disability_requirement = db.Column(db.Text) # Yes/No/Any
+    residence_requirement = db.Column(db.Text)  # Urban/Rural/Any
     
     # New holistic granular criteria
     allowed_father_occupations = db.Column(db.Text)   # JSON array
     allowed_mother_occupations = db.Column(db.Text)   # JSON array
     allowed_religions = db.Column(db.Text)            # JSON array
-    land_type_requirement = db.Column(db.String(20))  # Dry/Wet/Any
-    orphan_requirement = db.Column(db.String(20))     # Yes/No/Any
-    tribal_requirement = db.Column(db.String(20))     # Yes/No/Any
+    land_type_requirement = db.Column(db.Text)  # Dry/Wet/Any
+    orphan_requirement = db.Column(db.Text)     # Yes/No/Any
+    tribal_requirement = db.Column(db.Text)     # Yes/No/Any
 
     # New granular criteria
-    minority_requirement = db.Column(db.String(20))   # Yes/No/Any
-    senior_citizen_requirement = db.Column(db.String(20)) # Yes/No/Any
-    widow_requirement = db.Column(db.String(20))      # Yes/No/Any
+    minority_requirement = db.Column(db.Text)   # Yes/No/Any
+    senior_citizen_requirement = db.Column(db.Text) # Yes/No/Any
+    widow_requirement = db.Column(db.Text)      # Yes/No/Any
     disability_percentage_min = db.Column(db.Integer)
-    bank_account_required = db.Column(db.String(10))  # Yes/No
-    aadhaar_required = db.Column(db.String(10))       # Yes/No
+    bank_account_required = db.Column(db.Text)  # Yes/No
+    aadhaar_required = db.Column(db.Text)       # Yes/No
     allowed_ration_card_types = db.Column(db.Text)    # JSON array
-    min_education_level = db.Column(db.String(100))
+    min_education_level = db.Column(db.Text)
     mutually_exclusive_with = db.Column(db.Text)      # JSON array of scheme tags or IDs
     
     # Detailed Information Fields
@@ -975,7 +975,7 @@ class Scheme(db.Model):
     
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     is_active = db.Column(db.Boolean, default=True)
-    extraction_status = db.Column(db.String(32), default="pending")
+    extraction_status = db.Column(db.Text, default="pending")
     extraction_version = db.Column(db.Integer)
     expires_at = db.Column(db.Date)
     raw_text = None  # Property - uses eligibility text for pipeline
@@ -1167,16 +1167,16 @@ class PendingScheme(db.Model):
     """Schemes detected by scraper awaiting admin approval"""
     id = db.Column(db.Integer, primary_key=True)
     # Core scheme details (same as Scheme model)
-    name = db.Column(db.String(200), nullable=False)
+    name = db.Column(db.Text, nullable=False)
     description = db.Column(db.Text, nullable=False)
-    category = db.Column(db.String(100))
-    target_audience = db.Column(db.String(200))
+    category = db.Column(db.Text)
+    target_audience = db.Column(db.Text)
     benefits = db.Column(db.Text)
     eligibility = db.Column(db.Text)
-    application_link = db.Column(db.String(300))
+    application_link = db.Column(db.Text)
     min_age = db.Column(db.Integer)
     max_age = db.Column(db.Integer)
-    allowed_genders = db.Column(db.String(100))
+    allowed_genders = db.Column(db.Text)
     min_income = db.Column(db.Integer)
     max_income = db.Column(db.Integer)
     allowed_occupations = db.Column(db.Text)
@@ -1184,26 +1184,26 @@ class PendingScheme(db.Model):
     allowed_states = db.Column(db.Text)
     allowed_education = db.Column(db.Text)
     allowed_marital_status = db.Column(db.Text)
-    disability_requirement = db.Column(db.String(20))
-    residence_requirement = db.Column(db.String(20))
+    disability_requirement = db.Column(db.Text)
+    residence_requirement = db.Column(db.Text)
     
     # New holistic granular criteria
     allowed_father_occupations = db.Column(db.Text)   # JSON array
     allowed_mother_occupations = db.Column(db.Text)   # JSON array
     allowed_religions = db.Column(db.Text)            # JSON array
-    land_type_requirement = db.Column(db.String(20))  # Dry/Wet/Any
-    orphan_requirement = db.Column(db.String(20))     # Yes/No/Any
-    tribal_requirement = db.Column(db.String(20))     # Yes/No/Any
+    land_type_requirement = db.Column(db.Text)  # Dry/Wet/Any
+    orphan_requirement = db.Column(db.Text)     # Yes/No/Any
+    tribal_requirement = db.Column(db.Text)     # Yes/No/Any
     
     # New granular criteria
-    minority_requirement = db.Column(db.String(20))
-    senior_citizen_requirement = db.Column(db.String(20))
-    widow_requirement = db.Column(db.String(20))
+    minority_requirement = db.Column(db.Text)
+    senior_citizen_requirement = db.Column(db.Text)
+    widow_requirement = db.Column(db.Text)
     disability_percentage_min = db.Column(db.Integer)
-    bank_account_required = db.Column(db.String(10))
-    aadhaar_required = db.Column(db.String(10))
+    bank_account_required = db.Column(db.Text)
+    aadhaar_required = db.Column(db.Text)
     allowed_ration_card_types = db.Column(db.Text)
-    min_education_level = db.Column(db.String(100))
+    min_education_level = db.Column(db.Text)
     mutually_exclusive_with = db.Column(db.Text)      # JSON array of scheme tags or IDs
     
     # Detailed Information Fields
@@ -1212,13 +1212,13 @@ class PendingScheme(db.Model):
     documents_required = db.Column(db.Text)
     
     # Approval workflow fields
-    status = db.Column(db.String(20), default='pending')  # pending, approved, rejected
+    status = db.Column(db.Text, default='pending')  # pending, approved, rejected
     source_id = db.Column(db.Integer, db.ForeignKey('scheme_source.id'))
     source = db.relationship('SchemeSource', backref='pending_schemes')
     scraped_at = db.Column(db.DateTime, default=datetime.utcnow)
     approved_by = db.Column(db.Integer, db.ForeignKey('admin.id'))
     approved_at = db.Column(db.DateTime)
-    rejection_reason = db.Column(db.String(500))
+    rejection_reason = db.Column(db.Text)
     confidence_score = db.Column(db.Float)  # 0.0-1.0, how well data was extracted
     
     def to_dict(self):
@@ -7054,15 +7054,25 @@ def init_db():
                     with db.engine.begin() as conn:
                         conn.execute(text(f'ALTER TABLE user_document ADD COLUMN file_data {binary_type}'))
                     print('  ✓ Migrated: user_document.file_data')
-            # Scheme audience values may contain the complete audience list as
-            # JSON; PostgreSQL's old VARCHAR(200) limit rejects valid catalog rows.
-            if db.engine.dialect.name == 'postgresql' and 'scheme' in insp.get_table_names():
-                scheme_columns = {col['name']: col for col in insp.get_columns('scheme')}
-                audience_column = scheme_columns.get('target_audience')
-                if audience_column and getattr(audience_column['type'], 'length', None):
-                    with db.engine.begin() as conn:
-                        conn.execute(text('ALTER TABLE scheme ALTER COLUMN target_audience TYPE TEXT'))
-                    print('  ✓ Migrated: scheme.target_audience to TEXT')
+            # Scheme text arrives from several source portals with varying
+            # lengths. Promote every bounded text column in the canonical and
+            # pending scheme tables to TEXT, avoiding source-specific truncation
+            # limits for names, audiences, criteria, and URLs.
+            if db.engine.dialect.name == 'postgresql':
+                scheme_tables = set(insp.get_table_names())
+                quote = db.engine.dialect.identifier_preparer.quote
+                with db.engine.begin() as conn:
+                    for table_name in ('scheme', 'pending_scheme'):
+                        if table_name not in scheme_tables:
+                            continue
+                        for column in insp.get_columns(table_name):
+                            if getattr(column['type'], 'length', None) is None:
+                                continue
+                            conn.execute(text(
+                                f'ALTER TABLE {quote(table_name)} '
+                                f'ALTER COLUMN {quote(column["name"])} TYPE TEXT'
+                            ))
+                            print(f'  ✓ Migrated: {table_name}.{column["name"]} to TEXT')
         except Exception as mig_err:
             print(f'  Migration skipped: {mig_err}')
         # ─────────────────────────────────────────────────────────────────
