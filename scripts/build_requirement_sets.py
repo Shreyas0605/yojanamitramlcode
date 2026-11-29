@@ -87,8 +87,10 @@ def main():
             new, retry = pending(M, extraction, force_all=args.force and rnd == 1)
             first, new = users_first(M, pipeline, new) if rnd == 1 else ([], new)
             M.db.session.remove()
-        if args.limit:
-            new, retry = new[:args.limit], retry[:max(0, args.limit - len(new))]
+        if args.limit:              # caps the whole round, including the waiting users' schemes
+            first = first[:args.limit]
+            new = new[:max(0, args.limit - len(first))]
+            retry = retry[:max(0, args.limit - len(first) - len(new))]
         if args.dry_run:
             print(f"dry run: {len(first) + len(new)} schemes need a first analysis, {len(retry)} need a retry "
                   f"(extraction version {extraction.EXTRACTION_VERSION}); nothing was changed")
