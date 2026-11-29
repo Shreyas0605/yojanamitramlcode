@@ -24,6 +24,7 @@
     upload: 'M16 16l-4-4-4 4M12 12v9M20.4 18.4A5 5 0 0018 9h-1.3A8 8 0 104 16.3',
     camera: 'M4 8h3l2-3h6l2 3h3a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8a2 2 0 012-2zM12 16a3 3 0 100-6 3 3 0 000 6z',
     arrow: 'M5 12h14M13 6l6 6-6 6',
+    assistant: 'M5 10a7 7 0 0114 0v5a2 2 0 01-2 2h-3M5 10H4a2 2 0 00-2 2v2a2 2 0 002 2h2zM19 10h1a2 2 0 012 2v2a2 2 0 01-2 2h-1',
   };
   const icon = (name, size = 22) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (icons[name] || '') + '"></path></svg>';
   const initialTab = ({dash:'dash',all:'all',vault:'vault',prof:'prof'})[window.location.hash.slice(1)] || 'dash';
@@ -31,6 +32,7 @@
     tab: initialTab, category: '', query: '', sort: 'latest', language: localStorage.getItem('ym_lang') || 'en', visibleSchemeCount: 30,
     catalog: [], matches: [], documents: [], user: null,
     catalogCount: 0, matchChecked: false, selectedScheme: null, detailToken: 0, matchFilter: 'full',
+    matchSummary: null, matchQuestions: [], profileAttributes: [], profileFacts: {}, matchPollTimer: null,
   };
   const languages = [['en','English'],['kn','ಕನ್ನಡ'],['hi','हिन्दी'],['ta','தமிழ்'],['te','తెలుగు'],['ml','മലയാളം']];
   const navLabels = {
@@ -156,6 +158,7 @@
       : '—';
     return '<div class="hd home-heading"><div><span class="lg"><i>YM</i><span>Yojana<b>Mitra</b></span></span><div class="t2">Welfare schemes, matched to you</div></div><div class="ia"><button onclick="mobileTheme()" aria-label="Toggle theme">' + icon(isDark() ? 'sun' : 'moon') + '</button><button onclick="mobileLanguage()" aria-label="Language">' + icon('globe') + '</button></div></div>' +
       '<div class="hero"><div class="g"><div class="hero-count">' + state.catalogCount + '</div><div class="t2">active schemes</div><div class="t2 sm hero-caption">Find the ones made for you.</div></div><div class="hero-mark" aria-label="Profile completion ' + esc(profileScore) + '"><strong>' + esc(profileScore) + '</strong><small>profile</small></div></div>' +
+      profileEditCard() +
       '<div class="btns"><button class="btn" onclick="mobileGo(\'dash\')">Find my matches</button><button class="btn b2" onclick="mobileGo(\'all\')">Browse all schemes</button><button class="btn b2" onclick="mobileGo(\'vault\')">Open my vault</button></div>' +
       '<h2>Featured schemes</h2>' + (featured.length ? featured.map((scheme) => schemeCard(scheme, 'catalog')).join('') : '<div class="c p t2">Schemes are not available right now.</div>') +
       '<h2>How it works</h2><div class="c">' + [['Add your details','Complete your profile for a better eligibility check.'],['Find your matches','Check active schemes against your profile.'],['Apply with confidence','Review requirements and documents before applying.']].map((item, i) => '<div class="row"><i class="ci">' + (i + 1) + '</i><span class="g"><b>' + item[0] + '</b><div class="t2 sm">' + item[1] + '</div></span></div>').join('') + '</div>' +
@@ -187,6 +190,7 @@
   }
   function statusBadge(scheme) {
     const status = String(scheme.verdict || '').toUpperCase();
+    if (status.includes('INELIGIBLE')) return '<span class="bd" style="background:rgba(255,80,80,.12);color:#ff9292;border:1px solid rgba(255,80,80,.28)">Not eligible</span>';
     if (status.includes('ELIGIBLE') && !status.includes('POSS')) return '<span class="bd f">Eligible</span>';
     return '<span class="bd pb">Possibly eligible</span>';
   }
@@ -210,14 +214,18 @@
         '<div class="kpi-card kpi-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--or2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 22 22)"/><text x="22" y="23" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="11" font-weight="700">' + pct + '%</text></svg><div class="kpi-lbl" style="margin:0;line-height:1.25">Profile Complete</div></div>' +
       '</div>' +
       '<div class="elig-banner"><div class="elig-shield">' + icon('shield', 19) + '</div><div class="elig-copy"><b>Check Your Eligibility</b><small>Find schemes you can apply for based on your profile.</small></div><button type="button" class="elig-btn" onclick="mobileFindMatches()">Find My Matches →</button></div>' +
+      profileEditCard() +
       '<div class="audit-launch"><div class="audit-launch-copy"><b>Run a scheme audit</b><small>Check one scheme against your saved profile and answer any missing questions.</small></div><button type="button" class="audit-launch-btn" onclick="mobileRunAudit()">Run audit ' + icon('arrow', 15) + '</button></div>' +
-      (state.matchChecked ? '<div class="sec-hd"><h2>Your Matches (' + matches.length + ')</h2></div><div class="seg">' + [['full','Eligible'],['poss','Possibly eligible']].map(([key,label]) => '<button class="' + (state.matchFilter === key ? 'on' : '') + '" onclick="mobileMatchFilter(\'' + key + '\')">' + label + '</button>').join('') + '</div><div class="search-row"><div class="search-box">' + icon('search', 17) + '<input placeholder="Search matches…" value="' + esc(state.query) + '" oninput="mobileSearchMatches(this.value)"></div></div><div id="match-list">' + matchList() + '</div>' : '') +
+      (state.matchChecked ? '<div class="sec-hd"><h2>Your Matches (' + (state.matchSummary ? state.matchSummary.total : matches.length) + ')</h2></div><div class="match-summary-line">' + (state.matchSummary ? state.matchSummary.eligible + ' eligible · ' + state.matchSummary.possible + ' possible · ' + state.matchSummary.ineligible + ' not eligible' : '') + '</div><div class="seg">' + [['full','Eligible'],['poss','Possible'],['ineligible','Not eligible']].map(([key,label]) => '<button class="' + (state.matchFilter === key ? 'on' : '') + '" onclick="mobileMatchFilter(\'' + key + '\')">' + label + '</button>').join('') + '</div>' + (state.matchQuestions.length ? '<button class="mobile-questions-link" type="button" onclick="mobileMatchQuestions()">' + state.matchQuestions.length + ' quick question' + (state.matchQuestions.length === 1 ? '' : 's') + ' can refine your matches ' + icon('arrow',15) + '</button>' : '') + '<div class="search-row"><div class="search-box">' + icon('search', 17) + '<input placeholder="Search matches…" value="' + esc(state.query) + '" oninput="mobileSearchMatches(this.value)"></div></div><div id="match-list">' + matchList() + '</div>' : '') +
       '<div class="sec-hd"><h2>Your Activity</h2><button type="button" class="sec-link" onclick="mobileGo(\'all\')">View All →</button></div>' +
       '<div class="gcard act-list">' +
         '<button type="button" class="act-row" onclick="mobileGo(\'all\')">' + icon('bookmark', 18) + '<span class="g">Saved Schemes</span><span class="cnt">0</span>' + icon('chev', 16) + '</button>' +
         '<button type="button" class="act-row" onclick="mobileFindMatches()">' + icon('doc', 18) + '<span class="g">Eligibility Checks</span><span class="cnt">' + matches.length + '</span>' + icon('chev', 16) + '</button>' +
         '<button type="button" class="act-row" onclick="mobileGo(\'all\')">' + icon('clock', 18) + '<span class="g">Recent Searches</span><span class="cnt">0</span>' + icon('chev', 16) + '</button>' +
       '</div>';
+  }
+  function profileEditCard() {
+    return '<div class="gcard mobile-profile-edit"><div class="mobile-profile-edit-main"><div class="mobile-profile-edit-icon">' + icon('user', 20) + '</div><div><b>Your profile</b><small>Keep your details up to date for accurate scheme matches.</small></div></div><button type="button" class="mobile-profile-edit-btn" onclick="mobileEditProfile()">Edit profile ' + icon('arrow', 15) + '</button></div>';
   }
   function profileFacts(profile) {
     const hidden = new Set(['aadhaar','aadhaar_number','pan','pan_number','bank_account_number','password','password_hash','dob']);
@@ -230,8 +238,10 @@
   function matchList() {
     const list = state.matches.filter((scheme) => {
       const verdict = String(scheme.verdict || '').toUpperCase();
-      const isFull = verdict.includes('ELIGIBLE') && !verdict.includes('POSS');
-      return (state.matchFilter === 'full' ? isFull : !isFull) && (scheme.name + scheme.category + scheme.description).toLowerCase().includes(state.query.toLowerCase());
+      const isIneligible = verdict.includes('INELIGIBLE');
+      const isFull = !isIneligible && verdict.includes('ELIGIBLE') && !verdict.includes('POSS');
+      const inFilter = state.matchFilter === 'full' ? isFull : state.matchFilter === 'ineligible' ? isIneligible : !isFull && !isIneligible;
+      return inFilter && (scheme.name + scheme.category + scheme.description).toLowerCase().includes(state.query.toLowerCase());
     });
     return schemeListMarkup(list, 'matches');
   }
@@ -293,8 +303,9 @@
     $('#scr').innerHTML = page(); $('#scr').scrollTop = 0; renderNav();
   }
   function renderNav() {
-    const keys = ['home','dash','all','vault','prof'], iconsByKey = ['home','dash','list','vault','user'];
-    $('#tb').innerHTML = keys.map((key,i) => '<button class="' + (state.tab === key ? 'on' : '') + '" onclick="mobileGo(\'' + key + '\')">' + icon(iconsByKey[i],26) + '<span>' + esc((navLabels[state.language] || navLabels.en)[i]) + '</span></button>').join('');
+    const keys = ['home','dash','all','vault','assistant'], iconsByKey = ['home','dash','list','vault','assistant'];
+    const labels = (navLabels[state.language] || navLabels.en).slice(0,4).concat(['AI']);
+    $('#tb').innerHTML = keys.map((key,i) => '<button type="button" aria-label="' + (key === 'assistant' ? 'Open YojanaMitra AI assistant' : esc(labels[i])) + '" onclick="' + (key === 'assistant' ? 'mobileToggleChat()' : 'mobileGo(\'' + key + '\')') + '">' + icon(iconsByKey[i],26) + '<span>' + esc(labels[i]) + '</span></button>').join('');
   }
   function openSheet(body, footer) {
     const overlay = document.createElement('div'); overlay.className = 'ov on';
@@ -392,22 +403,31 @@
   async function findMatches() {
     const user = await apiUser();
     if (!user) { window.location.href = 'auth.html#login'; return; }
-    const profile = user.profile || {};
-    const payload = Object.assign({}, profile, {
-      income: profile.income || profile.annual_income || profile.annual_family_income,
-      annualFamilyIncome: profile.annual_family_income || profile.annual_family_income,
-      highestEducationLevel: profile.highest_education_level || profile.education,
-      education: profile.education || profile.highest_education_level,
-      employmentStatus: profile.employment_status,
-      isFarmer: profile.is_farmer,
-    });
+    const action = document.querySelector('.elig-btn');
+    if (action) { action.disabled = true; action.textContent = 'Checking…'; }
     try {
-      const response = await fetch('/api/check-eligibility', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      const data = await response.json(); if (!response.ok) throw Error(data.error || 'Eligibility check failed');
-      state.matches = (data.schemes || []).map((item) => schemeFrom(item, item.result || 'POSSIBLE'));
-      state.matchChecked = true; state.matchFilter = state.matches.some((item) => String(item.verdict).toUpperCase().includes('ELIGIBLE') && !String(item.verdict).toUpperCase().includes('POSS')) ? 'full' : 'poss'; state.tab = 'dash'; render();
-      showToast(state.matches.length + ' matching schemes found.');
-    } catch (error) { showToast(error.message || 'Could not check eligibility.'); }
+      const response = await fetch('/api/v2/matches', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({exclude:[]})});
+      const data = await response.json(); if (!response.ok) throw Error(data.message || data.error || 'Eligibility check failed');
+      applyMatchData(data);
+      state.matchChecked = true; state.matchFilter = 'full'; state.tab = 'dash'; render();
+      pollMatchAnalysis();
+      if (state.matchQuestions.length) showToast('Matches updated. A few answers can refine your results.');
+      else showToast((state.matchSummary ? state.matchSummary.eligible : state.matches.length) + ' eligible matches found.');
+    } catch (error) { showToast(error.message || 'Could not check eligibility.'); if (action) { action.disabled = false; action.textContent = 'Find My Matches →'; } }
+  }
+  function pollMatchAnalysis() {
+    if (state.matchPollTimer) clearTimeout(state.matchPollTimer);
+    if (!state.matchSummary || !state.matchSummary.analysis_in_progress) return;
+    state.matchPollTimer = setTimeout(async () => {
+      try {
+        const progressRes = await fetch('/api/v2/matches/progress',{credentials:'include'}), progress = await progressRes.json();
+        if (!progressRes.ok) throw Error('Could not read match progress');
+        if ((Number(progress.queued) || 0) + (Number(progress.running) || 0) === 0) {
+          const resultRes = await fetch('/api/v2/matches',{credentials:'include'}), result = await resultRes.json();
+          if (resultRes.ok) { applyMatchData(result); render(); showToast('Background scheme analysis is complete.'); }
+        } else pollMatchAnalysis();
+      } catch (_) { /* Matching results remain available if background polling is interrupted. */ }
+    },8000);
   }
   async function runAudit() {
     let user;
@@ -449,13 +469,103 @@
     try { const response = await fetch('/api/documents/' + encodeURIComponent(id), {method:'POST',credentials:'include'}); const data = await response.json(); if (!response.ok) throw Error(data.error || 'Could not delete document'); showToast('Document deleted.'); await loadDocuments(); }
     catch (error) { showToast(error.message || 'Could not delete document.'); }
   }
+  const EDITABLE_PROFILE_FIELDS = ['date_of_birth','gender','state','district','block_taluk','residence_area','marital_status','is_citizen','annual_income','annual_family_income','income_slab','has_ration_card','ration_card_type','has_bank_account','has_aadhaar','has_income_certificate','social_category','religion','is_single_woman','is_tribal','has_domicile_certificate','is_orphan','is_minority','family_type','total_family_members','num_children','num_sons','num_daughters','occupation','employment_status','govt_employee_in_family','is_farmer','owns_agricultural_land','land_size_acres','father_occupation','mother_occupation','education_level','education_status','current_course','institution_type','is_disabled','disability_type','disability_percentage','documents_available','has_pucca_house','house_type','is_bocw_registered','is_pensioner','is_school_dropout','is_first_gen_student','is_landless','achievement_certificates'];
+  const PROFILE_SECTIONS = [['Personal details',['date_of_birth','gender','marital_status','is_citizen']],['Location',['state','district','block_taluk','residence_area']],['Income and household',['annual_income','annual_family_income','income_slab','family_type','total_family_members','num_children','num_sons','num_daughters']],['Work and farming',['occupation','employment_status','govt_employee_in_family','is_farmer','owns_agricultural_land','land_size_acres','is_bocw_registered']],['Education',['education_level','education_status','current_course','institution_type','is_school_dropout','is_first_gen_student']],['Other eligibility details',['social_category','religion','is_single_woman','is_tribal','is_orphan','is_minority','is_disabled','disability_type','disability_percentage','has_pucca_house','house_type','is_landless','is_pensioner']],['Documents and accounts',['has_ration_card','ration_card_type','has_bank_account','has_aadhaar','has_income_certificate','has_domicile_certificate','documents_available','achievement_certificates']]];
+  const profileFieldKey = (id) => 'mpf-' + id.replace(/[^a-zA-Z0-9_-]/g,'-');
+  function profileControl(attr, value) {
+    const id = attr.id, key = profileFieldKey(id), type = attr.type, common = ' id="' + key + '" data-profile-field="' + esc(id) + '"';
+    if (type === 'bool') return '<select class="mobile-profile-input"' + common + '><option value="">Not provided</option><option value="true"' + (value === true ? ' selected' : '') + '>Yes</option><option value="false"' + (value === false ? ' selected' : '') + '>No</option></select>';
+    if (type === 'enum') return '<select class="mobile-profile-input"' + common + '><option value="">Not provided</option>' + (attr.options || []).map((o) => '<option value="' + esc(o.value) + '"' + (String(o.value) === String(value == null ? '' : value) ? ' selected' : '') + '>' + esc(o.label) + '</option>').join('') + '</select>';
+    if (type === 'multi_enum') { const values = Array.isArray(value) ? value.map(String) : []; return '<select class="mobile-profile-input" multiple' + common + '>' + (attr.options || []).map((o) => '<option value="' + esc(o.value) + '"' + (values.includes(String(o.value)) ? ' selected' : '') + '>' + esc(o.label) + '</option>').join('') + '</select><small class="mobile-profile-help">Select one or more options.</small>'; }
+    const inputType = type === 'date' ? 'date' : (type === 'int' || type === 'float' ? 'number' : 'text');
+    const val = value == null ? '' : (Array.isArray(value) ? value.join(', ') : String(value));
+    return '<input class="mobile-profile-input" type="' + inputType + '"' + common + ' value="' + esc(val) + '"' + ((inputType === 'number' && attr.min != null) ? ' min="' + Number(attr.min) + '"' : '') + ((inputType === 'number' && attr.max != null) ? ' max="' + Number(attr.max) + '"' : '') + '>';
+  }
   async function editProfile() {
     const user = await apiUser(); if (!user) { window.location.href = 'auth.html#login'; return; }
-    const name = window.prompt('Your name', user.name || ''); if (name === null) return;
-    const email = window.prompt('Email address', user.email || ''); if (email === null) return;
-    const mobile = window.prompt('Mobile number', user.mobile || ''); if (mobile === null) return;
-    try { const response = await fetch('/api/profile', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,mobile})}); const data = await response.json(); if (!response.ok) throw Error(data.error || 'Could not save your profile'); state.user = data.user || user; render(); showToast('Profile saved.'); }
-    catch (error) { showToast(error.message || 'Could not save your profile.'); }
+    try {
+      const [pRes, aRes] = await Promise.all([fetch('/api/v2/profile',{credentials:'include'}),fetch('/api/v2/attributes',{credentials:'include'})]);
+      const profile = await pRes.json(), catalogue = await aRes.json();
+      if (!pRes.ok || !aRes.ok) throw Error(profile.error || catalogue.error || 'Could not load your profile');
+      state.profileFacts = profile.attributes || {}; state.profileAttributes = catalogue.attributes || [];
+      const attrs = new Map(state.profileAttributes.map((a) => [a.id,a]));
+      const account = profile.account || user;
+      const sections = PROFILE_SECTIONS.map(([title,ids]) => {
+        const fields = ids.filter((id) => EDITABLE_PROFILE_FIELDS.includes(id) && attrs.has(id)).map((id) => {
+          const attr = attrs.get(id), fact = state.profileFacts[id], value = fact && fact.value;
+          return '<label class="mobile-profile-field" data-profile-wrap="' + esc(id) + '"><span>' + esc(attr.label) + '</span>' + profileControl(attr,value) + (attr.help ? '<small class="mobile-profile-help">' + esc(attr.help) + '</small>' : '') + '</label>';
+        }).join('');
+        return fields ? '<div class="mobile-profile-section"><h3>' + esc(title) + '</h3>' + fields + '</div>' : '';
+      }).join('');
+      const body = '<div class="mobile-profile-form"><div class="detail-eyebrow">Your information</div><h2>Edit profile</h2><p class="t2">These saved details are used by the same eligibility matcher as desktop.</p><div class="mobile-profile-section"><h3>Account</h3><label class="mobile-profile-field"><span>Name</span><input class="mobile-profile-input" name="account-name" value="' + esc(account.name || '') + '"></label><label class="mobile-profile-field"><span>Email</span><input class="mobile-profile-input" value="' + esc(account.email || '') + '" disabled><small class="mobile-profile-help">Email is managed by your sign-in provider.</small></label><label class="mobile-profile-field"><span>Mobile number</span><input class="mobile-profile-input" name="account-mobile" type="tel" inputmode="tel" value="' + esc(account.mobile || '') + '"></label></div>' + sections + '</div>';
+      openSheet(body,'<button type="button" class="btn" onclick="mobileSaveProfile()">Save profile</button><button type="button" class="btn b2" onclick="mobileCloseDetail()">Cancel</button>');
+      document.querySelectorAll('[data-profile-field]').forEach((el) => el.addEventListener('change',applyMobileProfileRules));
+      applyMobileProfileRules();
+    } catch (error) { showToast(error.message || 'Could not load your profile.'); }
+  }
+  function applyMobileProfileRules() {
+    const value = (id) => document.querySelector('[data-profile-field="' + id + '"]')?.value || '';
+    const hidden = {
+      num_children: value('marital_status') === 'never_married', num_sons: value('marital_status') === 'never_married', num_daughters: value('marital_status') === 'never_married',
+      ration_card_type: value('has_ration_card') === 'false', land_size_acres: value('owns_agricultural_land') === 'false',
+      current_course: !!value('education_status') && value('education_status') !== 'pursuing',
+      institution_type: !!value('education_status') && value('education_status') !== 'pursuing',
+      is_single_woman: !!value('gender') && value('gender') !== 'female',
+      disability_type: value('is_disabled') !== 'true', disability_percentage: value('is_disabled') !== 'true',
+    };
+    Object.entries(hidden).forEach(([id,isHidden]) => { const node = document.querySelector('[data-profile-wrap="' + id + '"]'); if (node) node.hidden = isHidden; });
+  }
+  async function saveProfile() {
+    const values = {};
+    document.querySelectorAll('[data-profile-field]').forEach((el) => {
+      const id = el.dataset.profileField, type = (state.profileAttributes.find((a) => a.id === id) || {}).type;
+      if (el.closest('[data-profile-wrap]')?.hidden) { values[id] = null; return; }
+      if (type === 'bool') values[id] = el.value === '' ? null : el.value === 'true';
+      else if (type === 'multi_enum') values[id] = Array.from(el.selectedOptions).map((o) => o.value);
+      else if (el.value === '') values[id] = null;
+      else if (type === 'int' || type === 'float') values[id] = Number(el.value);
+      else values[id] = el.value.trim();
+    });
+    const name = document.querySelector('[name="account-name"]')?.value.trim() || '';
+    const mobile = document.querySelector('[name="account-mobile"]')?.value.trim() || '';
+    const body = document.querySelector('.sb'); if (body) body.style.opacity = '.55';
+    try {
+      const response = await fetch('/api/v2/profile',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({account:{name,mobile},attributes:values})});
+      const data = await response.json(); if (!response.ok) throw Error(Object.values(data.errors || {})[0] || data.message || data.error || 'Could not save your profile');
+      state.user = Object.assign({},state.user || {},data.profile && data.profile.account || {},{profileScore:state.user && state.user.profileScore});
+      closeSheet(); try { await apiUser(); } catch (_) {} render(); showToast('Profile saved. Matches now use your updated details.');
+    } catch (error) { if (body) body.style.opacity = ''; showToast(error.message || 'Could not save your profile.'); }
+  }
+  function matchQuestions() {
+    const q = state.matchQuestions[0]; if (!q) return;
+    const options = q.options || [];
+    let control = '';
+    if (options.length) control = '<select id="mobile-match-answer" class="mobile-profile-input"' + (q.input === 'multi' ? ' multiple' : '') + (q.input === 'multi' ? '' : '><option value="">Choose an answer</option') + '>' + options.map((o,i) => '<option value="' + i + '">' + esc(o.label) + '</option>').join('') + '</select>';
+    else control = '<input id="mobile-match-answer" class="mobile-profile-input" type="' + (q.input === 'number' ? 'number' : q.input === 'date' ? 'date' : 'text') + '" placeholder="Your answer">';
+    openSheet('<div class="detail-eyebrow">Quick question · ' + state.matchQuestions.length + ' remaining</div><h2>' + esc(q.text || 'Please provide a detail') + '</h2>' + (q.help ? '<p class="t2">' + esc(q.help) + '</p>' : '') + control,'<button type="button" class="btn" onclick="mobileSubmitMatchAnswer()">Save and continue</button><button type="button" class="btn b2" onclick="mobileSkipMatchQuestion()">Skip</button>');
+    if (options.length) document.querySelector('#mobile-match-answer')._ymOptions = options;
+  }
+  async function submitMatchAnswer(skip) {
+    const q = state.matchQuestions[0]; if (!q) { closeSheet(); return; }
+    const control = document.querySelector('#mobile-match-answer'); let value;
+    if (!skip && control) {
+      if (q.options && q.options.length) { const indices = q.input === 'multi' ? Array.from(control.selectedOptions).map((o) => Number(o.value)) : (control.value === '' ? [] : [Number(control.value)]); if (!indices.length) { showToast('Choose an answer or skip this question.'); return; } value = q.input === 'multi' ? indices.map((i) => control._ymOptions[i].value) : control._ymOptions[indices[0]].value; }
+      else { value = control.value.trim(); if (!value) { showToast('Enter an answer or skip this question.'); return; } if (q.input === 'number') value = Number(value); }
+    }
+    try {
+      if (!skip) {
+        const response = await fetch('/api/v2/answers',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:[{attribute:q.attribute,value,question:q.text}],exclude:[],rerun:'fast'})});
+        const data = await response.json(); if (!response.ok) throw Error(data.message || data.error || 'Could not save answer');
+        if (data.matches) applyMatchData(data.matches);
+      }
+      if (skip) state.matchQuestions.shift(); closeSheet();
+      if (state.matchQuestions.length) matchQuestions(); else { render(); showToast('Your match results are up to date.'); }
+    } catch (error) { showToast(error.message || 'Could not save answer.'); }
+  }
+  function applyMatchData(data) {
+    state.matches = ['eligible','possible','ineligible'].flatMap((status) => (data[status] || []).map((item) => schemeFrom(item,String(status).toUpperCase())));
+    state.matchSummary = data.summary || null; state.matchQuestions = (data.questionnaire && data.questionnaire.questions) || []; state.matchChecked = true;
+    pollMatchAnalysis();
   }
   function applyScheme(id) {
     const scheme = state.selectedScheme; const url = scheme && Number(scheme.id) === Number(id) ? scheme.applicationLink : '';
@@ -512,6 +622,11 @@
   window.mobileUploadDocument = uploadDocument;
   window.mobileDeleteDocument = deleteDocument;
   window.mobileEditProfile = editProfile;
+  window.mobileToggleChat = () => { if (typeof window.toggleChat === 'function') window.toggleChat(); else showToast('The assistant is still loading. Try again in a moment.'); };
+  window.mobileSaveProfile = saveProfile;
+  window.mobileMatchQuestions = matchQuestions;
+  window.mobileSubmitMatchAnswer = () => submitMatchAnswer(false);
+  window.mobileSkipMatchQuestion = () => submitMatchAnswer(true);
   window.mobileOpenDashboard = () => { window.location.href = '/dashboard'; };
   window.mobileOpenOMR = () => { window.location.href = '/dashboard?open=omr'; };
   window.mobileOpenAdmin = () => { window.location.href = '/admin.html'; };

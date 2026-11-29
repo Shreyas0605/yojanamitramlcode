@@ -438,7 +438,8 @@ def send_sms_notification(phone_number, message):
 def get_config():
     """Serve public configuration to the frontend"""
     return jsonify({
-        'google_client_id': os.getenv('GOOGLE_CLIENT_ID', "886008127383-v80l90m0uukpgov20n0223n748ivcc5d.apps.googleusercontent.com")
+        'google_client_id': os.getenv('GOOGLE_CLIENT_ID', "886008127383-v80l90m0uukpgov20n0223n748ivcc5d.apps.googleusercontent.com"),
+        'public_app_url': os.getenv('PUBLIC_APP_URL') or os.getenv('RENDER_EXTERNAL_URL', '')
     })
 
 @app.route('/api/profile', methods=['GET'])

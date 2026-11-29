@@ -334,6 +334,27 @@ html,body{top:0!important;margin-top:0!important}
 }
 
 </style>
+<style id="landing-mobile-dock-fix">
+@media(max-width:900px) and (orientation:portrait){
+  body>nav.landing-dock{position:fixed!important;top:auto!important;left:50%!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:calc(100% - 28px)!important;max-width:460px!important;height:44px!important;min-height:44px!important;padding:2px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;justify-content:stretch!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:999px!important;background:rgba(22,22,26,.84)!important;mask-image:none!important;-webkit-mask-image:none!important;box-shadow:0 14px 38px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)!important}
+  body>nav.landing-dock>a,body>nav.landing-dock>button{width:100%!important;height:38px!important;min-height:38px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:1px 0!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#a1a1aa!important;text-decoration:none!important;font:600 8.5px/1 "Hanken Grotesk",system-ui,sans-serif!important;box-shadow:none!important}
+  body>nav.landing-dock .ic{width:16px!important;height:16px!important;flex:none!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
+  body>nav.landing-dock>.dock-ai{color:#ff9b5c!important}
+  #sr{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  .chatbot-fab-container{display:none!important}
+  #chatbox.chatbox{left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;width:auto!important;height:min(64dvh,540px)!important;max-height:calc(100dvh - 140px)!important;border-radius:24px!important}
+}
+@media(max-width:900px){
+html[data-theme="light"] .nav-ico{background:rgba(255,255,255,.78)!important;border-color:rgba(90,62,35,.22)!important;color:#28221d!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(80,50,20,.12)!important}
+html[data-theme="light"] .nav-ico:hover,html[data-theme="light"] .nav-ico.open{background:rgba(255,255,255,.96)!important;border-color:rgba(217,88,20,.45)!important;color:#201a16!important}
+html[data-theme="light"] .menu-dd{background:rgba(255,251,245,.97)!important;border-color:rgba(110,75,40,.18)!important;box-shadow:0 24px 60px rgba(70,45,20,.24),inset 0 1px 0 #fff!important}
+html[data-theme="light"] .menu-opt{color:#33281f!important}
+html[data-theme="light"] .menu-opt:hover,html[data-theme="light"] .menu-opt:focus-visible{background:rgba(217,88,20,.1)!important;color:#201711!important}
+html[data-theme="light"] body>nav.landing-dock{background:rgba(255,250,242,.9)!important;border-color:rgba(90,62,35,.18)!important;box-shadow:0 12px 30px rgba(70,45,20,.2),inset 0 1px 0 #fff!important}
+html[data-theme="light"] body>nav.landing-dock>a,html[data-theme="light"] body>nav.landing-dock>button{color:#716354!important}
+html[data-theme="light"] body>nav.landing-dock>.dock-ai{color:#d95814!important}
+}
+</style>
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lf" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#f97316"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="-0.6">YM</text></symbol>
@@ -376,6 +397,13 @@ html,body{top:0!important;margin-top:0!important}
 </div>
 <div id="google_translate_element" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
 <div id="sr"><main id="m"></main></div><div id="er"></div>
+<nav class="landing-dock" aria-label="App navigation">
+  <a href="/mobile_home.html" aria-label="Home"><svg class="ic" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="/mobile_app.html#dash" aria-label="Dashboard"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Dashboard</span></a>
+  <a href="/mobile_app.html#all" aria-label="Schemes"><svg class="ic" viewBox="0 0 24 24"><use href="#i-layers"/></svg><span>Schemes</span></a>
+  <a href="/mobile_app.html#vault" aria-label="My vault"><svg class="ic" viewBox="0 0 24 24"><use href="#i-wallet"/></svg><span>Vault</span></a>
+  <button type="button" class="dock-ai" aria-label="Open YojanaMitra AI assistant" onclick="toggleChat()"><svg class="ic" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0114 0v5a2 2 0 01-2 2h-3M5 10H4a2 2 0 00-2 2v2a2 2 0 002 2h2zM19 10h1a2 2 0 012 2v2a2 2 0 01-2 2h-1"/></svg><span>AI</span></button>
+</nav>
 <script>
 onerror=(m,u,l)=>{const e=document.getElementById('er');e.style.display='block';e.textContent='Error: '+m+' (line '+l+')'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

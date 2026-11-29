@@ -663,8 +663,27 @@ document.getElementById('register-form').onsubmit = async (e) => {
 
 let googleClientId = '';
 async function initiateGoogleLogin() {
-  if (/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(location.hostname)) {
-    showAlert('Google Sign-In requires localhost or HTTPS. Please use email & password on LAN IP.');
+  const hostname = location.hostname.toLowerCase();
+  const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1';
+  const isIpHost = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(hostname) || hostname.includes(':');
+  if ((!window.isSecureContext && !isLocalhost) || (isIpHost && !isLocalhost)) {
+    let secureUrl = '';
+    try {
+      const configRes = await fetch('/api/config', { credentials: 'include' });
+      const config = await configRes.json();
+      const candidate = new URL(config.public_app_url || '');
+      if (candidate.protocol === 'https:' && candidate.origin !== location.origin) secureUrl = candidate.href;
+    } catch (_) {}
+    showAlert('Google Sign-In requires a secure HTTPS app address. LAN IP addresses are not supported by Google.');
+    if (secureUrl) {
+      const alert = document.getElementById('auth-alert');
+      alert.appendChild(document.createElement('br'));
+      const link = document.createElement('a');
+      link.href = secureUrl;
+      link.textContent = 'Open the secure YojanaMitra site';
+      link.style.cssText = 'display:inline-block;margin-top:6px;color:inherit;text-decoration:underline;font-weight:700';
+      alert.appendChild(link);
+    }
     return;
   }
   try {
