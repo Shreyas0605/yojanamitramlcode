@@ -268,7 +268,7 @@ html,body{top:0!important;margin-top:0!important}
   .pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:0;padding:70px 16px 0 16px;align-items:start}
   .tg{display:none}
   .ex h2{font-size:clamp(2rem,9vw,3rem)}
-  .ds{font-size:.88rem;margin:8px 0 4px}
+  .ds{font-size:.88rem;margin:16px 0 18px}
   .hw{display:block;padding:0 0 0 8px;margin-top:0}
   .hw li{min-width:0;max-height:0;padding:0 0 0 30px;margin:0;overflow:hidden;border:0;border-radius:0;background:transparent;font-size:.82rem;line-height:1.3;overflow-wrap:anywhere;opacity:0;transform:translateY(4px);transition:max-height .24s ease,padding .24s ease,margin .24s ease,opacity .2s ease,transform .24s ease,color .35s}
   .hw li.on,.hw li.cur{max-height:6em;padding:5px 0 5px 30px;margin-bottom:4px;opacity:1;transform:translateY(0)}
@@ -292,6 +292,7 @@ html,body{top:0!important;margin-top:0!important}
 @media(max-width:900px){
 .hw li{display:grid;grid-template-rows:0fr;max-height:none;padding:0;margin:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:grid-template-rows .85s cubic-bezier(.22,1,.36,1),margin .85s cubic-bezier(.22,1,.36,1),opacity .7s ease,transform .85s cubic-bezier(.22,1,.36,1),color .35s}
 .hw li>span{display:block;min-height:0;overflow:hidden;padding:0 0 0 30px;transition:padding .85s cubic-bezier(.22,1,.36,1)}
+.hw li>span{text-decoration-line:underline;text-decoration-color:rgba(161,161,170,.42);text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-skip-ink:none}
 .hw li.on,.hw li.cur{grid-template-rows:1fr;max-height:none;padding:0;margin-bottom:4px;opacity:1;transform:none}
 .hw li.on>span,.hw li.cur>span{padding-top:5px;padding-bottom:5px}
 .hw li.cur{padding:0}
@@ -306,6 +307,32 @@ html,body{top:0!important;margin-top:0!important}
   .menu-opt:hover,.menu-opt:focus-visible{outline:none;background:rgba(255,255,255,.09);color:var(--tx0)}
   @keyframes menu-appear{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:none}}
 }
+/* Landscape phones use the full desktop scene composition and progression. */
+@media(max-width:900px) and (orientation:landscape){
+  body>nav{padding:16px 3vw 30px;background:radial-gradient(65% 130% at 18% 0%,rgba(217,88,20,.20),transparent 72%),radial-gradient(60% 120% at 82% 0%,rgba(242,122,46,.13),transparent 72%),linear-gradient(to bottom,var(--navg1) 0%,var(--navg2) 58%,var(--navg3) 100%);backdrop-filter:blur(42px) saturate(180%);-webkit-backdrop-filter:blur(42px) saturate(180%);border-bottom:1px solid var(--hv);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%)}
+  .nav-links{display:flex;gap:clamp(4px,1vw,12px)}
+  .nav-links a{padding:6px clamp(6px,1vw,12px);font-size:clamp(11px,1.6vw,14px)}
+  .nav-cta{display:inline-flex;padding:0 12px;font-size:clamp(11px,1.5vw,13px)}
+  .mobile-nav-menu{display:none}
+  .pin,.pin.rev{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);align-content:center;align-items:center;gap:2vw;padding:82px 3vw 8px}
+  .pin.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .pin.rev .ex{order:2}.pin.rev .stg{order:1}.pin.rev .wm{left:auto;right:2vw}
+  .tg{display:flex;font-size:clamp(11px,1.6vw,14px)}
+  .tg s{width:28px;height:28px;flex:none}.tg em{display:none}
+  .ex h2{font-size:clamp(1.7rem,4.5vw,2.8rem);margin:10px 0 0}
+  .ds{font-size:clamp(.75rem,1.65vw,.95rem);line-height:1.35;margin:10px 0 12px}
+  .hw{display:block;padding:0 0 0 30px;margin:0}
+  .hw li{display:block;grid-template-rows:none;max-height:none;padding:5px 0;margin:0;overflow:visible;font-size:clamp(.7rem,1.45vw,.88rem);line-height:1.3;opacity:1;transform:none}
+  .hw li>span{display:inline;min-height:0;overflow:visible;padding:0;text-decoration:none}
+  .hw li.on,.hw li.cur{max-height:none;padding:5px 0;margin-bottom:0;opacity:1;transform:none}
+  .hw li.cur{padding-left:5px}.hw li.on>span,.hw li.cur>span{padding:0}
+  .hw li i{left:-30px;top:6px;width:20px;height:20px;font-size:.62rem}
+  .hw:before,.hw .rf{display:block;left:9px}
+  .stg{height:calc(100svh - 90px);min-height:0;max-height:620px;align-self:center;margin:0!important}
+  .cv{top:50%;margin:-310px 0 0 -450px;transform-origin:center}
+  .wm{display:block}#dots{display:grid}
+}
+
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -572,7 +599,7 @@ const fl=ln(p,a+.045,a+.065);$('#zit'+i).textContent=ty(f[1],fl);$('#zin'+i).cla
 R.j=p=>{};
 /* shared scene chrome */
 const sts=$$('.sc').map((el,i)=>({dr:(SC[i]&&SC[i].rv!=null?SC[i].rv:i%2)?1:-1,pos:[0,0],rh:0,el,k:el.dataset.s,th:(SC.find(s=>s.k==el.dataset.s)||{}).th,pm:(SC.find(s=>s.k==el.dataset.s)||{}).pm,cur:-1,tgt:0,ex:el.querySelector('.ex'),stg:el.querySelector('.stg'),wm:el.querySelector('.wm'),h2:el.querySelector('.ex h2'),go:0,tag:el.querySelector('.tg'),ds:el.querySelector('.ds'),lis:[...el.querySelectorAll('.hw li')],rf:el.querySelector('.hw .rf'),hw:el.querySelector('.hw'),sig:''}));
-const mobileLanding=matchMedia('(max-width:900px)').matches;
+let mobileLanding=matchMedia('(max-width:900px) and (orientation:portrait)').matches;
 const bf=(p,th)=>{if(p<th[0])return 0;let i=0;th.forEach((v,j)=>{if(p>=v)i=j});const nx=th[i+1]!=null?th[i+1]:Math.min(1,th[i]+.15);return cl((i+ln(p,th[i],nx))/(th.length-1))};
 function chrome(s,p,e,x){if(!s.ex)return;
 if(s.h2){if(!s.go&&e>.5){s.go=1;s.h2.classList.add('go')}else if(s.go&&e<.2){s.go=0;s.h2.classList.remove('go')}}
@@ -583,7 +610,7 @@ T(s.ex,{y:-x*70,o:1-x*1.25});const ee=to(e,.02,1),initY=mobileLanding?0:120,init
 if(s.wm)s.wm.style.transform=`translateY(${-p*90}px)`;
 let c=0;s.th.forEach((v,i)=>{if(p>=v)c=i});s.lis.forEach((l,i)=>{l.classList.toggle('on',p>=s.th[i]&&i<c);l.classList.toggle('cur',i==c)});const n=s.pos.length;if(n>1){const v=bf(p,s.th)*(n-1),i0=Math.min(n-2,Math.floor(v));s.rf.style.height=(s.pos[i0]+(s.pos[i0+1]-s.pos[i0])*(v-i0))+'px'}}
 const railFit=()=>sts.forEach(s=>{if(!s.hw||s.lis.length<2||!s.hw.offsetHeight)return;const t0=s.lis[0].offsetTop+21;s.pos=s.lis.map(l=>l.offsetTop+21-t0);s.rh=s.pos[s.pos.length-1];s.hw.style.setProperty('--rt',t0+'px');s.hw.style.setProperty('--rh',s.rh+'px')});
-const fit=()=>{railFit();$$('.stg').forEach(s=>{const b=s.getBoundingClientRect();s.querySelector('.cv').style.setProperty('--k',Math.min(b.width/900,b.height/620,1.3))});Object.keys(CC).forEach(k=>delete CC[k])};fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fit()});
+const fit=()=>{mobileLanding=matchMedia('(max-width:900px) and (orientation:portrait)').matches;railFit();$$('.stg').forEach(s=>{const b=s.getBoundingClientRect();s.querySelector('.cv').style.setProperty('--k',Math.min(b.width/900,b.height/620,1.3))});Object.keys(CC).forEach(k=>delete CC[k])};fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fit()});
 let GX=72,GY=50;
 sts.forEach(s=>{try{R[s.k](0);if(s.th)chrome(s,0,0,0)}catch(e){console.error(s.k,e)}});
 let LS=0,VR=1,LR=1,VCA=[];
