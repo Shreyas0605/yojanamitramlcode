@@ -7142,6 +7142,12 @@ def _load_bundled_scheme_catalog():
         condition_columns = {column.name for column in Condition.__table__.columns}
         scheme_rows = [{key: value for key, value in row.items() if key in scheme_columns} for row in scheme_rows]
         condition_rows = [{key: value for key, value in row.items() if key in condition_columns} for row in condition_rows]
+        scheme_ids = {row.get('id') for row in scheme_rows if row.get('id') is not None}
+        valid_condition_rows = [row for row in condition_rows if row.get('scheme_id') in scheme_ids]
+        orphan_condition_count = len(condition_rows) - len(valid_condition_rows)
+        condition_rows = valid_condition_rows
+        if orphan_condition_count:
+            print(f"Skipped {orphan_condition_count} catalog conditions with no matching scheme.")
         for row in scheme_rows:
             if isinstance(row.get('expires_at'), str):
                 row['expires_at'] = date.fromisoformat(row['expires_at'])
