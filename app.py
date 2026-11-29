@@ -7126,6 +7126,15 @@ def _load_bundled_scheme_catalog():
         for row in scheme_rows:
             if isinstance(row.get('expires_at'), str):
                 row['expires_at'] = date.fromisoformat(row['expires_at'])
+            # Older SQLite data accepted provider labels in this integer field.
+            # PostgreSQL correctly rejects those strings, so preserve numeric
+            # versions and clear non-numeric legacy labels during catalog import.
+            extraction_version = row.get('extraction_version')
+            if extraction_version is not None:
+                try:
+                    row['extraction_version'] = int(extraction_version)
+                except (TypeError, ValueError):
+                    row['extraction_version'] = None
 
         for offset in range(0, len(scheme_rows), 500):
             db.session.execute(Scheme.__table__.insert(), scheme_rows[offset:offset + 500])
