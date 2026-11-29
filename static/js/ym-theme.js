@@ -23,6 +23,7 @@
     syncPageTheme(document.documentElement.getAttribute('data-theme') || 'dark');
     if (document.getElementById('theme-switch')) return;
 
+    var slot = document.querySelector('.ym-pill-theme-slot');
     var bar = document.getElementById('utility-bar');
     var btn = document.createElement('button');
     btn.className = 'ym-theme-switch';
@@ -43,7 +44,9 @@
       syncPageTheme(next);
     });
 
-    if (bar) {
+    if (slot) {
+      slot.appendChild(btn);
+    } else if (bar) {
       bar.insertBefore(btn, bar.firstChild);
     } else {
       btn.classList.add('ym-theme-switch-floating');

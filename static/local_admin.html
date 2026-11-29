@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Center | YojanaMitra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="css/nav-pill.css?v=1" rel="stylesheet">
+  <script src="js/nav-pill.js?v=1" defer></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0c0f;--panel:#17181c;--panel2:#1e1f24;--line:rgba(255,255,255,.13);--muted:#a5a6af;--orange:#ff7900;--green:#19d68a;--n-bg:rgba(0,0,0,.45);--n-border:rgba(255,255,255,.1);--n-text:#fff;--n-link-hover:rgba(255,255,255,.1);--n-logo-bg:#5560f5;--n-shadow:0 10px 40px rgba(0,0,0,.2)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 45%,rgba(249,115,22,.055),transparent 42%),var(--bg);color:#f5f5f7;font:14px 'Plus Jakarta Sans',sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}.topbar{height:76px;padding:8px 24px;position:sticky;top:0;z-index:20;background:rgba(12,13,16,.82);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.08)}.topbar-inner{height:60px;max-width:1540px;margin:auto;padding:0 16px;display:flex;align-items:center;gap:30px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:rgba(20,21,25,.66);box-shadow:0 8px 30px #0004}
+    .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;white-space:nowrap}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(140deg,#514cff,#362ce8);font-size:12px;box-shadow:0 4px 14px #3229d955}.topnav{display:flex;align-items:center;gap:7px;margin:auto}.topnav a{height:58px;display:flex;align-items:center;padding:0 16px;color:#e2e2e7;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.topnav a:hover,.topnav a.active{color:var(--orange)}.topnav a.active{border-color:var(--orange);font-weight:700}.top-actions{display:flex;align-items:center;gap:10px;white-space:nowrap}.theme-toggle,.top-dashboard{border:1px solid var(--line);border-radius:30px;color:#fff;background:rgba(255,255,255,.06);padding:10px 14px}.theme-toggle{width:48px;height:42px}.top-dashboard,.btn-primary{background:linear-gradient(100deg,#ff8612,#ff6d00);border:0;color:#fff;font-weight:800;box-shadow:0 5px 20px #f9731640}.page{max-width:1580px;margin:0 auto;padding:27px 44px 70px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.heading-copy .eyebrow{display:inline-flex;gap:9px;align-items:center;color:#ff951f;background:rgba(255,121,0,.1);border:1px solid rgba(255,121,0,.25);border-radius:22px;padding:8px 14px;font-size:12px;font-weight:800}.heading-copy h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.04em;margin:14px 0 4px}.heading-copy p{color:#b1b2bb;font-size:15px;margin:0}.center-identity{display:flex;align-items:center;gap:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:17px 22px;min-width:480px;box-shadow:inset 0 1px rgba(255,255,255,.04)}.identity-place{display:flex;align-items:center;gap:13px;flex:1;min-width:0}.identity-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#27282d;color:#fff;font-size:16px}.identity-place small,.identity-meta small{display:block;color:#c4c4cb;font-size:12px;margin-bottom:5px}.identity-place strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.identity-meta{border-left:1px solid var(--line);padding-left:24px;min-width:110px}.identity-meta strong{font-size:15px}.identity-status{display:flex;align-items:center;gap:8px}.identity-status i{color:var(--green);font-size:12px}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:27px}.stat-card,.surface{border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:inset 0 1px rgba(255,255,255,.035)}.stat-card{min-height:98px;display:flex;align-items:center;gap:17px;padding:16px 21px}.stat-icon{width:60px;height:60px;flex:0 0 60px;border-radius:16px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:23px;color:#eee}.stat-number{font-size:28px;font-weight:800;line-height:1.1}.stat-label{color:#e3e3e6;margin-top:4px}.stat-trend{color:var(--green);font-size:12px;margin-left:9px;font-weight:700}
+    .workspace{display:grid;grid-template-columns:310px minmax(0,1fr);gap:28px;align-items:stretch}.side-menu{padding:16px 12px;min-height:530px}.side-button{width:100%;display:flex;align-items:center;gap:15px;padding:15px 17px;border:1px solid transparent;border-bottom:1px solid rgba(255,255,255,.06);background:none;color:#e8e8ed;text-align:left;font-weight:600;font-size:14px}.side-button i{width:22px;text-align:center;font-size:17px}.side-button:hover{background:rgba(255,255,255,.04)}.side-button.active{border:1px solid rgba(255,121,0,.85);border-radius:12px;background:rgba(255,121,0,.13);color:#ff9222;margin-bottom:4px}.side-count{margin-left:auto;background:var(--orange);color:white;border-radius:50%;min-width:25px;height:25px;display:grid;place-items:center;font-size:12px}.workspace-main{min-width:0}.center-view{display:none}.center-view.active{display:block}.surface{padding:20px;margin-bottom:18px}.surface-title{display:flex;align-items:flex-start;gap:15px;margin-bottom:18px}.surface-title>i{font-size:27px;margin-top:2px}.surface-title h2{font-size:20px;letter-spacing:-.03em;margin:0 0 4px}.surface-title p{color:#c5c5cc;margin:0;line-height:1.5}.search-row{display:grid;grid-template-columns:95px minmax(0,1fr) 230px;gap:14px;align-items:center}.search-label{padding:13px 16px;background:rgba(255,255,255,.045);border-radius:11px;text-align:center;font-weight:700}.search-input,.answer input,.answer select,.file-input{width:100%;min-height:46px;padding:12px 15px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.04);color:#f5f5f7;outline:0}.search-input:focus,.answer input:focus,.answer select:focus{border-color:#ff8612;box-shadow:0 0 0 3px rgba(255,121,0,.13)}.btn{min-height:44px;border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:11px 17px;background:rgba(255,255,255,.06);color:#f4f4f5;font-weight:800}.btn:hover{background:rgba(255,255,255,.11)}.btn-primary{background:linear-gradient(100deg,#ff8612,#ff6d00);border:0}.btn-primary:hover,.top-dashboard:hover{filter:brightness(1.08)}.btn:disabled{opacity:.55;cursor:wait}
+    .user-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.eyebrow{color:#ff9222;text-transform:uppercase;font-weight:800;letter-spacing:.13em;font-size:11px}.muted{color:var(--muted);line-height:1.55}.badge{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.065);color:#f6f6f8;padding:7px 11px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}.user-work-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.9fr);gap:18px;align-items:start}.questionnaire-title{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:15px}.questionnaire-title h2{margin:0 0 5px}.questionnaire-title p{margin:0;color:#c2c2ca}.questionnaire-card{display:grid;grid-template-columns:1fr;gap:0;margin-top:14px}.question{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.15)}.question h3{font-size:14px;line-height:1.5;margin:0 0 10px}.answer input,.answer select{min-height:42px}.answer select[multiple]{height:112px}.answer small{display:block;color:var(--muted);margin-top:7px}.question input[type=radio],.question input[type=checkbox]{accent-color:#ff8a00}.actions-panel{position:sticky;top:100px}.action-button{width:100%;display:flex;align-items:center;text-align:left;gap:17px;padding:13px 15px;margin-top:11px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);color:#fff}.action-button:hover,.action-button.highlight{border-color:#ff850e;box-shadow:0 0 0 1px rgba(255,121,0,.15),inset 0 0 22px rgba(255,121,0,.08)}.action-button i{width:28px;text-align:center;font-size:22px}.action-button strong{display:block;font-size:14px}.action-button small{display:block;color:#c1c1c8;margin-top:3px;font-size:11.5px}.upload-inline{margin-top:12px}.upload-inline .file-input{font-size:12px;padding:8px;min-height:42px}.status{color:#fdba74;margin-top:12px;white-space:pre-wrap}.status.error,.error{color:#fca5a5}.results{display:grid;gap:10px;margin-top:14px}.scheme{border:1px solid var(--line);border-radius:13px;background:rgba(0,0,0,.15);padding:16px}.scheme h3{font-size:16px;margin:0 0 4px}.scheme p{color:#c3c3ca;line-height:1.5}.empty-state{padding:23px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;color:var(--muted);line-height:1.5}.table-wrap{overflow:auto}.records-table{width:100%;border-collapse:collapse}.records-table th,.records-table td{padding:13px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.09);white-space:nowrap}.records-table th{color:#a8a8b1;text-transform:uppercase;letter-spacing:.07em;font-size:10px}.record-open{border:0;background:none;color:#ff9222;font-weight:700}.light-theme{--bg:#f3f0eb;--panel:#fff;--panel2:#f5f3f0;--line:rgba(15,17,22,.14);color:#191919;background:radial-gradient(ellipse at 75% 45%,rgba(249,115,22,.11),transparent 42%),#f3f0eb}.light-theme .topbar{background:rgba(247,245,242,.86)}.light-theme .topbar-inner,.light-theme .stat-card,.light-theme .surface{background:rgba(255,255,255,.78)}.light-theme .topnav a,.light-theme .side-button,.light-theme .brand,.light-theme .identity-place strong,.light-theme .identity-meta strong,.light-theme .surface-title h2,.light-theme .question h3,.light-theme .btn,.light-theme .action-button{color:#201d19}.light-theme .heading-copy p,.light-theme .identity-place small,.light-theme .identity-meta small,.light-theme .surface-title p,.light-theme .questionnaire-title p,.light-theme .action-button small{color:#666}.light-theme .search-label,.light-theme .stat-icon,.light-theme .identity-icon{background:#eee8e1;color:#26211c}.light-theme .search-input,.light-theme .answer input,.light-theme .answer select,.light-theme .file-input{background:#fff;color:#1d1d1f}.light-theme .question{border-color:rgba(0,0,0,.12)}.light-theme .side-button.active{color:#e86600;background:#fff1e3}.light-theme .btn-primary,.light-theme .top-dashboard{color:#fff}
+    /* Compact component sizing keeps the dashboard cards balanced and readable. */
+    .page{padding-top:112px;padding-bottom:56px}
+    .page-heading{margin-bottom:19px;gap:18px}
+    .center-identity{padding:13px 18px;gap:20px;border-radius:15px}
+    .identity-icon{width:38px;height:38px}
+    .stats-grid{gap:13px;margin-bottom:20px}
+    .stat-card{min-height:82px;padding:12px 16px;gap:13px;border-radius:15px}
+    .stat-icon{width:48px;height:48px;flex-basis:48px;border-radius:13px;font-size:19px}
+    .stat-number{font-size:25px}
+    .workspace{grid-template-columns:275px minmax(0,1fr);gap:20px}
+    .side-menu{min-height:460px;padding:12px 10px;border-radius:16px}
+    .side-button{gap:12px;padding:12px 14px;font-size:13px}
+    .surface{padding:17px;border-radius:16px}
+    .user-work-grid{gap:14px}
+    .actions-panel{padding:14px!important}
+    .action-button{gap:13px;padding:10px 12px;margin-top:9px;border-radius:11px}
+    .action-button i{font-size:19px}
+    .action-button strong{font-size:13px}
+    .question{padding:11px 3px}
+    .question h3{font-size:13px;margin-bottom:8px}
+    .search-input,.answer input,.answer select{min-height:42px}
+     .answer select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff9222' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+     .answer select option{background:#1b1c20;color:#f5f5f7}.answer select option:checked{background:#63340f;color:#fff}
+     input[type=file],.file-input{color:#f5f5f7;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:7px;min-height:44px}
+     input[type=file]::file-selector-button,.file-input::file-selector-button{font:700 12px 'Plus Jakarta Sans',sans-serif;color:#fff;background:linear-gradient(100deg,#ff8612,#ff6d00);border:0;border-radius:8px;padding:9px 14px;margin:0 12px 0 0;cursor:pointer;box-shadow:0 4px 12px rgba(249,115,22,.2);transition:filter .18s,transform .18s}
+     input[type=file]::file-selector-button:hover,.file-input::file-selector-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+     .light-theme .answer select option{background:#fff;color:#222}.light-theme .answer select option:checked{background:#ffe4ca;color:#7a3500}
+     .light-theme input[type=file],.light-theme .file-input{color:#29231d;background:linear-gradient(135deg,#fff,#f8f2eb);border-color:rgba(80,55,30,.2)}
+    #global-header{position:fixed;top:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;height:64px;background:var(--n-bg)!important;backdrop-filter:blur(32px) saturate(200%)!important;-webkit-backdrop-filter:blur(32px) saturate(200%)!important;border:1px solid var(--n-border)!important;border-radius:40px!important;padding:0 12px 0 20px!important;display:flex!important;align-items:center!important;gap:16px!important;z-index:1000!important;box-shadow:var(--n-shadow)!important;transition:background .4s,border .4s,box-shadow .4s,top .4s}
+    #global-header .logo{display:flex;align-items:center;gap:10px;margin:0;color:var(--n-text)!important;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;text-decoration:none!important;white-space:nowrap}
+    #global-header .logo-mark{width:32px;height:32px;background:var(--n-logo-bg)!important;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:.68rem;font-weight:800}
+    #global-header nav{display:flex;align-items:center;gap:6px;margin:0!important}
+    #global-header nav a{padding:10px 15px;border-radius:30px;color:var(--n-text)!important;font-size:.86rem;font-weight:500;transition:all .2s;background:transparent;opacity:.85;text-decoration:none!important;white-space:nowrap}
+    #global-header nav a:hover{background:var(--n-link-hover)!important;opacity:1}#global-header nav a.active{background:transparent!important;color:var(--n-text)!important;font-weight:800;opacity:1;text-shadow:0 0 10px rgba(85,96,245,.4)}
+    #global-header .header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap}
+    #global-header .admin-link{margin-right:5px;font-size:.86rem;font-weight:700;color:#f97316;text-decoration:none!important;opacity:.85}#global-header .admin-link:hover{opacity:1}
+    #global-header .btn-login{padding:10px 16px;border:0!important;border-radius:30px;font-size:.84rem;font-weight:600;color:var(--n-text);transition:all .2s;text-decoration:none!important;background:transparent;cursor:pointer}#global-header .btn-login:hover{background:var(--n-link-hover)}
+    #global-header .btn-dashboard{background:#f97316!important;color:#fff!important;padding:10px 19px;border:0;border-radius:30px;font-size:.84rem;font-weight:700;box-shadow:0 4px 14px rgba(249,115,22,.3);transition:all .2s;text-decoration:none!important;white-space:nowrap}#global-header .btn-dashboard:hover{background:#ea6a0a!important;transform:translateY(-1px);box-shadow:0 6px 18px rgba(249,115,22,.4)}
+    #global-header .nav-theme-toggle{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--n-border);border-radius:50%;background:rgba(255,255,255,.06);color:var(--n-text)}
+    .light-theme #global-header{--n-bg:rgba(248,246,242,.86);--n-border:rgba(20,20,24,.12);--n-text:#181818;--n-link-hover:rgba(20,20,24,.07);--n-shadow:0 10px 35px rgba(0,0,0,.12)}
+    .light-theme #global-header .nav-theme-toggle{background:rgba(0,0,0,.05)}
+    @media(max-width:1120px){#global-header{gap:8px!important;padding:0 9px 0 14px!important}#global-header nav{gap:0}#global-header nav a{padding:10px 9px;font-size:.78rem}#global-header .header-actions{gap:4px}#global-header .btn-dashboard{padding:9px 12px}}
+    @media(max-width:900px){#global-header nav a{padding:9px 7px;font-size:.72rem}#global-header .logo{font-size:.9rem}#global-header .admin-link{display:none}}
+    @media(max-width:1050px){.page{padding:112px 24px 48px}.workspace{grid-template-columns:250px minmax(0,1fr)}.page-heading{align-items:flex-start;flex-direction:column}.center-identity{min-width:0;width:100%}.user-work-grid{grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr)}}
+    @media(max-width:760px){#global-header{top:8px;width:calc(100% - 16px);max-width:none;height:auto;min-height:58px;flex-wrap:wrap;padding:9px 12px!important;border-radius:18px!important;justify-content:space-between}#global-header nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}#global-header nav a{font-size:12px;padding:8px 11px}#global-header .header-actions{margin-left:auto}#global-header .btn-dashboard{font-size:11px;padding:8px 11px}.page{padding:102px 14px 50px}.page-heading{gap:15px;margin-bottom:18px}.heading-copy h1{font-size:27px}.heading-copy p{font-size:13px}.center-identity{gap:14px;padding:14px}.identity-meta{padding-left:14px;min-width:80px}.identity-place strong{font-size:12px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.stat-card{min-height:80px;padding:12px;gap:10px}.stat-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:17px}.stat-number{font-size:22px}.stat-label{font-size:11px}.stat-trend{display:none}.workspace{display:block}.side-menu{display:flex;overflow:auto;min-height:0;padding:8px;margin-bottom:14px;gap:6px}.side-button{flex:0 0 auto;width:auto;border:1px solid transparent;padding:10px 12px;border-radius:10px;font-size:12px}.side-button.active{margin:0}.side-button i{width:auto}.search-row{grid-template-columns:1fr;gap:8px}.search-label{text-align:left;padding:9px 12px}.surface{padding:15px}.surface-title h2{font-size:17px}.user-work-grid{grid-template-columns:1fr}.actions-panel{position:static}.questionnaire-title{flex-direction:column}.questionnaire-card{margin-top:8px}.records-table th,.records-table td{padding:10px 8px}.table-wrap{margin:0 -5px}}
+    @media(prefers-reduced-motion:no-preference){.surface,.stat-card{transition:transform .18s ease,border-color .18s ease}.stat-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}}
+  </style>
+</head>
+<body>
+  <header id="global-header">
+    <a class="logo" href="/"><div class="logo-mark">YM</div>YojanaMitra</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a><a href="all_schemes.html">All Schemes</a><a href="vault.html">My Vault</a><a href="local_admin.html" class="active" aria-current="page">Cyber Center</a>
+    </nav>
+    <div class="header-actions">
+      <a class="admin-link" href="admin.html">Admin</a>
+      <button class="btn-login" onclick="localAdminLogout()">Log out</button>
+      <a class="btn-dashboard" href="dashboard.html">My Dashboard</a>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-heading">
+      <div class="heading-copy"><span class="eyebrow"><i class="fa-solid fa-desktop"></i> Cyber Center · Local Admin</span><h1>Cyber Center Operations</h1><p>Run beneficiary questionnaires, manage submissions, and generate eligibility lists.</p></div>
+      <div class="center-identity"><div class="identity-place"><span class="identity-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>Cyber Center</small><strong id="center-name">Loading center…</strong></div></div><div class="identity-meta"><small>Center ID</small><strong id="center-id">—</strong></div><div class="identity-meta"><small>Status</small><strong class="identity-status"><i class="fa-solid fa-circle"></i><span id="center-status">Active</span></strong></div></div>
+    </div>
+
+    <section class="stats-grid" aria-label="Cyber Center activity">
+      <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-people-group"></i></span><div><div><strong class="stat-number" id="stat-assisted">0</strong><span class="stat-trend" id="stat-assisted-trend"></span></div><div class="stat-label">People Assisted</div></div></article>
+      <article class="stat-card"><span class="stat-icon"><i class="fa-regular fa-clipboard"></i></span><div><div class="stat-number" id="stat-printed">0</div><div class="stat-label">Questionnaires Printed</div></div></article>
+      <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><div><div class="stat-number" id="stat-uploaded">0</div><div class="stat-label">Answer Sheets Uploaded</div></div></article>
+      <article class="stat-card"><span class="stat-icon"><i class="fa-regular fa-circle-check"></i></span><div><div class="stat-number" id="stat-eligible">0</div><div class="stat-label">Eligible Schemes Identified</div></div></article>
+    </section>
+
+    <div class="workspace">
+      <aside class="surface side-menu" aria-label="Cyber Center sections">
+        <button class="side-button active" data-center-view="processing"><i class="fa-regular fa-file-lines"></i>Questionnaire &amp; Processing</button>
+        <button class="side-button" data-center-view="bulk"><i class="fa-solid fa-cloud-arrow-up"></i>Bulk Upload</button>
+        <button class="side-button" data-center-view="eligible"><i class="fa-solid fa-list-check"></i>Eligible List</button>
+        <button class="side-button" data-center-view="records"><i class="fa-solid fa-users"></i>User Records</button>
+        <button class="side-button" data-center-view="pending"><i class="fa-solid fa-shield-halved"></i>Pending Verification<span class="side-count" id="pending-count">0</span></button>
+        <button class="side-button" data-center-view="reports"><i class="fa-solid fa-chart-column"></i>Reports &amp; Logs</button>
+        <button class="side-button" data-center-view="settings"><i class="fa-solid fa-gear"></i>Center Settings</button>
+      </aside>
+
+      <div class="workspace-main">
+        <section class="center-view active" data-center-panel="processing">
+          <div class="surface">
+            <div class="surface-title"><i class="fa-regular fa-file-lines"></i><div><h2>Run Questionnaire for a User</h2><p>Fetch a user's scheme questionnaire, print it, or upload the completed answer sheet.</p></div></div>
+            <form class="search-row" id="user-search-form"><span class="search-label">User ID</span><input class="search-input" id="member-id-input" type="text" placeholder="YM-000123" autocomplete="off" required><button class="btn btn-primary" id="lookup-button">Fetch Questionnaire</button></form>
+            <div id="lookup-status" class="status" role="status"></div>
+          </div>
+
+          <section class="surface" id="user-workspace" style="display:none">
+            <div class="user-work-grid">
+              <div>
+                <div class="questionnaire-title"><div><h2>Questionnaire – <span id="user-member-id"></span></h2><p id="user-name"></p><p id="user-meta" class="muted" style="margin:4px 0 0"></p></div><span id="questionnaire-progress" class="badge">Loading questions</span></div>
+                <div id="questionnaire-summary" class="muted"></div>
+                <div id="questionnaire-card" class="questionnaire-card"></div>
+                <button class="btn secondary" onclick="saveOnlineAnswers()" id="save-answers-button" style="margin-top:15px">Save questionnaire answers</button>
+              </div>
+              <aside class="surface actions-panel" style="margin:0;padding:16px">
+                <div class="surface-title" style="margin-bottom:9px"><i class="fa-solid fa-file-signature"></i><div><h2>Actions</h2></div></div>
+                <button class="action-button" onclick="printQuestionnaire()"><i class="fa-solid fa-print"></i><span><strong>Print Questionnaire</strong><small>Generate a printable copy for offline filling</small></span></button>
+                <label class="action-button highlight" for="user-scan-files"><i class="fa-solid fa-cloud-arrow-up"></i><span><strong>Upload Answer Sheet</strong><small>Choose scanned or photographed answer pages</small></span></label>
+                <div id="user-upload-panel" class="upload-inline" style="display:none"><input class="file-input" id="user-scan-files" type="file" accept="image/*" multiple><button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="uploadUserScans()">Scan uploaded pages</button><div id="user-scan-results" class="results"></div></div>
+                <button class="action-button" onclick="printEligibleSchemes()"><i class="fa-solid fa-list-check"></i><span><strong>Generate Eligible List</strong><small>Check and print this user's eligible schemes</small></span></button>
+                <button class="btn btn-primary" onclick="printEligibleSchemes()" style="width:100%;margin-top:12px"><i class="fa-solid fa-check"></i> View Eligibility Result <i class="fa-solid fa-arrow-right"></i></button>
+                <div id="user-action-status" class="status"></div>
+              </aside>
+            </div>
+          </section>
+          <div class="empty-state" id="processing-empty">Enter a user ID to load the live questionnaire and available actions.</div>
+        </section>
+
+        <section class="center-view" data-center-panel="bulk">
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-cloud-arrow-up"></i><div><h2>Bulk Upload Answer Sheets</h2><p>Upload printed questionnaire pages. The unique sheet code routes each page to its account and recognized answers are saved to that user.</p></div></div><input class="file-input" id="bulk-scan-files" type="file" accept="image/*" multiple><div style="margin-top:14px"><button class="btn btn-primary" onclick="bulkScan()"><i class="fa-solid fa-camera"></i> Scan selected pages</button></div><div id="bulk-scan-results" class="results"></div></div>
+        </section>
+
+        <section class="center-view" data-center-panel="eligible">
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-list-check"></i><div><h2>Generate Eligible List</h2><p>Enter a user ID to recalculate current eligibility and print each matching scheme with its document checklist.</p></div></div><form class="search-row" id="eligible-user-form"><span class="search-label">User ID</span><input class="search-input" id="eligible-member-id" type="text" placeholder="YM-000123" required><button class="btn btn-primary" id="eligible-fetch-button">Fetch &amp; Print List</button></form><div id="eligible-status" class="status" role="status"></div></div>
+        </section>
+
+        <section class="center-view" data-center-panel="records"><div class="surface"><div class="surface-title"><i class="fa-solid fa-users"></i><div><h2>Users Assisted</h2><p>Recent beneficiary records opened or updated through this center.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Email</th><th>Last activity</th><th></th></tr></thead><tbody id="recent-users-body"></tbody></table></div></div></section>
+
+        <section class="center-view" data-center-panel="pending"><div class="surface"><div class="surface-title"><i class="fa-solid fa-shield-halved"></i><div><h2>Pending Verification</h2><p>Scanned answers that need a human review before relying on the result.</p></div></div><div id="pending-review-summary" class="empty-state">No answer sheets are currently awaiting review.</div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Recent activity</th><th></th></tr></thead><tbody id="pending-users-body"></tbody></table></div></div></section>
+
+        <section class="center-view" data-center-panel="reports"><div class="surface"><div class="surface-title"><i class="fa-solid fa-chart-column"></i><div><h2>Reports &amp; Logs</h2><p>Recent user activity recorded for this Cyber Center.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Last activity</th><th>Updated</th></tr></thead><tbody id="activity-log-body"></tbody></table></div></div></section>
+
+        <section class="center-view" data-center-panel="settings"><div class="surface"><div class="surface-title"><i class="fa-solid fa-gear"></i><div><h2>Center Settings</h2><p>Cyber Center identity and active access.</p></div></div><div class="scheme"><p><strong>Center name</strong><br><span id="settings-center-name">Loading…</span></p><p><strong>Center ID</strong><br><span id="settings-center-id">—</span></p><p><strong>Access status</strong><br><span id="settings-center-status">—</span></p></div><button class="btn secondary" onclick="localAdminLogout()">Sign out of this center</button></div></section>
+      </div>
+    </div>
+  </main>
+  <script src="js/ym-core.js?v=5"></script>
+  <script>
+    let activeMemberId = '';
+    let activeSheetCode = '';
+    let activeQuestions = [];
+    const $ = (selector) => document.querySelector(selector);
+    const escapeHtml = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const apiError = (data, response) => data.message || data.error || `Request failed (HTTP ${response.status})`;
+    const userEndpoint = (suffix) => '/api/v2/center/users/' + encodeURIComponent(activeMemberId) + suffix;
+    let centerDashboard = null;
+
+    function setCenterView(name) {
+      document.querySelectorAll('[data-center-view]').forEach(button => button.classList.toggle('active', button.dataset.centerView === name));
+      document.querySelectorAll('[data-center-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.centerPanel === name));
+    }
+
+    document.querySelectorAll('[data-center-view]').forEach(button => button.addEventListener('click', () => setCenterView(button.dataset.centerView)));
+    window.setCenterTheme = function (mode) {
+      document.body.classList.toggle('light-theme', mode === 'light');
+      localStorage.setItem('ym-center-theme', mode === 'light' ? 'light' : 'dark');
+    };
+    window.setCenterTheme(localStorage.getItem('ym-center-theme') === 'light' ? 'light' : 'dark');
+
+    function actionLabel(action) {
+      return ({questionnaire_open:'Questionnaire opened',answers_saved:'Answers saved',questionnaire_print:'Questionnaire printed',sheet_upload:'Answer sheet uploaded',eligible_list:'Eligibility list generated'})[action] || 'Activity recorded';
+    }
+
+    async function loadCenterDashboard() {
+      try {
+        const data = await requestJson('/api/v2/center/dashboard');
+        centerDashboard = data;
+        const center = data.center || {}, stats = data.stats || {}, users = data.recent_users || [], pending = data.pending_users || [], events = data.recent_activity || [];
+        $('#center-name').textContent = center.name || 'Cyber Center';
+        $('#center-id').textContent = center.id || '—';
+        $('#center-status').textContent = center.status === 'approved' ? 'Active' : (center.status || 'Active');
+        $('#settings-center-name').textContent = center.name || 'Cyber Center';
+        $('#settings-center-id').textContent = center.id || '—';
+        $('#settings-center-status').textContent = center.status === 'approved' ? 'Active' : (center.status || 'Active');
+        $('#stat-assisted').textContent = Number(stats.people_assisted || 0).toLocaleString();
+        $('#stat-printed').textContent = Number(stats.questionnaires_printed || 0).toLocaleString();
+        $('#stat-uploaded').textContent = Number(stats.sheets_uploaded || 0).toLocaleString();
+        $('#stat-eligible').textContent = Number(stats.eligible_identified || 0).toLocaleString();
+        $('#pending-count').textContent = Number(stats.pending_verification || 0).toLocaleString();
+        $('#pending-review-summary').textContent = Number(stats.pending_verification || 0)
+          ? `${Number(stats.pending_verification)} answer(s) from ${pending.length} user(s) need review. Open a user record and use Feed to correct or confirm answers.`
+          : 'No answer sheets are currently awaiting review.';
+        const recordRows = users.map(user => `<tr><td>${escapeHtml(user.member_id)}</td><td>${escapeHtml(user.name)}</td><td>${escapeHtml(user.email || '—')}</td><td>${escapeHtml(actionLabel(user.last_action))}</td><td><button class="record-open" data-member-id="${escapeHtml(user.member_id)}">Open record</button></td></tr>`).join('');
+        const pendingRows = pending.map(user => `<tr><td>${escapeHtml(user.member_id)}</td><td>${escapeHtml(user.name)}</td><td>${Number(user.review_count)} answer(s) need review</td><td><button class="record-open" data-member-id="${escapeHtml(user.member_id)}">Open record</button></td></tr>`).join('');
+        $('#recent-users-body').innerHTML = recordRows || '<tr><td colspan="5" class="muted">No beneficiary activity recorded yet.</td></tr>';
+        $('#pending-users-body').innerHTML = pendingRows || '<tr><td colspan="4" class="muted">No pending review items.</td></tr>';
+        $('#activity-log-body').innerHTML = events.map(event => `<tr><td>${escapeHtml(event.member_id)}</td><td>${escapeHtml(event.name)}</td><td>${escapeHtml(actionLabel(event.action))}</td><td>${escapeHtml(new Date(event.created_at).toLocaleString())}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No activity yet.</td></tr>';
+        document.querySelectorAll('[data-member-id]').forEach(button => button.addEventListener('click', async () => {
+          setCenterView('processing');
+          $('#member-id-input').value = button.dataset.memberId;
+          await loadQuestionnaire();
+        }));
+      } catch (error) {
+        console.warn('Could not load Cyber Center activity:', error);
+      }
+    }
+
+    function showCyberCenterPrintLoader(popup, title = 'Preparing questionnaire', subtitle = 'Building the personalised answer sheet. This may take a few moments.') {
+      popup.document.open();
+      popup.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(title) + '</title><style>' +
+        '@keyframes ym-text-shimmer{0%{background-position:100% 50%}100%{background-position:0% 50%}}' +
+        '@keyframes ym-char-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}' +
+        'body{margin:0;min-height:100vh;background:#09090b;color:#f4f4f5;font:15px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;display:grid;place-items:center;text-align:center}' +
+        '.loader{padding:28px}.ym-rt-wrap{display:inline-flex;align-items:center;gap:10px;font-size:clamp(18px,3vw,26px);font-weight:600;color:#a1a1aa}' +
+        '.ym-rt-loader{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:#f4f4f5;font:700 18px ui-monospace,monospace}' +
+        '.ym-rt-char{display:inline-block;white-space:pre;animation:ym-char-in .36s cubic-bezier(.21,.47,.32,.98) both}' +
+        '.ym-rt-shimmer{background-image:linear-gradient(90deg,#e4e4e7 0%,#e4e4e7 32%,#fff 50%,#e4e4e7 68%,#e4e4e7 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ym-text-shimmer 2.2s linear infinite}' +
+        '.sub{max-width:440px;margin:14px auto 0;color:#71717a;font-size:13.5px;line-height:1.55}' +
+        '</style></head><body><main class="loader"><div id="cyber-print-reasoning"></div><div class="sub">' + escapeHtml(subtitle) + '</div></main></body></html>');
+      popup.document.close();
+      const animation = window.YMReasoning?.create({
+        phrases: ['Preparing your questionnaire', 'Checking the user profile', 'Formatting the answer sheet', 'Almost ready'],
+        interval: 1500
+      });
+      if (animation) popup.document.getElementById('cyber-print-reasoning').appendChild(animation);
+      return () => animation?._destroy?.();
+    }
+
+    async function checkCenterAccess() {
+      const showBlocked = () => {
+        try { sessionStorage.removeItem('ym-local-admin-active'); } catch (_) {}
+        document.body.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#0b0c0f;color:#f4f4f5;font:15px Plus Jakarta Sans, sans-serif;text-align:center"><section style="max-width:480px;padding:38px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:#17181c;box-shadow:0 24px 70px #0008"><div style="width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:rgba(248,113,113,.12);color:#f87171;font-size:23px">!</div><h1 style="font-size:26px;margin:0 0 10px">Access blocked</h1><p style="color:#b4b4bd;line-height:1.6;margin:0 0 22px">Cyber Center access is blocked. Contact administrator.</p><a href="auth.html#login" style="display:inline-block;padding:11px 18px;border-radius:10px;background:#f97316;color:#fff;text-decoration:none;font-weight:700">Back to sign in</a></section></main>';
+      };
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch('/api/local-admin/me', {credentials:'include',cache:'no-store'});
+          const data = await response.json().catch(() => ({}));
+          if (response.ok && data.is_local_admin) {
+            try { sessionStorage.setItem('ym-local-admin-active', '1'); } catch (_) {}
+            loadCenterDashboard();
+            return;
+          }
+          if (data.error === 'access_blocked') { showBlocked(); return; }
+          if (response.status === 401 || response.status === 403) {
+            try { sessionStorage.removeItem('ym-local-admin-active'); } catch (_) {}
+            location.replace('auth.html#login');
+            return;
+          }
+        } catch (_) {}
+        if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 450 * (attempt + 1)));
+      }
+      let wasLocalAdmin = false;
+      try { wasLocalAdmin = sessionStorage.getItem('ym-local-admin-active') === '1'; } catch (_) {}
+      if (wasLocalAdmin) {
+        $('#lookup-status').textContent = 'Reconnecting to Cyber Center. Your signed-in session is still open.';
+        loadCenterDashboard();
+      } else {
+        location.replace('auth.html#login');
+      }
+    }
+
+    async function requestJson(url, options) {
+      const response = await fetch(url, Object.assign({credentials:'include'}, options || {}));
+      const data = await response.json().catch(() => ({}));
+      if (data.error === 'access_blocked') location.reload();
+      if (!response.ok) throw new Error(apiError(data, response));
+      return data;
+    }
+
+    async function loadQuestionnaire() {
+      const value = $('#member-id-input').value.trim().toUpperCase();
+      activeMemberId = value;
+      activeSheetCode = '';
+      $('#lookup-button').disabled = true;
+      $('#lookup-status').classList.remove('error');
+      $('#lookup-status').textContent = 'Loading user questionnaire…';
+      $('#user-workspace').style.display = 'none';
+      $('#user-upload-panel').style.display = 'none';
+      try {
+        const data = await requestJson(userEndpoint('/questionnaire'));
+        activeMemberId = data.user.member_id;
+        activeQuestions = data.questions || [];
+        $('#user-name').textContent = data.user.name || 'YojanaMitra user';
+        $('#user-meta').textContent = [data.user.email, data.user.state].filter(Boolean).join(' · ');
+        $('#user-member-id').textContent = data.user.member_id;
+        const summary = data.summary || {};
+        $('#questionnaire-summary').textContent = (summary.eligible || 0) + ' currently eligible · ' + (summary.possible || 0) + ' need more information · ' + activeQuestions.length + ' open questionnaire question(s).';
+        $('#questionnaire-progress').textContent = activeQuestions.length + (activeQuestions.length === 1 ? ' Question' : ' Questions') + ' · ' + ((summary.eligible || 0) ? 'Matches found' : 'In Progress');
+        renderQuestionnaire();
+        $('#user-workspace').style.display = 'block';
+        $('#user-upload-panel').style.display = 'block';
+        $('#processing-empty').style.display = 'none';
+        $('#lookup-status').textContent = '';
+        loadCenterDashboard();
+        return true;
+      } catch (error) { $('#lookup-status').textContent = error.message; $('#lookup-status').classList.add('error'); return false; }
+      finally { $('#lookup-button').disabled = false; }
+    }
+
+    function renderQuestionnaire() {
+      const host = $('#questionnaire-card');
+      if (!activeQuestions.length) {
+        host.innerHTML = '<div class="question"><h3>No open questions. This account\'s questionnaire is currently complete.</h3></div>';
+        $('#save-answers-button').disabled = true;
+        return;
+      }
+      $('#save-answers-button').disabled = false;
+      host.innerHTML = activeQuestions.map(function (question, index) {
+        const options = Array.isArray(question.options) ? question.options : [];
+        const label = '<h3>' + (index + 1) + '. ' + escapeHtml(question.text) + '</h3>';
+        let input = '';
+        if (options.length) {
+          const multiple = question.input === 'multi';
+          input = '<select class="answer-input" id="answer-' + index + '"' + (multiple ? ' multiple' : '') + '>' +
+            (multiple ? '' : '<option value="">Choose an answer</option>') + options.map(function (option, optionIndex) {
+              return '<option value="' + optionIndex + '">' + escapeHtml(option.label == null ? option.value : option.label) + '</option>';
+            }).join('') + '</select>';
+        } else {
+          const type = question.input === 'number' || question.input === 'date' ? question.input : 'text';
+          input = '<input class="answer-input" id="answer-' + index + '" type="' + type + '"' +
+            (question.min != null ? ' min="' + escapeHtml(question.min) + '"' : '') +
+            (question.max != null ? ' max="' + escapeHtml(question.max) + '"' : '') + '>';
+        }
+        return '<article class="question" data-question-index="' + index + '">' + label + '<div class="answer">' + input +
+          (question.help ? '<small>' + escapeHtml(question.help) + '</small>' : '') + '</div></article>';
+      }).join('');
+    }
+
+    function collectAnswers() {
+      const answers = [];
+      activeQuestions.forEach(function (question, index) {
+        const input = document.getElementById('answer-' + index);
+        if (!input) return;
+        let value;
+        if (input.tagName === 'SELECT' && question.input === 'multi') {
+          value = Array.from(input.selectedOptions).map(option => question.options[Number(option.value)].value);
+          if (value.length) answers.push({attribute:question.attribute, value:value});
+        } else if (input.tagName === 'SELECT') {
+          if (input.value !== '') answers.push({attribute:question.attribute, value:question.options[Number(input.value)].value});
+        } else if (input.value.trim() !== '') {
+          value = input.value.trim();
+          if (question.input === 'number') value = Number(value);
+          answers.push({attribute:question.attribute, value:value});
+        }
+      });
+      return answers;
+    }
+
+    async function saveOnlineAnswers() {
+      const answers = collectAnswers();
+      if (!answers.length) { $('#user-action-status').textContent = 'Answer at least one question before saving.'; return; }
+      $('#user-action-status').textContent = 'Saving answers and updating eligibility…';
+      try { await requestJson(userEndpoint('/answers'), {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:answers})}); await loadQuestionnaire(); $('#user-action-status').textContent = 'Answers saved and eligibility refreshed.'; loadCenterDashboard(); }
+      catch (error) { $('#user-action-status').textContent = error.message; }
+    }
+
+    async function printQuestionnaire() {
+      const popup = window.open('', '_blank');
+      if (!popup) { alert('Allow pop-ups to print the questionnaire.'); return; }
+      const stopLoader = showCyberCenterPrintLoader(popup);
+      try {
+        const data = await requestJson(userEndpoint('/sheets'), {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scope:'matches'})});
+        activeSheetCode = data.code;
+        const base = '/api/v2/center/users/' + encodeURIComponent(activeMemberId) + '/sheets/' + encodeURIComponent(data.code) + '/page/';
+        const images = Array.from({length:Number(data.pages)||1},(_,index) => '<img src="' + base + (index + 1) + '.png" style="width:100%;height:auto;page-break-after:' + (index + 1 < data.pages ? 'always' : 'auto') + '">').join('');
+        stopLoader();
+        popup.document.open();
+        popup.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Questionnaire ' + escapeHtml(data.member_id) + '</title><style>@page{size:A4;margin:0}body{margin:0}img{display:block;max-width:100%;margin:0 auto}@media screen{body{background:#ddd}img{max-width:210mm;margin:12px auto;box-shadow:0 2px 12px #777}}</style></head><body>' + images + '</body></html>');
+        popup.document.close();
+        popup.onload = function () { setTimeout(function () { popup.print(); }, 400); };
+        $('#user-action-status').textContent = 'Questionnaire ready. Upload scans of this sheet to link answers to ' + data.member_id + '.';
+        loadCenterDashboard();
+      } catch (error) { stopLoader(); popup.close(); $('#user-action-status').textContent = error.message; }
+    }
+
+    async function uploadUserScans() {
+      const files = Array.from($('#user-scan-files').files || []);
+      if (!files.length) { $('#user-scan-results').textContent = 'Choose one or more scanned pages.'; return; }
+      if (!activeSheetCode) { $('#user-scan-results').textContent = 'Print a questionnaire for this user first, then upload its scanned pages.'; return; }
+      const body = new FormData(); files.forEach(file => body.append('files', file)); body.append('code', activeSheetCode);
+      $('#user-scan-results').textContent = 'Scanning pages…';
+      try { const data = await requestJson(userEndpoint('/sheets/scan'), {method:'POST',body:body}); $('#user-scan-results').innerHTML = (data.results || []).map(userScanResultMarkup).join(''); await loadQuestionnaire(); loadCenterDashboard(); }
+      catch (error) { $('#user-scan-results').textContent = error.message; }
+    }
+
+    function userScanResultMarkup(result) {
+      const saved = result.saved || [], review = result.needs_confirmation || [];
+      let details = '';
+      if (saved.length) details += '<ul>' + saved.map(item => '<li>' + escapeHtml(item.question) + ': ' + escapeHtml(item.display) + '</li>').join('') + '</ul>';
+      if (review.length) details += '<p>Needs review: ' + review.map(item => escapeHtml(item.question) + ' (' + escapeHtml(item.reason) + ')').join('; ') + '</p>';
+      return '<article class="scheme"><b>' + escapeHtml(result.filename || 'Page') + '</b><p>' + escapeHtml(result.error || (saved.length + ' answer(s) saved; ' + review.length + ' need review.')) + '</p>' + details + '</article>';
+    }
+
+    async function bulkScan() {
+      const files = Array.from($('#bulk-scan-files').files || []);
+      if (!files.length) { $('#bulk-scan-results').textContent = 'Choose scanned questionnaire pages first.'; return; }
+      const body = new FormData(); files.forEach(file => body.append('files', file));
+      $('#bulk-scan-results').textContent = 'Scanning pages and matching sheet IDs…';
+      try {
+        const data = await requestJson('/api/v2/center/questionnaire-sheets/bulk-scan', {method:'POST',body:body});
+        $('#bulk-scan-results').innerHTML = '<p class="muted">Processed ' + (data.results || []).length + ' page(s) for ' + Number(data.affected_users || 0) + ' user(s).</p>' + (data.results || []).map(function (result) { return '<article class="scheme"><b>' + escapeHtml(result.filename || 'Page') + ' · ' + escapeHtml(result.member_id || 'Unmatched sheet') + '</b><p>' + escapeHtml(result.error || ((result.saved || []).length + ' answer(s) saved; ' + (result.needs_confirmation || []).length + ' need review.')) + '</p></article>'; }).join('');
+        loadCenterDashboard();
+      } catch (error) { $('#bulk-scan-results').textContent = error.message; }
+    }
+
+    async function fetchAndPrintEligible() {
+      const input = $('#eligible-member-id');
+      const button = $('#eligible-fetch-button');
+      activeMemberId = input.value.trim().toUpperCase();
+      if (!activeMemberId) return;
+      button.disabled = true;
+      $('#eligible-status').textContent = 'Checking this user’s eligibility…';
+      try {
+        const data = await requestJson(userEndpoint('/questionnaire'));
+        activeMemberId = data.user.member_id;
+        await printEligibleSchemes();
+        $('#eligible-status').textContent = 'The eligible list has been prepared for ' + activeMemberId + '.';
+        loadCenterDashboard();
+      } catch (error) { $('#eligible-status').textContent = error.message; }
+      finally { button.disabled = false; }
+    }
+
+    async function printEligibleSchemes() {
+      const popup = window.open('', '_blank');
+      if (!popup) { alert('Allow pop-ups to print the eligible schemes report.'); return; }
+      const stopLoader = showCyberCenterPrintLoader(popup, 'Preparing eligible schemes', 'Gathering eligible schemes and their document checklists. This may take a few moments.');
+      try {
+        const data = await requestJson(userEndpoint('/eligible-schemes'));
+        const content = (data.eligible_schemes || []).map(function (scheme, index) {
+          const docs = (scheme.documents || []).map(function (doc) {
+            const name = typeof doc === 'string' ? doc : (doc && doc.name) || '';
+            if (!name) return '';
+            const requirement = typeof doc === 'object' && doc && doc.mandatory === false ? 'Optional' : 'Required';
+            return '<li><span class="check-box"></span><span>' + escapeHtml(name) + '</span><small>' + requirement + '</small></li>';
+          }).join('');
+          const benefits = Array.isArray(scheme.benefits) ? scheme.benefits.filter(Boolean).map(item => '<li>' + escapeHtml(item) + '</li>').join('') : '';
+          return '<section class="scheme-card"><div class="scheme-top"><span class="scheme-number">SCHEME ' + String(index + 1).padStart(2, '0') + '</span><span class="category">' + escapeHtml(scheme.category || 'Government scheme') + '</span></div><h2>' + escapeHtml(scheme.name || 'Government scheme') + '</h2>' + (scheme.description ? '<p class="description">' + escapeHtml(scheme.description) + '</p>' : '') + (benefits ? '<div class="section-label">BENEFIT</div><ul class="benefits">' + benefits + '</ul>' : '') + '<div class="section-label">DOCUMENT CHECKLIST</div>' + (docs ? '<ul class="documents">' + docs + '</ul>' : '<p class="muted">No document checklist is published for this scheme.</p>') + (scheme.application_link ? '<p class="official">Official application: <span>' + escapeHtml(scheme.application_link) + '</span></p>' : '') + '</section>';
+        }).join('') || '<p>No schemes are currently classified as eligible for this profile.</p>';
+        stopLoader();
+        popup.document.open();
+        popup.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eligible schemes · ' + escapeHtml(data.user.member_id) + '</title><style>@page{size:A4 portrait;margin:13mm 14mm}*{box-sizing:border-box}body{font:13px Arial,Helvetica,sans-serif;line-height:1.48;color:#172033;max-width:820px;margin:26px auto;padding:0 24px;background:#fff}.brand{text-align:center;padding:6px 0 18px;border-bottom:2px solid #f97316}.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f97316;color:#fff;font-weight:800;font-size:13px;vertical-align:middle;margin-right:8px}.brand-name{font-weight:800;font-size:22px;vertical-align:middle;letter-spacing:-.5px}.brand-name span{color:#ef6d12}.subtitle{font-size:11px;letter-spacing:2px;color:#6b7280;margin-top:5px;text-transform:uppercase}.report-title{text-align:center;margin:20px 0 14px}.report-title h1{font-size:22px;margin:0 0 4px}.report-title p{color:#667085;margin:0}.applicant{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;padding:13px 15px;border:1px solid #e2e5ea;border-radius:10px;background:#fafafa;margin:16px 0 18px}.applicant div{min-width:0}.label{display:block;color:#778091;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:3px}.value{font-weight:700;overflow-wrap:anywhere}.scheme-card{border:1px solid #dfe3e9;border-left:4px solid #f97316;border-radius:10px;padding:15px 16px;margin:12px 0;break-inside:avoid;page-break-inside:avoid}.scheme-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.scheme-number,.category{font-size:9px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#9a4a0b}.category{letter-spacing:0;text-transform:none;color:#a04d0c;background:#fff3e8;border:1px solid #fed7aa;padding:4px 9px;border-radius:20px}.scheme-card h2{font-size:16px;line-height:1.28;margin:0 0 7px;color:#111827}.description{margin:0 0 10px;color:#475467}.section-label{font-size:9px;font-weight:800;letter-spacing:.09em;color:#a04d0c;margin:12px 0 5px}.benefits{margin:0;padding-left:18px;color:#344054}.benefits li{padding:2px 0}.documents{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.documents li{display:flex;align-items:flex-start;gap:7px;border:1px solid #eceef1;border-radius:7px;padding:7px 8px;min-width:0}.check-box{width:12px;height:12px;flex:none;border:1.4px solid #f97316;border-radius:3px;margin-top:2px}.documents li span:nth-child(2){flex:1;overflow-wrap:anywhere}.documents small{font-size:8px;color:#667085;white-space:nowrap}.muted{color:#667085;margin:0}.official{border-top:1px solid #eceef1;padding-top:8px;margin:12px 0 0;color:#667085;font-size:10px;overflow-wrap:anywhere}.official span{color:#344054}.footer{border-top:1px solid #e5e7eb;padding-top:9px;margin-top:18px;color:#8a909b;font-size:9px;display:flex;justify-content:space-between;gap:12px}@media screen{body{background:#eef0f3;padding:28px;max-width:860px}.paper{background:#fff;padding:28px 34px;box-shadow:0 8px 32px #18223020;border-radius:8px}}@media print{body{max-width:none;margin:0;padding:0}.paper{padding:0}.footer{position:fixed;bottom:-7mm;left:0;right:0}.scheme-card{break-inside:avoid}}</style></head><body><main class="paper"><header class="brand"><span class="mark">YM</span><span class="brand-name">Yojana<span>Mitra</span></span><div class="subtitle">Smart Welfare Portal</div></header><div class="report-title"><h1>Eligible Schemes &amp; Documents</h1><p>Personalised eligibility summary</p></div><section class="applicant"><div><span class="label">Applicant</span><span class="value">' + escapeHtml(data.user.name || 'Applicant') + '</span></div><div><span class="label">User ID</span><span class="value">' + escapeHtml(data.user.member_id) + '</span></div><div><span class="label">State</span><span class="value">' + escapeHtml(data.user.state || '—') + '</span></div><div><span class="label">Email</span><span class="value">' + escapeHtml(data.user.email || '—') + '</span></div><div><span class="label">Prepared</span><span class="value">' + escapeHtml(new Date().toLocaleDateString()) + '</span></div><div><span class="label">Eligible schemes</span><span class="value">' + String((data.eligible_schemes || []).length) + '</span></div></section>' + content + '<footer class="footer"><span>YojanaMitra · Keep this checklist with your application papers.</span><span>Prepared for ' + escapeHtml(data.user.member_id) + '</span></footer></main></body></html>');
+        popup.document.close(); popup.onload = function () { setTimeout(function () { popup.print(); }, 250); };
+        loadCenterDashboard();
+      } catch (error) { stopLoader(); popup.close(); $('#user-action-status').textContent = error.message; }
+    }
+
+    async function localAdminLogout() { try { sessionStorage.removeItem('ym-local-admin-active'); } catch (_) {} await fetch('/api/logout', {method:'POST',credentials:'include'}); location.replace('auth.html#login'); }
+    $('#user-search-form').addEventListener('submit', function (event) { event.preventDefault(); loadQuestionnaire(); });
+    $('#eligible-user-form').addEventListener('submit', function (event) { event.preventDefault(); fetchAndPrintEligible(); });
+    checkCenterAccess();
+  </script>
+</body>
+</html>

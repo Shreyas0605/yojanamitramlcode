@@ -12,7 +12,13 @@ import os
 import threading
 import time
 import json
+import gzip
 import io
+import base64
+import hashlib
+import hmac
+import secrets
+import struct
 from datetime import datetime, timezone, date
 from dotenv import load_dotenv
 import google.generativeai as genai
@@ -1074,6 +1080,36 @@ class Admin(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(200), nullable=False)
 
+class LocalAdminAccess(db.Model):
+    __tablename__ = 'local_admin_access'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), unique=True, nullable=False)
+    center_name = db.Column(db.String(160), nullable=False)
+    status = db.Column(db.String(20), nullable=False, default='pending')
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    reviewed_at = db.Column(db.DateTime)
+    reviewed_by = db.Column(db.Integer, db.ForeignKey('admin.id'))
+
+    user = db.relationship('User', backref=db.backref('local_admin_access', uselist=False))
+
+class MainAdminAuthenticator(db.Model):
+    __tablename__ = 'main_admin_authenticator'
+    id = db.Column(db.Integer, primary_key=True)
+    secret = db.Column(db.String(64))
+    pending_secret = db.Column(db.String(64))
+    enabled = db.Column(db.Boolean, nullable=False, default=False)
+    updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+class CenterActivity(db.Model):
+    __tablename__ = 'center_activity'
+    id = db.Column(db.Integer, primary_key=True)
+    local_admin_id = db.Column(db.Integer, db.ForeignKey('local_admin_access.id'), nullable=False, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False, index=True)
+    action = db.Column(db.String(32), nullable=False, index=True)
+    item_count = db.Column(db.Integer, nullable=False, default=1)
+    review_count = db.Column(db.Integer, nullable=False, default=0)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+
 class SchemeSource(db.Model):
     """Government websites to scrape for schemes"""
     id = db.Column(db.Integer, primary_key=True)
@@ -1673,8 +1709,9 @@ def serve_admin():
         '})();\n'
         '</script>\n'
     )
-    if '</body>' in html:
-        html = html.replace('</body>', patch + '</body>', 1)
+    body_close = html.lower().rfind('</body>')
+    if body_close >= 0:
+        html = html[:body_close] + patch + html[body_close:]
     else:
         html += patch
     from flask import Response
@@ -1722,6 +1759,7 @@ def login():
     if admin:
         safe_print(f"DEBUG: Admin found for {email}")
         if check_password_hash(admin.password_hash, password):
+            session.clear()
             session['user_id'] = admin.id
             session['user_type'] = 'admin'
             safe_print(f"DEBUG: Admin login successful for {email}")
@@ -1742,6 +1780,7 @@ def login():
     if user:
         safe_print(f"DEBUG: User found for {email}")
         if check_password_hash(user.password_hash, password):
+            session.clear()
             session['user_id'] = user.id
             session['user_type'] = 'user'
             safe_print(f"DEBUG: User login successful for {email}")
@@ -4866,6 +4905,7 @@ def admin_login():
             print("Password check failed")
             return jsonify({'error': 'Invalid credentials'}), 401
             
+        session.clear()
         session['admin_id'] = admin.id
         session['user_type'] = 'admin'
         print("Admin login successful")
@@ -4879,6 +4919,549 @@ def check_admin_session():
     if session.get('user_type') == 'admin' and session.get('admin_id'):
         return jsonify({'authenticated': True}), 200
     return jsonify({'authenticated': False}), 401
+
+
+def _main_admin_session():
+    if session.get('user_type') != 'admin':
+        return None
+    admin_id = session.get('admin_id') or session.get('user_id')
+    return db.session.get(Admin, admin_id) if admin_id else None
+
+
+def _totp_code(secret, at_time=None):
+    key = base64.b32decode(secret + '=' * ((8 - len(secret) % 8) % 8), casefold=True)
+    counter = int((at_time if at_time is not None else time.time()) // 30)
+    digest = hmac.new(key, struct.pack('>Q', counter), hashlib.sha1).digest()
+    offset = digest[-1] & 0x0f
+    value = struct.unpack('>I', digest[offset:offset + 4])[0] & 0x7fffffff
+    return f'{value % 1000000:06d}'
+
+
+def _verify_main_admin_totp(code):
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    clean_code = str(code or '').strip()
+    if not auth or not auth.enabled or not auth.secret or not re.fullmatch(r'\d{6}', clean_code):
+        return False
+    now = time.time()
+    return any(hmac.compare_digest(_totp_code(auth.secret, now + step * 30), clean_code)
+               for step in (-1, 0, 1))
+
+
+@app.route('/api/local-admin/register', methods=['POST'])
+def local_admin_register():
+    data = request.get_json(silent=True) or {}
+    name = str(data.get('name') or '').strip()[:100]
+    email = str(data.get('email') or '').strip().lower()[:120]
+    password = str(data.get('password') or '')
+    center_name = str(data.get('center_name') or '').strip()[:160]
+    mobile = str(data.get('mobile') or '').strip()[:15]
+    if not name or not email or len(password) < 8 or not center_name:
+        return jsonify({'error': 'Provide your name, email, a center name, and a password with at least 8 characters.'}), 400
+    if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email):
+        return jsonify({'error': 'Enter a valid email address.'}), 400
+    try:
+        user = User.query.filter(db.func.lower(User.email) == email).first()
+        if user:
+            if not check_password_hash(user.password_hash, password):
+                return jsonify({'error': 'This email already has an account. Enter its password to request local-admin access.'}), 409
+            access = LocalAdminAccess.query.filter_by(user_id=user.id).first()
+            if access:
+                return jsonify({'error': 'A local-admin request already exists for this account.', 'status': access.status}), 409
+            user.name = name or user.name
+            if mobile:
+                user.mobile = mobile
+        else:
+            user = User(name=name, email=email, mobile=mobile,
+                        password_hash=generate_password_hash(password))
+            db.session.add(user)
+            db.session.flush()
+        access = LocalAdminAccess(user_id=user.id, center_name=center_name, status='pending')
+        db.session.add(access)
+        db.session.commit()
+        return jsonify({'ok': True, 'status': 'pending',
+                        'message': 'Request submitted. A main administrator must approve it using Google Authenticator.'}), 201
+    except Exception as e:
+        db.session.rollback()
+        logger.exception('Local-admin registration request failed')
+        return jsonify({'error': 'Could not submit the local-admin request.'}), 500
+
+
+@app.route('/api/local-admin/login', methods=['POST'])
+def local_admin_login():
+    data = request.get_json(silent=True) or {}
+    email = str(data.get('email') or '').strip().lower()
+    password = str(data.get('password') or '')
+    user = User.query.filter(db.func.lower(User.email) == email).first()
+    if not user or not check_password_hash(user.password_hash, password):
+        return jsonify({'error': 'Invalid email or password.'}), 401
+    access = LocalAdminAccess.query.filter_by(user_id=user.id).first()
+    if access and access.status == 'blocked':
+        return jsonify({'error': 'Cyber Center access is blocked. Contact administrator.'}), 403
+    if not access or access.status != 'approved':
+        return jsonify({'error': 'Local-admin access is not approved yet.'}), 403
+    session.clear()
+    session['user_id'] = user.id
+    session['user_type'] = 'user'
+    session['local_admin_id'] = access.id
+    return jsonify({'message': 'Local-admin sign-in successful.', 'user': user.to_dict(),
+                    'local_admin': {'id': access.id, 'center_name': access.center_name}}), 200
+
+
+@app.route('/api/local-admin/me', methods=['GET'])
+def local_admin_me():
+    if session.get('local_admin_blocked'):
+        return jsonify({'is_local_admin': False, 'error': 'access_blocked',
+                        'message': 'Cyber Center access is blocked. Contact administrator.'}), 403
+    if session.get('user_type') != 'user' or not session.get('local_admin_id'):
+        return jsonify({'is_local_admin': False}), 401
+    access = db.session.get(LocalAdminAccess, session.get('local_admin_id'))
+    if access and access.status == 'blocked' and access.user_id == session.get('user_id'):
+        session.pop('local_admin_id', None)
+        session['local_admin_blocked'] = True
+        return jsonify({'is_local_admin': False, 'error': 'access_blocked',
+                        'message': 'Cyber Center access is blocked. Contact administrator.'}), 403
+    if not access or access.status != 'approved' or access.user_id != session.get('user_id'):
+        session.pop('local_admin_id', None)
+        return jsonify({'is_local_admin': False}), 403
+    return jsonify({'is_local_admin': True, 'id': access.id, 'center_name': access.center_name,
+                    'user_id': access.user_id}), 200
+
+
+@app.route('/api/admin/local-admin-security', methods=['GET'])
+def admin_local_admin_security_status():
+    if not _main_admin_session():
+        return jsonify({'error': 'admin_only'}), 403
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    return jsonify({'enabled': bool(auth and auth.enabled),
+                    'pending_setup': bool(auth and auth.pending_secret),
+                    'pending_requests': LocalAdminAccess.query.filter_by(status='pending').count()}), 200
+
+
+@app.route('/api/admin/local-admin-security/setup', methods=['POST'])
+def admin_local_admin_totp_setup():
+    admin = _main_admin_session()
+    if not admin:
+        return jsonify({'error': 'admin_only'}), 403
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    if auth and auth.enabled:
+        return jsonify({'error': 'Authenticator is already enabled.'}), 409
+    if not auth:
+        auth = MainAdminAuthenticator(id=1)
+        db.session.add(auth)
+    if not auth.pending_secret:
+        auth.pending_secret = base64.b32encode(secrets.token_bytes(20)).decode('ascii').rstrip('=')
+        db.session.commit()
+    issuer = 'YojanaMitra'
+    account = admin.email
+    uri = f'otpauth://totp/{issuer}:{account}?secret={auth.pending_secret}&issuer={issuer}&algorithm=SHA1&digits=6&period=30'
+    return jsonify({'secret': auth.pending_secret, 'otpauth_uri': uri,
+                    'instructions': 'In Google Authenticator choose Add a code, then Enter a setup key. Use this account name and secret.'}), 200
+
+
+@app.route('/api/admin/local-admin-security/confirm', methods=['POST'])
+def admin_local_admin_totp_confirm():
+    if not _main_admin_session():
+        return jsonify({'error': 'admin_only'}), 403
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    data = request.get_json(silent=True) or {}
+    secret = auth.pending_secret if auth else None
+    code = str(data.get('code') or '').strip()
+    if not secret or not re.fullmatch(r'\d{6}', code) or not any(
+            hmac.compare_digest(_totp_code(secret, time.time() + drift * 30), code) for drift in (-1, 0, 1)):
+        return jsonify({'error': 'Invalid authenticator code.'}), 400
+    auth.secret = secret
+    auth.pending_secret = None
+    auth.enabled = True
+    db.session.commit()
+    return jsonify({'ok': True, 'enabled': True}), 200
+
+
+@app.route('/api/admin/local-admin-security/reset', methods=['POST'])
+def admin_local_admin_totp_reset():
+    admin = _main_admin_session()
+    if not admin:
+        return jsonify({'error': 'admin_only'}), 403
+    data = request.get_json(silent=True) or {}
+    password = str(data.get('password') or '')
+    if not password or not check_password_hash(admin.password_hash, password):
+        return jsonify({'error': 'Main administrator password was not accepted.'}), 403
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    if auth:
+        auth.secret = None
+        auth.pending_secret = None
+        auth.enabled = False
+        db.session.commit()
+    return jsonify({'ok': True, 'enabled': False}), 200
+
+
+@app.route('/api/admin/local-admin-requests', methods=['GET'])
+def admin_local_admin_requests():
+    if not _main_admin_session():
+        return jsonify({'error': 'admin_only'}), 403
+    rows = LocalAdminAccess.query.filter_by(status='pending').order_by(LocalAdminAccess.created_at.asc()).all()
+    return jsonify({'requests': [{'id': row.id, 'name': row.user.name, 'email': row.user.email,
+                                  'center_name': row.center_name, 'created_at': row.created_at.isoformat()} for row in rows]}), 200
+
+
+@app.route('/api/admin/local-admins', methods=['GET'])
+def admin_list_local_admins():
+    if not _main_admin_session():
+        return jsonify({'error': 'admin_only'}), 403
+    rows = LocalAdminAccess.query.join(User).order_by(LocalAdminAccess.created_at.desc()).all()
+    return jsonify({'local_admins': [{
+        'id': row.id, 'user_id': row.user_id, 'name': row.user.name or '',
+        'email': row.user.email, 'mobile': row.user.mobile or '',
+        'center_name': row.center_name, 'status': row.status,
+        'created_at': row.created_at.isoformat() + 'Z',
+        'reviewed_at': row.reviewed_at.isoformat() + 'Z' if row.reviewed_at else None,
+    } for row in rows]}), 200
+
+
+@app.route('/api/admin/local-admins/<int:access_id>/access', methods=['POST'])
+def admin_set_local_admin_access(access_id):
+    admin = _main_admin_session()
+    if not admin:
+        return jsonify({'error': 'admin_only'}), 403
+    data = request.get_json(silent=True) or {}
+    action = str(data.get('action') or '').strip().lower()
+    if action not in {'block', 'unblock'}:
+        return jsonify({'error': 'Choose block or unblock.'}), 400
+    row = db.session.get(LocalAdminAccess, access_id)
+    if not row:
+        return jsonify({'error': 'Cyber Center admin was not found.'}), 404
+    if action == 'block' and row.status != 'approved':
+        return jsonify({'error': 'Only an active Cyber Center admin can be blocked.'}), 409
+    if action == 'unblock' and row.status != 'blocked':
+        return jsonify({'error': 'This Cyber Center admin is not blocked.'}), 409
+    row.status = 'blocked' if action == 'block' else 'approved'
+    row.reviewed_at = datetime.utcnow()
+    row.reviewed_by = admin.id
+    db.session.commit()
+    return jsonify({'ok': True, 'id': row.id, 'status': row.status}), 200
+
+
+@app.route('/api/admin/local-admin-requests/<int:request_id>/decision', methods=['POST'])
+def admin_decide_local_admin_request(request_id):
+    admin = _main_admin_session()
+    if not admin:
+        return jsonify({'error': 'admin_only'}), 403
+    data = request.get_json(silent=True) or {}
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    if not auth or not auth.enabled or not auth.secret:
+        return jsonify({'error': 'Google Authenticator is not enabled. Set it up in the Questionnaires section first.'}), 409
+    if not _verify_main_admin_totp(data.get('otp')):
+        return jsonify({'error': 'Authenticator code was not accepted. Check that this app has the enrolled YojanaMitra key, wait for a fresh code, and verify your phone time is set automatically.'}), 403
+    row = db.session.get(LocalAdminAccess, request_id)
+    if not row or row.status != 'pending':
+        return jsonify({'error': 'This request is no longer pending.'}), 404
+    decision = data.get('decision')
+    if decision not in ('approve', 'reject'):
+        return jsonify({'error': 'Choose approve or reject.'}), 400
+    row.status = 'approved' if decision == 'approve' else 'rejected'
+    row.reviewed_at = datetime.utcnow()
+    row.reviewed_by = admin.id
+    db.session.commit()
+    return jsonify({'ok': True, 'status': row.status}), 200
+
+
+def _active_local_admin():
+    if session.get('user_type') != 'user' or not session.get('local_admin_id'):
+        return None
+    access = db.session.get(LocalAdminAccess, session.get('local_admin_id'))
+    if access and access.status == 'blocked' and access.user_id == session.get('user_id'):
+        session.pop('local_admin_id', None)
+        session['local_admin_blocked'] = True
+        return None
+    if not access or access.status != 'approved' or access.user_id != session.get('user_id'):
+        return None
+    return access
+
+
+def _center_access_denied():
+    if session.get('local_admin_blocked'):
+        return jsonify({'error': 'access_blocked',
+                        'message': 'Cyber Center access is blocked. Contact administrator.'}), 403
+    return jsonify({'error': 'local_admin_only'}), 403
+
+
+def _record_center_activity(access, user, action, *, item_count=1, review_count=0):
+    db.session.add(CenterActivity(
+        local_admin_id=access.id, user_id=user.id, action=action,
+        item_count=max(0, int(item_count or 0)), review_count=max(0, int(review_count or 0))))
+    db.session.commit()
+
+
+@app.route('/api/v2/center/dashboard', methods=['GET'])
+def center_dashboard_data():
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    activity = CenterActivity.query.filter_by(local_admin_id=access.id)
+    assisted_actions = {'questionnaire_open', 'answers_saved', 'questionnaire_print', 'sheet_upload', 'eligible_list'}
+    people_assisted = db.session.query(db.func.count(db.func.distinct(CenterActivity.user_id))).filter(
+        CenterActivity.local_admin_id == access.id, CenterActivity.action.in_(assisted_actions)).scalar() or 0
+    printed = db.session.query(db.func.coalesce(db.func.sum(CenterActivity.item_count), 0)).filter_by(
+        local_admin_id=access.id, action='questionnaire_print').scalar() or 0
+    uploaded = db.session.query(db.func.coalesce(db.func.sum(CenterActivity.item_count), 0)).filter_by(
+        local_admin_id=access.id, action='sheet_upload').scalar() or 0
+    eligible = db.session.query(db.func.coalesce(db.func.sum(CenterActivity.item_count), 0)).filter_by(
+        local_admin_id=access.id, action='eligible_list').scalar() or 0
+    rows = activity.order_by(CenterActivity.created_at.desc()).limit(1000).all()
+    recent = []
+    recent_activity = []
+    pending_users = []
+    seen_users = set()
+    review_state = {}
+    for row in rows:
+        if row.user_id not in review_state and row.action in {'sheet_upload', 'answers_saved'}:
+            review_state[row.user_id] = row if row.action == 'sheet_upload' and row.review_count else None
+        if row.user_id in seen_users:
+            continue
+        seen_users.add(row.user_id)
+        user = db.session.get(User, row.user_id)
+        if user:
+            from ymcore import sheets as _center_sheets
+            recent.append({'user_id': user.id, 'member_id': _center_sheets.member_id(user),
+                           'name': user.name or user.email, 'email': user.email,
+                           'last_action': row.action, 'updated_at': row.created_at.isoformat() + 'Z'})
+        if len(recent) >= 20:
+            break
+    from ymcore import sheets as _center_sheets
+    for row in rows[:50]:
+        user = db.session.get(User, row.user_id)
+        if user:
+            recent_activity.append({'user_id': user.id, 'member_id': _center_sheets.member_id(user),
+                                    'name': user.name or user.email, 'action': row.action,
+                                    'item_count': row.item_count, 'created_at': row.created_at.isoformat() + 'Z'})
+    for user_id, review_row in review_state.items():
+        if not review_row:
+            continue
+        user = db.session.get(User, user_id)
+        if user:
+            pending_users.append({'user_id': user.id, 'member_id': _center_sheets.member_id(user),
+                                  'name': user.name or user.email, 'review_count': review_row.review_count,
+                                  'updated_at': review_row.created_at.isoformat() + 'Z'})
+    pending_review = sum(item['review_count'] for item in pending_users)
+    return jsonify({'center': {'id': f'CC-{access.id:03d}', 'name': access.center_name, 'status': access.status},
+                    'stats': {'people_assisted': people_assisted, 'questionnaires_printed': printed,
+                              'sheets_uploaded': uploaded, 'eligible_identified': eligible,
+                              'pending_verification': pending_review},
+                    'recent_users': recent, 'pending_users': pending_users,
+                    'recent_activity': recent_activity}), 200
+
+
+def _center_target(member_id):
+    match = re.fullmatch(r'(?:YM-)?(\d{1,12})', str(member_id or '').strip(), re.IGNORECASE)
+    if not match:
+        return None
+    return db.session.get(User, int(match.group(1)))
+
+
+@app.route('/api/v2/center/users/<member_id>/questionnaire', methods=['GET'])
+def center_user_questionnaire(member_id):
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id)
+    if user is None:
+        return jsonify({'error': 'user_not_found', 'message': 'No user matches that member ID.'}), 404
+    from ymcore import pipeline, sheets
+    matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+    _record_center_activity(access, user, 'questionnaire_open')
+    return jsonify({'user': {'id': user.id, 'member_id': sheets.member_id(user), 'name': user.name,
+                            'email': user.email, 'state': user.state},
+                    'questions': matches.get('questionnaire', {}).get('questions', []),
+                    'summary': matches.get('summary', {})}), 200
+
+
+@app.route('/api/v2/center/users/<member_id>/answers', methods=['POST'])
+def center_feed_user_answers(member_id):
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id)
+    if user is None:
+        return jsonify({'error': 'user_not_found'}), 404
+    data = request.get_json(silent=True) or {}
+    answers = data.get('answers') or []
+    if not isinstance(answers, list) or not answers:
+        return jsonify({'error': 'Provide one or more answers.'}), 400
+    from ymcore import pipeline
+    current = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+    allowed = {q['attribute'] for q in current.get('questionnaire', {}).get('questions', [])}
+    if not allowed:
+        return jsonify({'error': 'This user has no open questionnaire questions.'}), 409
+    if any(not isinstance(answer, dict) or answer.get('attribute') not in allowed for answer in answers):
+        return jsonify({'error': 'One or more answers do not belong to this questionnaire.'}), 400
+    if len({answer['attribute'] for answer in answers}) != len(answers):
+        return jsonify({'error': 'Each question may be answered only once per submission.'}), 400
+    from ymcore import sheets
+    saved = pipeline.submit_answers(user, answers, source='questionnaire',
+                                    context={'via': 'cyber_center', 'local_admin_id': session.get('local_admin_id')})
+    refreshed = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+    _record_center_activity(access, user, 'answers_saved', item_count=len(saved.get('changed', [])))
+    return jsonify({'ok': True, 'saved': saved, 'summary': refreshed.get('summary', {}),
+                    'questions': refreshed.get('questionnaire', {}).get('questions', []),
+                    'member_id': sheets.member_id(user)}), 200
+
+
+@app.route('/api/v2/center/users/<member_id>/sheets', methods=['POST'])
+def center_create_user_sheet(member_id):
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id)
+    if user is None:
+        return jsonify({'error': 'user_not_found'}), 404
+    from ymcore import sheets
+    data = request.get_json(silent=True) or {}
+    try:
+        sheet = sheets.create_sheet(user, scope=data.get('scope', 'matches'), scheme_id=data.get('scheme_id'))
+        _record_center_activity(access, user, 'questionnaire_print')
+        return jsonify(sheet), 201
+    except sheets.SheetError as e:
+        return jsonify({'error': str(e)}), 400
+
+
+@app.route('/api/v2/center/users/<member_id>/sheets/<code>/page/<int:page>.png', methods=['GET'])
+def center_user_sheet_page(member_id, code, page):
+    if not _active_local_admin():
+        return _center_access_denied()
+    user = _center_target(member_id)
+    if user is None:
+        return jsonify({'error': 'user_not_found'}), 404
+    from flask import Response
+    from ymcore.models import M
+    from ymcore import sheets
+    row = M.QuestionnaireSheet.query.filter_by(code=code, user_id=user.id).first()
+    if row is None:
+        return jsonify({'error': 'not_found'}), 404
+    try:
+        png = sheets.page_image(row, user, page - 1)
+    except sheets.SheetError:
+        return jsonify({'error': 'not_found'}), 404
+    return Response(png, mimetype='image/png', headers={'Cache-Control': 'private, max-age=3600'})
+
+
+@app.route('/api/v2/center/users/<member_id>/sheets/scan', methods=['POST'])
+def center_scan_user_sheets(member_id):
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id)
+    if user is None:
+        return jsonify({'error': 'user_not_found'}), 404
+    from ymcore import llm, omr, pipeline, sheets
+    files = request.files.getlist('files') or ([request.files['file']] if request.files.get('file') else [])
+    if not files:
+        return jsonify({'error': 'Choose one or more scanned answer-sheet pages.'}), 400
+    if len(files) > 20:
+        return jsonify({'error': 'Upload at most 20 pages at a time.'}), 400
+    code = request.form.get('code') or None
+    results, saved_any = [], False
+    for file in files:
+        payload = file.stream.read(15 * 1024 * 1024 + 1)
+        if len(payload) > 15 * 1024 * 1024:
+            results.append({'filename': file.filename, 'error': 'File exceeds the 15 MB limit.'})
+            continue
+        try:
+            result = sheets.scan(user, payload, code=code)
+            result['filename'] = file.filename
+            saved_any = saved_any or bool(result.get('saved'))
+            results.append(result)
+        except (sheets.SheetError, omr.AlignmentError) as e:
+            results.append({'filename': file.filename, 'error': str(e)})
+        except llm.LLMUnavailable:
+            results.append({'filename': file.filename, 'error': 'Handwriting transcription is unavailable right now.'})
+    matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None) if saved_any else None
+    _record_center_activity(access, user, 'sheet_upload',
+                            item_count=sum(1 for result in results if not result.get('error')),
+                            review_count=sum(len(result.get('needs_confirmation') or []) for result in results))
+    return jsonify({'user_id': user.id, 'member_id': sheets.member_id(user), 'results': results,
+                    'summary': matches.get('summary') if matches else None,
+                    'questions': matches.get('questionnaire', {}).get('questions', []) if matches else None}), 200
+
+
+@app.route('/api/v2/center/users/<member_id>/eligible-schemes', methods=['GET'])
+def center_user_eligible_schemes(member_id):
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id)
+    if user is None:
+        return jsonify({'error': 'user_not_found'}), 404
+    from ymcore import pipeline, sheets
+    matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+    schemes = []
+    for item in matches.get('eligible', []):
+        detail = pipeline.scheme_detail(user, int(item['id']), analyse=False, question_limit=None) or {}
+        docs = detail.get('documents') or []
+        requirements = [{'name': str(doc.get('name') or '').strip(), 'mandatory': bool(doc.get('mandatory', True))}
+                        for doc in docs if doc.get('name')]
+        if not requirements:
+            raw = detail.get('documents_required') or ''
+            requirements = [{'name': part.strip(' •-\t'), 'mandatory': True}
+                            for part in str(raw).replace('\r', '').split('\n') if part.strip(' •-\t')]
+        schemes.append({'id': item['id'], 'name': item['name'], 'category': item.get('category'),
+                        'description': item.get('description') or detail.get('summary') or '',
+                        'documents': requirements, 'application_link': detail.get('application_link')})
+    _record_center_activity(access, user, 'eligible_list', item_count=len(schemes))
+    return jsonify({'user': {'id': user.id, 'member_id': sheets.member_id(user),
+                             'name': user.name, 'email': user.email},
+                    'summary': matches.get('summary', {}), 'eligible_schemes': schemes}), 200
+
+
+@app.route('/api/v2/center/questionnaire-sheets/bulk-scan', methods=['POST'])
+def center_bulk_scan_sheets():
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    from ymcore import llm, omr, pipeline, sheets
+    from ymcore.models import M
+    files = request.files.getlist('files')
+    if not files:
+        return jsonify({'error': 'Choose one or more scanned answer-sheet pages.'}), 400
+    if len(files) > 50:
+        return jsonify({'error': 'Upload at most 50 pages per batch.'}), 400
+    results, changed_user_ids, total_bytes = [], set(), 0
+    for file in files:
+        payload = file.stream.read(15 * 1024 * 1024 + 1)
+        total_bytes += len(payload)
+        if len(payload) > 15 * 1024 * 1024 or total_bytes > 100 * 1024 * 1024:
+            results.append({'filename': file.filename, 'error': 'File or batch exceeds its size limit.'})
+            continue
+        try:
+            _, _, code, _ = omr.align(payload)
+            row = M.QuestionnaireSheet.query.get(code)
+            if row is None:
+                raise sheets.SheetError(f'Unrecognized questionnaire sheet code {code}.')
+            user = db.session.get(User, row.user_id)
+            if user is None:
+                raise sheets.SheetError('The sheet owner account no longer exists.')
+            result = sheets.scan(user, payload, code=code)
+            result.update({'filename': file.filename, 'user_id': user.id,
+                           'member_id': sheets.member_id(user), 'user_name': user.name})
+            if result.get('saved'):
+                changed_user_ids.add(user.id)
+            results.append(result)
+        except (sheets.SheetError, omr.AlignmentError) as e:
+            results.append({'filename': file.filename, 'error': str(e)})
+        except llm.LLMUnavailable:
+            results.append({'filename': file.filename, 'error': 'Handwriting transcription is unavailable right now.'})
+    summaries = {}
+    for user_id in sorted(changed_user_ids):
+        user = db.session.get(User, user_id)
+        if user:
+            match = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+            summaries[str(user_id)] = match.get('summary', {})
+    for result in results:
+        user_id = result.get('user_id')
+        user = db.session.get(User, user_id) if user_id else None
+        if user:
+            _record_center_activity(access, user, 'sheet_upload',
+                                    item_count=1 if not result.get('error') else 0,
+                                    review_count=len(result.get('needs_confirmation') or []))
+    return jsonify({'results': results, 'affected_users': len(changed_user_ids), 'summaries': summaries}), 200
 
 @app.route('/api/public-stats', methods=['GET'])
 def public_stats():
@@ -4915,6 +5498,7 @@ def admin_get_users():
     return jsonify({
         'users': [{
             'id':         u.id,
+            'memberId':   f"YM-{u.id:06d}",
             'name':       u.name,
             'email':      u.email,
             'mobile':     u.mobile,
@@ -6511,17 +7095,51 @@ def init_db():
         db.session.commit()
         
         scheme_count = Scheme.query.count()
+        if scheme_count == 0:
+            _load_bundled_scheme_catalog()
+            scheme_count = Scheme.query.count()
         print(f"Current scheme count: {scheme_count}")
-        # NOTE: Seeding disabled - schemes are added via scraping system
-        # The Scheme model enforces Condition table usage for eligibility criteria
-        # so direct column assignment is blocked by design
-        # if scheme_count == 0:
-        #     print("Calling seed_schemes()...")
-        #     seed_schemes()
-        # else:
-        #     print(f"Skipping seed - {scheme_count} schemes already exist")
         db.session.commit()
         print("Database initialized successfully!")
+
+
+def _load_bundled_scheme_catalog():
+    """Initialize an empty deployment database with the bundled public scheme catalog."""
+    catalog_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'scheme_catalog.json.gz')
+    if not os.path.isfile(catalog_path):
+        print("Bundled scheme catalog is missing; the deployment database will remain empty.")
+        return
+
+    try:
+        with gzip.open(catalog_path, 'rt', encoding='utf-8') as catalog_file:
+            catalog = json.load(catalog_file)
+        scheme_rows = catalog.get('schemes') or []
+        condition_rows = catalog.get('conditions') or []
+        if not scheme_rows:
+            print("Bundled scheme catalog contains no schemes.")
+            return
+
+        scheme_columns = {column.name for column in Scheme.__table__.columns}
+        condition_columns = {column.name for column in Condition.__table__.columns}
+        scheme_rows = [{key: value for key, value in row.items() if key in scheme_columns} for row in scheme_rows]
+        condition_rows = [{key: value for key, value in row.items() if key in condition_columns} for row in condition_rows]
+        for row in scheme_rows:
+            if isinstance(row.get('expires_at'), str):
+                row['expires_at'] = date.fromisoformat(row['expires_at'])
+
+        for offset in range(0, len(scheme_rows), 500):
+            db.session.execute(Scheme.__table__.insert(), scheme_rows[offset:offset + 500])
+        for offset in range(0, len(condition_rows), 1000):
+            db.session.execute(Condition.__table__.insert(), condition_rows[offset:offset + 1000])
+
+        if db.engine.dialect.name == 'postgresql':
+            from sqlalchemy import text
+            db.session.execute(text("SELECT setval(pg_get_serial_sequence('scheme', 'id'), (SELECT MAX(id) FROM scheme), true)"))
+        db.session.commit()
+        print(f"Loaded bundled catalog: {len(scheme_rows)} schemes and {len(condition_rows)} eligibility conditions.")
+    except Exception as catalog_error:
+        db.session.rollback()
+        print(f"Bundled scheme catalog import failed: {catalog_error}")
 
 def seed_schemes():
     print("Starting to seed schemes...")

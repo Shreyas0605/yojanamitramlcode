@@ -760,6 +760,77 @@ def test_sheet_security_and_code_checks(flask_app, fake_llm):
         assert M.UserAttribute.query.filter_by(user_id=owner.id, attr_id="annual_family_income").first() is None
 
 
+def test_admin_questionnaire_routes_map_bulk_scans_and_feed_profile(flask_app):
+    import app as legacy
+
+    with flask_app.app_context():
+        scheme = make_scheme("Admin Sheet Mapping T21")
+        ai_set(scheme, [{"id": "R1", "description": "Farmer", "attribute": "is_farmer", "operator": "is_true"}],
+               {"op": "all", "items": ["R1"]}, documents=[{"name": "Aadhaar Card", "mandatory": True}])
+        owner = make_user("Admin Sheet Owner")
+        admin = legacy.Admin(email=f"admin-{uuid.uuid4().hex[:8]}@example.com",
+                             password_hash=generate_password_hash("admin-pass"))
+        M.db.session.add(admin)
+        M.db.session.commit()
+        owner_id, admin_email, scheme_id = owner.id, admin.email, scheme.id
+
+    client = flask_app.test_client()
+    login_response = client.post("/api/admin/login", json={"email": admin_email, "password": "admin-pass"})
+    assert login_response.status_code == 200, login_response.get_json()
+
+    listed = client.get("/api/admin/users?page=1&limit=50").get_json()
+    listed_owner = next(u for u in listed["users"] if u["id"] == owner_id)
+    assert listed_owner["memberId"] == f"YM-{owner_id:06d}"
+
+    q = client.get(f"/api/v2/admin/users/{owner_id}/questionnaire")
+    assert q.status_code == 200, q.get_json()
+    assert q.get_json()["questions"]
+
+    created = client.post(f"/api/v2/admin/users/{owner_id}/sheets", json={"scope": "scheme", "scheme_id": scheme_id})
+    assert created.status_code == 200, created.get_json()
+    sheet = created.get_json()
+    assert sheet["member_id"] == f"YM-{owner_id:06d}"
+    with flask_app.app_context():
+        row = M.QuestionnaireSheet.query.get(sheet["code"])
+        page_png = sheets.page_image(row, M.User.query.get(owner_id), 0)
+        assert page_png.startswith(b"\x89PNG")
+        assert sheets.sheet_payload(row, M.User.query.get(owner_id))["member_id"] == f"YM-{owner_id:06d}"
+        items = json.loads(row.items_json)
+    farmer = next(it for it in items if it["attribute"] == "is_farmer")
+    image = _filled_page_png(items, 0, sheet["pages"], sheet["code"], {farmer["no"]: ["A"]})
+    bulk = client.post("/api/v2/admin/questionnaire-sheets/bulk-scan",
+                       data={"files": [( __import__("io").BytesIO(image), "owner-page.jpg")]},
+                       content_type="multipart/form-data")
+    assert bulk.status_code == 200, bulk.get_json()
+    result = bulk.get_json()["results"][0]
+    assert result["user_id"] == owner_id and result["member_id"] == f"YM-{owner_id:06d}"
+    assert [a["attribute"] for a in result["saved"]] == ["is_farmer"]
+    with flask_app.app_context():
+        answer = M.UserAttribute.query.filter_by(user_id=owner_id, attr_id="is_farmer").one()
+        assert answer.value_json == "true" and answer.verification == "scanned_sheet"
+
+    printed = client.get(f"/api/v2/admin/users/{owner_id}/eligible-schemes")
+    assert printed.status_code == 200, printed.get_json()
+    scheme_info = next(x for x in printed.get_json()["eligible_schemes"] if x["id"] == scheme_id)
+    assert any(d["name"] == "Aadhaar Card" for d in scheme_info["documents"])
+
+    with flask_app.app_context():
+        manual_user = make_user("Admin Manual Answer")
+        manual_user_id = manual_user.id
+    manual_q = client.get(f"/api/v2/admin/users/{manual_user_id}/questionnaire").get_json()
+    farmer_question = next(q for q in manual_q["questions"] if q["attribute"] == "is_farmer")
+    fed = client.post(f"/api/v2/admin/users/{manual_user_id}/answers", json={
+        "answers": [{"attribute": "is_farmer", "value": True}]
+    })
+    assert fed.status_code == 200, fed.get_json()
+    with flask_app.app_context():
+        manual_answer = M.UserAttribute.query.filter_by(user_id=manual_user_id, attr_id=farmer_question["attribute"]).one()
+        assert manual_answer.value_json == "true" and manual_answer.source == "questionnaire"
+
+    other = flask_app.test_client()
+    assert other.get(f"/api/v2/admin/users/{owner_id}/questionnaire").status_code == 403
+
+
 def test_omr_code_bar_roundtrip_and_checksum():
     from ymcore import omr
     bits = omr.encode_bits("YMS-7K3QX9", 2)
@@ -767,6 +838,26 @@ def test_omr_code_bar_roundtrip_and_checksum():
     for i in range(len(bits)):                                # every single-bit error is rejected
         flipped = list(bits); flipped[i] ^= 1
         assert omr.decode_bits(flipped) is None, i
+
+
+def test_cinematic_intro_asset_is_preloaded_on_shared_desktop_and_mobile_entry(flask_app):
+    client = flask_app.test_client()
+    for path in ("/", "/mobile_home.html"):
+        response = client.get(path)
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert 'href="/img/ym-intro.svg"' in html
+        assert "ym-launch-intro" in html
+        assert "dramaticScale" in html and "prefers-reduced-motion: reduce" in html
+        assert 'id="glow"' in html  # Existing landing content remains beneath the overlay.
+    svg = client.get("/img/ym-intro.svg")
+    assert svg.status_code == 200
+    assert svg.get_data(as_text=True).strip() == (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 105">\n'
+        '  <text x="0" y="91" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="700" fill="#FFFFFF">Y</text>\n'
+        '  <text x="63" y="91" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="700" fill="#FF7900">M</text>\n'
+        '</svg>'
+    )
 
 
 # --------------------------------------------------------------------------- legacy

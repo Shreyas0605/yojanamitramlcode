@@ -46,6 +46,11 @@ class SheetError(ValueError):
     pass
 
 
+def member_id(user) -> str:
+    """Stable, printable public ID derived from the existing database user primary key."""
+    return f"YM-{int(user.id):06d}"
+
+
 # --------------------------------------------------------------------------- #
 # Generation
 # --------------------------------------------------------------------------- #
@@ -124,6 +129,7 @@ def sheet_payload(row, user) -> dict:
     items = json.loads(row.items_json)
     public = [{k: v for k, v in it.items() if not k.startswith("_")} for it in items]
     return {"code": row.code, "scope": row.scope, "created_at": row.created_at.isoformat() + "Z",
+            "user_id": int(user.id), "member_id": member_id(user),
             "applicant": user.name, "items": public, "pages": max((it.get("page", 0) for it in items), default=0) + 1,
             "scans": json.loads(row.scans_json or "[]")}
 
@@ -134,7 +140,8 @@ def page_image(row, user, page: int) -> bytes:
     pages = max((it.get("page", 0) for it in items), default=0) + 1
     if not 0 <= page < pages:
         raise SheetError("no such page")
-    return omr.page_png(items, page, pages, row.code, user.name or "", row.created_at.strftime("%d %b %Y"))
+    return omr.page_png(items, page, pages, row.code, user.name or "", row.created_at.strftime("%d %b %Y"),
+                        member_id=member_id(user))
 
 
 def prepare_image(data: bytes) -> tuple:

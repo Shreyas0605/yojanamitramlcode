@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="/img/ym-intro.svg" as="image" type="image/svg+xml" fetchpriority="high">
+<style>
+  #ym-launch-intro{position:fixed;inset:0;width:auto;height:auto;min-width:100%;min-height:100%;z-index:2147483647;overflow:hidden;background:#000!important;border:0!important;outline:0!important;box-shadow:none!important;opacity:1;pointer-events:auto;contain:strict;isolation:isolate}
+  #ym-launch-logo{position:absolute;left:50%;top:50%;display:block;width:clamp(120px,24vw,310px);height:auto;max-width:76vw;max-height:70vh;object-fit:contain;transform:translate3d(-50%,-50%,0) scale(.7);transform-origin:center center;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  @media(prefers-reduced-motion:reduce){#ym-launch-logo{transform:translate3d(-50%,-50%,0) scale(1)}}
+  html.ym-intro-active,html.ym-intro-active body{margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;overscroll-behavior:none!important;touch-action:none!important}
+  html.ym-intro-active body>*:not(#ym-launch-intro){pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+</style>
 <script>try{var _t=localStorage.getItem("ym_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <title>YojanaMitra — Every benefit you’re entitled to</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,7 +19,7 @@
 --bg:#000;--tx0:#fff;--tx:#f5f5f7;--tx2:#d4d4d8;--tx3:#b9b9c2;--tx4:#c3c3cb;--mut:#9b9ba5;--dim:#5d5d66;
 --ln:#2e2e34;--ln2:#26262b;--bd:#3a3a40;--s0:#0a0a0b;--s1:#0d0d0f;--s2:#111113;--s3:#1a1a1d;
 --gl1:#27272c;--gl2:#131315;--gl3:#0a0a0b;--shd:#000;--hl:rgba(255,255,255,.14);--hl2:rgba(255,255,255,.07);
---hv:rgba(255,255,255,.08);--nbd:rgba(255,255,255,.12);--wm:rgba(255,255,255,.028);--hdbg:rgba(12,12,14,.6);--chipbg:rgba(255,255,255,.05);--chipbd:rgba(255,255,255,.13);
+--hv:rgba(255,255,255,.08);--nbd:rgba(255,255,255,.12);--wm:rgba(255,255,255,.05);--hdbg:rgba(12,12,14,.6);--chipbg:rgba(255,255,255,.05);--chipbd:rgba(255,255,255,.13);
 --navg1:rgba(20,18,18,.78);--navg2:rgba(18,17,18,.52);--navg3:rgba(12,12,14,0);--nibg:rgba(28,28,32,.72);--nibg2:rgba(38,38,44,.9);--ddbg:rgba(20,20,23,.95);--ddsh:rgba(0,0,0,.85);--dockbg:rgba(24,24,28,.88);
 --grt:#6ee7a6;--rdt:#ff8a8a;--amt:#ffc24d;--grbg:#0e2a1b;--grbg2:#12261b;--ambg:#1a1405;--ambg2:#2a1d05;--tk1:#3d1e0b;--tk2:#261409;--tkt:#ffd9bd;
 --vc1:#1c1c20;--vc2:#0f0f11;--lov:#000a;--gh:rgba(242,122,46,.9);--orb:#fff}
@@ -19,20 +27,20 @@ html[data-theme=light]{color-scheme:light;--or2:#e0620f;
 --bg:#f7f5f2;--tx0:#000;--tx:#1a1a1d;--tx2:#3a3a42;--tx3:#4a4a54;--tx4:#44444e;--mut:#6b6b76;--dim:#8f8f9a;
 --ln:#dcd8d1;--ln2:#e7e3dc;--bd:#cdc8bf;--s0:#f3f0eb;--s1:#faf8f5;--s2:#f6f3ee;--s3:#ebe7e0;
 --gl1:#ffffff;--gl2:#fcfaf7;--gl3:#f2eee8;--shd:rgba(70,45,20,.3);--hl:rgba(255,255,255,.9);--hl2:rgba(255,255,255,.9);
---hv:rgba(0,0,0,.06);--nbd:rgba(0,0,0,.14);--wm:rgba(0,0,0,.035);--hdbg:rgba(247,244,239,.75);--chipbg:rgba(0,0,0,.04);--chipbd:rgba(0,0,0,.12);
+--hv:rgba(0,0,0,.06);--nbd:rgba(0,0,0,.14);--wm:rgba(0,0,0,.055);--hdbg:rgba(247,244,239,.75);--chipbg:rgba(0,0,0,.04);--chipbd:rgba(0,0,0,.12);
 --navg1:rgba(250,247,243,.85);--navg2:rgba(250,247,243,.55);--navg3:rgba(250,247,243,0);--nibg:rgba(255,255,255,.75);--nibg2:rgba(255,255,255,.95);--ddbg:rgba(255,255,255,.97);--ddsh:rgba(60,40,20,.28);--dockbg:rgba(255,255,255,.85);
 --grt:#0d8a4b;--rdt:#c4312a;--amt:#9a5a00;--grbg:#dcf4e6;--grbg2:#e2f6ea;--ambg:#fff3d6;--ambg2:#ffeec4;--tk1:#fff3e8;--tk2:#ffe3cc;--tkt:#8a3508;
 --vc1:#ffffff;--vc2:#f8f5f0;--lov:#ffffffcc;--gh:rgba(217,88,20,.55);--orb:#d95814}
 /* light theme depth */
 html[data-theme=light]{--bg:#ece4d9;--s0:#f2e9dd;--s1:#fcf7ef;--s2:#f5ebdd;--s3:#e8dac6;--ln:#d6c8b3;--ln2:#e2d6c3;--bd:#bfb09a;
---gl1:#fffcf6;--gl2:#f8eedf;--gl3:#ebdcc8;--shd:rgba(70,40,12,.45);--hv:rgba(70,40,10,.08);--nbd:rgba(70,40,10,.18);--wm:rgba(160,80,15,.08);
+--gl1:#fffcf6;--gl2:#f8eedf;--gl3:#ebdcc8;--shd:rgba(70,40,12,.45);--hv:rgba(70,40,10,.08);--nbd:rgba(70,40,10,.18);--wm:rgba(160,80,15,.12);
 --hdbg:rgba(238,226,208,.85);--chipbg:rgba(70,40,10,.06);--chipbd:rgba(70,40,10,.16);--navg1:rgba(244,234,221,.9);--navg2:rgba(244,234,221,.6);--navg3:rgba(244,234,221,0);
 --nibg:rgba(255,250,242,.85);--nibg2:#fffdf8;--ddbg:rgba(255,251,245,.98);--dockbg:rgba(255,250,242,.9);--vc1:#fffcf6;--vc2:#f3e7d6}
 html[data-theme=light] #glow{background-image:radial-gradient(50% 60% at var(--gx,72%) var(--gy,50%),rgba(224,98,15,.30),transparent 70%),radial-gradient(36% 46% at var(--hx,15%) var(--hy,85%),rgba(242,122,46,.20),transparent 70%),radial-gradient(rgba(110,65,25,.13) 1px,transparent 1.3px);background-size:auto,auto,22px 22px}
 html[data-theme=light] #glow:after{content:"";position:absolute;inset:0;background:radial-gradient(125% 95% at 50% 42%,transparent 48%,rgba(120,70,30,.26) 100%)}
-html[data-theme=light] .g{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(60,35,12,.16),0 12px 26px -10px rgba(60,35,12,.32),0 46px 80px -30px rgba(60,35,12,.48),inset 0 -40px 60px -50px rgba(217,88,20,.40)}
+html[data-theme=light] .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(60,35,12,.08),0 12px 26px -10px rgba(60,35,12,.16),0 46px 80px -30px rgba(60,35,12,.24),inset 0 -40px 60px -50px rgba(217,88,20,.20)}
 html[data-theme=light] .rw,html[data-theme=light] .rl,html[data-theme=light] .sr,html[data-theme=light] .fr,html[data-theme=light] .vc{box-shadow:0 1px 2px rgba(60,35,12,.10),0 6px 14px -8px rgba(60,35,12,.28)}
-html[data-theme=light] .ct-card{box-shadow:0 1px 2px rgba(60,35,12,.18),0 18px 36px -12px rgba(60,35,12,.42),inset 0 1px 0 #fff,inset 0 -60px 80px -60px rgba(217,88,20,.45)}
+html[data-theme=light] .ct-card{box-shadow:0 1px 2px rgba(60,35,12,.09),0 18px 36px -12px rgba(60,35,12,.21),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -60px 80px -60px rgba(217,88,20,.225)}
 html[data-theme=light] .wf{background:linear-gradient(#eee6da,#e6dac9);border-top-color:rgba(70,40,10,.2)}
 html[data-theme=light] nav{box-shadow:0 10px 30px -18px rgba(60,35,12,.35)}
 *,*:before,*:after{box-sizing:inherit}
@@ -81,8 +89,8 @@ html,body{top:0!important;margin-top:0!important}
 .cv{position:absolute;left:50%;top:50%;width:900px;height:620px;margin:-310px 0 0 -450px;transform:scale(var(--k,1));perspective:1700px}
 .rig{position:absolute;inset:0;transform-style:flat;will-change:transform}
 .ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
-.g{position:absolute;background:linear-gradient(155deg,var(--gl1) 0%,var(--gl2) 45%,var(--gl3) 100%);border:1px solid var(--bd);border-radius:20px;box-shadow:0 50px 80px -30px var(--shd),inset 0 1px 0 var(--hl),inset 0 -40px 60px -50px #d9581455;overflow:hidden;font-size:15px;will-change:transform,opacity}
-.g:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#ffffff0e 45%,#fff0 60%);pointer-events:none}
+.g{position:absolute;background:linear-gradient(155deg,var(--gl1) 0%,var(--gl2) 45%,var(--gl3) 100%);border:1px solid var(--bd);border-radius:20px;box-shadow:0 50px 80px -30px var(--shd),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -40px 60px -50px rgba(217,88,20,.17);overflow:hidden;font-size:15px;will-change:transform,opacity}
+.g:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#ffffff07 45%,#fff0 60%);pointer-events:none}
 .hd{display:flex;align-items:center;gap:7px;padding:12px 18px;border-bottom:1px solid var(--ln2);font:700 15px "Bricolage Grotesque";background:var(--hdbg)}.hd i{width:10px;height:10px;border-radius:50%;background:var(--bd)}.hd i:first-child{background:var(--or)}.hd span{margin-left:6px}.hd .chip{margin-left:auto}
 .bd{padding:14px 18px}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:99px;font-size:12.5px;font-weight:600;background:#d958142a;color:var(--or2);border:1px solid #d9581466;white-space:nowrap}.chip.gr{background:#34c77b18;border-color:#34c77b88;color:var(--grt)}.chip.wh{background:var(--chipbg);border-color:var(--chipbd);color:var(--tx3)}.chip.am{background:#ffb02018;border-color:#ffb02088;color:var(--amt)}.chip.rd{background:#ff4d4d18;border-color:#ff4d4d77;color:var(--rdt)}
@@ -217,7 +225,7 @@ html,body{top:0!important;margin-top:0!important}
 .ct{width:100%;max-width:56rem;padding:2rem}
 .ct-grid{display:grid;gap:5rem}
 .ct-imgs{position:relative;width:100%;height:24rem;perspective:1000px}
-.ct-card{position:absolute;inset:0;border-radius:1.5rem;padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(155deg,var(--gl1) 0%,var(--gl2) 45%,var(--gl3) 100%);border:1px solid var(--bd);box-shadow:0 10px 30px var(--shd),inset 0 1px 0 var(--hl),inset 0 -60px 80px -60px rgba(217,88,20,.45);transition:all .8s cubic-bezier(.4,2,.3,1);color:var(--tx);cursor:pointer}
+.ct-card{position:absolute;inset:0;border-radius:1.5rem;padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(155deg,var(--gl1) 0%,var(--gl2) 45%,var(--gl3) 100%);border:1px solid var(--bd);box-shadow:0 10px 30px var(--shd),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -60px 80px -60px rgba(217,88,20,.225);transition:all .8s cubic-bezier(.4,2,.3,1);color:var(--tx);cursor:pointer}
 .ct-card h4{font:800 28px/1.1 "Bricolage Grotesque";margin:16px 0 0;letter-spacing:-.01em}
 .ct-big{font:400 54px/1 "Bebas Neue";letter-spacing:.03em;color:var(--or2)}
 .ct-gly{position:absolute;right:-8px;bottom:-60px;font:800 260px/1 "Bricolage Grotesque";color:rgba(217,88,20,.09);pointer-events:none}
@@ -356,6 +364,109 @@ html,body{top:0!important;margin-top:0!important}
 }
 </style>
 </head><body>
+<div id="ym-launch-intro" role="dialog" aria-modal="true" aria-label="YojanaMitra" tabindex="-1"><img id="ym-launch-logo" src="/img/ym-intro.svg" alt="" draggable="false"></div>
+<script>
+(function(){
+  'use strict';
+  var doc=document,root=doc.documentElement,body=doc.body;
+  var overlay=doc.getElementById('ym-launch-intro'),logo=doc.getElementById('ym-launch-logo');
+  root.classList.add('ym-intro-active');
+
+  var active=true,observer=null,restoreInert=new Map(),previousFocus=doc.activeElement;
+  function inertPageNode(node){
+    if(node===overlay||node.nodeType!==1)return;
+    if(!restoreInert.has(node))restoreInert.set(node,node.inert);
+    node.inert=true;
+  }
+  Array.prototype.forEach.call(body.children,inertPageNode);
+  if(window.MutationObserver){
+    observer=new MutationObserver(function(records){records.forEach(function(record){
+      Array.prototype.forEach.call(record.addedNodes,inertPageNode);
+    });});
+    observer.observe(body,{childList:true});
+  }
+  function blockKeys(event){
+    if(!active||event.metaKey||event.ctrlKey||event.altKey)return;
+    event.preventDefault();event.stopImmediatePropagation();
+  }
+  function focusSafely(element){if(!element||typeof element.focus!=='function')return;try{element.focus({preventScroll:true});}catch(error){try{element.focus();}catch(ignore){}}}
+  function keepFocus(event){if(active&&!overlay.contains(event.target)){event.stopImmediatePropagation();focusSafely(overlay);}}
+  window.addEventListener('keydown',blockKeys,true);
+  doc.addEventListener('focusin',keepFocus,true);
+  focusSafely(overlay);
+
+  function wait(ms){return new Promise(function(resolve){window.setTimeout(resolve,ms);});}
+  function waitForLogo(){
+    return new Promise(function(resolve){
+      var done=false,timer;
+      function finish(){
+        if(done)return;
+        done=true;
+        if(timer)window.clearTimeout(timer);
+        logo.removeEventListener('load',finish);logo.removeEventListener('error',finish);
+        resolve();
+      }
+      timer=window.setTimeout(finish,1200);
+      if(logo.decode){logo.decode().then(finish,finish);return;}
+      if(logo.complete){finish();return;}
+      logo.addEventListener('load',finish);logo.addEventListener('error',finish);
+    });
+  }
+  function play(element,frames,options){
+    if(element.animate)return element.animate(frames,options).finished.catch(function(){});
+    var last=frames[frames.length-1],duration=options.duration||0;
+    return new Promise(function(resolve){
+      element.style.transition='transform '+duration+'ms '+(options.easing||'ease')+', opacity '+duration+'ms ease';
+      requestAnimationFrame(function(){element.style.transform=last.transform||element.style.transform;
+        if(last.opacity!==undefined)element.style.opacity=last.opacity;window.setTimeout(resolve,duration);});
+    });
+  }
+  function dramaticScale(){
+    var rect=logo.getBoundingClientRect(),width=Math.max(1,rect.width);
+    return Math.max(18,Math.hypot(window.innerWidth,window.innerHeight)/width*2.1);
+  }
+  async function reveal(){
+    if(!active)return;
+    await play(overlay,[{opacity:1},{opacity:0}],{duration:400,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
+    active=false;
+    if(observer)observer.disconnect();
+    restoreInert.forEach(function(value,node){if(node.isConnected)node.inert=value;});
+    window.removeEventListener('keydown',blockKeys,true);doc.removeEventListener('focusin',keepFocus,true);
+    root.classList.remove('ym-intro-active');overlay.remove();
+    if(previousFocus&&previousFocus.isConnected)focusSafely(previousFocus);
+  }
+  async function start(){
+    try{
+      await waitForLogo();
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        logo.style.transform='translate3d(-50%,-50%,0) scale(1)';await wait(600);
+        await play(logo,[{opacity:1},{opacity:0}],{duration:150,easing:'ease-out',fill:'forwards'});
+        await reveal();return;
+      }
+      await play(logo,[
+        {transform:'translate3d(-50%,-50%,0) scale(.7)'},
+        {transform:'translate3d(-50%,-50%,0) scale(1)'}
+      ],{duration:400,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+      await wait(600);
+      var scale=dramaticScale();
+      var zoomPromise=play(logo,[
+        {transform:'translate3d(-50%,-50%,0) scale(1)'},
+        {transform:'translate3d(-50%,-50%,0) scale('+scale+')'}
+      ],{duration:1100,easing:'cubic-bezier(.65,0,.85,.25)',fill:'forwards'});
+      // Start the 300 ms logo fade at the end of the dramatic zoom, so the mark
+      // remains visible through most of the expansion and vanishes before reveal.
+      await wait(800);
+      await play(logo,[{opacity:1},{opacity:0}],{duration:300,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+      await zoomPromise;
+      await reveal();
+    }catch(error){
+      if(window.console&&console.warn)console.warn('YojanaMitra intro skipped:',error);
+      await reveal();
+    }
+  }
+  start();
+})();
+</script>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lf" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#f97316"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="-0.6">YM</text></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>

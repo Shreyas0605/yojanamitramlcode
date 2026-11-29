@@ -459,6 +459,7 @@
     run: async function () {
       if (Matches.busy) return;
       Matches.busy = true;
+      var startedAt = Date.now();
       var ov = YMReasoning.fullscreen({
         phrases: [
           'Analyzing your citizen profile',
@@ -471,17 +472,15 @@
       });
       try {
         var d = await api('POST', '/api/v2/matches', { exclude: Object.keys(Matches.skipped) });
-        ov.close();
+        await new Promise(function (resolve) { setTimeout(resolve, Math.max(0, 2000 - (Date.now() - startedAt))); });
         Matches.render(d);
         Matches.maybePoll(d);
         var n = (d.questionnaire && d.questionnaire.questions || []).length;
-        if (n) {
-          toast(plural(n, 'quick question') + ' can confirm more schemes for you', 'success');
-          Q.open(d);
-        } else toast('Matches updated', 'success');
-      } catch (e) {
         ov.close();
-        if (e.status !== 409) toast('Matching failed: ' + e.message, 'error');
+        if (n) Q.open(d);
+      } catch (e) {
+        await new Promise(function (resolve) { setTimeout(resolve, Math.max(0, 2000 - (Date.now() - startedAt))); });
+        ov.close();
       } finally { Matches.busy = false; }
     },
     maybePoll: function (d) {

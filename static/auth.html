@@ -11,6 +11,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 :root {
   --or: #d95814;
   --or2: #f27a2e;
@@ -214,6 +215,7 @@ body {
   border: 1px solid rgba(74, 222, 128, 0.35);
   color: #86efac;
 }
+.alert.info { display:block; background:rgba(249,115,22,.10); border:1px solid rgba(249,115,22,.25); color:#fdba74; }
 
 /* Form Fields */
 .form-stack {
@@ -424,6 +426,9 @@ body {
   .row-2 { grid-template-columns: 1fr 1fr; gap: 8px; }
   .seg button { padding-inline: 15px; }
 }
+.local-admin-action { display:none; width:100%; border:1px solid rgba(249,115,22,.48); border-radius:11px; background:rgba(249,115,22,.08); color:#fb923c; padding:10px 12px; font:600 13px "Hanken Grotesk",sans-serif; cursor:pointer; }
+.local-admin-action:hover { background:rgba(249,115,22,.15); }
+@media (min-width:769px) { .local-admin-action { display:block; } }
 </style>
 </head>
 <body>
@@ -476,10 +481,11 @@ body {
       <div class="pw-meter"><i id="strength-bar"></i></div>
 
       <button type="submit" class="submit-btn" id="reg-submit">Create an account</button>
+      <button type="button" class="local-admin-action" onclick="showLocalAdminRequest()">Register as a Cyber Center admin</button>
     </form>
 
     <!-- Sign in Form -->
-    <form id="login-form" class="form-stack" style="display:none">
+    <form id="login-form" class="form-stack" hidden>
       <div class="inp-box">
         <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
         <input type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
@@ -494,16 +500,27 @@ body {
       </div>
 
       <button type="submit" class="submit-btn" id="login-submit">Sign in</button>
+      <button type="button" class="local-admin-action" id="local-admin-login-toggle" onclick="toggleLocalAdminLogin()">Sign in as a Cyber Center admin</button>
     </form>
 
-    <div class="divider">OR SIGN IN WITH</div>
+    <form id="local-admin-request-form" class="form-stack" hidden>
+      <div class="inp-box"><input type="text" name="name" placeholder="Your full name" autocomplete="name" required /></div>
+      <div class="inp-box"><input type="text" name="center_name" placeholder="Cyber Center name" required /></div>
+      <div class="inp-box"><input type="email" name="email" placeholder="Email address" autocomplete="email" required /></div>
+      <div class="inp-box"><input type="tel" name="mobile" placeholder="Mobile number (optional)" autocomplete="tel" /></div>
+      <div class="inp-box"><input type="password" name="password" placeholder="Account password (8+ characters)" autocomplete="new-password" minlength="8" required /></div>
+      <button type="submit" class="submit-btn" id="local-admin-request-submit">Request access</button>
+      <button type="button" class="local-admin-action" onclick="hideLocalAdminRequest()">Back to sign in</button>
+    </form>
 
-    <button type="button" class="oauth-btn" onclick="initiateGoogleLogin()">
+    <div class="divider" id="auth-divider">OR SIGN IN WITH</div>
+
+    <button type="button" class="oauth-btn" id="auth-google-button" onclick="initiateGoogleLogin()">
       <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 10.7 0 12.3s.6 3.3 1.6 5.3l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
       <span>Continue with Google</span>
     </button>
 
-    <p class="terms">
+    <p class="terms" id="auth-terms">
       By creating an account, you agree to our <a href="terms-of-service.html">Terms &amp; Service</a>
     </p>
   </div>
@@ -534,10 +551,15 @@ function goBack() {
 
 function switchTab(type) {
   const isReg = type === 'register';
+  localAdminLoginMode = false;
   document.getElementById('tab-register').classList.toggle('active', isReg);
   document.getElementById('tab-login').classList.toggle('active', !isReg);
-  document.getElementById('register-form').style.display = isReg ? 'flex' : 'none';
-  document.getElementById('login-form').style.display = isReg ? 'none' : 'flex';
+  document.getElementById('register-form').hidden = !isReg;
+  document.getElementById('login-form').hidden = isReg;
+  document.getElementById('local-admin-request-form').hidden = true;
+  document.getElementById('local-admin-login-toggle').textContent = 'Sign in as a Cyber Center admin';
+  document.getElementById('login-submit').textContent = 'Sign in';
+  ['auth-divider','auth-google-button','auth-terms'].forEach(id => document.getElementById(id).style.display = '');
   document.getElementById('card-title').textContent = isReg ? 'Create an account' : 'Welcome back';
   document.getElementById('auth-alert').className = 'alert';
   history.replaceState(null, '', '#' + (isReg ? 'register' : 'login'));
@@ -546,6 +568,35 @@ function switchTab(type) {
 function togglePw(id) {
   const el = document.getElementById(id);
   el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+let localAdminLoginMode = false;
+function toggleLocalAdminLogin() {
+  localAdminLoginMode = !localAdminLoginMode;
+  const title = document.getElementById('card-title');
+  const submit = document.getElementById('login-submit');
+  const toggle = document.getElementById('local-admin-login-toggle');
+  title.textContent = localAdminLoginMode ? 'Cyber Center sign in' : 'Welcome back';
+  submit.textContent = localAdminLoginMode ? 'Sign in to Cyber Center' : 'Sign in';
+  toggle.textContent = localAdminLoginMode ? 'Sign in as a regular user' : 'Sign in as a Cyber Center admin';
+  const alert = document.getElementById('auth-alert');
+  alert.textContent = '';
+  alert.className = 'alert';
+}
+
+function showLocalAdminRequest() {
+  localAdminLoginMode = false;
+  document.getElementById('register-form').hidden = true;
+  document.getElementById('login-form').hidden = true;
+  document.getElementById('local-admin-request-form').hidden = false;
+  document.getElementById('card-title').textContent = 'Request Cyber Center access';
+  ['auth-divider','auth-google-button','auth-terms'].forEach(id => document.getElementById(id).style.display = 'none');
+  showAlert('Access is enabled only after a main administrator approves your request with Google Authenticator.', 'info');
+}
+
+function hideLocalAdminRequest() {
+  document.getElementById('local-admin-request-form').hidden = true;
+  switchTab('login');
 }
 
 function checkStrength(pw) {
@@ -594,7 +645,7 @@ document.getElementById('login-form').onsubmit = async (e) => {
   btn.disabled = true;
   const data = Object.fromEntries(new FormData(e.target).entries());
   try {
-    const res = await fetch('/api/login', {
+    const res = await fetch(localAdminLoginMode ? '/api/local-admin/login' : '/api/login', {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -612,6 +663,25 @@ document.getElementById('login-form').onsubmit = async (e) => {
     showAlert('Unable to connect. Please try again.');
     btn.disabled = false;
   }
+};
+
+document.getElementById('local-admin-request-form').onsubmit = async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = document.getElementById('local-admin-request-submit');
+  const payload = Object.fromEntries(new FormData(form).entries());
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/local-admin/register', {
+      method: 'POST', credentials: 'include', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Could not submit request.');
+    form.reset();
+    showAlert(data.message || 'Request submitted for main-admin approval.', 'success');
+  } catch (error) {
+    showAlert(error.message || 'Could not submit request.');
+  } finally { button.disabled = false; }
 };
 
 document.getElementById('register-form').onsubmit = async (e) => {

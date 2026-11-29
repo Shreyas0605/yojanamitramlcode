@@ -18,7 +18,9 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <link href="style.css?v=2" rel="stylesheet">
   <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet">
-  <script src="js/ym-theme.js?v=1"></script>
+  <link href="css/nav-pill.css?v=1" rel="stylesheet">
+  <script src="js/nav-pill.js?v=1" defer></script>
+  <script src="js/ym-theme.js?v=2"></script>
   <style>
     :root {
       --bg-page: #ffffff;
@@ -1810,7 +1812,7 @@
                 onclick="selectGlassOption('cat','Financial Inclusion','Financial Inclusion')">Financial Inclusion</div>
             </div>
             <!-- hidden real select for JS compatibility -->
-            <select id="category-filter" style="display:none;">
+            <select id="category-filter" data-no-apple-select style="display:none;">
               <option value="">All Categories</option>
               <option value="Agriculture">Agriculture</option>
               <option value="Healthcare">Healthcare</option>
@@ -1914,7 +1916,7 @@
                 onclick="selectGlassOption('state','Andaman &amp; Nicobar Islands','Andaman &amp; Nicobar Islands')">
                 Andaman &amp; Nicobar Islands</div>
             </div>
-            <select id="state-filter" style="display:none;">
+            <select id="state-filter" data-no-apple-select style="display:none;">
               <option value="">All States</option>
               <option value="Andhra Pradesh">Andhra Pradesh</option>
               <option value="Arunachal Pradesh">Arunachal Pradesh</option>
@@ -2119,7 +2121,8 @@
       document.getElementById('pagination-wrapper').style.display = 'none';
 
       try {
-        const res = await fetch(`api/schemes?${params}`);
+        const res = await fetch(`/api/schemes?${params}`, { credentials: 'include' });
+        if (!res.ok) throw new Error(`Could not load schemes (HTTP ${res.status})`);
         const data = await res.json();
 
         currentPage = data.page || page;
@@ -2500,7 +2503,7 @@
       try {
         // Ensure _schemes_cache is loaded for conflict/alternative lookup
         if (!window._schemes_cache || window._schemes_cache.length < 50) {
-          const res = await fetch('api/schemes?limit=5000');
+          const res = await fetch('/api/schemes?limit=5000', { credentials: 'include' });
           const data = await res.json();
           window._schemes_cache = data.schemes || [];
         }
@@ -2533,7 +2536,7 @@
       // Ensure _schemes_cache is loaded BEFORE checking alternatives
       if (!window._schemes_cache || window._schemes_cache.length < 50) {
         try {
-          const res = await fetch('api/schemes?limit=5000');
+          const res = await fetch('/api/schemes?limit=5000', { credentials: 'include' });
           const data = await res.json();
           window._schemes_cache = data.schemes || [];
         } catch (e) {

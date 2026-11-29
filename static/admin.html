@@ -1098,6 +1098,41 @@
 
         .form-select option {
             background: var(--surface-2);
+            color: var(--text);
+        }
+        .form-select option:checked {
+            background: #7a3b0c;
+            color: #fff;
+        }
+
+        .form-select:not([multiple]) {
+            accent-color: var(--accent);
+        }
+
+        input[type="file"] {
+            color: var(--text) !important;
+            color-scheme: dark;
+            background: linear-gradient(135deg, var(--surface-2), var(--surface-1)) !important;
+            border: 1px solid var(--border-hi) !important;
+            border-radius: 10px !important;
+            padding: 7px !important;
+            min-height: 42px;
+        }
+
+        input[type="file"]::file-selector-button {
+            color: #fff;
+            background: linear-gradient(100deg, #ff8612, #ff6d00);
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 13px;
+            margin: 0 12px 0 0;
+            font: 700 12px var(--font-body);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, .2);
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            filter: brightness(1.08);
         }
 
         .form-label {
@@ -1533,6 +1568,19 @@
                 border-radius: 2px !important;
             }
         }
+        @keyframes ym-text-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes ym-char-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes ym-char-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-100%); } }
+        .admin-reasoning-host { min-height: 112px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 18px; text-align: center; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.025); }
+        .admin-reasoning-line { min-height: 24px; }
+        .admin-reasoning-host .ym-rt-wrap { display: inline-flex; align-items: center; gap: 10px; color: #a1a1aa; font-weight: 600; }
+        .admin-reasoning-host .ym-rt-loader { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; color: #f4f4f5; font: 700 15px ui-monospace,monospace; }
+        .admin-reasoning-host .ym-rt-char { display: inline-block; white-space: pre; animation: ym-char-in .36s cubic-bezier(.21,.47,.32,.98) both; }
+        .admin-reasoning-host .ym-rt-shimmer { background-image: linear-gradient(90deg,#e4e4e7 0%,#e4e4e7 32%,#fff 50%,#e4e4e7 68%,#e4e4e7 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ym-text-shimmer 2.2s linear infinite; }
+        .admin-reasoning-sub { color: var(--text-3); font-size: 12.5px; line-height: 1.5; }
+        #adminQuestionnaireModal .modal-content { background: #141416; color: var(--text); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; }
+        #adminQuestionnaireModal .modal-header, #adminQuestionnaireModal .modal-footer { border-color: rgba(255,255,255,.1); }
+        #adminQuestionnaireModal .modal-title { font-weight: 700; }
     </style>
 </head>
 
@@ -1619,6 +1667,16 @@
                 <button class="sidebar-btn" data-target="users">
                     <span class="sb-icon"><i class="fas fa-users"></i></span>
                     Users
+                </button>
+
+                <button class="sidebar-btn" data-target="local-admins">
+                    <span class="sb-icon"><i class="fas fa-building-shield"></i></span>
+                    Cyber Centers
+                </button>
+
+                <button class="sidebar-btn" data-target="questionnaire-tools">
+                    <span class="sb-icon"><i class="fas fa-file-circle-check"></i></span>
+                    Questionnaires
                 </button>
 
                 <div class="sidebar-section-label">Tools</div>
@@ -2681,18 +2739,19 @@
                                     <tr>
                                         <th style="width:44px;">#</th>
                                         <th>Name</th>
+                                        <th>Member ID</th>
                                         <th>Email</th>
                                         <th>State</th>
                                         <th>Schemes Matched</th>
                                         <th>Documents</th>
                                         <th>Joined</th>
                                         <th>Status</th>
-                                        <th style="width:96px;text-align:right;">Action</th>
+                                        <th style="min-width:260px;text-align:right;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="users-table-body">
                                     <tr>
-                                        <td colspan="9" class="text-center py-5">
+                                        <td colspan="10" class="text-center py-5">
                                             <div class="spinner-border" style="width:28px;height:28px;"></div>
                                             <div class="mt-2" style="font-size:12.5px;color:var(--text-3);">Loading
                                                 users…</div>
@@ -2715,6 +2774,68 @@
                                 </button>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div id="view-questionnaire-tools" class="view-section">
+                    <div class="page-head">
+                        <div class="page-head-left">
+                            <h2>Questionnaires</h2>
+                            <p>Scan answer sheets in bulk. Each sheet is matched to its owner using its printed, unique sheet code.</p>
+                        </div>
+                    </div>
+                    <div class="admin-card" style="padding:24px;">
+                        <h3 style="font-size:17px;margin:0 0 8px;">Bulk scan answer sheets</h3>
+                        <p style="color:var(--text-2);font-size:13px;max-width:760px;">Upload clear photos or scans of completed YojanaMitra questionnaire sheets. The printed sheet code securely identifies the user, and recognized answers are saved to that user's profile for eligibility matching. Review unclear answers in the results and use Feed Answers from the Users tab when manual correction is needed.</p>
+                        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;">
+                            <input id="bulk-sheet-files" type="file" accept="image/*" multiple class="form-control" style="max-width:460px;">
+                            <button class="btn-ym btn-ym-primary" onclick="bulkScanQuestionnaireSheets()"><i class="fas fa-camera me-2"></i>Scan selected sheets</button>
+                        </div>
+                        <div id="bulk-sheet-status" style="margin-top:18px;color:var(--text-2);font-size:13px;"></div>
+                    </div>
+                    <div class="admin-card" style="padding:24px;margin-top:18px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+                            <div><h3 style="font-size:17px;margin:0 0 6px;">Google Authenticator protection</h3>
+                                <p id="main-admin-auth-status" style="color:var(--text-2);font-size:13px;margin:0;">Checking authenticator setup…</p></div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-ym btn-ym-ghost" onclick="beginMainAdminAuthenticatorSetup()">Set up authenticator</button><button class="btn-ym btn-ym-ghost" id="reset-main-admin-auth" style="display:none;" onclick="resetMainAdminAuthenticator()">Reset authenticator</button></div>
+                        </div>
+                        <div id="main-admin-auth-setup" style="display:none;margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:12px;">
+                            <p style="font-size:13px;color:var(--text-2);">In Google Authenticator, add an account using <b>Enter a setup key</b>. Keep this key private. Then enter the current six-digit code to confirm setup.</p>
+                            <label class="form-label" for="main-admin-totp-secret">Setup key</label>
+                            <input id="main-admin-totp-secret" class="form-control" readonly>
+                            <label class="form-label mt-2" for="main-admin-totp-code">Authenticator code</label>
+                            <div style="display:flex;gap:10px;max-width:480px;"><input id="main-admin-totp-code" class="form-control" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"><button class="btn-ym btn-ym-primary" onclick="confirmMainAdminAuthenticator()">Confirm</button></div>
+                            <small id="main-admin-auth-note" style="display:block;margin-top:8px;color:var(--text-3);"></small>
+                        </div>
+                    </div>
+                    <div class="admin-card" style="padding:24px;margin-top:18px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+                            <div><h3 style="font-size:17px;margin:0 0 6px;">Cyber Center access requests</h3>
+                                <p style="color:var(--text-2);font-size:13px;margin:0;">Approve or reject each request using the current main-admin code from Google Authenticator.</p></div>
+                            <button class="btn-ym btn-ym-ghost" onclick="loadLocalAdminRequests()">Refresh requests</button>
+                        </div>
+                        <div style="margin-top:12px;max-width:300px;"><label class="form-label" for="local-admin-approval-otp">Main-admin authenticator code</label><input id="local-admin-approval-otp" class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="Enter 6-digit code" aria-describedby="local-admin-otp-feedback"><small id="local-admin-otp-feedback" style="display:block;min-height:18px;margin-top:5px;color:var(--text-3);"></small></div>
+                        <div id="local-admin-requests-list" style="margin-top:16px;color:var(--text-2);font-size:13px;">Loading requests…</div>
+                    </div>
+                </div>
+
+                <div id="view-local-admins" class="view-section">
+                    <div class="page-head">
+                        <div class="page-head-left">
+                            <h2>Cyber Center Access</h2>
+                            <p>Manage approved local administrators and immediately block or restore Cyber Center access.</p>
+                        </div>
+                        <button class="btn-ym btn-ym-ghost" onclick="loadLocalAdmins()"><i class="fas fa-rotate-right me-1"></i>Refresh</button>
+                    </div>
+                    <div class="admin-card" style="padding:20px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+                            <div><strong style="font-size:15px;">Local administrators</strong><p style="color:var(--text-2);font-size:12.5px;margin:5px 0 0;">Blocked centers cannot sign in or continue using an existing Cyber Center session.</p></div>
+                            <input id="local-admin-search" class="form-control" style="max-width:320px;" type="search" placeholder="Search center, name, or email" oninput="filterLocalAdmins(this.value)">
+                        </div>
+                        <div class="table-responsive"><table class="table table-dark table-hover align-middle mb-0">
+                            <thead><tr><th>Cyber Center</th><th>Administrator</th><th>Email</th><th>Status</th><th>Registered</th><th class="text-end">Access</th></tr></thead>
+                            <tbody id="local-admins-table-body"><tr><td colspan="6" class="text-center py-4" style="color:var(--text-3);">Open this tab to load Cyber Centers.</td></tr></tbody>
+                        </table></div>
                     </div>
                 </div>
 
@@ -2796,6 +2917,8 @@
             'add-scheme': ['Add New Scheme', 'Add / Edit'],
             'pending-schemes': ['Pending Approvals', 'Pending'],
             'users': ['Users', 'All Users'],
+            'local-admins': ['Cyber Centers', 'Local Admin Access'],
+            'questionnaire-tools': ['Questionnaires', 'Answer Sheets'],
             'scrape-sources': ['Scrape Sources', 'Scrape Sources'],
         };
 
@@ -2808,6 +2931,7 @@
                     if (data.authenticated) {
                         showDashboard();
                         loadSchemes();
+                        loadLocalAdminSecurity();
                         return;
                     }
                 }
@@ -3016,6 +3140,8 @@
             if (target === 'pending-schemes') loadPendingSchemes();
             else if (target === 'scrape-sources') loadScrapeSources();
             else if (target === 'users') loadUsers();
+            else if (target === 'questionnaire-tools') { /* upload view has no initial request */ }
+            else if (target === 'local-admins') loadLocalAdmins();
             else if (target === 'dashboard') loadDashboard();
         }
 
@@ -3620,11 +3746,395 @@
         const USERS_PER_PAGE = 50;
         let allUsersCache = [];
 
+        function adminEscape(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function adminRequestError(data, response) {
+            return data.message || data.error || `Request failed (HTTP ${response.status})`;
+        }
+
+        function questionnaireModal(title, body, footer = '') {
+            let modal = document.getElementById('adminQuestionnaireModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'adminQuestionnaireModal';
+                modal.className = 'modal fade';
+                modal.tabIndex = -1;
+                modal.innerHTML = '<div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="adminQuestionnaireTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="adminQuestionnaireBody"></div><div class="modal-footer" id="adminQuestionnaireFooter"></div></div></div>';
+                document.body.appendChild(modal);
+            }
+            document.getElementById('adminQuestionnaireTitle').textContent = title;
+            document.getElementById('adminQuestionnaireBody').innerHTML = body;
+            document.getElementById('adminQuestionnaireFooter').innerHTML = footer;
+            bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
+
+        const ADMIN_REASONING_PHRASES = [
+            'Preparing your questionnaire',
+            'Checking the user profile',
+            'Formatting the answer sheet',
+            'Almost ready'
+        ];
+
+        function mountAdminReasoning(hostId, phrases = ADMIN_REASONING_PHRASES, subtitle = '') {
+            const host = document.getElementById(hostId);
+            if (!host || !window.YMReasoning?.create) return () => {};
+            host.replaceChildren();
+            const line = document.createElement('div');
+            line.className = 'admin-reasoning-line';
+            line.appendChild(window.YMReasoning.create({ phrases, interval: 1500 }));
+            host.appendChild(line);
+            if (subtitle) {
+                const note = document.createElement('div');
+                note.className = 'admin-reasoning-sub';
+                note.textContent = subtitle;
+                host.appendChild(note);
+            }
+            return () => {
+                const animation = line.querySelector('.ym-rt-wrap');
+                animation?._destroy?.();
+            };
+        }
+
+        function openAdminPrintLoader(win, title, subtitle) {
+            win.document.open();
+            win.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${adminEscape(title)}</title><style>
+                @keyframes ym-text-shimmer{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+                @keyframes ym-char-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+                body{margin:0;min-height:100vh;background:#09090b;color:#f4f4f5;font:15px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:grid;place-items:center;text-align:center}
+                .loader{padding:28px}.ym-rt-wrap{display:inline-flex;align-items:center;gap:10px;font-size:clamp(18px,3vw,26px);font-weight:600;color:#a1a1aa}
+                .ym-rt-loader{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:#f4f4f5;font:700 18px ui-monospace,monospace}
+                .ym-rt-char{display:inline-block;white-space:pre;animation:ym-char-in .36s cubic-bezier(.21,.47,.32,.98) both}
+                .ym-rt-shimmer{background-image:linear-gradient(90deg,#e4e4e7 0%,#e4e4e7 32%,#fff 50%,#e4e4e7 68%,#e4e4e7 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ym-text-shimmer 2.2s linear infinite}
+                .sub{max-width:440px;margin:14px auto 0;color:#71717a;font-size:13.5px;line-height:1.55}
+            </style></head><body><main class="loader"><div id="admin-print-reasoning"></div><div class="sub">${adminEscape(subtitle)}</div></main></body></html>`);
+            win.document.close();
+            if (window.YMReasoning?.create) {
+                const line = win.document.getElementById('admin-print-reasoning');
+                const animation = window.YMReasoning.create({ phrases: ADMIN_REASONING_PHRASES, interval: 1500 });
+                line.appendChild(animation);
+                return () => animation._destroy?.();
+            }
+            return () => {};
+        }
+
+        async function feedAnswersForUser(userId) {
+            questionnaireModal('Feed Answers', '<div id="admin-feed-loading" class="admin-reasoning-host"></div>', '<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>');
+            const stopLoading = mountAdminReasoning('admin-feed-loading', ['Loading the questionnaire', 'Reading saved answers', 'Preparing the answer form'], 'Retrieving this user’s questionnaire.');
+            try {
+                const res = await fetch(`/api/v2/admin/users/${userId}/questionnaire`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data, res));
+                const questions = data.questions || [];
+                stopLoading();
+                if (!questions.length) {
+                    questionnaireModal('Feed Answers', `<p>This user has no open questionnaire answers. Current eligibility matching is up to date.</p><p><strong>Member ID:</strong> ${adminEscape(data.user.member_id)}</p>`, `<button class="btn-ym btn-ym-ghost" onclick="printUserQuestionnaire(${userId})">Print questionnaire</button><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>`);
+                    return;
+                }
+                const fields = questions.map((q, i) => {
+                    const label = `<label class="form-label" for="admin-answer-${i}">${adminEscape(q.text)}${q.unit ? ` (${adminEscape(q.unit)})` : ''}</label>`;
+                    const options = Array.isArray(q.options) ? q.options : [];
+                    if (options.length) {
+                        const multiple = q.input === 'multi' ? ' multiple' : '';
+                        return `<div class="mb-3" data-question-index="${i}">${label}<select class="form-select" id="admin-answer-${i}"${multiple}><option value="">Choose an answer</option>${options.map((o, j) => `<option value="${j}">${adminEscape(o.label)}</option>`).join('')}</select>${q.help ? `<small class="text-muted">${adminEscape(q.help)}</small>` : ''}</div>`;
+                    }
+                    const type = ['number','date'].includes(q.input) ? q.input : 'text';
+                    return `<div class="mb-3" data-question-index="${i}">${label}<input class="form-control" id="admin-answer-${i}" type="${type}" ${q.min != null ? `min="${adminEscape(q.min)}"` : ''} ${q.max != null ? `max="${adminEscape(q.max)}"` : ''}>${q.help ? `<small class="text-muted">${adminEscape(q.help)}</small>` : ''}</div>`;
+                }).join('');
+                window.adminFeedQuestions = questions;
+                questionnaireModal(`Feed Answers · ${data.user.name || data.user.member_id}`, `<p class="text-muted">Member ID: ${adminEscape(data.user.member_id)}. Answers save to the user's profile and immediately refresh eligibility matching.</p><form id="adminFeedAnswersForm">${fields}</form><div id="adminFeedAnswersStatus"></div>`, `<button class="btn-ym btn-ym-ghost me-auto" onclick="printUserQuestionnaire(${userId})">Print questionnaire</button><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn-ym btn-ym-primary" onclick="submitFedAnswers(${userId})"><i class="fas fa-check me-1"></i>Save answers</button>`);
+            } catch (e) {
+                stopLoading();
+                questionnaireModal('Feed Answers', `<div class="alert alert-danger mb-0">Could not load this user's questionnaire: ${adminEscape(e.message)}</div>`, '<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>');
+            }
+        }
+
+        async function submitFedAnswers(userId) {
+            const questions = window.adminFeedQuestions || [];
+            const answers = [];
+            questions.forEach((q, i) => {
+                const input = document.getElementById(`admin-answer-${i}`);
+                if (!input) return;
+                if (input.tagName === 'SELECT' && q.input === 'multi') {
+                    const value = Array.from(input.selectedOptions).filter(o => o.value !== '').map(o => q.options[Number(o.value)].value);
+                    if (value.length) answers.push({attribute:q.attribute, value});
+                } else if (input.tagName === 'SELECT') {
+                    if (input.value !== '') answers.push({attribute:q.attribute, value:q.options[Number(input.value)].value});
+                } else if (input.value.trim() !== '') {
+                    let value = input.value.trim();
+                    if (q.input === 'number') value = Number(value);
+                    answers.push({attribute:q.attribute, value});
+                }
+            });
+            if (!answers.length) { alert('Enter at least one answer before saving.'); return; }
+            const status = document.getElementById('adminFeedAnswersStatus');
+            status.innerHTML = '<div id="admin-feed-saving" class="admin-reasoning-host"></div>';
+            const stopSaving = mountAdminReasoning('admin-feed-saving', ['Saving answers', 'Refreshing eligibility matches', 'Updating this user’s profile'], 'Saving the answers and recalculating the user’s matches.');
+            try {
+                const res = await fetch(`/api/v2/admin/users/${userId}/answers`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers})});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                stopSaving();
+                status.innerHTML = `<div class="alert alert-success mt-3">Saved ${data.saved?.changed?.length || 0} updated answer(s). Eligibility has been recalculated.</div>`;
+                loadUsers(currentUserPage);
+            } catch (e) { stopSaving(); status.innerHTML = `<div class="alert alert-danger mt-3">${adminEscape(e.message)}</div>`; }
+        }
+
+        async function scanAnswersForUser(userId) {
+            questionnaireModal('Scan Answer Sheets', `<p>Upload one or more pages for this user. Pages must belong to this user's printed questionnaire sheet.</p><input class="form-control" id="user-sheet-files" type="file" accept="image/*" multiple><div id="user-sheet-scan-results" class="mt-3"></div>`, `<button class="btn-ym btn-ym-ghost me-auto" onclick="printUserQuestionnaire(${userId})">Print questionnaire</button><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button class="btn-ym btn-ym-primary" onclick="uploadUserAnswerSheets(${userId})"><i class="fas fa-camera me-1"></i>Scan pages</button>`);
+        }
+
+        async function uploadUserAnswerSheets(userId) {
+            const input = document.getElementById('user-sheet-files');
+            const files = Array.from(input?.files || []);
+            const output = document.getElementById('user-sheet-scan-results');
+            if (!files.length) { alert('Choose one or more sheet images.'); return; }
+            const form = new FormData(); files.forEach(file => form.append('files',file));
+            output.innerHTML = '<div id="admin-scan-loading" class="admin-reasoning-host"></div>';
+            const stopScanning = mountAdminReasoning('admin-scan-loading', ['Reading answer sheets', 'Matching answers to questions', 'Saving verified responses'], 'Scanning the uploaded pages and saving recognized answers.');
+            try {
+                const res = await fetch(`/api/v2/admin/users/${userId}/sheets/scan`,{method:'POST',body:form});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                stopScanning();
+                output.innerHTML = (data.results || []).map(userSheetResultMarkup).join('');
+                loadUsers(currentUserPage);
+            } catch (e) { stopScanning(); output.innerHTML = `<div class="alert alert-danger">${adminEscape(e.message)}</div>`; }
+        }
+
+        function answerListMarkup(items, valueKey) {
+            if (!Array.isArray(items) || !items.length) return '';
+            return '<ul class="mb-0">' + items.map(function (item) {
+                return '<li>' + adminEscape(item.question || 'Answer') + ' — ' + adminEscape(item[valueKey] || '') + '</li>';
+            }).join('') + '</ul>';
+        }
+
+        function userSheetResultMarkup(result) {
+            const hasError = Boolean(result.error);
+            const saved = result.saved || [];
+            const review = result.needs_confirmation || [];
+            const summary = hasError
+                ? adminEscape(result.error)
+                : saved.length + ' answer(s) saved; ' + review.length + ' need review.';
+            return '<div class="alert ' + (hasError ? 'alert-danger' : 'alert-info') + '"><strong>' +
+                adminEscape(result.filename || 'Page') + ':</strong> ' + summary +
+                answerListMarkup(saved, 'display') + answerListMarkup(review, 'reason') + '</div>';
+        }
+
+        function bulkSheetResultMarkup(result) {
+            const hasError = Boolean(result.error);
+            const summary = hasError
+                ? adminEscape(result.error)
+                : adminEscape(result.user_name || '') + ' (' + adminEscape(result.member_id || '') + ') — ' +
+                  (result.saved || []).length + ' answer(s) saved; ' +
+                  (result.needs_confirmation || []).length + ' need review.';
+            return '<div class="alert ' + (hasError ? 'alert-danger' : 'alert-info') + '"><strong>' +
+                adminEscape(result.filename || 'Page') + ':</strong> ' + summary +
+                answerListMarkup(result.needs_confirmation, 'reason') + '</div>';
+        }
+
+        async function loadLocalAdminSecurity() {
+            try {
+                const res = await fetch('/api/admin/local-admin-security');
+                const data = await res.json();
+                const status = document.getElementById('main-admin-auth-status');
+                if (status) status.textContent = data.enabled ? 'Enabled. Local-admin approvals require a fresh authenticator code.' : 'Not enabled yet. Set this up before approving Cyber Center access.';
+                const setup = document.querySelector('#main-admin-auth-setup');
+                if (setup && data.enabled) setup.style.display = 'none';
+                const reset = document.getElementById('reset-main-admin-auth');
+                if (reset) reset.style.display = data.enabled ? 'inline-flex' : 'none';
+                loadLocalAdminRequests();
+            } catch (error) {
+                const status = document.getElementById('main-admin-auth-status');
+                if (status) status.textContent = 'Could not check authenticator status.';
+            }
+        }
+
+        async function beginMainAdminAuthenticatorSetup() {
+            try {
+                const res = await fetch('/api/admin/local-admin-security/setup', {method:'POST'});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data, res));
+                document.getElementById('main-admin-totp-secret').value = data.secret;
+                document.getElementById('main-admin-auth-note').textContent = data.instructions + ' Setup URI: ' + data.otpauth_uri;
+                document.getElementById('main-admin-auth-setup').style.display = 'block';
+            } catch (error) { alert(error.message); }
+        }
+
+        async function resetMainAdminAuthenticator() {
+            const password = window.prompt('Enter the main administrator password to reset authenticator enrollment. This disables the old authenticator until you set up and confirm a new one.');
+            if (password === null) return;
+            try {
+                const res = await fetch('/api/admin/local-admin-security/reset', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                document.getElementById('main-admin-totp-code').value = '';
+                await loadLocalAdminSecurity();
+                await beginMainAdminAuthenticatorSetup();
+            } catch (error) { alert(error.message); }
+        }
+
+        async function confirmMainAdminAuthenticator() {
+            const code = document.getElementById('main-admin-totp-code').value.trim();
+            try {
+                const res = await fetch('/api/admin/local-admin-security/confirm', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data, res));
+                document.getElementById('main-admin-totp-code').value = '';
+                alert('Google Authenticator is enabled for local-admin approvals.');
+                loadLocalAdminSecurity();
+            } catch (error) { alert(error.message); }
+        }
+
+        let localAdminDirectory = [];
+
+        async function loadLocalAdmins() {
+            const tbody = document.getElementById('local-admins-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4"><div class="spinner-border spinner-border-sm me-2"></div>Loading Cyber Centers…</td></tr>';
+            try {
+                const res = await fetch('/api/admin/local-admins');
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data, res));
+                localAdminDirectory = data.local_admins || [];
+                renderLocalAdmins(localAdminDirectory);
+            } catch (error) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color:#fca5a5;">${adminEscape(error.message)}</td></tr>`;
+            }
+        }
+
+        function renderLocalAdmins(rows) {
+            const tbody = document.getElementById('local-admins-table-body');
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4" style="color:var(--text-3);">No Cyber Center access requests or accounts found.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map(row => {
+                const status = String(row.status || 'pending');
+                const color = status === 'approved' ? 'var(--green)' : status === 'blocked' ? 'var(--red)' : 'var(--amber)';
+                const action = status === 'approved'
+                    ? `<button class="btn-ym btn-ym-danger" style="padding:6px 10px;font-size:11.5px;" onclick="setLocalAdminAccess(${Number(row.id)},'block')"><i class="fas fa-ban me-1"></i>Block access</button>`
+                    : status === 'blocked'
+                        ? `<button class="btn-ym btn-ym-primary" style="padding:6px 10px;font-size:11.5px;" onclick="setLocalAdminAccess(${Number(row.id)},'unblock')"><i class="fas fa-unlock me-1"></i>Unblock access</button>`
+                        : '<span style="color:var(--text-3);font-size:11px;">Pending approval</span>';
+                return `<tr><td style="font-weight:600;">${adminEscape(row.center_name)}</td><td>${adminEscape(row.name || '—')}</td><td>${adminEscape(row.email)}</td><td><span style="color:${color};font-weight:700;text-transform:capitalize;">${adminEscape(status)}</span></td><td style="font-size:12px;color:var(--text-3);">${row.created_at ? new Date(row.created_at).toLocaleDateString() : '—'}</td><td class="text-end">${action}</td></tr>`;
+            }).join('');
+        }
+
+        function filterLocalAdmins(value) {
+            const query = String(value || '').trim().toLowerCase();
+            renderLocalAdmins(query ? localAdminDirectory.filter(row =>
+                [row.center_name, row.name, row.email, row.status].some(value => String(value || '').toLowerCase().includes(query))) : localAdminDirectory);
+        }
+
+        async function setLocalAdminAccess(accessId, action) {
+            const row = localAdminDirectory.find(item => Number(item.id) === Number(accessId));
+            const verb = action === 'block' ? 'block access for' : 'restore access for';
+            if (!row || !confirm(`Are you sure you want to ${verb} ${row.center_name} (${row.email})?`)) return;
+            try {
+                const res = await fetch(`/api/admin/local-admins/${accessId}/access`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                await loadLocalAdmins();
+            } catch (error) { alert(error.message); }
+        }
+
+        async function loadLocalAdminRequests() {
+            const host = document.getElementById('local-admin-requests-list');
+            if (!host) return;
+            try {
+                const res = await fetch('/api/admin/local-admin-requests');
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data, res));
+                const requests = data.requests || [];
+                if (!requests.length) { host.textContent = 'There are no pending requests.'; return; }
+                host.innerHTML = requests.map(function (item) {
+                    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--border);">' +
+                        '<div><strong>' + adminEscape(item.center_name) + '</strong><div>' + adminEscape(item.name) + ' · ' + adminEscape(item.email) + '</div><small>Requested ' + adminEscape(new Date(item.created_at).toLocaleString()) + '</small></div>' +
+                        '<div style="display:flex;gap:8px;"><button class="btn-ym btn-ym-primary" onclick="decideLocalAdminRequest(' + Number(item.id) + ',\'approve\')">Approve</button><button class="btn-ym btn-ym-ghost" onclick="decideLocalAdminRequest(' + Number(item.id) + ',\'reject\')">Reject</button></div></div>';
+                }).join('');
+            } catch (error) { host.textContent = error.message; }
+        }
+
+        async function decideLocalAdminRequest(requestId, decision) {
+            const otpInput = document.getElementById('local-admin-approval-otp');
+            const feedback = document.getElementById('local-admin-otp-feedback');
+            const otp = String(otpInput?.value || '').replace(/\D/g, '').slice(0, 6);
+            if (otpInput) otpInput.value = otp;
+            if (otp.length !== 6) {
+                if (feedback) feedback.textContent = 'Enter all 6 digits from the main administrator’s Authenticator app.';
+                otpInput?.focus();
+                return;
+            }
+            if (feedback) feedback.textContent = 'Checking code…';
+            try {
+                const res = await fetch('/api/admin/local-admin-requests/' + requestId + '/decision', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({otp,decision})});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                otpInput.value = '';
+                if (feedback) feedback.textContent = '';
+                loadLocalAdminRequests();
+            } catch (error) {
+                if (feedback) feedback.textContent = error.message;
+                otpInput?.focus();
+            }
+        }
+
+        async function printUserQuestionnaire(userId) {
+            const win = window.open('', '_blank');
+            if (!win) { alert('Allow pop-ups to print the questionnaire.'); return; }
+            const stopLoading = openAdminPrintLoader(win, 'Preparing questionnaire', 'Building the personalised answer sheet. This may take a few moments.');
+            try {
+                const res = await fetch(`/api/v2/admin/users/${userId}/sheets`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scope:'matches'})});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                const images = Array.from({length:data.pages},(_,i)=>`<img src="/api/v2/admin/users/${userId}/sheets/${encodeURIComponent(data.code)}/page/${i+1}.png" style="width:100%;height:auto;page-break-after:${i+1<data.pages?'always':'auto'}">`).join('');
+                stopLoading();
+                win.document.open(); win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Questionnaire ${adminEscape(data.member_id)}</title><style>@page{size:A4;margin:0}body{margin:0}img{display:block;max-width:100%;margin:0 auto}@media screen{body{background:#ddd}img{max-width:210mm;margin:12px auto;box-shadow:0 2px 12px #777}}</style></head><body>${images}</body></html>`); win.document.close();
+                win.onload = () => setTimeout(() => win.print(), 400);
+            } catch (e) { stopLoading(); win.close(); alert(`Could not prepare questionnaire: ${e.message}`); }
+        }
+
+        async function printEligibleSchemesForUser(userId) {
+            const win = window.open('', '_blank');
+            if (!win) { alert('Allow pop-ups to print the eligible schemes report.'); return; }
+            const stopLoading = openAdminPrintLoader(win, 'Preparing eligible schemes', 'Gathering this user’s eligible schemes and required documents.');
+            try {
+                const res = await fetch(`/api/v2/admin/users/${userId}/eligible-schemes`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                const schemes = data.eligible_schemes || [];
+                const content = schemes.length ? schemes.map((s,i)=>`<section class="scheme"><h2>${i+1}. ${adminEscape(s.name)}</h2><p class="meta">${adminEscape(s.category || 'Government scheme')}</p><p>${adminEscape(s.description || '')}</p><h3>Documents to prepare</h3>${s.documents?.length ? `<ul>${s.documents.map(d=>`<li>${adminEscape(d.name)}${d.mandatory?' (required)':''}</li>`).join('')}</ul>`:'<p>No document list is published for this scheme.</p>'}${s.application_link?`<p>Official application: ${adminEscape(s.application_link)}</p>`:''}</section>`).join('') : '<p>No schemes are currently classified as eligible for this profile. Update profile answers and print again.</p>';
+                stopLoading();
+                win.document.open(); win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Eligible schemes — ${adminEscape(data.user.member_id)}</title><style>body{font:14px Arial,sans-serif;color:#172033;max-width:850px;margin:32px auto;padding:0 24px}h1{font-size:24px}h2{font-size:18px;margin:0 0 4px}h3{font-size:14px;margin:12px 0 4px}.meta{color:#555;margin:0}.scheme{border:1px solid #bbb;border-radius:8px;padding:16px;margin:16px 0;page-break-inside:avoid}li{margin:4px 0}@media print{body{margin:15mm auto;padding:0}.scheme{break-inside:avoid}}</style></head><body><h1>YojanaMitra · Eligible Schemes</h1><p><strong>Applicant:</strong> ${adminEscape(data.user.name || '')}<br><strong>Member ID:</strong> ${adminEscape(data.user.member_id)}<br><strong>Email:</strong> ${adminEscape(data.user.email || '')}<br><strong>Printed:</strong> ${new Date().toLocaleDateString()}</p><hr>${content}</body></html>`); win.document.close();
+                win.onload = () => setTimeout(() => win.print(), 250);
+            } catch(e) { stopLoading(); win.close(); alert(`Could not prepare eligible schemes: ${e.message}`); }
+        }
+
+        async function bulkScanQuestionnaireSheets() {
+            const input = document.getElementById('bulk-sheet-files');
+            const files = Array.from(input?.files || []);
+            const output = document.getElementById('bulk-sheet-status');
+            if (!files.length) { output.textContent = 'Choose one or more sheet images to scan.'; return; }
+            const form = new FormData(); files.forEach(file=>form.append('files',file));
+            output.textContent = 'Scanning sheets and matching them to their printed member IDs…';
+            try {
+                const res = await fetch('/api/v2/admin/questionnaire-sheets/bulk-scan',{method:'POST',body:form});
+                const data = await res.json();
+                if (!res.ok) throw new Error(adminRequestError(data,res));
+                const results = data.results || [];
+                output.innerHTML = '<p>Processed ' + results.length + ' page(s) for ' +
+                    Number(data.affected_users || 0) + ' account(s).</p>' + results.map(bulkSheetResultMarkup).join('');
+                loadUsers(currentUserPage);
+            } catch(e) { output.innerHTML = `<div class="alert alert-danger">${adminEscape(e.message)}</div>`; }
+        }
+
         async function loadUsers(page = 1) {
             currentUserPage = page;
             const tbody = document.getElementById('users-table-body');
             if (!tbody) return;
-            tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5"><div class="spinner-border" style="width:28px;height:28px;"></div><div class="mt-2" style="font-size:12.5px;color:var(--text-3);">Loading users…</div></td></tr>';
+            tbody.innerHTML = '<tr><td colspan="10" class="text-center py-5"><div class="spinner-border" style="width:28px;height:28px;"></div><div class="mt-2" style="font-size:12.5px;color:var(--text-3);">Loading users…</div></td></tr>';
             try {
                 const res = await fetch(`/api/admin/users?page=${page}&limit=${USERS_PER_PAGE}`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -3633,20 +4143,21 @@
                 allUsersCache = users;
                 renderUsers(users, page, data.total_items, data.total_pages);
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="9" class="text-center py-5" style="color:#fca5a5;">Could not load users: ${e.message}<br><small style="color:var(--text-3);">Make sure <code>/api/admin/users</code> endpoint exists</small></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="text-center py-5" style="color:#fca5a5;">Could not load users: ${e.message}<br><small style="color:var(--text-3);">Make sure <code>/api/admin/users</code> endpoint exists</small></td></tr>`;
             }
         }
 
         function renderUsers(users, page, totalItems, totalPages) {
             const tbody = document.getElementById('users-table-body');
             if (!users || !users.length) {
-                tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5" style="color:var(--text-3);">No users found</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="10" class="text-center py-5" style="color:var(--text-3);">No users found</td></tr>';
                 return;
             }
             tbody.innerHTML = users.map((u, i) => {
                 const num = ((page - 1) * USERS_PER_PAGE) + i + 1;
                 const name = u.name || u.username || '—';
                 const email = u.email || '—';
+                const memberId = u.memberId || `YM-${String(u.id).padStart(6, '0')}`;
                 const state = u.profile?.state || u.state || '—';
                 const schemeCount = u.matchedSchemes || u.schemeCount || '—';
                 const docCount = u.documents?.length || u.documentCount || '—';
@@ -3656,14 +4167,20 @@
                     : '<span class="ym-badge ym-badge-green">User</span>';
                 return `<tr>
                 <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-3);">${num}</td>
-                <td style="font-weight:600;color:var(--text);">${name}</td>
-                <td style="font-size:12.5px;color:var(--text-2);">${email}</td>
-                <td style="color:var(--text-2);">${state}</td>
+                <td style="font-weight:600;color:var(--text);">${adminEscape(name)}</td>
+                <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-2);">${adminEscape(memberId)}</td>
+                <td style="font-size:12.5px;color:var(--text-2);">${adminEscape(email)}</td>
+                <td style="color:var(--text-2);">${adminEscape(state)}</td>
                 <td style="color:var(--text-2);">${schemeCount}</td>
                 <td style="color:var(--text-2);">${docCount}</td>
-                <td style="font-size:12px;color:var(--text-3);">${joined}</td>
+                <td style="font-size:12px;color:var(--text-3);">${adminEscape(joined)}</td>
                 <td>${badge}</td>
-                <td style="text-align:right;"><button class="btn-ym btn-ym-danger" style="padding:5px 10px;font-size:11.5px;" onclick="deleteUserAccount(${u.id}, '${String(u.email || u.name || 'this user').replace(/'/g, "\\'")}')"><i class="fas fa-trash-alt"></i> Delete</button></td>
+                <td style="text-align:right;white-space:nowrap;">
+                    <button class="btn-ym btn-ym-ghost" style="padding:5px 8px;font-size:11px;" onclick="scanAnswersForUser(${Number(u.id)})"><i class="fas fa-camera"></i> Scan</button>
+                    <button class="btn-ym btn-ym-ghost" style="padding:5px 8px;font-size:11px;" onclick="feedAnswersForUser(${Number(u.id)})"><i class="fas fa-keyboard"></i> Feed</button>
+                    <button class="btn-ym btn-ym-primary" style="padding:5px 8px;font-size:11px;" onclick="printEligibleSchemesForUser(${Number(u.id)})"><i class="fas fa-print"></i> Print</button>
+                    <button class="btn-ym btn-ym-danger" style="padding:5px 8px;font-size:11px;" onclick="deleteUserAccount(${Number(u.id)})"><i class="fas fa-trash-alt"></i></button>
+                </td>
             </tr>`;
             }).join('');
 
@@ -3675,7 +4192,9 @@
             document.getElementById('btn-next-users').disabled = page >= pages;
         }
 
-        async function deleteUserAccount(userId, label) {
+        async function deleteUserAccount(userId) {
+            const user = allUsersCache.find(u => Number(u.id) === Number(userId));
+            const label = user?.email || user?.name || 'this user';
             if (!confirm(`Permanently delete ${label} and all their profile, document, and questionnaire records? This cannot be undone.`)) return;
             try {
                 const res = await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
@@ -3720,9 +4239,8 @@
         // Check status on page load so bar shows if a scrape is already running
         pollScrapeStatus();
     </script>
-    <script src="js/chatbot.js"></script>
-    <script src="js/ai_toggle.js?v=3"></script>
     <script src="js/ym-apple-select.js"></script>
+    <script src="js/ym-core.js?v=5"></script>
 </body>
 
 </html>

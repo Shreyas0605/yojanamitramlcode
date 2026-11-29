@@ -56,10 +56,13 @@ def require_user(fn):
 def require_admin(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        if not session.get("user_id") or session.get("user_type") != "admin":
+        if session.get("user_type") != "admin" or not (session.get("admin_id") or session.get("user_id")):
             return jsonify({"error": "admin_only"}), 403
         try:
             return fn(*args, **kwargs)
+        except store.ProfileValidationError as e:
+            M.db.session.rollback()
+            return jsonify({"error": "validation_failed", "errors": e.errors}), 400
         except Exception as e:
             M.db.session.rollback()
             log.exception("admin api error")
@@ -315,6 +318,185 @@ def create_blueprint(app) -> Blueprint:
         if res["saved"]:
             res["matches"] = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False)
         return jsonify(res)
+
+    # ------------------------------------------------------------------ admin user questionnaires
+    def _admin_target(user_id):
+        target = M.User.query.get(user_id)
+        if target is None:
+            return None
+        return target
+
+    @bp.get("/admin/users/<int:user_id>/questionnaire")
+    @require_admin
+    def admin_user_questionnaire(user_id):
+        user = _admin_target(user_id)
+        if user is None:
+            return jsonify({"error": "user_not_found"}), 404
+        matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+        from . import sheets as _sheets
+        return jsonify({"user": {"id": user.id, "member_id": _sheets.member_id(user),
+                                  "name": user.name, "email": user.email},
+                        "questions": matches.get("questionnaire", {}).get("questions", []),
+                        "summary": matches.get("summary", {})})
+
+    @bp.post("/admin/users/<int:user_id>/answers")
+    @require_admin
+    def admin_feed_user_answers(user_id):
+        user = _admin_target(user_id)
+        if user is None:
+            return jsonify({"error": "user_not_found"}), 404
+        body = request.get_json(silent=True) or {}
+        answers = body.get("answers") or []
+        if not isinstance(answers, list) or not answers:
+            return jsonify({"error": "validation_failed", "message": "Provide at least one answer."}), 400
+        current = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+        allowed = {q["attribute"] for q in (current.get("questionnaire", {}).get("questions") or [])}
+        if not allowed:
+            return jsonify({"error": "no_open_questions", "message": "This user's current profile has no unanswered match questions."}), 409
+        if any(not isinstance(a, dict) or a.get("attribute") not in allowed for a in answers):
+            return jsonify({"error": "invalid_answer", "message": "One or more answers are not part of this user's current questionnaire."}), 400
+        seen = [a["attribute"] for a in answers]
+        if len(seen) != len(set(seen)):
+            return jsonify({"error": "invalid_answer", "message": "Each question can be answered only once per submission."}), 400
+        saved = pipeline.submit_answers(user, answers, source="questionnaire",
+                                        context={"via": "admin_portal", "admin_id": session.get("admin_id") or session.get("user_id")})
+        matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+        return jsonify({"ok": True, "saved": saved, "summary": matches.get("summary", {}),
+                        "questions": matches.get("questionnaire", {}).get("questions", [])})
+
+    @bp.post("/admin/users/<int:user_id>/sheets")
+    @require_admin
+    def admin_create_user_sheet(user_id):
+        user = _admin_target(user_id)
+        if user is None:
+            return jsonify({"error": "user_not_found"}), 404
+        from . import sheets as _sheets
+        body = request.get_json(silent=True) or {}
+        try:
+            return jsonify(_sheets.create_sheet(user, scope=body.get("scope", "matches"),
+                                                scheme_id=body.get("scheme_id")))
+        except _sheets.SheetError as e:
+            return jsonify({"error": "sheet_error", "message": str(e)}), 400
+
+    @bp.get("/admin/users/<int:user_id>/sheets/<code>/page/<int:page>.png")
+    @require_admin
+    def admin_user_sheet_page(user_id, code, page):
+        from flask import Response
+        from . import sheets as _sheets
+        user = _admin_target(user_id)
+        row = _sheets.get_sheet(user, code) if user else None
+        if row is None:
+            return jsonify({"error": "not_found"}), 404
+        try:
+            png = _sheets.page_image(row, user, page - 1)
+        except _sheets.SheetError:
+            return jsonify({"error": "not_found"}), 404
+        return Response(png, mimetype="image/png", headers={"Cache-Control": "private, max-age=3600"})
+
+    @bp.post("/admin/users/<int:user_id>/sheets/scan")
+    @require_admin
+    def admin_scan_user_sheets(user_id):
+        from . import omr, sheets as _sheets
+        user = _admin_target(user_id)
+        if user is None:
+            return jsonify({"error": "user_not_found"}), 404
+        files = request.files.getlist("files") or ([request.files["file"]] if request.files.get("file") else [])
+        if not files:
+            return jsonify({"error": "validation_failed", "message": "Choose one or more answer-sheet images."}), 400
+        if len(files) > 20:
+            return jsonify({"error": "validation_failed", "message": "Upload at most 20 pages at a time."}), 400
+        results, saved_any = [], False
+        for f in files:
+            data = f.stream.read(15 * 1024 * 1024 + 1)
+            if len(data) > 15 * 1024 * 1024:
+                results.append({"filename": f.filename, "error": "File exceeds the 15 MB limit."})
+                continue
+            try:
+                result = _sheets.scan(user, data, code=request.form.get("code") or None)
+                result["filename"] = f.filename
+                saved_any = saved_any or bool(result.get("saved"))
+                results.append(result)
+            except _sheets.SheetError as e:
+                results.append({"filename": f.filename, "error": str(e)})
+            except omr.AlignmentError as e:
+                results.append({"filename": f.filename, "error": str(e)})
+            except llm.LLMUnavailable as e:
+                results.append({"filename": f.filename, "error": "Handwriting transcription is unavailable right now.",
+                                "detail": str(e)[:200]})
+        matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None) if saved_any else None
+        return jsonify({"user_id": user.id, "member_id": _sheets.member_id(user), "results": results,
+                        "summary": matches.get("summary") if matches else None,
+                        "questions": matches.get("questionnaire", {}).get("questions", []) if matches else None})
+
+    @bp.post("/admin/questionnaire-sheets/bulk-scan")
+    @require_admin
+    def admin_bulk_scan_sheets():
+        from . import omr, sheets as _sheets
+        files = request.files.getlist("files")
+        if not files:
+            return jsonify({"error": "validation_failed", "message": "Choose one or more answer-sheet images."}), 400
+        if len(files) > 50:
+            return jsonify({"error": "validation_failed", "message": "Upload at most 50 pages per batch."}), 400
+        results, changed_user_ids, total_bytes = [], set(), 0
+        for f in files:
+            data = f.stream.read(15 * 1024 * 1024 + 1)
+            total_bytes += len(data)
+            if len(data) > 15 * 1024 * 1024 or total_bytes > 100 * 1024 * 1024:
+                results.append({"filename": f.filename, "error": "The file or batch exceeds its size limit."})
+                continue
+            try:
+                _, _, code, _ = omr.align(data)
+                row = M.QuestionnaireSheet.query.get(code)
+                if row is None:
+                    raise _sheets.SheetError(f"Unrecognized questionnaire sheet code {code}.")
+                user = _admin_target(row.user_id)
+                if user is None:
+                    raise _sheets.SheetError("The sheet's user account no longer exists.")
+                result = _sheets.scan(user, data, code=code)
+                result.update({"filename": f.filename, "user_id": user.id, "member_id": _sheets.member_id(user),
+                               "user_name": user.name})
+                if result.get("saved"):
+                    changed_user_ids.add(user.id)
+                results.append(result)
+            except _sheets.SheetError as e:
+                results.append({"filename": f.filename, "error": str(e)})
+            except omr.AlignmentError as e:
+                results.append({"filename": f.filename, "error": str(e)})
+            except llm.LLMUnavailable as e:
+                results.append({"filename": f.filename, "error": "Handwriting transcription is unavailable right now.",
+                                "detail": str(e)[:200]})
+        summaries = {}
+        for uid in sorted(changed_user_ids):
+            user = _admin_target(uid)
+            if user:
+                match = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+                summaries[str(uid)] = match.get("summary", {})
+        return jsonify({"results": results, "affected_users": len(changed_user_ids), "summaries": summaries})
+
+    @bp.get("/admin/users/<int:user_id>/eligible-schemes")
+    @require_admin
+    def admin_user_eligible_schemes(user_id):
+        user = _admin_target(user_id)
+        if user is None:
+            return jsonify({"error": "user_not_found"}), 404
+        matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
+        schemes = []
+        for item in matches.get("eligible", []):
+            detail = pipeline.scheme_detail(user, int(item["id"]), analyse=False, question_limit=None) or {}
+            docs = detail.get("documents") or []
+            requirements = [{"name": str(d.get("name") or "").strip(), "mandatory": bool(d.get("mandatory", True)),
+                             "status": d.get("status", "unknown")} for d in docs if d.get("name")]
+            if not requirements:
+                raw = detail.get("documents_required") or ""
+                requirements = [{"name": part.strip(" •-\t") , "mandatory": True, "status": "unknown"}
+                                for part in str(raw).replace("\r", "").split("\n") if part.strip(" •-\t")]
+            schemes.append({"id": item["id"], "name": item["name"], "category": item.get("category"),
+                            "description": item.get("description") or detail.get("summary") or "",
+                            "documents": requirements, "application_link": detail.get("application_link")})
+        from . import sheets as _sheets
+        return jsonify({"user": {"id": user.id, "member_id": _sheets.member_id(user),
+                                  "name": user.name, "email": user.email},
+                        "summary": matches.get("summary", {}), "eligible_schemes": schemes})
 
     # ------------------------------------------------------------------ admin
     @bp.post("/admin/requirements/extract")

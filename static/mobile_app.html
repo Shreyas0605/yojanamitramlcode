@@ -243,6 +243,7 @@ html,body{top:0!important;margin-top:0!important}
   <button type="button" class="menu-opt" onclick="mobileGo('dash');closeAllDD()" role="menuitem"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></button>
   <button type="button" class="menu-opt" onclick="mobileGo('all');closeAllDD()" role="menuitem"><svg class="ic"><use href="#i-layers"/></svg><span>All Schemes</span></button>
   <button type="button" class="menu-opt" onclick="mobileGo('vault');closeAllDD()" role="menuitem"><svg class="ic"><use href="#i-wallet"/></svg><span>My Vault</span></button>
+  <a class="menu-opt" id="menu-cyber-center" href="local_admin.html" role="menuitem" style="display:none"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Cyber Center</span></a>
   <a class="menu-opt" id="menu-auth-action" href="auth.html#login" role="menuitem"><svg class="ic"><use href="#i-user"/></svg><span>Log in</span></a>
 </div>
 <div id="google_translate_element" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
@@ -448,8 +449,19 @@ html,body{top:0!important;margin-top:0!important}
   const initHit=LANGS.find(x=>x[0]===active)||LANGS[0];cur.textContent=initHit[2];
   if(active!=='en')applyLang(active);
   fetch('/api/user',{credentials:'include'}).then(r=>r.ok?r.json():null).then(u=>{
-    if(u&&u.user){const a=document.getElementById('acct-btn');a.href='#prof';a.onclick=e=>{e.preventDefault();if(window.mobileGo)mobileGo('prof');};const action=document.getElementById('menu-auth-action');action.href='/logout';action.querySelector('span').textContent='Log out';}
+    if(u&&u.user){const a=document.getElementById('acct-btn');a.href='#prof';a.onclick=e=>{e.preventDefault();if(window.mobileGo)mobileGo('prof');};const action=document.getElementById('menu-auth-action');action.href='/logout';action.onclick=()=>{try{sessionStorage.removeItem('ym-local-admin-active')}catch(_){}};action.querySelector('span').textContent='Log out';}
   }).catch(()=>{});
+  const centerLink=document.getElementById('menu-cyber-center');
+  function syncCenterLink(){
+    let remembered=false;try{remembered=sessionStorage.getItem('ym-local-admin-active')==='1'}catch(_){}
+    if(remembered)centerLink.style.display='flex';
+    fetch('/api/local-admin/me',{credentials:'include',cache:'no-store'}).then(async response=>{
+      const data=await response.json().catch(()=>({}));
+      if(response.ok){if(data.is_local_admin){try{sessionStorage.setItem('ym-local-admin-active','1')}catch(_){}centerLink.style.display='flex'}else{try{sessionStorage.removeItem('ym-local-admin-active')}catch(_){}centerLink.style.display='none'}return}
+      if(response.status===401||response.status===403){try{sessionStorage.removeItem('ym-local-admin-active')}catch(_){}centerLink.style.display='none'}
+    }).catch(()=>{if(remembered)centerLink.style.display='flex'});
+  }
+  syncCenterLink();window.addEventListener('focus',syncCenterLink);window.addEventListener('pageshow',syncCenterLink);
 })();
 </script>
 <script src="mobile_home.js"></script><script src="js/ym-core.js?v=5"></script><script src="js/contextual-ai-unified.js?v=2"></script><script src="js/chatbot.js"></script><script src="js/ym-chat-theme.js"></script></body></html>

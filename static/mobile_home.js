@@ -295,7 +295,7 @@
       '<div class="gcard prof-card"><div class="prof-av">' + esc(init) + '</div><div style="flex:1;min-width:0"><b style="display:block;font-size:16px;color:#fff">' + esc(user.name || 'Guest') + '</b><span style="font-size:12.5px;color:var(--mut)">' + esc(user.email || 'Not signed in') + '</span>' + (user.mobile ? '<div style="font-size:12px;color:var(--mut)">' + esc(user.mobile) + '</div>' : '') + '</div></div>' +
       '<div class="grp-lbl">Account</div><div class="gcard">' + rowButton('Edit profile','mobileEditProfile()') + rowButton('Questionnaire','mobileOpenDashboard()') + rowButton('Print OMR sheet','mobileOpenOMR()') + '</div>' +
       '<div class="grp-lbl">Preferences</div><div class="gcard">' + rowButton('Language · ' + (languages.find((item) => item[0] === state.language)?.[1] || 'English'),'mobileLanguage()') + '</div>' +
-      '<div class="grp-lbl">Session</div><div class="gcard">' + rowButton('Admin console','mobileOpenAdmin()') + rowButton(user.email ? 'Log out' : 'Sign in / Register', user.email ? 'mobileLogout()' : 'mobileLogin()') + '</div>';
+      '<div class="grp-lbl">Session</div><div class="gcard">' + rowButton('Admin portal','mobileOpenAdmin()') + rowButton(user.email ? 'Log out' : 'Sign in / Register', user.email ? 'mobileLogout()' : 'mobileLogin()') + '</div>';
   }
   function rowButton(label, action) { return '<button type="button" class="row-btn" onclick="' + action + '"><span>' + esc(label) + '</span>' + icon('chev',16) + '</button>'; }
   function render() {
@@ -401,19 +401,29 @@
     if (state.tab === 'home' || state.tab === 'dash' || state.tab === 'prof') render();
   }
   async function findMatches() {
-    const user = await apiUser();
-    if (!user) { window.location.href = 'auth.html#login'; return; }
+    const startedAt = Date.now();
+    let questionnaireData = null;
+    const loader = window.YMReasoning && window.YMReasoning.fullscreen ? window.YMReasoning.fullscreen({
+      phrases: ['Analyzing your citizen profile', 'Scanning central and state schemes', 'Cross-checking eligibility criteria', 'Ranking your best matches'],
+      subtitle: 'Checking schemes against your profile.'
+    }) : null;
     const action = document.querySelector('.elig-btn');
     if (action) { action.disabled = true; action.textContent = 'Checking…'; }
     try {
+      const user = await apiUser();
+      if (!user) { window.location.href = 'auth.html#login'; return; }
       const response = await fetch('/api/v2/matches', {method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({exclude:[]})});
       const data = await response.json(); if (!response.ok) throw Error(data.message || data.error || 'Eligibility check failed');
       applyMatchData(data);
       state.matchChecked = true; state.matchFilter = 'full'; state.tab = 'dash'; render();
       pollMatchAnalysis();
-      if (state.matchQuestions.length) showToast('Matches updated. A few answers can refine your results.');
-      else showToast((state.matchSummary ? state.matchSummary.eligible : state.matches.length) + ' eligible matches found.');
-    } catch (error) { showToast(error.message || 'Could not check eligibility.'); if (action) { action.disabled = false; action.textContent = 'Find My Matches →'; } }
+      if (state.matchQuestions.length) questionnaireData = data;
+    } catch (error) { if (action) { action.disabled = false; action.textContent = 'Find My Matches →'; } }
+    finally {
+      await new Promise((resolve) => setTimeout(resolve, Math.max(0, 2000 - (Date.now() - startedAt))));
+      if (loader) loader.close();
+      if (questionnaireData && window.YM && window.YM.q) window.YM.q.open(questionnaireData);
+    }
   }
   function pollMatchAnalysis() {
     if (state.matchPollTimer) clearTimeout(state.matchPollTimer);
@@ -424,7 +434,7 @@
         if (!progressRes.ok) throw Error('Could not read match progress');
         if ((Number(progress.queued) || 0) + (Number(progress.running) || 0) === 0) {
           const resultRes = await fetch('/api/v2/matches',{credentials:'include'}), result = await resultRes.json();
-          if (resultRes.ok) { applyMatchData(result); render(); showToast('Background scheme analysis is complete.'); }
+          if (resultRes.ok) { applyMatchData(result); render(); }
         } else pollMatchAnalysis();
       } catch (_) { /* Matching results remain available if background polling is interrupted. */ }
     },8000);

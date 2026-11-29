@@ -166,7 +166,8 @@ def _draw_centered(d, text: str, y: int, font, fill):
     d.text(((PAGE_W - w) / 2.0, y), text, font=font, fill=fill)
 
 
-def draw_page(items: list, page: int, pages: int, code: str, applicant: str, date_text: str):
+def draw_page(items: list, page: int, pages: int, code: str, applicant: str, date_text: str,
+              member_id: Optional[str] = None):
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (PAGE_W, PAGE_H), (255, 255, 255))
     d = ImageDraw.Draw(img)
@@ -197,12 +198,16 @@ def draw_page(items: list, page: int, pages: int, code: str, applicant: str, dat
         d.text(((PAGE_W - bw) / 2.0, by0 + 18), "YM", font=bfont, fill=(255, 255, 255))
         _draw_centered(d, "YojanaMitra", 178, _font(38, True), (17, 24, 39))
         _draw_centered(d, "Questionnaire Answer Sheet", 224, _font(22, True), (17, 24, 39))
-        meta = f"{code}  ·  Page {page + 1} of {pages}" + (f"  ·  {applicant[:28]}" if applicant else "")
+        meta = f"{code}  ·  Page {page + 1} of {pages}" + (f"  ·  {applicant[:22]}" if applicant else "")
+        if member_id:
+            meta += f"  ·  Applicant ID: {member_id}"
         _draw_centered(d, meta, 256, _font(14), (100, 116, 139))
         d.line([(TEXT_X, 286), (PAGE_W - TEXT_X, 286)], fill=(30, 41, 59), width=2)
     else:
-        _draw_centered(d, f"YojanaMitra  ·  Questionnaire Answer Sheet  ({code} · Page {page + 1} of {pages})",
-                       106, _font(20, True), (17, 24, 39))
+        _draw_centered(d, "YojanaMitra  ·  Questionnaire Answer Sheet",
+                       94, _font(20, True), (17, 24, 39))
+        page_meta = f"{code} · Page {page + 1} of {pages}" + (f" · Applicant ID: {member_id}" if member_id else "")
+        _draw_centered(d, page_meta, 120, _font(14), (100, 116, 139))
         d.line([(TEXT_X, 140), (PAGE_W - TEXT_X, 140)], fill=(30, 41, 59), width=2)
 
     qfont, ofont, nfont = _font(22, True), _font(20), _font(17)
@@ -236,9 +241,9 @@ def draw_page(items: list, page: int, pages: int, code: str, applicant: str, dat
     return img
 
 
-def page_png(items, page, pages, code, applicant, date_text) -> bytes:
+def page_png(items, page, pages, code, applicant, date_text, member_id: Optional[str] = None) -> bytes:
     buf = io.BytesIO()
-    draw_page(items, page, pages, code, applicant, date_text).save(buf, format="PNG", optimize=True)
+    draw_page(items, page, pages, code, applicant, date_text, member_id=member_id).save(buf, format="PNG", optimize=True)
     return buf.getvalue()
 
 
