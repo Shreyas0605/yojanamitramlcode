@@ -210,6 +210,13 @@
         const message = input.value.trim();
         if (!message) return;
 
+        // The mobile dashboard uses the shared strict-audit flow inside this chat.
+        if (window._isAuditMode && window.YM && window.YM.audit) {
+            input.value = '';
+            await window.YM.audit.handle(message);
+            return;
+        }
+
         addMessage(message, 'user');
         input.value = '';
 

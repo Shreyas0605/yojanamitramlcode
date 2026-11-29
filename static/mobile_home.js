@@ -210,6 +210,7 @@
         '<div class="kpi-card kpi-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--or2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 22 22)"/><text x="22" y="23" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="11" font-weight="700">' + pct + '%</text></svg><div class="kpi-lbl" style="margin:0;line-height:1.25">Profile Complete</div></div>' +
       '</div>' +
       '<div class="elig-banner"><div class="elig-shield">' + icon('shield', 19) + '</div><div class="elig-copy"><b>Check Your Eligibility</b><small>Find schemes you can apply for based on your profile.</small></div><button type="button" class="elig-btn" onclick="mobileFindMatches()">Find My Matches →</button></div>' +
+      '<div class="audit-launch"><div class="audit-launch-copy"><b>Run a scheme audit</b><small>Check one scheme against your saved profile and answer any missing questions.</small></div><button type="button" class="audit-launch-btn" onclick="mobileRunAudit()">Run audit ' + icon('arrow', 15) + '</button></div>' +
       (state.matchChecked ? '<div class="sec-hd"><h2>Your Matches (' + matches.length + ')</h2></div><div class="seg">' + [['full','Eligible'],['poss','Possibly eligible']].map(([key,label]) => '<button class="' + (state.matchFilter === key ? 'on' : '') + '" onclick="mobileMatchFilter(\'' + key + '\')">' + label + '</button>').join('') + '</div><div class="search-row"><div class="search-box">' + icon('search', 17) + '<input placeholder="Search matches…" value="' + esc(state.query) + '" oninput="mobileSearchMatches(this.value)"></div></div><div id="match-list">' + matchList() + '</div>' : '') +
       '<div class="sec-hd"><h2>Your Activity</h2><button type="button" class="sec-link" onclick="mobileGo(\'all\')">View All →</button></div>' +
       '<div class="gcard act-list">' +
@@ -408,6 +409,14 @@
       showToast(state.matches.length + ' matching schemes found.');
     } catch (error) { showToast(error.message || 'Could not check eligibility.'); }
   }
+  async function runAudit() {
+    let user;
+    try { user = await apiUser(); }
+    catch (_) { showToast('Could not verify your sign-in. Please try again.'); return; }
+    if (!user) { window.location.href = 'auth.html#login'; return; }
+    if (!window.YM || !window.YM.audit) { showToast('Audit is still loading. Please try again.'); return; }
+    window.YM.audit.start();
+  }
   async function readiness(id) {
     const result = $('#readiness-result'); if (!result) return;
     if (!state.user) {
@@ -494,6 +503,7 @@
   window.mobileLoadMore = loadMore;
   window.mobileMatchFilter = setMatchFilter;
   window.mobileFindMatches = findMatches;
+  window.mobileRunAudit = runAudit;
   window.mobileCloseDetail = closeSheet;
   window.mobileReadiness = readiness;
   window.mobileApply = applyScheme;
