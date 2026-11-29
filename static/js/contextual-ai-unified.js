@@ -220,20 +220,47 @@
         if (e.key === 'Enter') { const v = e.target.value.trim(); if (v) { currentText = v; openPanel('explain'); } }
     });
 
-    document.addEventListener('mouseup', e => {
-        if (bubble.contains(e.target) || menu.contains(e.target) || panel.contains(e.target)) return;
-        setTimeout(() => {
-            const sel = window.getSelection(), txt = (sel ? sel.toString() : '').trim();
-            if (txt.length >= SEL_MIN) {
-                currentText = txt; lastText = txt; if (hidden) return;
-                const r = sel.getRangeAt(0).getClientRects()[0];
-                if (r) showBubble(r.right, r.bottom);
-            } else {
-                currentText = ''; if (!panelOpen) hideBubble();
-                hideMenu();
-            }
-        }, 30);
-    });
+    let selectionTimer = null;
+    let pointerSelecting = false;
+    function insideAssistant(target) {
+        return bubble.contains(target) || menu.contains(target) || panel.contains(target);
+    }
+    function syncSelection() {
+        const sel = window.getSelection();
+        const txt = (sel ? sel.toString() : '').trim();
+        if (txt.length >= SEL_MIN && sel.rangeCount) {
+            const range = sel.getRangeAt(0);
+            const rects = range.getClientRects();
+            const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+            if (!rect || (!rect.width && !rect.height)) return;
+            if (txt !== lastText) hidden = false;
+            currentText = lastText = txt;
+            if (!hidden) showBubble(rect.right, rect.bottom);
+            return;
+        }
+        currentText = '';
+        if (!panelOpen) hideBubble();
+        hideMenu();
+    }
+    function scheduleSelectionSync(event) {
+        if (event && insideAssistant(event.target)) return;
+        if (pointerSelecting) return;
+        clearTimeout(selectionTimer);
+        selectionTimer = setTimeout(syncSelection, 70);
+    }
+    document.addEventListener('pointerdown', event => {
+        if (!insideAssistant(event.target)) pointerSelecting = true;
+    }, { passive: true });
+    document.addEventListener('pointerup', event => {
+        pointerSelecting = false;
+        scheduleSelectionSync(event);
+    }, { passive: true });
+    document.addEventListener('mouseup', scheduleSelectionSync, { passive: true });
+    document.addEventListener('touchend', event => {
+        pointerSelecting = false;
+        scheduleSelectionSync(event);
+    }, { passive: true });
+    document.addEventListener('selectionchange', () => scheduleSelectionSync(), { passive: true });
 
     document.addEventListener('mousedown', e => {
         if (!bubble.contains(e.target) && !menu.contains(e.target) && !panel.contains(e.target)) {

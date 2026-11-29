@@ -3,7 +3,7 @@ YojanaMitra Flask Backend
 Production-ready backend with Gemini AI integration
 """
 
-from flask import Flask, request, jsonify, session, send_from_directory, redirect, url_for
+from flask import Flask, request, jsonify, session, send_from_directory, send_file, redirect, url_for
 from werkzeug.utils import secure_filename
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
@@ -12,6 +12,7 @@ import os
 import threading
 import time
 import json
+import io
 from datetime import datetime, timezone, date
 from dotenv import load_dotenv
 import google.generativeai as genai
@@ -31,6 +32,7 @@ from google.oauth2 import id_token
 from google.auth.transport import requests as google_requests
 import PIL.Image
 import re
+import html as html_lib
 
 # Load environment variables (.env)
 load_dotenv()
@@ -72,13 +74,19 @@ if hasattr(sys.stdout, 'reconfigure'):
     
 # Initialize Flask app
 app = Flask(__name__, static_folder='static')
-app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'your-secret-key-change-in-production')
+_production = bool(os.getenv('RENDER') or os.getenv('VERCEL') or os.getenv('FLASK_ENV') == 'production')
+_configured_secret = os.getenv('SECRET_KEY')
+if _production and not _configured_secret:
+    raise RuntimeError('Set SECRET_KEY in the deployment environment before starting YojanaMitra.')
+app.config['SECRET_KEY'] = _configured_secret or os.urandom(32)
 
 # Cloudinary CDN helper for Jinja templates
 from config import cdn_url
 app.jinja_env.globals["cdn"] = cdn_url
 
 db_url = os.getenv('DATABASE_URL', 'sqlite:///yojanamitra.db')
+if _production and db_url.startswith('sqlite:'):
+    raise RuntimeError('Set DATABASE_URL to a persistent PostgreSQL database in production.')
 
 # Fix for Supabase / SQLAlchemy compatibility
 if db_url.startswith("postgres://"):
@@ -89,7 +97,12 @@ elif db_url.startswith("postgresql://"):
 app.config['SQLALCHEMY_DATABASE_URI'] = db_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # room for background scheme-analysis workers alongside web requests
-app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_size': 20, 'max_overflow': 20, 'pool_pre_ping': True}
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+    'pool_size': int(os.getenv('DB_POOL_SIZE', '5')),
+    'max_overflow': int(os.getenv('DB_MAX_OVERFLOW', '10')),
+    'pool_pre_ping': True,
+    'pool_recycle': 1800,
+}
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable static file caching for development
 
 
@@ -105,6 +118,19 @@ try:
 except OSError:
     pass
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['MAX_CONTENT_LENGTH'] = 15 * 1024 * 1024
+
+@app.get('/api/health')
+def health_check():
+    """Lightweight liveness/readiness endpoint for hosting health checks."""
+    try:
+        from sqlalchemy import text
+        db.session.execute(text('SELECT 1'))
+        return jsonify({'status': 'ok'}), 200
+    except Exception:
+        db.session.rollback()
+        logger.exception('Health check database probe failed')
+        return jsonify({'status': 'unavailable'}), 503
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -144,15 +170,26 @@ cloudinary.config(
 
 # ----------------- Utility Functions -----------------
 def strip_markdown(text):
-    if not text: return ""
-    # Remove bold/italic stars
-    text = re.sub(r'\*\*|__', '', text)
-    # Remove single stars or underscores
-    text = re.sub(r'[*_]', '', text)
-    # Remove markdown links [text](url) -> text (url)
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1 (\2)', text)
-    # Remove other brackets
-    text = text.replace('[', '').replace(']', '')
+    """Return readable plain text for scheme fields and AI responses."""
+    if not text:
+        return ""
+    text = html_lib.unescape(str(text))
+    text = re.sub(r'(?i)<br\s*/?>', '\n', text)
+    text = re.sub(r'<[^>]*>', '', text)
+    text = re.sub(r'```(?:[\w+-]+)?\s*([\s\S]*?)```', r'\1', text)
+    text = re.sub(r'(?m)^\s{0,3}#{1,6}\s*', '', text)
+    text = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'\1 (\2)', text)
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'(?m)^\s*[*+]\s+', '• ', text)
+    text = re.sub(r'(?m)^\s*-\s+', '• ', text)
+    # Remove Markdown emphasis/code markers and decorative star glyphs.
+    text = re.sub(r'(?<!\\)(?:\*\*?|__?|~~|`+)', '', text)
+    text = re.sub(r'[★☆✦✧⭐🌟]', '', text)
+    text = text.replace('\\*', '*')
+    text = re.sub(r'[\u200b-\u200f\u202a-\u202e\ufeff]', '', text)
+    text = re.sub(r'[ \t]+', ' ', text)
+    text = re.sub(r' *\n *', '\n', text)
+    text = re.sub(r'\n{3,}', '\n\n', text)
     return text.strip()
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -500,10 +537,16 @@ def view_document(doc_id):
         return jsonify({'error': 'Forbidden'}), 403
         
     # Serve the file from the uploads directory
-    directory = os.path.join(app.root_path, 'static', 'uploads', 'documents')
-    filepath = os.path.join(directory, doc.filename)
-    print(f"📁 Serving: {filepath} (exists={os.path.exists(filepath)})")
-    return send_from_directory(directory, doc.filename)
+    if doc.file_data:
+        import mimetypes
+        return send_file(io.BytesIO(doc.file_data),
+                         mimetype=mimetypes.guess_type(doc.original_name)[0] or 'application/octet-stream',
+                         download_name=secure_filename(doc.original_name),
+                         as_attachment=False, conditional=True)
+    directory = app.config['UPLOAD_FOLDER']
+    if os.path.isfile(os.path.join(directory, doc.filename)):
+        return send_from_directory(directory, doc.filename)
+    return jsonify({'error': 'Document file is unavailable'}), 404
 
 
 # ============ NEW ELIGIBILITY ENGINE CLASSIFICATION ============
@@ -855,6 +898,9 @@ class UserDocument(db.Model):
     extracted_data = db.Column(db.Text) # JSON string
     confidence_score = db.Column(db.Float)
     upload_date = db.Column(db.DateTime, default=datetime.utcnow)
+    # Store the private upload with its metadata so serverless/ephemeral hosts do
+    # not lose vault files when an instance restarts or a deployment is replaced.
+    file_data = db.Column(db.LargeBinary)
     
     user = db.relationship('User', backref=db.backref('documents', lazy=True))
 
@@ -1514,8 +1560,24 @@ BUILD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', '
 
 @app.route('/')
 def index():
-    # Serve the React build's index.html (home page)
-    return send_from_directory(BUILD_DIR, 'index.html')
+    # The scene-driven desktop landing page includes a mobile layout and animations.
+    return send_from_directory('static', 'desktop_home.html')
+
+@app.route('/mobile_home.html')
+def mobile_home_alias():
+    """Keep legacy mobile links on the responsive shared landing experience."""
+    return send_from_directory('static', 'desktop_home.html')
+
+@app.route('/index.html')
+def legacy_index_redirect():
+    """Send old bookmarks and Home links to the current landing page."""
+    return redirect('/')
+
+@app.route('/static/build/')
+@app.route('/static/build/index.html')
+def legacy_react_landing_redirect():
+    """The retired React landing shell must never become a Home destination."""
+    return redirect('/')
 
 @app.route('/static/js/<path:filename>')
 def serve_react_js(filename):
@@ -1543,28 +1605,20 @@ def dashboard():
 
 @app.route('/api/toggle-ai', methods=['POST'])
 def toggle_ai_provider():
-    """Hot-swaps the AI engine between Gemini and NVIDIA"""
-    data = request.json or {}
-    new_provider = data.get('provider')
-    
-    if new_provider not in ['gemini', 'nvidia']:
-        return jsonify({'error': 'Invalid provider'}), 400
-        
-    session['ai_provider'] = new_provider
-    logger.info(f"AI Provider hot-swapped to: {new_provider}")
-    
-    label = 'NVIDIA (Mistral)' if new_provider == 'nvidia' else 'Google (Gemini)'
+    """Keep all user-facing AI features on the working NVIDIA provider."""
+    session['ai_provider'] = 'nvidia'
+    logger.info("AI provider fixed to NVIDIA")
     return jsonify({
         'status': 'success',
-        'provider': new_provider,
-        'label': label
+        'provider': 'nvidia',
+        'label': 'NVIDIA AI'
     })
 
 @app.route('/api/current-ai', methods=['GET'])
 def get_current_ai():
     """Returns the currently active AI provider"""
-    provider = session.get('ai_provider', 'gemini')
-    label = 'NVIDIA (Mistral)' if provider == 'nvidia' else 'Google (Gemini)'
+    provider = 'nvidia'
+    label = 'NVIDIA AI' if provider == 'nvidia' else 'Google (Gemini)'
     return jsonify({
         'provider': provider,
         'label': label
@@ -1575,7 +1629,7 @@ def ai_status():
     """Returns configuration status of all AI providers"""
     nvidia_key = os.environ.get('NVIDIA_API_KEY', '')
     gemini_key = os.environ.get('GEMINI_API_KEY', '')
-    active = session.get('ai_provider', 'gemini')
+    active = 'nvidia'
     has_gemini_model = 'model' in globals()
     return jsonify({
         'active_provider': active,
@@ -2015,6 +2069,8 @@ def upload_document():
     if file and allowed_file(file.filename):
         filename = secure_filename(f"user_{user_id}_{datetime.utcnow().timestamp()}_{file.filename}")
         file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        file_bytes = file.read()
+        file.stream.seek(0)
         file.save(file_path)
         
         # Process with AI
@@ -2043,7 +2099,8 @@ def upload_document():
             original_name=file.filename,
             doc_type=ai_result.get('doc_type', 'Unknown'),
             extracted_data=json.dumps(ai_result.get('extracted_data', {})),
-            confidence_score=ai_result.get('confidence', 0.0)
+            confidence_score=ai_result.get('confidence', 0.0),
+            file_data=file_bytes
         )
         db.session.add(doc)
         db.session.commit()
@@ -2055,6 +2112,10 @@ def upload_document():
         }), 201
     
     return jsonify({'error': 'Invalid file type'}), 400
+
+@app.errorhandler(413)
+def upload_too_large(_error):
+    return jsonify({'error': 'File is too large. Maximum upload size is 15 MB.'}), 413
 
 @app.route('/api/documents', methods=['GET'])
 def get_user_documents():
@@ -2763,6 +2824,7 @@ def get_schemes():
         } for s in paginated],
         'page':        page,
         'limit':       limit,
+        'total':       total_items,
         'total_pages': total_pages,
         'total_items': total_items,
     }), 200
@@ -2790,7 +2852,7 @@ def translate_scheme(scheme_id):
     # 2. Translate using Gemini
     scheme = Scheme.query.get_or_404(scheme_id)
     
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not os.getenv('NVIDIA_API_KEY', ''):
         return jsonify({'error': 'AI Translation service not configured'}), 503
         
     try:
@@ -2858,7 +2920,7 @@ def translate_text_api():
     General purpose text translation using Gemini.
     Used for translating OMR questionnaire content on the fly.
     """
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not os.getenv('NVIDIA_API_KEY', ''):
         return jsonify({'error': 'AI service offline'}), 503
         
     data = request.json
@@ -2895,7 +2957,7 @@ def distill_questions_api():
     Receives a list of questions from Phase 3 and uses AI to perform 
     aggressive semantic merging to reduce user friction.
     """
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not os.getenv('NVIDIA_API_KEY', ''):
         return jsonify({'error': 'AI service offline'}), 503
         
     data = request.json
@@ -3016,9 +3078,9 @@ def analyze_scheme_readiness_ai(scheme_id):
         return jsonify({'error': 'Not logged in'}), 401
 
     NVIDIA_API_KEY = os.getenv('NVIDIA_API_KEY', '')
-    if not GEMINI_API_KEY and not NVIDIA_API_KEY:
-        return jsonify({'error': 'AI Verification service offline'}), 503
-        
+    # The analysis route has a deterministic eligibility-engine fallback below,
+    # so keep readiness available even when neither hosted AI provider is configured.
+
     user = db.session.get(User, user_id)
     if not user:
          return jsonify({'error': 'User profile not found'}), 404
@@ -4674,7 +4736,7 @@ Keep it brief (2-3 sentences). Plain English only."""
     try:
         from app.engine import ai_router
         reply = ai_router.contextual_ai(prompt)
-        powered_by = 'nvidia' if reply is not None and session.get('ai_provider') == 'nvidia' else 'gemini'
+        powered_by = 'nvidia' if reply is not None else 'gemini'
 
         # A missing Gemini key must not prevent contextual AI from using NVIDIA,
         # regardless of the provider toggle's remembered value.
@@ -4684,15 +4746,11 @@ Keep it brief (2-3 sentences). Plain English only."""
             powered_by = 'nvidia'
         
         if reply is None:
-            # Fallback to Gemini
-            if not GEMINI_API_KEY or 'model' not in globals():
-                raise RuntimeError('No AI provider is currently available')
-            response = model.generate_content(prompt)
-            reply = response.text.strip()
-            powered_by = 'gemini'
+            raise RuntimeError('NVIDIA AI did not return a response')
+        powered_by = 'nvidia'
             
         return jsonify({
-            'reply':  reply,
+            'reply':  strip_markdown(reply),
             'action': action,
             'powered_by': powered_by,
         }), 200
@@ -4704,7 +4762,7 @@ Keep it brief (2-3 sentences). Plain English only."""
                 from app.engine import nvidia_client
                 reply = nvidia_client.contextual_ai_nvidia(prompt)
                 if reply:
-                    return jsonify({'reply': reply, 'action': action, 'powered_by': 'nvidia'}), 200
+                    return jsonify({'reply': strip_markdown(reply), 'action': action, 'powered_by': 'nvidia'}), 200
             except Exception as nvidia_error:
                 logger.error(f"NVIDIA contextual AI fallback failed: {nvidia_error}")
         return jsonify({'error': 'AI request failed', 'details': str(e)}), 500
@@ -5256,33 +5314,33 @@ def chat():
             # Session exists but user doesn't (stale session)
             session.pop('user_id', None)
     # Try NVIDIA Mistral (via router — imported here so missing deps don't block the rest)
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     bot_response = None
     nvidia_error = None
     try:
-        from app.engine import ai_router
-        bot_response = ai_router.chat(user_message, context)
+        from app.engine import nvidia_client
+        bot_response = nvidia_client.chat_nvidia(user_message, context)
     except Exception as e:
         nvidia_error = str(e)
-        print(f"AI Router Error: {e}")
+        logger.exception("NVIDIA chatbot request failed")
 
     if bot_response:
-        return jsonify({'response': bot_response, 'powered_by': 'nvidia'}), 200
+        return jsonify({'response': strip_markdown(bot_response), 'powered_by': 'nvidia'}), 200
 
     if provider == 'nvidia':
         if nvidia_error:
             return jsonify({
-                'response': f"⚠️ NVIDIA Mistral error: {nvidia_error[:300]}",
+                'response': "I couldn’t reach the AI assistant just now. Please try again in a moment.",
                 'powered_by': 'nvidia_error'
             }), 200
         nvidia_key_set = bool(os.environ.get('NVIDIA_API_KEY', ''))
         if not nvidia_key_set:
             return jsonify({
-                'response': "⚠️ NVIDIA Mistral engine is not configured. Set NVIDIA_API_KEY env var and redeploy, or switch to the Gemini provider.",
+                'response': "The AI assistant is temporarily unavailable. Please try again later.",
                 'powered_by': 'nvidia_error'
             }), 200
         return jsonify({
-            'response': "⚠️ NVIDIA Mistral API call failed. Check that your NVIDIA_API_KEY is valid.",
+            'response': "The AI assistant is temporarily unavailable. Please try again later.",
             'powered_by': 'nvidia_error'
         }), 200
 
@@ -5293,18 +5351,18 @@ def chat():
             if 'gemini_limiter' in globals():
                 gemini_limiter.wait()
             response = gemini_model.generate_content(f"{system_prompt}\n\n{context}\nUser: {user_message}\n\nAssistant:")
-            bot_response = response.text
+            bot_response = strip_markdown(response.text)
             return jsonify({'response': bot_response, 'powered_by': 'gemini'}), 200
         except Exception as e:
             error_str = str(e)
             print(f"Gemini API Error: {error_str}")
             return jsonify({
-                'response': f"⚠️ Gemini AI error: {error_str[:300]}. Please check that your GEMINI_API_KEY is valid and has quota available.",
+                'response': f"Gemini AI error: {error_str[:300]}. Please check that your GEMINI_API_KEY is valid and has quota available.",
                 'powered_by': 'gemini_error'
             }), 200
 
     # Fallback response
-    fallback = generate_fallback_response(user_message, context)
+    fallback = strip_markdown(generate_fallback_response(user_message, context))
     return jsonify({'response': fallback, 'powered_by': 'fallback'}), 200
 
 # ----------------- Instant Strict Eligibility Audit -----------------
@@ -6403,12 +6461,25 @@ def init_db():
                         conn.execute(text(f'ALTER TABLE user ADD COLUMN {col} {coltype}'))
                         print(f'  ✓ Migrated: user.{col}')
                 conn.commit()
+            # Add the persistent private-document payload column to existing DBs.
+            if 'user_document' in insp.get_table_names():
+                document_columns = {col['name'] for col in insp.get_columns('user_document')}
+                if 'file_data' not in document_columns:
+                    binary_type = 'BYTEA' if db.engine.dialect.name == 'postgresql' else 'BLOB'
+                    with db.engine.begin() as conn:
+                        conn.execute(text(f'ALTER TABLE user_document ADD COLUMN file_data {binary_type}'))
+                    print('  ✓ Migrated: user_document.file_data')
         except Exception as mig_err:
             print(f'  Migration skipped: {mig_err}')
         # ─────────────────────────────────────────────────────────────────
         if not Admin.query.first():
-            admin = Admin(email='admin@yojanamitra.gov.in', password_hash=generate_password_hash('admin123'))
-            db.session.add(admin)
+            admin_email = os.getenv('ADMIN_EMAIL')
+            admin_password = os.getenv('ADMIN_PASSWORD')
+            if admin_email and admin_password:
+                admin = Admin(email=admin_email, password_hash=generate_password_hash(admin_password))
+                db.session.add(admin)
+            else:
+                print('Admin seed skipped: configure ADMIN_EMAIL and ADMIN_PASSWORD to provision the first administrator.')
         
         # Seed default scrape sources
         # Seed default scrape sources - STRICTLY MYSCHEME ONLY (User Request)
@@ -6644,11 +6715,12 @@ def not_found_error(error):
 # ── Initialize DB (runs on import — needed for gunicorn/Render) ──
 init_db()
 
-if __name__ == '__main__':
-    # Initialize and start the scheduler
-    print("Initializing background scheduler...")
-    from scheduler import init_scheduler
-    init_scheduler(app, db, {
+def start_background_scheduler():
+    """Start the scheduler once in the long-running Render web process."""
+    from scheduler import init_scheduler, scheduler_instance
+    if scheduler_instance is not None:
+        return scheduler_instance
+    return init_scheduler(app, db, {
         'SchemeSource': SchemeSource,
         'PendingScheme': PendingScheme,
         'ScrapeLog': ScrapeLog,
@@ -6656,6 +6728,16 @@ if __name__ == '__main__':
         'Admin': Admin,
         'Scheme': Scheme
     })
+
+# Gunicorn does not enter the __main__ block. Start scheduled scraping for the
+# single Render worker so the admin scraping controls and weekly job stay live.
+if os.getenv('RENDER') and os.getenv('YM_DISABLE_SCHEDULER') != '1':
+    start_background_scheduler()
+
+if __name__ == '__main__':
+    # Initialize and start the scheduler
+    print("Initializing background scheduler...")
+    start_background_scheduler()
     print("Scheduler started - Weekly scraping configured for Sundays at 2:00 AM")
     
     print("\n" + "#"*70, flush=True)

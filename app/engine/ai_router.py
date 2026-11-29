@@ -9,7 +9,7 @@ def resolve_possibly_eligible(user_profile, possibly_list):
     """
     Routes Phase 5 Deductive Resolution to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Phase 5 Resolution to NVIDIA Mistral Engine")
@@ -22,7 +22,7 @@ def generate_concepts(fields, batch_size=30):
     """
     Routes Phase 3 Question Generation to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Phase 3 Question Generation to NVIDIA")
@@ -36,7 +36,7 @@ def extract_criteria(raw_text):
     """
     Routes Pipeline Extraction to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Criteria Extraction to NVIDIA")
@@ -54,14 +54,14 @@ def get_current_provider_label():
     """
     Returns a human-readable label for the UI toggle.
     """
-    provider = session.get('ai_provider', 'gemini')
-    return "NVIDIA (Mistral)" if provider == 'nvidia' else "Google (Gemini)"
+    provider = 'nvidia'
+    return "NVIDIA AI" if provider == 'nvidia' else "Google (Gemini)"
 
 def analyze_readiness(scheme, user_data, doc_types, clarification_text):
     """
     Routes Scheme Readiness Analysis to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Readiness Analysis to NVIDIA Mistral Engine")
@@ -75,7 +75,7 @@ def chat(user_message, context=""):
     """
     Routes Chatbot queries to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Chat to NVIDIA Mistral Engine")
@@ -89,7 +89,7 @@ def contextual_ai(prompt):
     """
     Routes Contextual AI assistant queries.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Contextual AI to NVIDIA Mistral Engine")
@@ -102,7 +102,7 @@ def generate_resolve_questions(prompt):
     """
     Routes high-context Phase 3 question generation to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Phase 3 Question Generation (Context-Aware) to NVIDIA")
@@ -115,7 +115,7 @@ def distill_questions(prompt):
     """
     Routes question distillation to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Question Distillation to NVIDIA Mistral Engine")
@@ -128,7 +128,7 @@ def translate(prompt):
     """
     Routes translation to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Translation to NVIDIA Mistral Engine")
@@ -141,7 +141,7 @@ def batch_evaluate(prompt):
     """
     Routes batch eligibility evaluation to the selected AI provider.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Batch Evaluation to NVIDIA Mistral Engine")
@@ -154,7 +154,7 @@ def call_ai(prompt):
     """
     Routes generic AI calls.
     """
-    provider = session.get('ai_provider', 'gemini')
+    provider = 'nvidia'
     
     if provider == 'nvidia':
         logger.info("Routing Generic AI Call to NVIDIA Mistral Engine")

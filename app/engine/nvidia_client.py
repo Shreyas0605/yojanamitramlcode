@@ -8,6 +8,7 @@ from flask import session
 logger = logging.getLogger('yojanamitra')
 
 _NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+_NVIDIA_MODEL = os.getenv('YM_NVIDIA_MODEL', os.getenv('YM_CONTEXTUAL_NVIDIA_MODEL', 'nvidia/nemotron-3.5-bolt-e4b'))
 
 def _get_client():
     key = os.environ.get('NVIDIA_API_KEY', '')
@@ -80,7 +81,7 @@ def resolve_batch_nvidia(user_profile, possibly_list):
         if not c:
             return possibly_list, [], []
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[
                 {"role": "system", "content": RESOLVER_SYSTEM_PROMPT},
                 {"role": "user", "content": json.dumps(payload, indent=2)}
@@ -166,7 +167,7 @@ OUTPUT FORMAT (STRICT JSON ONLY):
         if not c:
             return []
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=2048,
@@ -219,7 +220,7 @@ TEXT:
         if not c:
             return [], "mistral-nemotron", "NVIDIA_API_KEY not set", True
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=4096,
@@ -293,7 +294,7 @@ def analyze_readiness_nvidia(scheme, user_data, doc_types, clarification_text):
         if not c:
             raise RuntimeError("NVIDIA_API_KEY not configured")
         completion = c.chat.completions.create(
-            model=os.getenv('YM_READINESS_NVIDIA_MODEL', 'nvidia/nemotron-3.5-bolt-e4b'),
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=4096,
@@ -332,7 +333,7 @@ def chat_nvidia(user_message, context=""):
             logger.warning("NVIDIA chat skipped: NVIDIA_API_KEY not set")
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=messages,
             temperature=0.7,
             max_tokens=1024,
@@ -352,7 +353,7 @@ def contextual_ai_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model=os.getenv('YM_CONTEXTUAL_NVIDIA_MODEL', 'nvidia/nemotron-3.5-bolt-e4b'),
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.7,
             max_tokens=1024,
@@ -379,7 +380,7 @@ def generate_resolve_questions_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": modified}],
             temperature=0.1,
             max_tokens=8192,
@@ -432,7 +433,7 @@ def distill_questions_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": modified}],
             temperature=0.1,
             max_tokens=8192,
@@ -458,7 +459,7 @@ def translate_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=2048,
@@ -478,7 +479,7 @@ def batch_evaluate_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=4096,
@@ -505,7 +506,7 @@ def call_ai_nvidia(prompt):
         if not c:
             return None
         completion = c.chat.completions.create(
-            model="mistralai/mistral-nemotron",
+            model=_NVIDIA_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=2048,

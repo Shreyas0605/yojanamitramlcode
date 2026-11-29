@@ -785,6 +785,26 @@ def test_legacy_endpoints_are_safe(flask_app):
     assert c.get("/api/v2/admin/requirements/status").status_code == 403
 
 
+
+def test_mobile_readiness_uses_engine_fallback_without_ai_provider(flask_app):
+    with flask_app.app_context():
+        user = creds(make_user())
+        scheme = make_scheme(
+            "Mobile readiness fallback",
+            eligibility="Applicants must be at least 18 years old.",
+            conditions=[("age", "gte", 18, "hard", "Age must be at least 18.")],
+        )
+        scheme_id = scheme.id
+    client = login(flask_app.test_client(), user)
+
+    response = client.post(f"/api/schemes/{scheme_id}/readiness-ai", json={})
+
+    assert response.status_code == 200, response.get_json()
+    result = response.get_json()
+    assert isinstance(result.get("score"), (int, float))
+    assert isinstance(result.get("items"), list)
+
+
 def test_semantic_consolidation_merges_equivalent_attributes(ctx, fake_llm):
     define_dynamic("x_has_trade_certificate_t21", "Holds a trade certificate", "Do you hold a certificate for your trade?")
     define_dynamic("x_certified_in_trade_t21", "Certified in their trade", "Are you certified in your trade?")

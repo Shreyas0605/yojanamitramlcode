@@ -34,6 +34,7 @@ instance/
 !mcp.json
 !concept_registry.json
 *.txt
+!runtime.txt
 *.log
 *.csv
 *.xlsx
@@ -55,6 +56,7 @@ static/frames/
 !static/img/hero.png
 !static/img/login.png
 !static/img/register.png
+!static/img/auth-background.png
 
 # Static/Uploads (Private user documents)
 static/uploads/

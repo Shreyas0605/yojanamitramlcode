@@ -1,5 +1,4 @@
-from app import app, init_db
+from app import app
 
-# Initialize DB and seed admin on cold start
-with app.app_context():
-    init_db()
+# app.py initializes the schema on import; do not repeat migrations and seed work
+# for every serverless cold start.

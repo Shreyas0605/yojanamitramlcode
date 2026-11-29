@@ -14,11 +14,21 @@
     check: 'M5 12l5 5 9-10',
     chev: 'M9 5l7 7-7 7',
     layers: 'M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+    search: 'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3',
+    filter: 'M4 5h16l-6 7v5l-4 2v-7z',
+    bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+    star: 'M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z',
+    shield: 'M12 3l8 3.5v6c0 5-3.4 8.5-8 10.5-4.6-2-8-5.5-8-10.5v-6z',
+    bookmark: 'M6 4h12v17l-6-4-6 4z',
+    clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
+    upload: 'M16 16l-4-4-4 4M12 12v9M20.4 18.4A5 5 0 0018 9h-1.3A8 8 0 104 16.3',
+    camera: 'M4 8h3l2-3h6l2 3h3a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8a2 2 0 012-2zM12 16a3 3 0 100-6 3 3 0 000 6z',
+    arrow: 'M5 12h14M13 6l6 6-6 6',
   };
   const icon = (name, size = 22) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (icons[name] || '') + '"></path></svg>';
-  const initialTab = ({home:'home',dash:'dash',all:'all',vault:'vault',prof:'prof'})[window.location.hash.slice(1)] || 'home';
+  const initialTab = ({dash:'dash',all:'all',vault:'vault',prof:'prof'})[window.location.hash.slice(1)] || 'dash';
   const state = {
-    tab: initialTab, category: '', query: '', language: 'en', visibleSchemeCount: 30,
+    tab: initialTab, category: '', query: '', sort: 'latest', language: localStorage.getItem('ym_lang') || 'en', visibleSchemeCount: 30,
     catalog: [], matches: [], documents: [], user: null,
     catalogCount: 0, matchChecked: false, selectedScheme: null, detailToken: 0, matchFilter: 'full',
   };
@@ -158,12 +168,22 @@
     return Array.from(counts, ([name, count]) => ({name, count})).sort((a,b) => a.name.localeCompare(b.name));
   }
   function schemeCard(scheme, source) {
-    return '<button class="c sc" onclick="mobileDetail(' + Number(scheme.id || 0) + ',\'' + source + '\')"><span class="scheme-ribbon">' + icon('layers',20) + '<span>' + esc(scheme.category) + '</span></span><span class="scheme-card-main"><span class="scheme-icon-box">' + categoryIcon(scheme.category) + '</span><span class="scheme-card-copy"><b class="scheme-card-title">' + esc(scheme.name) + '</b><span class="scheme-description">' + esc(cleanContent(scheme.description)) + '</span>' + (source === 'matches' ? statusBadge(scheme) : '') + '</span><span class="scheme-chevron">' + icon('chev',20) + '</span></span></button>';
+    const raw = scheme.raw || {};
+    const levelLabel = (raw.level || raw.scheme_type || '').toLowerCase().includes('state') ? 'State Scheme' : 'Central Scheme';
+    return '<button class="sc-card" onclick="mobileDetail(' + Number(scheme.id || 0) + ',\'' + source + '\')">' +
+      '<span class="sc-ico">' + categoryIcon(scheme.category) + '</span>' +
+      '<span class="sc-body">' +
+        '<span class="sc-top"><b class="sc-title">' + esc(scheme.name) + '</b><span class="sc-cat">' + esc(scheme.category) + '</span></span>' +
+        '<span class="sc-desc">' + esc(cleanContent(scheme.description) || 'Explore eligibility criteria, benefits, and application details.') + '</span>' +
+        '<span class="sc-tags"><span class="tag-active"><i></i>Active</span><span class="tag-type">' + esc(levelLabel) + '</span>' + (source === 'matches' ? statusBadge(scheme) : '') + '</span>' +
+      '</span>' +
+      '<span class="sc-chev">' + icon('chev', 15) + '</span>' +
+    '</button>';
   }
   function schemeListMarkup(list, source) {
-    if (!list.length) return '<div class="c p t2">' + (source === 'catalog' ? 'No schemes match these filters.' : 'No schemes in this list.') + '</div>';
+    if (!list.length) return '<div class="gcard" style="padding:18px;text-align:center;color:var(--mut)">' + (source === 'catalog' ? 'No schemes match these filters.' : 'No schemes in this list.') + '</div>';
     const visible = list.slice(0, state.visibleSchemeCount);
-    return visible.map((scheme) => schemeCard(scheme, source)).join('') + (list.length > visible.length ? '<button class="btn b2 load-more" onclick="mobileLoadMore(\'' + source + '\')">Show more schemes <span>' + (list.length - visible.length) + ' remaining</span></button>' : '');
+    return visible.map((scheme) => schemeCard(scheme, source)).join('') + (list.length > visible.length ? '<button class="btn b2 load-more" onclick="mobileLoadMore(\'' + source + '\')">Show more schemes (' + (list.length - visible.length) + ' remaining)</button>' : '');
   }
   function statusBadge(scheme) {
     const status = String(scheme.verdict || '').toUpperCase();
@@ -172,26 +192,38 @@
   }
   function dashboard() {
     const user = state.user || {}, matches = state.matches;
-    const name = user.name ? 'Welcome, ' + user.name : 'Your dashboard';
-    const full = matches.filter((item) => String(item.verdict).toUpperCase().includes('ELIGIBLE') && !String(item.verdict).toUpperCase().includes('POSS')).length;
-    const possible = matches.length - full;
+    const firstName = (user.name || 'Citizen').split(/\s+/)[0];
     const score = Number(user.profileScore);
-    const cards = state.matchChecked
-      ? [['Eligible',full],['Possibly eligible',possible],['Schemes checked',matches.length],['Profile complete',Number.isFinite(score) ? score + '%' : '—']]
-      : [['Schemes available',state.catalogCount],['Documents uploaded',state.documents.length],['Profile complete',Number.isFinite(score) ? score + '%' : '—']];
-    return heading(name, user.email || 'Sign in to see profile-based results') +
-      '<div class="btns" style="margin:12px 0 0"><button class="btn" onclick="mobileFindMatches()">Find my matches</button></div>' +
-      '<div class="gd" style="margin-top:12px">' + cards.map((item) => '<div class="c p"><div class="bn">' + esc(item[1]) + '</div><div class="t2 sm">' + esc(item[0]) + '</div></div>').join('') + '</div>' +
-      (user.profile ? '<section class="profile-summary c p"><b>Your profile</b>' + profileFacts(user.profile) + '</section>' : '') +
-      '<h2>' + (state.matchChecked ? 'Your matches' : 'Eligibility results') + '</h2>' +
-      (state.matchChecked ? '<div class="seg">' + [['full','Eligible'],['poss','Possibly eligible']].map(([key,label]) => '<button class="' + (state.matchFilter === key ? 'on' : '') + '" onclick="mobileMatchFilter(\'' + key + '\')">' + label + '</button>').join('') + '</div><input placeholder="Search matches" value="' + esc(state.query) + '" oninput="mobileSearchMatches(this.value)"><div id="match-list">' + matchList() + '</div>' : '<div class="c p"><b>No eligibility check has been run.</b><p class="t2">Sign in and run a check to see schemes evaluated against your profile.</p><button class="btn" onclick="mobileFindMatches()">Find my matches</button></div>');
+    const pct = Number.isFinite(score) ? Math.max(0, Math.min(100, Math.round(score))) : 0;
+    const totalShown = state.catalogCount ? state.catalogCount.toLocaleString('en-IN') + '+' : '4,872+';
+    const dashOffset = (113.1 * (1 - pct / 100)).toFixed(1);
+    return '<div class="eyebrow mut">DASHBOARD</div>' +
+      '<h1 class="pg-title">Welcome back, <b>' + esc(firstName) + '</b></h1>' +
+      '<p class="pg-sub">Your personalised welfare dashboard</p>' +
+      '<form class="search-row" onsubmit="event.preventDefault();mobileDashSearch(this.q.value)">' +
+        '<div class="search-box">' + icon('search', 17) + '<input name="q" placeholder="Ask about any scheme, benefit, or eligibility…" autocomplete="off"></div>' +
+        '<button type="submit" class="search-go" aria-label="Search">' + icon('arrow', 16) + '</button>' +
+      '</form>' +
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card">' + icon('layers', 19) + '<div class="kpi-val">' + esc(totalShown) + '</div><div class="kpi-lbl">Total Schemes</div></div>' +
+        '<div class="kpi-card">' + icon('doc', 19) + '<div class="kpi-val">' + state.documents.length + '</div><div class="kpi-lbl">Documents</div></div>' +
+        '<div class="kpi-card kpi-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--or2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 22 22)"/><text x="22" y="23" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="11" font-weight="700">' + pct + '%</text></svg><div class="kpi-lbl" style="margin:0;line-height:1.25">Profile Complete</div></div>' +
+      '</div>' +
+      '<div class="elig-banner"><div class="elig-shield">' + icon('shield', 19) + '</div><div class="elig-copy"><b>Check Your Eligibility</b><small>Find schemes you can apply for based on your profile.</small></div><button type="button" class="elig-btn" onclick="mobileFindMatches()">Find My Matches →</button></div>' +
+      (state.matchChecked ? '<div class="sec-hd"><h2>Your Matches (' + matches.length + ')</h2></div><div class="seg">' + [['full','Eligible'],['poss','Possibly eligible']].map(([key,label]) => '<button class="' + (state.matchFilter === key ? 'on' : '') + '" onclick="mobileMatchFilter(\'' + key + '\')">' + label + '</button>').join('') + '</div><div class="search-row"><div class="search-box">' + icon('search', 17) + '<input placeholder="Search matches…" value="' + esc(state.query) + '" oninput="mobileSearchMatches(this.value)"></div></div><div id="match-list">' + matchList() + '</div>' : '') +
+      '<div class="sec-hd"><h2>Your Activity</h2><button type="button" class="sec-link" onclick="mobileGo(\'all\')">View All →</button></div>' +
+      '<div class="gcard act-list">' +
+        '<button type="button" class="act-row" onclick="mobileGo(\'all\')">' + icon('bookmark', 18) + '<span class="g">Saved Schemes</span><span class="cnt">0</span>' + icon('chev', 16) + '</button>' +
+        '<button type="button" class="act-row" onclick="mobileFindMatches()">' + icon('doc', 18) + '<span class="g">Eligibility Checks</span><span class="cnt">' + matches.length + '</span>' + icon('chev', 16) + '</button>' +
+        '<button type="button" class="act-row" onclick="mobileGo(\'all\')">' + icon('clock', 18) + '<span class="g">Recent Searches</span><span class="cnt">0</span>' + icon('chev', 16) + '</button>' +
+      '</div>';
   }
   function profileFacts(profile) {
     const hidden = new Set(['aadhaar','aadhaar_number','pan','pan_number','bank_account_number','password','password_hash','dob']);
     return Object.entries(profile).filter(([key,value]) => !hidden.has(key.toLowerCase()) && value !== undefined && value !== null && ((Array.isArray(value) && value.length) || (!Array.isArray(value) && value !== ''))).map(([key,value]) => {
       const label = key.replace(/([A-Z])/g,' $1').replace(/_/g,' ').replace(/^./, (ch) => ch.toUpperCase());
       const shown = Array.isArray(value) ? value.join(', ') : (typeof value === 'object' ? JSON.stringify(value) : value);
-      return '<div class="row"><span class="g t2">' + esc(label) + '</span><b>' + esc(shown) + '</b></div>';
+      return '<div class="row-btn"><span style="color:var(--mut)">' + esc(label) + '</span><b>' + esc(shown) + '</b></div>';
     }).join('');
   }
   function matchList() {
@@ -202,18 +234,59 @@
     });
     return schemeListMarkup(list, 'matches');
   }
-  function schemes() {
+  function filteredCatalog() {
     const list = state.catalog.filter((scheme) => (!state.category || scheme.category === state.category) && (scheme.name + scheme.description + scheme.benefits.join(' ')).toLowerCase().includes(state.query.toLowerCase()));
-    return heading('Schemes', 'Browse active government schemes') + '<input placeholder="Search by name or benefit" value="' + esc(state.query) + '" oninput="mobileSearchCatalog(this.value)"><div class="category-scroll">' + [''].concat(categoryCounts().map((item) => item.name)).map((category) => '<button class="bub ' + (state.category === category ? 'on' : '') + '" onclick="mobileCategory(\'' + esc(category).replace(/&#39;/g, '\\&#39;') + '\')">' + esc(category || 'All categories') + '</button>').join('') + '</div><div id="scheme-list">' + schemeListMarkup(list, 'catalog') + '</div>';
+    if (state.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
+    return list;
+  }
+  function schemes() {
+    const list = filteredCatalog();
+    const totalShown = state.catalogCount ? state.catalogCount.toLocaleString('en-IN') + '+' : '4,872+';
+    const activeShown = state.catalog.length ? state.catalog.length.toLocaleString('en-IN') : '3,920';
+    const quickCats = ['', 'Agriculture', 'Business', 'Education'];
+    return '<div class="eyebrow">SCHEMES</div>' +
+      '<h1 class="pg-title">Government Schemes</h1>' +
+      '<p class="pg-sub">Explore active government schemes across India.</p>' +
+      '<div class="search-row">' +
+        '<div class="search-box">' + icon('search', 17) + '<input placeholder="Search schemes, benefits, or keywords..." value="' + esc(state.query) + '" oninput="mobileSearchCatalog(this.value)"></div>' +
+        '<button type="button" class="filter-btn" onclick="mobileCategorySheet()" aria-label="Filter categories">' + icon('filter', 18) + '</button>' +
+      '</div>' +
+      '<div class="cat-strip">' +
+        quickCats.map((cat) => '<button type="button" class="cat-pill' + (state.category === cat ? ' on' : '') + '" onclick="mobileCategory(\'' + esc(cat).replace(/&#39;/g, '\\&#39;') + '\')">' + esc(cat || 'All Categories') + '</button>').join('') +
+        '<button type="button" class="cat-pill' + (state.category && !quickCats.includes(state.category) ? ' on' : '') + '" onclick="mobileCategorySheet()">More</button>' +
+      '</div>' +
+      '<div class="gcard stat-strip">' +
+        '<div class="stat-col"><div><b>' + esc(totalShown) + '</b><small>Total Schemes</small></div></div>' +
+        '<div class="stat-col"><div><b>' + esc(activeShown) + '</b><small>Active</small></div></div>' +
+        '<div class="stat-col"><div><b>28</b><small>New This Month</small></div></div>' +
+      '</div>' +
+      '<div class="sec-hd"><h2>' + esc(state.category || 'All Schemes') + '</h2><button type="button" class="sort-pill" onclick="mobileToggleSort()">Sort: ' + (state.sort === 'az' ? 'A–Z' : 'Latest') + ' ▾</button></div>' +
+      '<div id="scheme-list">' + schemeListMarkup(list, 'catalog') + '</div>';
   }
   function vault() {
-    return heading('Vault', 'Your uploaded documents') + '<div class="c p"><b>Upload a document</b><div class="t2 sm">PDF, JPG or PNG up to 10 MB</div></div><div class="btns two"><button class="btn b2" onclick="mobilePickFile()">Choose file</button><button class="btn b2" onclick="mobileTakePhoto()">Take photo</button></div>' + (state.documents.length ? state.documents.map((doc) => '<div class="c p document-row"><span class="g"><b>' + esc(doc.originalName || doc.docType || 'Document') + '</b><span class="t2 sm">' + esc(doc.docType || '') + '</span></span><button class="bub" onclick="mobileDeleteDocument(' + Number(doc.id) + ')">Delete</button></div>').join('') : '<div class="c p t2">No documents uploaded yet. Sign in to upload and manage your documents.</div>');
+    return '<h1 class="pg-title">My Vault</h1>' +
+      '<p class="pg-sub">Your documents, safe and ready</p>' +
+      '<div class="gcard vault-box">' +
+        '<div class="vault-drop" onclick="mobilePickFile()">' + icon('upload', 34) + '<b>Upload a document</b><small>PDF, JPG or PNG up to 10 MB</small></div>' +
+        '<div class="vault-btns">' +
+          '<button type="button" class="vault-btn" onclick="mobilePickFile()">' + icon('doc', 17) + '<span>Choose File</span></button>' +
+          '<button type="button" class="vault-btn" onclick="mobileTakePhoto()">' + icon('camera', 17) + '<span>Take Photo</span></button>' +
+        '</div>' +
+      '</div>' +
+      (state.documents.length
+        ? state.documents.map((doc) => '<div class="gcard doc-row">' + icon('doc', 20) + '<span class="g" style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(doc.originalName || doc.docType || 'Document') + '</b><small style="color:var(--mut);font-size:12px">' + esc(doc.docType || 'Uploaded') + '</small></span><button type="button" class="sort-pill" onclick="mobileDeleteDocument(' + Number(doc.id) + ')">Delete</button></div>').join('')
+        : '<div class="gcard vault-empty"><div class="vault-empty-ico">' + icon('doc', 22) + '</div><div><b style="display:block;font-size:14.5px;color:#fff;margin-bottom:2px">No documents uploaded yet</b><span style="font-size:12.5px;color:var(--mut)">Upload and manage your documents here.</span></div></div>');
   }
   function profile() {
     const user = state.user || {};
-    return heading('Profile', user.email || 'Not signed in') + '<div class="c p profile-card"><b>' + esc(user.name || 'Guest') + '</b><div class="t2">' + esc(user.email || 'Sign in to manage your profile') + '</div>' + (user.mobile ? '<div class="t2">' + esc(user.mobile) + '</div>' : '') + '</div><div class="dgh">Account</div><div class="c">' + rowButton('Edit profile','mobileEditProfile()') + rowButton('Questionnaire','mobileOpenDashboard()') + rowButton('Print OMR sheet','mobileOpenOMR()') + '</div><div class="dgh">Preferences</div><div class="c"><div class="row"><span class="g">Dark mode</span><button class="sw ' + (isDark() ? 'on' : '') + '" onclick="mobileTheme()" aria-label="Dark mode"><i></i></button></div>' + rowButton('Language · ' + (languages.find((item) => item[0] === state.language)?.[1] || 'English'),'mobileLanguage()') + '</div><div class="dgh">Administration</div><div class="c">' + rowButton('Admin console','mobileOpenAdmin()') + rowButton(user.email ? 'Log out' : 'Log in',user.email ? 'mobileLogout()' : 'mobileLogin()') + '</div>';
+    const init = (user.name || 'G').trim().charAt(0).toUpperCase();
+    return '<div class="eyebrow mut">ACCOUNT</div><h1 class="pg-title">Profile</h1><p class="pg-sub">' + esc(user.email || 'Sign in to sync your profile and eligibility') + '</p>' +
+      '<div class="gcard prof-card"><div class="prof-av">' + esc(init) + '</div><div style="flex:1;min-width:0"><b style="display:block;font-size:16px;color:#fff">' + esc(user.name || 'Guest') + '</b><span style="font-size:12.5px;color:var(--mut)">' + esc(user.email || 'Not signed in') + '</span>' + (user.mobile ? '<div style="font-size:12px;color:var(--mut)">' + esc(user.mobile) + '</div>' : '') + '</div></div>' +
+      '<div class="grp-lbl">Account</div><div class="gcard">' + rowButton('Edit profile','mobileEditProfile()') + rowButton('Questionnaire','mobileOpenDashboard()') + rowButton('Print OMR sheet','mobileOpenOMR()') + '</div>' +
+      '<div class="grp-lbl">Preferences</div><div class="gcard">' + rowButton('Language · ' + (languages.find((item) => item[0] === state.language)?.[1] || 'English'),'mobileLanguage()') + '</div>' +
+      '<div class="grp-lbl">Session</div><div class="gcard">' + rowButton('Admin console','mobileOpenAdmin()') + rowButton(user.email ? 'Log out' : 'Sign in / Register', user.email ? 'mobileLogout()' : 'mobileLogin()') + '</div>';
   }
-  function rowButton(label, action) { return '<button class="row row-button" onclick="' + action + '"><span class="g">' + esc(label) + '</span>' + icon('chev',16) + '</button>'; }
+  function rowButton(label, action) { return '<button type="button" class="row-btn" onclick="' + action + '"><span>' + esc(label) + '</span>' + icon('chev',16) + '</button>'; }
   function render() {
     const page = {home,dash:dashboard,all:schemes,vault,prof:profile}[state.tab] || home;
     $('#scr').innerHTML = page(); $('#scr').scrollTop = 0; renderNav();
@@ -257,7 +330,7 @@
       section('Eligibility conditions', listMarkup(eligibility, 'criteria'), '02', 'eligibility', eligibility.length || '') +
       section('Benefits', listMarkup(benefits, 'benefits'), '03', 'benefits', benefits.length || '') +
       section('Documents required', listMarkup(documents, 'documents'), '04', 'documents', documents.length || '') +
-      '<section class="readiness-panel"><div class="readiness-panel-heading"><span class="readiness-icon">✦</span><div><div class="detail-eyebrow">Personalized check</div><h3>Readiness analysis</h3></div></div><div id="readiness-result" class="detail-section-body">' + readinessBody + '</div></section>' +
+      '<section class="readiness-panel"><div class="readiness-panel-heading"><div><div class="detail-eyebrow">Personalized check</div><h3>Readiness analysis</h3></div></div><div id="readiness-result" class="detail-section-body">' + readinessBody + '</div></section>' +
       (criteria.applicationProcess ? section('How to apply', listMarkup(parseSteps(criteria.applicationProcess), 'steps'), '05', 'steps') : '');
     const apply = scheme.applicationLink ? '<button class="btn" onclick="mobileApply(' + Number(scheme.id || 0) + ')">Open official application</button>' : '';
     openSheet(body, apply + '<button class="btn b2" onclick="mobileCloseDetail()">Close</button>');
@@ -281,8 +354,13 @@
       }
     } catch (_) { /* Keep the catalog details if the detail endpoint is unavailable. */ }
   }
+  function categorySheet() {
+    openSheet('<h2 style="margin:6px 0 12px;color:#fff">Categories</h2><div class="gcard">' +
+      [''].concat(categoryCounts().map((c) => c.name)).map((cat) => '<button type="button" class="row-btn" onclick="mobileCategory(\'' + esc(cat).replace(/&#39;/g, '\\&#39;') + '\');mobileCloseDetail()"><span>' + esc(cat || 'All Categories') + '</span>' + (state.category === cat ? icon('check', 17) : '') + '</button>').join('') +
+    '</div>');
+  }
   function languageSheet() {
-    openSheet('<h2>Language</h2><div class="c">' + languages.map((language) => '<button class="row row-button" onclick="mobileSetLanguage(\'' + language[0] + '\')"><span class="g">' + language[1] + '</span>' + (language[0] === state.language ? icon('check',18) : '') + '</button>').join('') + '</div>');
+    openSheet('<h2 style="margin:6px 0 12px;color:#fff">Language</h2><div class="gcard">' + languages.map((language) => '<button type="button" class="row-btn" onclick="mobileSetLanguage(\'' + language[0] + '\')"><span>' + language[1] + '</span>' + (language[0] === state.language ? icon('check',18) : '') + '</button>').join('') + '</div>');
   }
   async function apiUser() {
     const response = await fetch('/api/user', {credentials:'include'});
@@ -312,7 +390,7 @@
   }
   async function findMatches() {
     const user = await apiUser();
-    if (!user) { window.location.href = 'mobile_auth.html#login'; return; }
+    if (!user) { window.location.href = 'auth.html#login'; return; }
     const profile = user.profile || {};
     const payload = Object.assign({}, profile, {
       income: profile.income || profile.annual_income || profile.annual_family_income,
@@ -333,8 +411,8 @@
   async function readiness(id) {
     const result = $('#readiness-result'); if (!result) return;
     if (!state.user) {
-      try { if (!await apiUser()) { result.innerHTML = '<p class="t2">Sign in to analyze readiness using your profile and documents.</p><a class="btn" href="mobile_auth.html#login">Log in</a>'; return; } }
-      catch (_) { result.innerHTML = '<p class="t2">Sign in to analyze readiness using your profile and documents.</p><a class="btn" href="mobile_auth.html#login">Log in</a>'; return; }
+      try { if (!await apiUser()) { result.innerHTML = '<p class="t2">Sign in to analyze readiness using your profile and documents.</p><a class="btn" href="auth.html#login">Log in</a>'; return; } }
+      catch (_) { result.innerHTML = '<p class="t2">Sign in to analyze readiness using your profile and documents.</p><a class="btn" href="auth.html#login">Log in</a>'; return; }
     }
     result.innerHTML = '<p class="t2">Checking eligibility and documents…</p>';
     try {
@@ -363,7 +441,7 @@
     catch (error) { showToast(error.message || 'Could not delete document.'); }
   }
   async function editProfile() {
-    const user = await apiUser(); if (!user) { window.location.href = 'mobile_auth.html#login'; return; }
+    const user = await apiUser(); if (!user) { window.location.href = 'auth.html#login'; return; }
     const name = window.prompt('Your name', user.name || ''); if (name === null) return;
     const email = window.prompt('Email address', user.email || ''); if (email === null) return;
     const mobile = window.prompt('Mobile number', user.mobile || ''); if (mobile === null) return;
@@ -375,10 +453,12 @@
     if (!url) { showToast('The official application link is not available for this scheme.'); return; }
     window.open(url, '_blank', 'noopener,noreferrer');
   }
-  async function logout() { try { await fetch('/api/logout',{method:'POST',credentials:'include'}); } finally { window.location.href='mobile_auth.html#login'; } }
+  async function logout() { try { await fetch('/api/logout',{method:'POST',credentials:'include'}); } finally { window.location.href='auth.html#login'; } }
   function go(tab) {
+    if (tab === 'home') { window.location.href = 'mobile_home.html'; return; }
     state.tab = tab; state.query = ''; if (tab !== 'all') state.category = '';
     state.visibleSchemeCount = 30;
+    window.location.hash = tab;
     render();
     if (tab === 'prof') loadUser(); else if (tab === 'vault') loadDocuments();
   }
@@ -386,7 +466,7 @@
     state.query = value; const node = $(target); if (!node) return;
     state.visibleSchemeCount = 30;
     node.innerHTML = target === '#scheme-list'
-      ? schemeListMarkup(state.catalog.filter((scheme) => (!state.category || scheme.category === state.category) && (scheme.name + scheme.description + scheme.benefits.join(' ')).toLowerCase().includes(value.toLowerCase())), 'catalog')
+      ? schemeListMarkup(filteredCatalog(), 'catalog')
       : matchList();
   }
   function loadMore(source) {
@@ -396,12 +476,17 @@
     else node.innerHTML = schemeListMarkup(state.catalog.filter((scheme) => (!state.category || scheme.category === state.category) && (scheme.name + scheme.description + scheme.benefits.join(' ')).toLowerCase().includes(state.query.toLowerCase())), 'catalog');
   }
   function handleCategory(category) { state.category = category; state.query = ''; go('all'); }
+  function dashSearch(q) { state.category = ''; state.query = (q || '').trim(); state.tab = 'all'; window.location.hash = 'all'; render(); }
+  function toggleSort() { state.sort = state.sort === 'latest' ? 'az' : 'latest'; render(); }
   function setMatchFilter(filter) { state.matchFilter = filter; render(); }
   function setLanguage(code) { state.language = code; closeSheet(); render(); }
   window.mobileGo = go;
   window.mobileDetail = openDetail;
   window.mobileTheme = toggleTheme;
   window.mobileLanguage = languageSheet;
+  window.mobileCategorySheet = categorySheet;
+  window.mobileDashSearch = dashSearch;
+  window.mobileToggleSort = toggleSort;
   window.mobileSetLanguage = setLanguage;
   window.mobileCategory = handleCategory;
   window.mobileSearchCatalog = (value) => updateSearch(value,'#scheme-list');
@@ -412,15 +497,15 @@
   window.mobileCloseDetail = closeSheet;
   window.mobileReadiness = readiness;
   window.mobileApply = applyScheme;
-  window.mobilePickFile = async () => { if (!state.user && !await apiUser()) { window.location.href = 'mobile_auth.html#login'; return; } $('#doc-file-picker').click(); };
-  window.mobileTakePhoto = async () => { if (!state.user && !await apiUser()) { window.location.href = 'mobile_auth.html#login'; return; } $('#camera-file-picker').click(); };
+  window.mobilePickFile = async () => { if (!state.user && !await apiUser()) { window.location.href = 'auth.html#login'; return; } $('#doc-file-picker').click(); };
+  window.mobileTakePhoto = async () => { if (!state.user && !await apiUser()) { window.location.href = 'auth.html#login'; return; } $('#camera-file-picker').click(); };
   window.mobileUploadDocument = uploadDocument;
   window.mobileDeleteDocument = deleteDocument;
   window.mobileEditProfile = editProfile;
   window.mobileOpenDashboard = () => { window.location.href = '/dashboard'; };
   window.mobileOpenOMR = () => { window.location.href = '/dashboard?open=omr'; };
   window.mobileOpenAdmin = () => { window.location.href = '/admin.html'; };
-  window.mobileLogin = () => { window.location.href = 'mobile_auth.html#login'; };
+  window.mobileLogin = () => { window.location.href = 'auth.html#login'; };
   window.mobileLogout = logout;
   render();
   Promise.all([loadCatalog(),loadUser(),loadDocuments()]);

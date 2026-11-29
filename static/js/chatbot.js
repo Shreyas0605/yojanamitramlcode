@@ -59,8 +59,8 @@
         border-radius: 50%;
         background: #0c0a1c;
         color: white;
-        border: 1px solid rgba(139, 92, 246, 0.5);
-        box-shadow: 0 4px 14px rgba(109, 40, 217, 0.4);
+        border: 1px solid rgba(249, 115, 22, 0.58);
+        box-shadow: 0 4px 18px rgba(249, 115, 22, 0.42);
         cursor: pointer;
         transition: transform 0.15s ease, box-shadow 0.15s ease;
         display: flex;
@@ -69,7 +69,7 @@
         pointer-events: auto;
         outline: none;
     }
-    .chat-toggle-btn:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(26, 86, 219, 0.45); }
+    .chat-toggle-btn:hover { transform: scale(1.06); box-shadow: 0 6px 22px rgba(249, 115, 22, 0.55); }
     .chat-toggle-btn:active { transform: scale(0.97); }
 
     @keyframes chatBubbleIn {
@@ -98,7 +98,7 @@
     .chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; background: transparent; display: flex; flex-direction: column; gap: 10px; }
     .message { padding: 0.75rem 1rem; border-radius: 12px; max-width: 85%; font-size: 13px; line-height: 1.5; }
     .message.bot { background: rgba(255, 255, 255, 0.04); color: #e4e4e7; border-bottom-left-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.08); align-self: flex-start; }
-    .message.user { background: linear-gradient(135deg, rgba(109, 40, 217, 0.9), rgba(76, 29, 149, 0.9)); color: white; border-bottom-right-radius: 4px; align-self: flex-end; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2); }
+    .message.user { background: linear-gradient(135deg, rgba(249, 115, 22, 0.95), rgba(194, 65, 12, 0.95)); color: white; border-bottom-right-radius: 4px; align-self: flex-end; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.24); }
     .chat-input-area { padding: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02); }
     .chat-input-area .input-group { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 4px; display: flex; align-items: center; }
     .chat-input-area input { border: none; background: transparent; padding: 8px 12px; flex-grow: 1; outline: none; font-size: 13px; color: white; box-shadow: none !important; }
@@ -112,8 +112,8 @@
         box-shadow: none !important;
     }
     .chat-header button:hover { opacity: 1; background: transparent !important; }
-    .chat-input-area button { width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(139, 92, 246, 0.8); color: white; border: none; transition: background 0.2s; }
-    .chat-input-area button:hover { background: rgba(139, 92, 246, 1); }
+    .chat-input-area button { width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #f97316; color: white; border: none; transition: background 0.2s; }
+    .chat-input-area button:hover { background: #ea580c; }
     .ym-chat-dots { display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; }
     .ym-chat-dots span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: ym-chat-glow 1.2s ease-in-out infinite; }
     .ym-chat-dots span:nth-child(2) { animation-delay: 180ms; }
@@ -175,7 +175,7 @@
         '                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>' +
         '            </button>' +
         '        </div>' +
-        '        <div class="text-center mt-1" style="font-size: 9px; color: #94a3b8;">Verbatim AI responses may vary. Powered by Gemini.</div>' +
+        '        <div class="text-center mt-1" style="font-size: 9px; color: #94a3b8;">Verbatim AI responses may vary. Powered by NVIDIA.</div>' +
         '    </div>' +
         '</div>';
 
@@ -199,7 +199,8 @@
         const chatbox = document.getElementById('chatbox');
         if (!chatbox) return;
         chatbox.style.display = chatbox.style.display === 'none' ? 'flex' : 'none';
-        if (chatbox.style.display === 'flex') {
+        // Opening the mobile chat must not summon the keyboard or move Safari's viewport.
+        if (chatbox.style.display === 'flex' && !window.matchMedia('(max-width: 900px)').matches) {
             document.getElementById('chat-input').focus();
         }
     };
@@ -239,19 +240,7 @@
         const div = document.createElement('div');
         div.className = 'message bot';
         div.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
-        if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
-            div.appendChild(window.YMReasoning.create({
-                phrases: [
-                    'Reading your profile context',
-                    'Searching eligible welfare schemes',
-                    'Checking scheme guidelines',
-                    'Forming your answer'
-                ],
-                interval: 1700
-            }));
-        } else {
-            div.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
-        }
+        div.textContent = 'Thinking....';
         container.appendChild(div);
         container.scrollTop = container.scrollHeight;
         return div.id;
