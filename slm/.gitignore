@@ -1,6 +1,7 @@
 # the project root ignores *.json; here they are deliverables (tokenizer, catalogue, results)
 !*.json
 !**/*.json
+# the project root ignores *test*.py; the test suite is a deliverable
 
 # environment and caches
 .venv/
@@ -16,3 +17,4 @@ data/schemes_train.jsonl
 checkpoints/ckpt_step*.pt
 checkpoints/*_last.pt
 runs/*.log
+!**/*test*.py

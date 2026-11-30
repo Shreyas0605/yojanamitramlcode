@@ -44,6 +44,17 @@ This narrow scope is achievable. Its limits are measured in the model report:
 | Hugging Face ZeroGPU | 5 minutes of GPU per day | ₹0 | Demos only, not training | No |
 | Render free instance (current hosting) | 0.1 CPU, 512 MB RAM, sleeps after 15 minutes idle | ₹0 | Ephemeral disk | **Not suitable for training or for running this model.** PyTorch alone needs a few hundred MB of RAM, and 0.1 CPU would take minutes per scheme. |
 
+## 2b. Measured on this laptop (2026-11-30)
+
+| What | Measured |
+|---|---|
+| Training, round 1 | 861 steps in 32.7 minutes |
+| Training, round 2 (resumed with the round-2 data) | to step 1,903, 73.5 minutes in total. About 2.3 s per step at batch 64, slower while evaluations shared the CPU. |
+| Data actually seen | about 1,900 × 64 ≈ 122,000 examples, **less than one pass** over the 220,000-example round-2 corpus. The model is far from fully trained. |
+| Inference, original benchmark (30 short schemes) | 6–8 seconds in total (all cores) |
+| Inference, extended benchmark (27 long schemes, up to 35,000 characters) | about 70 seconds in total, about 2.6 s per scheme |
+| Whole catalogue (4,235 schemes) | estimated 1–3 hours on this laptop, ₹0 (vs. about 10 days for the NVIDIA free API under its rate limits) |
+
 ## 3. Training cost vs. running cost
 
 * **Training:** ₹0. It runs on this laptop now and could run on Kaggle's free GPUs later.

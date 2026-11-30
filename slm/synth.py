@@ -92,36 +92,38 @@ def money(rng, x: int) -> str:
 # --------------------------------------------------------------------------- concept bank
 # Each concept returns {tree, vp: [base-form verb phrases], noun: [plural noun phrases for people meeting it],
 # item: [list-item forms]}. Text templates are literal strings so they get stable held-out ids.
-def concepts(rng):
+def concepts(rng, wide=False):
+    """wide=True draws numbers from wide ranges so the model learns to COPY digits (round 2)."""
+    W = lambda lst, lo, hi, step=1: rng.randrange(lo, hi + 1, step) if wide else rng.choice(lst)  # noqa: E731
     out = []
-    n = rng.choice([14, 16, 18, 21, 25, 35, 40, 45, 50, 55, 58, 60, 65])
+    n = W([14, 16, 18, 21, 25, 35, 40, 45, 50, 55, 58, 60, 65], 5, 80)
     out.append(dict(tree=C("age", ">=", n), vp=[f"be at least {n} years of age", f"be {n} years of age or above",
                                                 f"have attained the age of {n} years", f"not be less than {n} years old",
                                                 f"be aged {n} years or more", f"have completed {n} years of age"],
                     noun=[f"persons aged {n} years or above", f"applicants who are at least {n} years old"],
                     item=[f"Minimum age: {n} years", f"Age {n} years and above"]))
-    n = rng.choice([18, 21, 25, 30, 35, 40, 45, 50, 60])
+    n = W([18, 21, 25, 30, 35, 40, 45, 50, 60], 10, 85)
     out.append(dict(tree=C("age", "<=", n), vp=[f"not be more than {n} years of age", f"not exceed {n} years of age",
                                                 f"be {n} years of age or below", f"not have crossed the age of {n} years",
                                                 f"be aged {n} years or less"],
                     noun=[f"persons up to {n} years of age"], item=[f"Maximum age: {n} years", f"Upper age limit {n} years"]))
-    n = rng.choice([18, 21, 25, 30, 35, 40, 45, 60])
+    n = W([18, 21, 25, 30, 35, 40, 45, 60], 6, 85)
     out.append(dict(tree=C("age", "<", n), vp=[f"be below {n} years of age", f"be under {n} years of age",
                                                f"be less than {n} years old"],
                     noun=[f"persons below {n} years of age", f"children under {n} years"], item=[f"Age below {n} years"]))
-    n = rng.choice([18, 40, 50, 55, 58, 60, 65, 70, 80])
+    n = W([18, 40, 50, 55, 58, 60, 65, 70, 80], 5, 85)
     out.append(dict(tree=C("age", ">", n), vp=[f"be above {n} years of age", f"be more than {n} years old",
                                                f"be over {n} years of age"],
                     noun=[f"persons above {n} years of age", f"persons older than {n} years"], item=[f"Age above {n} years"]))
-    a = rng.choice([14, 16, 18, 21, 25])
-    b = a + rng.choice([5, 10, 12, 15, 17, 22, 27, 32, 42])
+    a = W([14, 16, 18, 21, 25], 5, 60)
+    b = a + W([5, 10, 12, 15, 17, 22, 27, 32, 42], 2, 40)
     out.append(dict(tree=ALL(C("age", ">=", a), C("age", "<=", b)),
                     vp=[f"be between {a} and {b} years of age", f"be aged {a} to {b} years",
                         f"fall within the age group of {a}-{b} years", f"be in the age bracket of {a} to {b} years"],
                     noun=[f"persons aged {a} to {b} years", f"youth between {a} and {b} years of age"],
                     item=[f"Age: {a}-{b} years", f"Age between {a} and {b} years"]))
-    x = rng.choice([50000, 72000, 100000, 120000, 150000, 200000, 250000, 300000, 350000, 450000, 500000, 600000,
-                    800000, 1000000])
+    x = W([50000, 72000, 100000, 120000, 150000, 200000, 250000, 300000, 350000, 450000, 500000, 600000,
+                    800000, 1000000], 20000, 2000000, 5000)
     m = money(rng, x)
     out.append(dict(tree=C("annual_family_income", "<=", x),
                     vp=[f"have an annual family income not exceeding {m}", f"have a family income of up to {m} per annum",
@@ -232,16 +234,16 @@ def concepts(rng):
     out.append(dict(tree=C("applies_as_organisation", "=", True),
                     vp=["be a registered organisation", "be a registered society, trust or company"],
                     noun=["registered organisations", "registered NGOs"], item=["Registered organisations"]))
-    p = rng.choice([40, 50, 60, 80])
+    p = W([40, 50, 60, 80], 20, 100, 5)
     out.append(dict(tree=C("disability_percentage", ">=", p),
                     vp=[f"have a disability of at least {p}%", f"have {p}% or more disability", f"have a benchmark disability of not less than {p}%"],
                     noun=[f"persons with {p}% or more disability"], item=[f"Disability of {p}% and above"]))
-    n = rng.choice([1, 2, 2.5, 5, 10])
+    n = W([1, 2, 2.5, 5, 10], 1, 40) / (2 if wide else 1)
     out.append(dict(tree=C("land_size_acres", "<=", n),
                     vp=[f"own not more than {n:g} acres of agricultural land", f"have a landholding of up to {n:g} acres",
                         f"not own more than {n:g} acres of land"],
                     noun=[f"small farmers holding up to {n:g} acres"], item=[f"Landholding up to {n:g} acres"]))
-    p = rng.choice([50, 55, 60, 65, 75, 80, 85, 90])
+    p = W([50, 55, 60, 65, 75, 80, 85, 90], 33, 95)
     out.append(dict(tree=C("exam_percentage", ">=", p),
                     vp=[f"have secured at least {p}% marks in the qualifying examination",
                         f"have obtained not less than {p}% marks in the previous examination", f"have scored {p}% or above in the last examination"],
@@ -253,7 +255,7 @@ def concepts(rng):
     ok = tuple(e for e in EDU if EDU_RANK[e] >= EDU_RANK[lvl])
     out.append(dict(tree=C("education_level", "IN", ok), vp=phr, noun=[f"persons who {phr[0][5:] if phr[0].startswith('have ') else phr[0]}"],
                     item=[phr[0][0].upper() + phr[0][1:]]))
-    n = rng.choice([3, 5, 10, 15])
+    n = W([3, 5, 10, 15], 1, 25)
     out.append(dict(tree=C("years_in_state", ">=", n),
                     vp=[f"have been residing in the state for at least {n} years", f"have resided in the state for not less than {n} years"],
                     noun=[f"persons residing in the state for {n} years or more"], item=[f"Residence in the state for at least {n} years"]))
@@ -545,7 +547,7 @@ def unit_examples_v2(n, seed, mode):
     out = []
     while len(out) < n:
         ctx = Ctx(rng, mode)
-        bank = concepts(rng)
+        bank = concepts(rng, wide=rng.random() < 0.5)
         try:
             text, sec, cx, tree = build_unit_v2(ctx, bank)
         except Skip:

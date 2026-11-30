@@ -53,3 +53,21 @@ venv\Scripts\python -I stress_test\overhaul\run_score.py <GT> slm\runs\bench_ori
 ```
 
 Continue training from a checkpoint: `python train.py --minutes 60 --resume checkpoints/last.pt`.
+
+## Training on a free GPU (Kaggle, about 30 GPU hours per week, ₹0)
+
+1. On kaggle.com, create a notebook. Under Settings → Accelerator, choose a GPU; under Internet, turn it on.
+   A phone-verified account is reportedly required.
+2. Upload these as a Kaggle Dataset:
+   * the `slm/` code files;
+   * `data/*.jsonl.gz` (unzip them in the notebook);
+   * `data/catalogue.json`, `data/schemes_val.jsonl`, `data/synth_val.jsonl` and the test files;
+   * `checkpoints/tokenizer.json`, plus `checkpoints/last.pt` to continue training.
+3. In the notebook: `pip install tokenizers`, then
+   `python train.py --device cuda --minutes 600 --bs 128 --resume checkpoints/last.pt --train-file synth_train_v2.jsonl`.
+   Sessions last at most 12 hours. Checkpoints are written every 15 minutes, so a session can be resumed.
+4. Download `checkpoints/last.pt` and run `eval_synth.py` and `bench.py` locally. The results are directly
+   comparable with the CPU runs.
+
+A larger model needs only different `Config` values in `model.py` (e.g. d=512, 6+6 layers, about 45M
+parameters). It is still trained from scratch.

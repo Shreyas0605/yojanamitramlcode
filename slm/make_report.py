@@ -36,7 +36,11 @@ def j(path):
 
 
 def pct(x):
-    return "–" if x is None else f"{x * 100:.1f}%"
+    if x is None:
+        return "–"
+    if isinstance(x, dict):                      # scorer metrics: {"numerator", "denominator", "rate"}
+        return f"{x['rate'] * 100:.1f}% ({x['numerator']}/{x['denominator']})" if x.get("denominator") else "–"
+    return f"{x * 100:.1f}%"
 
 
 def gt_conditions(name):
@@ -92,13 +96,42 @@ def main(tags):
       "the NVIDIA pipeline use the same benchmark inputs, the same scorer and the same E2E simulator (NVIDIA figures: "
       "overhaul iteration 6).")
     w("")
+    w("**Evaluation protocol.**")
+    w("")
+    w("* **Original benchmark (30 schemes):** the development set. Its failures may guide what the next round "
+      "teaches, but only by failure type; none of its sentences are copied into training.")
+    w("* **Extended benchmark (27 schemes):** the final test. It was not inspected when designing training data.")
+    w("* **Synthetic tests:** generated with separate seeds. The unseen-wording test contains only sentence patterns "
+      "that never occur in training, and an automated test checks this.")
+    w("")
+    w("**Run history:**")
+    w("")
+    w("* **Run 1** was stopped after 6 minutes: a test found held-out phrasing leaking into training. The data was "
+      "fixed and regenerated.")
+    w("* **Run 2** crashed at its first checkpoint: an interrupted `git rebase` deleted the `slm/` folder while training "
+      "was writing to it. The files were restored from git.")
+    w("* **Run 3** is round 1. Its step-861 checkpoint is the round-1 model. The run was meant to be stopped there to "
+      "save time, but it reached step 1,283 before the stop took effect; that later checkpoint was not used.")
+    w("* **Run 4** is round 2: it resumes the step-861 model with the targeted round-2 data (real-text formatting, "
+      "uncatalogued and other-person conditions, benefit sentences, wide numbers).")
+    w("* **iter2g** is the same round-2 weights plus one inference guard. A sentence with requirement wording (\"must\", "
+      "\"should\", \"shall\"…) in an eligibility or exclusion section that the model reads as \"no condition\" makes the "
+      "scheme review-required. It was added after tracing all 4 false-eligible cases of iter2 to one dev-set scheme "
+      "(ST08, where a mandatory sentence was read as no condition). It applies to every input; it was not tuned per "
+      "scheme. Synthetic tests were not re-run for iter2g: their numbers are iter2's.")
+    w("* **final** is iter2g plus a format-only conversion change. `ALL ( age >= 18 ; age <= 35 )` is stored as one "
+      "`between` requirement, the engine's own range operator, instead of two requirements. This is the same logic: the "
+      "scorer matches each condition to one requirement, so correct two-part ranges had been scored \"partial\". The model "
+      "weights are unchanged.")
+    w("")
     # ---------------------------------------------------------------- 1 summary
     fs, fe, fb = runs[final]["original"]
     xs, xe, xb = runs[final]["extended"]
     w("## 1. Summary")
     w("")
-    if synth.get(final):
-        s = synth[final]
+    synth_tag = next((t for t in reversed(tags) if synth.get(t)), None)
+    if synth_tag:
+        s = synth[synth_tag]
         w(f"* **Synthetic held-out test:** {pct(s['synth_test_iid']['exact_rate'])} exact on familiar wording, "
           f"{pct(s['synth_test_ood']['exact_rate'])} on wording never seen in training.")
     if fs and xs:
@@ -109,6 +142,12 @@ def main(tags):
         w(f"* **Wrongly told eligible (E2E):** original {fe['total']['false_eligible']} of {fe['total']['n']}, extended "
           f"{xe['total']['false_eligible']} of {xe['total']['n']} (NVIDIA: {nv['original'][1]['total']['false_eligible']} and "
           f"{nv['extended'][1]['total']['false_eligible']}).")
+    if fb and xb and fe and xe:
+        w(f"* **Why zero wrongly-eligible:** the model leaves most schemes \"review required\" (original "
+          f"{fb['meta']['incomplete_count']} of {fb['meta']['total_schemes']}, extended {xb['meta']['incomplete_count']} of "
+          f"{xb['meta']['total_schemes']}). It is safe because it refuses to decide, **not because it extracts accurately**. "
+          f"E2E correct verdicts: {fe['total']['match']} of {fe['total']['n']} and {xe['total']['match']} of {xe['total']['n']} "
+          f"(NVIDIA {nv['original'][1]['total']['match']} and {nv['extended'][1]['total']['match']}).")
     w("* **Verdict:** see §7. The model is NOT ready to replace the NVIDIA pipeline unless every gate in "
       "`INTEGRATION_PLAN.md` is met.")
     w("")
@@ -127,7 +166,7 @@ def main(tags):
     if cks:
         w("| Run | Step | Minutes | Validation loss (rules) | Validation loss (real text) | Validation exact match |")
         w("|---|---|---|---|---|---|")
-        run_no = 0
+        run_no = 1                       # run 1's log was discarded with its leaky data (see run history)
         for r in log:
             if r["event"] == "start":
                 run_no += 1
@@ -154,9 +193,9 @@ def main(tags):
             r = s[k]
             w(f"| {t} | {k} (whole schemes) | {pct(r['exact_rate'])} | – | {r['docs_with_false_eligible']} of {r['n']} docs have any |")
     w("")
-    if synth.get(final):
-        s = synth[final]
-        w(f"Per structure ({final}, unseen wording):")
+    if synth_tag:
+        s = synth[synth_tag]
+        w(f"Per structure ({synth_tag}, unseen wording):")
         w("")
         w("| Structure | Exact | n |")
         w("|---|---|---|")

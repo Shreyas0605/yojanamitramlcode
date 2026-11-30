@@ -55,7 +55,13 @@ Run YM-SLM **offline** (a team computer or a free Kaggle session) as a batch job
 sets into the database. The web app needs no model at request time, so Render's free instance can keep
 serving users.
 
-## 5. Next work needed to pass the gates (from the failure analysis)
+## 5. Current status against the gates (measured on 2026-11-30; details in MODEL_REPORT.md)
+
+**Not met.** False eligible is 0 on both benchmarks, but only because almost every scheme ends "review
+required". Mandatory-condition recall is far below the NVIDIA pipeline: 69.6% vs 100% on the original
+benchmark, 46.9% vs 90.9% on the extended one. YM-SLM stays experimental.
+
+## 6. Next work needed to pass the gates (from the failure analysis)
 
 See `MODEL_REPORT.md` §6. Typical items:
 * Add templates for failure classes found on real text.

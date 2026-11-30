@@ -133,6 +133,8 @@ def _vstr(v):
         return "yes"
     if v is False:
         return "no"
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))                       # "7", not "7.0": the same digits as in the text
     return str(v)
 
 
@@ -251,11 +253,34 @@ def _cond_to_when(leaf):
     return {"attribute": attr, "operator": _OPMAP[op], "value": list(v) if isinstance(v, tuple) else v}
 
 
+def _merge_ranges(kids):
+    """ALL(attr >= a ; attr <= b) -> one 'between' requirement [a, b] (the engine's own range operator)."""
+    lo = {k[1]: k for k in kids if k[0] == "cond" and k[2] == ">=" and CATALOGUE[k[1]]["type"] in NUMERIC_TYPES}
+    hi = {k[1]: k for k in kids if k[0] == "cond" and k[2] == "<=" and CATALOGUE[k[1]]["type"] in NUMERIC_TYPES}
+    out, used = [], set()
+    for k in kids:
+        a = k[1] if k[0] == "cond" else None
+        if a in lo and a in hi and a not in used and k in (lo[a], hi[a]):
+            out.append(("range", a, lo[a][3], hi[a][3]))
+            used.add(a)
+        elif not (a in used and k in (lo.get(a), hi.get(a))):
+            out.append(k)
+    return out
+
+
 def to_logic(tree, unit, reqs: dict, problems: list, applies_when=None):
     """DSL tree of one unit -> ymcore logic node; appends requirement dicts to `reqs`."""
     k = tree[0]
+    if k == "range":
+        rid = f"R{len(reqs) + 1}"
+        r = to_requirement(rid, ("cond", tree[1], ">=", tree[2]), unit, applies_when)
+        r.update(operator="between", value=[tree[2], tree[3]],
+                 description=f"{CATALOGUE[tree[1]]['label']} between {_vstr(tree[2])} and {_vstr(tree[3])}")
+        reqs[rid] = r
+        return rid
     if k in ("all", "any"):
-        items = [to_logic(x, unit, reqs, problems, applies_when) for x in tree[1]]
+        kids = _merge_ranges(tree[1]) if k == "all" else tree[1]
+        items = [to_logic(x, unit, reqs, problems, applies_when) for x in kids]
         items = [i for i in items if i is not None]
         return {"op": k, "items": items} if items else None
     if k == "if":

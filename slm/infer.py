@@ -23,6 +23,8 @@ from synth import model_input
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ITEM = re.compile(r"^\s*(\(?[a-zA-Z0-9]{1,4}[\).]|[•\-\*·▪●])\s+")
+# requirement wording: if the model says "no condition" for such a sentence, a person must review it
+STRONG = re.compile(r"\b(must|should|shall|is required to|are required to|needs? to|has to|have to)\b", re.IGNORECASE)
 VERSION = "ym-slm-v1"
 
 
@@ -84,7 +86,9 @@ class Extractor:
 
     def analyse(self, units, only_candidates=False):
         """-> (document tree, per-unit predictions, problems)."""
-        use = [u for u in units if u.get("candidate", True) or not only_candidates]
+        # document lists are handled by the engine's own document logic (DOC_* requirements), not by the model
+        use = [u for u in units if (u.get("candidate", True) or not only_candidates)
+               and u.get("section") not in ("documents_required", "name")]
         preds = self.predict(self.inputs_for(use))
         problems, top, group, gsec = [], [], None, None
         for u, p in zip(use, preds):
@@ -106,6 +110,8 @@ class Extractor:
                 group, gsec = ("any" if t[1] == "GROUP_ANY" else "all", []), u["section"]
                 continue
             if t == ("special", "NONE"):
+                if u["section"] in ("eligibility", "exclusions") and STRONG.search(u["text"]):
+                    problems.append(f"{u['id']}: requirement wording, but the model found no condition")
                 continue
             if any(lf == ("special", "REVIEW") for lf in dsl.leaves(t)):
                 problems.append(f"{u['id']}: the model marked this condition as unsafe to interpret")
