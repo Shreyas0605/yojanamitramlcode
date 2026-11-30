@@ -1,0 +1,5 @@
+{"event": "start", "params": 9503744, "vocab": 8000, "ext_examples": 160000, "den_units": 159984, "device": "cpu", "minutes": 85.0, "prep_s": 14.9, "config": {"vocab": 8000, "d": 256, "heads": 4, "enc_layers": 4, "dec_layers": 4, "ff": 1024, "dropout": 0.1, "max_src": 192, "max_tgt": 128, "pad_id": 0}, "args": {"minutes": 85.0, "device": "cpu", "bs": 64, "lr": 0.0007, "den_frac": 0.25, "ckpt_minutes": 15, "resume": "", "seed": 42}}
+{"event": "step", "step": 100, "min": 3.27, "lr": 0.000174, "loss_ext": 6.7554, "loss_den": 8.6225}
+{"event": "step", "step": 200, "min": 6.6, "lr": 0.000345, "loss_ext": 3.5025, "loss_den": 7.5472}
+{"event": "step", "step": 300, "min": 9.59, "lr": 0.00051, "loss_ext": 1.8555, "loss_den": 6.7209}
+{"event": "step", "step": 400, "min": 12.82, "lr": 0.000665, "loss_ext": 1.2029, "loss_den": 6.0346}

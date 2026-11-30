@@ -1,0 +1,18 @@
+# the project root ignores *.json; here they are deliverables (tokenizer, catalogue, results)
+!*.json
+!**/*.json
+
+# environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# large corpora: regenerated exactly by export_data.py / synth.py (fixed seeds); compressed copies are committed
+data/synth_train.jsonl
+data/synth_train_v2.jsonl
+data/schemes_train.jsonl
+
+# intermediate checkpoints stay local (restore points); the final weights + tokenizer are committed
+checkpoints/ckpt_step*.pt
+checkpoints/*_last.pt
+runs/*.log
