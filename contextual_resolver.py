@@ -1,9 +1,8 @@
 import os
 import json
-import time
 import re
+import time
 import logging
-from dotenv import load_dotenv
 
 logger = logging.getLogger('yojanamitra')
 
@@ -19,23 +18,8 @@ def strip_markdown(text):
     text = text.replace('[', '').replace(']', '')
     return text.strip()
 
-GEMINI_API_KEY = ''
-try:
-    with open('app.py', 'r', encoding='utf-8') as f:
-        content = f.read()
-        import re
-        match = re.search(r"GEMINI_API_KEY\s*=\s*['\"]([^'\"]+)['\"]", content)
-        if match:
-            GEMINI_API_KEY = match.group(1)
-except Exception as e:
-    pass
-
-if not GEMINI_API_KEY:
-    GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '')
-
 import google.generativeai as genai
-if GEMINI_API_KEY:
-    genai.configure(api_key=GEMINI_API_KEY)
+from ymcore.key_config import refresh_api_keys
 
 # Using the futuristic Flash model that avoids Quota Exceeded limits!
 MODEL_NAME = 'models/gemini-flash-latest'
@@ -73,10 +57,14 @@ def resolve_possibly_eligible_batch(user_profile, possibly_list):
     Evaluates POSSIBLY_ELIGIBLE schemes dynamically using the user's full structured JSON profile.
     Returns (eligible_list, revised_possibly_list, ineligible_count).
     """
-    if not GEMINI_API_KEY or not possibly_list:
+    refresh_api_keys()
+    api_key = os.getenv('GEMINI_API_KEY', '')
+    if not api_key or not possibly_list:
         return [], possibly_list, []
-        
-    model = genai.GenerativeModel(MODEL_NAME, system_instruction=RESOLVER_SYSTEM_PROMPT)
+
+    genai.configure(api_key=api_key)
+    model_name = os.getenv('YM_GEMINI_MODEL', 'gemini-flash-latest')
+    model = genai.GenerativeModel(model_name, system_instruction=RESOLVER_SYSTEM_PROMPT)
     
     # Filter profile to remove junk
     clean_profile = {k: v for k, v in user_profile.items() if v is not None and v != '' and k not in ['password_hash', 'id']}

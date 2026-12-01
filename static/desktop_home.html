@@ -363,6 +363,7 @@ html,body{top:0!important;margin-top:0!important}
   html[data-theme="light"] body>nav.landing-dock>.dock-ai{color:#d95814!important}
 }
 </style>
+<script src="/js/ym-translation.js?v=1" defer></script>
 </head><body>
 <div id="ym-launch-intro" role="dialog" aria-modal="true" aria-label="YojanaMitra" tabindex="-1"><img id="ym-launch-logo" src="/img/ym-intro.svg" alt="" draggable="false"></div>
 <script>
@@ -757,7 +758,7 @@ let LS=0,VR=1,LR=1,VCA=[];
 sts.forEach((s,n)=>{const r=s.el.getBoundingClientRect();if(r.top<H/2&&r.bottom>H/2)act=n;if(r.bottom<-H*.2||r.top>H*1.25)return;
 const e=cl(1-r.top/H),x=cl(1-r.bottom/H);s.tgt=cl(-r.top/Math.max(1,r.height-H));if(s.cur<0)s.cur=s.tgt;s.cur+=(s.tgt-s.cur)*.085;if(Math.abs(s.tgt-s.cur)<.0004)s.cur=s.tgt;
 try{R[s.k](s.cur);if(s.th)chrome(s,s.pm?s.pm(s.cur):s.cur,e,x)}catch(er){console.error(s.k,er)}});
-const tx=62+Math.sin(act*1.3)*16,ty2=48+Math.cos(act*1.7)*22;GX+=(tx-GX)*.04;GY+=(ty2-GY)*.04;const gl=$('#glow');gl.style.setProperty('--gx',GX+'%');gl.style.setProperty('--gy',GY+'%');gl.style.setProperty('--hx',(100-GX)+'%');gl.style.setProperty('--hy',(100-GY)+'%');
+if(window.YMTranslate&&act!==window.__ymTranslatedScene){window.__ymTranslatedScene=act;window.YMTranslate.refresh()}const tx=62+Math.sin(act*1.3)*16,ty2=48+Math.cos(act*1.7)*22;GX+=(tx-GX)*.04;GY+=(ty2-GY)*.04;const gl=$('#glow');gl.style.setProperty('--gx',GX+'%');gl.style.setProperty('--gy',GY+'%');gl.style.setProperty('--hx',(100-GX)+'%');gl.style.setProperty('--hy',(100-GY)+'%');
 $$('#dots i').forEach((d,i)=>d.classList.toggle('a',i==act));$('#pg').style.width=(sr.scrollTop/Math.max(1,sr.scrollHeight-sr.clientHeight)*100)+'%'})();
 /* scheme carousel */
 (function(){const cards=$$('.ct-card'),box=$('#ct-imgs'),txt=$('#ct-txt'),n=cards.length;let a=0,W=box.offsetWidth||1200,timer=null,tm=null;
@@ -773,6 +774,7 @@ addEventListener('resize',()=>{W=box.offsetWidth||W;paint()});
 addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(a+(e.key==='ArrowRight'?1:-1),1)});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(a+1,0),5000);
 show();paint()})();
+if(window.YMTranslate){window.YMTranslate.watchDynamic('#m .ex');window.YMTranslate.watchDynamic('#ct-txt')}
 /* theme toggle */
 (function(){const b=$('#theme-btn'),u=$('#theme-ic'),root=document.documentElement,cur=()=>root.getAttribute('data-theme')==='light'?'light':'dark';
 const paint=()=>{const l=cur()==='light',m=l?'Switch to dark theme':'Switch to light theme';u.setAttribute('href',l?'#i-moon':'#i-sun');b.setAttribute('aria-label',m);b.title=m};
@@ -782,9 +784,8 @@ paint();b.onclick=()=>{const n=cur()==='light'?'dark':'light';if(document.startV
 $$('[data-h]').forEach(a=>a.href=nav(a.dataset.h));
 (function(){const LANGS=[['en','English','EN'],['hi','हिन्दी','HI'],['kn','ಕನ್ನಡ','KN'],['te','తెలుగు','TE'],['ta','தமிழ்','TA'],['ml','മലയാളം','ML'],['bn','বাংলা','BN'],['mr','मराठी','MR']];
 const dd=$('#lang-dd'),btn=$('#lang-btn'),cur=$('#lang-cur');let active='en';try{active=localStorage.getItem('ym_lang')||'en'}catch(e){}
-function applyLang(code){active=code;document.body.classList.toggle('xl',code!=='en');try{localStorage.setItem('ym_lang',code)}catch(e){}const hit=LANGS.find(x=>x[0]===code)||LANGS[0];cur.textContent=hit[2];$$('.lang-opt').forEach(o=>o.classList.toggle('sel',o.dataset.code===code));const gt=document.querySelector('.goog-te-combo');
-if(gt){gt.value=code==='en'?'':code;gt.dispatchEvent(new Event('change'))}else if(code!=='en'){document.cookie=`googtrans=/en/${code};path=/`;const s=document.createElement('script');s.src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';if(!window.__gtLoaded){window.__gtLoaded=true;document.body.appendChild(s)}}else{document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';if(document.documentElement.classList.contains('translated-ltr'))location.reload()}}
-window.googleTranslateElementInit=function(){if(window.google&&google.translate){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,kn,te,ta,ml,bn,mr',autoDisplay:false},'google_translate_element');setTimeout(()=>{const gt=document.querySelector('.goog-te-combo');if(gt&&active!=='en'){gt.value=active;gt.dispatchEvent(new Event('change'))}},500)}};
+function applyLang(code){active=code;document.body.classList.toggle('xl',code!=='en');try{localStorage.setItem('ym_lang',code)}catch(e){}const hit=LANGS.find(x=>x[0]===code)||LANGS[0];cur.textContent=hit[2];$$('.lang-opt').forEach(o=>o.classList.toggle('sel',o.dataset.code===code));if(window.YMTranslate)window.YMTranslate.set(code)}
+window.googleTranslateElementInit=function(){if(window.YMTranslate)window.YMTranslate.init()};
 dd.innerHTML=LANGS.map(([c,n,s])=>`<button type="button" class="lang-opt${c===active?' sel':''}" data-code="${c}"><span>${n}</span><small>${s}</small></button>`).join('');
 const close=()=>{dd.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false')};
 dd.querySelectorAll('.lang-opt').forEach(o=>o.onclick=()=>{applyLang(o.dataset.code);close()});
@@ -799,4 +800,4 @@ btn.onclick=e=>{e.stopPropagation();const open=!menu.classList.contains('open');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 fetch('/api/user',{credentials:'include'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&data.user&&authLink){authLink.href='/logout';authLink.querySelector('span').textContent='Log out';authLink.setAttribute('aria-label','Log out')}}).catch(()=>{});
 })();
-</script><script src="/js/contextual-ai-unified.js?v=3"></script><script src="/js/chatbot.js"></script><script src="/js/ym-chat-theme.js"></script></body></html>
+</script><script src="/js/contextual-ai-unified.js?v=3"></script><script src="/js/chatbot.js?v=2"></script><script src="/js/ym-chat-theme.js"></script></body></html>

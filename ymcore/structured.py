@@ -218,6 +218,11 @@ def build_structured(scheme_id: int, conditions: list) -> dict:
     """Return {"requirements": {...}, "logic": tree, "needs_review": bool} for a scheme."""
     b = _Builder(scheme_id)
     for cond in conditions:
+        # A legacy extractor once inferred caste eligibility from scheme titles
+        # (for example, treating a scholarship title as SC-only). Titles are not
+        # evidence of eligibility; only explicit source text may create a rule.
+        if (cond.source_fragment or "").strip().lower() == "title_inference":
+            continue
         field = (cond.field or "").strip()
         op_raw = (cond.operator or "eq").strip().lower()
         value = _decode(cond.value)

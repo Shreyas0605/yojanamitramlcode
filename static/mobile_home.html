@@ -356,6 +356,7 @@ html[data-theme="light"] body>nav.landing-dock>a,html[data-theme="light"] body>n
 html[data-theme="light"] body>nav.landing-dock>.dock-ai{color:#d95814!important}
 }
 </style>
+<link rel="stylesheet" href="/css/mobile-card-glass.css?v=1">
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lf" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#f97316"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="-0.6">YM</text></symbol>
@@ -689,4 +690,4 @@ btn.onclick=e=>{e.stopPropagation();const open=!menu.classList.contains('open');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 fetch('/api/user',{credentials:'include'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&data.user&&authLink){authLink.href='/logout';authLink.querySelector('span').textContent='Log out';authLink.setAttribute('aria-label','Log out')}}).catch(()=>{});
 })();
-</script><script src="/js/contextual-ai-unified.js?v=3"></script><script src="/js/chatbot.js"></script><script src="/js/ym-chat-theme.js"></script></body></html>
+</script><script src="/js/contextual-ai-unified.js?v=3"></script><script src="/js/chatbot.js?v=2"></script><script src="/js/ym-chat-theme.js"></script></body></html>

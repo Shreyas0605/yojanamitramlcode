@@ -4,6 +4,10 @@ Analyse the full text of every active scheme into evidence-checked requirement s
 Usage (from the project root, with the venv active):
     python scripts/build_requirement_sets.py              # everything not analysed yet (resumable)
     python scripts/build_requirement_sets.py --limit 200  # only the first 200 pending schemes
+    python scripts/build_requirement_sets.py --range 200-300  # active schemes 200 through 300, inclusive
+    python scripts/build_requirement_sets.py --provider nvidia --range 1-100
+    python scripts/build_requirement_sets.py --provider gemini --range 200-300
+    python scripts/build_requirement_sets.py --provider nvidia --range 1-100 --workers 1 --request-interval 5
     python scripts/build_requirement_sets.py --force      # re-analyse everything
     python scripts/build_requirement_sets.py --dry-run    # only report what would be analysed
 
@@ -69,13 +73,59 @@ def users_first(M, pipeline, ids):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--range", dest="scheme_range", metavar="START-END",
+                    help="1-based inclusive positions in the active-scheme list ordered by scheme ID")
+    ap.add_argument("--provider", choices=("nvidia", "gemini"),
+                    help="use only this provider; without it, use YM_LLM_ORDER's provider chain")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="parallel scheme workers (default: 1 to avoid provider request bursts)")
+    ap.add_argument("--request-interval", type=float, default=5.0, metavar="SECONDS",
+                    help="minimum gap between calls to the selected provider (default: 5 seconds)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    if args.limit < 0:
+        ap.error("--limit must be zero (unlimited) or a positive number")
+    if args.workers < 1:
+        ap.error("--workers must be at least 1")
+    if args.request_interval < 0:
+        ap.error("--request-interval cannot be negative")
+    selected_positions = None
+    if args.scheme_range:
+        import re
+        match = re.fullmatch(r"\s*(\d+)\s*-\s*(\d+)\s*", args.scheme_range)
+        if not match:
+            ap.error("--range must look like START-END, for example 200-300")
+        start, end = map(int, match.groups())
+        if start < 1 or end < start:
+            ap.error("--range uses positive 1-based positions and END must be >= START")
+        selected_positions = (start, end)
+    if args.provider:
+        # Set before importing the app/LLM module so every extraction and verifier call
+        # uses only the requested provider (no silent fallback to the other vendor).
+        os.environ["YM_LLM_ORDER"] = args.provider
+    # Set before importing the app/ymcore modules: those values size the worker pool
+    # and the global provider-call semaphore at import time.
+    os.environ["YM_EXTRACTION_WORKERS"] = str(args.workers)
+    os.environ["YM_LLM_CONCURRENCY"] = str(args.workers)
+    os.environ["YM_LLM_MIN_INTERVAL"] = str(args.request_interval)
+
     import app as pkg
     from ymcore import extraction, llm, pipeline
     from ymcore.models import M
+
+    allowed_ids = None
+    if selected_positions:
+        with pkg.app.app_context():
+            active_ids = [sid for (sid,) in M.Scheme.query.filter(M.Scheme.is_active.is_(True))
+                          .order_by(M.Scheme.id).with_entities(M.Scheme.id).all()]
+        start, end = selected_positions
+        allowed_ids = set(active_ids[start - 1:end])
+        if not allowed_ids:
+            ap.error(f"--range {args.scheme_range} selects no active schemes; active catalog has {len(active_ids)} schemes")
+        print(f"Selected active-scheme positions {start}-{min(end, len(active_ids))} "
+              f"(scheme IDs {min(allowed_ids)}-{max(allowed_ids)}; {len(allowed_ids)} schemes)", flush=True)
 
     extraction.QUEUE.init_app(pkg.app)
     t0 = time.time()
@@ -85,6 +135,9 @@ def main():
                 print("No AI provider configured — set GEMINI_API_KEY or NVIDIA_API_KEY in .env")
                 return 1
             new, retry = pending(M, extraction, force_all=args.force and rnd == 1)
+            if allowed_ids is not None:
+                new = [sid for sid in new if sid in allowed_ids]
+                retry = [sid for sid in retry if sid in allowed_ids]
             first, new = users_first(M, pipeline, new) if rnd == 1 else ([], new)
             M.db.session.remove()
         if args.limit:              # caps the whole round, including the waiting users' schemes

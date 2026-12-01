@@ -1177,139 +1177,64 @@
         foot.appendChild(l);
       }
     },
-    runReadiness: async function (schemeId) {
-      var host = $('ym-d-readiness-host');
-      if (!host) return;
-      host.style.display = 'block';
-      host.innerHTML = '';
-      var box = document.createElement('div');
-      box.className = 'ym-readiness-panel';
-      box.style.display = 'flex';
-      box.style.justifyContent = 'center';
-      box.style.padding = '24px';
-      box.appendChild(YMReasoning.create({
-        phrases: [
-          'Auditing scheme readiness',
-          'Checking required documents',
-          'Evaluating profile gaps',
-          'Preparing recommendations'
-        ],
-        interval: 1500
-      }));
-      host.appendChild(box);
-      host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      try {
-        var data = await api('POST', '/api/schemes/' + schemeId + '/readiness-ai', {});
-        Details.renderReadiness(schemeId, data);
-      } catch (err) {
-        host.innerHTML = '<div class="ym-readiness-panel"><p style="margin:0;color:#A1A1A6">Readiness analysis unavailable: ' + esc(err.message) + '</p></div>';
+    runReadiness: function (schemeId, eligibilityDetail) {
+      // Readiness must use the same deterministic evaluation as the scheme card.
+      // An independent LLM summary can contradict saved facts or invent criteria.
+      if (!eligibilityDetail || Number(eligibilityDetail.id) !== Number(schemeId)) {
+        return Details.open(schemeId, false, { openReadiness: true });
       }
+      Details.renderReadiness(schemeId, eligibilityDetail);
     },
-    renderReadiness: function (schemeId, data) {
+    renderReadiness: function (schemeId, eligibilityDetail) {
       var host = $('ym-d-readiness-host');
-      if (!host) return;
-      var verdict = data.verdict || data.status || 'Analysis Complete';
-      var readinessScore = data.readiness_score != null ? data.readiness_score : data.score;
-      var score = readinessScore != null ? ' · ' + readinessScore + '%' : '';
-      var summary = data.summary || data.reason || data.readiness_summary || '';
-      var items = data.items || data.gaps || data.checklist || [];
-      var recs = data.recommendations || [];
-
+      if (!host || !eligibilityDetail) return;
+      var state = String(eligibilityDetail.status || 'possible').toLowerCase();
+      var verdict = state === 'eligible' ? 'Eligible' : (state === 'ineligible' ? 'Not eligible' : 'Needs more information');
+      var summary = state === 'ineligible'
+        ? 'The saved profile does not meet one or more required conditions listed below.'
+        : (state === 'eligible'
+          ? 'The saved profile meets all currently verified required conditions.'
+          : 'Some required conditions cannot yet be confirmed from the saved profile.');
+      var requirements = (eligibilityDetail.requirements || []).filter(function (r) { return r.mandatory; });
+      var labels = { met: 'Meets requirement', not_met: 'Does not meet', unknown: 'Needs information', na: 'Not applicable' };
       var html = '<div class="ym-readiness-panel">' +
         '<div class="ym-readiness-head">' +
         '<div style="font-size:14px;font-weight:600;color:#FFFFFF">Readiness Analysis</div>' +
-        '<span class="ym-readiness-verdict">' + READINESS_ICON + ' ' + esc(verdict + score) + '</span>' +
+        '<span class="ym-readiness-verdict">' + READINESS_ICON + ' ' + esc(verdict) + '</span>' +
         '</div>' +
-        (summary ? '<p style="font-size:13px;line-height:1.55;margin:0 0 12px;color:#A1A1A6">' + esc(summary) + '</p>' : '');
+        '<p style="font-size:13px;line-height:1.55;margin:0 0 12px;color:#A1A1A6">' + esc(summary) + '</p>';
 
-      var hasQ = false;
-      if (items.length) {
-        items.forEach(function (it) {
-          var title = it.title || it.field || it.requirement || it.label || 'Requirement';
-          var detail = it.reason || it.description || it.detail || it.text || '';
-          var st = it.status || it.type || '';
-          var statusLabels = { success: 'Meets requirement', pass: 'Meets requirement', warning: 'Needs confirmation', partial: 'Needs confirmation', error: 'Does not meet', fail: 'Does not meet', info: 'Required step' };
-          st = statusLabels[String(st).toLowerCase()] || st;
-          html += '<div class="ym-readiness-item">' +
-            '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
-            '<span style="font-size:13px;font-weight:600;color:#FFFFFF">' + esc(title) + '</span>' +
-            (st ? '<span class="ym-cat-pill">' + esc(st) + '</span>' : '') +
-            '</div>' +
-            (detail ? '<div style="font-size:12px;color:#A1A1A6;margin-top:4px">' + esc(detail) + '</div>' : '');
-          if (it.question && it.question_id) {
-            hasQ = true;
-            var optsList = Array.isArray(it.options) && it.options.length ? it.options : ['Yes', 'No'];
-            html += '<div class="ym-readiness-q" data-qid="' + esc(it.question_id) + '" data-qtitle="' + encodeURIComponent(title) + '" data-qtext="' + encodeURIComponent(it.question) + '">' +
-              '<div style="font-size:12.5px;font-weight:500;color:#FFFFFF;margin-top:10px">' + esc(it.question) + '</div>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' +
-              optsList.map(function (opt) {
-                return '<button type="button" class="ym-audit-btn ym-readiness-opt" data-val="' + esc(opt) + '">' + esc(opt) + '</button>';
-              }).join('') +
-              '</div></div>';
-          }
-          html += '</div>';
+      requirements.forEach(function (r) {
+        var status = String(r.status || 'unknown').toLowerCase();
+        var title = r.description || 'Eligibility condition';
+        var facts = Array.isArray(r.facts) ? r.facts : [];
+        var evidence = facts.map(function (f) {
+          return (f.label || f.attribute || 'Profile detail') + ': ' + (f.display || 'recorded');
         });
-      }
-
-      if (recs.length) {
-        html += '<div class="ym-sec" style="margin-top:14px">Recommendations</div><ul style="font-size:12.5px;color:#A1A1A6;padding-left:18px;margin:0">' +
-          recs.map(function (r) { return '<li>' + esc(typeof r === 'string' ? r : (r.text || r.action || '')) + '</li>'; }).join('') +
-          '</ul>';
-      }
-
-      if (hasQ) {
-        html += '<div style="margin-top:12px;display:flex;justify-content:flex-end">' +
-          '<button type="button" class="ym-btn primary" id="ym-d-readiness-submit">Submit Answers & Re-evaluate</button>' +
+        var detail;
+        if (status === 'met') {
+          detail = evidence.length ? 'Saved profile: ' + evidence.join('; ') + '. This satisfies the condition.' : 'The eligibility engine confirms this condition from the saved profile.';
+        } else if (status === 'not_met') {
+          detail = evidence.length ? 'Saved profile: ' + evidence.join('; ') + '. This does not satisfy the condition.' : 'The saved profile does not satisfy this condition.';
+        } else if (status === 'na') {
+          detail = 'This condition does not apply to the current profile.';
+        } else {
+          detail = r.needs_review ? 'The scheme wording needs verification before this can be decided.' : 'This is not confirmed in the saved profile yet.';
+        }
+        var label = r.needs_review ? 'Needs review' : (labels[status] || 'Needs information');
+        html += '<div class="ym-readiness-item">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+          '<span style="font-size:13px;font-weight:600;color:#FFFFFF">' + esc(title) + '</span>' +
+          '<span class="ym-cat-pill">' + esc(label) + '</span>' +
+          '</div>' +
+          '<div style="font-size:12px;color:#A1A1A6;margin-top:4px">' + esc(detail) + '</div>' +
           '</div>';
-      }
-      html += '</div>';
-      host.innerHTML = html;
-
-      host.querySelectorAll('.ym-readiness-q').forEach(function (qBox) {
-        qBox.querySelectorAll('.ym-readiness-opt').forEach(function (btn) {
-          btn.onclick = function () {
-            qBox.querySelectorAll('.ym-readiness-opt').forEach(function (b) { b.classList.remove('sel'); });
-            btn.classList.add('sel');
-            qBox.dataset.selected = btn.dataset.val;
-          };
-        });
       });
-
-      var subBtn = $('ym-d-readiness-submit');
-      if (subBtn) {
-        subBtn.onclick = async function () {
-          var qBoxes = host.querySelectorAll('.ym-readiness-q');
-          var answers = [];
-          var missing = 0;
-          qBoxes.forEach(function (qBox) {
-            var val = (qBox.dataset.selected || '').trim();
-            if (!val) { missing++; return; }
-            answers.push({
-              question_id: qBox.dataset.qid,
-              original_gap: decodeURIComponent(qBox.dataset.qtitle),
-              question: decodeURIComponent(qBox.dataset.qtext),
-              answer: val
-            });
-          });
-          if (!answers.length) return toast('Please select an answer for the questions above.', 'error');
-          if (missing > 0) return toast('Please answer all ' + qBoxes.length + ' questions so eligibility can be finalized.', 'error');
-          subBtn.disabled = true;
-          subBtn.textContent = 'Re-evaluating…';
-          try {
-            var res = await api('POST', '/api/readiness/re-evaluate', { scheme_id: schemeId, answers: answers, batch_mode: true });
-            var label = res.verdict === 'ELIGIBLE' ? 'Eligible' : (res.verdict === 'INELIGIBLE' ? 'Not eligible' : 'Answers saved — more information is still needed');
-            toast(res.verdict === 'POSSIBLE' ? label : 'Evaluation complete: ' + label, res.verdict === 'INELIGIBLE' ? 'error' : 'success');
-            if (res.scheme) Details.render(res.scheme, { openReadiness: false });
-            else Details.open(schemeId, false, { openReadiness: false });
-            Matches.refresh(true);
-          } catch (e) {
-            toast('Submission failed: ' + e.message, 'error');
-            subBtn.disabled = false;
-            subBtn.textContent = 'Submit Answers & Re-evaluate';
-          }
-        };
+      if (!requirements.length) {
+        html += '<p style="font-size:12px;color:#A1A1A6">No structured conditions are available; see the eligibility conditions in the scheme details.</p>';
       }
+      html += '<p style="font-size:11px;line-height:1.45;margin:12px 0 0;color:#85858B">Results use the same eligibility check as the scheme details. A condition marked “Needs information” is unknown, not a failed requirement.</p></div>';
+      host.innerHTML = html;
     },
     render: function (d, opts) {
       opts = opts || {};
@@ -1384,7 +1309,7 @@
       }
       var rb = document.createElement('button'); rb.className = 'ym-btn readiness';
       rb.innerHTML = READINESS_ICON + '<span>Readiness Analysis</span>';
-      rb.onclick = function () { Details.runReadiness(d.id); };
+      rb.onclick = function () { Details.runReadiness(d.id, d); };
       foot.appendChild(rb);
       if (!d.reviewed && d.analysis !== 'unavailable') {
         var a = document.createElement('button'); a.className = 'ym-btn soft'; a.textContent = 'Analyse full guidelines';
@@ -1395,7 +1320,7 @@
         var l = document.createElement('a'); l.className = 'ym-btn ghost'; l.textContent = 'Official page ↗'; l.href = d.application_link; l.target = '_blank'; l.rel = 'noopener';
         foot.appendChild(l);
       }
-      if (opts.openReadiness) Details.runReadiness(d.id);
+      if (opts.openReadiness) Details.runReadiness(d.id, d);
       // The possible-match card stays open underneath. Ask only the questions
       // returned for this scheme, and let the scheme answer endpoint save and re-evaluate.
       if (opts.autoAsk && qs.length) {

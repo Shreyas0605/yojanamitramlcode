@@ -430,6 +430,7 @@ body {
 .local-admin-action:hover { background:rgba(249,115,22,.15); }
 @media (min-width:769px) { .local-admin-action { display:block; } }
 </style>
+<script src="/js/ym-translation.js?v=1" defer></script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -618,7 +619,25 @@ function showAlert(msg, type = 'error') {
 }
 
 function dashUrl() {
-  return window.innerWidth <= 768 ? 'mobile_app.html#dash' : 'dashboard.html';
+  return window.innerWidth <= 768 ? '/mobile_app.html#dash' : '/dashboard';
+}
+
+async function signedInDestination({ firstSignup = false, localAdmin = false } = {}) {
+  if (firstSignup) return '/profile_setup.html';
+  if (localAdmin) return dashUrl();
+  try {
+    const response = await fetch('/api/v2/profile', { credentials: 'include' });
+    if (response.ok) {
+      const profile = await response.json();
+      const values = profile.attributes || {};
+      const has = key => values[key] && values[key].value !== null && values[key].value !== '';
+      const missingCritical = !(profile.account && profile.account.name) || !has('state') ||
+        !has('date_of_birth') || !has('annual_income') || !has('social_category') ||
+        !has('gender') || !has('occupation');
+      if (missingCritical) return '/profile_setup.html';
+    }
+  } catch (_) {}
+  return dashUrl();
 }
 
 async function checkAuth() {
@@ -626,8 +645,8 @@ async function checkAuth() {
     const res = await fetch('/api/user', { credentials: 'include' });
     if (res.ok) {
       const data = await res.json();
-      if (data && (data.authenticated || data.id || data.email)) {
-        location.replace(dashUrl());
+      if (data && (data.authenticated || data.id || data.email || data.user)) {
+        location.replace(await signedInDestination());
       }
     }
   } catch (e) {}
@@ -652,8 +671,9 @@ document.getElementById('login-form').onsubmit = async (e) => {
       body: JSON.stringify(data)
     });
     if (res.ok) {
-      showAlert('Signed in! Redirecting to dashboard…', 'success');
-      setTimeout(() => location.href = dashUrl(), 650);
+      showAlert('Signed in! Redirecting…', 'success');
+      const destination = await signedInDestination({ localAdmin: localAdminLoginMode });
+      setTimeout(() => location.href = destination, 650);
     } else {
       const err = await res.json().catch(() => ({}));
       showAlert(err.error || 'Invalid email or password.');
@@ -713,8 +733,8 @@ document.getElementById('register-form').onsubmit = async (e) => {
         body: JSON.stringify({ email: payload.email, password: payload.password })
       });
       if (loginRes.ok) {
-        showAlert('Account created! Redirecting to dashboard…', 'success');
-        setTimeout(() => location.href = dashUrl(), 650);
+        showAlert('Account created! Let’s complete your profile…', 'success');
+        setTimeout(() => location.href = '/profile_setup.html', 650);
       } else {
         showAlert('Account created! Please sign in.', 'success');
         setTimeout(() => switchTab('login'), 900);
@@ -777,7 +797,8 @@ async function initiateGoogleLogin() {
         });
         if (res.ok) {
           showAlert('Google sign-in successful!', 'success');
-          setTimeout(() => location.href = dashUrl(), 650);
+          const destination = await signedInDestination();
+          setTimeout(() => location.href = destination, 650);
         } else {
           const err = await res.json().catch(() => ({}));
           showAlert(err.error || 'Google verification failed.');

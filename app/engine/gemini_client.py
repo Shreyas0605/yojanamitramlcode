@@ -118,13 +118,21 @@ def call_gemini(prompt, max_retries=3):
     Returns:
         Raw response text from Gemini
     """
-    if not HAS_GEMINI or MODEL is None:
+    from ymcore.key_config import refresh_api_keys
+    refresh_api_keys()
+    api_key = os.environ.get('GEMINI_API_KEY', '')
+    if not api_key:
         # Mock response for testing
         return "[]"
+
+    # Rebuild the client per call so a key edited in api_keys.env takes effect
+    # without requiring a process restart.
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel(os.getenv('YM_CONCEPT_GEMINI_MODEL', 'gemini-flash-latest'))
     
     for attempt in range(max_retries):
         try:
-            response = MODEL.generate_content(prompt)
+            response = model.generate_content(prompt)
             if response and hasattr(response, 'text'):
                 return response.text
         except Exception as e:

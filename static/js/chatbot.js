@@ -98,6 +98,12 @@
     .chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; background: transparent; display: flex; flex-direction: column; gap: 10px; }
     .message { padding: 0.75rem 1rem; border-radius: 12px; max-width: 85%; font-size: 13px; line-height: 1.5; }
     .message.bot { background: rgba(255, 255, 255, 0.04); color: #e4e4e7; border-bottom-left-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.08); align-self: flex-start; }
+    .message.bot .chat-response { display: grid; gap: 8px; min-width: 0; }
+    .message.bot .chat-response p { margin: 0; white-space: normal; }
+    .message.bot .chat-response h4 { margin: 4px 0 0; color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+    .message.bot .chat-response ol, .message.bot .chat-response ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+    .message.bot .chat-response li { padding-left: 2px; }
+    .message.bot .chat-response strong { color: #fff; font-weight: 700; }
     .message.user { background: linear-gradient(135deg, rgba(249, 115, 22, 0.95), rgba(194, 65, 12, 0.95)); color: white; border-bottom-right-radius: 4px; align-self: flex-end; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.24); }
     .chat-input-area { padding: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02); }
     .chat-input-area .input-group { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 4px; display: flex; align-items: center; }
@@ -259,10 +265,75 @@
 
         const div = document.createElement('div');
         div.className = 'message ' + sender;
-        div.textContent = text;
+        if (sender === 'bot') {
+            div.innerHTML = formatAssistantResponse(text);
+        } else {
+            div.textContent = text;
+        }
         div.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
         container.appendChild(div);
         container.scrollTop = container.scrollHeight;
         return div.id;
+    }
+
+    // Render a small, safe Markdown-like subset so assistant answers with
+    // headings, paragraphs, numbered steps, and bullets remain scannable.
+    function formatAssistantResponse(value) {
+        const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+        let source = String(value == null ? '' : value).replace(/\r\n?/g, '\n').trim();
+        if (!source) return '<div class="chat-response"><p></p></div>';
+
+        source = source
+            .replace(/\s+(?=(?:\d+)[.)]\s+)/g, '\n')
+            .replace(/\s*[•●▪]\s*/g, '\n• ')
+            .replace(/\s+(Key Schemes to Check|Actionable Guidance|Required Documents|Important Note|Next Step):\s*/gi, '\n\n$1:\n');
+
+        const inline = (text) => escapeHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/__(.+?)__/g, '<strong>$1</strong>')
+            .replace(/(^|\s)\*(\S(?:.*?\S)?)\*(?=\s|$)/g, '$1<em>$2</em>');
+
+        const output = [];
+        let paragraph = [];
+        let listType = null;
+        let listItems = [];
+        const flushParagraph = () => {
+            if (paragraph.length) output.push('<p>' + inline(paragraph.join(' ')) + '</p>');
+            paragraph = [];
+        };
+        const flushList = () => {
+            if (!listItems.length) return;
+            const tag = listType === 'ordered' ? 'ol' : 'ul';
+            output.push('<' + tag + '>' + listItems.map((item) => '<li>' + inline(item) + '</li>').join('') + '</' + tag + '>');
+            listItems = [];
+            listType = null;
+        };
+
+        source.split('\n').forEach((rawLine) => {
+            const line = rawLine.trim();
+            if (!line) { flushParagraph(); flushList(); return; }
+            const heading = line.match(/^\*\*(.+?)\*\*:?$/) || line.match(/^([^:]{2,70}):$/);
+            if (heading) {
+                flushParagraph(); flushList();
+                output.push('<h4>' + inline(heading[1]) + '</h4>');
+                return;
+            }
+            const ordered = line.match(/^\d+[.)]\s+(.+)$/);
+            const bullet = line.match(/^[-•*]\s+(.+)$/);
+            if (ordered || bullet) {
+                flushParagraph();
+                const nextType = ordered ? 'ordered' : 'unordered';
+                if (listType && listType !== nextType) flushList();
+                listType = nextType;
+                listItems.push((ordered || bullet)[1]);
+                return;
+            }
+            flushList();
+            paragraph.push(line);
+        });
+        flushParagraph(); flushList();
+        return '<div class="chat-response">' + output.join('') + '</div>';
     }
 })();

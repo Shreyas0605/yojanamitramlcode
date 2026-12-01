@@ -4,6 +4,7 @@ import os
 import re as _re
 from openai import OpenAI
 from flask import session
+from ymcore.key_config import refresh_api_keys
 
 logger = logging.getLogger('yojanamitra')
 
@@ -11,6 +12,10 @@ _NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 _NVIDIA_MODEL = os.getenv('YM_NVIDIA_MODEL', os.getenv('YM_CONTEXTUAL_NVIDIA_MODEL', 'nvidia/nemotron-3.5-bolt-e4b'))
 
 def _get_client():
+    global _NVIDIA_MODEL
+    refresh_api_keys()
+    _NVIDIA_MODEL = os.getenv('YM_NVIDIA_MODEL', os.getenv('YM_CONTEXTUAL_NVIDIA_MODEL',
+                                                          'nvidia/nemotron-3.5-bolt-e4b'))
     key = os.environ.get('NVIDIA_API_KEY', '')
     if not key:
         logger.warning("NVIDIA_API_KEY is not set — NVIDIA Mistral engine will not work")
@@ -18,6 +23,7 @@ def _get_client():
     return OpenAI(base_url=_NVIDIA_BASE_URL, api_key=key)
 
 def _check_configured():
+    refresh_api_keys()
     if not os.environ.get('NVIDIA_API_KEY', ''):
         logger.warning("NVIDIA_API_KEY not configured — skipping NVIDIA call")
         return False

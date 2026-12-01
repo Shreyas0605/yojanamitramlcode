@@ -1587,6 +1587,16 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
     thash = text_hash(scheme, conditions)
     RS = M.SchemeRequirementSet
     trace = _Trace()
+
+    def archive_committed(row):
+        try:
+            from .extraction_archive import archive_row
+            archive_row(row)
+        except Exception as archive_error:
+            # The provider export is supplemental; database persistence remains authoritative.
+            log.warning("could not update provider extraction export for scheme %s: %s",
+                        scheme.id, archive_error)
+
     notes = {"version": EXTRACTION_VERSION, "dropped": [], "admin": [], "beneficiary_type": "individual",
              "complete": True, "overrides_rejected": [], "incomplete_reasons": [],
              "units_total": len(units), "units_candidate": sum(1 for u in units if u.candidate),
@@ -1686,10 +1696,13 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
         if "invalid output" not in msg:
             log.warning("extraction for scheme %s deferred: %s", scheme.id, msg[:200])
             return None
+        last = next((c for c in reversed(trace.calls) if c.get("provider")), {})
         row = RS(scheme_id=scheme.id, text_hash=thash, status="failed", error=msg[:2000],
-                 notes_json=json.dumps({"version": EXTRACTION_VERSION, "provenance": trace.calls}))
+                 notes_json=json.dumps({"version": EXTRACTION_VERSION, "provenance": trace.calls}),
+                 provider=last.get("provider"), model=last.get("model"))
         M.db.session.add(row)
         M.db.session.commit()
+        archive_committed(row)
         return row
 
     logic = {"op": "all", "items": logics} if len(logics) > 1 else (logics[0] if logics else {"op": "all", "items": []})
@@ -1721,11 +1734,14 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
     beneficiary = "organisation" if "organisation" in benef else ("mixed" if "mixed" in benef else (benef[0] if benef else "individual"))
     notes["beneficiary_type"] = beneficiary
     if not any(rq["mandatory"] for rq in all_reqs.values()) and not any(open_all):
+        last = next((c for c in reversed(trace.calls) if c.get("provider")), {})
         row = RS(scheme_id=scheme.id, text_hash=thash, status="failed",
                  error="no eligibility conditions were extracted (and the scheme was not marked open to all)",
-                 notes_json=json.dumps({"version": EXTRACTION_VERSION, "provenance": trace.calls}))
+                 notes_json=json.dumps({"version": EXTRACTION_VERSION, "provenance": trace.calls}),
+                 provider=last.get("provider"), model=last.get("model"))
         M.db.session.add(row)
         M.db.session.commit()
+        archive_committed(row)
         return row
 
     review_by: dict = {}
@@ -1763,6 +1779,7 @@ def run_extraction(scheme, conditions: list, *, release_db: bool = False) -> "M.
              provider=last.get("provider"), model=last.get("model"))
     M.db.session.add(row)
     M.db.session.commit()
+    archive_committed(row)
     return row
 
 

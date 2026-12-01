@@ -13,9 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
   <link href="style.css?v=2" rel="stylesheet" />
-  <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet" />
-  <link href="css/nav-pill.css?v=1" rel="stylesheet" />
-  <script src="js/nav-pill.js?v=1" defer></script>
+  <link href="css/ym-liquid-glass.css?v=4" rel="stylesheet" />
+  <link href="css/nav-pill.css?v=2" rel="stylesheet" />
+  <script src="js/nav-pill.js?v=3" defer></script>
   <link href="css/contextual-ai-unified.css?v=3" rel="stylesheet" />
   <script src="js/ym-theme.js?v=2"></script>
   <style>
@@ -201,20 +201,7 @@
       align-items: center;
       gap: 8px;
     }
-
-    #global-header .admin-link {
-      margin-right: 2px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #f97316;
-      opacity: 0.85;
-    }
-
-    #global-header .admin-link:hover {
-      opacity: 1;
-    }
-
-    #global-header .btn-ghost {
+#global-header .btn-ghost {
       background: transparent;
       border: none;
       color: rgba(255, 255, 255, 0.8);
@@ -1409,6 +1396,104 @@
       }
     }
   </style>
+
+  <style>
+    :root[data-theme="light"]{
+      color-scheme:light;
+      --bg:#f6f4f1;--head:rgba(255,255,255,.94);--card:#fff;--card2:#fffaf5;--raised:#f3eee8;
+      --line:#e8e1d9;--line2:#d9d0c7;--line3:#c9beb3;--text:#211b16;--mut:#625a53;--dim:#81786f;
+      --light:#f97316;--ink:#fff;--green:#167447;--green-bg:rgba(22,116,71,.09);--green-line:rgba(22,116,71,.24);
+      --amber:#9a5a00;--amber-bg:rgba(217,131,0,.10);--amber-line:rgba(180,105,0,.25);
+      --red:#bd3b35;--red-bg:rgba(189,59,53,.08);--red-line:rgba(189,59,53,.22)
+    }
+    :root[data-theme="light"] body{
+      background-color:var(--bg)!important;
+      background-image:radial-gradient(ellipse at 9% 0%,rgba(249,115,22,.10),transparent 35%),radial-gradient(ellipse at 94% 4%,rgba(217,131,0,.06),transparent 32%)!important;
+      color:var(--text)!important
+    }
+    :root[data-theme="light"] #global-header{background:rgba(255,255,255,.82)!important;border-color:rgba(50,35,20,.10)!important;box-shadow:0 12px 34px rgba(54,35,15,.10)!important}
+    :root[data-theme="light"] #global-header .logo,:root[data-theme="light"] #global-header nav a{color:#302820!important}
+    :root[data-theme="light"] #global-header nav a:hover{background:rgba(249,115,22,.09);color:#d65c05!important}
+    :root[data-theme="light"] #global-header nav a.active{color:#d65c05!important}
+    :root[data-theme="light"] #global-header .btn-ghost{color:#4b423a}
+    :root[data-theme="light"] #global-header .btn-ghost:hover{color:#bd4f00;background:rgba(249,115,22,.08)}
+    :root[data-theme="light"] #utility-bar{background:rgba(255,255,255,.82)!important;border-color:rgba(50,35,20,.10)!important;box-shadow:0 8px 24px rgba(54,35,15,.10)!important}
+    :root[data-theme="light"] .ym-nav-pill .ym-theme-switch{background:rgba(80,60,40,.08)!important;border-color:rgba(50,35,20,.14)!important}
+    :root[data-theme="light"] .ym-nav-pill .ym-theme-switch .ic{stroke:#a95008}
+    :root[data-theme="light"] .sidebar{background:rgba(255,255,255,.72);border:1px solid rgba(68,49,30,.09);border-radius:20px;box-shadow:0 12px 32px rgba(54,35,15,.06)}
+    :root[data-theme="light"] .sb-link{color:#655b52}
+    :root[data-theme="light"] .sb-link:hover{background:#fff3e8;color:#bd4f00}
+    :root[data-theme="light"] .sb-link.active{background:#fff0e2;color:#bd4f00;box-shadow:inset 0 0 0 1px rgba(249,115,22,.20)}
+    :root[data-theme="light"] .sb-link.active .sb-count{background:#f97316;color:#fff}
+    :root[data-theme="light"] .storage-card,:root[data-theme="light"] .stat-card,:root[data-theme="light"] .doc-card,:root[data-theme="light"] .panel-card,:root[data-theme="light"] .upload-zone{background:rgba(255,255,255,.88);border-color:var(--line);box-shadow:0 8px 24px rgba(54,35,15,.055)}
+    :root[data-theme="light"] .doc-card:hover,:root[data-theme="light"] .upload-zone:hover,:root[data-theme="light"] .upload-zone.drag-over{background:#fffaf5;border-color:rgba(249,115,22,.42)}
+    :root[data-theme="light"] .stat-icon,:root[data-theme="light"] .doc-icon,:root[data-theme="light"] .upload-zone-icon,:root[data-theme="light"] .activity-icon{background:#fff3e8;border-color:#f5d5bc;color:#d65c05}
+    :root[data-theme="light"] .stat-icon .i,:root[data-theme="light"] .doc-icon .i,:root[data-theme="light"] .upload-zone-icon .i{color:#d65c05;stroke:#d65c05}
+    :root[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#ff8a24,#ed6500)!important;border-color:#ed6500!important;color:#fff!important;box-shadow:0 5px 14px rgba(237,101,0,.16)}
+    :root[data-theme="light"] .btn-primary:hover{background:#dc5e00!important}
+    :root[data-theme="light"] .btn-secondary,:root[data-theme="light"] .doc-btn{background:#fff!important;border:1px solid #e5ddd5!important;color:#4b423a!important;box-shadow:0 1px 2px rgba(40,26,12,.04)}
+    :root[data-theme="light"] .btn-secondary:hover,:root[data-theme="light"] .doc-btn:hover{background:#fff4e9!important;border-color:#f3c9a9!important;color:#bd4f00!important}
+    :root[data-theme="light"] .search-wrap input{background:#fff;border-color:#e1d9d1;color:#211b16;box-shadow:0 1px 2px rgba(40,26,12,.03)}
+    :root[data-theme="light"] .search-wrap input:focus{border-color:#f29a5c;box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+    :root[data-theme="light"] .filter-tabs,:root[data-theme="light"] .view-toggle{background:#fff;border-color:#e5ddd5}
+    :root[data-theme="light"] .ft{color:#655b52}
+    :root[data-theme="light"] .ft.active,:root[data-theme="light"] .vt-btn.active{background:#f97316;color:#fff}
+    :root[data-theme="light"] .ft:hover,:root[data-theme="light"] .vt-btn:hover{color:#bd4f00}
+    :root[data-theme="light"] .file-type-chip{background:#fff6ee;border-color:#f2dfce;color:#66584c}
+    :root[data-theme="light"] .loader-overlay{background:rgba(255,255,255,.94)}
+    :root[data-theme="light"] .modal-backdrop{background:rgba(40,30,22,.38)}
+    :root[data-theme="light"] .modal{background:#fff;border:1px solid #e8e1d9;box-shadow:0 28px 70px rgba(45,30,16,.20)}
+    :root[data-theme="light"] .modal-head,:root[data-theme="light"] .modal-actions{background:#fbf8f5;border-color:#ebe4dc}
+    :root[data-theme="light"] .modal-close{background:#f3eee8;border-color:#e2d9d0;color:#4b423a}
+    :root[data-theme="light"] .modal-close:hover{background:#fff0e2;color:#bd4f00}
+    :root[data-theme="light"] .modal-drop,:root[data-theme="light"] .doc-preview-wrap{background:#faf8f5;border-color:#ded5cc;color:#51483f}
+    :root[data-theme="light"] .modal-drop:hover{border-color:#ef9b60;background:#fff8f1}
+    :root[data-theme="light"] .data-table th{color:#786f67}
+    :root[data-theme="light"] .data-table td{border-color:#eee8e1}
+    :root[data-theme="light"] .activity-icon{color:#d65c05}
+    :root[data-theme="light"] .doc-status.ds-pending{background:#f4f1ed;border-color:#e6dfd7;color:#655b52}
+    :root[data-theme="light"] :focus-visible{outline-color:#e56b16}
+    /* Keep the Vault canvas warm and let the individual surfaces define the layout. */
+    :root[data-theme="light"] body .page-body,
+    :root[data-theme="light"] body .main{
+      background:transparent!important;
+      background-image:none!important;
+      box-shadow:none!important
+    }
+    :root[data-theme="light"] body .main{gap:22px}
+    :root[data-theme="light"] body .stat-card,
+    :root[data-theme="light"] body .doc-card,
+    :root[data-theme="light"] body .panel-card,
+    :root[data-theme="light"] body .storage-card,
+    :root[data-theme="light"] body .upload-zone{
+      background:#fff!important;
+      border:1px solid #e9e1d8!important;
+      box-shadow:0 8px 22px rgba(65,43,22,.055)!important;
+      backdrop-filter:none!important;
+      -webkit-backdrop-filter:none!important
+    }
+    :root[data-theme="light"] body .stat-card{border-radius:16px}
+    :root[data-theme="light"] body .upload-zone{
+      background:linear-gradient(145deg,#fff 0%,#fffaf5 100%)!important;
+      border:1px dashed #e8cbb4!important
+    }
+    :root[data-theme="light"] body .empty{
+      background:#fffaf5!important;
+      border:1px dashed #e8cbb4!important;
+      color:#776b60!important
+    }
+    :root[data-theme="light"] body .toolbar{gap:10px}
+    :root[data-theme="light"] body .filter-tabs,
+    :root[data-theme="light"] body .view-toggle{box-shadow:0 2px 8px rgba(65,43,22,.035)}
+    :root[data-theme="light"] body .doc-card:hover,
+    :root[data-theme="light"] body .upload-zone:hover,
+    :root[data-theme="light"] body .upload-zone.drag-over{
+      background:#fff8f1!important;
+      border-color:#efb184!important;
+      box-shadow:0 10px 26px rgba(208,100,23,.09)!important
+    }
+  </style>
+<script src="/js/ym-translation.js?v=1" defer></script>
 </head>
 
 <body>
@@ -1512,17 +1597,12 @@
       <a href="vault.html" class="active">My Vault</a>
     </nav>
     <div class="header-actions">
-      <a href="admin.html" class="admin-link" target="_blank">Admin</a>
       <button class="btn-ghost" onclick="window.location.href='/logout'">Logout</button>
       <a href="dashboard.html" class="btn-dashboard">My Dashboard</a>
     </div>
   </header>
 
   <div id="utility-bar">
-    <button id="perf-motion-toggle" class="header-perf-toggle" aria-label="Pause Animations">
-      <i class="fas fa-gauge-high"></i>
-      <span class="util-tooltip">Pause Animations</span>
-    </button>
     <div class="translate-wrap" id="header-translate-wrap">
       <button id="translate-fab" onclick="toggleTranslatePanel(event)" aria-label="Translate">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
@@ -2005,11 +2085,9 @@
     }
   </script>
   <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,kn,hi,ta,te,ml', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-    }
+    function googleTranslateElementInit() { if (window.YMTranslate) window.YMTranslate.init(); }
+    function setLang(lang, el) { document.querySelectorAll('.tp-lang').forEach(function(x){x.classList.remove('active')}); if(el)el.classList.add('active'); var p=document.getElementById('translate-panel-header'); if(p)p.style.display='none'; if(window.YMTranslate)window.YMTranslate.set(lang); }
   </script>
-  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script src="js/mobile_menu.js"></script>
   <script src="js/ym-apple-select.js"></script>
   <script src="js/contextual-ai-unified.js?v=3"></script>

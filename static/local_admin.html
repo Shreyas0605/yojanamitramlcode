@@ -6,8 +6,8 @@
   <title>Cyber Center | YojanaMitra</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link href="css/nav-pill.css?v=1" rel="stylesheet">
-  <script src="js/nav-pill.js?v=1" defer></script>
+  <link href="css/nav-pill.css?v=2" rel="stylesheet">
+  <script src="js/nav-pill.js?v=3" defer></script>
   <style>
     :root{color-scheme:dark;--bg:#0b0c0f;--panel:#17181c;--panel2:#1e1f24;--line:rgba(255,255,255,.13);--muted:#a5a6af;--orange:#ff7900;--green:#19d68a;--n-bg:rgba(0,0,0,.45);--n-border:rgba(255,255,255,.1);--n-text:#fff;--n-link-hover:rgba(255,255,255,.1);--n-logo-bg:#5560f5;--n-shadow:0 10px 40px rgba(0,0,0,.2)}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 45%,rgba(249,115,22,.055),transparent 42%),var(--bg);color:#f5f5f7;font:14px 'Plus Jakarta Sans',sans-serif;min-height:100vh}
@@ -51,19 +51,20 @@
     #global-header nav a{padding:10px 15px;border-radius:30px;color:var(--n-text)!important;font-size:.86rem;font-weight:500;transition:all .2s;background:transparent;opacity:.85;text-decoration:none!important;white-space:nowrap}
     #global-header nav a:hover{background:var(--n-link-hover)!important;opacity:1}#global-header nav a.active{background:transparent!important;color:var(--n-text)!important;font-weight:800;opacity:1;text-shadow:0 0 10px rgba(85,96,245,.4)}
     #global-header .header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap}
-    #global-header .admin-link{margin-right:5px;font-size:.86rem;font-weight:700;color:#f97316;text-decoration:none!important;opacity:.85}#global-header .admin-link:hover{opacity:1}
-    #global-header .btn-login{padding:10px 16px;border:0!important;border-radius:30px;font-size:.84rem;font-weight:600;color:var(--n-text);transition:all .2s;text-decoration:none!important;background:transparent;cursor:pointer}#global-header .btn-login:hover{background:var(--n-link-hover)}
+#global-header .btn-login{padding:10px 16px;border:0!important;border-radius:30px;font-size:.84rem;font-weight:600;color:var(--n-text);transition:all .2s;text-decoration:none!important;background:transparent;cursor:pointer}#global-header .btn-login:hover{background:var(--n-link-hover)}
     #global-header .btn-dashboard{background:#f97316!important;color:#fff!important;padding:10px 19px;border:0;border-radius:30px;font-size:.84rem;font-weight:700;box-shadow:0 4px 14px rgba(249,115,22,.3);transition:all .2s;text-decoration:none!important;white-space:nowrap}#global-header .btn-dashboard:hover{background:#ea6a0a!important;transform:translateY(-1px);box-shadow:0 6px 18px rgba(249,115,22,.4)}
     #global-header .nav-theme-toggle{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--n-border);border-radius:50%;background:rgba(255,255,255,.06);color:var(--n-text)}
     .light-theme #global-header{--n-bg:rgba(248,246,242,.86);--n-border:rgba(20,20,24,.12);--n-text:#181818;--n-link-hover:rgba(20,20,24,.07);--n-shadow:0 10px 35px rgba(0,0,0,.12)}
     .light-theme #global-header .nav-theme-toggle{background:rgba(0,0,0,.05)}
     @media(max-width:1120px){#global-header{gap:8px!important;padding:0 9px 0 14px!important}#global-header nav{gap:0}#global-header nav a{padding:10px 9px;font-size:.78rem}#global-header .header-actions{gap:4px}#global-header .btn-dashboard{padding:9px 12px}}
-    @media(max-width:900px){#global-header nav a{padding:9px 7px;font-size:.72rem}#global-header .logo{font-size:.9rem}#global-header .admin-link{display:none}}
+    @media(max-width:900px){#global-header nav a{padding:9px 7px;font-size:.72rem}#global-header .logo{font-size:.9rem}
+}
     @media(max-width:1050px){.page{padding:112px 24px 48px}.workspace{grid-template-columns:250px minmax(0,1fr)}.page-heading{align-items:flex-start;flex-direction:column}.center-identity{min-width:0;width:100%}.user-work-grid{grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr)}}
     @media(max-width:760px){#global-header{top:8px;width:calc(100% - 16px);max-width:none;height:auto;min-height:58px;flex-wrap:wrap;padding:9px 12px!important;border-radius:18px!important;justify-content:space-between}#global-header nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}#global-header nav a{font-size:12px;padding:8px 11px}#global-header .header-actions{margin-left:auto}#global-header .btn-dashboard{font-size:11px;padding:8px 11px}.page{padding:102px 14px 50px}.page-heading{gap:15px;margin-bottom:18px}.heading-copy h1{font-size:27px}.heading-copy p{font-size:13px}.center-identity{gap:14px;padding:14px}.identity-meta{padding-left:14px;min-width:80px}.identity-place strong{font-size:12px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.stat-card{min-height:80px;padding:12px;gap:10px}.stat-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:17px}.stat-number{font-size:22px}.stat-label{font-size:11px}.stat-trend{display:none}.workspace{display:block}.side-menu{display:flex;overflow:auto;min-height:0;padding:8px;margin-bottom:14px;gap:6px}.side-button{flex:0 0 auto;width:auto;border:1px solid transparent;padding:10px 12px;border-radius:10px;font-size:12px}.side-button.active{margin:0}.side-button i{width:auto}.search-row{grid-template-columns:1fr;gap:8px}.search-label{text-align:left;padding:9px 12px}.surface{padding:15px}.surface-title h2{font-size:17px}.user-work-grid{grid-template-columns:1fr}.actions-panel{position:static}.questionnaire-title{flex-direction:column}.questionnaire-card{margin-top:8px}.records-table th,.records-table td{padding:10px 8px}.table-wrap{margin:0 -5px}}
     @media(prefers-reduced-motion:no-preference){.surface,.stat-card{transition:transform .18s ease,border-color .18s ease}.stat-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}}
   </style>
   <link rel="stylesheet" href="/css/contextual-ai-unified.css?v=3">
+<script src="/js/ym-translation.js?v=1" defer></script>
 </head>
 <body>
   <header id="global-header">
@@ -72,7 +73,6 @@
       <a href="/">Home</a><a href="all_schemes.html">All Schemes</a><a href="vault.html">My Vault</a><a href="local_admin.html" class="active" aria-current="page">Cyber Center</a>
     </nav>
     <div class="header-actions">
-      <a class="admin-link" href="admin.html">Admin</a>
       <button class="btn-login" onclick="localAdminLogout()">Log out</button>
       <a class="btn-dashboard" href="dashboard.html">My Dashboard</a>
     </div>

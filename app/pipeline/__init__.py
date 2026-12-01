@@ -11,6 +11,8 @@ log = logging.getLogger(__name__)
 
 def get_pipeline(app):
     import os
+    from ymcore.key_config import refresh_api_keys
+    refresh_api_keys()
     api_key = os.environ.get("GEMINI_API_KEY", "")
     print(f"=== PIPELINE: Gemini key {'configured' if api_key else 'NOT SET'} ===")
     extractor = GeminiExtractor(

@@ -24,6 +24,9 @@ node_modules/
 *.db-journal
 *.db-wal
 *.db-shm
+data/extracted_conditions_nvidia.jsonl
+data/extracted_conditions_gemini.jsonl
+data/extracted_conditions_other.jsonl
 instance/
 
 # Data and Exports (Aggressive)

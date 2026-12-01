@@ -199,6 +199,7 @@ html,body{top:0!important;margin-top:0!important}
 .ts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:70;background:rgba(28,28,32,.96);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.7)}
 .category-icon-library{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 </style>
+<link rel="stylesheet" href="/css/mobile-card-glass.css?v=1">
 <style>
 /* Keep chat clear of the bottom tabs and use the same orange glass language as the app. */
 .chatbot-bubble{display:none!important}
@@ -215,7 +216,8 @@ html,body{top:0!important;margin-top:0!important}
 #ym-bubble{z-index:100010!important;background:linear-gradient(145deg,#ff994d,#d95814)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 8px 24px rgba(217,88,20,.45)!important}
 #ym-panel{left:12px!important;right:12px!important;top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-height:min(68dvh,560px)!important}
 #ym-menu{max-width:calc(100vw - 24px)}
-</style></head><body>
+</style><script src="/js/ym-translation.js?v=1" defer></script>
+</head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lf" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#f97316"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="-0.6">YM</text></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
@@ -421,26 +423,13 @@ html,body{top:0!important;margin-top:0!important}
   let active=(localStorage.getItem('ym_lang')||'en');
   window.closeAllDD=function(){dd.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');mdd.classList.remove('open');mbtn.classList.remove('open');mbtn.setAttribute('aria-expanded','false');};
   function applyLang(code){
-    active=code;localStorage.setItem('ym_lang',code);
+    active=code;try{localStorage.setItem('ym_lang',code)}catch(_){}
     const hit=LANGS.find(x=>x[0]===code)||LANGS[0];cur.textContent=hit[2];
     dd.querySelectorAll('.lang-opt').forEach(o=>o.classList.toggle('sel',o.dataset.code===code));
-    if(window.mobileSetLanguage && ['en','kn','hi','ta','te','ml'].includes(code)){try{window.mobileSetLanguage(code);}catch(_){}}
-    const gt=document.querySelector('.goog-te-combo');
-    if(gt){gt.value=code==='en'?'':code;gt.dispatchEvent(new Event('change'));}
-    else if(code!=='en'){
-      document.cookie='googtrans=/en/'+code+';path=/';
-      if(!window.__gtLoaded){window.__gtLoaded=true;const s=document.createElement('script');s.src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.body.appendChild(s);}
-    }else{
-      document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-      if(document.documentElement.classList.contains('translated-ltr'))location.reload();
-    }
+    if(window.mobileSetLanguage&&['en','kn','hi','ta','te','ml'].includes(code)){try{window.mobileSetLanguage(code)}catch(_){}}
+    if(window.YMTranslate)window.YMTranslate.set(code);
   }
-  window.googleTranslateElementInit=function(){
-    if(window.google&&google.translate){
-      new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,kn,te,ta,ml,bn,mr',autoDisplay:false},'google_translate_element');
-      setTimeout(()=>{const gt=document.querySelector('.goog-te-combo');if(gt&&active!=='en'){gt.value=active;gt.dispatchEvent(new Event('change'));}},500);
-    }
-  };
+  window.googleTranslateElementInit=function(){if(window.YMTranslate)window.YMTranslate.init()};
   dd.innerHTML=LANGS.map(([c,n,s])=>`<button type="button" class="lang-opt${c===active?' sel':''}" data-code="${c}"><span>${n}</span><small>${s}</small></button>`).join('');
   dd.querySelectorAll('.lang-opt').forEach(o=>o.onclick=()=>{applyLang(o.dataset.code);closeAllDD();});
   btn.onclick=e=>{e.stopPropagation();const w=!dd.classList.contains('open');closeAllDD();if(w){dd.classList.add('open');btn.classList.add('open');btn.setAttribute('aria-expanded','true');}};
@@ -464,4 +453,4 @@ html,body{top:0!important;margin-top:0!important}
   syncCenterLink();window.addEventListener('focus',syncCenterLink);window.addEventListener('pageshow',syncCenterLink);
 })();
 </script>
-<script src="mobile_home.js"></script><script src="js/ym-core.js?v=5"></script><script src="js/contextual-ai-unified.js?v=3"></script><script src="js/chatbot.js"></script><script src="js/ym-chat-theme.js"></script></body></html>
+<script src="mobile_home.js"></script><script src="js/ym-core.js?v=5"></script><script src="js/contextual-ai-unified.js?v=3"></script><script src="js/chatbot.js?v=2"></script><script src="js/ym-chat-theme.js"></script></body></html>

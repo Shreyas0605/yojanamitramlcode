@@ -18,8 +18,8 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <link href="style.css?v=2" rel="stylesheet">
   <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet">
-  <link href="css/nav-pill.css?v=1" rel="stylesheet">
-  <script src="js/nav-pill.js?v=1" defer></script>
+  <link href="css/nav-pill.css?v=2" rel="stylesheet">
+  <script src="js/nav-pill.js?v=3" defer></script>
   <script src="js/ym-theme.js?v=2"></script>
   <style>
     :root {
@@ -171,27 +171,8 @@
     }
 
     /* Admin link inside actions */
-    #global-header .admin-link {
-      margin-right: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #f97316;
-      opacity: 0.8;
-      transition: all 0.2s;
-      text-decoration: none !important;
-      font-weight: 700;
-    }
 
-    #global-header .admin-link:hover {
-      opacity: 1;
-      text-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
-    }
-
-    #global-header .admin-link:hover {
-      opacity: 1;
-    }
-
-    .main-container-schemes {
+.main-container-schemes {
       padding-top: 140px !important;
     }
 
@@ -1697,6 +1678,7 @@
       transform: translateY(0);
     }
   </style>
+<script src="/js/ym-translation.js?v=1" defer></script>
 </head>
 
 <body>
@@ -1715,8 +1697,7 @@
     </nav>
 
     <div class="header-actions">
-      <a class="admin-link" href="admin.html">Admin</a>
-      <a class="btn-login" href="auth.html">Login</a>
+      <a class="btn-login" id="all-schemes-auth-action" href="auth.html#login">Login</a>
       <a class="btn-dashboard" href="dashboard.html">My Dashboard</a>
     </div>
   </header>
@@ -3361,67 +3342,21 @@
 
   <script>
     /* ── Translator: Google FAB (matching index.html) ── */
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: 'en,kn,hi,ta,te,ml,mr,bn,gu,pa',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-    window.addEventListener("load", function () {
-      var s = document.createElement("script");
-      s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      s.async = true; s.defer = true;
-      document.head.appendChild(s);
-      setTimeout(function () {
-        var tel = document.getElementById('google_translate_element');
-        if (tel) { tel.style.cssText = 'position:absolute;left:-9999px;opacity:0;pointer-events:none;'; }
-      }, 1000);
-    }, false);
-
+    function googleTranslateElementInit() { if (window.YMTranslate) window.YMTranslate.init(); }
     function toggleTranslatePanel(e) {
       if (e) e.stopPropagation();
       var panel = document.getElementById('translate-panel');
-      panel.classList.toggle('open');
+      if (panel) panel.classList.toggle('open');
     }
     document.addEventListener('click', function (e) {
       var wrap = document.querySelector('.translate-wrap');
-      if (wrap && !wrap.contains(e.target)) {
-        var p = document.getElementById('translate-panel');
-        if (p) p.classList.remove('open');
-      }
+      if (wrap && !wrap.contains(e.target)) { var p = document.getElementById('translate-panel'); if (p) p.classList.remove('open'); }
     });
     function setLang(lang, el) {
       document.querySelectorAll('.tp-lang').forEach(function (x) { x.classList.remove('active'); });
       if (el) el.classList.add('active');
-      document.getElementById('translate-panel').classList.remove('open');
-      if (lang === 'en') {
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname;
-        window.location.reload();
-        return;
-      }
-      var exp = new Date(); exp.setFullYear(exp.getFullYear() + 1);
-      var val = '/en/' + lang;
-      document.cookie = 'googtrans=' + val + '; expires=' + exp.toUTCString() + '; path=/';
-      document.cookie = 'googtrans=' + val + '; expires=' + exp.toUTCString() + '; path=/; domain=.' + window.location.hostname;
-      var tryCount = 0;
-      function tryTranslate() {
-        var combo = document.querySelector('.goog-te-combo');
-        if (combo) {
-          combo.value = lang;
-          combo.dispatchEvent(new Event('change'));
-        } else if (tryCount < 8) {
-          tryCount++;
-          setTimeout(tryTranslate, 300);
-        } else {
-          window.location.reload();
-        }
-      }
-      var tel = document.getElementById('google_translate_element');
-      if (tel) { tel.style.cssText = 'position:absolute;left:-9999px;opacity:0;pointer-events:none;'; }
-      tryTranslate();
+      var panel = document.getElementById('translate-panel'); if (panel) panel.classList.remove('open');
+      if (window.YMTranslate) window.YMTranslate.set(lang);
     }
   </script>
 
@@ -3731,6 +3666,27 @@ void main() {
   <script src="js/ym-chat-theme.js"></script>
   <script src="js/ym-core.js?v=5"></script>
   <script src="js/ym-apple-select.js"></script>
+  <script>
+    (function syncAllSchemesAccountAction() {
+      var action = document.getElementById('all-schemes-auth-action');
+      if (!action) return;
+      fetch('/api/user', { credentials: 'include', cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (payload) {
+          var user = payload && (payload.user || (payload.authenticated ? payload : null));
+          if (user && (user.id || user.email || payload.authenticated)) {
+            action.textContent = 'Logout';
+            action.href = '/logout';
+            action.setAttribute('aria-label', 'Log out');
+          } else {
+            action.textContent = 'Login';
+            action.href = 'auth.html#login';
+            action.setAttribute('aria-label', 'Log in');
+          }
+        })
+        .catch(function () { action.textContent = 'Login'; action.href = 'auth.html#login'; });
+    })();
+  </script>
 </body>
 
 </html>

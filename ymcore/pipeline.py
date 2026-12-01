@@ -268,13 +268,39 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     eff = full if decidable else {"requirements": entry.structured["requirements"],
                                   "logic": entry.structured["logic"], "structured_logic": None}
     statuses, outcomes, cond_attr = {}, {}, {}
+    # A dynamic attribute may be accidentally reused by extraction for distinct
+    # conditions. Treating one saved answer as proof of both can prematurely
+    # produce an eligible verdict (e.g. "first postgraduate degree" vs
+    # "first year of postgraduate program"). In that case, ask each condition
+    # in its own quoted wording instead of trusting the shared profile field.
+    dynamic_texts: dict[str, set[str]] = {}
+    for req in eff["requirements"].values():
+        if not req.get("mandatory", True):
+            continue
+        attr_id = REGISTRY.resolve(req.get("attribute", ""))
+        if attr_id.startswith("x_"):
+            text = A._key(req.get("condition_text") or req.get("description") or "")
+            if text:
+                dynamic_texts.setdefault(attr_id, set()).add(text)
+    ambiguous_dynamic_attrs = {attr for attr, texts in dynamic_texts.items() if len(texts) > 1}
     children, children_known = snap.lookup("num_children")
     for rid, req in eff["requirements"].items():
         if req.get("subject", "applicant") == "child" and children_known and children == 0:
             o = ReqOutcome(NOT_MET, ["num_children"], blocking_attr="num_children")
         else:
             o = evaluate_requirement(req, snap.lookup)
-        if decidable and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
+        forced_condition = decidable and req.get("mandatory", True) and \
+            REGISTRY.resolve(req.get("attribute", "")) in ambiguous_dynamic_attrs
+        if forced_condition:
+            cid = condition_key(req)
+            cond_attr[rid] = cid
+            v, usable = snap.lookup(cid)
+            if usable and isinstance(v, bool):
+                met = (not v) if req.get("exclusion_form") else v
+                o = ReqOutcome(MET if met else NOT_MET, [cid])
+            else:
+                o = ReqOutcome(UNKNOWN, [cid], blocking_attr=cid)
+        elif decidable and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
             cid = condition_key(req)
             cond_attr[rid] = cid
             v, usable = snap.lookup(cid)

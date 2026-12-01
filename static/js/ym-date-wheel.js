@@ -57,6 +57,7 @@
     var lastY = 0;
     var lastTime = 0;
     var velocity = 0;
+    var wheelRemainder = 0;
 
     function applyTransforms(yPos, animate) {
       currentY = yPos;
@@ -108,9 +109,13 @@
     col.addEventListener('wheel', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      var dir = e.deltaY > 0 ? 1 : -1;
-      var next = Math.max(0, Math.min(items.length - 1, value + dir));
-      if (next !== value) setValue(next, true);
+      wheelRemainder += e.deltaY * 0.3;
+      var steps = Math.trunc(wheelRemainder / ITEM_HEIGHT);
+      if (steps) {
+        wheelRemainder -= steps * ITEM_HEIGHT;
+        var next = Math.max(0, Math.min(items.length - 1, value + steps));
+        if (next !== value) setValue(next, true);
+      }
     }, { passive: false });
 
     col.addEventListener('keydown', function (e) {
@@ -140,11 +145,11 @@
       if (!dragging) return;
       var now = Date.now();
       var dt = Math.max(1, now - lastTime);
-      velocity = ((e.clientY - lastY) / dt) * 1000;
+      velocity = ((e.clientY - lastY) / dt) * 1000 * 0.3;
       lastY = e.clientY;
       lastTime = now;
       var minT = -(items.length - 1) * ITEM_HEIGHT;
-      var raw = startTrackY + (e.clientY - startY);
+      var raw = startTrackY + (e.clientY - startY) * 0.3;
       if (raw > 0) raw *= 0.25;
       else if (raw < minT) raw = minT + (raw - minT) * 0.25;
       applyTransforms(raw, false);
@@ -288,6 +293,8 @@
 
   function parseDobValue(val) {
     if (!val) return new Date(1995, 5, 15);
+    var dmy = /^(\d{1,2})\s+\/\s+(\d{1,2})\s+\/\s+(\d{4})$/.exec(val.trim());
+    if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
     var mdy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(val.trim());
     if (mdy) return new Date(Number(mdy[3]), Number(mdy[1]) - 1, Number(mdy[2]));
     var iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(val.trim());

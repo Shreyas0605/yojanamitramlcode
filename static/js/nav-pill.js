@@ -8,14 +8,17 @@
   var actions = header.querySelector('.header-actions');
   if (!actions) return;
 
+  var isDashboardPage = /(?:^|\/)dashboard(?:\.html)?\/?$/.test(location.pathname);
+  var isVaultPage = /(?:^|\/)vault(?:\.html)?\/?$/.test(location.pathname);
+  var hidePaletteControl = isDashboardPage || isVaultPage;
   var pill = document.createElement('div');
   pill.className = 'ym-nav-pill';
   pill.setAttribute('role', 'group');
   pill.setAttribute('aria-label', 'Display and language settings');
   pill.innerHTML = '<div class="ym-pill-theme-slot"></div>' +
-    '<button type="button" class="ym-pill-palette" aria-label="Choose display theme" title="Choose display theme"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>' +
+    (hidePaletteControl ? '' : '<button type="button" class="ym-pill-palette" aria-label="Choose display theme" title="Choose display theme"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>') +
     '<div class="ym-pill-language-slot"></div>' +
-    '<div class="ym-pill-popover" hidden><button type="button" data-mode="dark"><i class="fa-solid fa-moon"></i> Dark appearance</button><button type="button" data-mode="light"><i class="fa-regular fa-sun"></i> Light appearance</button></div>';
+    (hidePaletteControl ? '' : '<div class="ym-pill-popover" hidden><button type="button" data-mode="dark"><i class="fa-solid fa-moon"></i> Dark appearance</button><button type="button" data-mode="light"><i class="fa-regular fa-sun"></i> Light appearance</button></div>');
   document.body.appendChild(pill);
   function alignPillWithMainNav() {
     var headerRect = header.getBoundingClientRect();
@@ -31,9 +34,11 @@
   if (translateWrap) {
     languageSlot.appendChild(translateWrap);
   } else {
-    languageSlot.innerHTML = '<button type="button" class="ym-pill-language" aria-label="Language" title="Language"><i class="fa-solid fa-globe" aria-hidden="true"></i></button>';
+    languageSlot.innerHTML = '<button type="button" class="ym-pill-language" aria-label="Language" title="Language"><i class="fa-solid fa-globe" aria-hidden="true"></i></button><div class="ym-pill-language-menu" hidden><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="ta">தமிழ்</button><button type="button" data-lang="te">తెలుగు</button><button type="button" data-lang="ml">മലയാളം</button><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="mr">मराठी</button></div>';
   }
-  if (motionToggle) pill.appendChild(motionToggle);
+  var isAllSchemesPage = /(?:^|\/)all[-_]schemes(?:\.html)?(?:$|[?#])/.test(location.pathname + location.search + location.hash);
+  if (motionToggle && isAllSchemesPage) pill.appendChild(motionToggle);
+  else if (motionToggle) motionToggle.remove();
   var utilityBar = document.getElementById('utility-bar');
   if (utilityBar && utilityBar.children.length === 0) utilityBar.style.setProperty('display', 'none', 'important');
 
@@ -121,29 +126,36 @@
   }
 
   var popover = pill.querySelector('.ym-pill-popover');
-  pill.querySelector('.ym-pill-palette').addEventListener('click', function (event) {
-    event.stopPropagation();
-    popover.hidden = !popover.hidden;
-    updateThemeControls();
-  });
-  popover.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-mode]');
-    if (!button) return;
-    applyTheme(button.dataset.mode);
-    popover.hidden = true;
-  });
+  var paletteButton = pill.querySelector('.ym-pill-palette');
+  if (paletteButton && popover) {
+    paletteButton.addEventListener('click', function (event) {
+      event.stopPropagation();
+      popover.hidden = !popover.hidden;
+      updateThemeControls();
+    });
+    popover.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-mode]');
+      if (!button) return;
+      applyTheme(button.dataset.mode);
+      popover.hidden = true;
+    });
+  }
   var languageButton = pill.querySelector('.ym-pill-language');
-  if (languageButton) languageButton.addEventListener('click', function () {
-    var existing = pill.querySelector('.ym-pill-notice');
-    if (existing) existing.remove();
-    var notice = document.createElement('div');
-    notice.className = 'ym-pill-notice';
-    notice.textContent = 'Language selection is available on the All Schemes and Dashboard pages.';
-    pill.appendChild(notice);
-    window.setTimeout(function () { notice.remove(); }, 3000);
-  });
+  var languageMenu = pill.querySelector('.ym-pill-language-menu');
+  if (languageButton && languageMenu) {
+    languageButton.addEventListener('click', function (event) {
+      event.stopPropagation();
+      languageMenu.hidden = !languageMenu.hidden;
+    });
+    languageMenu.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-lang]');
+      if (!button) return;
+      if (window.YMTranslate) window.YMTranslate.set(button.dataset.lang);
+      languageMenu.hidden = true;
+    });
+  }
   document.addEventListener('click', function (event) {
-    if (!pill.contains(event.target)) popover.hidden = true;
+    if (!pill.contains(event.target)) { if (popover) popover.hidden = true; if (languageMenu) languageMenu.hidden = true; }
   });
   updateThemeControls();
 })();

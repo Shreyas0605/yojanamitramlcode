@@ -17,3 +17,18 @@
 .ym-nav-pill .ym-pill-notice{position:absolute;right:0;top:calc(100% + 10px);z-index:1200;width:max-content;max-width:220px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(15,16,19,.96);color:#e5e7eb;font-family:inherit;font-size:11px;line-height:1.45;font-weight:500;box-shadow:0 16px 38px rgba(0,0,0,.42)}
 #utility-bar{display:none!important}
 @media(max-width:760px){.ym-nav-pill{top:calc(10px + env(safe-area-inset-top,0px));right:12px;gap:4px;padding:4px 5px}.ym-nav-pill .ym-pill-theme-slot{min-width:58px;width:58px;height:30px}.ym-nav-pill .ym-theme-switch,.ym-nav-pill .ym-pill-switch{width:58px!important;height:28px!important;min-height:28px!important}.ym-nav-pill .ym-theme-switch[aria-checked="true"] .knob,.ym-nav-pill .ym-pill-switch[aria-checked="true"] .knob{transform:translateX(26px)}.ym-nav-pill .ym-theme-switch .knob,.ym-nav-pill .ym-pill-switch .knob{width:20px;height:20px}.ym-nav-pill .ym-pill-palette,.ym-nav-pill .ym-pill-language,.ym-nav-pill #translate-fab,.ym-nav-pill #perf-motion-toggle{width:30px!important;height:30px!important;min-height:30px!important;font-size:12px!important}}
+
+.ym-nav-pill .ym-pill-language-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:1200;min-width:150px;max-height:min(70vh,360px);overflow:auto;padding:6px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(15,16,19,.96);color:#f5f5f7;box-shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.ym-nav-pill .ym-pill-language-menu[hidden]{display:none}
+.ym-nav-pill .ym-pill-language-menu button{display:block;width:100%;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#f4f4f5;text-align:left;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.ym-nav-pill .ym-pill-language-menu button:hover{background:rgba(242,122,46,.15);color:#ffad70}
+
+/* Keep the language dropdown identical when page-specific translate panels are moved into the shared header pill. */
+.ym-nav-pill .translate-wrap{position:relative!important}
+.ym-nav-pill #translate-panel,.ym-nav-pill #translate-panel-header{position:absolute!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;min-width:170px!important;max-height:min(70vh,360px)!important;overflow:auto!important;padding:7px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:15px!important;background:rgba(16,17,20,.97)!important;color:#f5f5f7!important;box-shadow:0 18px 42px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.07)!important;backdrop-filter:blur(24px) saturate(150%)!important;-webkit-backdrop-filter:blur(24px) saturate(150%)!important}
+.ym-nav-pill #translate-panel[style*="display: block"],.ym-nav-pill #translate-panel-header[style*="display: block"]{display:block!important}
+.ym-nav-pill #translate-panel.open{display:block!important}
+.ym-nav-pill .tp-header{padding:6px 10px 8px!important;color:#9b9ba5!important;font-size:10px!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.ym-nav-pill .tp-lang{display:flex!important;align-items:center!important;gap:9px!important;padding:9px 10px!important;border-radius:9px!important;background:transparent!important;color:#e5e7eb!important;font-family:inherit!important;font-size:13px!important;font-weight:500!important;cursor:pointer}
+.ym-nav-pill .tp-lang:hover,.ym-nav-pill .tp-lang.active{background:rgba(242,122,46,.14)!important;color:#ffad70!important}
+.ym-nav-pill .tp-divider{height:1px!important;margin:4px 0!important;background:rgba(255,255,255,.1)!important}

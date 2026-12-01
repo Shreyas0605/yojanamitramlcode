@@ -29,6 +29,7 @@ from pydantic import BaseModel, ConfigDict
 from . import attributes as A
 from . import llm
 from .attributes import REGISTRY
+from .logic import compare
 from .models import M
 from .store import Snapshot, display_value
 
@@ -66,6 +67,18 @@ def _target_for(attr_id: str, snap: Snapshot) -> list:
     if attr is None:
         return []
     fact = snap.get(attr.id)
+    # Never ask about a dependent fact once its parent says it does not apply. Check
+    # this before stale/conflict handling: an obsolete answer must not resurrect it.
+    for rule, hidden in ((attr.applicable_if, False), (attr.form_hidden_if, True)):
+        if not rule:
+            continue
+        parent = REGISTRY.get(rule["attr"])
+        pf = snap.get(rule["attr"])
+        if parent is None or pf is None or not pf.usable:
+            continue
+        result = compare(parent, pf.value, rule.get("op", "eq"), rule.get("value"))
+        if result is not None and ((hidden and result is True) or (not hidden and result is False)):
+            return []
     # stale values -> confirm the stale source(s)
     if fact is not None and fact.stale:
         if fact.kind == "explicit":
@@ -132,21 +145,25 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
             if desc and desc not in slot["reasons"] and len(slot["reasons"]) < 4:
                 slot["reasons"].append(desc)
 
-    # dependencies: a child question needs its parent answered first (or shown together)
+    # Resolve dependencies in order. If a parent is unknown, ask only that parent now;
+    # regenerate the questionnaire after its answer so an irrelevant child question
+    # can never be shown alongside it.
     for aid in list(by_attr):
         attr = by_attr[aid]["attr"]
-        rule = attr.applicable_if
-        if not rule:
-            continue
-        parent_id = rule["attr"]
-        if snap.known(parent_id):
-            continue
-        parent = REGISTRY.get(parent_id)
-        if parent is None or parent_id in exclude:
-            continue
-        p = by_attr.setdefault(parent_id, {"attr": parent, "kind": "ask", "note": "", "schemes": {}, "reasons": []})
-        p["schemes"].update(by_attr[aid]["schemes"])
-        by_attr[aid]["show_if"] = {"attribute": parent_id, "op": rule.get("op", "eq"), "value": rule.get("value")}
+        for rule, hidden in ((attr.applicable_if, False), (attr.form_hidden_if, True)):
+            if not rule:
+                continue
+            parent_id = rule["attr"]
+            if snap.known(parent_id):
+                continue
+            parent = REGISTRY.get(parent_id)
+            if parent is None or parent_id in exclude:
+                by_attr.pop(aid, None)
+                break
+            p = by_attr.setdefault(parent_id, {"attr": parent, "kind": "ask", "note": "", "schemes": {}, "reasons": []})
+            p["schemes"].update(by_attr[aid]["schemes"])
+            by_attr.pop(aid, None)
+            break
 
     # A child-specific condition needs a child-count answer first. The profile form already
     # records zero children for profiles where its child fields are hidden (e.g. Single).
@@ -171,7 +188,7 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
         p = by_attr.setdefault("num_children", {"attr": parent, "kind": "ask", "note": "",
                                                   "schemes": {}, "reasons": []})
         p["schemes"].update(slot["schemes"])
-        slot["show_if"] = {"attribute": "num_children", "op": "gt", "value": 0}
+        by_attr.pop(aid, None)
 
     def weight(slot):
         return (0 if slot["kind"] == "clarify" else 1, -len(slot["schemes"]))

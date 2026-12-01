@@ -27,8 +27,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
   <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet" />
-  <link href="css/nav-pill.css?v=1" rel="stylesheet" />
-  <script src="js/nav-pill.js?v=1" defer></script>
+  <link href="css/nav-pill.css?v=2" rel="stylesheet" />
+  <script src="js/nav-pill.js?v=3" defer></script>
   <script src="js/ym-theme.js?v=2"></script>
   <style>
     .ep-field input.ep-invalid,
@@ -266,23 +266,7 @@
       transform: translateY(-1px);
       box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
     }
-
-    #global-header .admin-link {
-      margin-right: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #f97316;
-      opacity: 0.8;
-      transition: all 0.2s;
-      text-decoration: none !important;
-    }
-
-    #global-header .admin-link:hover {
-      opacity: 1;
-      text-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
-    }
-
-    .btn-ghost {
+.btn-ghost {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -4744,6 +4728,12 @@
       stroke: #09090b !important;
     }
   </style>
+<script src="/js/ym-translation.js?v=1" defer></script>
+
+<style>
+  .bento-edit-btn.bento-edit-profile-btn{background:linear-gradient(135deg,#ff8a24,#ed6500);border-color:rgba(255,153,69,.72);color:#fff;box-shadow:0 7px 20px rgba(237,101,0,.2)}
+  .bento-edit-btn.bento-edit-profile-btn:hover{background:linear-gradient(135deg,#ff9a3d,#f27608);border-color:#ffad70;box-shadow:0 9px 24px rgba(237,101,0,.28)}
+</style>
 </head>
 
 <body>
@@ -4799,7 +4789,6 @@
     </nav>
 
     <div class="header-actions">
-      <a href="admin.html" class="admin-link" target="_blank">Admin</a>
       <button class="btn-ghost" onclick="handleLogout()">Logout</button>
       <a href="dashboard.html" class="btn-dashboard">My Dashboard</a>
     </div>
@@ -4807,10 +4796,6 @@
 
   <!-- ════════════════════════ UTILITY BAR ════════════════════════ -->
   <div id="utility-bar">
-    <button id="perf-motion-toggle" class="header-perf-toggle">
-      <i class="fas fa-gauge-high"></i>
-      <span class="util-tooltip">Pause Animations</span>
-    </button>
     <div class="translate-wrap" id="header-translate-wrap">
       <button id="translate-fab" onclick="toggleTranslatePanel(event)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -4853,19 +4838,7 @@
     }
 
     function openEditProfileModal() {
-      console.log("Opening Profile Modal...");
-      const modal = document.getElementById('profileModal');
-      if (modal) {
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-        // Try to load data if possible
-        if (typeof epLoadExistingProfile === 'function') {
-          epLoadExistingProfile().catch(err => console.error("Could not load profile data", err));
-        }
-        if (typeof epTrackProgress === 'function') epTrackProgress();
-      } else {
-        console.error("Critical: profileModal element not found");
-      }
+      window.location.href = '/profile_setup.html?edit=1';
     }
 
     function closeEditProfileModal() {
@@ -4890,7 +4863,7 @@
         and smarter.
       </p>
       <div class="bento-header-actions">
-        <button class="bento-edit-btn" onclick="openEditProfileModal()">
+        <button class="bento-edit-btn bento-edit-profile-btn" onclick="openEditProfileModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="7" r="4" />
@@ -6278,34 +6251,24 @@
 
   <!-- ═══════════════ GOOGLE TRANSLATE ═══════════════ -->
   <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'hi,kn,ta,te,ml,mr,bn,gu,pa', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-    }
+    function googleTranslateElementInit() { if (window.YMTranslate) window.YMTranslate.init(); }
     function toggleTranslatePanel(e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       var p = document.getElementById('translate-panel-header');
-      p.style.display = p.style.display === 'block' ? 'none' : 'block';
+      if (p) p.style.display = p.style.display === 'block' ? 'none' : 'block';
     }
     function setLang(lang, el) {
       document.querySelectorAll('.tp-lang').forEach(function (x) { x.classList.remove('active'); });
-      el.classList.add('active');
-      document.getElementById('translate-panel-header').style.display = 'none';
-      if (lang === 'en') {
-        var iframe = document.querySelector('.goog-te-banner-frame');
-        if (iframe) { var btn = iframe.contentDocument.querySelector('.goog-te-button button'); if (btn) btn.click(); }
-        var sel = document.querySelector('select.goog-te-combo');
-        if (sel) { sel.value = ''; sel.dispatchEvent(new Event('change')); }
-        return;
-      }
-      var sel = document.querySelector('select.goog-te-combo');
-      if (sel) { sel.value = lang; sel.dispatchEvent(new Event('change')); }
+      if (el) el.classList.add('active');
+      var p = document.getElementById('translate-panel-header'); if (p) p.style.display = 'none';
+      if (window.YMTranslate) window.YMTranslate.set(lang);
     }
     document.addEventListener('click', function (e) {
-      var p = document.getElementById('translate-panel-header');
-      if (p && !document.getElementById('header-translate-wrap').contains(e.target)) p.style.display = 'none';
+      var p = document.getElementById('translate-panel-header'), wrap = document.getElementById('header-translate-wrap');
+      if (p && wrap && !wrap.contains(e.target)) p.style.display = 'none';
     });
   </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
 
   <!-- ═══════════════ FORECAST JS ═══════════════ -->
   <script>
@@ -11579,35 +11542,6 @@ void main() {
           requestAnimationFrame(render);
         }
         render(startTime);
-      })();
-    </script>
-    <script>
-      /* Performance Toggle Logic */
-      (function () {
-        const toggle = document.getElementById('perf-motion-toggle');
-        if (!toggle) return;
-
-        function applyState(isPaused) {
-          if (isPaused) {
-            document.body.classList.add('animations-paused');
-            toggle.classList.add('active');
-            toggle.innerHTML = '<i class="fas fa-bolt"></i><span class="util-tooltip">Enable Animations</span>';
-          } else {
-            document.body.classList.remove('animations-paused');
-            toggle.classList.remove('active');
-            toggle.innerHTML = '<i class="fas fa-gauge-high"></i><span class="util-tooltip">Pause Animations</span>';
-          }
-          window.isAnimPaused = isPaused;
-        }
-
-        const saved = localStorage.getItem('animationsPaused') === 'true';
-        applyState(saved);
-
-        toggle.addEventListener('click', () => {
-          const newState = !document.body.classList.contains('animations-paused');
-          localStorage.setItem('animationsPaused', newState);
-          applyState(newState);
-        });
       })();
     </script>
 

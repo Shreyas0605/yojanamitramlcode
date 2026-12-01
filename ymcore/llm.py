@@ -39,6 +39,35 @@ from typing import Any, Callable, Optional, Type
 from pydantic import BaseModel, ValidationError
 
 log = logging.getLogger("ymcore.llm")
+_provider_keys_seen: dict[str, str | None] = {}
+_rate_lock = threading.Lock()
+_provider_next_call: dict[str, float] = {}
+
+
+def _wait_provider_interval(provider_name: str) -> None:
+    """Serialize request starts per provider when a batch sets a minimum interval."""
+    interval = max(0.0, float(os.getenv("YM_LLM_MIN_INTERVAL", "0")))
+    if interval <= 0:
+        return
+    with _rate_lock:
+        now = time.monotonic()
+        wait = max(0.0, _provider_next_call.get(provider_name, 0.0) - now)
+        if wait:
+            time.sleep(wait)
+        _provider_next_call[provider_name] = time.monotonic() + interval
+
+
+def _refresh_key_file_and_circuits() -> None:
+    """Refresh local credentials and reopen a provider after its key changes."""
+    from .key_config import refresh_api_keys
+    refresh_api_keys()
+    for name, env_name in (("nvidia", "NVIDIA_API_KEY"), ("gemini", "GEMINI_API_KEY")):
+        key = os.getenv(env_name)
+        if name in _provider_keys_seen and _provider_keys_seen[name] != key:
+            provider = _PROVIDERS.get(name)
+            if provider is not None:
+                provider.circuit.record_success()
+        _provider_keys_seen[name] = key
 
 
 class LLMUnavailable(RuntimeError):
@@ -389,6 +418,7 @@ def _bump(key: str, purpose: str):
 
 
 def enabled() -> bool:
+    _refresh_key_file_and_circuits()
     if os.getenv("YM_LLM_DISABLED", "0") == "1":
         return False
     if _test_responder is not None:
@@ -398,6 +428,7 @@ def enabled() -> bool:
 
 def available() -> bool:
     """True when at least one provider is configured and its circuit is closed."""
+    _refresh_key_file_and_circuits()
     if not enabled():
         return False
     if _test_responder is not None:
@@ -507,6 +538,7 @@ def generate_json(
         _bump("failures", purpose)
         raise LLMUnavailable(f"test responder produced invalid output: {last}")
 
+    _refresh_key_file_and_circuits()
     order = [x.strip() for x in (order or os.getenv("YM_LLM_ORDER", DEFAULT_ORDER)).split(",") if x.strip()]
     rnd = random.Random()
     for pname in order:
@@ -523,6 +555,7 @@ def generate_json(
         while attempt < max_attempts:
             attempt += 1
             try:
+                _wait_provider_interval(pname)
                 raw = provider.complete(system, current_prompt, temperature=temperature,
                                         max_tokens=tokens, timeout=timeout, images=images)
             except _AuthError as e:

@@ -2392,3 +2392,6 @@ select optgroup {
 .ym-btn.ym-q-next:hover:not(:disabled) {
   filter: brightness(1.08);
 }
+/* Suppress the Google Translate top banner while retaining the page language control. */
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important;visibility:hidden!important;height:0!important;max-height:0!important}
+html,body{top:0!important}

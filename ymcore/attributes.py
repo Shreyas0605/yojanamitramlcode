@@ -244,6 +244,12 @@ INSTITUTION_TYPE = _opts(("government", "Government", ["govt", "government insti
                          ("open_distance", "Open / Distance", ["distance", "open", "correspondence", "open university"]),
                          ("not_applicable", "Not Applicable", ["na", "n/a"]))
 
+WORK_SECTOR = _opts(("government", "Government", ["public sector", "government sector"]),
+                    ("private", "Private", ["private sector"]),
+                    ("unorganised", "Unorganised / informal", ["informal", "unorganised sector", "unorganized"]),
+                    ("agriculture", "Agriculture", ["farming", "agricultural"]),
+                    ("not_working", "Not working", ["not employed", "not applicable"]))
+
 DISABILITY_TYPE = _opts(("visual", "Visual Impairment", ["blind", "blindness", "low vision", "visual"]),
                         ("hearing", "Hearing Impairment", ["deaf", "hearing"]),
                         ("locomotor", "Locomotor Disability", ["locomotor", "orthopedic", "orthopaedic"]),
@@ -310,6 +316,8 @@ _ATTRS: list[Attr] = [
     # ---------------------------------------------------------------- personal
     Attr("date_of_birth", "Date of birth", DATE, "What is your date of birth?", "personal",
          column="dob", codec="date"),
+    Attr("pin_code", "PIN code", TEXT, "What is your PIN code?", "location"),
+    Attr("address", "Residential address", TEXT, "What is your residential address?", "location"),
     Attr("age", "Age", INT, "How old are you (in completed years)?", "personal", unit="years", min=0, max=120,
          ttl_days=YEAR, column="age", codec="int", ask_via="date_of_birth"),
     Attr("gender", "Gender", ENUM, "What is your gender?", "personal", GENDER, column="gender", codec="enum"),
@@ -352,6 +360,8 @@ _ATTRS: list[Attr] = [
          ttl_days=TWO_YEARS, column="block_taluk", codec="text"),
     Attr("residence_area", "Area type", ENUM, "Do you live in a rural, urban or semi-urban area?", "location",
          RESIDENCE, ttl_days=TWO_YEARS, column="residence", codec="enum"),
+    Attr("has_senior_citizen_at_home", "Senior citizen at home", BOOL,
+         "Does your household include a senior citizen?", "family"),
     Attr("is_rural", "Lives in a rural area", BOOL, "Do you live in a rural area (village)?", "location",
          ask_via="residence_area"),
     Attr("is_urban", "Lives in an urban area", BOOL, "Do you live in an urban area (town or city)?", "location",
@@ -414,6 +424,7 @@ _ATTRS: list[Attr] = [
          ttl_days=YEAR, column="occupation", codec="enum"),
     Attr("employment_status", "Employment status", ENUM, "What is your current employment status?",
          "occupation", EMPLOYMENT_STATUS, ttl_days=YEAR, column="employment_status", codec="enum"),
+    Attr("work_sector", "Work sector", ENUM, "Which sector do you work in?", "occupation", WORK_SECTOR),
     Attr("is_student", "Currently a student", BOOL, "Are you currently studying (enrolled as a student)?",
          "education", ttl_days=YEAR, ask_via="education_status"),
     Attr("is_farmer", "Farmer", BOOL, "Are you a farmer (do you cultivate land)?", "occupation",
@@ -560,6 +571,7 @@ _ATTRS: list[Attr] = [
     Attr("achievement_certificates", "Achievement certificates", MULTI,
          "Which of these certificates do you hold?", "documents", ACHIEVEMENTS, ttl_days=THREE_YEARS,
          column="achievement_certificates", codec="json_list"),
+    Attr("profile_notes", "Additional profile notes", TEXT, "Is there anything else we should know?", "other"),
 ]
 
 STATIC: dict[str, Attr] = {a.id: a for a in _ATTRS}

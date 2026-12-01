@@ -42,6 +42,8 @@ import html as html_lib
 
 # Load environment variables (.env)
 load_dotenv()
+from ymcore.key_config import refresh_api_keys
+refresh_api_keys()
 
 import logging
 import traceback
@@ -80,6 +82,17 @@ if hasattr(sys.stdout, 'reconfigure'):
     
 # Initialize Flask app
 app = Flask(__name__, static_folder='static')
+
+
+@app.before_request
+def _refresh_ai_provider_keys():
+    """Reload an edited api_keys.env before handling the next web request."""
+    global GEMINI_API_KEY
+    changed = refresh_api_keys()
+    if changed:
+        GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+        if GEMINI_API_KEY:
+            genai.configure(api_key=GEMINI_API_KEY)
 _production = bool(os.getenv('RENDER') or os.getenv('VERCEL') or os.getenv('FLASK_ENV') == 'production')
 _configured_secret = os.getenv('SECRET_KEY')
 if _production and not _configured_secret:
@@ -3192,7 +3205,7 @@ def analyze_scheme_readiness_ai(scheme_id):
     - "text": Detailed, specific explanation.
     - "type": "success" | "warning" | "error" | "info"
     - "icon": A FontAwesome icon class (e.g. "fa-circle-check", "fa-circle-exclamation", "fa-circle-xmark", "fa-circle-info").
-    - "question": (ONLY IF type is 'warning' or 'partial') A highly specific, natural language question directly asking the applicant to resolve the missing information.
+    - "question": (ONLY IF type is 'warning' or 'partial') A clear, specific, natural-language question the applicant can answer. Never expose a raw field name such as visitor_status or ask "Do you meet this requirement?" If the scheme accepts every value for a field, classify it as success or info and do not ask about it.
     
     Format the output purely as valid JSON without markdown wrapping.
     CRITICAL: In the "text" and "question" fields, ABSOLUTELY NO MARKDOWN STARS (**) OR BRACKETS ([]) ALLOWED. Use plain text only.
@@ -3243,9 +3256,21 @@ def analyze_scheme_readiness_ai(scheme_id):
                 item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
                 if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
                     item['type'] = 'warning'
+                item_title_key = re.sub(r'[^a-z0-9]+', '_', item['title'].lower()).strip('_')
+                item_detail = ' '.join(str(item.get(k) or '') for k in ('text', 'description', 'reason'))
+                unrestricted_visitors = re.search(
+                    r'\b(?:accepts?|welcomes?|open to)\s+(?:any|all)\b.{0,100}\bvisitors?\b',
+                    item_detail, re.IGNORECASE
+                )
+                if item_title_key in {'visitor_status', 'visitor_type'} and unrestricted_visitors:
+                    item['type'] = 'success'
+                    item['text'] = 'This scheme accepts visitors of any status, so no additional confirmation is needed.'
+                    item.pop('question', None)
+                    item.pop('question_id', None)
                 if item.get('type') in ['warning', 'partial']:
-                    if not item.get('question'):
-                        item['question'] = f"Do you meet this requirement: {item['title']}?"
+                    readable_title = re.sub(r'[_-]+', ' ', item['title']).strip().lower()
+                    if not item.get('question') or re.match(r'^\s*do you meet this requirement\b', str(item['question']), re.I):
+                        item['question'] = f"Can you confirm your {readable_title} for this scheme?"
                     if not isinstance(item.get('options'), list) or not item.get('options'):
                         item['options'] = ['Yes', 'No']
                     h_str = f"{scheme_id}_{item.get('title','')}_{item.get('question','')}".encode('utf-8')
@@ -3276,7 +3301,21 @@ def analyze_scheme_readiness_ai(scheme_id):
                         item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
                         if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
                             item['type'] = 'warning'
-                        if item.get('type') in ['warning', 'partial'] and item.get('question'):
+                        item_title_key = re.sub(r'[^a-z0-9]+', '_', item['title'].lower()).strip('_')
+                        item_detail = ' '.join(str(item.get(k) or '') for k in ('text', 'description', 'reason'))
+                        unrestricted_visitors = re.search(
+                            r'\b(?:accepts?|welcomes?|open to)\s+(?:any|all)\b.{0,100}\bvisitors?\b',
+                            item_detail, re.IGNORECASE
+                        )
+                        if item_title_key in {'visitor_status', 'visitor_type'} and unrestricted_visitors:
+                            item['type'] = 'success'
+                            item['text'] = 'This scheme accepts visitors of any status, so no additional confirmation is needed.'
+                            item.pop('question', None)
+                            item.pop('question_id', None)
+                        if item.get('type') in ['warning', 'partial']:
+                            readable_title = re.sub(r'[_-]+', ' ', item['title']).strip().lower()
+                            if not item.get('question') or re.match(r'^\s*do you meet this requirement\b', str(item['question']), re.I):
+                                item['question'] = f"Can you confirm your {readable_title} for this scheme?"
                             h_str = f"{scheme_id}_{item.get('title','')}_{item.get('question','')}".encode('utf-8')
                             item['question_id'] = hashlib.md5(h_str).hexdigest()
                     result['powered_by'] = 'nvidia'
