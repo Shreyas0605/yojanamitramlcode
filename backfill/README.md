@@ -12,6 +12,16 @@ below apply only to this batch process.
 | 3. Export, local import, report (repeatable) | `powershell -ExecutionPolicy Bypass -File backfill\finish.ps1` | `backfill\export\`, the local DB's two rule tables (after an automatic verified backup), `BACKFILL_REPORT.md`, `manual_review.csv` |
 
 * **Progress:** `backfill\logs\build.log` shows `done / failed / remaining`.
+* **To resume after an interruption** (the script skips finished schemes), use PowerShell with these
+  settings:
+
+  ```
+  $env:DATABASE_URL='sqlite:///C:/Users/<you>/Desktop/yojana/backfill/work.db'; $env:YM_LLM_ORDER='nvidia,nvidia_alt'
+  venv\Scripts\python scripts\build_requirement_sets.py --workers 24 --request-interval 0
+  ```
+
+  The build script's own defaults (`--workers 1 --request-interval 5`, added on 2026-12-01 to avoid bursts)
+  are about 20× slower. At 24 workers the free NVIDIA endpoint returned no rate-limit errors.
 * **Results:** `backfill\BACKFILL_REPORT.md`.
 * **Schemes needing a person:** `backfill\manual_review.csv`.
 
