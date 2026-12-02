@@ -61,6 +61,17 @@ static/frames/
 !static/img/register.png
 !static/img/auth-background.png
 
+# Standalone deterministic extractor source, benchmarks, tests and JSON outputs
+!deterministic_extractor/
+!deterministic_extractor/*.json
+!deterministic_extractor/**/*.json
+!deterministic_extractor/**/*.md
+!deterministic_extractor/**/*.py
+!deterministic_extractor/tests/
+!deterministic_extractor/tests/*.py
+# Keep the per-scheme working/checkpoint tree local; publish the verified archive instead.
+deterministic_extractor/output/
+
 # Static/Uploads (Private user documents)
 static/uploads/
 static/uploads/documents/
