@@ -1,0 +1,9 @@
+# the project root ignores *.json and *test*.py; here they are deliverables
+!*.json
+!**/*.json
+!**/*test*.py
+.venv/
+__pycache__/
+.pytest_cache/
+# reproducible copy of data/scheme_catalog.json.gz (tools/snapshot_inputs.py)
+inputs/catalogue.json.gz

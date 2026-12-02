@@ -1,0 +1,79 @@
+{
+ "scheme_id": 4338,
+ "scheme_name": "Research Grant For In-Service Faculty Members",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 2892 (char 2891)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting ',' delimiter: line 1 column 2892 (char 2891)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 149,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4338,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:27:00",
+    "ok": true,
+    "input_tokens": 8808,
+    "output_tokens": 16000,
+    "latency_s": 133.64,
+    "attempts": 1,
+    "raw": "4338_extraction_1796194754062.json"
+   },
+   {
+    "scheme_id": 4338,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:29:14",
+    "ok": true,
+    "input_tokens": 8852,
+    "output_tokens": 16000,
+    "latency_s": 124.24,
+    "attempts": 3,
+    "raw": "4338_extraction_repair_1796194884728.json"
+   }
+  ],
+  "input_tokens": 17660,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 381,
+  "target_audience": 48,
+  "eligibility": 1067,
+  "exclusions": 567,
+  "benefits": 1438,
+  "application_process": 6267
+ }
+}

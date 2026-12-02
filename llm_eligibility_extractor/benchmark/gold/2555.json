@@ -1,0 +1,44 @@
+{"scheme_id": 2555, "annotator": "annotator-D",
+ "statements": {
+  "S1": "description", "S2": "benefit", "S3": "eligibility_condition", "S4": "benefit",
+  "S5": "benefit", "S6": "benefit", "S7": "benefit", "S8": "benefit", "S9": "benefit",
+  "S10": "benefit", "S11": "benefit", "S12": "benefit", "S13": "benefit", "S14": "benefit",
+  "S15": "description", "S16": "eligibility_condition", "S17": "description",
+  "S18": "benefit", "S19": "benefit", "S20": "benefit", "S21": "benefit",
+  "S22": "application_instruction", "S23": "application_instruction", "S24": "application_instruction",
+  "S25": "irrelevant", "S26": "application_instruction",
+  "S27": "application_instruction", "S28": "application_instruction", "S29": "application_instruction",
+  "S30": "irrelevant", "S31": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S16"], "evidence_quote": "must be a resident and farmer of Arunachal Pradesh",
+   "concept": "applicant resides in Arunachal Pradesh", "attribute_key": "state", "operator": "equals", "value": "arunachal_pradesh",
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S16"], "evidence_quote": "must be a resident and farmer of Arunachal Pradesh",
+   "concept": "applicant is a farmer", "attribute_key": "is_farmer", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S3"], "evidence_quote": "for a loan amount exceeding 1.6 Lakhs in case of individuals",
+   "concept": "loan amount sought by an individual exceeds Rs 1.6 lakh (trigger for the collateral/guarantee requirement)", "attribute_key": "custom:loan_amount_sought", "operator": "greater_than", "value": 160000,
+   "unit": "INR", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S3"], "evidence_quote": "10 lakhs for SHGs/FPOs",
+   "concept": "loan amount sought by an SHG/FPO exceeds Rs 10 lakh (trigger for the collateral/guarantee requirement)", "attribute_key": "custom:loan_amount_sought", "operator": "greater_than", "value": 1000000,
+   "unit": "INR", "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S3"], "evidence_quote": "collateral security in the shape of land/property",
+   "concept": "beneficiary provides collateral security in the form of land/property", "attribute_key": "custom:provides_land_property_collateral", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S3"], "evidence_quote": "an acceptable guarantee",
+   "concept": "beneficiary provides an acceptable guarantee for the loan", "attribute_key": "custom:provides_acceptable_guarantee", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": [
+   "G1", "G2",
+   {"op": "OR", "items": [{"op": "NOT", "items": ["G3"]}, "G5", "G6"]},
+   {"op": "OR", "items": [{"op": "NOT", "items": ["G4"]}, "G5", "G6"]}
+ ]},
+ "custom_attributes": [
+  {"key": "custom:loan_amount_sought", "definition": "Amount of bank loan the applicant (individual, or SHG/FPO) seeks under the scheme", "data_type": "number", "unit": "INR", "values": null},
+  {"key": "custom:provides_land_property_collateral", "definition": "Applicant offers collateral security in the shape of land or property for the loan", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:provides_acceptable_guarantee", "definition": "Applicant offers a guarantee acceptable to the bank for the loan", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Only explicit eligibility rule is S16 (resident + farmer of Arunachal Pradesh). S3 collateral/guarantee is encoded as a conditional requirement that applies only when the loan exceeds Rs 1.6 lakh (individual) or Rs 10 lakh (SHG/FPO); S20-S21 restate the collateral-free limits as benefits. S22 says farmer/SHG/FPO may apply, which conflicts with S16 (applicant must be a farmer); no separate SHG/FPO applicant pathway encoded. S17 lists different fruits (apples, walnut, kiwi, persimmon) than the component list S5-S14; treated as description. S15 target audience metadata treated as description."
+}

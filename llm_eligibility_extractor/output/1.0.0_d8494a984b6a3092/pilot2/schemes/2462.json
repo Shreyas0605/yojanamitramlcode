@@ -1,0 +1,46 @@
+{
+ "scheme_id": 2462,
+ "scheme_name": "Pension Scheme for the Tappers in Small Rubber Plantations",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "provider: nvidia failed after 9 attempts: RateLimitError: Error code: 429"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "provider failure"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 42,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "providers": []
+ },
+ "source_sections": {
+  "description": 810,
+  "target_audience": 48,
+  "eligibility": 1228,
+  "benefits": 456,
+  "application_process": 1879
+ }
+}

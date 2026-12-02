@@ -1,0 +1,756 @@
+[
+ {
+  "key": "new:already_availed_state_incentive_scheme",
+  "display_name": "Already availed State Incentive Scheme with disbursement",
+  "definition": "Whether the unit has been registered, issued eligibility certificates, and had incentives sanctioned and disbursed under the respective State Incentive Scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "prior state incentive availed",
+   "state incentive disbursed"
+  ],
+  "related_but_distinct": [
+   "new:holds_state_scheme_eligibility_certificate_no_claim",
+   "x_registered_under_state_incentive_scheme"
+  ],
+  "verification": "Records of incentive sanction and disbursement under State Incentive Scheme",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "have been registered and for which eligibility certificates have been issued /incentives have been sanctioned and disbursed under the respective Incentive Scheme of the State"
+  ],
+  "definitions_seen": [
+   "Whether the unit has been registered, issued eligibility certificates, and had incentives sanctioned and disbursed under the respective State Incentive Scheme."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_under_state_incentive_scheme",
+   "x_infrastructure_already_sanctioned_under_other_scheme",
+   "x_already_availed_subsidy_other_scheme"
+  ]
+ },
+ {
+  "key": "new:course_level_or_type",
+  "display_name": "Course level or type",
+  "definition": "Whether the course is undergraduate first year, higher class, or professional course.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "higher_class",
+   "professional_course",
+   "undergraduate_first_year"
+  ],
+  "synonyms": [
+   "undergraduate (first year) or higher class, or professional course"
+  ],
+  "related_but_distinct": [
+   "x_enrolled_in_first_year_of_recognized_undergraduate_course",
+   "x_pursuing_eligible_professional_technical_course"
+  ],
+  "verification": "Course details from institution or admission letter",
+  "source_scheme_ids": [
+   4264
+  ],
+  "source_evidence": [
+   "undergraduate (first year) or higher class, or professional course"
+  ],
+  "definitions_seen": [
+   "Whether the course is undergraduate first year, higher class, or professional course."
+  ],
+  "confidence": 0.7,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_enrolled_in_first_year_of_recognized_undergraduate_course",
+   "x_completed_or_final_year_undergraduate",
+   "x_enrolled_first_year_ug_gb_pant_university"
+  ]
+ },
+ {
+  "key": "new:employed_in_operation_of_commercial_vehicles",
+  "display_name": "Employed in operation of commercial vehicles",
+  "definition": "Whether the person is employed in operating commercial vehicles such as cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "commercial vehicle driver",
+   "commercial vehicle operator",
+   "transport worker"
+  ],
+  "related_but_distinct": [
+   "occupation (general job category, not specific to commercial vehicles)",
+   "x_vehicle_used_for_commercial_purposes (concerns use of the vehicle, not the person's employment)"
+  ],
+  "verification": "Employment or engagement letter from a transport operator/owner, commercial driving licence, or vehicle registration with commercial permit in the applicant's name",
+  "source_scheme_ids": [
+   1309
+  ],
+  "source_evidence": [
+   "employed in the operation of commercial vehicles"
+  ],
+  "definitions_seen": [
+   "Whether the person is employed in operating commercial vehicles such as cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_receiving_vkry_vehicle_assistance",
+   "x_existing_cmry_vehicle_beneficiary",
+   "x_owns_four_wheeler_vehicle"
+  ]
+ },
+ {
+  "key": "new:enterprise_registered_with_appropriate_authority",
+  "display_name": "Enterprise registered with appropriate authority",
+  "definition": "Whether the enterprise (MSME) is registered with the appropriate government authority, such as Udyog Aadhaar or EM Part-II.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "EM Part-II registered",
+   "Udyog Aadhaar registered",
+   "registered with appropriate authority"
+  ],
+  "related_but_distinct": [
+   "has_aadhaar",
+   "x_is_msme"
+  ],
+  "verification": "Udyog Aadhaar / EM Part-II registration certificate or acknowledgement",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The enterprise must be registered with the appropriate authority"
+  ],
+  "definitions_seen": [
+   "Whether the enterprise (MSME) is registered with the appropriate government authority, such as Udyog Aadhaar or EM Part-II."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_msme_registered",
+   "x_is_msme_registered_micro_or_small_enterprise",
+   "x_enterprise_registered_with_udyam_or_msme_recognized_platform"
+  ]
+ },
+ {
+  "key": "new:holds_date_of_commencement_certificate_directorate_textiles",
+  "display_name": "Holds Date of Commencement Certificate from Director of Textiles",
+  "definition": "Whether the unit holds a Date of Commencement Certificate issued by the Director of Textiles.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "DCC certificate",
+   "Date of Commencement Certificate"
+  ],
+  "related_but_distinct": [
+   "new:production_start_date"
+  ],
+  "verification": "Date of Commencement Certificate issued by Director of Textiles",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "Date of Commencement Certificate"
+  ],
+  "definitions_seen": [
+   "Whether the unit holds a Date of Commencement Certificate issued by the Director of Textiles."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:holds_registration_certificate_directorate_textiles",
+   "new:holds_eligibility_certificate_directorate_textiles"
+  ],
+  "similar_existing_custom": [
+   "x_product_certificate_issued_after_scheme_implementation_guidelines_or_notified_date",
+   "x_covered_by_state_handloom_body_or_certificate",
+   "x_has_valid_income_certificate_issued_by_state_or_ut_government"
+  ]
+ },
+ {
+  "key": "new:holds_eligibility_certificate_directorate_textiles",
+  "display_name": "Holds Eligibility Certificate from Director of Textiles",
+  "definition": "Whether the unit holds an Eligibility Certificate issued by the Director of Textiles on satisfaction of arrangement.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Directorate of Textiles eligibility certificate",
+   "Eligibility Certificate"
+  ],
+  "related_but_distinct": [
+   "x_registered_under_state_incentive_scheme"
+  ],
+  "verification": "Eligibility Certificate issued by Director of Textiles",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "Eligibility Certificate issued by the Director of Textiles"
+  ],
+  "definitions_seen": [
+   "Whether the unit holds an Eligibility Certificate issued by the Director of Textiles on satisfaction of arrangement."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:holds_registration_certificate_directorate_textiles",
+   "new:holds_date_of_commencement_certificate_directorate_textiles"
+  ],
+  "similar_existing_custom": [
+   "x_registered_under_state_incentive_scheme",
+   "x_covered_by_state_handloom_body_or_certificate",
+   "x_has_valid_income_certificate_issued_by_state_or_ut_government"
+  ]
+ },
+ {
+  "key": "new:holds_registration_certificate_directorate_textiles",
+  "display_name": "Holds Registration Certificate from Director of Textiles",
+  "definition": "Whether the unit holds a Registration Certificate issued by the Director of Textiles.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Directorate of Textiles registration certificate",
+   "Registration Certificate"
+  ],
+  "related_but_distinct": [
+   "has_certificate",
+   "has_eligibility_certificate"
+  ],
+  "verification": "Registration Certificate issued by Director of Textiles",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "hold an Registration Certificate"
+  ],
+  "definitions_seen": [
+   "Whether the unit holds a Registration Certificate issued by the Director of Textiles."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:holds_date_of_commencement_certificate_directorate_textiles",
+   "new:holds_eligibility_certificate_directorate_textiles"
+  ],
+  "similar_existing_custom": [
+   "x_has_vessel_registration_certificate",
+   "x_has_iem_acknowledgment_or_state_directorate_registration",
+   "x_parent_has_valid_registration_certificate"
+  ]
+ },
+ {
+  "key": "new:holds_state_scheme_eligibility_certificate_no_claim",
+  "display_name": "Holds State Scheme eligibility certificate with no claim or sanction",
+  "definition": "Whether the unit has been registered and issued eligibility certificates under the respective State Incentive Scheme but no claim and sanction of incentive has been made.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "eligibility certificate without incentive sanction",
+   "state scheme certificate no claim"
+  ],
+  "related_but_distinct": [
+   "new:already_availed_state_incentive_scheme",
+   "x_registered_under_state_incentive_scheme"
+  ],
+  "verification": "Eligibility certificate records and incentive claim/sanction records",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "has been registered and for which eligibility certificates have been issued in terms of the respective Incentive Scheme of the State but no claim and sanction of incentive has been made"
+  ],
+  "definitions_seen": [
+   "Whether the unit has been registered and issued eligibility certificates under the respective State Incentive Scheme but no claim and sanction of incentive has been made."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_under_state_incentive_scheme",
+   "x_identified_in_survey_but_not_issued_ulb_vendor_documentation",
+   "x_claims_same_incentive_on_same_component_under_state_and_central_scheme"
+  ]
+ },
+ {
+  "key": "new:institution_is_government_or_recognized",
+  "display_name": "Institution is government or recognized",
+  "definition": "Whether the educational institution is government-run or recognized by an appropriate authority.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "government or recognized institution"
+  ],
+  "related_but_distinct": [
+   "institution_type"
+  ],
+  "verification": "Institution recognition certificate or government affiliation",
+  "source_scheme_ids": [
+   4264
+  ],
+  "source_evidence": [
+   "government or recognized institution"
+  ],
+  "definitions_seen": [
+   "Whether the educational institution is government-run or recognized by an appropriate authority."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_institution_is_recognized",
+   "x_institution_is_government_or_government_recognized",
+   "x_studying_in_government_or_private_recognized_institution"
+  ]
+ },
+ {
+  "key": "new:institution_state",
+  "display_name": "Institution state",
+  "definition": "The state or union territory where the educational institution is located.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "andaman_and_nicobar_islands",
+   "andhra_pradesh",
+   "arunachal_pradesh",
+   "assam",
+   "bihar",
+   "chandigarh",
+   "chhattisgarh",
+   "dadra_and_nagar_haveli_and_daman_and_diu",
+   "delhi",
+   "goa",
+   "gujarat",
+   "haryana",
+   "himachal_pradesh",
+   "jammu_and_kashmir",
+   "jharkhand",
+   "karnataka",
+   "kerala",
+   "ladakh",
+   "lakshadweep",
+   "madhya_pradesh",
+   "maharashtra",
+   "manipur",
+   "meghalaya",
+   "mizoram",
+   "nagaland",
+   "odisha",
+   "puducherry",
+   "punjab",
+   "rajasthan",
+   "sikkim",
+   "tamil_nadu",
+   "telangana",
+   "tripura",
+   "uttar_pradesh",
+   "uttarakhand",
+   "west_bengal"
+  ],
+  "synonyms": [
+   "institution located in",
+   "located in Delhi"
+  ],
+  "related_but_distinct": [
+   "state"
+  ],
+  "verification": "Institution address or affiliation details",
+  "source_scheme_ids": [
+   4264
+  ],
+  "source_evidence": [
+   "located in Delhi"
+  ],
+  "definitions_seen": [
+   "The state or union territory where the educational institution is located."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_employee_of_university_college_educational_institution_or_government",
+   "x_is_resident_of_state_ut",
+   "x_nominator_is_state_government_or_union_territory_administration"
+  ]
+ },
+ {
+  "key": "new:investment_focused_on_safety_enhancement",
+  "display_name": "Investment focused on safety enhancement",
+  "definition": "Whether the investment in new plant, machinery and equipment is focused towards enhancing safety (eligible for subsidy under the scheme).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "investment for safety measures",
+   "safety-focused investment"
+  ],
+  "related_but_distinct": [
+   "x_assistance_for_plant_machinery_equipment"
+  ],
+  "verification": "Details of plant, machinery and equipment purchased and their safety focus",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "Investments in new plant, machinery and equipments focussed towards enhancing safety"
+  ],
+  "definitions_seen": [
+   "Whether the investment in new plant, machinery and equipment is focused towards enhancing safety (eligible for subsidy under the scheme)."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_availed_other_subsidy_same_plant_machinery_equipment",
+   "x_prior_incentives_on_plant_machinery_equipment",
+   "x_minimum_investment_plant_machinery"
+  ]
+ },
+ {
+  "key": "new:is_eligible_implementing_organisation",
+  "display_name": "Eligible Implementing Organisation",
+  "definition": "Whether the organisation is an eligible implementing organisation under the scheme, such as an industry association, textile company, export council, or related eligible organization.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [],
+  "related_but_distinct": [
+   "applies_as_organisation",
+   "x_is_implementing_agency",
+   "x_is_industry_association_or_chamber"
+  ],
+  "verification": "Registration certificate, organisation profile, or empanelment application",
+  "source_scheme_ids": [
+   3264
+  ],
+  "source_evidence": [
+   "industry association, textile company, export council, or other related eligible organization"
+  ],
+  "definitions_seen": [
+   "Whether the organisation is an eligible implementing organisation under the scheme, such as an industry association, textile company, export council, or related eligible organization."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_industry_association_or_chamber",
+   "x_is_eligible_organiser_type",
+   "x_is_professional_or_industry_association"
+  ]
+ },
+ {
+  "key": "new:is_enrolled_or_admitted",
+  "display_name": "Is enrolled in or admitted to a course",
+  "definition": "Whether the applicant is currently enrolled in or has been admitted to a course of study.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "currently enrolled in or admitted to"
+  ],
+  "related_but_distinct": [
+   "x_is_currently_enrolled_as_student"
+  ],
+  "verification": "Admission letter or enrollment certificate from the institution",
+  "source_scheme_ids": [
+   4264
+  ],
+  "source_evidence": [
+   "currently enrolled in or admitted to"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is currently enrolled in or has been admitted to a course of study."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_currently_enrolled_in_any_course_or_stream",
+   "x_currently_enrolled_in_graduate_course",
+   "x_enrolled_in_maharashtra_govt_recognized_school"
+  ]
+ },
+ {
+  "key": "new:is_regular_student",
+  "display_name": "Is a regular student",
+  "definition": "Whether the applicant is a regular student (as opposed to private, distance, or correspondence mode).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "regular student"
+  ],
+  "related_but_distinct": [
+   "is_student",
+   "x_is_regular_student_in_recognized_institution"
+  ],
+  "verification": "Enrollment certificate or bonafide certificate from the institution",
+  "source_scheme_ids": [
+   4264
+  ],
+  "source_evidence": [
+   "regular student"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a regular student (as opposed to private, distance, or correspondence mode)."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_pursuing_postgraduate_course_through_correspondence_or_distance_education",
+   "x_phd_distance_education_mode",
+   "x_is_distance_mode_education"
+  ]
+ },
+ {
+  "key": "new:item_of_manufacture_on_restrictive_list",
+  "display_name": "Item of manufacture on restrictive list",
+  "definition": "Whether the item of manufacture falls in the restrictive list notified by the State Government (disqualifying if true).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "item in State Government restrictive list",
+   "manufacture in restrictive list"
+  ],
+  "related_but_distinct": [
+   "x_on_restrictive_list"
+  ],
+  "verification": "Notification/list of restrictive items issued by the State Government; product classification",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The item of manufacture should not fall in the restrictive list"
+  ],
+  "definitions_seen": [
+   "Whether the item of manufacture falls in the restrictive list notified by the State Government (disqualifying if true)."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_on_restrictive_list",
+   "x_machinery_new_benchmarked_from_notified_manufacturers",
+   "x_beneficiary_on_central_or_state_ut_obc_list"
+  ]
+ },
+ {
+  "key": "new:mandatory_institution_fees_paid",
+  "display_name": "Mandatory Institution Fees Paid",
+  "definition": "Whether the mandatory fees, including prescribed tuition and examination fees, at the applicant's institution are paid.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "fees paid",
+   "mandatory fees paid"
+  ],
+  "related_but_distinct": [
+   "examination fee amount",
+   "scholarship amount",
+   "tuition fee amount"
+  ],
+  "verification": "Fee receipt or institution certification showing mandatory fees paid",
+  "source_scheme_ids": [
+   1643
+  ],
+  "source_evidence": [
+   "mandatory fees, including prescribed tuition and examination fees, are paid"
+  ],
+  "definitions_seen": [
+   "Whether the mandatory fees, including prescribed tuition and examination fees, at the applicant's institution are paid."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_paid_ip_fees",
+   "x_school_tuition_fees_less_than_1500_per_month",
+   "x_subscription_fees_paid_for_at_least_3_continuous_years"
+  ]
+ },
+ {
+  "key": "new:production_start_date",
+  "display_name": "Production start date",
+  "definition": "The date on which the unit commenced production.",
+  "data_type": "date",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "date of commencement of production",
+   "production commencement date"
+  ],
+  "related_but_distinct": [
+   "x_production_started_on_or_after_2003_04_03",
+   "x_production_started_on_or_after_2009_08_05",
+   "x_production_started_on_or_after_april_2020"
+  ],
+  "verification": "Date of Commencement Certificate issued by Director of Textiles",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "started production on or after 1st April 2022"
+  ],
+  "definitions_seen": [
+   "The date on which the unit commenced production."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_commenced_commercial_production",
+   "x_commercial_production_after_scheme_publication",
+   "x_commenced_before_2017_04_01"
+  ]
+ },
+ {
+  "key": "new:registered_with_andhra_pradesh_bocwwb",
+  "display_name": "Registered with Andhra Pradesh Building and Other Construction Workers Welfare Board",
+  "definition": "Whether the applicant holds active registration as a construction worker with the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "registered construction worker under AP BOCWWB"
+  ],
+  "related_but_distinct": [
+   "is_registered_construction_worker",
+   "x_registered_with_apbocwwb (Arunachal Pradesh board)"
+  ],
+  "verification": "Registration certificate or card issued by the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+  "source_scheme_ids": [
+   1053
+  ],
+  "source_evidence": [
+   "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+  ],
+  "definitions_seen": [
+   "Whether the applicant holds active registration as a construction worker with the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_with_puducherry_bocwwb",
+   "x_registered_with_telangana_bocwwb",
+   "x_registered_with_assam_bocwwb"
+  ]
+ },
+ {
+  "key": "new:safety_audit_conducted_by_recognized_iso_certified_agency",
+  "display_name": "Safety audit conducted by recognized ISO-certified agency",
+  "definition": "Whether the safety audit is performed by auditors from an agency recognized and ISO-certified.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "audit by ISO-certified agency",
+   "recognized ISO-certified auditor"
+  ],
+  "related_but_distinct": [
+   "x_has_noc_or_clu_if_applicable",
+   "x_is_msme"
+  ],
+  "verification": "Safety audit report issued by a recognized ISO-certified agency",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The safety audit must be conducted by auditors from a recognized ISO-certified agency"
+  ],
+  "definitions_seen": [
+   "Whether the safety audit is performed by auditors from an agency recognized and ISO-certified."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_tool_is_certified",
+   "x_audit_by_recognized_institution_or_consultant",
+   "x_has_energy_water_audit_certificate"
+  ]
+ },
+ {
+  "key": "new:unit_in_commercial_production",
+  "display_name": "Unit in commercial production",
+  "definition": "Whether the industrial unit is in commercial production (as distinct from regular production at disbursement or being a closed unit).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "commercial production",
+   "in commercial production"
+  ],
+  "related_but_distinct": [
+   "x_in_commercial_production_at_disbursement",
+   "x_in_regular_production_at_disbursement",
+   "x_is_closed_unit"
+  ],
+  "verification": "Production records or self-declaration of commercial production",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The units should be in commercial production"
+  ],
+  "definitions_seen": [
+   "Whether the industrial unit is in commercial production (as distinct from regular production at disbursement or being a closed unit)."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_in_regular_production_at_disbursement",
+   "x_commenced_commercial_production",
+   "x_in_commercial_production_at_disbursement"
+  ]
+ },
+ {
+  "key": "new:unit_in_textile_manufacturing_or_processing",
+  "display_name": "Unit in textile manufacturing or processing",
+  "definition": "Whether the unit is engaged in the manufacturing and processing of textiles, apparel and technical textiles products.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "textile manufacturing unit",
+   "textile processing unit"
+  ],
+  "related_but_distinct": [
+   "x_is_textile_unit"
+  ],
+  "verification": "Industry registration or Udyam certificate indicating textile sector activity",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "Industries in the manufacturing and processing of textiles, apparel and technical textiles products."
+  ],
+  "definitions_seen": [
+   "Whether the unit is engaged in the manufacturing and processing of textiles, apparel and technical textiles products."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_textile_unit",
+   "x_eligible_textile_activity",
+   "x_is_undergraduate_student_or_personnel_in_technical_textiles"
+  ]
+ }
+]

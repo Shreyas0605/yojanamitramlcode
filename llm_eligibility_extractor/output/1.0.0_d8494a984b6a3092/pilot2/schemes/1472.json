@@ -1,0 +1,1503 @@
+{
+ "scheme_id": 1472,
+ "scheme_name": "Scheme for SSI / MSI Sector (PIPDIC)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must belong to the Small Scale or Medium Scale sector.",
+   "source_start": 4,
+   "source_end": 72,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant belongs to Small Scale or Medium Scale sector",
+   "attribute_key": "new:enterprise_scale_sector",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for enterprise scale sector membership; this is a distinct scheme-specific concept.",
+   "operator": "in",
+   "value": [
+    "small_scale",
+    "medium_scale"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant organization must be one of the following forms:",
+   "source_start": 77,
+   "source_end": 139,
+   "statement_ids": [
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "condition_text": "Applicant organization is one of: Proprietary Concern, Partnership Firm, Co-operative Society, Private Limited Company, Public Limited Company",
+   "attribute_key": "new:organization_form",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers organization legal form; this is a distinct scheme-specific concept.",
+   "operator": "in",
+   "value": [
+    "proprietary_concern",
+    "partnership_firm",
+    "co-operative_society",
+    "private_limited_company",
+    "public_limited_company"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The loan application purpose must be for one of the following purposes:",
+   "source_start": 262,
+   "source_end": 333,
+   "statement_ids": [
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "condition_text": "Loan application purpose is one of: Setting-up New Small-Scale Units, Setting-up New Medium Scale Units, Expansion of Existing Units, Modernization of Existing Units, Diversification of Existing Units, or any other activities eligible for assistance under the scheme",
+   "attribute_key": "new:loan_application_purpose",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for loan application purpose; this is a distinct scheme-specific concept.",
+   "operator": "in",
+   "value": [
+    "setting_up_new_small_scale_units",
+    "setting_up_new_medium_scale_units",
+    "expansion_of_existing_units",
+    "modernization_of_existing_units",
+    "diversification_of_existing_units",
+    "other_eligible_activities"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The total project cost ceiling must not exceed ₹20,00,00,000/-.",
+   "source_start": 576,
+   "source_end": 639,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Total project cost does not exceed ₹20,00,00,000",
+   "attribute_key": "new:total_project_cost",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for total project cost; this is a distinct scheme-specific financial concept.",
+   "operator": "less_than_or_equal",
+   "value": 200000000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "business-entity",
+   "source_start": 12,
+   "source_end": 27,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is a business entity",
+   "attribute_key": "new:applicant_is_business_entity",
+   "attribute_status": "proposed",
+   "attribute_reason": "S5 restricts the scheme to business entities; no standard attribute covers this exact concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:enterprise_scale_sector",
+   "display_name": "Enterprise Scale Sector",
+   "definition": "Whether the applicant enterprise belongs to the Small Scale or Medium Scale sector as defined under the scheme.",
+   "data_type": "enum",
+   "values": [
+    "small_scale",
+    "medium_scale"
+   ],
+   "unit": null,
+   "synonyms": [
+    "SSI sector",
+    "MSI sector",
+    "small scale sector",
+    "medium scale sector"
+   ],
+   "related_but_distinct": [
+    "is_small_scale_organization",
+    "x_is_new_small_medium_manufacturing_enterprise_backward_block"
+   ],
+   "verification": "Enterprise registration documents, Udyam/Udyog Aadhaar, or PIPDIC sector classification",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1472
+   ],
+   "source_evidence": [
+    "The applicant must belong to the Small Scale or Medium Scale sector."
+   ]
+  },
+  {
+   "key": "new:organization_form",
+   "display_name": "Organization Form",
+   "definition": "The legal form of the applicant organization applying for the scheme.",
+   "data_type": "enum",
+   "values": [
+    "proprietary_concern",
+    "partnership_firm",
+    "co-operative_society",
+    "private_limited_company",
+    "public_limited_company"
+   ],
+   "unit": null,
+   "synonyms": [
+    "applicant organization form",
+    "legal entity type",
+    "business entity form"
+   ],
+   "related_but_distinct": [
+    "x_is_business_entity_type",
+    "x_is_proprietary_firm_partnership_firm_opc_llp_or_other_incorporated_establishment",
+    "x_is_partnership_firm_or_cooperative_society"
+   ],
+   "verification": "Certificate of incorporation, partnership deed, co-operative society registration certificate, or proprietorship registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1472
+   ],
+   "source_evidence": [
+    "The applicant organization must be one of the following forms:"
+   ]
+  },
+  {
+   "key": "new:loan_application_purpose",
+   "display_name": "Loan Application Purpose",
+   "definition": "The purpose for which the loan is being applied under the scheme.",
+   "data_type": "enum",
+   "values": [
+    "setting_up_new_small_scale_units",
+    "setting_up_new_medium_scale_units",
+    "expansion_of_existing_units",
+    "modernization_of_existing_units",
+    "diversification_of_existing_units",
+    "other_eligible_activities"
+   ],
+   "unit": null,
+   "synonyms": [
+    "purpose of loan",
+    "proposal type",
+    "activity type"
+   ],
+   "related_but_distinct": [
+    "x_setting_up_new_or_upgrading_unit",
+    "x_is_existing_enterprise_expansion_diversification",
+    "x_is_business_expansion_or_extension"
+   ],
+   "verification": "Loan application form stating the proposed purpose",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1472
+   ],
+   "source_evidence": [
+    "The loan application purpose must be for one of the following purposes:"
+   ]
+  },
+  {
+   "key": "new:total_project_cost",
+   "display_name": "Total Project Cost",
+   "definition": "The total cost of the project for which financial assistance is sought, including fixed assets such as land, building, machinery, equipment, and electricals.",
+   "data_type": "number",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "project cost",
+    "total cost of project",
+    "TFO"
+   ],
+   "related_but_distinct": [
+    "x_project_cost_min_10_lakh",
+    "x_project_cost_10_lakh_or_less",
+    "x_project_cost_within_limit",
+    "x_project_cost_not_exceeding_150000",
+    "x_machinery_cost_ceiling_25_lakh"
+   ],
+   "verification": "Project report, cost estimates, and quotations submitted with the loan application",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    1472
+   ],
+   "source_evidence": [
+    "The total project cost ceiling must not exceed ₹20,00,00,000/-."
+   ]
+  },
+  {
+   "key": "new:applicant_is_business_entity",
+   "display_name": "Applicant is a business entity",
+   "definition": "Whether the applicant is a business entity as opposed to an individual or other non-business applicant type.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "target audience is business entity",
+    "applicant type is business-entity"
+   ],
+   "related_but_distinct": [
+    "applies_as_organisation",
+    "is_self_employed",
+    "is_business_owner"
+   ],
+   "verification": "Organisation registration document or self-declaration of business entity status in the application form.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1472
+   ],
+   "source_evidence": [
+    "business-entity"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S76",
+    "S123"
+   ],
+   "text": "copies of PAN Card, Voters Identity, Ration Card, and Aadhaar Card"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S41"
+   ],
+   "text": "Access PIPDIC website, click Login, click New customer link, enter username, email-id, password, captcha, and click Register"
+  },
+  {
+   "statement_ids": [
+    "S45",
+    "S46"
+   ],
+   "text": "Use registered email-id to log in, enter OTP received by email, and click Login to access customer dashboard"
+  },
+  {
+   "statement_ids": [
+    "S50",
+    "S51"
+   ],
+   "text": "Update profile via Edit Profile, provide Name, Email, Contact Number, and Aadhaar Number, and click Submit"
+  },
+  {
+   "statement_ids": [
+    "S56",
+    "S57"
+   ],
+   "text": "Navigate from dashboard to Applications tab, select Applications > Loan Applications > Upto 25 Lakhs Application or Above 25 Lakhs Application"
+  },
+  {
+   "statement_ids": [
+    "S61",
+    "S62"
+   ],
+   "text": "Review checklist of General Terms and Conditions, interest rate structure, investigation fees, and collateral security norms; confirm documents gathered; click I Agree"
+  },
+  {
+   "statement_ids": [
+    "S66",
+    "S67"
+   ],
+   "text": "Fill multi-step loan application form with mandatory fields, select activity (Manufacturing, Job Work, Service) and proposal type (New Project, Expansion, Modernisation, Diversification, Others), specify Term Loan and Working Capital assistance amounts"
+  },
+  {
+   "statement_ids": [
+    "S71"
+   ],
+   "text": "Read and agree to declaration, tick I agree to terms checkbox, and click Submit"
+  },
+  {
+   "statement_ids": [
+    "S75"
+   ],
+   "text": "Enter Biodata of Promoter, Partner, or Director"
+  },
+  {
+   "statement_ids": [
+    "S80"
+   ],
+   "text": "Pay applicable application fee"
+  },
+  {
+   "statement_ids": [
+    "S84",
+    "S85"
+   ],
+   "text": "For online payment, verify details on payment summary page, click Pay, enter debit/credit card or banking details on PAYU BIZ gateway, click Pay Now, and confirm with SMS OTP"
+  },
+  {
+   "statement_ids": [
+    "S89",
+    "S90"
+   ],
+   "text": "Print or save application fee receipt as PDF"
+  },
+  {
+   "statement_ids": [
+    "S92"
+   ],
+   "text": "Track application status by clicking View My application and selecting the relevant loan application"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "Financial assistance (Term Loan) up to a maximum of ₹10,00,00,000 per project"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Loan proceeds may be used for acquiring fixed assets, including purchase of land, construction of buildings, and procurement of machinery, equipment, electricals, and miscellaneous fixed assets"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Maximum repayment period is 8 years, including a maximum moratorium period of 2 years"
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "Debt Equity Ratio (DER) must be 3:1 for loans up to ₹25,00,000"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Debt Equity Ratio (DER) must be 2:1 for loans above ₹25,00,000"
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Collateral security in the form of immovable property must be offered as per the lending policy of the corporation"
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "Valuation of properties offered as security must be assessed by engaging Chartered Engineers or valuers from the approved panel of the Corporation"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "For immovable property situated in the Union Territory of Puducherry, the value of the property offered must be not less than the amount of the term loan sanctioned"
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "For immovable property situated outside the Union Territory of Puducherry, the value of land with building offered must be not less than 150% of the loan amount"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "For property offered outside the Union Territory of Puducherry that is only land, its value must be not less than 200% of the loan amount"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "For units promoted by Women, Scheduled Caste, Scheduled Tribe, or Differently Abled persons, the value of the property to be offered as collateral security is fixed at 50% of the loan amount"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "application_instruction",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "description",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "description",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "ambiguous",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "ambiguous",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "ambiguous",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "ambiguous",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "ambiguous",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "ambiguous",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "ambiguous",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "ambiguous",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "ambiguous",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "ambiguous",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "ambiguous",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "application_instruction",
+  "S129": "application_instruction",
+  "S130": "application_instruction",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S43"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S54"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S59"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S64"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S69"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S73"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S78"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S82"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S86"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "Phrase 'Any other activities eligible for assistance under the scheme' does not specify which activities are included; the scope is undefined in the provided text."
+  },
+  {
+   "statement_ids": [
+    "S36",
+    "S43",
+    "S48",
+    "S54",
+    "S59",
+    "S64",
+    "S69",
+    "S73",
+    "S78",
+    "S82",
+    "S86"
+   ],
+   "reason": "Statement text is only 'True' with no eligibility meaning; appears to be a formatting artifact."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C5: added by the gap review; its place in the logic tree was set automatically"
+  ],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S5"
+   ],
+   "findings": [
+    {
+     "statement_id": "S5",
+     "verdict": "missing_condition",
+     "explanation": "S5 restricts the scheme to business entities, but no extracted condition covers applicant type. C1–C4 address sector, organisation form, loan purpose, and project cost only. This is an independent inclusion condition and should be extracted as a new condition."
+    },
+    {
+     "statement_id": "S6",
+     "verdict": "already_covered",
+     "explanation": "Covered by C1 (Small Scale or Medium Scale sector)."
+    },
+    {
+     "statement_id": "S7",
+     "verdict": "already_covered",
+     "explanation": "Covered by C2 (eligible organisation forms)."
+    },
+    {
+     "statement_id": "S8",
+     "verdict": "already_covered",
+     "explanation": "Covered by C2 (Proprietary Concern)."
+    },
+    {
+     "statement_id": "S9",
+     "verdict": "already_covered",
+     "explanation": "Covered by C2 (Partnership Firm)."
+    },
+    {
+     "statement_id": "S10",
+     "verdict": "already_covered",
+     "explanation": "Covered by C2 (Co-operative Society)."
+    },
+    {
+     "statement_id": "S11",
+     "verdict": "already_covered",
+     "explanation": "Covered by C2 (Private Limited Company)."
+    },
+    {
+     "statement_id": "S12",
+     "verdict": "already_covered",
+     "explanation": "Covered by C2 (Public Limited Company)."
+    },
+    {
+     "statement_id": "S13",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (loan application purpose)."
+    },
+    {
+     "statement_id": "S14",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (Setting-up New Small-Scale Units)."
+    },
+    {
+     "statement_id": "S15",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (Setting-up New Medium Scale Units)."
+    },
+    {
+     "statement_id": "S16",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (Expansion of Existing Units)."
+    },
+    {
+     "statement_id": "S17",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (Modernization of Existing Units)."
+    },
+    {
+     "statement_id": "S18",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (Diversification of Existing Units)."
+    },
+    {
+     "statement_id": "S19",
+     "verdict": "already_covered",
+     "explanation": "Covered by C3 (any other activities eligible for assistance under the scheme)."
+    },
+    {
+     "statement_id": "S20",
+     "verdict": "already_covered",
+     "explanation": "Covered by C4 (total project cost ceiling)."
+    },
+    {
+     "statement_id": "S21",
+     "verdict": "not_a_condition",
+     "explanation": "Describes a benefit (term loan up to ₹10,00,00,000), not an eligibility condition."
+    },
+    {
+     "statement_id": "S22",
+     "verdict": "not_a_condition",
+     "explanation": "Describes permitted use of loan proceeds, not an eligibility condition."
+    },
+    {
+     "statement_id": "S23",
+     "verdict": "not_a_condition",
+     "explanation": "Describes repayment terms, not an eligibility condition."
+    },
+    {
+     "statement_id": "S24",
+     "verdict": "not_a_condition",
+     "explanation": "Section heading for benefit disbursement criteria."
+    },
+    {
+     "statement_id": "S25",
+     "verdict": "not_a_condition",
+     "explanation": "Describes debt-equity ratio for loans up to ₹25,00,000, a benefit/loan term, not an eligibility condition."
+    },
+    {
+     "statement_id": "S26",
+     "verdict": "not_a_condition",
+     "explanation": "Describes debt-equity ratio for loans above ₹25,00,000, a benefit/loan term, not an eligibility condition."
+    },
+    {
+     "statement_id": "S27",
+     "verdict": "not_a_condition",
+     "explanation": "Section heading for collateral conditions under benefits."
+    },
+    {
+     "statement_id": "S28",
+     "verdict": "not_a_condition",
+     "explanation": "Describes collateral security requirement, a benefit/loan term, not an eligibility condition."
+    },
+    {
+     "statement_id": "S29",
+     "verdict": "not_a_condition",
+     "explanation": "Describes property valuation process, not an eligibility condition."
+    },
+    {
+     "statement_id": "S30",
+     "verdict": "not_a_condition",
+     "explanation": "Describes collateral valuation rule for property in Puducherry, not an eligibility condition."
+    },
+    {
+     "statement_id": "S31",
+     "verdict": "not_a_condition",
+     "explanation": "Describes collateral valuation rule for property outside Puducherry, not an eligibility condition."
+    },
+    {
+     "statement_id": "S32",
+     "verdict": "not_a_condition",
+     "explanation": "Describes collateral valuation rule for land-only property outside Puducherry, not an eligibility condition."
+    },
+    {
+     "statement_id": "S33",
+     "verdict": "not_a_condition",
+     "explanation": "Describes reduced collateral for special categories, a benefit/loan term, not an eligibility condition."
+    },
+    {
+     "statement_id": "S34",
+     "verdict": "not_a_condition",
+     "explanation": "Application process heading."
+    },
+    {
+     "statement_id": "S35",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S36",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S37",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S38",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S39",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S40",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S41",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S42",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S43",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S44",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S45",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S46",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S47",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S48",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S49",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S50",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S51",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S52",
+     "verdict": "not_a_condition",
+     "explanation": "Application process heading."
+    },
+    {
+     "statement_id": "S53",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S54",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S55",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S56",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S57",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S58",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S59",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S60",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S61",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S62",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S63",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S64",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S65",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S66",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S67",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S68",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S69",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S70",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S71",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S72",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S73",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S74",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S75",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S76",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S77",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S78",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S79",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S80",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S81",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S82",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S83",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S84",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S85",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S86",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S87",
+     "verdict": "not_a_condition",
+     "explanation": "Placeholder text, not a condition."
+    },
+    {
+     "statement_id": "S88",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S89",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S90",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S91",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S92",
+     "verdict": "not_a_condition",
+     "explanation": "Application process instruction."
+    },
+    {
+     "statement_id": "S93",
+     "verdict": "not_a_condition",
+     "explanation": "Application process step heading."
+    },
+    {
+     "statement_id": "S94",
+     "verdict": "not_a_condition",
+     "explanation": "Application fee information, not an eligibility condition."
+    },
+    {
+     "statement_id": "S95",
+     "verdict": "not_a_condition",
+     "explanation": "Application fee information, not an eligibility condition."
+    },
+    {
+     "statement_id": "S96",
+     "verdict": "not_a_condition",
+     "explanation": "Grievance redressal heading."
+    },
+    {
+     "statement_id": "S97",
+     "verdict": "not_a_condition",
+     "explanation": "Contact information, not an eligibility condition."
+    },
+    {
+     "statement_id": "S98",
+     "verdict": "not_a_condition",
+     "explanation": "Contact information, not an eligibility condition."
+    },
+    {
+     "statement_id": "S99",
+     "verdict": "not_a_condition",
+     "explanation": "Contact information, not an eligibility condition."
+    },
+    {
+     "statement_id": "S100",
+     "verdict": "not_a_condition",
+     "explanation": "Contact information, not an eligibility condition."
+    },
+    {
+     "statement_id": "S101",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process heading."
+    },
+    {
+     "statement_id": "S102",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S103",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S104",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S105",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S106",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S107",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S108",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S109",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S110",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process heading."
+    },
+    {
+     "statement_id": "S111",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S112",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S113",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S114",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S115",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S116",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S117",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S118",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S119",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S120",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S121",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S122",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S123",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S124",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S125",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S126",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S127",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S128",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S129",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S130",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S131",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S132",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S133",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S134",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S135",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S136",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S137",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process step heading."
+    },
+    {
+     "statement_id": "S138",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S139",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S140",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    },
+    {
+     "statement_id": "S141",
+     "verdict": "not_a_condition",
+     "explanation": "Duplicate application process instruction."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "application_instruction": 98,
+   "eligibility_condition": 16,
+   "benefit": 11,
+   "ambiguous": 11
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 141,
+  "classified": 141,
+  "condition_statements": 16,
+  "condition_statements_cited": 16,
+  "unresolved_items": 13
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1472,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:04:26",
+    "ok": true,
+    "input_tokens": 9069,
+    "output_tokens": 5172,
+    "latency_s": 50.15,
+    "attempts": 4,
+    "raw": "1472_extraction_1796200538068.json"
+   },
+   {
+    "scheme_id": 1472,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:05:38",
+    "ok": true,
+    "input_tokens": 9314,
+    "output_tokens": 4680,
+    "latency_s": 37.45,
+    "attempts": 2,
+    "raw": "1472_gap_review_1796200578528.json"
+   },
+   {
+    "scheme_id": 1472,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:06:18",
+    "ok": true,
+    "input_tokens": 5100,
+    "output_tokens": 13,
+    "latency_s": 0.61,
+    "attempts": 3,
+    "raw": "1472_independent_review_1796200586350.json"
+   }
+  ],
+  "input_tokens": 23483,
+  "output_tokens": 9865,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 689,
+  "target_audience": 58,
+  "eligibility": 644,
+  "exclusions": 6,
+  "benefits": 1560,
+  "application_process": 10568
+ }
+}

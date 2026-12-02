@@ -1,0 +1,183 @@
+{
+ "scheme_id": 758,
+ "scheme_name": "Financial Assistance and Grants to Sports Associations/ Clubs/ Sports Committees of Uttarakhand",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "recognized Sports Associations, Clubs, and Sports Committees",
+   "source_start": 7,
+   "source_end": 67,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a recognized sports association, club, or sports committee.",
+   "attribute_key": "x_is_recognized_sports_association_club_or_committee",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry: 'Is a recognized sports association, club, or sports committee'.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "in Uttarakhand",
+   "source_start": 68,
+   "source_end": 82,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant organisation is located in Uttarakhand.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence/location; scheme is specific to Uttarakhand.",
+   "operator": "equals",
+   "value": "uttarakhand",
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S10",
+    "S12"
+   ],
+   "text": "Apply for grants using the prescribed format, as per departmental rules."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "text": "Recognized associations, clubs, and sports committees will receive financial assistance as follows:"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "National-level competitions: ₹3.50 lakh"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "State-level competitions: ₹2.50 lakh"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "District-level competitions: ₹1.00 lakh"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Additionally, there is a provision to provide ₹2.50 lakh to players selected to represent at the international level."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "description",
+  "S12": "application_instruction",
+  "S13": "description"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 1,
+   "benefit": 5,
+   "application_instruction": 2
+  }
+ },
+ "coverage": {
+  "statements": 13,
+  "classified": 13,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 758,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:59:51",
+    "ok": true,
+    "input_tokens": 5382,
+    "output_tokens": 8151,
+    "latency_s": 116.91,
+    "attempts": 2,
+    "raw": "758_extraction_1796196710115.json"
+   }
+  ],
+  "input_tokens": 5382,
+  "output_tokens": 8151,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 450,
+  "target_audience": 120,
+  "eligibility": 162,
+  "benefits": 349,
+  "application_process": 863
+ }
+}

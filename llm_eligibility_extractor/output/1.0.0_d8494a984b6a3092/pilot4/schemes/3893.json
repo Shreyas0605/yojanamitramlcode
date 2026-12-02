@@ -1,0 +1,1004 @@
+{
+ "scheme_id": 3893,
+ "scheme_name": "Atal Pension Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The minimum age of joining APY is 18 years and maximum is 40 years.",
+   "source_start": 48,
+   "source_end": 115,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Age of joining APY is between 18 and 40 years inclusive.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches the concept, unit (years) and data type (integer).",
+   "operator": "between",
+   "value": [
+    18,
+    40
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The age of exit and start of pension is 60 years.",
+   "source_start": 119,
+   "source_end": 168,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Age of exit and start of pension is 60 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches the concept, unit (years) and data type (integer).",
+   "operator": "equals",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Subscriber contribution to APY shall be made through the facility of ‘auto-debit’ of the prescribed contribution amount from the savings bank account of the subscriber on monthly, quarterly or half-yearly basis.",
+   "source_start": 172,
+   "source_end": 383,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "Subscriber contribution shall be made through auto-debit from the savings bank account on monthly, quarterly or half-yearly basis.",
+   "attribute_key": "new:contribution_via_auto_debit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers auto-debit contribution facility; this is a distinct eligibility requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The subscribers are required to contribute the prescribed contribution amount from the age of joining APY till the age of  60 years.",
+   "source_start": 387,
+   "source_end": 519,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "Subscriber shall contribute the prescribed contribution amount from the age of joining APY till the age of 60 years.",
+   "attribute_key": "new:contribution_period_till_age_60",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers the obligation to contribute until age 60; this is a distinct eligibility requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "any citizen who is or has been an income tax payer, shall  not be eligible to join  APY.",
+   "source_start": 26,
+   "source_end": 114,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Citizen is or has been an income tax payer.",
+   "attribute_key": "x_is_or_has_been_income_tax_payer",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches the concept of being or having been an income tax payer.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "savings account holder",
+   "source_start": 71,
+   "source_end": 93,
+   "statement_ids": [
+    "S1"
+   ],
+   "condition_text": "Applicant holds a savings account.",
+   "attribute_key": "x_has_savings_bank_account_with_participating_bank",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "S1 requires the applicant to be a savings account holder; this custom attribute matches the concept exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "description",
+   "source_text": "who is not an income tax-payee",
+   "source_start": 129,
+   "source_end": 159,
+   "statement_ids": [
+    "S1"
+   ],
+   "condition_text": "Applicant is not an income tax-payee.",
+   "attribute_key": "x_is_or_has_been_income_tax_payer",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "S1 excludes income tax-payees; this custom attribute matches the concept exactly.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C7",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C5"
+     }
+    ]
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N_gap_C7",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C7"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:contribution_via_auto_debit",
+   "display_name": "Contribution via auto-debit",
+   "definition": "Whether the subscriber's contribution to APY is made through auto-debit facility from a savings bank account.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "auto-debit contribution",
+    "auto debit of premium"
+   ],
+   "related_but_distinct": [
+    "has_bank_account",
+    "aadhaar_bank_linked",
+    "x_consent_to_auto_debit_premium"
+   ],
+   "verification": "Bank account mandate or auto-debit authorization",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3893
+   ],
+   "source_evidence": [
+    "Subscriber contribution to APY shall be made through the facility of ‘auto-debit’ of the prescribed contribution amount from the savings bank account of the subscriber on monthly, quarterly or half-yearly basis."
+   ]
+  },
+  {
+   "key": "new:contribution_period_till_age_60",
+   "display_name": "Contribution period till age 60",
+   "definition": "Whether the subscriber is required to contribute the prescribed contribution amount from the age of joining APY till the age of 60 years.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "contribute till age 60",
+    "contribution period"
+   ],
+   "related_but_distinct": [
+    "age",
+    "x_loan_amount_within_maximum_limit"
+   ],
+   "verification": "Subscriber contribution record or scheme terms",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3893
+   ],
+   "source_evidence": [
+    "The subscribers are required to contribute the prescribed contribution amount from the age of joining APY till the age of  60 years."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C5",
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Guaranteed minimum pension amount of Rs. 1000/- per month or Rs. 2000/- per month or Rs. 3000/- per month or Rs. 4000/- per month or Rs. 5000/- per month, after the age of 60 years until death."
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "Guaranteed minimum pension amount to the spouse: After the subscriber’s demise, the spouse of the subscriber shall be entitled to receive the same pension amount as that of the subscriber, until death."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Return of the pension wealth to the nominee of the subscriber: After the demise of both the subscriber and the spouse, the nominee of the subscriber shall be entitled to receive the pension wealth, as accumulated till the subscriber’s age of 60 years."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Contributions to the Atal Pension Yojana (APY) are eligible for tax benefits similar to the National Pension System (NPS) under section 80CCD(1)."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "Voluntary exit: The subscriber shall be refunded only the contributions made by him to APY along with the net actual accrued income earned on his contributions (after deducting the account maintenance charges)."
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "However, in case of subscribers who joined the scheme before 31st March 2016 and have received the Government Co-Contribution, shall not receive the same including the accrued income earned thereon."
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "Option 1: In case of death of the subscriber before 60 years, option will be available to the spouse of the subscriber to continue contribution in the APY account of the subscriber, which can be maintained in the spouse’s name, for the remaining vesting period, till the original subscriber would have attained the age of 60 years."
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "The spouse of the subscriber shall be entitled to receive the same pension amount as the subscriber until death of the spouse."
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "Such APY account and pension amount would be in addition even if the spouse has his/her APY account and pension amount in own name."
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "Option 2: The entire accumulated pension corpus till date under APY will be returned to the spouse / nominee."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "exclusion",
+  "S21": "description",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: value encoded in attribute name 'new:contribution_period_till_age_60' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S15"
+    ],
+    "findings": [
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "S15 is a section header ('Age of joining and contribution period') and does not state an eligibility, exclusion, exception, or priority condition itself."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "missing_condition",
+      "explanation": "S1 states that the applicant must be a savings account holder and must not be an income tax-payee. Neither condition is covered by C1-C5. C5 covers the inverse (is or has been an income tax payer) but does not cite S1 and does not state the savings-account-holder requirement."
+     },
+     {
+      "statement_id": "S2",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the scheme's purpose (longevity risk, voluntary retirement savings) and does not impose an eligibility requirement."
+     },
+     {
+      "statement_id": "S3",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading only; no condition."
+     },
+     {
+      "statement_id": "S4",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the target audience qualitatively (poor, under-privileged, unorganized sector workers) without a checkable requirement."
+     },
+     {
+      "statement_id": "S5",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for a contribution chart; no condition."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "Link to a contribution chart PDF; no condition."
+     },
+     {
+      "statement_id": "S7",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for charges and fees; no condition."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "States that charges and overdue interest shall be levied; describes a consequence, not an eligibility condition."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "Describes how charges are prescribed; no condition."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for grievance redressal; no condition."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Describes how to raise a grievance; no condition."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "not_a_condition",
+      "explanation": "Describes grievance process steps; no condition."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Describes checking grievance status; no condition."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "Declares the target audience type as 'Individual'; not an eligibility condition."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading; no condition."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "already_covered",
+      "explanation": "Covered by C1 (age between 18 and 40 years inclusive)."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "already_covered",
+      "explanation": "Covered by C2 (age of exit and start of pension is 60 years)."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "already_covered",
+      "explanation": "Covered by C3 (auto-debit from savings bank account)."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "already_covered",
+      "explanation": "Covered by C4 (contribute from joining till age 60)."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "already_covered",
+      "explanation": "Covered by C5 (citizen is or has been an income tax payer)."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "not_a_condition",
+      "explanation": "Empty section heading; no condition."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for benefits; no condition."
+     },
+     {
+      "statement_id": "S23",
+      "verdict": "not_a_condition",
+      "explanation": "Introduces benefits; no condition."
+     },
+     {
+      "statement_id": "S24",
+      "verdict": "not_a_condition",
+      "explanation": "Describes a pension benefit; not an eligibility condition."
+     },
+     {
+      "statement_id": "S25",
+      "verdict": "not_a_condition",
+      "explanation": "Describes a spousal benefit; not an eligibility condition."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "not_a_condition",
+      "explanation": "Describes return of pension wealth to nominee; not an eligibility condition."
+     },
+     {
+      "statement_id": "S27",
+      "verdict": "not_a_condition",
+      "explanation": "Describes a tax benefit; not an eligibility condition."
+     },
+     {
+      "statement_id": "S28",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for voluntary exit; no condition."
+     },
+     {
+      "statement_id": "S29",
+      "verdict": "not_a_condition",
+      "explanation": "Describes refund on voluntary exit; not an eligibility condition."
+     },
+     {
+      "statement_id": "S30",
+      "verdict": "not_a_condition",
+      "explanation": "Describes treatment of government co-contribution on exit; not an eligibility condition."
+     },
+     {
+      "statement_id": "S31",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for death before 60; no condition."
+     },
+     {
+      "statement_id": "S32",
+      "verdict": "not_a_condition",
+      "explanation": "Describes an option for the spouse on death; not an eligibility condition."
+     },
+     {
+      "statement_id": "S33",
+      "verdict": "not_a_condition",
+      "explanation": "Describes spousal pension entitlement; not an eligibility condition."
+     },
+     {
+      "statement_id": "S34",
+      "verdict": "not_a_condition",
+      "explanation": "Clarifies that the spousal account is in addition to any own APY account; not an eligibility condition."
+     },
+     {
+      "statement_id": "S35",
+      "verdict": "not_a_condition",
+      "explanation": "Describes return of corpus to spouse/nominee; not an eligibility condition."
+     },
+     {
+      "statement_id": "S36",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for application process; no condition."
+     },
+     {
+      "statement_id": "S37",
+      "verdict": "not_a_condition",
+      "explanation": "Describes online account opening; not an eligibility condition."
+     },
+     {
+      "statement_id": "S38",
+      "verdict": "not_a_condition",
+      "explanation": "Describes login steps; not an eligibility condition."
+     },
+     {
+      "statement_id": "S39",
+      "verdict": "not_a_condition",
+      "explanation": "Describes filling basic and nominee details; not an eligibility condition."
+     },
+     {
+      "statement_id": "S40",
+      "verdict": "not_a_condition",
+      "explanation": "Describes giving consent for auto-debit; not an eligibility condition."
+     },
+     {
+      "statement_id": "S41",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for Process 2; no condition."
+     },
+     {
+      "statement_id": "S42",
+      "verdict": "not_a_condition",
+      "explanation": "Describes visiting a website; not an eligibility condition."
+     },
+     {
+      "statement_id": "S43",
+      "verdict": "not_a_condition",
+      "explanation": "Provides a URL; not an eligibility condition."
+     },
+     {
+      "statement_id": "S44",
+      "verdict": "not_a_condition",
+      "explanation": "Describes selecting APY; not an eligibility condition."
+     },
+     {
+      "statement_id": "S45",
+      "verdict": "not_a_condition",
+      "explanation": "Describes selecting APY Registration; not an eligibility condition."
+     },
+     {
+      "statement_id": "S46",
+      "verdict": "not_a_condition",
+      "explanation": "Describes filling basic details; not an eligibility condition."
+     },
+     {
+      "statement_id": "S47",
+      "verdict": "not_a_condition",
+      "explanation": "Describes KYC options; not an eligibility condition."
+     },
+     {
+      "statement_id": "S48",
+      "verdict": "not_a_condition",
+      "explanation": "Describes offline KYC; not an eligibility condition."
+     },
+     {
+      "statement_id": "S49",
+      "verdict": "not_a_condition",
+      "explanation": "Describes Aadhaar OTP KYC; not an eligibility condition."
+     },
+     {
+      "statement_id": "S50",
+      "verdict": "not_a_condition",
+      "explanation": "Describes Virtual ID KYC; not an eligibility condition."
+     },
+     {
+      "statement_id": "S51",
+      "verdict": "not_a_condition",
+      "explanation": "States that one KYC option can be selected; not an eligibility condition."
+     },
+     {
+      "statement_id": "S52",
+      "verdict": "not_a_condition",
+      "explanation": "Describes acknowledgement generation; not an eligibility condition."
+     },
+     {
+      "statement_id": "S53",
+      "verdict": "not_a_condition",
+      "explanation": "Describes filling personal details and deciding pension amount; not an eligibility condition."
+     },
+     {
+      "statement_id": "S54",
+      "verdict": "not_a_condition",
+      "explanation": "Describes deciding contribution frequency; not an eligibility condition."
+     },
+     {
+      "statement_id": "S55",
+      "verdict": "not_a_condition",
+      "explanation": "Describes filling nominee details; not an eligibility condition."
+     },
+     {
+      "statement_id": "S56",
+      "verdict": "not_a_condition",
+      "explanation": "Describes redirection for eSign; not an eligibility condition."
+     },
+     {
+      "statement_id": "S57",
+      "verdict": "not_a_condition",
+      "explanation": "Describes successful registration after OTP verification; not an eligibility condition."
+     },
+     {
+      "statement_id": "S58",
+      "verdict": "not_a_condition",
+      "explanation": "Describes joining through e-APY or bank portal; not an eligibility condition."
+     },
+     {
+      "statement_id": "S59",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S42; not a condition."
+     },
+     {
+      "statement_id": "S60",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S43; not a condition."
+     },
+     {
+      "statement_id": "S61",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S44; not a condition."
+     },
+     {
+      "statement_id": "S62",
+      "verdict": "not_a_condition",
+      "explanation": "Provides a helpline number; not a condition."
+     },
+     {
+      "statement_id": "S63",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S36; not a condition."
+     },
+     {
+      "statement_id": "S64",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S37; not a condition."
+     },
+     {
+      "statement_id": "S65",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S38; not a condition."
+     },
+     {
+      "statement_id": "S66",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S39; not a condition."
+     },
+     {
+      "statement_id": "S67",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S40; not a condition."
+     },
+     {
+      "statement_id": "S68",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S41; not a condition."
+     },
+     {
+      "statement_id": "S69",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S42/43; not a condition."
+     },
+     {
+      "statement_id": "S70",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S45; not a condition."
+     },
+     {
+      "statement_id": "S71",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S46; not a condition."
+     },
+     {
+      "statement_id": "S72",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S47; not a condition."
+     },
+     {
+      "statement_id": "S73",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S48; not a condition."
+     },
+     {
+      "statement_id": "S74",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S49; not a condition."
+     },
+     {
+      "statement_id": "S75",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S50; not a condition."
+     },
+     {
+      "statement_id": "S76",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S51; not a condition."
+     },
+     {
+      "statement_id": "S77",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S52; not a condition."
+     },
+     {
+      "statement_id": "S78",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S53; not a condition."
+     },
+     {
+      "statement_id": "S79",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S54; not a condition."
+     },
+     {
+      "statement_id": "S80",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S55; not a condition."
+     },
+     {
+      "statement_id": "S81",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S56; not a condition."
+     },
+     {
+      "statement_id": "S82",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S57; not a condition."
+     },
+     {
+      "statement_id": "S83",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S58; not a condition."
+     },
+     {
+      "statement_id": "S84",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S42/43; not a condition."
+     },
+     {
+      "statement_id": "S85",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S62; not a condition."
+     },
+     {
+      "statement_id": "S86",
+      "verdict": "not_a_condition",
+      "explanation": "Describes visiting a bank branch or post office to submit a form; not an eligibility condition."
+     },
+     {
+      "statement_id": "S87",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S86; not a condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 7,
+   "omitted": [
+    "S1"
+   ],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 16,
+   "eligibility_condition": 4,
+   "exclusion": 1,
+   "benefit": 14,
+   "application_instruction": 52
+  }
+ },
+ "coverage": {
+  "statements": 87,
+  "classified": 87,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3893,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:49:39",
+    "ok": true,
+    "input_tokens": 7864,
+    "output_tokens": 3262,
+    "latency_s": 38.49,
+    "attempts": 1,
+    "raw": "3893_extraction_1796203218275.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:50:18",
+    "ok": true,
+    "input_tokens": 8058,
+    "output_tokens": 79,
+    "latency_s": 1.92,
+    "attempts": 2,
+    "raw": "3893_gap_review_1796203226203.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:50:26",
+    "ok": true,
+    "input_tokens": 2883,
+    "output_tokens": 310,
+    "latency_s": 11.52,
+    "attempts": 1,
+    "raw": "3893_blind_review_1796203237729.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:50:37",
+    "ok": true,
+    "input_tokens": 8093,
+    "output_tokens": 3544,
+    "latency_s": 33.09,
+    "attempts": 3,
+    "raw": "3893_gap_review_1796203279829.json"
+   }
+  ],
+  "input_tokens": 26898,
+  "output_tokens": 7195,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1496,
+  "target_audience": 48,
+  "eligibility": 519,
+  "exclusions": 126,
+  "benefits": 2220,
+  "application_process": 3726
+ }
+}

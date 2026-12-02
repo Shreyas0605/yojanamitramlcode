@@ -1,0 +1,819 @@
+{
+ "dev": {
+  "schemes": 10,
+  "condition_precision": {
+   "value": 0.7765,
+   "numerator": 66,
+   "denominator": 85
+  },
+  "condition_recall": {
+   "value": 0.6408,
+   "numerator": 66,
+   "denominator": 103
+  },
+  "condition_f1": 0.7021,
+  "exclusion_recall": {
+   "value": 0.8462,
+   "numerator": 11,
+   "denominator": 13
+  },
+  "exclusion_precision": {
+   "value": 0.4615,
+   "numerator": 12,
+   "denominator": 26
+  },
+  "exception_recall": {
+   "value": 0.3333,
+   "numerator": 1,
+   "denominator": 3
+  },
+  "standard_attribute_mapping": {
+   "value": 0.75,
+   "numerator": 18,
+   "denominator": 24
+  },
+  "custom_attribute_discovery": {
+   "value": 0.8571,
+   "numerator": 36,
+   "denominator": 42
+  },
+  "operator_accuracy": {
+   "value": 0.7879,
+   "numerator": 52,
+   "denominator": 66
+  },
+  "value_accuracy": {
+   "value": 0.7273,
+   "numerator": 24,
+   "denominator": 33
+  },
+  "unit_accuracy": {
+   "value": 0.9394,
+   "numerator": 31,
+   "denominator": 33
+  },
+  "negation_accuracy": {
+   "value": 0.9848,
+   "numerator": 65,
+   "denominator": 66
+  },
+  "logic_tree_accuracy": {
+   "value": 0.3,
+   "numerator": 3,
+   "denominator": 10
+  },
+  "wrongly_eligible_rate_random_profiles": 0.0393,
+  "evidence_correctness": {
+   "value": 1.0,
+   "numerator": 66,
+   "denominator": 66
+  },
+  "source_coverage": {
+   "value": 0.6476,
+   "numerator": 68,
+   "denominator": 105
+  },
+  "statement_label_accuracy": {
+   "value": 0.6955,
+   "numerator": 418,
+   "denominator": 601
+  },
+  "condition_vs_noncondition_accuracy": {
+   "value": 0.9401,
+   "numerator": 565,
+   "denominator": 601
+  },
+  "unresolved_statement_rate": {
+   "value": 0.1498,
+   "numerator": 90,
+   "denominator": 601
+  },
+  "per_scheme": [
+   {
+    "scheme_id": 1445,
+    "gold": 3,
+    "pred": 2,
+    "matched": 2,
+    "status": "needs_review",
+    "missed": [
+     "G3: custom:availing_benefits_under_other_scheme is_false None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 1835,
+    "gold": 2,
+    "pred": 2,
+    "matched": 2,
+    "status": "needs_review",
+    "missed": [],
+    "extra": []
+   },
+   {
+    "scheme_id": 2059,
+    "gold": 10,
+    "pred": 11,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G4: custom:site_identified_by_department is_true None",
+     "G9: custom:mandatory_permissions_secured is_true None",
+     "G10: custom:commenced_commercial_operations is_true None"
+    ],
+    "extra": [
+     "C8: new:continuous_operation_years greater_than_or_equal 3",
+     "C9: new:unit_closure_within_years less_than_or_equal 1",
+     "C10: new:unit_closure_within_years less_than_or_equal 2",
+     "C11: new:unit_closure_within_years less_than_or_equal 3"
+    ]
+   },
+   {
+    "scheme_id": 2596,
+    "gold": 17,
+    "pred": 7,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G2: current_course in ['M.Phil', 'Ph.D.']",
+     "G3: custom:institution_ugc_recognised is_true None",
+     "G4: custom:institution_category equals central_or_state_university_section_2f",
+     "G5: custom:institution_naac_accredited is_true None",
+     "G6: custom:institution_category equals deemed_university_section_3",
+     "G7: custom:institution_naac_accredited is_true None",
+     "G8: custom:institution_category equals government_funded_degree_awarding_institution",
+     "G9: custom:institution_category equals institution_of_national_importance",
+     "G10: custom:qualified_ugc_net is_true None",
+     "G12: custom:net_applied_for_jrf_and_assistant_professor is_true None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 2829,
+    "gold": 15,
+    "pred": 10,
+    "matched": 9,
+    "status": "needs_review",
+    "missed": [
+     "G2: custom:conference_invitation_role equals paper_presentation",
+     "G3: custom:event_is_international_conference_abroad is_true None",
+     "G4: custom:discipline_within_social_sciences is_true None",
+     "G7: custom:academic_position in ['phd_scholar', 'post_doctoral_fellow']",
+     "G10: custom:paper_is_co_authored is_true None",
+     "G12: custom:months_before_conference_at_application greater_than_or_equal 3"
+    ],
+    "extra": [
+     "C10: new:eligible_for_full_financial_assistance is_true True"
+    ]
+   },
+   {
+    "scheme_id": 3144,
+    "gold": 17,
+    "pred": 12,
+    "matched": 10,
+    "status": "needs_review",
+    "missed": [
+     "G2: is_student is_true None",
+     "G4: current_course in ['B.Tech', 'BE']",
+     "G8: custom:pursuing_research_or_phd is_true None",
+     "G10: custom:appeared_in_final_exam_graduation_or_pg is_true None",
+     "G11: custom:recently_completed_graduation_or_pg is_true None",
+     "G16: custom:applying_for_one_year_internship is_true None",
+     "G17: custom:months_since_final_exam_completion less_than_or_equal 6"
+    ],
+    "extra": [
+     "C11: new:fulfils_any_one_alternative_eligibility_condition is_true True",
+     "C12: new:fellowship_field_of_study in ['Computer Science', 'Public Policy and Management']"
+    ]
+   },
+   {
+    "scheme_id": 3579,
+    "gold": 12,
+    "pred": 7,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G2: social_category equals sc",
+     "G5: residence_area equals rural",
+     "G7: residence_area equals urban",
+     "G10: custom:other_scheme_benefits_only_training is_true None",
+     "G11: govt_employee_in_family is_false None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 3707,
+    "gold": 3,
+    "pred": 3,
+    "matched": 3,
+    "status": "completed",
+    "missed": [],
+    "extra": []
+   },
+   {
+    "scheme_id": 4158,
+    "gold": 12,
+    "pred": 16,
+    "matched": 11,
+    "status": "needs_review",
+    "missed": [
+     "G12: custom:months_stayed_outside_haryana less_than_or_equal 12"
+    ],
+    "extra": [
+     "C10: new:future_ineligible_any_state_social_security_scheme is_false True",
+     "C12: x_information_not_false is_false True",
+     "C13: new:qualifying_condition_still_exists is_false True",
+     "C14: new:no_marriage_after_grant is_false False",
+     "C15: new:beneficiary_alive is_false True"
+    ]
+   },
+   {
+    "scheme_id": 4338,
+    "gold": 12,
+    "pred": 15,
+    "matched": 8,
+    "status": "needs_review",
+    "missed": [
+     "G3: custom:institution_has_valid_naac_accreditation is_true None",
+     "G4: custom:employing_institution_category equals deemed_university_under_section_3",
+     "G7: custom:institution_empowered_to_award_degrees is_true None",
+     "G8: custom:employing_institution_category equals institution_of_national_importance"
+    ],
+    "extra": [
+     "C5: age less_than_or_equal 50",
+     "C10: new:misconduct is_false True",
+     "C11: x_found_ineligible_later is_false True",
+     "C12: new:false_information_or_fraud is_false True",
+     "C13: new:plagiarism_or_unethical_practices is_false True",
+     "C14: new:corrupt_practices is_false True",
+     "C15: new:violation_of_terms_and_conditions is_false True"
+    ]
+   }
+  ]
+ },
+ "eval": {
+  "schemes": 30,
+  "condition_precision": {
+   "value": 0.7744,
+   "numerator": 206,
+   "denominator": 266
+  },
+  "condition_recall": {
+   "value": 0.6821,
+   "numerator": 206,
+   "denominator": 302
+  },
+  "condition_f1": 0.7254,
+  "exclusion_recall": {
+   "value": 0.775,
+   "numerator": 31,
+   "denominator": 40
+  },
+  "exclusion_precision": {
+   "value": 0.8056,
+   "numerator": 29,
+   "denominator": 36
+  },
+  "exception_recall": {
+   "value": 0.4762,
+   "numerator": 10,
+   "denominator": 21
+  },
+  "standard_attribute_mapping": {
+   "value": 0.6964,
+   "numerator": 39,
+   "denominator": 56
+  },
+  "custom_attribute_discovery": {
+   "value": 0.94,
+   "numerator": 141,
+   "denominator": 150
+  },
+  "operator_accuracy": {
+   "value": 0.8495,
+   "numerator": 175,
+   "denominator": 206
+  },
+  "value_accuracy": {
+   "value": 0.6548,
+   "numerator": 55,
+   "denominator": 84
+  },
+  "unit_accuracy": {
+   "value": 0.8929,
+   "numerator": 75,
+   "denominator": 84
+  },
+  "negation_accuracy": {
+   "value": 0.9903,
+   "numerator": 204,
+   "denominator": 206
+  },
+  "logic_tree_accuracy": {
+   "value": 0.1333,
+   "numerator": 4,
+   "denominator": 30
+  },
+  "wrongly_eligible_rate_random_profiles": 0.0184,
+  "evidence_correctness": {
+   "value": 0.9903,
+   "numerator": 204,
+   "denominator": 206
+  },
+  "source_coverage": {
+   "value": 0.8507,
+   "numerator": 188,
+   "denominator": 221
+  },
+  "statement_label_accuracy": {
+   "value": 0.7097,
+   "numerator": 1181,
+   "denominator": 1664
+  },
+  "condition_vs_noncondition_accuracy": {
+   "value": 0.97,
+   "numerator": 1614,
+   "denominator": 1664
+  },
+  "unresolved_statement_rate": {
+   "value": 0.0709,
+   "numerator": 118,
+   "denominator": 1664
+  },
+  "per_scheme": [
+   {
+    "scheme_id": 1053,
+    "gold": 2,
+    "pred": 3,
+    "matched": 2,
+    "status": "needs_review",
+    "missed": [],
+    "extra": [
+     "C3: new:skill_upgradation_trade in ['masonry', 'electrical', 'plumbing']"
+    ]
+   },
+   {
+    "scheme_id": 1108,
+    "gold": 10,
+    "pred": 8,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G1: custom:had_registered_land_record_before_accident is_true None",
+     "G5: custom:is_vehicular_accident is_true None",
+     "G9: custom:is_suicide is_false None"
+    ],
+    "extra": [
+     "C7: new:application_within_150_days_of_accident is_true True"
+    ]
+   },
+   {
+    "scheme_id": 1309,
+    "gold": 5,
+    "pred": 5,
+    "matched": 4,
+    "status": "completed",
+    "missed": [
+     "G2: work_sector equals unorganised"
+    ],
+    "extra": [
+     "C3: new:commercial_vehicle_type in ['cars', 'taxis', 'luxury taxis', 'light commercial vehicles', 'vans', 'auto-rickshaws', 'tempos', 'lorries', 'trucks', 'buses']"
+    ]
+   },
+   {
+    "scheme_id": 1328,
+    "gold": 12,
+    "pred": 9,
+    "matched": 6,
+    "status": "needs_review",
+    "missed": [
+     "G2: custom:workplace_state equals haryana",
+     "G7: gender equals female",
+     "G8: gender equals male",
+     "G9: marital_status equals married",
+     "G10: num_children less_than_or_equal 2",
+     "G12: num_daughters less_than_or_equal 3"
+    ],
+    "extra": [
+     "C7: new:beneficiary_type in ['female_worker', 'wife_of_male_worker']",
+     "C8: new:scheme_start_date greater_than_or_equal 2015-02-23",
+     "C9: x_children_within_assistance_limit is_true True"
+    ]
+   },
+   {
+    "scheme_id": 1468,
+    "gold": 14,
+    "pred": 6,
+    "matched": 5,
+    "status": "needs_review",
+    "missed": [
+     "G2: custom:applicant_entity_type in ['company', 'society']",
+     "G4: custom:collateral_property_location equals within_puducherry",
+     "G6: custom:collateral_property_location equals outside_puducherry",
+     "G7: custom:collateral_property_type equals land_with_building",
+     "G9: custom:collateral_property_type equals land_only",
+     "G10: custom:collateral_value_percent_of_loan greater_than_or_equal 200",
+     "G11: gender equals female",
+     "G12: social_category in ['sc', 'st']",
+     "G13: is_disabled is_true None"
+    ],
+    "extra": [
+     "C2: new:applicant_type equals business_entity"
+    ]
+   },
+   {
+    "scheme_id": 1643,
+    "gold": 7,
+    "pred": 5,
+    "matched": 5,
+    "status": "needs_review",
+    "missed": [
+     "G1: custom:studying_class_11_to_college_level is_true None",
+     "G5: institution_type equals government"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 1757,
+    "gold": 6,
+    "pred": 12,
+    "matched": 5,
+    "status": "needs_review",
+    "missed": [
+     "G2: custom:enrolled_degree_programme_level in ['ug_degree', 'pg_degree']"
+    ],
+    "extra": [
+     "C6: annual_family_income less_than_or_equal 400000",
+     "C7: annual_family_income greater_than_or_equal 400000",
+     "C7: annual_family_income less_than_or_equal 800000",
+     "C8: new:fee_waiver_percentage less_than_or_equal 100",
+     "C9: new:fee_waiver_percentage less_than_or_equal 50",
+     "C10: new:max_fee_waiver_amount less_than_or_equal 10000",
+     "C11: new:max_fee_waiver_amount less_than_or_equal 8000"
+    ]
+   },
+   {
+    "scheme_id": 1926,
+    "gold": 7,
+    "pred": 4,
+    "matched": 4,
+    "status": "needs_review",
+    "missed": [
+     "G1: current_course equals law degree",
+     "G3: custom:is_law_graduate is_true None",
+     "G4: current_course equals post-graduation in law"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 2159,
+    "gold": 8,
+    "pred": 9,
+    "matched": 6,
+    "status": "needs_review",
+    "missed": [
+     "G7: has_aadhaar is_true None",
+     "G8: has_pan_card is_true None"
+    ],
+    "extra": [
+     "C3: new:competition_type in ['Tiatr Academy of Goa Popular Tiatr Competition', \"Kala Academy Group 'A' tiatr Competition\", \"Kala Academy Group 'B' tiatr Competition\", \"Tiatr Academy of Goa Children's Tiatr Competition\"]",
+     "C8: new:tiatr_presentation_matches_competition is_true True",
+     "C9: x_tiatr_shown_free_without_tickets is_true True"
+    ]
+   },
+   {
+    "scheme_id": 2195,
+    "gold": 12,
+    "pred": 9,
+    "matched": 9,
+    "status": "completed",
+    "missed": [
+     "G5: custom:claims_safety_equipment_subsidy is_true None",
+     "G6: custom:investment_in_new_plant_machinery is_true None",
+     "G8: custom:noc_clu_applicable is_true None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 2333,
+    "gold": 3,
+    "pred": 3,
+    "matched": 3,
+    "status": "completed",
+    "missed": [],
+    "extra": []
+   },
+   {
+    "scheme_id": 2555,
+    "gold": 6,
+    "pred": 7,
+    "matched": 4,
+    "status": "needs_review",
+    "missed": [
+     "G5: custom:provides_land_property_collateral is_true None",
+     "G6: custom:provides_acceptable_guarantee is_true None"
+    ],
+    "extra": [
+     "C3: new:beneficiary_contribution_percent equals 10",
+     "C6: new:collateral_required_for_individuals less_than_or_equal 160000",
+     "C7: new:collateral_required_for_shgs_fpos less_than_or_equal 1000000"
+    ]
+   },
+   {
+    "scheme_id": 2593,
+    "gold": 15,
+    "pred": 11,
+    "matched": 11,
+    "status": "needs_review",
+    "missed": [
+     "G6: custom:is_dependent_family_member_of_eligible_employee_or_pensioner is_true None",
+     "G10: is_daily_wage_worker is_false None",
+     "G11: custom:is_biological_parent_of_employee is_false None",
+     "G14: custom:is_ais_officer is_false None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 2700,
+    "gold": 17,
+    "pred": 11,
+    "matched": 11,
+    "status": "needs_review",
+    "missed": [
+     "G6: custom:relationship_to_deceased_soldier equals veer_nari",
+     "G8: custom:relationship_to_deceased_soldier equals son",
+     "G10: custom:relationship_to_deceased_soldier equals daughter",
+     "G13: custom:relationship_to_deceased_soldier equals sister",
+     "G15: custom:relationship_to_deceased_soldier equals brother",
+     "G17: custom:received_gallantry_grant_from_other_state is_false None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 2747,
+    "gold": 6,
+    "pred": 5,
+    "matched": 5,
+    "status": "completed",
+    "missed": [
+     "G3: custom:died_in_wild_animal_attack is_true None"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 3018,
+    "gold": 12,
+    "pred": 12,
+    "matched": 11,
+    "status": "needs_review",
+    "missed": [
+     "G1: custom:employed_in_factory_or_establishment is_true None"
+    ],
+    "extra": [
+     "C12: new:bill_has_incomplete_details is_false True"
+    ]
+   },
+   {
+    "scheme_id": 3114,
+    "gold": 8,
+    "pred": 8,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G5: is_disabled is_true None"
+    ],
+    "extra": [
+     "C4: new:death_due_to_suicide_drug_or_substance_abuse is_false True"
+    ]
+   },
+   {
+    "scheme_id": 3143,
+    "gold": 9,
+    "pred": 10,
+    "matched": 5,
+    "status": "needs_review",
+    "missed": [
+     "G3: custom:programme_level_pursued in ['undergraduate', 'postgraduate', 'research']",
+     "G4: custom:studies_at_recognized_reputed_institution is_true None",
+     "G8: custom:has_good_communication_skills is_true None",
+     "G9: custom:has_good_interpersonal_skills is_true None"
+    ],
+    "extra": [
+     "C4: new:internship_is_regular_job_or_employment_relationship is_false True",
+     "C7: new:signs_secrecy_and_non_disclosure_agreement is_true True",
+     "C8: new:working_hours_same_as_regular_office_timing is_true True",
+     "C9: new:entitled_to_any_kind_of_leave is_false False",
+     "C10: new:extra_remuneration_for_beyond_hours_or_holidays is_false False"
+    ]
+   },
+   {
+    "scheme_id": 3152,
+    "gold": 13,
+    "pred": 13,
+    "matched": 8,
+    "status": "needs_review",
+    "missed": [
+     "G2: gender equals male",
+     "G4: gender equals female",
+     "G7: custom:travelling_together_with_spouse is_true None",
+     "G8: custom:spouse_eligible_for_teerth_darshan is_true None",
+     "G13: custom:has_medical_fitness_certificate is_true None"
+    ],
+    "extra": [
+     "C5: new:age_limit_waived_for_disabled is_true True",
+     "C6: new:spouse_accompaniment_allowed is_true True",
+     "C11: new:group_size less_than_or_equal 25",
+     "C12: x_furnished_false_information_or_fraudulent_activity is_false True",
+     "C13: new:eligible_for_helper is_true True"
+    ]
+   },
+   {
+    "scheme_id": 3234,
+    "gold": 11,
+    "pred": 10,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G2: custom:agnipath_intake_year equals 2022",
+     "G4: custom:agnipath_intake_year greater_than 2022",
+     "G6: custom:meets_service_educational_qualification is_true None",
+     "G8: custom:meets_service_medical_standards is_true None"
+    ],
+    "extra": [
+     "C5: new:meets_medical_eligibility_conditions is_true True",
+     "C6: new:meets_educational_qualification_in_vogue is_true True",
+     "C8: new:completed_agniveer_engagement_period is_true True"
+    ]
+   },
+   {
+    "scheme_id": 3883,
+    "gold": 11,
+    "pred": 13,
+    "matched": 8,
+    "status": "needs_review",
+    "missed": [
+     "G1: is_fisherman is_true None",
+     "G2: custom:lives_in_coastal_area is_true None",
+     "G8: custom:fisherman_operating_under in ['state', 'union_territory', 'fishcopfed']"
+    ],
+    "extra": [
+     "C9: new:x_fishcopfed_fisherman_insurance_component_only is_true True",
+     "C10: new:annual_premium_inr_per_head equals 15",
+     "C11: new:marine_fisherman_contribution_inr equals 75",
+     "C12: new:contribution_duration_months_per_year equals 8",
+     "C13: new:total_collection_inr equals 600"
+    ]
+   },
+   {
+    "scheme_id": 3893,
+    "gold": 5,
+    "pred": 8,
+    "matched": 5,
+    "status": "needs_review",
+    "missed": [],
+    "extra": [
+     "C2: age equals 60",
+     "C3: new:contribution_via_auto_debit is_true True",
+     "C4: new:contribution_period_till_age_60 is_true True"
+    ]
+   },
+   {
+    "scheme_id": 3977,
+    "gold": 5,
+    "pred": 3,
+    "matched": 2,
+    "status": "needs_review",
+    "missed": [
+     "G2: is_artisan is_true None",
+     "G4: custom:is_handloom_artisan is_true None",
+     "G5: custom:damage_verified_by_competent_authority is_true None"
+    ],
+    "extra": [
+     "C3: new:applicant_type equals individual"
+    ]
+   },
+   {
+    "scheme_id": 581,
+    "gold": 20,
+    "pred": 11,
+    "matched": 11,
+    "status": "needs_review",
+    "missed": [
+     "G2: custom:institution_management_type in ['government', 'government_aided']",
+     "G3: custom:has_digital_library_network is_true None",
+     "G6: custom:num_static_ip_addresses greater_than_or_equal 1",
+     "G10: custom:has_identified_co_coordinator is_true None",
+     "G11: custom:co_coordinator_is_faculty is_true None",
+     "G13: custom:e_resources_applied_for equals asme",
+     "G15: custom:e_resources_applied_for equals asce",
+     "G17: custom:e_resources_applied_for equals bentham_science",
+     "G19: custom:e_resources_applied_for in ['web_of_science', 'scopus']"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 6,
+    "gold": 11,
+    "pred": 13,
+    "matched": 10,
+    "status": "needs_review",
+    "missed": [
+     "G6: custom:is_non_individual_enterprise is_true None"
+    ],
+    "extra": [
+     "C11: new:loan_amount greater_than_or_equal 1000000",
+     "C11: new:loan_amount less_than_or_equal 10000000",
+     "C12: new:facilitate_sc_st_and_woman_borrower is_true True"
+    ]
+   },
+   {
+    "scheme_id": 605,
+    "gold": 14,
+    "pred": 17,
+    "matched": 9,
+    "status": "needs_review",
+    "missed": [
+     "G1: applies_as_organisation is_true None",
+     "G4: custom:is_registered_in_india is_true None",
+     "G6: custom:has_national_or_international_operational_presence is_true None",
+     "G11: custom:years_with_cultural_expenditure_at_least_1_crore_in_last_5 greater_than_or_equal 3",
+     "G12: custom:matching_share_percent_of_approved_cost greater_than_or_equal 33"
+    ],
+    "extra": [
+     "C10: new:grant_assistance_scope exists None",
+     "C11: new:maintenance_and_construction_grant_share_percent less_than_or_equal 25",
+     "C12: new:honorarium_and_event_expenses_grant_share_percent less_than_or_equal 75",
+     "C13: new:minimum_school_activities_count greater_than_or_equal 2",
+     "C14: new:has_principal_certificate_for_second_installment is_true True",
+     "C15: new:eligible_organization_category in ['government-organisation', 'institution', 'ngo', 'registered-societies', 'trust']",
+     "C16: new:application_recommended_and_routed_through_eligible_cultural_body is_true True",
+     "C17: new:ministry_culture_direct_application_exception is_true True"
+    ]
+   },
+   {
+    "scheme_id": 733,
+    "gold": 11,
+    "pred": 10,
+    "matched": 8,
+    "status": "needs_review",
+    "missed": [
+     "G1: custom:loan_taken_for_weaving_purpose is_true None",
+     "G4: is_weaver is_true None",
+     "G8: is_weaver is_true None"
+    ],
+    "extra": [
+     "C9: new:max_loan_redemption_per_individual_in_group less_than_or_equal 100000",
+     "C10: new:waived_amount_equals_loan_outstanding is_true True"
+    ]
+   },
+   {
+    "scheme_id": 758,
+    "gold": 4,
+    "pred": 3,
+    "matched": 3,
+    "status": "needs_review",
+    "missed": [
+     "G1: custom:sports_body_type in ['sports_association', 'sports_club', 'sports_committee', 'sports_society']"
+    ],
+    "extra": []
+   },
+   {
+    "scheme_id": 79,
+    "gold": 25,
+    "pred": 20,
+    "matched": 18,
+    "status": "needs_review",
+    "missed": [
+     "G4: is_domicile_of_state is_true None",
+     "G8: disability_type equals intellectual",
+     "G9: custom:iq_score less_than_or_equal 50",
+     "G13: disability_type equals multiple",
+     "G18: custom:orthopaedic_condition equals paraplegia",
+     "G22: custom:receives_sje_haryana_scholarship is_false None",
+     "G23: custom:receives_sje_haryana_unemployment_allowance is_false None"
+    ],
+    "extra": [
+     "C14: new:orthopedic_disability_subtype equals paraplegic",
+     "C19: new:income_proof_verified_by_competent_authority is_true True"
+    ]
+   },
+   {
+    "scheme_id": 817,
+    "gold": 13,
+    "pred": 8,
+    "matched": 7,
+    "status": "needs_review",
+    "missed": [
+     "G1: custom:unit_activity in ['manufacturing', 'processing']",
+     "G3: custom:unit_location_state equals west_bengal",
+     "G8: custom:holds_date_of_commencement_certificate is_true None",
+     "G9: custom:holds_textile_eligibility_certificate is_true None",
+     "G10: custom:registered_under_other_state_incentive_scheme is_false None",
+     "G11: custom:eligibility_certificate_issued_under_other_state_incentive_scheme is_false None"
+    ],
+    "extra": [
+     "C5: new:is_industrial_unit_enterprise is_false True"
+    ]
+   }
+  ]
+ }
+}

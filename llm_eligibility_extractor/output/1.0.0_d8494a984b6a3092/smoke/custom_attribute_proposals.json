@@ -1,0 +1,37 @@
+[
+ {
+  "key": "new:applicant_is_native_of_madhya_pradesh",
+  "display_name": "Applicant is native of Madhya Pradesh",
+  "definition": "Whether the applicant is a native (by birth or domicile/origin) of the state of Madhya Pradesh.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "MP native",
+   "native of Madhya Pradesh"
+  ],
+  "related_but_distinct": [
+   "is_domicile_of_state (generic, state not specified)",
+   "state (state of residence)",
+   "x_is_domicile_of_madhya_pradesh (refers to parents, not applicant)"
+  ],
+  "verification": "Domicile certificate, birth certificate, or other proof of native status issued by Madhya Pradesh authorities",
+  "source_scheme_ids": [
+   3707
+  ],
+  "source_evidence": [
+   "The applicant should be a native of Madhya Pradesh."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a native (by birth or domicile/origin) of the state of Madhya Pradesh."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_domicile_of_madhya_pradesh",
+   "x_child_of_labor_family_native_of_mp",
+   "x_spouse_is_domicile_of_madhya_pradesh"
+  ]
+ }
+]

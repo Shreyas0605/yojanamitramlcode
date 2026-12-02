@@ -1,0 +1,200 @@
+{
+ "scheme_id": 1053,
+ "scheme_name": "Supply of Tool Kits to their Trained Workers",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "source_start": 2,
+   "source_end": 138,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "new:registered_with_apbocwwb",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for registration with the Andhra Pradesh Building and Other Construction Workers Welfare Board; this is a distinct board-specific registration concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:registered_with_apbocwwb",
+   "display_name": "Registered with APBOCWWB",
+   "definition": "Whether the applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board"
+   ],
+   "related_but_distinct": [
+    "is_registered_construction_worker",
+    "registered_with_other_welfare_board"
+   ],
+   "verification": "Registration certificate or membership card from the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24"
+   ],
+   "text": "Visit during office hours the A.P. Building & Other Construction Workers Welfare Board and request a hard copy of the prescribed format of the application form from the staff exclusively entrusted to issue and collect filled-in applications; fill in all mandatory fields and attach copies of all mandatory documents (self-attest if required); submit the duly filled and signed application form along with documents to the Assistant Labour Officer/Assistant Commissioner of Labour; request a receipt or acknowledgement containing essential details such as date and time of submission and a unique identification number (if applicable)."
+  },
+  {
+   "statement_ids": [
+    "S13",
+    "S21"
+   ],
+   "text": "Attach copies of all mandatory documents (self-attest, if required)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "text": "Each worker receives a toolkit valued at ₹2,000."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Free toolkits are provided to trained workers."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1",
+    "S2"
+   ],
+   "reason": "Statement S1 is truncated ('The A.P.') and S2 names the scheme 'Supply of Tool Kits Karnataka' while S7 refers to the Andhra Pradesh Board; the scheme name and state scope are unclear."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "benefit": 2,
+   "eligibility_condition": 1,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 24,
+  "classified": 24,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1053,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:09:31",
+    "ok": true,
+    "input_tokens": 5809,
+    "output_tokens": 1148,
+    "latency_s": 10.16,
+    "attempts": 1,
+    "raw": "1053_extraction_1796200784384.json"
+   }
+  ],
+  "input_tokens": 5809,
+  "output_tokens": 1148,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 515,
+  "target_audience": 48,
+  "eligibility": 138,
+  "benefits": 55,
+  "application_process": 1775
+ }
+}

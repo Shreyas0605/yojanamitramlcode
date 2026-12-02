@@ -1,0 +1,770 @@
+[
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "The income threshold 'income as prescribed under the Minimum Wages' is not specified numerically.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S15",
+   "S16",
+   "S17",
+   "S18"
+  ],
+  "reason": "Statement S15 is incomplete ('further clarified as under:- a.') and S16 ('Myhopathy'), S17 ('Paraplegic'), S18 ('Quadri Plegia') are fragments; the full orthopedic disability criterion is split across statements and may be incomplete.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S24"
+  ],
+  "reason": "Statement S24 describes post-18 eligibility for a handicapped pension but does not state whether it is automatic under this scheme or a separate scheme; eligibility meaning cannot be determined safely.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S28"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S31"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S34"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S52"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S54"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S56"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S64"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S65"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S28",
+   "S31",
+   "S34",
+   "S52",
+   "S54",
+   "S56",
+   "S64",
+   "S65"
+  ],
+  "reason": "Statement contains only the word 'True' or '<br>' with no discernible eligibility meaning.",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S40",
+   "S41",
+   "S42",
+   "S43",
+   "S44"
+  ],
+  "reason": "Lists eligible expenditure items and utilization norms but does not state an eligibility condition for the applicant.",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "The ceiling amount for individuals is not specified in the scheme text.",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "The exclusion 'Shall not be applicable to the industrial units/enterprises' is ambiguous: it is unclear whether this excludes all industrial units/enterprises or only non-textile industrial units, and how it relates to the textile manufacturing inclusion in S11.",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S68"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S112"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S113"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S68",
+   "S112",
+   "S113"
+  ],
+  "reason": "Statement contains only 'True' with no clear eligibility meaning.",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S33"
+  ],
+  "reason": "Refers to an external eligibility checker link; no eligibility criteria are stated in the statement text itself.",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S60"
+  ],
+  "reason": "Refers to 'any other enterprise/ activity as may be notified by Government' without specifying the activities.",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "Benefit table header is malformed and contains no usable eligibility meaning.",
+  "scheme_id": 1108
+ },
+ {
+  "statement_ids": [
+   "S23"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1245
+ },
+ {
+  "statement_ids": [
+   "S24"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1245
+ },
+ {
+  "statement_ids": [
+   "S23",
+   "S24"
+  ],
+  "reason": "Heading 'Other Terms & Conditions' is present but no substantive terms follow; eligibility meaning cannot be determined.",
+  "scheme_id": 1245
+ },
+ {
+  "statement_ids": [
+   "S25"
+  ],
+  "reason": "Describes an alternative compensation pathway through HLWB/HBOCW with DAYALU as fallback if the Labour department rejects the claim; exact eligibility interaction is unclear.",
+  "scheme_id": 1245
+ },
+ {
+  "statement_ids": [
+   "S27",
+   "S28",
+   "S29",
+   "S30",
+   "S32",
+   "S33"
+  ],
+  "reason": "Describes payment hierarchy and minor beneficiary rules rather than eligibility to claim; not all elements map cleanly to conditions.",
+  "scheme_id": 1245
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "Wording 'service period of the workers is fixed for one year' is unclear whether it is an eligibility condition, employment term, or benefit duration; treated as inclusion condition with low confidence.",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "Phrase 'up to two children (three girls or two boys)' is internally inconsistent (two children vs three girls); exact benefit limit cannot be determined safely.",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "Target audience structure with family/individual values does not translate into a clear eligibility condition.",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S5"
+  ],
+  "reason": "The target_audience field lists \"business-entity\" but it is unclear whether this restricts eligibility to business entities only or is merely descriptive of the audience category.",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S36"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S43"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S48"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S54"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S59"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S64"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S69"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S73"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S78"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S82"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S86"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "Phrase 'Any other activities eligible for assistance under the scheme' does not specify which activities are included; the scope is undefined in the provided text.",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S36",
+   "S43",
+   "S48",
+   "S54",
+   "S59",
+   "S64",
+   "S69",
+   "S73",
+   "S78",
+   "S82",
+   "S86"
+  ],
+  "reason": "Statement text is only 'True' with no eligibility meaning; appears to be a formatting artifact.",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "It is unclear whether the ₹2.5 lakh to ₹3.5 lakh parental income band applies only to tuition fee reimbursement or also to transport facility reimbursement, and whether income below ₹2.5 lakh or above ₹3.5 lakh is excluded.",
+  "scheme_id": 1624
+ },
+ {
+  "statement_ids": [
+   "S31"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S33"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S36"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S39"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S42"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S46"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S49"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S31",
+   "S33",
+   "S36",
+   "S39",
+   "S42",
+   "S46",
+   "S49"
+  ],
+  "reason": "Statement contains only the word 'True' with no eligibility meaning; cannot be mapped to a condition safely.",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "Statement text is truncated/incomplete ('**S.') and no eligibility meaning can be determined.",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "Exclusion marked NA; no exclusion criteria provided.",
+  "scheme_id": 2011
+ },
+ {
+  "statement_ids": [
+   "S38"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S4",
+   "S12"
+  ],
+  "reason": "S4 references sites identified or approved by the Managing Director of the M.P. and S12 is a duplicate fragment \"Tourism Board.\" The sentence appears split across S4/S5/S12; combined meaning is captured in C4 but the original statement boundaries are unclear.",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S38"
+  ],
+  "reason": "Statement contains only \"True\" with no eligibility meaning.",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "Lists specific competitions but the detailed list follows in S9-S12; S8 itself is a general eligibility statement that is fully specified by the subsequent statements.",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "Introductory clause with no specific condition; refers to following conditions already captured in S14-S18.",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "Wording 'focussed towards enhancing safety' is vague; scope of eligible investments unclear.",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "Phrase 'if applicable' leaves uncertainty about when NOC/CLU is required.",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "No time reference or definition of 'commercial production' provided.",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "No time reference or definition of 'regular production at the time of disbursement' provided.",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [],
+  "reason": "provider: nvidia failed after 9 attempts: RateLimitError: Error code: 429",
+  "scheme_id": 2462
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "Defers the definition of State Government employee to Fundamental Rules without stating the criteria here.",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "Unclear whether exclusion applies to the biological parent as a beneficiary/dependent or to the employee applicant.",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "The term 'independent children' is not defined; unclear what makes a child independent.",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "Circular exclusion referencing eligibility criteria without defining a checkable disqualifying property.",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "Final decision authority with Welfare Commissioner does not define a checkable eligibility condition.",
+  "scheme_id": 3018
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "The phrase \"fighting with each other with the intent to commit a crime\" is ambiguous regarding whether both parties must be fighting each other and how intent to commit a crime is established.",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "It is unclear whether permanent disability of a family member is also excluded or only death of a family member.",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "It is unclear whether \"benefited\" means any benefit received or only full/final settlement under the silicosis scheme.",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [
+   "S5"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S27"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S28"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S5",
+   "S6",
+   "S7",
+   "S27",
+   "S28"
+  ],
+  "reason": "Preferred attributes include skills in Information Technology (IT) & Information Communication Technology (ICT) with good communication and interpersonal skills; the exact skill requirements and proficiency levels are not specified.",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "Introductory clause for options A/B/C; no standalone eligibility requirement.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S24"
+  ],
+  "reason": "Section header 'For Fellowship' with no eligibility conditions attached.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S26"
+  ],
+  "reason": "Describes fellowship duration and fields; no eligibility condition.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "Describes internship period (6 weeks to 12 months); not an applicant eligibility condition.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "Describes place of internship; not an applicant eligibility condition.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S29"
+  ],
+  "reason": "Consequence of providing false information (deprivation of benefits) is a penalty clause, not a checkable eligibility condition; no actionable eligibility rule can be extracted.",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S22",
+   "S23",
+   "S24",
+   "S25",
+   "S26"
+  ],
+  "reason": "These statements describe post-enrolment terms and permanent enrolment opportunities rather than initial eligibility conditions; their eligibility meaning cannot be determined safely.",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3264
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "Exact age and qualification requirements may vary depending on the specific training program; no concrete thresholds provided.",
+  "scheme_id": 3264
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "The statement says 'The age of the applicant should be 18 years' but it is unclear whether this means exactly 18, at least 18, or up to 18; interpreted as exactly 18 based on wording.",
+  "scheme_id": 3579
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "Unclear whether FISHCOPFED insurance-only restriction is an exclusion from other components or a separate benefit pathway.",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "Statement says age of exit and start of pension is 60 years but does not state whether this is an eligibility condition for joining or only a benefit rule; treated as benefit/post-approval rule rather than a joining condition.",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S8",
+   "S9"
+  ],
+  "reason": "Charges, fees and overdue interest are levied and prescribed by PFRDA from time to time; exact amounts and applicability are not stated in the provided text.",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "The benefit amounts and conditions in S2 duplicate S18-S20 but add 'students who have passed Standard 12 board examination in the year 2024 with 70 percent or above percentile'; it is unclear whether the year 2024 is fixed or illustrative, and whether this statement imposes an additional eligibility condition beyond S8-S9.",
+  "scheme_id": 4063
+ },
+ {
+  "statement_ids": [
+   "S46",
+   "S47",
+   "S48",
+   "S65",
+   "S66",
+   "S67"
+  ],
+  "reason": "These statements describe consequences of incomplete applications, final decision authority, and jurisdiction, but do not state clear eligibility conditions; they are labelled application_instruction but their eligibility meaning cannot be determined safely.",
+  "scheme_id": 4063
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "Statement says ineligible for any Social Security Scheme of the State in future but does not specify the trigger condition or link to a specific act; eligibility meaning cannot be determined safely.",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "Statement about non-attachment under court of law is a legal protection, not an eligibility condition; included for completeness but no eligibility meaning.",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 4264
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "Statement contains only the word 'Appeal:' with no further eligibility meaning.",
+  "scheme_id": 4264
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "Unclear whether the limit of two wards applies per ESM/widow or per family, and whether it counts current or historical availing.",
+  "scheme_id": 4318
+ },
+ {
+  "statement_ids": [
+   "S16",
+   "S17",
+   "S18",
+   "S19",
+   "S20",
+   "S21"
+  ],
+  "reason": "These are post-award termination conditions rather than pre-application eligibility exclusions; their applicability to initial eligibility is unclear.",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S73",
+   "S74",
+   "S75",
+   "S128",
+   "S129",
+   "S130"
+  ],
+  "reason": "Requirement to submit proof of being a single girl child appears unrelated to the stated scheme (Research Grant for In-Service Faculty Members) and may be an error in the source text; its applicability to this scheme is unclear.",
+  "scheme_id": 4338
+ }
+]

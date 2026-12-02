@@ -1,0 +1,303 @@
+{
+ "scheme_id": 2034,
+ "scheme_name": "New Charkha-Loom Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a registered Khadi/Polyvastra spinner or weaver.",
+   "source_start": 2,
+   "source_end": 72,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must be a registered Khadi/Polyvastra spinner or weaver.",
+   "attribute_key": "new:is_registered_khadi_polyvastra_spinner_or_weaver",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers being a registered Khadi/Polyvastra spinner or weaver; existing Khadi attributes cover certification or artisan status but not registration as a spinner/weaver.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant’s organization must hold a valid Khadi certification.",
+   "source_start": 75,
+   "source_end": 142,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant’s organization must hold a valid Khadi certification.",
+   "attribute_key": "new:organization_holds_valid_khadi_certification",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers an organization holding a valid Khadi certification; x_holds_valid_certification is generic and not specific to Khadi.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Equipment must be purchased for active Khadi production.",
+   "source_start": 145,
+   "source_end": 201,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Equipment must be purchased for active Khadi production.",
+   "attribute_key": "new:equipment_purchased_for_active_khadi_production",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers the purpose of equipment purchase for active Khadi production.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_registered_khadi_polyvastra_spinner_or_weaver",
+   "display_name": "Registered Khadi/Polyvastra spinner or weaver",
+   "definition": "Whether the applicant is registered as a Khadi or Polyvastra spinner or weaver.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "is_artisan",
+    "is_weaver",
+    "x_is_khadi_spinner_or_weaver"
+   ],
+   "verification": "Registration certificate from Khadi institution",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2034
+   ],
+   "source_evidence": [
+    "The applicant must be a registered Khadi/Polyvastra spinner or weaver."
+   ]
+  },
+  {
+   "key": "new:organization_holds_valid_khadi_certification",
+   "display_name": "Organization holds valid Khadi certification",
+   "definition": "Whether the applicant’s organization holds a valid Khadi certification.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "x_holds_valid_certification",
+    "has_certificate"
+   ],
+   "verification": "Valid Khadi certification document",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2034
+   ],
+   "source_evidence": [
+    "The applicant’s organization must hold a valid Khadi certification."
+   ]
+  },
+  {
+   "key": "new:equipment_purchased_for_active_khadi_production",
+   "display_name": "Equipment purchased for active Khadi production",
+   "definition": "Whether the equipment is purchased for active Khadi production.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [],
+   "verification": "Purchase invoice and declaration of use",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2034
+   ],
+   "source_evidence": [
+    "Equipment must be purchased for active Khadi production."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S18",
+    "S23"
+   ],
+   "text": "Purchase Invoices, Certification Proof, etc"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S14",
+    "S21"
+   ],
+   "text": "Purchase the equipment (Amber Charkha or loom) from an approved vendor."
+  },
+  {
+   "statement_ids": [
+    "S16",
+    "S22"
+   ],
+   "text": "Visit the Khadi institution or Cottage Industries Office, or their nearest District Industries Center (DIC), and request the prescribed format of the application form for the subsidy claim from the designated staff."
+  },
+  {
+   "statement_ids": [
+    "S18",
+    "S23"
+   ],
+   "text": "Fill in all the mandatory fields in the form and attach copies of all the required documents."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S24"
+   ],
+   "text": "Submit the duly filled and signed application form along with copies of the required documents to the designated staff and request a receipt or acknowledgement."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Amber Charkha: 65% of ₹13,000/- (₹8,450/- subsidy)."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Looms: 65% of ₹30,000/- (₹19,500/- subsidy)."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Credited to the beneficiary’s account post-verification."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 3,
+   "benefit": 5,
+   "application_instruction": 12
+  }
+ },
+ "coverage": {
+  "statements": 24,
+  "classified": 24,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2034,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:58:48",
+    "ok": true,
+    "input_tokens": 5448,
+    "output_tokens": 1651,
+    "latency_s": 14.03,
+    "attempts": 3,
+    "raw": "2034_extraction_1796200157972.json"
+   }
+  ],
+  "input_tokens": 5448,
+  "output_tokens": 1651,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 583,
+  "target_audience": 48,
+  "eligibility": 201,
+  "exclusions": 6,
+  "benefits": 214,
+  "application_process": 1335
+ }
+}

@@ -1,0 +1,384 @@
+[
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 269
+ },
+ {
+  "statement_ids": [
+   "S28"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S31"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S34"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S52"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S54"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S56"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S64"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S65"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S28",
+   "S31",
+   "S34"
+  ],
+  "reason": "Statement contains only the word 'True'; eligibility meaning cannot be determined",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S52",
+   "S54",
+   "S56",
+   "S64",
+   "S65"
+  ],
+  "reason": "Statement contains only an HTML line break ('<br>'); no eligibility meaning",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "Introductory fragment 'The institute must have PG Course in:'; complete requirement depends on S10-S13",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 11341 (char 11340)",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "Statement 'Shall not be applicable to the industrial units/enterprises' is ambiguous and appears contradictory to S11 which lists industries as eligible; the scope and intent of the exclusion are unclear.",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 991
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "Incomplete sentence fragment ('The A.P.'); no determinable scheme or eligibility meaning on its own.",
+  "scheme_id": 1053
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "Scheme name references Karnataka while the eligibility statement references the Andhra Pradesh Board; the state/scope of the scheme is unclear.",
+  "scheme_id": 1053
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 1108
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 1245
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 1472
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 2032 (char 2031)",
+  "scheme_id": 1556
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 10013 (char 10012)",
+  "scheme_id": 1624
+ },
+ {
+  "statement_ids": [
+   "S31"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S33"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S36"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S39"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S42"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S46"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S49"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S31",
+   "S33",
+   "S36",
+   "S39",
+   "S42",
+   "S49"
+  ],
+  "reason": "Statement contains only the word 'True' with no discernible eligibility meaning.",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 732 (char 731)",
+  "scheme_id": 2034
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2361
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2462
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2700
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2747
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 3988 (char 3987)",
+  "scheme_id": 3018
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 3264
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "Exact age and qualification requirements vary depending on the specific training program and are not specified, so no checkable condition can be extracted.",
+  "scheme_id": 3264
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3579
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 8324 (char 8323)",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [],
+  "reason": "provider: nvidia failed after 6 attempts: RateLimitError: Error code: 429",
+  "scheme_id": 4063
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "Phrase 'scheduled castes and students of Madhya Pradesh' is ambiguous: could mean SC students from Madhya Pradesh, or SC students from any state plus Madhya Pradesh students of any category.",
+  "scheme_id": 4264
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "Phrase 'higher class' is vague; unclear whether it means higher year of undergraduate, postgraduate, or higher secondary. 'Recognized institution' does not specify the recognizing authority.",
+  "scheme_id": 4264
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "Statement is incomplete ('Appeal:' with no further details); eligibility meaning cannot be determined.",
+  "scheme_id": 4264
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "scheme_id": 4318
+ },
+ {
+  "statement_ids": [],
+  "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 2892 (char 2891)",
+  "scheme_id": 4338
+ }
+]

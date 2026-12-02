@@ -1,0 +1,179 @@
+{
+  "scheme_id": 1926,
+  "annotator": "annotator-A",
+  "statements": {
+    "S1": "description",
+    "S2": "description",
+    "S3": "irrelevant",
+    "S4": "eligibility_condition",
+    "S5": "description",
+    "S6": "description",
+    "S7": "irrelevant",
+    "S8": "description",
+    "S9": "irrelevant",
+    "S10": "description",
+    "S11": "irrelevant",
+    "S12": "description",
+    "S13": "description",
+    "S14": "eligibility_condition",
+    "S15": "eligibility_condition",
+    "S16": "eligibility_condition",
+    "S17": "eligibility_condition",
+    "S18": "eligibility_condition",
+    "S19": "irrelevant",
+    "S20": "benefit",
+    "S21": "irrelevant",
+    "S22": "benefit",
+    "S23": "irrelevant",
+    "S24": "benefit",
+    "S25": "application_instruction",
+    "S26": "application_instruction",
+    "S27": "application_instruction",
+    "S28": "irrelevant",
+    "S29": "application_instruction",
+    "S30": "application_instruction",
+    "S31": "application_instruction"
+  },
+  "conditions": [
+    {
+      "id": "G1",
+      "type": "inclusion",
+      "statement_ids": ["S15", "S14", "S4"],
+      "evidence_quote": "Pursuing law",
+      "concept": "applicant is pursuing a law degree course",
+      "attribute_key": "current_course",
+      "operator": "equals",
+      "value": "law degree",
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G2",
+      "type": "inclusion",
+      "statement_ids": ["S15", "S4"],
+      "evidence_quote": "[in the last two years of degree course]",
+      "concept": "applicant is in the last two years of the law degree course",
+      "attribute_key": "custom:in_last_two_years_of_degree_course",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G3",
+      "type": "inclusion",
+      "statement_ids": ["S15", "S14", "S4"],
+      "evidence_quote": "Law Graduates",
+      "concept": "applicant is a law graduate",
+      "attribute_key": "custom:is_law_graduate",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G4",
+      "type": "inclusion",
+      "statement_ids": ["S16", "S14", "S4"],
+      "evidence_quote": "Pursuing Post Graduation in Law",
+      "concept": "applicant is pursuing post-graduation in law",
+      "attribute_key": "current_course",
+      "operator": "equals",
+      "value": "post-graduation in law",
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G5",
+      "type": "inclusion",
+      "statement_ids": ["S16", "S14", "S4"],
+      "evidence_quote": "Research Scholars in Law",
+      "concept": "applicant is a research scholar in law",
+      "attribute_key": "custom:is_research_scholar_in_law",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G6",
+      "type": "inclusion",
+      "statement_ids": ["S17", "S14", "S4"],
+      "evidence_quote": "Pursuing post-graduation courses like MBA/MSW/ MSC/MA/M.Com./MCA",
+      "concept": "applicant is pursuing a post-graduation course such as MBA, MSW, MSc, MA, M.Com. or MCA",
+      "attribute_key": "current_course",
+      "operator": "in",
+      "value": ["MBA", "MSW", "MSc", "MA", "M.Com", "MCA"],
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": "'like' suggests the course list is illustrative; unclear whether other post-graduation courses qualify (S4 lists only MBA/MSW/MSc/MA)"
+    },
+    {
+      "id": "G7",
+      "type": "inclusion",
+      "statement_ids": ["S18", "S4"],
+      "evidence_quote": "The applicant should be enrolled in recognized University/Institution within India or abroad",
+      "concept": "applicant is enrolled in a recognised university/institution in India or abroad",
+      "attribute_key": "custom:enrolled_in_recognised_university_or_institution",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    }
+  ],
+  "logic": {
+    "op": "AND",
+    "items": [
+      {"op": "OR", "items": [
+        {"op": "OR", "items": [{"op": "AND", "items": ["G1", "G2"]}, "G3"]},
+        {"op": "OR", "items": ["G4", "G5"]},
+        "G6"
+      ]},
+      "G7"
+    ]
+  },
+  "custom_attributes": [
+    {
+      "key": "custom:in_last_two_years_of_degree_course",
+      "definition": "Currently in the last two years of the degree course being pursued",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    },
+    {
+      "key": "custom:is_law_graduate",
+      "definition": "Holds a graduate degree in law",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    },
+    {
+      "key": "custom:is_research_scholar_in_law",
+      "definition": "Is a research scholar in the discipline of law",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    },
+    {
+      "key": "custom:enrolled_in_recognised_university_or_institution",
+      "definition": "Is enrolled in a recognised university/institution in India or abroad",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    }
+  ],
+  "notes": "S14 'ANY ONE of the following' makes a)-c) an OR; within a), 'pursuing law [in the last two years]' and 'Law Graduates' are alternatives; within b), PG in law and research scholar in law are alternatives. Criterion 2 (S18, enrolment) is ANDed with all options as written, although it fits law graduates awkwardly. S4 (Objective) restates the same groups and is cited. Internship duration (S8), the 10-intern cap (S10) and placement (S12) describe the programme, not applicant eligibility."
+}

@@ -1,0 +1,705 @@
+{
+ "scheme_id": 2555,
+ "scheme_name": "Atma Nirbhar Bagwani Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": null,
+   "source_text": "resident ... of Arunachal Pradesh",
+   "source_start": null,
+   "source_end": null,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant must be a resident of Arunachal Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence; matches the named state Arunachal Pradesh.",
+   "operator": "equals",
+   "value": "arunachal_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "not_found",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "farmer",
+   "source_start": 37,
+   "source_end": 43,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant must be a farmer.",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matching the concept of being a farmer.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "10% beneficiary&#39;s contribution",
+   "source_start": 416,
+   "source_end": 450,
+   "statement_ids": [
+    "S2",
+    "S19"
+   ],
+   "condition_text": "The beneficiary must contribute 10 percent of the project cost.",
+   "attribute_key": "new:beneficiary_contribution_percent",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for beneficiary contribution share; this is a distinct scheme-specific participation requirement.",
+   "operator": "equals",
+   "value": 10,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "loan amount exceeding 1.6 Lakhs in case of individuals",
+   "source_start": 572,
+   "source_end": 626,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "For individuals, collateral security is required when the loan amount exceeds 160000 INR.",
+   "attribute_key": "new:collateral_required_for_individuals",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute captures conditional collateral requirements based on loan amount and applicant type.",
+   "operator": "greater_than",
+   "value": 160000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "10 lakhs for SHGs/FPOs",
+   "source_start": 631,
+   "source_end": 653,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "For SHGs/FPOs, collateral security is required when the loan amount exceeds 1000000 INR.",
+   "attribute_key": "new:collateral_required_for_shgs_fpos",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute captures conditional collateral requirements based on loan amount and applicant type.",
+   "operator": "greater_than",
+   "value": 1000000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "no collateral for loans up to Rs 1.60 lakh",
+   "source_start": 418,
+   "source_end": 460,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "For individuals, no collateral is required for loans up to 160000 INR.",
+   "attribute_key": "new:collateral_required_for_individuals",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same concept as C4; this exception relaxes the collateral requirement below the threshold.",
+   "operator": "less_than_or_equal",
+   "value": 160000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "For SHGs, no collateral is needed up to Rs 10 lakhs",
+   "source_start": 466,
+   "source_end": 517,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "For SHGs, no collateral is required for loans up to 1000000 INR.",
+   "attribute_key": "new:collateral_required_for_shgs_fpos",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same concept as C5; this exception relaxes the collateral requirement below the threshold.",
+   "operator": "less_than_or_equal",
+   "value": 1000000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:beneficiary_contribution_percent",
+   "display_name": "Beneficiary contribution percent",
+   "definition": "The percentage of the project cost that the beneficiary must contribute under the scheme.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "beneficiary share",
+    "farmer contribution"
+   ],
+   "related_but_distinct": [
+    "subsidy_percent",
+    "bank_finance_percent"
+   ],
+   "verification": "Scheme guidelines or bank loan sanction letter",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2555
+   ],
+   "source_evidence": [
+    "10% beneficiary&#39;s contribution"
+   ]
+  },
+  {
+   "key": "new:collateral_required_for_individuals",
+   "display_name": "Collateral required for individuals",
+   "definition": "Whether collateral security is required for an individual applicant based on the loan amount threshold.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "collateral security for individuals",
+    "individual loan collateral"
+   ],
+   "related_but_distinct": [
+    "new:collateral_required_for_shgs_fpos",
+    "owns_agricultural_land",
+    "land_size_acres"
+   ],
+   "verification": "Bank loan sanction terms and collateral documents",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2555
+   ],
+   "source_evidence": [
+    "loan amount exceeding 1.6 Lakhs in case of individuals",
+    "no collateral for loans up to Rs 1.60 lakh"
+   ]
+  },
+  {
+   "key": "new:collateral_required_for_shgs_fpos",
+   "display_name": "Collateral required for SHGs/FPOs",
+   "definition": "Whether collateral security is required for an SHG or FPO applicant based on the loan amount threshold.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "collateral security for SHGs/FPOs",
+    "group loan collateral"
+   ],
+   "related_but_distinct": [
+    "new:collateral_required_for_individuals",
+    "is_shg_member",
+    "applies_as_organisation"
+   ],
+   "verification": "Bank loan sanction terms and collateral documents",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2555
+   ],
+   "source_evidence": [
+    "10 lakhs for SHGs/FPOs",
+    "For SHGs, no collateral is needed up to Rs 10 lakhs"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C6",
+  "C7"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S27",
+    "S28"
+   ],
+   "text": "duly filled application form and proposal along with a self-attested passport size photograph"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S24",
+    "S27",
+    "S28",
+    "S29"
+   ],
+   "text": "Submit duly filled application form and proposal along with a self-attested passport size photograph to the Horticulture Development Office in their respective Circle during office working hours."
+  },
+  {
+   "statement_ids": [
+    "S26",
+    "S31"
+   ],
+   "text": "Application Form: https://cdn.s3waas.gov.in/s3819f46e52c25763a55cc642422644317/uploads/2022/05/2022052453.pdf"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "45% subsidy from the Government of Arunachal Pradesh, 45% bank finance, and 10% beneficiary's contribution."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "Cultivation of fruits like apples, walnut, orange, kiwi, and persimmon."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Line of credit provided by State Bank Of India, Arunachal Pradesh Rural Bank, and Arunachal Pradesh Cooperative Apex Bank."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "45 percent government subsidy, 45 percent bank loan, and 10 percent farmer contribution."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "No collateral for loans up to Rs 1.60 lakh."
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "For SHGs, no collateral needed up to Rs 10 lakhs."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C5: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6 (exception) is not placed in the logic tree",
+   "C7 (exception) is not placed in the logic tree",
+   "C1: evidence not_found"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9",
+     "S10",
+     "S11",
+     "S12",
+     "S13",
+     "S14",
+     "S15",
+     "S19",
+     "S20",
+     "S21"
+    ],
+    "findings": [
+     {
+      "statement_id": "S2",
+      "verdict": "missing_condition",
+      "explanation": "States a 45% government subsidy, 45% bank finance, and 10% beneficiary contribution. This defines the required beneficiary contribution share, which is an eligibility/participation condition not covered by C1 or C2."
+     },
+     {
+      "statement_id": "S3",
+      "verdict": "missing_condition",
+      "explanation": "States collateral security is required for loans exceeding 1.6 Lakhs for individuals and 10 lakhs for SHGs/FPOs. This is a conditional requirement tied to loan amount and applicant type, not covered by existing conditions."
+     },
+     {
+      "statement_id": "S4",
+      "verdict": "not_a_condition",
+      "explanation": "Introductory statement listing components eligible for a bank loan; not itself an eligibility, exclusion, exception, or priority condition."
+     },
+     {
+      "statement_id": "S5",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Arecanut' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Pineapple' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S7",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Avocado' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Dragon Fruit' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Orange' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Banana' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Guava' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Tractor' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Power Tiller' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "Lists 'Brush Cutter' as a scheme component; a benefit/component detail, not an eligibility condition."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "Declares target audience as 'Individual'; describes who the scheme is for but does not state a checkable eligibility requirement beyond existing farmer/resident conditions."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "missing_condition",
+      "explanation": "Repeats the 45% government subsidy, 45% bank loan, and 10% farmer contribution split. This restates the beneficiary contribution requirement, which is a participation condition not covered by C1 or C2."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "missing_condition",
+      "explanation": "States no collateral for loans up to Rs 1.60 lakh. This is an exception to the collateral requirement for individuals below the threshold, not covered by existing conditions."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "missing_condition",
+      "explanation": "States no collateral needed for SHGs up to Rs 10 lakhs. This is an exception to the collateral requirement for SHGs below the threshold, not covered by existing conditions."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 6,
+   "omitted": [
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S19",
+    "S20",
+    "S21"
+   ],
+   "omitted_after_gap": [
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 14,
+   "benefit": 6,
+   "eligibility_condition": 1,
+   "application_instruction": 10
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 12
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2555,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:32:18",
+    "ok": true,
+    "input_tokens": 5974,
+    "output_tokens": 1276,
+    "latency_s": 16.8,
+    "attempts": 1,
+    "raw": "2555_extraction_1796202155779.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:32:35",
+    "ok": true,
+    "input_tokens": 1068,
+    "output_tokens": 367,
+    "latency_s": 9.19,
+    "attempts": 1,
+    "raw": "2555_blind_review_1796202164984.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:32:44",
+    "ok": true,
+    "input_tokens": 6388,
+    "output_tokens": 2151,
+    "latency_s": 20.63,
+    "attempts": 3,
+    "raw": "2555_gap_review_1796202193763.json"
+   }
+  ],
+  "input_tokens": 13430,
+  "output_tokens": 3794,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 917,
+  "target_audience": 48,
+  "eligibility": 70,
+  "benefits": 526,
+  "application_process": 872
+ }
+}

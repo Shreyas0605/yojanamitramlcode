@@ -1,0 +1,637 @@
+{
+ "scheme_id": 2700,
+ "scheme_name": "One-time and Annual Financial Grant to Soldiers Awarded with Gallantry Medals",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "permanent resident of Uttarakhand",
+   "source_start": 27,
+   "source_end": 60,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Applicant is a permanent resident of Uttarakhand",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for residence/domicile in a named state.",
+   "operator": "equals",
+   "value": "uttarakhand",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "serving soldier",
+   "source_start": 94,
+   "source_end": 109,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is a serving soldier",
+   "attribute_key": "new:is_serving_soldier",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for serving soldier; this is a distinct eligibility category.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "ex-serviceman",
+   "source_start": 114,
+   "source_end": 127,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is an ex-serviceman",
+   "attribute_key": "x_is_ex_serviceman",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "eligible dependent",
+   "source_start": 183,
+   "source_end": 201,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is an eligible dependent of a martyred or deceased soldier",
+   "attribute_key": "new:is_eligible_dependent_of_martyr_or_deceased_soldier",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute matches this exact dependent concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "conferred with a “Gallantry Medal Award.”",
+   "source_start": 236,
+   "source_end": 277,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Soldier has been conferred with a Gallantry Medal Award",
+   "attribute_key": "x_has_gallantry_medal_award",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Veer Nari",
+   "source_start": 384,
+   "source_end": 393,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant is a Veer Nari",
+   "attribute_key": "x_is_veer_nari",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Son (up to 25 years of age)",
+   "source_start": 429,
+   "source_end": 456,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant is a son aged up to 25 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute with unit years.",
+   "operator": "less_than_or_equal",
+   "value": 25,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Daughter (till marriage)",
+   "source_start": 459,
+   "source_end": 483,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant is an unmarried daughter",
+   "attribute_key": "new:is_unmarried_daughter",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute for unmarried daughter; distinct from marital_status which applies to the person generally.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Parents",
+   "source_start": 488,
+   "source_end": 495,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Applicant is a parent of the soldier",
+   "attribute_key": "new:is_parent_of_soldier",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute for parent of a soldier; distinct from general family relationships.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Unmarried sisters",
+   "source_start": 500,
+   "source_end": 517,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Applicant is an unmarried sister of the soldier",
+   "attribute_key": "x_is_unmarried_sister_of_soldier",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Brother (up to 25 years of age)",
+   "source_start": 522,
+   "source_end": 553,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Applicant is a brother aged up to 25 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute with unit years.",
+   "operator": "less_than_or_equal",
+   "value": 25,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_serving_soldier",
+   "display_name": "Is serving soldier",
+   "definition": "Applicant is currently serving as a soldier in the armed forces.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "serving soldier"
+   ],
+   "related_but_distinct": [
+    "x_is_ex_serviceman"
+   ],
+   "verification": "Service certificate or identity card from armed forces",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2700
+   ],
+   "source_evidence": [
+    "serving soldier"
+   ]
+  },
+  {
+   "key": "new:is_eligible_dependent_of_martyr_or_deceased_soldier",
+   "display_name": "Is eligible dependent of martyr or deceased soldier",
+   "definition": "Applicant qualifies as an eligible family member or dependent following the martyrdom or death of the soldier.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "eligible dependent"
+   ],
+   "related_but_distinct": [
+    "x_is_eligible_dependent_category",
+    "x_is_eligible_dependent_of_deceased_worker"
+   ],
+   "verification": "Dependent identity card or proof of relationship and martyrdom/death",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2700
+   ],
+   "source_evidence": [
+    "eligible dependent"
+   ]
+  },
+  {
+   "key": "new:is_unmarried_daughter",
+   "display_name": "Is unmarried daughter",
+   "definition": "Applicant is a daughter of the soldier who is not married.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "daughter till marriage"
+   ],
+   "related_but_distinct": [
+    "marital_status",
+    "x_daughter_unmarried"
+   ],
+   "verification": "Dependent identity card or affidavit of marital status",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2700
+   ],
+   "source_evidence": [
+    "Daughter (till marriage)"
+   ]
+  },
+  {
+   "key": "new:is_parent_of_soldier",
+   "display_name": "Is parent of soldier",
+   "definition": "Applicant is a parent of the serving or ex-serviceman or martyred/deceased soldier.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "parents"
+   ],
+   "related_but_distinct": [
+    "father_occupation",
+    "mother_occupation"
+   ],
+   "verification": "Dependent identity card or proof of relationship",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2700
+   ],
+   "source_evidence": [
+    "Parents"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S16",
+    "S20"
+   ],
+   "text": "Aadhaar Card of the applicant, PAN Card, Photocopy of bank passbook and cancelled cheque, Identity card of the dependent (if the applicant is a dependent), Domicile certificate of Uttarakhand, Photocopy of the gazette notification regarding the award of the gallantry medal, Affidavit (on ₹10 stamp paper) declaring that the applicant has not received, and will not receive in the future, the one-time grant/annuity payable on the gallantry medal from any other state, Photocopy of discharge book (if the applicant is an ex-serviceman)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S15",
+    "S19"
+   ],
+   "text": "After obtaining the application form from the District Sainik Welfare Office, it must be submitted to the concerned office."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "A one time grant of maximum of ₹50,00,000/- and minimum ₹4,00,000/- is given."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Annual financial assistance of a maximum of ₹3,00,000/- and a minimum of ₹40,000/- is given."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "application_instruction",
+  "S16": "document",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "document",
+  "S21": "application_instruction",
+  "S22": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "Introductory clause listing dependent categories without stating a standalone checkable requirement; the specific categories are captured in S8-S12."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C10 (inclusion) is not placed in the logic tree",
+   "C11 (inclusion) is not placed in the logic tree",
+   "C6 (inclusion) is not placed in the logic tree",
+   "C7 (inclusion) is not placed in the logic tree",
+   "C8 (inclusion) is not placed in the logic tree",
+   "C9 (inclusion) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S7"
+    ],
+    "findings": [
+     {
+      "statement_id": "S7",
+      "verdict": "already_covered",
+      "explanation": "S7 introduces the category of eligible dependents of a martyred or deceased soldier. This is already covered by C4 (Applicant is an eligible dependent of a martyred or deceased soldier [S5]) and further specified by C6-C11 which list the specific dependent categories from S8-S12."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S7",
+     "S16"
+    ],
+    "findings": [
+     {
+      "statement_id": "S7",
+      "verdict": "already_covered",
+      "explanation": "S7 introduces the dependent categories, which are already covered by extracted conditions C4, C6, C7, C8, C9, C10, and C11."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "not_a_condition",
+      "explanation": "S16 lists required application documents; holding documents is not itself an eligibility requirement, so it is not a missed condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 10,
+   "omitted": [
+    "S7",
+    "S16"
+   ],
+   "omitted_after_gap": [
+    "S7",
+    "S16"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 9,
+   "benefit": 2,
+   "application_instruction": 6,
+   "document": 2
+  }
+ },
+ "coverage": {
+  "statements": 22,
+  "classified": 22,
+  "condition_statements": 9,
+  "condition_statements_cited": 8,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2700,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:43:25",
+    "ok": true,
+    "input_tokens": 6021,
+    "output_tokens": 2871,
+    "latency_s": 31.37,
+    "attempts": 3,
+    "raw": "2700_extraction_1796202845762.json"
+   },
+   {
+    "scheme_id": 2700,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:44:05",
+    "ok": true,
+    "input_tokens": 6279,
+    "output_tokens": 112,
+    "latency_s": 1.7,
+    "attempts": 1,
+    "raw": "2700_gap_review_1796202847469.json"
+   },
+   {
+    "scheme_id": 2700,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:44:07",
+    "ok": true,
+    "input_tokens": 1102,
+    "output_tokens": 408,
+    "latency_s": 6.27,
+    "attempts": 1,
+    "raw": "2700_blind_review_1796202853742.json"
+   },
+   {
+    "scheme_id": 2700,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:44:13",
+    "ok": true,
+    "input_tokens": 6425,
+    "output_tokens": 133,
+    "latency_s": 2.68,
+    "attempts": 1,
+    "raw": "2700_gap_review_1796202856423.json"
+   }
+  ],
+  "input_tokens": 19827,
+  "output_tokens": 3524,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 476,
+  "target_audience": 48,
+  "eligibility": 559,
+  "exclusions": 6,
+  "benefits": 183,
+  "application_process": 2003
+ }
+}

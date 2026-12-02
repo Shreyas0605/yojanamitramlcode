@@ -1,0 +1,51 @@
+{
+ "by_provider_model_purpose": [
+  {
+   "calls": 40,
+   "failed_calls": 1,
+   "input_tokens": 262771,
+   "output_tokens": 125412,
+   "latency_s": 971.2200000000001,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "extraction",
+   "usd": 0.0
+  },
+  {
+   "calls": 13,
+   "failed_calls": 0,
+   "input_tokens": 94480,
+   "output_tokens": 12885,
+   "latency_s": 179.45,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "gap_review",
+   "usd": 0.0
+  },
+  {
+   "calls": 32,
+   "failed_calls": 0,
+   "input_tokens": 89230,
+   "output_tokens": 416,
+   "latency_s": 24.96,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "independent_review",
+   "usd": 0.0
+  }
+ ],
+ "total_usd": 0.0,
+ "per_scheme": {
+  "input_tokens": 11162.025,
+  "output_tokens": 3467.825,
+  "calls": 2.125,
+  "usd": 0.0,
+  "latency_s": 29.390750000000004
+ },
+ "prices_usd_per_mtok": {
+  "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": [
+   0.0,
+   0.0
+  ]
+ }
+}

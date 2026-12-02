@@ -1,0 +1,42 @@
+{"scheme_id": 6, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "eligibility_condition", "S3": "eligibility_condition", "S4": "eligibility_condition", "S5": "eligibility_condition",
+  "S6": "eligibility_condition", "S7": "eligibility_condition", "S8": "exclusion", "S9": "exclusion", "S10": "exclusion",
+  "S11": "exclusion", "S12": "exclusion", "S13": "benefit", "S14": "eligibility_condition", "S15": "benefit",
+  "S16": "benefit", "S17": "benefit", "S18": "document", "S19": "document", "S20": "document",
+  "S21": "document", "S22": "document", "S23": "document", "S24": "document", "S25": "document",
+  "S26": "application_instruction", "S27": "application_instruction", "S28": "application_instruction", "S29": "application_instruction", "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S2"], "evidence_quote": "SC/ST individual", "concept": "applicant belongs to a Scheduled Caste or Scheduled Tribe", "attribute_key": "social_category", "operator": "in", "value": ["sc", "st"], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S2"], "evidence_quote": "Woman entrepreneur", "concept": "applicant is a woman entrepreneur", "attribute_key": "is_woman_entrepreneur", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S3"], "evidence_quote": "must be 18 years of age or above", "concept": "applicant's age", "attribute_key": "age", "operator": "greater_than_or_equal", "value": 18, "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S4", "S5", "S14"], "evidence_quote": "The loan is available only for greenfield projects", "concept": "the project is a greenfield project, i.e. the beneficiary's first-time venture", "attribute_key": "custom:is_greenfield_project", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S6", "S14"], "evidence_quote": "The enterprise must be in the Manufacturing, Trading, or Services sector", "concept": "sector of the enterprise", "attribute_key": "custom:enterprise_sector", "operator": "in", "value": ["manufacturing", "trading", "services"], "unit": null, "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S7"], "evidence_quote": "In case of non-individual enterprises (e.g., Company, Partnership Firm)", "concept": "the enterprise is a non-individual enterprise (company, partnership firm, etc.)", "attribute_key": "custom:is_non_individual_enterprise", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G7", "type": "inclusion", "statement_ids": ["S7"], "evidence_quote": "51% of the shareholding and controlling stake must be held by either SC/ST and/or Woman entrepreneur", "concept": "percentage of shareholding and controlling stake held by SC/ST and/or woman entrepreneurs", "attribute_key": "custom:sc_st_or_woman_shareholding_percent", "operator": "greater_than_or_equal", "value": 51, "unit": "percent", "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G8", "type": "exclusion", "statement_ids": ["S8", "S10"], "evidence_quote": "should not be a defaulter to any bank or financial institution", "concept": "borrower has defaulted on a loan with any bank or financial institution", "attribute_key": "loan_default_history", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G9", "type": "exclusion", "statement_ids": ["S9"], "evidence_quote": "Projects intended for refinancing existing loans or restructuring previous debts", "concept": "loan is sought to refinance existing loans or restructure previous debts", "attribute_key": "custom:loan_for_refinancing_or_debt_restructuring", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G10", "type": "exclusion", "statement_ids": ["S11"], "evidence_quote": "Projects related to 'Brownfield' investments (expansion or modernization of an existing unit)", "concept": "project is a brownfield investment (expansion or modernisation of an existing unit)", "attribute_key": "custom:is_brownfield_project", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "organisation", "ambiguous": null},
+  {"id": "G11", "type": "exclusion", "statement_ids": ["S12"], "evidence_quote": "Loans solely for personal consumption, education, or other non-business related purposes", "concept": "loan is solely for personal consumption, education or another non-business purpose", "attribute_key": "custom:loan_for_non_business_purpose", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": [
+   {"op": "OR", "items": ["G1", "G2"]},
+   "G3", "G4", "G5",
+   {"op": "OR", "items": [{"op": "NOT", "items": ["G6"]}, "G7"]},
+   {"op": "NOT", "items": ["G8"]},
+   {"op": "NOT", "items": ["G9"]},
+   {"op": "NOT", "items": ["G10"]},
+   {"op": "NOT", "items": ["G11"]}
+ ]},
+ "custom_attributes": [
+  {"key": "custom:is_greenfield_project", "definition": "The project is a greenfield project, i.e. the beneficiary's first-time venture", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:enterprise_sector", "definition": "Sector of the enterprise to be set up", "data_type": "enum", "unit": null, "values": ["manufacturing", "trading", "services", "other"]},
+  {"key": "custom:is_non_individual_enterprise", "definition": "The borrowing enterprise is a non-individual entity such as a company or partnership firm", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:sc_st_or_woman_shareholding_percent", "definition": "Percentage of shareholding and controlling stake held by SC/ST and/or woman entrepreneurs in a non-individual enterprise", "data_type": "number", "unit": "percent", "values": null},
+  {"key": "custom:loan_for_refinancing_or_debt_restructuring", "definition": "The loan is intended to refinance existing loans or restructure previous debts", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:is_brownfield_project", "definition": "The project is a brownfield investment (expansion or modernisation of an existing unit)", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:loan_for_non_business_purpose", "definition": "The loan is solely for personal consumption, education or other non-business purposes", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "S7 is encoded as a conditional: if the enterprise is non-individual, >=51% shareholding and controlling stake must be held by SC/ST and/or women. S8 and S10 express the same defaulter exclusion. S14 restates greenfield and sector restrictions ('exclusively'). Loan amount range (S1/S13) is a benefit, not a condition."}

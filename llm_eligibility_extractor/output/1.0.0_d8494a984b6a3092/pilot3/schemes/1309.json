@@ -1,0 +1,306 @@
+{
+ "scheme_id": 1309,
+ "scheme_name": "West Bengal Transport Workers’ Social Security Scheme: Assistance for Education of Children",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 18 and 60 years of age at the time of enrolment",
+   "source_start": 25,
+   "source_end": 80,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant age is between 18 and 60 years at the time of enrolment.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute age matches concept, unit years, integer type.",
+   "operator": "between",
+   "value": [
+    18,
+    60
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "at the time of enrolment",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "unorganized worker employed in the operation of commercial vehicles",
+   "source_start": 113,
+   "source_end": 180,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is an unorganized worker employed in the operation of commercial vehicles.",
+   "attribute_key": "new:is_unorganized_worker_operating_commercial_vehicles",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_is_unorganized_worker lacks vehicle operation concept; new combined attribute needed.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses",
+   "source_start": 190,
+   "source_end": 299,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Commercial vehicle type is one of cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses.",
+   "attribute_key": "new:commercial_vehicle_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute enumerates commercial vehicle types; new attribute required.",
+   "operator": "in",
+   "value": [
+    "cars",
+    "taxis",
+    "luxury taxis",
+    "light commercial vehicles",
+    "vans",
+    "auto-rickshaws",
+    "tempos",
+    "lorries",
+    "trucks",
+    "buses"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "used for commercial purposes and not solely for personal or family use",
+   "source_start": 339,
+   "source_end": 409,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant's vehicle is used for commercial purposes and not solely for personal or family use.",
+   "attribute_key": "x_vehicle_used_for_commercial_purposes",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key exactly matches concept: vehicle used for commercial purposes, not solely personal/family use.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_unorganized_worker_operating_commercial_vehicles",
+   "display_name": "Unorganized worker operating commercial vehicles",
+   "definition": "Applicant is an unorganized worker employed in the operation of commercial vehicles such as cars, taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "unorganized transport worker",
+    "commercial vehicle operator"
+   ],
+   "related_but_distinct": [
+    "x_is_unorganized_worker",
+    "is_unorganized_worker"
+   ],
+   "verification": "Employment record or registration as unorganized worker with vehicle operation details.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1309
+   ],
+   "source_evidence": [
+    "unorganized worker employed in the operation of commercial vehicles"
+   ]
+  },
+  {
+   "key": "new:commercial_vehicle_type",
+   "display_name": "Commercial vehicle type",
+   "definition": "Type of commercial vehicle operated by the applicant.",
+   "data_type": "enum",
+   "values": [
+    "cars",
+    "taxis",
+    "luxury taxis",
+    "light commercial vehicles",
+    "vans",
+    "auto-rickshaws",
+    "tempos",
+    "lorries",
+    "trucks",
+    "buses"
+   ],
+   "unit": null,
+   "synonyms": [
+    "vehicle category",
+    "type of commercial vehicle"
+   ],
+   "related_but_distinct": [
+    "x_owns_four_wheeler_vehicle",
+    "x_vehicle_used_for_fishery_transport"
+   ],
+   "verification": "Vehicle registration certificate or transport department records.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1309
+   ],
+   "source_evidence": [
+    "cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Higher Secondary/ Diploma: ₹4,000/-. Graduation/ Diploma: ₹6,000/-. Post-Graduation: ₹10,000/-. Engineering/ Medical: ₹30,000/-."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 3,
+   "benefit": 2,
+   "application_instruction": 27
+  }
+ },
+ "coverage": {
+  "statements": 36,
+  "classified": 36,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1309,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:21:10",
+    "ok": true,
+    "input_tokens": 5900,
+    "output_tokens": 1812,
+    "latency_s": 14.64,
+    "attempts": 1,
+    "raw": "1309_extraction_1796201487228.json"
+   }
+  ],
+  "input_tokens": 5900,
+  "output_tokens": 1812,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 344,
+  "target_audience": 48,
+  "eligibility": 410,
+  "benefits": 171,
+  "application_process": 1340
+ }
+}

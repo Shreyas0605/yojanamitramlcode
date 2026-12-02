@@ -1,0 +1,79 @@
+{
+ "scheme_id": 2034,
+ "scheme_name": "New Charkha-Loom Scheme",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 732 (char 731)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting ',' delimiter: line 1 column 732 (char 731)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 24,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2034,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:10:03",
+    "ok": true,
+    "input_tokens": 5448,
+    "output_tokens": 16000,
+    "latency_s": 137.81,
+    "attempts": 5,
+    "raw": "2034_extraction_1796197375321.json"
+   },
+   {
+    "scheme_id": 2034,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:12:55",
+    "ok": true,
+    "input_tokens": 5496,
+    "output_tokens": 16000,
+    "latency_s": 227.11,
+    "attempts": 1,
+    "raw": "2034_extraction_repair_1796197602438.json"
+   }
+  ],
+  "input_tokens": 10944,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 583,
+  "target_audience": 48,
+  "eligibility": 201,
+  "exclusions": 6,
+  "benefits": 214,
+  "application_process": 1335
+ }
+}

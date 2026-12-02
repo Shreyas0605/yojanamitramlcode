@@ -1,0 +1,325 @@
+[
+ {
+  "scheme_id": 6,
+  "status": "needs_review",
+  "reasons": [
+   "C8: evidence not_found"
+  ]
+ },
+ {
+  "scheme_id": 79,
+  "status": "needs_review",
+  "reasons": [
+   "C14 (exclusion) is not placed in the logic tree",
+   "C12: evidence not_found",
+   "The orthopedic disability sub-clauses (myopathy, paraplegic, quadriplegia) are fragmented across statements and the full list or any additional conditions are unclear.",
+   "The income threshold 'as prescribed under the Minimum Wages' is not specified, and 'not in a financial position to support' is undefined."
+  ]
+ },
+ {
+  "scheme_id": 581,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N5 has no children",
+   "NOT node N6 has no children",
+   "NOT node N7 has no children",
+   "NOT node N8 has no children",
+   "NOT node N9 has no children",
+   "NOT node N10 has no children",
+   "NOT node N11 has no children",
+   "NOT node N12 has no children",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 605,
+  "status": "needs_review",
+  "reasons": [
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C10: evidence not_found",
+   "C11: evidence not_found",
+   "Lists items for which financial assistance will be given and utilization norms, but does not state an eligibility condition; treated as benefit/scope detail rather than a who-qualifies rule.",
+   "Target audience lists eligible organisation categories (Government Organisation, Institution, NGO, Registered Societies, Trust) but no explicit condition statement restricts applicants to these; treated as descriptive scope."
+  ]
+ },
+ {
+  "scheme_id": 733,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:loan_outstanding_on_31_03_2014' (use a general attribute + value)",
+   "C7: value encoded in attribute name 'new:availing_50_percent_power_subsidy_scheme' (use a general attribute + value)",
+   "C7 (inclusion) is not placed in the logic tree",
+   "The ceiling fixed for individuals is not specified in the text, so the exact threshold cannot be encoded.",
+   "Unclear whether 'such member' refers only to the individual member who availed the other benefit or to the entire Weaver Group.",
+   "Statement of purpose only; no checkable eligibility condition."
+  ]
+ },
+ {
+  "scheme_id": 758,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:is_recognized_sports_association_club_or_committee_in_uttarakhand' (use a general attribute + value)"
+  ]
+ },
+ {
+  "scheme_id": 817,
+  "status": "needs_review",
+  "reasons": [
+   "S14 excludes 'industrial units/enterprises' but S11 limits eligibility to textile manufacturing/processing units; it is unclear whether S14 excludes all industrial units/enterprises or only non-textile industrial units/enterprises."
+  ]
+ },
+ {
+  "scheme_id": 1053,
+  "status": "needs_review",
+  "reasons": [
+   "Statement S1 is truncated ('The A.P.') and S2 names the scheme 'Supply of Tool Kits Karnataka' while S7 refers to the Andhra Pradesh Board; the scheme name and state scope are unclear."
+  ]
+ },
+ {
+  "scheme_id": 1108,
+  "status": "needs_review",
+  "reasons": [
+   "C6: added by the gap review; its place in the logic tree was set automatically",
+   "Exclusion of natural and suicidal deaths overlaps with S5 requiring accident; no separate condition needed but meaning is redundant.",
+   "Exclusion of natural and suicidal deaths overlaps with S5 requiring accident; no separate condition needed but meaning is redundant."
+  ]
+ },
+ {
+  "scheme_id": 1328,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:employed_in_industrial_or_commercial_establishment_in_haryana' (use a general attribute + value)",
+   "Statement says benefit of up to three girls is being provided from 23.02.2015, which conflicts with S2/S10 saying up to two children (three girls or two boys); unclear whether the child limit is two children or three girls.",
+   "Wording 'service period of the workers is fixed for one year' is ambiguous: it may mean employment must be for a fixed one-year period, or registration/service validity is one year; unclear how to verify.",
+   "Phrase 'up to two children (three girls or two boys)' is internally inconsistent: up to two children cannot be three girls; unclear whether the limit is two children or three girls/two boys."
+  ]
+ },
+ {
+  "scheme_id": 1643,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 1757,
+  "status": "needs_review",
+  "reasons": [
+   "C5: value encoded in attribute name 'new:availed_fee_waiver_admission_2023_24_btech_integrated_law' (use a general attribute + value)",
+   "Statement text is truncated/incomplete ('**S.') and no clear eligibility meaning can be determined."
+  ]
+ },
+ {
+  "scheme_id": 1835,
+  "status": "needs_review",
+  "reasons": [
+   "The phrase \"citizen of Puducherry\" is unclear: Puducherry is a Union Territory, not a country, so it may mean domicile/residence rather than citizenship; the exact meaning and required proof are not specified."
+  ]
+ },
+ {
+  "scheme_id": 1926,
+  "status": "needs_review",
+  "reasons": [
+   "C7: added by the gap review; its place in the logic tree was set automatically",
+   "C8: added by the gap review; its place in the logic tree was set automatically",
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "C11: added by the gap review; its place in the logic tree was set automatically"
+  ]
+ },
+ {
+  "scheme_id": 2059,
+  "status": "needs_review",
+  "reasons": [
+   "C5: value encoded in attribute name 'new:complies_with_way_side_amenities_policy_2016' (use a general attribute + value)",
+   "C7: value encoded in attribute name 'new:unit_operational_during_tourism_policy_2025_tenure' (use a general attribute + value)",
+   "statement labelled ambiguous",
+   "S4 and S11 refer to sites identified or approved by the Managing Director of the M.P. Tourism Board, but S5 and S12 are fragmented duplicates containing only \"Tourism Board.\" The full site approval condition is partially split across statements, making the exact authority and site identification process unclear.",
+   "S38 contains only the word \"True\" with no eligibility meaning."
+  ]
+ },
+ {
+  "scheme_id": 2159,
+  "status": "needs_review",
+  "reasons": [
+   "C1: evidence not_found",
+   "Lists 'specified competitions' but does not enumerate them within the statement; the specific competitions are given in S9–S12, so the meaning is recoverable by cross-reference."
+  ]
+ },
+ {
+  "scheme_id": 2195,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review; its place in the logic tree was set automatically"
+  ]
+ },
+ {
+  "scheme_id": 2555,
+  "status": "needs_review",
+  "reasons": [
+   "C1: evidence not_found"
+  ]
+ },
+ {
+  "scheme_id": 2593,
+  "status": "needs_review",
+  "reasons": [
+   "References Fundamental Rules without stating the specific eligibility criteria contained therein.",
+   "Refers to instructions before login without specifying them."
+  ]
+ },
+ {
+  "scheme_id": 2700,
+  "status": "failed",
+  "reasons": [
+   "provider failure",
+   "provider: nvidia failed after 9 attempts: RateLimitError: Error code: 429"
+  ]
+ },
+ {
+  "scheme_id": 2747,
+  "status": "needs_review",
+  "reasons": [
+   "C2 (inclusion) is not placed in the logic tree"
+  ]
+ },
+ {
+  "scheme_id": 2829,
+  "status": "needs_review",
+  "reasons": [
+   "C8: added by the gap review; its place in the logic tree was set automatically",
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C4: new attribute new:is_phd_or_pdf_scholar_in_advanced_stage has no proposal",
+   "C6 (exclusion) is not placed in the logic tree",
+   "Circular exclusion referencing eligibility criteria without specifying a checkable disqualifying property."
+  ]
+ },
+ {
+  "scheme_id": 3018,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:employment_duration_in_gujarat_factory_institute' (use a general attribute + value)",
+   "Final decision authority with Welfare Commissioner is a discretionary clause, not a checkable eligibility condition."
+  ]
+ },
+ {
+  "scheme_id": 3114,
+  "status": "needs_review",
+  "reasons": [
+   "C2: value(s) ['unorganized_worker'] not allowed for occupation",
+   "C3: value encoded in attribute name 'new:registered_under_section_10_3_of_the_act' (use a general attribute + value)",
+   "Wording 'must be between the ages of 18 and 60 are eligible' is grammatically unclear; interpreted as age between 18 and 60 inclusive.",
+   "'Section 10 (3) of the Act' does not name the Act; cannot verify which Act or registration authority is meant.",
+   "'fighting with each other with the intent to commit a crime' is vague; unclear whether the worker must be a participant or merely present.",
+   "Unclear whether 'death or accident of a family member' excludes all family-member accidents or only death claims for family members.",
+   "Unclear whether 'benefited from' means any benefit received or only full/final settlement under the silicosis scheme."
+  ]
+ },
+ {
+  "scheme_id": 3143,
+  "status": "needs_review",
+  "reasons": [
+   "C5: added by the gap review; its place in the logic tree was set automatically",
+   "C5: evidence not_found",
+   "Preferred attributes (IT & ICT skills, good communication and interpersonal skills) are stated as preferences, not mandatory eligibility conditions; no measurable threshold is provided.",
+   "The exclusion text describes the nature of the internship (not a regular job/employer-employee relationship) but does not state a specific disqualifying person attribute or condition."
+  ]
+ },
+ {
+  "scheme_id": 3144,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C12: added by the gap review; its place in the logic tree was set automatically",
+   "C13: added by the gap review; its place in the logic tree was set automatically",
+   "C14: added by the gap review; its place in the logic tree was set automatically",
+   "C15: added by the gap review; its place in the logic tree was set automatically",
+   "C16: added by the gap review; its place in the logic tree was set automatically",
+   "C17: added by the gap review; its place in the logic tree was set automatically",
+   "C18: added by the gap review; its place in the logic tree was set automatically",
+   "1 custom attribute proposal(s) not used by any condition were dropped",
+   "S18 is a header introducing alternatives A, B, C; it contains no standalone eligibility condition.",
+   "S24 is a section header 'For Fellowship' with no standalone eligibility condition.",
+   "S26 describes fellowship fields and duration but does not state an independently checkable eligibility condition beyond S25.",
+   "S10 states internship period (at least six weeks but not exceeding 12 months) which is a scheme parameter, not an applicant eligibility condition.",
+   "S13 specifies place of internship and supervisor rank, which are scheme operational details, not applicant eligibility conditions."
+  ]
+ },
+ {
+  "scheme_id": 3152,
+  "status": "needs_review",
+  "reasons": [
+   "C13 (inclusion) is not placed in the logic tree",
+   "Phrase '60% of disabled citizens' is ambiguous: it may mean citizens with disability percentage above 60%, or 60% of the disabled citizen population; interpreted as disability_percentage greater_than 60 based on context with S27.",
+   "Phrase '60% of disabled citizens' is ambiguous: may mean citizens with disability percentage of 60% or more, or 60% of the disabled citizen population; interpreted as disability_percentage equal to 60 based on context with S23.",
+   "Unclear whether the 25-person group limit is a hard eligibility condition or an administrative cap on group applications.",
+   "Unclear whether deprivation of benefits applies at application stage or only after approval, and whether it is a permanent or temporary disqualification."
+  ]
+ },
+ {
+  "scheme_id": 3234,
+  "status": "needs_review",
+  "reasons": [
+   "The specific educational qualifications, physical standards and medical standards are not stated; they are set by the respective service and vary by category/trade.",
+   "The specific medical eligibility conditions are not stated; they are laid down by the armed forces as applicable to respective categories/trades.",
+   "The specific educational qualification is not stated; it remains as in vogue for enrollment in various categories."
+  ]
+ },
+ {
+  "scheme_id": 3579,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value(s) ['leather_artisan'] not allowed for occupation",
+   "statement labelled ambiguous",
+   "Wording 'should be 18 years' is unclear whether it means exactly 18, at least 18, or up to 18; interpreted as equals 18 based on exact wording."
+  ]
+ },
+ {
+  "scheme_id": 3883,
+  "status": "needs_review",
+  "reasons": [
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C9 (exception) is not placed in the logic tree",
+   "gap review: ambiguous: S17 states that there are other eligibility parameters marine fishermen must fulfill, but does not specify what those parameters are. It is a meta-statement pointing to unspecified conditions rather t",
+   "gap review: ambiguous: S17 states that there are other eligibility parameters marine fishermen must fulfill, but does not specify what those parameters are. It is a meta-statement pointing to unspecified conditions rather t",
+   "Wording 'can avail of funds available under the insurance component only' is unclear whether it restricts eligibility to insurance only or is a benefit limitation."
+  ]
+ },
+ {
+  "scheme_id": 3893,
+  "status": "needs_review",
+  "reasons": [
+   "C4: value encoded in attribute name 'new:contribution_period_till_age_60' (use a general attribute + value)"
+  ]
+ },
+ {
+  "scheme_id": 4158,
+  "status": "needs_review",
+  "reasons": [
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C9: value encoded in attribute name 'new:months_outside_haryana' (use a general attribute + value)",
+   "C11 (exception) is not placed in the logic tree",
+   "Statement says the person would become ineligible for future benefits but does not specify the triggering condition or event."
+  ]
+ },
+ {
+  "scheme_id": 4338,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:institution_is_university_under_section_2f_with_naac_accreditation' (use a general attribute + value)",
+   "C2: value encoded in attribute name 'new:institution_is_deemed_university_under_section_3_with_naac_accreditation' (use a general attribute + value)",
+   "C6: exclusion is not under NOT (would make the excluded group a requirement)",
+   "Requirement to submit proof of being a single girl child appears inconsistent with the scheme being for in-service faculty members; unclear whether this applies to this scheme or is an error carried over from another scheme."
+  ]
+ }
+]

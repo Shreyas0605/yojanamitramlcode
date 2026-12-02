@@ -1,0 +1,453 @@
+[
+ {
+  "scheme_id": 6,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically"
+  ]
+ },
+ {
+  "scheme_id": 79,
+  "status": "needs_review",
+  "reasons": [
+   "C19: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "logic reference 'C15]' does not exist",
+   "logic reference 'C15]' does not exist",
+   "C15 (inclusion) is not placed in the logic tree",
+   "Statements are fragmented; it is unclear whether orthopedic disability subtypes (Myopathy, Paraplegic, Quadriplegia) are alternatives or require all, and how they combine with the 100% disability requirement.",
+   "The income limit 'as prescribed under the Minimum Wages' is not specified; exact threshold cannot be determined.",
+   "Note about automatic eligibility for handicapped pension after age 18 is a description of another scheme's linkage, not a checkable condition for this scheme."
+  ]
+ },
+ {
+  "scheme_id": 581,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 605,
+  "status": "needs_review",
+  "reasons": [
+   "C10: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C11: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C12: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C14: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C15: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C16: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C17: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "independent reviewer sees no requirement in ['S40'] (cited by the extraction)",
+   "C17 (exception) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "Lists items for which financial assistance will be given and utilization norms, but does not state an eligibility condition; treated as benefit/scope description."
+  ]
+ },
+ {
+  "scheme_id": 733,
+  "status": "needs_review",
+  "reasons": [
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C1: value encoded in attribute name 'new:loan_outstanding_on_31_03_2014' (use a general attribute + value)",
+   "C7: value encoded in attribute name 'new:availing_50_percent_power_subsidy' (use a general attribute + value)",
+   "C7 (inclusion) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 758,
+  "status": "needs_review",
+  "reasons": [
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically"
+  ]
+ },
+ {
+  "scheme_id": 817,
+  "status": "needs_review",
+  "reasons": [
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "statement was not classified by the model",
+   "The exclusion 'Shall not be applicable to the industrial units/enterprises' is ambiguous: it is unclear whether this excludes all industrial units/enterprises (which would conflict with S11's inclusion of manufacturing industries) or refers to a specific subset not defined in the text."
+  ]
+ },
+ {
+  "scheme_id": 1053,
+  "status": "needs_review",
+  "reasons": [
+   "C2: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "Statement text is truncated or incomplete; eligibility meaning cannot be determined safely."
+  ]
+ },
+ {
+  "scheme_id": 1108,
+  "status": "needs_review",
+  "reasons": [
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: value encoded in attribute name 'new:application_within_150_days_of_accident' (use a general attribute + value)",
+   "independent reviewer found a requirement here that no condition covers",
+   "Unclear whether 'any legal heir (son/daughter)' means only son/daughter or any legal heir who is a son/daughter."
+  ]
+ },
+ {
+  "scheme_id": 1328,
+  "status": "needs_review",
+  "reasons": [
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C1: value encoded in attribute name 'new:employed_in_industrial_or_commercial_establishment_in_haryana' (use a general attribute + value)",
+   "C5: attribute 'x_apply_within_one_year_from_birth' is not in the registry",
+   "2 custom attribute proposal(s) not used by any condition were dropped",
+   "Statement says benefit of up to three girls is provided from 23.02.2015, which appears to conflict with S2/S10's 'up to two children'; unclear whether this is an extension, correction, or separate category.",
+   "Unclear whether 'service period fixed for one year' means the applicant must have completed one year of service, must be employed under a one-year contract, or is merely a scheme rule.",
+   "Phrase 'up to two children (three girls or two boys)' is internally inconsistent; exact number and gender combination eligible is ambiguous."
+  ]
+ },
+ {
+  "scheme_id": 1445,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 1468,
+  "status": "needs_review",
+  "reasons": [
+   "C2: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C5: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: value encoded in attribute name 'new:collateral_value_to_loan_ratio_puducherry' (use a general attribute + value)",
+   "C5: value encoded in attribute name 'new:collateral_value_to_loan_ratio_outside_puducherry' (use a general attribute + value)",
+   "C6 (exception) is not placed in the logic tree"
+  ]
+ },
+ {
+  "scheme_id": 1643,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 1757,
+  "status": "needs_review",
+  "reasons": [
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C2: value encoded in attribute name 'new:studying_in_eligible_delhi_university_program' (use a general attribute + value)",
+   "C5: value encoded in attribute name 'new:has_availed_fee_waiver_2023_24_btech_integrated_law' (use a general attribute + value)",
+   "Statement text is garbled/incomplete (**S.**) and no clear eligibility meaning can be determined."
+  ]
+ },
+ {
+  "scheme_id": 1835,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:citizen_of_puducherry' (use a general attribute + value)",
+   "The phrase \"citizen of Puducherry\" is not a standard legal category; it is unclear whether it means domicile, residence, or another status."
+  ]
+ },
+ {
+  "scheme_id": 1926,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2059,
+  "status": "needs_review",
+  "reasons": [
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C5: value encoded in attribute name 'new:complies_with_way_side_amenities_policy_2016' (use a general attribute + value)",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2159,
+  "status": "needs_review",
+  "reasons": [
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C2 (inclusion) is not placed in the logic tree",
+   "C3 (inclusion) is not placed in the logic tree",
+   "C1: evidence not_found",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "S8 refers to 'specified competitions' but does not list them; the specific competitions appear to be detailed in S9-S12, so the full scope of S8 depends on combining those statements."
+  ]
+ },
+ {
+  "scheme_id": 2555,
+  "status": "needs_review",
+  "reasons": [
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C5: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6 (exception) is not placed in the logic tree",
+   "C7 (exception) is not placed in the logic tree",
+   "C1: evidence not_found",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2593,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "References Fundamental Rules for definition of State Government employee without specifying criteria.",
+   "Unclear whether exclusion applies to biological parents as dependents when adopted parents exist."
+  ]
+ },
+ {
+  "scheme_id": 2596,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement) failed: nvidia failed after 9 attempts: RateLimitError: Error code: 429",
+   "independent reviewer found a requirement; gap review could not run",
+   "independent reviewer found a requirement; gap review could not run",
+   "independent reviewer found a requirement; gap review could not run",
+   "independent reviewer found a requirement; gap review could not run",
+   "independent reviewer found a requirement; gap review could not run"
+  ]
+ },
+ {
+  "scheme_id": 2700,
+  "status": "needs_review",
+  "reasons": [
+   "C10 (inclusion) is not placed in the logic tree",
+   "C11 (inclusion) is not placed in the logic tree",
+   "C6 (inclusion) is not placed in the logic tree",
+   "C7 (inclusion) is not placed in the logic tree",
+   "C8 (inclusion) is not placed in the logic tree",
+   "C9 (inclusion) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "Introductory clause listing dependent categories without stating a standalone checkable requirement; the specific categories are captured in S8-S12."
+  ]
+ },
+ {
+  "scheme_id": 2829,
+  "status": "needs_review",
+  "reasons": [
+   "C8: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C9: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: new attribute new:is_phd_or_pdf_scholar_in_advanced_stage has no proposal",
+   "C5: new attribute new:is_affiliated_with_eligible_institution has no proposal",
+   "C10 (exception) is not placed in the logic tree",
+   "C6 (exclusion) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3018,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value encoded in attribute name 'new:employment_duration_in_gujarat_factory_institute' (use a general attribute + value)",
+   "The final decision regarding assistance rests with the Welfare Commissioner in Ahmedabad; no specific eligibility criterion is defined, making it unclear how this affects applicant eligibility."
+  ]
+ },
+ {
+  "scheme_id": 3114,
+  "status": "needs_review",
+  "reasons": [
+   "C2: value(s) ['unorganized_worker'] not allowed for occupation",
+   "C3: value encoded in attribute name 'new:registered_under_section_10_3_of_the_act' (use a general attribute + value)",
+   "Phrasing 'must be between the ages of 18 and 60 are eligible' is grammatically unclear; interpreted as age between 18 and 60 inclusive.",
+   "'Section 10 (3) of the Act' does not name the Act; exact legal provision cannot be verified from the text alone.",
+   "Whether 'fighting with each other with the intent to commit a crime' requires conviction or mere intent is unclear.",
+   "Whether permanent disability of a family member is also excluded, or only death/accident, is not fully clear from wording."
+  ]
+ },
+ {
+  "scheme_id": 3143,
+  "status": "needs_review",
+  "reasons": [
+   "C5: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C6: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "independent reviewer sees no requirement in ['S5', 'S7'] (cited by the extraction)",
+   "C5: new attribute new:x_has_it_skills has no proposal",
+   "C4: evidence not_found",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3144,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "1 custom attribute proposal(s) not used by any condition were dropped",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3152,
+  "status": "needs_review",
+  "reasons": [
+   "C12 (exclusion) is not placed in the logic tree",
+   "C13 (inclusion) is not placed in the logic tree",
+   "C5 (inclusion) is not placed in the logic tree",
+   "C6 (inclusion) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3234,
+  "status": "needs_review",
+  "reasons": [
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7 (exclusion) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3579,
+  "status": "needs_review",
+  "reasons": [
+   "C1: value(s) ['leather_artisan'] not allowed for occupation",
+   "Wording 'should be 18 years' is ambiguous: it may mean exactly 18 or at least 18; treated as equals 18 per literal wording."
+  ]
+ },
+ {
+  "scheme_id": 3883,
+  "status": "needs_review",
+  "reasons": [
+   "C9: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9 (exception) is not placed in the logic tree",
+   "gap review (labelled as a condition but uncited): ambiguous: S17 states that there are other eligibility parameters marine fishermen must fulfill, but does not specify what those parameters are. It is a meta-statement pointing to unspecified conditions, so it c",
+   "independent reviewer found a requirement here that no condition covers",
+   "Wording 'can avail of funds available under the insurance component only' is unclear whether it restricts benefit access or imposes an eligibility limitation."
+  ]
+ },
+ {
+  "scheme_id": 3893,
+  "status": "needs_review",
+  "reasons": [
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: value encoded in attribute name 'new:contribution_period_till_age_60' (use a general attribute + value)"
+  ]
+ },
+ {
+  "scheme_id": 3977,
+  "status": "needs_review",
+  "reasons": [
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "independent reviewer found a requirement here that no condition covers",
+   "The phrase \"disaster-affected artisan\" is not further defined; it is unclear what type of disaster, what level of damage, or what artisan activities qualify."
+  ]
+ },
+ {
+  "scheme_id": 4158,
+  "status": "needs_review",
+  "reasons": [
+   "C10: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C11: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C14: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C15: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C16: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: value encoded in attribute name 'new:months_outside_haryana' (use a general attribute + value)",
+   "1 custom attribute proposal(s) not used by any condition were dropped",
+   "C11 (exception) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "Statement says ineligible for future benefits under any Social Security Scheme of the State but does not specify a checkable condition or attribute for this scheme's eligibility.",
+   "Hardship exception depends on District Social Welfare Officer satisfaction and 'absolutely essential' shifting; no objective checkable threshold is defined."
+  ]
+ },
+ {
+  "scheme_id": 4338,
+  "status": "needs_review",
+  "reasons": [
+   "C7: evidence found in S12, not in the cited ['S11'] (corrected)",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C14: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C15: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6 (exclusion) is not placed in the logic tree",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "Statement S12 appears truncated: \"The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates\" lacks a clear completion criterion (e.g., \"successfully completed\" or \"awarded\") and does not specify a timeframe, making the exact eligibility requirement ambiguous.",
+   "Statements S14 and S15 are section headers introducing termination conditions but do not themselves state an eligibility condition; they are labeled as description rather than exclusion because they describe post-approval consequences, not applicant disqualification at application time."
+  ]
+ }
+]

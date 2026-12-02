@@ -1,0 +1,235 @@
+{
+ "scheme_id": 1835,
+ "scheme_name": "Soil Resource Management and Inputs Quality Control",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "citizen of Puducherry",
+   "source_start": 28,
+   "source_end": 49,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant is a citizen of Puducherry.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence; Puducherry is a Union Territory included in the standard state enum.",
+   "operator": "equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Farmer",
+   "source_start": 79,
+   "source_end": 85,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant is a farmer.",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matching the concept of being a farmer.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S27"
+   ],
+   "text": "Visit during office hours the Office of the Additional Director of Agriculture (Land Use Planning & Quality Control) and request the hard copy of the prescribed format of the application form from the Deputy Director of Agriculture (Chemistry)."
+  },
+  {
+   "statement_ids": [
+    "S22",
+    "S28"
+   ],
+   "text": "Fill in all mandatory fields in the application form, paste the passport-sized photograph (signed across, if required), and attach copies of all mandatory documents (self-attest, if required)."
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S24",
+    "S29"
+   ],
+   "text": "Submit the duly filled and signed application form and the documents to the Deputy Director of Agriculture (Chemistry)."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S30"
+   ],
+   "text": "On receipt of the application, entries are made in the application receipt register and a unique number is assigned to the applicant for all further references and as acknowledgement."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Farmers from the Puducherry region can give their soil and water samples to the soil testing lab attached to this office for analysis and recommendation."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Farmers of the Puducherry region are provided with soil health cards for their cultivable lands within a month."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "The office analyzes the quality of the three most important inputs used by farmers: seeds, fertilizers, and pesticides by trained analysis."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Samples taken by notified quality inspectors are analysed and the quality of the inputs is determined."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Farmers with doubts about the quality of important inputs like seeds, fertilizers and pesticides may contact the concerned agricultural officer (U.U.) to assess the quality of these inputs by submitting the sample."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "The phrase \"citizen of Puducherry\" is unclear: Puducherry is a Union Territory, not a country, so it may mean domicile/residence rather than citizenship; the exact meaning and required proof are not specified."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 7,
+   "eligibility_condition": 2,
+   "benefit": 5,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1835,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:09:12",
+    "ok": true,
+    "input_tokens": 6044,
+    "output_tokens": 1373,
+    "latency_s": 10.49,
+    "attempts": 1,
+    "raw": "1835_extraction_1796200763096.json"
+   }
+  ],
+  "input_tokens": 6044,
+  "output_tokens": 1373,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 941,
+  "target_audience": 48,
+  "eligibility": 86,
+  "benefits": 799,
+  "application_process": 1976
+ }
+}

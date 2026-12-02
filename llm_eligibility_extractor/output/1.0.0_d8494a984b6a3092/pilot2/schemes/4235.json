@@ -1,0 +1,269 @@
+{
+ "scheme_id": 4235,
+ "scheme_name": "Organizing Block Demonstration on Polythene Mulch Technology in Groundnut",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "individual",
+   "source_start": 12,
+   "source_end": 22,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is an individual",
+   "attribute_key": "applies_as_organisation",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for applying as an organisation; negated to express individual applicant",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Farmer",
+   "source_start": 30,
+   "source_end": 36,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is a farmer",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches concept",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Tamil Nadu",
+   "source_start": 70,
+   "source_end": 92,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant is a resident of Tamil Nadu",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence",
+   "operator": "equals",
+   "value": "tamil_nadu",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "produce and supply Foundation and Certified Class seeds to the Department",
+   "source_start": 121,
+   "source_end": 194,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant produces and supplies Foundation and Certified Class seeds to the Department",
+   "attribute_key": "x_supplies_foundation_and_certified_seeds",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches concept",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S13",
+    "S23"
+   ],
+   "text": "attach mandatory documents (self-attested, if required)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S11",
+    "S22"
+   ],
+   "text": "Collect the application form from the nearest Agricultural Office"
+  },
+  {
+   "statement_ids": [
+    "S13",
+    "S23"
+   ],
+   "text": "Fill out the application form with the required details and attach mandatory documents (self-attested, if required)"
+  },
+  {
+   "statement_ids": [
+    "S17",
+    "S25"
+   ],
+   "text": "Submit the application to the Assistant Agricultural Officer (Village Level)"
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S26"
+   ],
+   "text": "Submit to the Agricultural Officer or Deputy Agricultural Officer (Block Level)"
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S27"
+   ],
+   "text": "Submit to the Joint Director of Agriculture (District Level)"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S1",
+    "S9"
+   ],
+   "text": "₹4,000 towards the cost of inputs to organize the demonstration and ₹4,000 to cover the land with Polythene sheet per hectare"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 4,
+   "benefit": 1,
+   "application_instruction": 18
+  }
+ },
+ "coverage": {
+  "statements": 27,
+  "classified": 27,
+  "condition_statements": 4,
+  "condition_statements_cited": 4,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4235,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:04:03",
+    "ok": true,
+    "input_tokens": 5423,
+    "output_tokens": 1314,
+    "latency_s": 16.03,
+    "attempts": 3,
+    "raw": "4235_extraction_1796200476425.json"
+   }
+  ],
+  "input_tokens": 5423,
+  "output_tokens": 1314,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 457,
+  "target_audience": 48,
+  "eligibility": 195,
+  "exclusions": 6,
+  "benefits": 198,
+  "application_process": 975
+ }
+}

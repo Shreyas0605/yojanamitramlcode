@@ -1,0 +1,83 @@
+{
+ "schemes": 40,
+ "status": {
+  "needs_review": 32,
+  "completed": 7,
+  "failed": 1
+ },
+ "conditions": 279,
+ "conditions_by_type": {
+  "inclusion": 221,
+  "exclusion": 53,
+  "priority": 3,
+  "exception": 2
+ },
+ "attribute_status": {
+  "proposed": 138,
+  "existing_standard": 59,
+  "existing_custom": 81,
+  "unresolved": 1
+ },
+ "evidence_status": {
+  "verified": 272,
+  "not_found": 7
+ },
+ "statements": 2265,
+ "statements_classified": 2243,
+ "condition_statements": 263,
+ "condition_statements_cited": 251,
+ "unresolved_items": 68,
+ "independent_reviews": 32,
+ "independent_reviews_with_issues": 0,
+ "top_flags": [
+  [
+   "#: added by the gap review; its place in the logic tree was set automatically",
+   23
+  ],
+  [
+   "#: value encoded in attribute name # (use a general attribute + value)",
+   13
+  ],
+  [
+   "# node # has no children",
+   8
+  ],
+  [
+   "#: evidence not_found",
+   7
+  ],
+  [
+   "# (inclusion) is not placed in the logic tree",
+   3
+  ],
+  [
+   "# (exclusion) is not placed in the logic tree",
+   2
+  ],
+  [
+   "#: value(s) # not allowed for occupation",
+   2
+  ],
+  [
+   "# (exception) is not placed in the logic tree",
+   2
+  ],
+  [
+   "provider failure",
+   1
+  ],
+  [
+   "#: new attribute new:is_phd_or_pdf_scholar_in_advanced_stage has no proposal",
+   1
+  ],
+  [
+   "# custom attribute proposal(s) not used by any condition were dropped",
+   1
+  ],
+  [
+   "#: exclusion is not under # (would make the excluded group a requirement)",
+   1
+  ]
+ ],
+ "custom_attribute_proposals": 137
+}

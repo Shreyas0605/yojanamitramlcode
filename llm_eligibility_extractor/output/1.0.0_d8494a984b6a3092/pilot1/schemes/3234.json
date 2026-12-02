@@ -1,0 +1,79 @@
+{
+ "scheme_id": 3234,
+ "scheme_name": "Agnipath Yojana",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 49,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3234,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:07:37",
+    "ok": true,
+    "input_tokens": 6770,
+    "output_tokens": 16000,
+    "latency_s": 136.52,
+    "attempts": 2,
+    "raw": "3234_extraction_1796197196400.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:09:56",
+    "ok": true,
+    "input_tokens": 6814,
+    "output_tokens": 16000,
+    "latency_s": 185.17,
+    "attempts": 1,
+    "raw": "3234_extraction_repair_1796197381574.json"
+   }
+  ],
+  "input_tokens": 13584,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 2385,
+  "target_audience": 48,
+  "eligibility": 1488,
+  "exclusions": 82,
+  "benefits": 1419,
+  "application_process": 1239
+ }
+}

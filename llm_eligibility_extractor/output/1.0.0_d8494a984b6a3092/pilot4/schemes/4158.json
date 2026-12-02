@@ -1,0 +1,1140 @@
+{
+ "scheme_id": 4158,
+ "scheme_name": "Financial Assistance to Widower and Unmarried Persons Scheme : For Unmarried",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "domicile of Haryana",
+   "source_start": 29,
+   "source_end": 48,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is a domicile of Haryana",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Residence/domicile in a named state uses the general state attribute with operator equals.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "residing in the state for at least the last 15 years",
+   "source_start": 62,
+   "source_end": 114,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant has been residing in Haryana for at least 15 years",
+   "attribute_key": "years_in_state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Duration of residence in current state is a numeric attribute with unit years.",
+   "operator": "greater_than_or_equal",
+   "value": 15,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "unmarried",
+   "source_start": 143,
+   "source_end": 152,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is unmarried",
+   "attribute_key": "marital_status",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Marital status is a standard enum attribute.",
+   "operator": "equals",
+   "value": "never_married",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "attained the age of 45 years",
+   "source_start": 207,
+   "source_end": 235,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant's age is at least 45 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Age is a standard attribute with unit years.",
+   "operator": "greater_than_or_equal",
+   "value": 45,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "up to ₹1.80 lakh",
+   "source_start": 313,
+   "source_end": 329,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Verified annual family income is up to ₹180000",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Annual family income is a standard attribute with unit INR_per_year.",
+   "operator": "less_than_or_equal",
+   "value": 180000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "possess a Family ID",
+   "source_start": 355,
+   "source_end": 374,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant possesses a Family ID",
+   "attribute_key": "x_has_parivar_pehchan_patra_family_id",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Possession of a Family ID / Parivar Pehchan Patra Family ID is a registered custom boolean attribute.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "having more than one bank account under the PFMS",
+   "source_start": 1160,
+   "source_end": 1208,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Applicant has more than one bank account under PFMS",
+   "attribute_key": "new:pfms_bank_account_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "Count of PFMS bank accounts is a numeric concept not covered by standard attributes.",
+   "operator": "greater_than",
+   "value": 1,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "already drawing any other pension/financial assistance/annuity from any Government/ Autonomous body",
+   "source_start": 92,
+   "source_end": 191,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Applicant is already drawing any other pension/financial assistance/annuity from any Government/Autonomous body",
+   "attribute_key": "new:receives_other_government_pension_or_assistance",
+   "attribute_status": "proposed",
+   "attribute_reason": "Receipt of any other government pension/financial assistance/annuity is a boolean concept not covered by standard attributes.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "application_process",
+   "source_text": "shifting to a place outside Haryana State for a period exceeding three months",
+   "source_start": 1243,
+   "source_end": 1320,
+   "statement_ids": [
+    "S56",
+    "S74"
+   ],
+   "condition_text": "Applicant shifts to a place outside Haryana State for a period exceeding three months",
+   "attribute_key": "new:months_outside_haryana",
+   "attribute_status": "proposed",
+   "attribute_reason": "Duration of stay outside Haryana is a numeric concept not covered by standard attributes.",
+   "operator": "greater_than",
+   "value": 3,
+   "unit": "months",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "He/she would become ineligible to receive benefits under any Social Security Scheme of the State in future.",
+   "source_start": 1252,
+   "source_end": 1359,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant would become ineligible to receive benefits under any Social Security Scheme of the State in future.",
+   "attribute_key": "new:future_ineligible_any_state_social_security_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers future ineligibility for any State Social Security Scheme; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C10",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exception",
+   "source_section": "application_process",
+   "source_text": "However, in a case involving real hardship, the District Social Welfare Officer may permit payment of Financial Assistance to such a person for a period of absence up to one year, if he is satisfied that the shifting of residence was absolutely essential for the beneficiary.",
+   "source_start": 1447,
+   "source_end": 1722,
+   "statement_ids": [
+    "S57",
+    "S75"
+   ],
+   "condition_text": "District Social Welfare Officer may permit payment for absence up to one year in case of real hardship if shifting of residence was absolutely essential.",
+   "attribute_key": "new:dswo_hardship_exception_for_outside_state_absence",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers a District Social Welfare Officer hardship exception permitting payment during outside-state absence; this is a distinct exception concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "benefits received under the Scheme, by suppressing true information or making wrong claim",
+   "source_start": 504,
+   "source_end": 593,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Information given in application is not false and no wrong claim is made",
+   "attribute_key": "x_information_not_false",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Standard registry contains x_information_not_false for exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C12",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "the condition for which the pension was granted no longer exists",
+   "source_start": 597,
+   "source_end": 661,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The condition for which the pension was granted still exists",
+   "attribute_key": "new:qualifying_condition_still_exists",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or listed custom attribute covers whether the original qualifying condition continues to exist.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C13",
+   "confidence": 0.85,
+   "ambiguity": "The phrase 'condition for which the pension was granted' is scheme-specific and its precise meaning is not defined elsewhere in the text.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "the beneficiary got married after the grant of benefit",
+   "source_start": 665,
+   "source_end": 719,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Applicant does not marry after the grant of benefit",
+   "attribute_key": "new:no_marriage_after_grant",
+   "attribute_status": "proposed",
+   "attribute_reason": "Marital status at application (marital_status) is a different concept from remaining unmarried after the benefit has been granted.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "after grant of benefit",
+   "logic_group_id": "N_gap_C14",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Financial Assistance shall cease to be payable on the death of a beneficiary",
+   "source_start": 803,
+   "source_end": 879,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Beneficiary is not deceased",
+   "attribute_key": "new:beneficiary_alive",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or listed custom attribute covers whether the beneficiary is alive; is_minor and is_senior_citizen are age-based and do not capture death.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C15",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C16",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "until the beneficiary turns 60 years old",
+   "source_start": 139,
+   "source_end": 179,
+   "statement_ids": [
+    "S19",
+    "S28"
+   ],
+   "condition_text": "Applicant's age is less than 60 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard attribute for age in years.",
+   "operator": "less_than",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C7"
+     },
+     {
+      "condition_id": "C8"
+     },
+     {
+      "condition_id": "C9"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C10",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C10"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C12",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C12"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C13",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C13"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C14",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C14"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C15",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C15"
+     }
+    ]
+   },
+   {
+    "condition_id": "C16"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:pfms_bank_account_count",
+   "display_name": "PFMS bank account count",
+   "definition": "Number of bank accounts the applicant holds under the Public Finance Management System (PFMS).",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "number of PFMS bank accounts"
+   ],
+   "related_but_distinct": [
+    "has_bank_account"
+   ],
+   "verification": "PFMS records or bank account statements",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "having more than one bank account under the PFMS"
+   ]
+  },
+  {
+   "key": "new:receives_other_government_pension_or_assistance",
+   "display_name": "Receives other government pension or assistance",
+   "definition": "Whether the applicant is already drawing any other pension, financial assistance, or annuity from any Government or Autonomous body.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "already drawing other pension/financial assistance/annuity"
+   ],
+   "related_but_distinct": [
+    "is_pensioner",
+    "receives_other_social_security_pension"
+   ],
+   "verification": "Pension payment records or self-declaration verified against government databases",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "already drawing any other pension/financial assistance/annuity from any Government/ Autonomous body"
+   ]
+  },
+  {
+   "key": "new:months_outside_haryana",
+   "display_name": "Months outside Haryana",
+   "definition": "Number of months the applicant stays outside Haryana State.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "months",
+   "synonyms": [
+    "period of stay outside Haryana State"
+   ],
+   "related_but_distinct": [
+    "is_migrant_worker"
+   ],
+   "verification": "Beneficiary intimation or District Social Welfare Officer records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "shifting to a place outside Haryana State for a period exceeding three months"
+   ]
+  },
+  {
+   "key": "new:future_ineligible_any_state_social_security_scheme",
+   "display_name": "Future ineligibility for any State Social Security Scheme",
+   "definition": "Whether the applicant would become ineligible to receive benefits under any Social Security Scheme of the State in future.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "would become ineligible for any State Social Security Scheme in future"
+   ],
+   "related_but_distinct": [
+    "is_pensioner",
+    "x_receives_other_social_security_pension",
+    "x_family_member_receives_social_security_pension"
+   ],
+   "verification": "Scheme records or declaration indicating future ineligibility under any State Social Security Scheme",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "He/she would become ineligible to receive benefits under any Social Security Scheme of the State in future."
+   ]
+  },
+  {
+   "key": "new:dswo_hardship_exception_for_outside_state_absence",
+   "display_name": "DSWO hardship exception for outside-state absence",
+   "definition": "Whether the District Social Welfare Officer may permit payment of Financial Assistance during absence outside Haryana for up to one year in a case involving real hardship where shifting of residence was absolutely essential.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "DSWO may permit payment for absence up to one year in case of real hardship"
+   ],
+   "related_but_distinct": [
+    "months_outside_state",
+    "is_migrant_worker"
+   ],
+   "verification": "District Social Welfare Officer order or permission letter",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "However, in a case involving real hardship, the District Social Welfare Officer may permit payment of Financial Assistance to such a person for a period of absence up to one year, if he is satisfied that the shifting of residence was absolutely essential for the beneficiary."
+   ]
+  },
+  {
+   "key": "new:qualifying_condition_still_exists",
+   "display_name": "Qualifying condition still exists",
+   "definition": "Indicates whether the condition or circumstance for which the pension/financial assistance was originally granted continues to exist.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "original eligibility condition persists",
+    "ground for pension still valid"
+   ],
+   "related_but_distinct": [
+    "marital_status (status at application)",
+    "age (current age)"
+   ],
+   "verification": "Scheme records or authority review confirming the original ground for assistance remains applicable.",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "the condition for which the pension was granted no longer exists"
+   ]
+  },
+  {
+   "key": "new:no_marriage_after_grant",
+   "display_name": "No marriage after grant of benefit",
+   "definition": "Indicates whether the beneficiary has married after the financial assistance/pension was granted.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "remained unmarried after grant",
+    "no post-grant marriage"
+   ],
+   "related_but_distinct": [
+    "marital_status (current marital status at application or review)"
+   ],
+   "verification": "Marriage registration records or beneficiary declaration.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "the beneficiary got married after the grant of benefit"
+   ]
+  },
+  {
+   "key": "new:beneficiary_alive",
+   "display_name": "Beneficiary alive",
+   "definition": "Indicates whether the beneficiary is deceased or alive.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "not deceased",
+    "death has not occurred"
+   ],
+   "related_but_distinct": [
+    "is_minor, is_senior_citizen (age-based attributes)"
+   ],
+   "verification": "Death certificate or official intimation of death.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "Financial Assistance shall cease to be payable on the death of a beneficiary"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C12",
+  "C13",
+  "C14",
+  "C15"
+ ],
+ "exceptions": [
+  "C11"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Family ID"
+  },
+  {
+   "statement_ids": [
+    "S36",
+    "S61"
+   ],
+   "text": "Name, Email ID, Mobile Number & password"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S29",
+    "S58"
+   ],
+   "text": "Registration Process on Antyodaya-SARAL Portal"
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S32",
+    "S42",
+    "S43",
+    "S59",
+    "S65"
+   ],
+   "text": "Visit the Official Portal - Antyodaya-SARAL Portal"
+  },
+  {
+   "statement_ids": [
+    "S34",
+    "S60"
+   ],
+   "text": "Register on the portal if not already registered"
+  },
+  {
+   "statement_ids": [
+    "S36",
+    "S61"
+   ],
+   "text": "Click on “New User/Register Here” and fill in all mandatory details i.e. Name, Email ID, Mobile Number & password"
+  },
+  {
+   "statement_ids": [
+    "S37",
+    "S62"
+   ],
+   "text": "Click on ‘Submit’"
+  },
+  {
+   "statement_ids": [
+    "S39",
+    "S63"
+   ],
+   "text": "Receive login ID on mobile number"
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S45",
+    "S46",
+    "S64",
+    "S66",
+    "S67"
+   ],
+   "text": "Sign in using credentials and click on ‘Login’ button"
+  },
+  {
+   "statement_ids": [
+    "S48",
+    "S68"
+   ],
+   "text": "Click on “Scheme/Services list”"
+  },
+  {
+   "statement_ids": [
+    "S50",
+    "S69"
+   ],
+   "text": "Select the scheme and click on “Apply for Service/Scheme”"
+  },
+  {
+   "statement_ids": [
+    "S52",
+    "S70"
+   ],
+   "text": "Fill in all details asked in the online application form and submit"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S3",
+    "S18"
+   ],
+   "text": "Monthly financial assistance of ₹2750/-"
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S28"
+   ],
+   "text": "Assistance continues until the beneficiary turns 60 years old"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Benefits received by suppressing true information or making wrong claim, or where the condition for which pension was granted no longer exists, or the beneficiary got married after grant of benefit, would be recovered as arrears of land revenue with @12% interest per annum"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Financial Assistance shall cease to be payable on the death of a beneficiary"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Amount of assistance will be paid for full month in which death of the beneficiary occurs to the nominee"
+  },
+  {
+   "statement_ids": [
+    "S55",
+    "S73"
+   ],
+   "text": "It shall be obligatory for a beneficiary to intimate any change of address to the District Social Welfare Officer"
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "benefit",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "description",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "description",
+  "S15": "exclusion",
+  "S16": "exclusion",
+  "S17": "exclusion",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "description",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "description",
+  "S28": "benefit",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "post_approval_obligation",
+  "S56": "exclusion",
+  "S57": "exception",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "post_approval_obligation",
+  "S74": "exclusion",
+  "S75": "exception"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "Statement says ineligible for future benefits under any Social Security Scheme of the State but does not specify a checkable condition or attribute for this scheme's eligibility."
+  },
+  {
+   "statement_ids": [
+    "S57",
+    "S75"
+   ],
+   "reason": "Hardship exception depends on District Social Welfare Officer satisfaction and 'absolutely essential' shifting; no objective checkable threshold is defined."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C10: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C11: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C14: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C15: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C16: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: value encoded in attribute name 'new:months_outside_haryana' (use a general attribute + value)",
+   "1 custom attribute proposal(s) not used by any condition were dropped",
+   "C11 (exception) is not placed in the logic tree",
+   "C7: exclusion is not under NOT (would make the excluded group a requirement)",
+   "C8: exclusion is not under NOT (would make the excluded group a requirement)",
+   "C9: exclusion is not under NOT (would make the excluded group a requirement)"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S16",
+     "S57",
+     "S75",
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S16",
+      "verdict": "missing_condition",
+      "explanation": "S16 states a future ineligibility consequence that is not captured by any extracted condition. It is an exclusion condition about becoming ineligible for any State Social Security Scheme in future, which is distinct from the existing conditions on current benefit receipt or bank accounts."
+     },
+     {
+      "statement_id": "S57",
+      "verdict": "missing_condition",
+      "explanation": "S57 states an exception to the outside-state absence rule, allowing payment for up to one year in cases of real hardship. The extraction only captured the base exclusion (C9) and missed this exception condition."
+     },
+     {
+      "statement_id": "S75",
+      "verdict": "missing_condition",
+      "explanation": "S75 is a duplicate of S57 and states the same exception condition. It is not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "S14 states a legal protection (non-attachment of financial assistance by courts), which is a benefit feature or description, not an eligibility, exclusion, exception, or priority condition."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S11",
+     "S12",
+     "S13",
+     "S19",
+     "S28"
+    ],
+    "findings": [
+     {
+      "statement_id": "S11",
+      "verdict": "missing_condition",
+      "explanation": "States that benefits are recovered if obtained by suppressing true information, making a wrong claim, if the condition for which the pension was granted no longer exists, or if the beneficiary marries after the grant. This is an exclusion/recovery condition not covered by existing extractions. The existing C3 (unmarried) only covers status at application, not marriage after grant, and C8 covers drawing other assistance, not fraudulent claims or cessation of the qualifying condition. The statement also contains a recovery interest rate, which is a post-approval obligation rather than an eligibility condition. The eligibility-relevant atomic conditions are: information not false; no wrong claim; qualifying condition still exists; not married after grant of benefit. The 12% interest is a recovery term, not an eligibility condition."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "missing_condition",
+      "explanation": "States that financial assistance ceases on the death of the beneficiary. This is an ongoing eligibility condition (beneficiary must be alive) not covered by existing extractions."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Describes payment of a full month's assistance to the nominee in the month of death. This is a benefit disbursement rule, not an eligibility, exclusion, exception, or priority condition."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "missing_condition",
+      "explanation": "States that financial assistance continues until the beneficiary turns 60 years old. This is an ongoing eligibility condition (age less than 60) not covered by existing extractions. S28 is a duplicate of the same condition."
+     },
+     {
+      "statement_id": "S28",
+      "verdict": "missing_condition",
+      "explanation": "Duplicate of S19: states assistance continues until the beneficiary turns 60 years old, with a transition note to another scheme. The transition note is descriptive; the age limit is an ongoing eligibility condition not covered by existing extractions."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 14,
+   "omitted": [
+    "S11",
+    "S12",
+    "S13",
+    "S19",
+    "S28"
+   ],
+   "omitted_after_gap": [
+    "S13"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 7,
+   "benefit": 10,
+   "eligibility_condition": 5,
+   "post_approval_obligation": 5,
+   "exclusion": 5,
+   "application_instruction": 41,
+   "exception": 2
+  }
+ },
+ "coverage": {
+  "statements": 75,
+  "classified": 75,
+  "condition_statements": 12,
+  "condition_statements_cited": 12,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4158,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:33:38",
+    "ok": true,
+    "input_tokens": 7294,
+    "output_tokens": 4026,
+    "latency_s": 39.93,
+    "attempts": 2,
+    "raw": "4158_extraction_1796202261460.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:34:21",
+    "ok": true,
+    "input_tokens": 7691,
+    "output_tokens": 1002,
+    "latency_s": 8.64,
+    "attempts": 2,
+    "raw": "4158_gap_review_1796202273122.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:34:33",
+    "ok": true,
+    "input_tokens": 2341,
+    "output_tokens": 655,
+    "latency_s": 11.98,
+    "attempts": 1,
+    "raw": "4158_blind_review_1796202285108.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:34:45",
+    "ok": true,
+    "input_tokens": 7785,
+    "output_tokens": 1656,
+    "latency_s": 19.05,
+    "attempts": 2,
+    "raw": "4158_gap_review_1796202307535.json"
+   }
+  ],
+  "input_tokens": 25111,
+  "output_tokens": 7339,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 727,
+  "target_audience": 48,
+  "eligibility": 1359,
+  "exclusions": 194,
+  "benefits": 862,
+  "application_process": 3655
+ }
+}

@@ -1,0 +1,338 @@
+[
+ {
+  "scheme_id": 79,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 269,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 581,
+  "status": "needs_review",
+  "reasons": [
+   "independent review: 1 high/medium issue(s)",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 605,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 11341 (char 11340)"
+  ]
+ },
+ {
+  "scheme_id": 733,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 817,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "Statement 'Shall not be applicable to the industrial units/enterprises' is ambiguous and appears contradictory to S11 which lists industries as eligible; the scope and intent of the exclusion are unclear."
+  ]
+ },
+ {
+  "scheme_id": 991,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 1053,
+  "status": "needs_review",
+  "reasons": [
+   "Incomplete sentence fragment ('The A.P.'); no determinable scheme or eligibility meaning on its own.",
+   "Scheme name references Karnataka while the eligibility statement references the Andhra Pradesh Board; the state/scope of the scheme is unclear."
+  ]
+ },
+ {
+  "scheme_id": 1108,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 1245,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 1328,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 1468,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 1472,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 1556,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 2032 (char 2031)"
+  ]
+ },
+ {
+  "scheme_id": 1624,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 10013 (char 10012)"
+  ]
+ },
+ {
+  "scheme_id": 1643,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 1757,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2034,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 732 (char 731)"
+  ]
+ },
+ {
+  "scheme_id": 2059,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2159,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2361,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2462,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2593,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2700,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2747,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 2829,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3018,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 3988 (char 3987)"
+  ]
+ },
+ {
+  "scheme_id": 3114,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3143,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3144,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3152,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3234,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3264,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "Exact age and qualification requirements vary depending on the specific training program and are not specified, so no checkable condition can be extracted."
+  ]
+ },
+ {
+  "scheme_id": 3579,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3883,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 3893,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 8324 (char 8323)"
+  ]
+ },
+ {
+  "scheme_id": 4063,
+  "status": "failed",
+  "reasons": [
+   "provider failure",
+   "provider: nvidia failed after 6 attempts: RateLimitError: Error code: 429"
+  ]
+ },
+ {
+  "scheme_id": 4158,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 4264,
+  "status": "needs_review",
+  "reasons": [
+   "Phrase 'scheduled castes and students of Madhya Pradesh' is ambiguous: could mean SC students from Madhya Pradesh, or SC students from any state plus Madhya Pradesh students of any category.",
+   "Phrase 'higher class' is vague; unclear whether it means higher year of undergraduate, postgraduate, or higher secondary. 'Recognized institution' does not specify the recognizing authority.",
+   "Statement is incomplete ('Appeal:' with no further details); eligibility meaning cannot be determined."
+  ]
+ },
+ {
+  "scheme_id": 4318,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ {
+  "scheme_id": 4338,
+  "status": "failed",
+  "reasons": [
+   "schema validation failed after repair",
+   "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 2892 (char 2891)"
+  ]
+ }
+]

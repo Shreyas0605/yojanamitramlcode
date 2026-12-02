@@ -1,0 +1,78 @@
+{
+ "scheme_id": 605,
+ "scheme_name": "Financial Assistance To Cultural Organizations With National Presence",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 11341 (char 11340)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting ',' delimiter: line 1 column 11341 (char 11340)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 82,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 605,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:59:55",
+    "ok": true,
+    "input_tokens": 7913,
+    "output_tokens": 16000,
+    "latency_s": 161.64,
+    "attempts": 6,
+    "raw": "605_extraction_1796196831526.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:03:51",
+    "ok": true,
+    "input_tokens": 7956,
+    "output_tokens": 16000,
+    "latency_s": 130.8,
+    "attempts": 1,
+    "raw": "605_extraction_repair_1796196962324.json"
+   }
+  ],
+  "input_tokens": 15869,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 5213,
+  "target_audience": 264,
+  "eligibility": 1640,
+  "benefits": 637,
+  "application_process": 3679
+ }
+}

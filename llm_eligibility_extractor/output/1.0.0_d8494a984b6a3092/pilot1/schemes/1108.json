@@ -1,0 +1,79 @@
+{
+ "scheme_id": 1108,
+ "scheme_name": "Farmers Accidental Insurance Scheme",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 27,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1108,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:47:18",
+    "ok": true,
+    "input_tokens": 5320,
+    "output_tokens": 16000,
+    "latency_s": 144.45,
+    "attempts": 3,
+    "raw": "1108_extraction_1796195989848.json"
+   },
+   {
+    "scheme_id": 1108,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:49:49",
+    "ok": true,
+    "input_tokens": 5364,
+    "output_tokens": 16000,
+    "latency_s": 157.45,
+    "attempts": 3,
+    "raw": "1108_extraction_repair_1796196156164.json"
+   }
+  ],
+  "input_tokens": 10684,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 302,
+  "target_audience": 48,
+  "eligibility": 588,
+  "exclusions": 72,
+  "benefits": 306,
+  "application_process": 572
+ }
+}

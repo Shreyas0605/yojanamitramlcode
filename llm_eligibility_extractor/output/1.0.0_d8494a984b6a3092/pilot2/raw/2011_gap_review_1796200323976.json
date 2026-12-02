@@ -1,0 +1,1 @@
+{"prompt_chars": 21070, "response": "{\"findings\": [{\"statement_id\": \"S7\", \"verdict\": \"not_a_condition\", \"explanation\": \"S7 is explicitly marked as 'NA' under exclusions, meaning there are no exclusion conditions to extract.\"}], \"new_conditions\": [], \"new_custom_attribute_proposals\": []}"}

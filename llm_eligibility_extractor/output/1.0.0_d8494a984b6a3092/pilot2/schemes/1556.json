@@ -1,0 +1,276 @@
+{
+ "scheme_id": 1556,
+ "scheme_name": "Gaurav Puraskar Award",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Gujarat",
+   "source_start": 27,
+   "source_end": 46,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant is a resident of Gujarat.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for residence in a named state.",
+   "operator": "equals",
+   "value": "gujarat",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "made a significant contribution or demonstrated excellence in the fields of music, dance, drama, or folk art",
+   "source_start": 78,
+   "source_end": 186,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant has made a significant contribution or demonstrated excellence in music, dance, drama, or folk art.",
+   "attribute_key": "new:significant_contribution_or_excellence_in_eligible_art_fields",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers contribution or excellence in specific art fields; this is a distinct reusable concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:significant_contribution_or_excellence_in_eligible_art_fields",
+   "display_name": "Significant contribution or excellence in eligible art fields",
+   "definition": "Whether the applicant has made a significant contribution or demonstrated excellence in music, dance, drama, or folk art.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "demonstrated excellence",
+    "significant contribution"
+   ],
+   "related_but_distinct": [
+    "x_has_art_culture_contribution",
+    "x_has_exemplary_contribution_in_art",
+    "x_has_achievement_in_art_and_culture"
+   ],
+   "verification": "Supporting documents such as photographs, color slides of work, or career details in the field of art as specified in the application form.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1556
+   ],
+   "source_evidence": [
+    "made a significant contribution or demonstrated excellence in the fields of music, dance, drama, or folk art"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S20",
+    "S34"
+   ],
+   "text": "photographs, or color slides of work (self-attested, if required)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S16",
+    "S33"
+   ],
+   "text": "Download the prescribed format of the application form."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S34"
+   ],
+   "text": "Provide all mandatory details, including career details in the field of art, photographs, or color slides of work (self-attested, if required)."
+  },
+  {
+   "statement_ids": [
+    "S22",
+    "S35"
+   ],
+   "text": "Submit the duly filled and signed application form along with supporting documents to the Gujarat State Sangeet Natak Academy."
+  },
+  {
+   "statement_ids": [
+    "S24",
+    "S36"
+   ],
+   "text": "Request a receipt or acknowledgement from the concerned authority at the Academy office."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S9"
+   ],
+   "text": "Cash award of ₹1,000/- to 12 deserving artistes every year."
+  },
+  {
+   "statement_ids": [
+    "S2",
+    "S11"
+   ],
+   "text": "A trophy and a letter of appreciation."
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "Opportunities to contribute to state-sponsored cultural events and festivals in various expert capacities."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Inclusion as members in committees of the Academy."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Services as adjudicators or experts in state cultural programs such as Rajya-level Navratri festivals, Kalamahakumbh, and other events."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "benefit",
+  "S4": "description",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "benefit": 9,
+   "eligibility_condition": 2,
+   "application_instruction": 34
+  }
+ },
+ "coverage": {
+  "statements": 48,
+  "classified": 48,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1556,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:06:26",
+    "ok": true,
+    "input_tokens": 5870,
+    "output_tokens": 1724,
+    "latency_s": 15.05,
+    "attempts": 1,
+    "raw": "1556_extraction_1796200603789.json"
+   }
+  ],
+  "input_tokens": 5870,
+  "output_tokens": 1724,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 645,
+  "target_audience": 48,
+  "eligibility": 205,
+  "exclusions": 6,
+  "benefits": 455,
+  "application_process": 1921
+ }
+}

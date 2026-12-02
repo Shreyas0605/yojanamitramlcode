@@ -1,0 +1,79 @@
+{
+ "scheme_id": 4318,
+ "scheme_name": "Reimbursement of Tuition Fees to the Wards of Ex-Servicemen/Widows (Sainik Welfare)",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 45,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4318,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:28:01",
+    "ok": true,
+    "input_tokens": 6382,
+    "output_tokens": 16000,
+    "latency_s": 162.0,
+    "attempts": 2,
+    "raw": "4318_extraction_1796198446542.json"
+   },
+   {
+    "scheme_id": 4318,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:30:46",
+    "ok": true,
+    "input_tokens": 6425,
+    "output_tokens": 16000,
+    "latency_s": 211.16,
+    "attempts": 2,
+    "raw": "4318_extraction_repair_1796198660256.json"
+   }
+  ],
+  "input_tokens": 12807,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 463,
+  "target_audience": 48,
+  "eligibility": 329,
+  "exclusions": 256,
+  "benefits": 549,
+  "application_process": 2126
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "scheme_id": 758,
+  "annotator": "annotator-B",
+  "statements": {
+    "S1": "description",
+    "S2": "eligibility_condition",
+    "S3": "description",
+    "S4": "eligibility_condition",
+    "S5": "benefit",
+    "S6": "benefit",
+    "S7": "benefit",
+    "S8": "benefit",
+    "S9": "benefit",
+    "S10": "eligibility_condition",
+    "S11": "description",
+    "S12": "eligibility_condition",
+    "S13": "description"
+  },
+  "conditions": [
+    {
+      "id": "G1",
+      "type": "inclusion",
+      "statement_ids": ["S4", "S10", "S12", "S2"],
+      "evidence_quote": "Sports Associations, Clubs, and Sports Committees",
+      "concept": "the applicant body is a sports association, sports club, sports committee or sports society",
+      "attribute_key": "custom:sports_body_type",
+      "operator": "in",
+      "value": ["sports_association", "sports_club", "sports_committee", "sports_society"],
+      "unit": null,
+      "negated": false,
+      "applies_to": "organisation",
+      "ambiguous": null
+    },
+    {
+      "id": "G2",
+      "type": "inclusion",
+      "statement_ids": ["S4", "S10", "S12", "S2"],
+      "evidence_quote": "The recognized Sports Associations",
+      "concept": "the sports body is recognized",
+      "attribute_key": "custom:sports_body_is_recognized",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "organisation",
+      "ambiguous": "the recognising authority is not specified"
+    },
+    {
+      "id": "G3",
+      "type": "inclusion",
+      "statement_ids": ["S4", "S2"],
+      "evidence_quote": "Sports Committees in Uttarakhand",
+      "concept": "the sports body is based in Uttarakhand",
+      "attribute_key": "custom:organisation_state",
+      "operator": "equals",
+      "value": "uttarakhand",
+      "unit": null,
+      "negated": false,
+      "applies_to": "organisation",
+      "ambiguous": null
+    },
+    {
+      "id": "G4",
+      "type": "inclusion",
+      "statement_ids": ["S10", "S12"],
+      "evidence_quote": "selected international-level players",
+      "concept": "applicant is a player selected to represent at the international level",
+      "attribute_key": "custom:selected_to_represent_at_international_level",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    }
+  ],
+  "logic": {
+    "op": "OR",
+    "items": [
+      {"op": "AND", "items": ["G1", "G2", "G3"]},
+      "G4"
+    ]
+  },
+  "custom_attributes": [
+    {
+      "key": "custom:sports_body_type",
+      "definition": "Type of sports body applying",
+      "data_type": "enum",
+      "unit": null,
+      "values": ["sports_association", "sports_club", "sports_committee", "sports_society", "other"]
+    },
+    {
+      "key": "custom:sports_body_is_recognized",
+      "definition": "The sports association/club/committee/society is officially recognized",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    },
+    {
+      "key": "custom:organisation_state",
+      "definition": "State in which the applying organisation is based",
+      "data_type": "enum",
+      "unit": null,
+      "values": ["uttarakhand", "other"]
+    },
+    {
+      "key": "custom:selected_to_represent_at_international_level",
+      "definition": "Applicant is a sportsperson selected to represent at the international level",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    }
+  ],
+  "notes": "Two alternative applicant routes: a recognized sports association/club/committee/society in Uttarakhand, or a selected international-level player (S10; benefit in S9). The text does not say the player must be from Uttarakhand, so no state condition is encoded for players. 'as per departmental rules' (S10) gives no checkable requirement. Grant purposes (organising competitions, buying equipment) are benefit uses, not conditions."
+}

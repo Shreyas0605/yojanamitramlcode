@@ -1,0 +1,1272 @@
+{
+ "scheme_id": 1468,
+ "scheme_name": "Financial Assistance for Purchase of Battery Operated Vehicles",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Puducherry",
+   "source_start": 24,
+   "source_end": 46,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant must be a resident of Puducherry.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Residence in a named state/UT maps to the standard state attribute.",
+   "operator": "equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "business-entity",
+   "source_start": 12,
+   "source_end": 27,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must be a business entity.",
+   "attribute_key": "new:applicant_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers applicant being a business entity; x_is_business_entity is close but the statement value is a category label, so a general applicant type attribute is proposed.",
+   "operator": "equals",
+   "value": "business_entity",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "The applicant must provide a Promoter’s Contribution of 10% on the cost of the vehicle.",
+   "source_start": 260,
+   "source_end": 347,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The applicant must provide a promoter's contribution of 10 percent of the vehicle cost.",
+   "attribute_key": "new:promoter_contribution_percent",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers promoter contribution percentage; this is a distinct loan condition concept.",
+   "operator": "equals",
+   "value": 10,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "The collateral security required in the form of immovable property, if situated in the Union Territory of Puducherry, shall be valued at not less than the amount of the term loan sanctioned.",
+   "source_start": 352,
+   "source_end": 542,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "If collateral is immovable property situated in Puducherry, its value must be not less than the term loan amount.",
+   "attribute_key": "new:collateral_value_to_loan_ratio_puducherry",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers collateral valuation ratio specific to Puducherry immovable property.",
+   "operator": "greater_than_or_equal",
+   "value": 1,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "The ratio is expressed relative to the loan amount; representing as percent with value 100 may be clearer, but kept as 1 with unit percent to reflect 'not less than the amount' (100%).",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "its value must be not less than 150% of the loan amount in the case of land with a building, or not less than 200% of the loan amount if the property offered is only land.",
+   "source_start": 656,
+   "source_end": 827,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "If collateral is immovable property outside Puducherry, its value must be not less than 150 percent of the loan amount for land with a building, or not less than 200 percent for land only.",
+   "attribute_key": "new:collateral_value_to_loan_ratio_outside_puducherry",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers collateral valuation ratio for immovable property outside Puducherry, differentiated by property type.",
+   "operator": "greater_than_or_equal",
+   "value": 150,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "Two sub-cases (land with building vs land only) are combined in one quote; ideally split into two conditions, but the statement presents them as alternatives in one sentence.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "If the unit is promoted by Women / Scheduled Caste / Scheduled Tribe / Differently abled persons, the value of the property to be offered as collateral security is reduced and fixed at 50% of the loan amount.",
+   "source_start": 832,
+   "source_end": 1040,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "If the unit is promoted by women, SC, ST, or differently abled persons, collateral value is fixed at 50 percent of the loan amount.",
+   "attribute_key": "new:collateral_value_to_loan_ratio_special_promoters",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers reduced collateral ratio for special promoter categories.",
+   "operator": "equals",
+   "value": 50,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:applicant_type",
+   "display_name": "Applicant type",
+   "definition": "The category of the applicant (e.g., business entity, individual, society).",
+   "data_type": "enum",
+   "values": [
+    "business_entity",
+    "individual",
+    "society",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "applicant category"
+   ],
+   "related_but_distinct": [
+    "x_is_business_entity",
+    "applies_as_organisation"
+   ],
+   "verification": "Registration documents or entity type declaration in the application.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "business-entity"
+   ]
+  },
+  {
+   "key": "new:promoter_contribution_percent",
+   "display_name": "Promoter contribution percent",
+   "definition": "The percentage of the vehicle cost that the applicant must contribute as promoter's contribution.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "promoter's contribution",
+    "margin money"
+   ],
+   "related_but_distinct": [
+    "subsidy_amount",
+    "loan_amount"
+   ],
+   "verification": "Loan application form or sanction letter showing promoter contribution.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "The applicant must provide a Promoter’s Contribution of 10% on the cost of the vehicle."
+   ]
+  },
+  {
+   "key": "new:collateral_value_to_loan_ratio_puducherry",
+   "display_name": "Collateral value to loan ratio (Puducherry)",
+   "definition": "Minimum required value of immovable property collateral situated in Puducherry, expressed as a percentage of the term loan amount.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "collateral coverage",
+    "property valuation ratio"
+   ],
+   "related_but_distinct": [
+    "x_property_value_covers_loan_amount",
+    "new:collateral_value_to_loan_ratio_outside_puducherry"
+   ],
+   "verification": "Property valuation certificate and loan sanction documents.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "The collateral security required in the form of immovable property, if situated in the Union Territory of Puducherry, shall be valued at not less than the amount of the term loan sanctioned."
+   ]
+  },
+  {
+   "key": "new:collateral_value_to_loan_ratio_outside_puducherry",
+   "display_name": "Collateral value to loan ratio (outside Puducherry)",
+   "definition": "Minimum required value of immovable property collateral situated outside Puducherry, expressed as a percentage of the term loan amount, differentiated by property type.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "collateral coverage",
+    "property valuation ratio"
+   ],
+   "related_but_distinct": [
+    "x_property_value_covers_loan_amount",
+    "new:collateral_value_to_loan_ratio_puducherry"
+   ],
+   "verification": "Property valuation certificate and loan sanction documents.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "its value must be not less than 150% of the loan amount in the case of land with a building, or not less than 200% of the loan amount if the property offered is only land."
+   ]
+  },
+  {
+   "key": "new:collateral_value_to_loan_ratio_special_promoters",
+   "display_name": "Collateral value to loan ratio (special promoters)",
+   "definition": "Fixed collateral value as a percentage of the loan amount when the unit is promoted by women, SC, ST, or differently abled persons.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "reduced collateral",
+    "concessional collateral ratio"
+   ],
+   "related_but_distinct": [
+    "new:collateral_value_to_loan_ratio_puducherry",
+    "new:collateral_value_to_loan_ratio_outside_puducherry"
+   ],
+   "verification": "Promoter category proof (caste certificate, disability certificate, etc.) and loan documents.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "If the unit is promoted by Women / Scheduled Caste / Scheduled Tribe / Differently abled persons, the value of the property to be offered as collateral security is reduced and fixed at 50% of the loan amount."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C6"
+ ],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "text": "Applications are accepted online through the PIPDIC portal."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "User Manual: https://pipdic.in/uploads/PIPDIC_docs/user_manual.pdf"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "How to Apply: https://pipdic.in/how_to_apply"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "Applicant Login: https://pipdic.in/customer_login"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "Application Link: https://pipdic.in/forms"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Grievance Form: https://pipdic.in/grievance_form"
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "Registration Process"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "Registration and Profile Creation"
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "Visit the PIPDIC website."
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "text": "Click \"Login\"."
+  },
+  {
+   "statement_ids": [
+    "S38"
+   ],
+   "text": "Click the “New customer” link under the “Login” menu, enter a username, email-id, password, and captcha, and then click the \"Register\" button."
+  },
+  {
+   "statement_ids": [
+    "S39"
+   ],
+   "text": "Step 2:"
+  },
+  {
+   "statement_ids": [
+    "S41"
+   ],
+   "text": "Email Verification and Login"
+  },
+  {
+   "statement_ids": [
+    "S42"
+   ],
+   "text": "Use the registered email-id to log in."
+  },
+  {
+   "statement_ids": [
+    "S43"
+   ],
+   "text": "An OTP is sent to the registered email address."
+  },
+  {
+   "statement_ids": [
+    "S44"
+   ],
+   "text": "The applicant is then required to enter the OTP and click \"Login\" to access to the customer dashboard."
+  },
+  {
+   "statement_ids": [
+    "S45"
+   ],
+   "text": "Step 3:"
+  },
+  {
+   "statement_ids": [
+    "S47"
+   ],
+   "text": "Profile Update"
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "text": "Upon successful login, the customer needs to update their profile by accessing the \"Edit Profile\" option (top right corner of the dashboard)."
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "text": "The applicant must provide all required details."
+  },
+  {
+   "statement_ids": [
+    "S50"
+   ],
+   "text": "Click \"Submit\"."
+  },
+  {
+   "statement_ids": [
+    "S51"
+   ],
+   "text": "Application Process (Loan Application)"
+  },
+  {
+   "statement_ids": [
+    "S52"
+   ],
+   "text": "Step 1:"
+  },
+  {
+   "statement_ids": [
+    "S54"
+   ],
+   "text": "Accessing the Loan Application Form"
+  },
+  {
+   "statement_ids": [
+    "S55"
+   ],
+   "text": "To initiate the loan application process, the applicant must navigate from the customer dashboard by clicking on the \"Applications\" tab."
+  },
+  {
+   "statement_ids": [
+    "S56"
+   ],
+   "text": "Step 2:"
+  },
+  {
+   "statement_ids": [
+    "S58"
+   ],
+   "text": "Reviewing Checklist and Accepting Terms"
+  },
+  {
+   "statement_ids": [
+    "S59"
+   ],
+   "text": "A pop-up window displaying a checklist of General Terms and Conditions, interest rate structure, investigation fees, and collateral security norms will appear for review."
+  },
+  {
+   "statement_ids": [
+    "S60"
+   ],
+   "text": "Carefully read this checklist, confirm that all necessary documents have been gathered as requested, and click the “I Agree” button to proceed to the application form."
+  },
+  {
+   "statement_ids": [
+    "S61"
+   ],
+   "text": "Step 3:"
+  },
+  {
+   "statement_ids": [
+    "S63"
+   ],
+   "text": "Filling the Loan Application Form"
+  },
+  {
+   "statement_ids": [
+    "S64"
+   ],
+   "text": "Fill the multi-step application form, providing appropriate details in all mandatory fields across the required steps."
+  },
+  {
+   "statement_ids": [
+    "S65"
+   ],
+   "text": "Step 4:"
+  },
+  {
+   "statement_ids": [
+    "S67"
+   ],
+   "text": "Declaration and Submission"
+  },
+  {
+   "statement_ids": [
+    "S68"
+   ],
+   "text": "The applicant must carefully read and agree to the comprehensive declaration provided within the application form (covering confirmation of true information, absence of unauthorized borrowing arrangements, and consent to verification) before finally ticking the \"I agree to terms\" checkbox and clicking the final \"Submit\" button for the main application form."
+  },
+  {
+   "statement_ids": [
+    "S69"
+   ],
+   "text": "Step 5:"
+  },
+  {
+   "statement_ids": [
+    "S71"
+   ],
+   "text": "Promoter Bio-Data and Document Upload"
+  },
+  {
+   "statement_ids": [
+    "S72"
+   ],
+   "text": "The system will redirect the applicant to enter the Biodata of the Promoter, Partner, or Director, which is typically a multi-step process."
+  },
+  {
+   "statement_ids": [
+    "S73"
+   ],
+   "text": "The necessary KYC and supporting documents must be uploaded by clicking the \"Choose File\" button next to each field."
+  },
+  {
+   "statement_ids": [
+    "S74"
+   ],
+   "text": "Step 6:"
+  },
+  {
+   "statement_ids": [
+    "S76"
+   ],
+   "text": "Application Fees Payment"
+  },
+  {
+   "statement_ids": [
+    "S77"
+   ],
+   "text": "Once the entire application and bio-data submission is complete, pay the applicable application fee."
+  },
+  {
+   "statement_ids": [
+    "S78"
+   ],
+   "text": "If selecting online payment, the system automatically redirects the applicant to the payment summary page, where they verify their details and make the payment."
+  },
+  {
+   "statement_ids": [
+    "S79"
+   ],
+   "text": "Step 7:"
+  },
+  {
+   "statement_ids": [
+    "S81"
+   ],
+   "text": "Receiving and Saving Payment Receipt"
+  },
+  {
+   "statement_ids": [
+    "S82"
+   ],
+   "text": "Upon successful payment, the user is redirected back to PIPDIC website, where a receipt for the application fee paid is generated."
+  },
+  {
+   "statement_ids": [
+    "S83"
+   ],
+   "text": "The applicant can print this receipt or save it to their computer as a PDF for future reference."
+  },
+  {
+   "statement_ids": [
+    "S84"
+   ],
+   "text": "Application Status Tracking and Support"
+  },
+  {
+   "statement_ids": [
+    "S85"
+   ],
+   "text": "The customer can monitor the status of their submitted application (which will initially show a status like 'UNDER REVIEW') by clicking the \"View My application\" link on the dashboard and selecting the relevant loan application in the drop-down menu."
+  },
+  {
+   "statement_ids": [
+    "S86"
+   ],
+   "text": "Application Fees"
+  },
+  {
+   "statement_ids": [
+    "S87"
+   ],
+   "text": "For loans up to ₹25,00,000/-, the application fee is ₹100/-."
+  },
+  {
+   "statement_ids": [
+    "S88"
+   ],
+   "text": "For loans above ₹25,00,000/-, the application fee is ₹200/-."
+  },
+  {
+   "statement_ids": [
+    "S92"
+   ],
+   "text": "Grievance Redressal / Help & Support"
+  },
+  {
+   "statement_ids": [
+    "S93"
+   ],
+   "text": "The applicant can contact the Managing Director, Pondicherry Industrial Promotion Development and Investment Corporation Limited at No.60, Romain Rolland Street, Puducherry 605001."
+  },
+  {
+   "statement_ids": [
+    "S94"
+   ],
+   "text": "The office phone number is 0413-2334361."
+  },
+  {
+   "statement_ids": [
+    "S95"
+   ],
+   "text": "The email address for contact is info@pipdic.com."
+  },
+  {
+   "statement_ids": [
+    "S96"
+   ],
+   "text": "The General Manager (Administration) can be contacted via mobile at 9894653835."
+  },
+  {
+   "statement_ids": [
+    "S97"
+   ],
+   "text": "User Manual: https://pipdic.in/uploads/PIPDIC_docs/user_manual.pdf"
+  },
+  {
+   "statement_ids": [
+    "S98"
+   ],
+   "text": "How to Apply: https://pipdic.in/how_to_apply"
+  },
+  {
+   "statement_ids": [
+    "S99"
+   ],
+   "text": "Applicant Login: https://pipdic.in/customer_login"
+  },
+  {
+   "statement_ids": [
+    "S100"
+   ],
+   "text": "Application Link: https://pipdic.in/forms"
+  },
+  {
+   "statement_ids": [
+    "S101"
+   ],
+   "text": "Grievance Form: https://pipdic.in/grievance_form"
+  },
+  {
+   "statement_ids": [
+    "S102"
+   ],
+   "text": "Registration Process"
+  },
+  {
+   "statement_ids": [
+    "S103"
+   ],
+   "text": "Step 1: Registration and Profile Creation"
+  },
+  {
+   "statement_ids": [
+    "S104"
+   ],
+   "text": "Visit the PIPDIC website. Click \"Login\"."
+  },
+  {
+   "statement_ids": [
+    "S105"
+   ],
+   "text": "Click the “New customer” link under the “Login” menu, enter a username, email-id, password, and captcha, and then click the \"Register\" button."
+  },
+  {
+   "statement_ids": [
+    "S106"
+   ],
+   "text": "Step 2: Email Verification and Login"
+  },
+  {
+   "statement_ids": [
+    "S107"
+   ],
+   "text": "Use the registered email-id to log in."
+  },
+  {
+   "statement_ids": [
+    "S108"
+   ],
+   "text": "An OTP is sent to the registered email address."
+  },
+  {
+   "statement_ids": [
+    "S109"
+   ],
+   "text": "The applicant is then required to enter the OTP and click \"Login\" to access to the customer dashboard."
+  },
+  {
+   "statement_ids": [
+    "S110"
+   ],
+   "text": "Step 3: Profile Update"
+  },
+  {
+   "statement_ids": [
+    "S111"
+   ],
+   "text": "Upon successful login, the customer needs to update their profile by accessing the \"Edit Profile\" option (top right corner of the dashboard)."
+  },
+  {
+   "statement_ids": [
+    "S112"
+   ],
+   "text": "The applicant must provide all required details."
+  },
+  {
+   "statement_ids": [
+    "S113"
+   ],
+   "text": "Click \"Submit\"."
+  },
+  {
+   "statement_ids": [
+    "S114"
+   ],
+   "text": "Application Process (Loan Application)"
+  },
+  {
+   "statement_ids": [
+    "S115"
+   ],
+   "text": "Step 1: Accessing the Loan Application Form"
+  },
+  {
+   "statement_ids": [
+    "S116"
+   ],
+   "text": "To initiate the loan application process, the applicant must navigate from the customer dashboard by clicking on the \"Applications\" tab."
+  },
+  {
+   "statement_ids": [
+    "S117"
+   ],
+   "text": "Step 2: Reviewing Checklist and Accepting Terms"
+  },
+  {
+   "statement_ids": [
+    "S118"
+   ],
+   "text": "A pop-up window displaying a checklist of General Terms and Conditions, interest rate structure, investigation fees, and collateral security norms will appear for review."
+  },
+  {
+   "statement_ids": [
+    "S119"
+   ],
+   "text": "Carefully read this checklist, confirm that all necessary documents have been gathered as requested, and click the “I Agree” button to proceed to the application form."
+  },
+  {
+   "statement_ids": [
+    "S120"
+   ],
+   "text": "Step 3: Filling the Loan Application Form"
+  },
+  {
+   "statement_ids": [
+    "S121"
+   ],
+   "text": "Fill the multi-step application form, providing appropriate details in all mandatory fields across the required steps."
+  },
+  {
+   "statement_ids": [
+    "S122"
+   ],
+   "text": "Step 4: Declaration and Submission"
+  },
+  {
+   "statement_ids": [
+    "S123"
+   ],
+   "text": "The applicant must carefully read and agree to the comprehensive declaration provided within the application form (covering confirmation of true information, absence of unauthorized borrowing arrangements, and consent to verification) before finally ticking the \"I agree to terms\" checkbox and clicking the final \"Submit\" button for the main application form."
+  },
+  {
+   "statement_ids": [
+    "S124"
+   ],
+   "text": "Step 5: Promoter Bio-Data and Document Upload"
+  },
+  {
+   "statement_ids": [
+    "S125"
+   ],
+   "text": "The system will redirect the applicant to enter the Biodata of the Promoter, Partner, or Director, which is typically a multi-step process."
+  },
+  {
+   "statement_ids": [
+    "S126"
+   ],
+   "text": "The necessary KYC and supporting documents must be uploaded by clicking the \"Choose File\" button next to each field."
+  },
+  {
+   "statement_ids": [
+    "S127"
+   ],
+   "text": "Step 6: Application Fees Payment"
+  },
+  {
+   "statement_ids": [
+    "S128"
+   ],
+   "text": "Once the entire application and bio-data submission is complete, pay the applicable application fee."
+  },
+  {
+   "statement_ids": [
+    "S129"
+   ],
+   "text": "If selecting online payment, the system automatically redirects the applicant to the payment summary page, where they verify their details and make the payment."
+  },
+  {
+   "statement_ids": [
+    "S130"
+   ],
+   "text": "Step 7: Receiving and Saving Payment Receipt"
+  },
+  {
+   "statement_ids": [
+    "S131"
+   ],
+   "text": "Upon successful payment, the user is redirected back to PIPDIC website, where a receipt for the application fee paid is generated."
+  },
+  {
+   "statement_ids": [
+    "S132"
+   ],
+   "text": "The applicant can print this receipt or save it to their computer as a PDF for future reference."
+  },
+  {
+   "statement_ids": [
+    "S133"
+   ],
+   "text": "Application Status Tracking and Support"
+  },
+  {
+   "statement_ids": [
+    "S134"
+   ],
+   "text": "The customer can monitor the status of their submitted application (which will initially show a status like 'UNDER REVIEW') by clicking the \"View My application\" link on the dashboard and selecting the relevant loan application in the drop-down menu."
+  },
+  {
+   "statement_ids": [
+    "S135"
+   ],
+   "text": "Application Fees"
+  },
+  {
+   "statement_ids": [
+    "S136"
+   ],
+   "text": "For loans up to ₹25,00,000/-, the application fee is ₹100/-."
+  },
+  {
+   "statement_ids": [
+    "S137"
+   ],
+   "text": "For loans above ₹25,00,000/-, the application fee is ₹200/-."
+  },
+  {
+   "statement_ids": [
+    "S138"
+   ],
+   "text": "Grievance Redressal / Help & Support"
+  },
+  {
+   "statement_ids": [
+    "S139"
+   ],
+   "text": "The applicant can contact the Managing Director, Pondicherry Industrial Promotion Development and Investment Corporation Limited at No.60, Romain Rolland Street, Puducherry 605001."
+  },
+  {
+   "statement_ids": [
+    "S140"
+   ],
+   "text": "The office phone number is 0413-2334361."
+  },
+  {
+   "statement_ids": [
+    "S141"
+   ],
+   "text": "The email address for contact is info@pipdic.com."
+  },
+  {
+   "statement_ids": [
+    "S142"
+   ],
+   "text": "The General Manager (Administration) can be contacted via mobile at 9894653835."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "The scheme provides financial support, including an investment subsidy of ₹80,000/- provided by the Ministry of New and Renewable Energy, Govt. of India, specifically for Companies or Societies."
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "Investment subsidy of ₹80,000/- is provided."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "The subsidy is provided by the Ministry of New and Renewable Energy Sources, Government of India."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "This investment subsidy is specifically provided only for Companies or Societies."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "The applicant must provide a Promoter’s Contribution of 10% on the cost of the vehicle."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "The collateral security required in the form of immovable property, if situated in the Union Territory of Puducherry, shall be valued at not less than the amount of the term loan sanctioned."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "If the immovable property used as collateral security is situated outside the Union Territory of Puducherry, its value must be not less than 150% of the loan amount in the case of land with a building, or not less than 200% of the loan amount if the property offered is only land."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "If the unit is promoted by Women / Scheduled Caste / Scheduled Tribe / Differently abled persons, the value of the property to be offered as collateral security is reduced and fixed at 50% of the loan amount."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "benefit",
+  "S4": "application_instruction",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "description",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "post_approval_obligation",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "irrelevant",
+  "S26": "irrelevant",
+  "S27": "irrelevant",
+  "S28": "irrelevant",
+  "S29": "irrelevant",
+  "S30": "irrelevant",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "irrelevant",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "irrelevant",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "irrelevant",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "irrelevant",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "irrelevant",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "irrelevant",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "irrelevant",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "irrelevant",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "irrelevant",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "irrelevant",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "irrelevant",
+  "S90": "irrelevant",
+  "S91": "irrelevant",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "application_instruction",
+  "S129": "application_instruction",
+  "S130": "application_instruction",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "C2: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C5: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C4: value encoded in attribute name 'new:collateral_value_to_loan_ratio_puducherry' (use a general attribute + value)",
+   "C5: value encoded in attribute name 'new:collateral_value_to_loan_ratio_outside_puducherry' (use a general attribute + value)",
+   "C6 (exception) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S5",
+     "S11",
+     "S12",
+     "S13",
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S5",
+      "verdict": "missing_condition",
+      "explanation": "Target audience restricts applicants to business entities, which is an eligibility condition not covered by C1 (residency only)."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "missing_condition",
+      "explanation": "Promoter's contribution of 10% of vehicle cost is a borrower requirement/condition for the loan benefit, not merely a benefit description."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "missing_condition",
+      "explanation": "Collateral valuation rule for immovable property in Puducherry is a loan condition not covered by C1."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "missing_condition",
+      "explanation": "Collateral valuation rule for immovable property outside Puducherry (150% for land with building, 200% for land only) is a loan condition not covered by C1."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "missing_condition",
+      "explanation": "Reduced collateral requirement (50% of loan amount) for units promoted by women/SC/ST/differently abled persons is an exception condition not covered by C1."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 6,
+   "omitted": [
+    "S5",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 4,
+   "benefit": 4,
+   "application_instruction": 110,
+   "eligibility_condition": 1,
+   "post_approval_obligation": 4,
+   "irrelevant": 19
+  }
+ },
+ "coverage": {
+  "statements": 142,
+  "classified": 142,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1468,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:32:00",
+    "ok": true,
+    "input_tokens": 8617,
+    "output_tokens": 6191,
+    "latency_s": 46.92,
+    "attempts": 1,
+    "raw": "1468_extraction_1796202172806.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:32:52",
+    "ok": true,
+    "input_tokens": 3845,
+    "output_tokens": 320,
+    "latency_s": 6.5,
+    "attempts": 1,
+    "raw": "1468_blind_review_1796202179321.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:32:59",
+    "ok": true,
+    "input_tokens": 8927,
+    "output_tokens": 2096,
+    "latency_s": 50.48,
+    "attempts": 1,
+    "raw": "1468_gap_review_1796202229803.json"
+   }
+  ],
+  "input_tokens": 21389,
+  "output_tokens": 8607,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 649,
+  "target_audience": 58,
+  "eligibility": 53,
+  "exclusions": 12,
+  "benefits": 1049,
+  "application_process": 8388
+ }
+}

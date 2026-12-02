@@ -1,0 +1,330 @@
+{
+ "scheme_id": 2011,
+ "scheme_name": "Pravasi Bharatiya Bima Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be an Overseas Indian",
+   "source_start": 17,
+   "source_end": 43,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must be an Overseas Indian (cleared emigration).",
+   "attribute_key": "x_is_overseas_indian",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "x_is_overseas_indian is already in the custom registry and exactly matches the concept of being an Overseas Indian.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 18 - 65 Years",
+   "source_start": 101,
+   "source_end": 122,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant age is between 18 and 65 years inclusive.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute 'age' matches exactly: integer, unit years.",
+   "operator": "between",
+   "value": [
+    18,
+    65
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "Maximum entry age is subject to emigration clearance, so the upper bound of 65 may not be absolute.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "Before starting with your application, you must keep all your travel-related documents such as Passport, Visa, Work Permit No. etc. ready with you."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "(The purchase of PBBY can be done online."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Entities such as IFFCO-TOKIO General Insurance and Oriental Insurance offer multiple online channels from where you can buy the PBBY policy."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "Before starting with your application, you must keep all your travel-related documents such as Passport, Visa, Work Permit No. etc. ready with you."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Step 1:"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "If you are a new customer, then you first need to fill in all the relevant details in the online form, and then you shall be automatically taken to the payment page."
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Step 2:"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "When prompted on the screen fill in all the mandatory details correctly."
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Step 3:"
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "You will be directed to the premium payment page, where you can select from any of the acceptable modes of payment and make the payment as per your policy premium."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "You can select the most suitable payment option for you and make the payment accordingly."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Accepted Modes of Payment: UPI, Internet Banking, Debit Card, Online Wallets, Credit Card (Master card, Visa and American Express)."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Step 4:"
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "After the payment has been successfully processed, you will be directed to the confirmation page."
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "You must download the receipt for future reference."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "The Insured person shall be covered for a sum of ₹10 Lakh in the event of accidental death or permanent disability leading to loss of employment while in employment abroad, irrespective of change of employer/location of insured person."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Certification of accidental death or permanent disability by Indian Missions and Posts abroad shall be accepted by the insurance companies."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Medical insurance cover including injuries / sickness / ailment / diseases available up to ₹1,00,000/- (up to ₹50,000 per hospitalization)."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Repatriation cover for medically unfit/premature termination of employment: Actual one-way economy class air fare to the nearest international airport in India."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Family Hospitalization in India is available up to ₹50,000/- for Spouse and first two children up to 21 years of age."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Maternity expenses benefit to women emigrants available up to ₹50,000/-."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Reimbursement of return economy class air fare to the nearest international airport to one attendant in case of emigrant’s accidental death or permanent disability."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "Legal expenses on litigation related to emigrant’s overseas employment admissible up to ₹45,000/-."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Provision for online renewal of PBBY policy."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "irrelevant",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "benefit",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 2,
+   "irrelevant": 1,
+   "benefit": 9,
+   "application_instruction": 14
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2011,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:16:42",
+    "ok": true,
+    "input_tokens": 5707,
+    "output_tokens": 12304,
+    "latency_s": 105.03,
+    "attempts": 6,
+    "raw": "2011_extraction_1796197755871.json"
+   },
+   {
+    "scheme_id": 2011,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:19:15",
+    "ok": true,
+    "input_tokens": 1279,
+    "output_tokens": 4031,
+    "latency_s": 39.04,
+    "attempts": 1,
+    "raw": "2011_independent_review_1796197794922.json"
+   }
+  ],
+  "input_tokens": 6986,
+  "output_tokens": 16335,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 547,
+  "target_audience": 48,
+  "eligibility": 178,
+  "exclusions": 2,
+  "benefits": 1176,
+  "application_process": 1138
+ }
+}

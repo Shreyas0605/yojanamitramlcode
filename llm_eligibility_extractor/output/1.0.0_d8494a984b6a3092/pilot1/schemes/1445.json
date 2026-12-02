@@ -1,0 +1,168 @@
+{
+ "scheme_id": 1445,
+ "scheme_name": "Old Age Pension Scheme- On Completion Of 65 Years (UKBOCWWB)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be a registered construction worker with the Uttarakhand Building and Other Construction Workers Welfare Board",
+   "source_start": 17,
+   "source_end": 132,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a registered construction worker with the Uttarakhand Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "x_registered_with_ukbocwwb",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to existing custom attribute: registered with Uttarakhand Building and Other Construction Workers Welfare Board.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "attained the age of 65 years",
+   "source_start": 164,
+   "source_end": 192,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant has attained the age of 65 years or more.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute age matches concept, unit (years), and integer type.",
+   "operator": "greater_than_or_equal",
+   "value": 65,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S8",
+    "S11"
+   ],
+   "text": "previous Shramik Card, pension certificate issued by the Board, self-declaration certificate, and an affidavit confirming that they are not availing benefits under any other scheme"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S7",
+    "S10"
+   ],
+   "text": "Online applications can be submitted through Shramik Suvidha Kendras."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "₹1,500/- Per Month"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "application_instruction",
+  "S8": "document",
+  "S9": "description",
+  "S10": "application_instruction",
+  "S11": "document",
+  "S12": "description"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 2,
+   "benefit": 1,
+   "application_instruction": 2,
+   "document": 2
+  }
+ },
+ "coverage": {
+  "statements": 12,
+  "classified": 12,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1445,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:23:56",
+    "ok": true,
+    "input_tokens": 5236,
+    "output_tokens": 6564,
+    "latency_s": 45.9,
+    "attempts": 1,
+    "raw": "1445_extraction_1796194484127.json"
+   }
+  ],
+  "input_tokens": 5236,
+  "output_tokens": 6564,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 311,
+  "target_audience": 48,
+  "eligibility": 199,
+  "exclusions": 6,
+  "benefits": 52,
+  "application_process": 868
+ }
+}

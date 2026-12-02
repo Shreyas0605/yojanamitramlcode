@@ -1,0 +1,401 @@
+[
+ {
+  "scheme_id": 6,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 4 children",
+   "C9: evidence not_found"
+  ]
+ },
+ {
+  "scheme_id": 79,
+  "status": "needs_review",
+  "reasons": [
+   "C11: evidence not_found",
+   "The income threshold 'income as prescribed under the Minimum Wages' is not specified numerically.",
+   "Statement S15 is incomplete ('further clarified as under:- a.') and S16 ('Myhopathy'), S17 ('Paraplegic'), S18 ('Quadri Plegia') are fragments; the full orthopedic disability criterion is split across statements and may be incomplete.",
+   "Statement S24 describes post-18 eligibility for a handicapped pension but does not state whether it is automatic under this scheme or a separate scheme; eligibility meaning cannot be determined safely."
+  ]
+ },
+ {
+  "scheme_id": 581,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 605,
+  "status": "needs_review",
+  "reasons": [
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "NOT node N2 has 2 children",
+   "C10: evidence not_found",
+   "Lists eligible expenditure items and utilization norms but does not state an eligibility condition for the applicant."
+  ]
+ },
+ {
+  "scheme_id": 733,
+  "status": "needs_review",
+  "reasons": [
+   "The ceiling amount for individuals is not specified in the scheme text."
+  ]
+ },
+ {
+  "scheme_id": 817,
+  "status": "needs_review",
+  "reasons": [
+   "C2: operator greater_than_or_equal on yes/no attribute x_production_started_on_or_after_2009_08_05",
+   "NOT node N2 has 3 children",
+   "The exclusion 'Shall not be applicable to the industrial units/enterprises' is ambiguous: it is unclear whether this excludes all industrial units/enterprises or only non-textile industrial units, and how it relates to the textile manufacturing inclusion in S11."
+  ]
+ },
+ {
+  "scheme_id": 991,
+  "status": "needs_review",
+  "reasons": [
+   "C2: new attribute new:x_is_new_small_medium_manufacturing_enterprise_backward_block has no proposal",
+   "3 custom attribute proposal(s) not used by any condition were dropped",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "Statement contains only 'True' with no clear eligibility meaning.",
+   "Refers to an external eligibility checker link; no eligibility criteria are stated in the statement text itself."
+  ]
+ },
+ {
+  "scheme_id": 1108,
+  "status": "needs_review",
+  "reasons": [
+   "C7: added by the gap review; its place in the logic tree was set automatically",
+   "Benefit table header is malformed and contains no usable eligibility meaning."
+  ]
+ },
+ {
+  "scheme_id": 1245,
+  "status": "needs_review",
+  "reasons": [
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C12: added by the gap review; its place in the logic tree was set automatically",
+   "C13: added by the gap review; its place in the logic tree was set automatically",
+   "C14: added by the gap review; its place in the logic tree was set automatically",
+   "C15: added by the gap review; its place in the logic tree was set automatically",
+   "C16: added by the gap review; its place in the logic tree was set automatically",
+   "C9 (exception) is not placed in the logic tree",
+   "C6: evidence not_found",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "Heading 'Other Terms & Conditions' is present but no substantive terms follow; eligibility meaning cannot be determined.",
+   "Describes an alternative compensation pathway through HLWB/HBOCW with DAYALU as fallback if the Labour department rejects the claim; exact eligibility interaction is unclear.",
+   "Describes payment hierarchy and minor beneficiary rules rather than eligibility to claim; not all elements map cleanly to conditions."
+  ]
+ },
+ {
+  "scheme_id": 1328,
+  "status": "needs_review",
+  "reasons": [
+   "C5: attribute 'x_apply_within_one_year_from_dob_of_child' is not in the registry",
+   "1 custom attribute proposal(s) not used by any condition were dropped",
+   "Wording 'service period of the workers is fixed for one year' is unclear whether it is an eligibility condition, employment term, or benefit duration; treated as inclusion condition with low confidence.",
+   "Phrase 'up to two children (three girls or two boys)' is internally inconsistent (two children vs three girls); exact benefit limit cannot be determined safely.",
+   "Target audience structure with family/individual values does not translate into a clear eligibility condition."
+  ]
+ },
+ {
+  "scheme_id": 1468,
+  "status": "needs_review",
+  "reasons": [
+   "independent review could not be completed",
+   "The target_audience field lists \"business-entity\" but it is unclear whether this restricts eligibility to business entities only or is merely descriptive of the audience category."
+  ]
+ },
+ {
+  "scheme_id": 1472,
+  "status": "needs_review",
+  "reasons": [
+   "C5: added by the gap review; its place in the logic tree was set automatically",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 1624,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 2 children",
+   "It is unclear whether the ₹2.5 lakh to ₹3.5 lakh parental income band applies only to tuition fee reimbursement or also to transport facility reimbursement, and whether income below ₹2.5 lakh or above ₹3.5 lakh is excluded."
+  ]
+ },
+ {
+  "scheme_id": 1643,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 1757,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 2 children",
+   "Statement text is truncated/incomplete ('**S.') and no eligibility meaning can be determined."
+  ]
+ },
+ {
+  "scheme_id": 2011,
+  "status": "needs_review",
+  "reasons": [
+   "Exclusion marked NA; no exclusion criteria provided."
+  ]
+ },
+ {
+  "scheme_id": 2059,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "S4 references sites identified or approved by the Managing Director of the M.P. and S12 is a duplicate fragment \"Tourism Board.\" The sentence appears split across S4/S5/S12; combined meaning is captured in C4 but the original statement boundaries are unclear.",
+   "Statement contains only \"True\" with no eligibility meaning."
+  ]
+ },
+ {
+  "scheme_id": 2159,
+  "status": "needs_review",
+  "reasons": [
+   "C1: evidence not_found",
+   "Lists specific competitions but the detailed list follows in S9-S12; S8 itself is a general eligibility statement that is fully specified by the subsequent statements."
+  ]
+ },
+ {
+  "scheme_id": 2195,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "Introductory clause with no specific condition; refers to following conditions already captured in S14-S18.",
+   "Wording 'focussed towards enhancing safety' is vague; scope of eligible investments unclear.",
+   "Phrase 'if applicable' leaves uncertainty about when NOC/CLU is required.",
+   "No time reference or definition of 'commercial production' provided.",
+   "No time reference or definition of 'regular production at the time of disbursement' provided."
+  ]
+ },
+ {
+  "scheme_id": 2333,
+  "status": "needs_review",
+  "reasons": [
+   "C2: attribute 'x_deceased_registered_with_tbocwwb' is not in the registry",
+   "1 custom attribute proposal(s) not used by any condition were dropped"
+  ]
+ },
+ {
+  "scheme_id": 2361,
+  "status": "needs_review",
+  "reasons": [
+   "C6: operator greater_than_or_equal on yes/no attribute x_bride_age_at_least_18",
+   "C7: operator greater_than_or_equal on yes/no attribute x_groom_age_at_least_21"
+  ]
+ },
+ {
+  "scheme_id": 2462,
+  "status": "failed",
+  "reasons": [
+   "provider failure",
+   "provider: nvidia failed after 9 attempts: RateLimitError: Error code: 429"
+  ]
+ },
+ {
+  "scheme_id": 2593,
+  "status": "needs_review",
+  "reasons": [
+   "Defers the definition of State Government employee to Fundamental Rules without stating the criteria here.",
+   "Unclear whether exclusion applies to the biological parent as a beneficiary/dependent or to the employee applicant.",
+   "The term 'independent children' is not defined; unclear what makes a child independent."
+  ]
+ },
+ {
+  "scheme_id": 2596,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 4 children"
+  ]
+ },
+ {
+  "scheme_id": 2700,
+  "status": "needs_review",
+  "reasons": [
+   "C10: added by the gap review; its place in the logic tree was set automatically"
+  ]
+ },
+ {
+  "scheme_id": 2829,
+  "status": "needs_review",
+  "reasons": [
+   "C7: added by the gap review; its place in the logic tree was set automatically",
+   "C8: added by the gap review; its place in the logic tree was set automatically",
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C6 (exclusion) is not placed in the logic tree",
+   "C8 (exception) is not placed in the logic tree",
+   "Circular exclusion referencing eligibility criteria without defining a checkable disqualifying property."
+  ]
+ },
+ {
+  "scheme_id": 3018,
+  "status": "needs_review",
+  "reasons": [
+   "Final decision authority with Welfare Commissioner does not define a checkable eligibility condition."
+  ]
+ },
+ {
+  "scheme_id": 3114,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 4 children",
+   "The phrase \"fighting with each other with the intent to commit a crime\" is ambiguous regarding whether both parties must be fighting each other and how intent to commit a crime is established.",
+   "It is unclear whether permanent disability of a family member is also excluded or only death of a family member.",
+   "It is unclear whether \"benefited\" means any benefit received or only full/final settlement under the silicosis scheme."
+  ]
+ },
+ {
+  "scheme_id": 3143,
+  "status": "needs_review",
+  "reasons": [
+   "C7: added by the gap review; its place in the logic tree was set automatically",
+   "C7: evidence not_found",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 3144,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C10 (inclusion) is not placed in the logic tree",
+   "Introductory clause for options A/B/C; no standalone eligibility requirement.",
+   "Section header 'For Fellowship' with no eligibility conditions attached.",
+   "Describes fellowship duration and fields; no eligibility condition.",
+   "Describes internship period (6 weeks to 12 months); not an applicant eligibility condition.",
+   "Describes place of internship; not an applicant eligibility condition."
+  ]
+ },
+ {
+  "scheme_id": 3152,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C12: added by the gap review; its place in the logic tree was set automatically",
+   "C10 (inclusion) is not placed in the logic tree",
+   "Consequence of providing false information (deprivation of benefits) is a penalty clause, not a checkable eligibility condition; no actionable eligibility rule can be extracted."
+  ]
+ },
+ {
+  "scheme_id": 3234,
+  "status": "needs_review",
+  "reasons": [
+   "C7 (exclusion) is not placed in the logic tree",
+   "These statements describe post-enrolment terms and permanent enrolment opportunities rather than initial eligibility conditions; their eligibility meaning cannot be determined safely."
+  ]
+ },
+ {
+  "scheme_id": 3264,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "Exact age and qualification requirements may vary depending on the specific training program; no concrete thresholds provided."
+  ]
+ },
+ {
+  "scheme_id": 3579,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N3 has 2 children",
+   "The statement says 'The age of the applicant should be 18 years' but it is unclear whether this means exactly 18, at least 18, or up to 18; interpreted as exactly 18 based on wording."
+  ]
+ },
+ {
+  "scheme_id": 3883,
+  "status": "needs_review",
+  "reasons": [
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C9 (exception) is not placed in the logic tree",
+   "Unclear whether FISHCOPFED insurance-only restriction is an exclusion from other components or a separate benefit pathway."
+  ]
+ },
+ {
+  "scheme_id": 3893,
+  "status": "needs_review",
+  "reasons": [
+   "C5: added by the gap review; its place in the logic tree was set automatically",
+   "Statement says age of exit and start of pension is 60 years but does not state whether this is an eligibility condition for joining or only a benefit rule; treated as benefit/post-approval rule rather than a joining condition.",
+   "Charges, fees and overdue interest are levied and prescribed by PFRDA from time to time; exact amounts and applicability are not stated in the provided text."
+  ]
+ },
+ {
+  "scheme_id": 4063,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 2 children",
+   "The benefit amounts and conditions in S2 duplicate S18-S20 but add 'students who have passed Standard 12 board examination in the year 2024 with 70 percent or above percentile'; it is unclear whether the year 2024 is fixed or illustrative, and whether this statement imposes an additional eligibility condition beyond S8-S9.",
+   "These statements describe consequences of incomplete applications, final decision authority, and jurisdiction, but do not state clear eligibility conditions; they are labelled application_instruction but their eligibility meaning cannot be determined safely."
+  ]
+ },
+ {
+  "scheme_id": 4158,
+  "status": "needs_review",
+  "reasons": [
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "logic reference 'NOT(C9)' does not exist",
+   "C9 (exclusion) is not placed in the logic tree",
+   "Statement says ineligible for any Social Security Scheme of the State in future but does not specify the trigger condition or link to a specific act; eligibility meaning cannot be determined safely.",
+   "Statement about non-attachment under court of law is a legal protection, not an eligibility condition; included for completeness but no eligibility meaning."
+  ]
+ },
+ {
+  "scheme_id": 4264,
+  "status": "needs_review",
+  "reasons": [
+   "statement labelled ambiguous",
+   "Statement contains only the word 'Appeal:' with no further eligibility meaning."
+  ]
+ },
+ {
+  "scheme_id": 4318,
+  "status": "needs_review",
+  "reasons": [
+   "NOT node N2 has 3 children",
+   "Unclear whether the limit of two wards applies per ESM/widow or per family, and whether it counts current or historical availing."
+  ]
+ },
+ {
+  "scheme_id": 4338,
+  "status": "needs_review",
+  "reasons": [
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C12: added by the gap review; its place in the logic tree was set automatically",
+   "C13: added by the gap review; its place in the logic tree was set automatically",
+   "C14: added by the gap review; its place in the logic tree was set automatically",
+   "C5: exclusion is not under NOT (would make the excluded group a requirement)",
+   "C1: evidence not_found",
+   "C2: evidence not_found",
+   "C3: evidence not_found",
+   "These are post-award termination conditions rather than pre-application eligibility exclusions; their applicability to initial eligibility is unclear.",
+   "Requirement to submit proof of being a single girl child appears unrelated to the stated scheme (Research Grant for In-Service Faculty Members) and may be an error in the source text; its applicability to this scheme is unclear."
+  ]
+ }
+]
