@@ -1,0 +1,2082 @@
+[
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 6
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S2",
+   "S7",
+   "S10"
+  ],
+  "reason": "S2 mentions only mentally retarded and multiple disabled children and S7 says 'physical disability', while the certified list in S10-S18 also covers cerebral palsy, autism and 100% orthopedic disability; the S10-S18 list was used for the disability alternatives.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "Income threshold 'as prescribed under the Minimum Wages' is not stated as an amount or period, and it is unclear whether incomes are combined.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S15",
+   "S16",
+   "S17",
+   "S18"
+  ],
+  "reason": "Unclear whether myopathy, paraplegia and quadriplegia are the only qualifying 100% orthopedic conditions.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S5",
+   "S22"
+  ],
+  "reason": "The benefit is paid to disabled children 'in the family of the applicant', suggesting a parent may apply on the child's behalf; conditions were applied to the disabled child as in S7 and S19.",
+  "scheme_id": 79
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S21",
+   "S45"
+  ],
+  "reason": "The 'below mentioned essential documents' are not listed in the text.",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "'internet bandwidth (32 Mbps)' does not say whether 32 Mbps is a minimum; treated as a minimum.",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "'with publications to his/her credit' gives no minimum number of publications; treated as at least one.",
+  "scheme_id": 581
+ },
+ {
+  "statement_ids": [
+   "S32"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Target-audience tags (Government Organisation, Institution, NGO, Registered Societies, Trust) may suggest eligible organisation types, but the eligibility text never limits the type of organisation; o",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S21"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S23"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S24"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S25"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S26"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S27"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S28"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S29"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S30"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S32"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S40"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S41"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S43"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S48"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S49"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S68"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S69"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S80"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S81"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S32"
+  ],
+  "reason": "Target audience lists Government Organisation, Institution, NGO, Registered Societies and Trust; the eligibility text does not restrict organisation type, so only 'applicant is an organization' (C1) was encoded.",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S68",
+   "S80"
+  ],
+  "reason": "Recommendation/routing through a cultural department or national academy is treated as an application requirement because S69 lets the Ministry entertain applications directly.",
+  "scheme_id": 605
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "The 'ceiling fixed for individuals' is not quantified in the eligibility text (the benefits cap redemption at Rs 1,00,000 per individual); it is unclear whether a larger total loan disqualifies the borrower or only caps the amount waived.",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "The DWACRA/MEPMA/SHG dual-benefit exclusion is stated only for members of Weaver Groups; S17 says its purpose is to avoid dual benefits to the same person, so it may also be meant to apply to individual borrowers.",
+  "scheme_id": 733
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S5"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "Target audience lists 'Registered Societies'; the eligibility text requires only recognition, so registration as a society was not added as a condition.",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S9",
+   "S10"
+  ],
+  "reason": "For the international-player pathway, no residence or affiliation with Uttarakhand is stated; none was added.",
+  "scheme_id": 758
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: 'Shall not be applicable to the industrial units/enterprises.' is truncated: read literally it would exclude every industrial unit, contradicting S11 (industries are eligible). It is the lead-in of th",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "'Shall not be applicable to the industrial units/enterprises.' appears truncated: read literally it would exclude all industrial units, contradicting S11. It is treated as the lead-in to the exclusions in S17/S18 and not encoded separately.",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "The scheme is valid for five years from 13 December 2022; this limits the scheme period rather than the applicant and is not encoded as a condition.",
+  "scheme_id": 817
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1053
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1053
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1108
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1108
+ },
+ {
+  "statement_ids": [
+   "S26"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1108
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Lists the benefit amount for each education level of the child (Higher Secondary/Diploma, Graduation/Diploma, Post-Graduation, Engineering/Medical). It implies assistance is paid only for these levels",
+  "scheme_id": 1309
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1309
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1309
+ },
+ {
+  "statement_ids": [
+   "S1",
+   "S8"
+  ],
+  "reason": "The aid is limited to a maximum of two children and is paid by education level (Higher Secondary/Diploma, Graduation, Post-Graduation, Engineering/Medical), but the text does not state explicit eligibility requirements for the child (e.g. whether the child must be currently enrolled or have passed the level); treated as benefit structure.",
+  "scheme_id": 1309
+ },
+ {
+  "statement_ids": [
+   "S29"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S48"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S122"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "'The service period of the workers is fixed for one year' is unclear; encoded as at least 12 months of service with low confidence.",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S10",
+   "S3"
+  ],
+  "reason": "The child limit 'up to two children (three girls or two boys)' and the 2015 extension to 'up to three girls' do not specify how families with both sons and daughters are counted; encoded as total children <= 2, or (newborn is a girl and daughters <= 3).",
+  "scheme_id": 1328
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1445
+ },
+ {
+  "statement_ids": [
+   "S68"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: This is an application step: the applicant must read and accept a standard declaration (true information, absence of unauthorized borrowing arrangements, consent to verification) before submitting. Ac",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S123"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Duplicate of S68: a procedural declaration step in the online application. The content 'absence of unauthorized borrowing arrangements' is undefined, so it is not encoded as a condition.",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S68"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S123"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S11",
+   "S12",
+   "S13",
+   "S14"
+  ],
+  "reason": "These 'Conditions' are loan-financing terms (promoter contribution and collateral security valuation) listed under the benefits section; they are encoded as conditions because the text presents them as requirements, but they concern the loan sanctioned rather than a personal attribute of the applicant.",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S68",
+   "S123"
+  ],
+  "reason": "The application declaration covers 'absence of unauthorized borrowing arrangements'; it is part of the application declaration and is not encoded as a separate eligibility condition.",
+  "scheme_id": 1468
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "The scheme is implemented by the Government of Madhya Pradesh, but no residence or domicile requirement is stated, so none was extracted.",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "'where the mandatory fees ... are paid' may describe the institution rather than a requirement that the applicant has paid the fees; extracted as a low-confidence condition.",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S31",
+   "S33",
+   "S36",
+   "S39",
+   "S42",
+   "S46",
+   "S49"
+  ],
+  "reason": "Statements consist only of the word 'True' (scraping artefact) and carry no meaning.",
+  "scheme_id": 1643
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [
+   "S30"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1757
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1835
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1835
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1926
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1926
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 1926
+ },
+ {
+  "statement_ids": [
+   "S18",
+   "S15"
+  ],
+  "reason": "S18 requires enrolment in a recognized university/institution for every applicant, while S15 admits law graduates, who may no longer be enrolled; kept as a requirement for all as written.",
+  "scheme_id": 1926
+ },
+ {
+  "statement_ids": [
+   "S17",
+   "S4"
+  ],
+  "reason": "'post-graduation courses like MBA/MSW/MSC/MA/M.Com./MCA' may be an illustrative list; S4 lists fewer courses. Whether other post-graduation courses qualify is unclear.",
+  "scheme_id": 1926
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Target audience 'Business Entity' conflicts with the registration options that include 'Individual' (S27) and with S8 ('investor or entrepreneur'); it is unclear whether individuals not registered as ",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S41"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Obtaining mandatory permissions through the single-window system is described as a procedural application step; the text does not name the permissions or the stipulated time frames, so no checkable co",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S61"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Duplicate of S41: a procedural step to secure unnamed mandatory permissions within unspecified time frames.",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S41"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S43"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S44"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S61"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S63"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S64"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "statement labelled ambiguous",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "Target audience is 'Business Entity', but the registration options (S27) include 'Individual' and S8 refers to an investor or entrepreneur; it is unclear whether individuals not registered as a business entity may apply, so no organisation-only condition was added.",
+  "scheme_id": 2059
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S8",
+   "S9",
+   "S10",
+   "S11",
+   "S12"
+  ],
+  "reason": "No period is stated within which the 1st/2nd/3rd place must have been won (e.g. the latest competition year).",
+  "scheme_id": 2159
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S12",
+   "S15"
+  ],
+  "reason": "S12 (ISO-certified auditor) concerns the safety-audit reimbursement and S15 (new safety-focused plant and machinery) concerns the equipment subsidy; the text lists both as general conditions, so they are combined with AND, although an applicant claiming only one component may need to meet only the related condition.",
+  "scheme_id": 2195
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2333
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2333
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2333
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Collateral security (land/property or acceptable guarantee) is required only when the loan exceeds Rs 1.6 lakh for individuals or Rs 10 lakh for SHGs/FPOs. It is a loan-security term that depends on t",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Says the 'interested farmer/SHG/FPO' submits the application, suggesting SHGs and FPOs may also apply, while the target audience is 'Individual' and the eligibility section requires the applicant to b",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S5"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S12"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S21"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "Collateral (land/property or acceptable guarantee) is required only for loans above Rs 1.6 lakh (individuals) / Rs 10 lakh (SHGs/FPOs); this is a loan term that depends on the loan amount chosen, not a fixed applicant attribute, so it is recorded as an application requirement rather than an eligibility condition.",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S3",
+   "S21",
+   "S22"
+  ],
+  "reason": "The text mentions SHGs and FPOs as applicants/borrowers, but the target audience is 'Individual' and the eligibility section only defines individual resident farmers of Arunachal Pradesh; eligibility criteria for SHGs/FPOs are not stated.",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "States the scheme is 'basically meant for' cultivation of fruits (apples, walnut, orange, kiwi, persimmon), which conflicts with the component list in S5-S14; not treated as a binding eligibility restriction.",
+  "scheme_id": 2555
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "gap review (independent reviewer found a requirement): ambiguous: Employees and pensioners are covered by C2-C6. The mention of dependent family members describes who is covered through the employee/pensioner's health card, not a separate applicant requirement; the ",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S6"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S2",
+   "S17",
+   "S18"
+  ],
+  "reason": "Dependent family members of eligible employees/pensioners are covered (S2), and S17/S18 restrict which dependants are covered (biological parents when adoptive parents exist; independent children). These are about family members, not the employee/pensioner; they are encoded as exclusions with applies_to parent/child, but they should not disqualify the employee or pensioner themselves.",
+  "scheme_id": 2593
+ },
+ {
+  "statement_ids": [
+   "S26"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2596
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2747
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2747
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2747
+ },
+ {
+  "statement_ids": [
+   "S6",
+   "S8"
+  ],
+  "reason": "S6 requires the applicant to be the victim, while S8 makes the applicant a legal heir/family member/relative in death cases; the victim condition is read as applying to the deceased in death cases.",
+  "scheme_id": 2747
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "States only that those not fulfilling the eligibility ('edibility') criteria are excluded; it adds no new requirement and is covered by the eligibility conditions.",
+  "scheme_id": 2829
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3018
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [
+   "S7",
+   "S9"
+  ],
+  "reason": "S7 limits benefits to the death of the registered worker, while S9 and S2 also give assistance for permanent disability; the disability pathway was kept in C4 with an ambiguity note.",
+  "scheme_id": 3114
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S30"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S4",
+   "S25"
+  ],
+  "reason": "'reputed' institution and 'stellar academic record' have no objective definition or threshold.",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S34",
+   "S35"
+  ],
+  "reason": "Placed under exclusions but only states that the internship is not regular employment; it does not exclude any applicant.",
+  "scheme_id": 3143
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S75"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S76"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S77"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S78"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S80"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S16",
+   "S17",
+   "S24",
+   "S25"
+  ],
+  "reason": "Citizenship and bonafide-student requirements are listed under 'For Internship'; it is not stated whether they also apply to the Fellowship, so the Fellowship path only carries its own conditions.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S17",
+   "S21"
+  ],
+  "reason": "S17 requires a bonafide student, while option C admits candidates who have just completed Graduation/PG and are waiting for admission or a job; the two may conflict.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S26"
+  ],
+  "reason": "Fellowship duration (6-9 months, extendable to 12) and subject areas are stated; whether the subject areas restrict the candidate's PhD field is unclear.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S10",
+   "S13"
+  ],
+  "reason": "Internship period (6 weeks to 12 months) and place of internship describe the programme, not applicant eligibility.",
+  "scheme_id": 3144
+ },
+ {
+  "statement_ids": [
+   "S3"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S12"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S28"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S29"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S31"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S46"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S48"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S50"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S54"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S64"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S66"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S2",
+   "S32",
+   "S21"
+  ],
+  "reason": "S2/S32 say 'above 60 years' while S21 says '60 years or above'; the eligibility section's inclusive boundary was used.",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S24"
+  ],
+  "reason": "'if one of the spouses is eligible' is encoded through the spouse meeting the age rules; the spouse presumably must also meet the other scheme conditions.",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S27"
+  ],
+  "reason": "Disease list ends with 'etc.' and mixes infectious and non-infectious conditions, so the full set of disqualifying diseases is not defined.",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S23",
+   "S31"
+  ],
+  "reason": "S23 uses 'more than 60%' disability for the age exemption while S31 refers to '60% of disabled citizens' for caretakers.",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S18",
+   "S56",
+   "S67"
+  ],
+  "reason": "Liability disclaimers; no eligibility meaning.",
+  "scheme_id": 3152
+ },
+ {
+  "statement_ids": [
+   "S8"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S24"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S25"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S26"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S21",
+   "S27",
+   "S28"
+  ],
+  "reason": "Educational, physical and medical standards are delegated to the respective Services and categories/trades; no concrete thresholds are given.",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S29"
+  ],
+  "reason": "Describes the scope of the scheme (soldier/jawan level, not officer level) rather than an explicit applicant property; extracted as an exclusion with moderate confidence.",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S19",
+   "S20"
+  ],
+  "reason": "The date for reckoning age is not stated.",
+  "scheme_id": 3234
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3579
+ },
+ {
+  "statement_ids": [
+   "S10"
+  ],
+  "reason": "'The age of the applicant should be 18 years' is read as a minimum age of 18; it could literally mean exactly 18, and no upper limit is given.",
+  "scheme_id": 3579
+ },
+ {
+  "statement_ids": [
+   "S1"
+  ],
+  "reason": "The scheme is run by the Government of Karnataka, but residence/domicile in Karnataka is not stated as a requirement, so no state condition is encoded.",
+  "scheme_id": 3579
+ },
+ {
+  "statement_ids": [
+   "S36"
+  ],
+  "reason": "'True' is a stray value with no meaning.",
+  "scheme_id": 3579
+ },
+ {
+  "statement_ids": [
+   "S9"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S38"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S39"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S42"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S46"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S47"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S48"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S49"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "Inland fishermen criteria say 'Fishermen living in coastal areas', which is unusual for inland fishermen; kept literally.",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S12",
+   "S13"
+  ],
+  "reason": "Age below 60 and BPL are listed only under inland fishermen; unclear whether they also apply to marine fishermen.",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "'operate under State, Union Territories, and FISHCOPFED' has no clear verifiable meaning.",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S22"
+  ],
+  "reason": "FISHCOPFED fishermen are limited to the insurance component; this restricts benefits, not eligibility.",
+  "scheme_id": 3883
+ },
+ {
+  "statement_ids": [
+   "S2"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S23"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S32"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S33"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S40"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S86"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S2",
+   "S4"
+  ],
+  "reason": "The scheme is 'mainly targeted' at the poor, under-privileged and unorganised-sector workers; this is a focus statement, not a stated requirement, so no condition was extracted.",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "The text refers to 'any citizen', implying the scheme is for Indian citizens, but citizenship is not stated as an explicit requirement; not extracted.",
+  "scheme_id": 3893
+ },
+ {
+  "statement_ids": [
+   "S7"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3977
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3977
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 3977
+ },
+ {
+  "statement_ids": [
+   "S4"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S11"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S12"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S13"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S55"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S56"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S57"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S53",
+   "S71"
+  ],
+  "reason": "Reference to an HBOCW (construction worker) registration manual appears unrelated to this scheme and was labelled irrelevant.",
+  "scheme_id": 4158
+ },
+ {
+  "statement_ids": [
+   "S14"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S15"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S16"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S17"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S18"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S19"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S20"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S21"
+  ],
+  "reason": "independent reviewer found a requirement here that no condition covers",
+  "scheme_id": 4338
+ },
+ {
+  "statement_ids": [
+   "S73",
+   "S74",
+   "S75",
+   "S128",
+   "S129",
+   "S130"
+  ],
+  "reason": "The requirement for proof of being a single girl child (affidavit by parents/guardian) appears to be copied from a different scheme and has no connection to this faculty research grant; labelled irrelevant and not treated as a condition.",
+  "scheme_id": 4338
+ }
+]

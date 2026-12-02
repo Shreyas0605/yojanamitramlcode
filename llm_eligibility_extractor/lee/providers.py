@@ -103,6 +103,8 @@ class Provider:
                     text, it, ot = self._call(system, user, schema, schema_name)
                     return Result(text, it, ot, round(time.time() - t0, 2), self.model, self.name, attempt)
                 except Exception as e:                       # noqa: BLE001
+                    if isinstance(e, AwaitingAgent):         # not an error: the scheme stays unfinished
+                        raise
                     last = e
                     if not self._retryable(e) or attempt == self.max_retries:
                         break
@@ -204,7 +206,55 @@ class GeminiProvider(Provider):
         return r.text or "", getattr(um, "prompt_token_count", 0) or 0, getattr(um, "candidates_token_count", 0) or 0
 
 
-PROVIDERS = {"nvidia": NvidiaProvider, "anthropic": AnthropicProvider, "openai": OpenAICompatible, "gemini": GeminiProvider}
+class AwaitingAgent(Exception):
+    """The prompt was queued for an external agent; re-run the pipeline once the answer file exists."""
+
+
+class AgentProvider(Provider):
+    """File-queue provider: prompts go to <LLM_AGENT_DIR>/pending/<key>.json and answers are read from
+    <LLM_AGENT_DIR>/responses/<key>.json. Used to run the pilot with Claude Code subagents (no API key).
+    The key is a hash of purpose + system + prompt, so re-running the pipeline reproduces the same chain."""
+    name = "agent"
+
+    def __init__(self, model=None, api_key=None):           # noqa: D401  (no key needed)
+        self.model = model or os.getenv("LLM_MODEL") or "claude-code-subagent"
+        self.dir = os.getenv("LLM_AGENT_DIR")
+        if not self.dir:
+            raise ProviderError("set LLM_AGENT_DIR for the agent provider")
+        for d in ("pending", "responses"):
+            os.makedirs(os.path.join(self.dir, d), exist_ok=True)
+        self.max_retries, self.min_interval, self.timeout, self.max_out = 1, 0.0, 0.0, 0
+        self._sem = threading.BoundedSemaphore(64)
+        self._lock, self._last = threading.Lock(), 0.0
+        self._tl = threading.local()
+
+    @property
+    def current_sid(self):                                   # per thread, so parallel schemes label their prompts right
+        return getattr(self._tl, "sid", None)
+
+    @current_sid.setter
+    def current_sid(self, v):
+        self._tl.sid = v
+
+    @staticmethod
+    def key(purpose, system, user):
+        import hashlib
+        return hashlib.sha256(f"{purpose}\n{system}\n{user}".encode("utf-8")).hexdigest()[:20]
+
+    def _call(self, system, user, schema, schema_name):
+        k = self.key(schema_name, system, user)
+        resp = os.path.join(self.dir, "responses", f"{k}.json")
+        if os.path.exists(resp):
+            text = open(resp, encoding="utf-8").read()
+            return text, (len(system) + len(user)) // 4, len(text) // 4      # token counts are estimates (chars/4)
+        with open(os.path.join(self.dir, "pending", f"{k}.json"), "w", encoding="utf-8") as fh:
+            json.dump({"key": k, "scheme_id": self.current_sid, "purpose": schema_name, "system": system, "user": user,
+                       "schema": schema}, fh, ensure_ascii=False)
+        raise AwaitingAgent(f"awaiting agent response {k} ({schema_name})")
+
+
+PROVIDERS = {"nvidia": NvidiaProvider, "anthropic": AnthropicProvider, "openai": OpenAICompatible, "gemini": GeminiProvider,
+             "agent": AgentProvider}
 
 
 def make(provider: str | None = None, model: str | None = None) -> Provider:

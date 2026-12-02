@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from . import VERSION
 from .pipeline import Context, process
-from .providers import price
+from .providers import AwaitingAgent, price
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -68,13 +68,19 @@ def run(schemes: list, ctx: Context, workers: int = 4, retry_failed: bool = Fals
 
     print(f"{len(schemes)} schemes requested, {len(todo)} to process, {len(schemes) - len(todo)} already done "
           f"| provider {ctx.provider.name}/{ctx.provider.model} | workers {workers}", flush=True)
+    waiting = 0
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(one, s) for s in todo]
         for f in as_completed(futs):
             try:
                 f.result()
+            except AwaitingAgent:                   # agent provider: a prompt is queued; no checkpoint, rerun later
+                waiting += 1
             except Exception as e:                  # noqa: BLE001  (per-scheme isolation)
                 print(f"  scheme error: {type(e).__name__}: {e}", flush=True)
+    if waiting:
+        print(f"WAITING: {waiting} scheme(s) have a prompt queued for the agent; answer it and run again", flush=True)
+        done["waiting"] = waiting
     if stop.is_set():
         print(f"STOPPED: spending cap ${max_cost_usd} reached; resume later with a higher cap", flush=True)
     return done

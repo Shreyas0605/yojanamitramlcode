@@ -1,0 +1,1231 @@
+{
+ "scheme_id": 79,
+ "scheme_name": "Financial Assistance To Non-School Going Disabled Children Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "age group between 0-18 years",
+   "source_start": 48,
+   "source_end": 76,
+   "statement_ids": [
+    "S7",
+    "S2"
+   ],
+   "condition_text": "The disabled person must be aged between 0 and 18 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute in years; exact concept.",
+   "operator": "between",
+   "value": [
+    0,
+    18
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "having a physical disability",
+   "source_start": 12,
+   "source_end": 40,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The person must have a disability.",
+   "attribute_key": "is_disabled",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean for being a person with disability; the specific qualifying disability types are captured by separate conditions.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "S7 says 'physical disability' but the qualifying list (S10-S18) and S2 include mental retardation, autism and cerebral palsy, so the disability is not limited to physical disability.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "not able to attend formal education, training, etc. due to this disability",
+   "source_start": 90,
+   "source_end": 164,
+   "statement_ids": [
+    "S8",
+    "S2"
+   ],
+   "condition_text": "The child must be unable to attend formal education or training because of the disability.",
+   "attribute_key": "x_not_able_to_attend_formal_education_or_training_due_to_disability",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom key describing exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Domicile of Haryana state",
+   "source_start": 169,
+   "source_end": 194,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant must be a domicile of Haryana.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Domicile in a named state is expressed with the standard state attribute.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "residing in Haryana State for the last three years",
+   "source_start": 209,
+   "source_end": 259,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant must have been residing in Haryana for the last three years at the time of application.",
+   "attribute_key": "years_in_state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for years lived in the current state; residence duration is a quantity.",
+   "operator": "greater_than_or_equal",
+   "value": 3,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "at the time of submission of application",
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Medical Certificate issued by the Civil Surgeon",
+   "source_start": 305,
+   "source_end": 352,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The disability must be certified by a medical certificate issued by the Civil Surgeon.",
+   "attribute_key": "new:disability_certificate_issuing_authority",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key captures which authority issued the disability/medical certificate; a specific certificate (Civil Surgeon) differs from any disability certificate.",
+   "operator": "equals",
+   "value": "civil_surgeon",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Mental Retardation",
+   "source_start": 391,
+   "source_end": 409,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Qualifying disability category: mental retardation (intellectual disability).",
+   "attribute_key": "disability_type",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard disability_type enum; mental retardation corresponds to 'intellectual'.",
+   "operator": "equals",
+   "value": "intellectual",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "I.Q. not exceeding 50",
+   "source_start": 415,
+   "source_end": 436,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "For mental retardation: I.Q. must not exceed 50.",
+   "attribute_key": "new:iq_score",
+   "attribute_status": "proposed",
+   "attribute_reason": "No attribute for intelligence quotient exists; it is a numeric quantity.",
+   "operator": "less_than_or_equal",
+   "value": 50,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "a percentage of disability is 70% and above",
+   "source_start": 440,
+   "source_end": 483,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "For mental retardation (alternative to the I.Q. test): disability percentage must be 70% or above.",
+   "attribute_key": "disability_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard certified disability percentage.",
+   "operator": "greater_than_or_equal",
+   "value": 70,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "cerebral palsy",
+   "source_start": 500,
+   "source_end": 514,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Qualifying disability category: person with cerebral palsy.",
+   "attribute_key": "x_has_cerebral_palsy",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom key for exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Autism",
+   "source_start": 531,
+   "source_end": 537,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Qualifying disability category: person with autism.",
+   "attribute_key": "new:has_autism",
+   "attribute_status": "proposed",
+   "attribute_reason": "Autism is not a value of the standard disability_type enum and no registry key covers it alone.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Multiple disabilities",
+   "source_start": 541,
+   "source_end": 562,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "Qualifying disability category: multiple disabilities.",
+   "attribute_key": "disability_type",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard disability_type enum value 'multiple'.",
+   "operator": "equals",
+   "value": "multiple",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "total permanent disability of 70% or more",
+   "source_start": 570,
+   "source_end": 611,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "For multiple disabilities: total permanent disability must be 70% or more (as defined in Section 2(i) of the PwD Act, 1995).",
+   "attribute_key": "disability_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard certified disability percentage.",
+   "operator": "greater_than_or_equal",
+   "value": 70,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "orthopedic disability",
+   "source_start": 775,
+   "source_end": 796,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Qualifying disability category: orthopedic (locomotor) disability.",
+   "attribute_key": "disability_type",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard disability_type enum; orthopedic disability corresponds to 'locomotor'.",
+   "operator": "equals",
+   "value": "locomotor",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "permanent disability of 100%",
+   "source_start": 802,
+   "source_end": 830,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "For orthopedic disability: permanent disability must be 100%.",
+   "attribute_key": "disability_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard certified disability percentage.",
+   "operator": "equals",
+   "value": 100,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C16",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Myhopathy",
+   "source_start": 873,
+   "source_end": 882,
+   "statement_ids": [
+    "S16",
+    "S15",
+    "S17",
+    "S18"
+   ],
+   "condition_text": "For orthopedic disability: the condition must be myopathy, paraplegia or quadriplegia.",
+   "attribute_key": "new:orthopedic_disability_condition",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key records the specific orthopedic condition.",
+   "operator": "in",
+   "value": [
+    "myopathy",
+    "paraplegia",
+    "quadriplegia"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.7,
+   "ambiguity": "S15 says the 100% orthopedic cases 'are further clarified as under' (Myhopathy, Paraplegic, Quadri Plegia); it is not certain whether this list is exhaustive or illustrative.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C17",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "not in a financial position to support him/her",
+   "source_start": 965,
+   "source_end": 1011,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "The applicant's parents and close relatives must not be in a financial position to support him/her.",
+   "attribute_key": "new:family_able_to_support_financially",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key captures whether parents/close relatives can financially support the person; distinct from an income threshold.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "No objective test is given for 'not in a financial position to support'.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C18",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "less than the income as prescribed under the Minimum Wages",
+   "source_start": 1105,
+   "source_end": 1163,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "The income of the parents, close relatives or the applicant's own income from all sources must be less than the income prescribed under the Minimum Wages.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard family income attribute; the text covers income of parents, close relatives and the applicant from all sources.",
+   "operator": "less_than",
+   "value": null,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.6,
+   "ambiguity": "Threshold is 'the income as prescribed under the Minimum Wages' with no amount or period stated; also unclear whether the parents', relatives' and own income are combined or tested separately.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C19",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "already receiving assistance under the Scholarship",
+   "source_start": 62,
+   "source_end": 112,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Children already receiving assistance under the Scholarship scheme of the Social Justice & Empowerment Department, Haryana are not eligible.",
+   "attribute_key": "new:receiving_scholarship",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key for currently receiving a scholarship; registry key about other government schemes is broader.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N8",
+   "confidence": 0.85,
+   "ambiguity": "Limited to the scholarship scheme implemented by the Social Justice & Empowerment Department, Haryana.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C20",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Unemployment Allowance",
+   "source_start": 114,
+   "source_end": 136,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Children already receiving Unemployment Allowance from the Social Justice & Empowerment Department, Haryana are not eligible.",
+   "attribute_key": "new:receiving_unemployment_allowance",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key for currently receiving an unemployment allowance.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N8",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C21",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Handicapped Pension Schemes",
+   "source_start": 142,
+   "source_end": 169,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Children already receiving Handicapped Pension from the Social Justice & Empowerment Department, Haryana are not eligible.",
+   "attribute_key": "new:receiving_disability_pension",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard is_pensioner covers any pension; this is specifically a disability (handicapped) pension.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N8",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C7"
+       },
+       {
+        "node_id": "N4",
+        "op": "OR",
+        "children": [
+         {
+          "condition_id": "C8"
+         },
+         {
+          "condition_id": "C9"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "condition_id": "C10"
+     },
+     {
+      "condition_id": "C11"
+     },
+     {
+      "node_id": "N5",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C12"
+       },
+       {
+        "condition_id": "C13"
+       }
+      ]
+     },
+     {
+      "node_id": "N6",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C14"
+       },
+       {
+        "condition_id": "C15"
+       },
+       {
+        "condition_id": "C16"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "condition_id": "C17"
+   },
+   {
+    "condition_id": "C18"
+   },
+   {
+    "node_id": "N7",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N8",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C19"
+       },
+       {
+        "condition_id": "C20"
+       },
+       {
+        "condition_id": "C21"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:disability_certificate_issuing_authority",
+   "display_name": "Disability certificate issuing authority",
+   "definition": "The medical authority that issued the person's disability/medical certificate.",
+   "data_type": "enum",
+   "values": [
+    "civil_surgeon",
+    "district_medical_board",
+    "state_medical_board",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "medical certificate issuer",
+    "certifying medical authority"
+   ],
+   "related_but_distinct": [
+    "has_disability_certificate",
+    "x_disability_certified_by_competent_medical_authority",
+    "x_disability_certificate_from_district_medical_board"
+   ],
+   "verification": "Disability/medical certificate showing the issuing authority",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "Medical Certificate issued by the Civil Surgeon"
+   ]
+  },
+  {
+   "key": "new:iq_score",
+   "display_name": "IQ score",
+   "definition": "Intelligence quotient of the person as assessed and recorded on a medical certificate.",
+   "data_type": "integer",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "I.Q.",
+    "intelligence quotient"
+   ],
+   "related_but_distinct": [
+    "disability_percentage",
+    "disability_type"
+   ],
+   "verification": "Medical certificate / psychological assessment report",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "I.Q. not exceeding 50"
+   ]
+  },
+  {
+   "key": "new:has_autism",
+   "display_name": "Has autism",
+   "definition": "The person has been diagnosed with autism (autism spectrum disorder).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "autism spectrum disorder",
+    "autistic"
+   ],
+   "related_but_distinct": [
+    "disability_type",
+    "x_has_cerebral_palsy"
+   ],
+   "verification": "Medical certificate from the Civil Surgeon / competent medical authority",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "Autism"
+   ]
+  },
+  {
+   "key": "new:orthopedic_disability_condition",
+   "display_name": "Orthopedic disability condition",
+   "definition": "The specific orthopedic (locomotor) condition the person has.",
+   "data_type": "enum",
+   "values": [
+    "myopathy",
+    "paraplegia",
+    "quadriplegia",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "locomotor disability condition"
+   ],
+   "related_but_distinct": [
+    "disability_type",
+    "disability_percentage"
+   ],
+   "verification": "Medical certificate from the Civil Surgeon",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "Myhopathy"
+   ]
+  },
+  {
+   "key": "new:family_able_to_support_financially",
+   "display_name": "Family able to support financially",
+   "definition": "Whether the person's parents and close relatives are in a financial position to support him/her.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "family financial support available"
+   ],
+   "related_but_distinct": [
+    "annual_family_income",
+    "is_destitute",
+    "is_bpl"
+   ],
+   "verification": "Income proof verified by the competent authority",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "not in a financial position to support him/her"
+   ]
+  },
+  {
+   "key": "new:receiving_scholarship",
+   "display_name": "Currently receiving a scholarship",
+   "definition": "The person is currently receiving assistance under a scholarship scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "scholarship holder"
+   ],
+   "related_but_distinct": [
+    "x_already_availing_financial_support_other_government_schemes",
+    "is_student"
+   ],
+   "verification": "Department beneficiary records",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "already receiving assistance under the Scholarship"
+   ]
+  },
+  {
+   "key": "new:receiving_unemployment_allowance",
+   "display_name": "Currently receiving unemployment allowance",
+   "definition": "The person is currently receiving an unemployment allowance under a government scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "unemployment allowance beneficiary"
+   ],
+   "related_but_distinct": [
+    "is_unemployed"
+   ],
+   "verification": "Department beneficiary records",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "Unemployment Allowance"
+   ]
+  },
+  {
+   "key": "new:receiving_disability_pension",
+   "display_name": "Currently receiving disability pension",
+   "definition": "The person is currently receiving a disability (handicapped) pension under a government scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "handicapped pension",
+    "divyang pension"
+   ],
+   "related_but_distinct": [
+    "is_pensioner",
+    "is_disabled"
+   ],
+   "verification": "Department beneficiary records / pension sanction order",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    79
+   ],
+   "source_evidence": [
+    "Handicapped Pension Schemes"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C19",
+  "C20",
+  "C21"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Medical Certificate issued by the Civil Surgeon certifying the qualifying disability."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Proof of income verified by the competent authority."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S26",
+    "S38",
+    "S39",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S25"
+   ],
+   "text": "Offline: collect the application form from the Social Welfare Department (DSWO) office of the Block/District, or download it from the Department's official website."
+  },
+  {
+   "statement_ids": [
+    "S33",
+    "S40",
+    "S32"
+   ],
+   "text": "Fill out the application form and attach all essential documents."
+  },
+  {
+   "statement_ids": [
+    "S35",
+    "S41",
+    "S34"
+   ],
+   "text": "Get the form attested by the concerned authority mentioned in the application form."
+  },
+  {
+   "statement_ids": [
+    "S37",
+    "S42",
+    "S36"
+   ],
+   "text": "Submit the application form to the Social Welfare Department (DSWO) office of the Block/District."
+  },
+  {
+   "statement_ids": [
+    "S44",
+    "S45",
+    "S56",
+    "S43"
+   ],
+   "text": "Online: visit the Antyodaya-SARAL Portal."
+  },
+  {
+   "statement_ids": [
+    "S47",
+    "S57",
+    "S46"
+   ],
+   "text": "Log in with existing credentials or register on the portal."
+  },
+  {
+   "statement_ids": [
+    "S49",
+    "S58",
+    "S48"
+   ],
+   "text": "Click 'Check Your Eligibility' and enter details."
+  },
+  {
+   "statement_ids": [
+    "S51",
+    "S59",
+    "S50"
+   ],
+   "text": "Select the department Social Justice And Empowerment or search by scheme name."
+  },
+  {
+   "statement_ids": [
+    "S53",
+    "S60",
+    "S52"
+   ],
+   "text": "Click 'Apply for Service/Scheme'."
+  },
+  {
+   "statement_ids": [
+    "S55",
+    "S61",
+    "S54"
+   ],
+   "text": "Fill all mandatory details in the form and submit the application."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S4",
+    "S5",
+    "S22"
+   ],
+   "text": "Financial assistance of Rs 2150 per month (w.e.f. April 2023) to every such disabled child in the family of the applicant."
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Every non-school-going disabled child in a single family is eligible for assistance."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "After attaining the age of 18 years, the beneficiary automatically becomes eligible for handicapped pension."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "eligibility_condition",
+  "S3": "description",
+  "S4": "benefit",
+  "S5": "benefit",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "document",
+  "S21": "exclusion",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "post_approval_obligation",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S2",
+    "S7",
+    "S10"
+   ],
+   "reason": "S2 mentions only mentally retarded and multiple disabled children and S7 says 'physical disability', while the certified list in S10-S18 also covers cerebral palsy, autism and 100% orthopedic disability; the S10-S18 list was used for the disability alternatives."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "Income threshold 'as prescribed under the Minimum Wages' is not stated as an amount or period, and it is unclear whether incomes are combined."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18"
+   ],
+   "reason": "Unclear whether myopathy, paraplegia and quadriplegia are the only qualifying 100% orthopedic conditions."
+  },
+  {
+   "statement_ids": [
+    "S5",
+    "S22"
+   ],
+   "reason": "The benefit is paid to disabled children 'in the family of the applicant', suggesting a parent may apply on the child's behalf; conditions were applied to the disabled child as in S7 and S19."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S20"
+    ],
+    "findings": [
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "S20 requires submitting proof of income verified by the competent authority. This is a document to submit, not an eligibility requirement in itself; the underlying income requirement is already captured by C18 (and the financial-support requirement by C17)."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 9,
+   "omitted": [
+    "S20"
+   ],
+   "omitted_after_gap": [
+    "S20"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 14,
+   "benefit": 4,
+   "document": 1,
+   "exclusion": 1,
+   "post_approval_obligation": 1,
+   "application_instruction": 37
+  }
+ },
+ "coverage": {
+  "statements": 61,
+  "classified": 61,
+  "condition_statements": 15,
+  "condition_statements_cited": 15,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 79,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:52",
+    "ok": true,
+    "input_tokens": 7037,
+    "output_tokens": 5788,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "79_extraction_1796212372590.json"
+   },
+   {
+    "scheme_id": 79,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:22:52",
+    "ok": true,
+    "input_tokens": 1866,
+    "output_tokens": 479,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "79_blind_review_1796212372703.json"
+   },
+   {
+    "scheme_id": 79,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:52",
+    "ok": true,
+    "input_tokens": 7629,
+    "output_tokens": 101,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "79_gap_review_1796212372712.json"
+   },
+   {
+    "scheme_id": 79,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:52",
+    "ok": true,
+    "input_tokens": 2719,
+    "output_tokens": 145,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "79_logic_reconstruction_1796212372723.json"
+   }
+  ],
+  "input_tokens": 19251,
+  "output_tokens": 6513,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 690,
+  "target_audience": 48,
+  "eligibility": 1244,
+  "exclusions": 244,
+  "benefits": 349,
+  "application_process": 2710
+ }
+}

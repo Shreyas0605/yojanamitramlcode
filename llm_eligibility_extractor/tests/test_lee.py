@@ -195,3 +195,29 @@ def test_logic_reconstruction_replaces_draft_tree_only_when_complete():
         assert r["quality"]["logic_pass"] == "used" and '"OR"' in json.dumps(r["logic_tree"])
         r2 = process(SCHEME, ctx({"extraction": extraction(), "logic_reconstruction": incomplete}, t))
         assert r2["quality"]["logic_pass"].startswith("not used") and '"OR"' not in json.dumps(r2["logic_tree"])
+
+
+def test_agent_provider_queues_then_answers_and_runner_skips_checkpoint():
+    from lee.providers import AgentProvider, AwaitingAgent
+    from lee.run import run
+    with tempfile.TemporaryDirectory() as q, tempfile.TemporaryDirectory() as rd:
+        os.environ["LLM_AGENT_DIR"] = q
+        try:
+            prov = AgentProvider()
+        finally:
+            del os.environ["LLM_AGENT_DIR"]
+        prov.current_sid = 7
+        try:
+            prov.generate("sys", "user", {"type": "object"}, "extraction")
+            raise AssertionError("expected AwaitingAgent")
+        except AwaitingAgent:
+            pass
+        pend = os.listdir(os.path.join(q, "pending"))
+        assert len(pend) == 1 and json.load(open(os.path.join(q, "pending", pend[0])))["scheme_id"] == 7
+        key = AgentProvider.key("extraction", "sys", "user")
+        open(os.path.join(q, "responses", f"{key}.json"), "w").write('{"ok": true}')
+        assert json.loads(prov.generate("sys", "user", {"type": "object"}, "extraction").text) == {"ok": True}
+        # a scheme waiting for an answer gets no checkpoint, so a rerun continues its chain
+        ctx = Context(prov, REG, rd)
+        res = run([{"id": 99, "name": "x", "eligibility": "Applicant must be a farmer.", "benefits": "", "description": ""}], ctx, workers=1)
+        assert res.get("waiting") == 1 and not os.listdir(os.path.join(rd, "schemes"))

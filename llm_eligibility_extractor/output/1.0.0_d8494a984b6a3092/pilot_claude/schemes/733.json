@@ -1,0 +1,1064 @@
+{
+ "scheme_id": 733,
+ "scheme_name": "Scheme For Waiver Of Loans To Handloom And Powerloom Sector",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "for weaving purposes",
+   "source_start": 63,
+   "source_end": 83,
+   "statement_ids": [
+    "S9",
+    "S12",
+    "S13"
+   ],
+   "condition_text": "The loan must have been taken for weaving purposes.",
+   "attribute_key": "new:loan_purpose",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard key records the purpose of a loan; registry key x_availed_loan_for_weaving_purposes has the value (weaving) in its name, so the general loan purpose concept is proposed.",
+   "operator": "equals",
+   "value": "weaving",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "outstanding on 31.03.2014",
+   "source_start": 94,
+   "source_end": 119,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The loan must have been outstanding (unpaid amount greater than zero) on 31.03.2014.",
+   "attribute_key": "new:outstanding_loan_amount",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records the outstanding balance of a loan; an outstanding loan is a positive outstanding amount on the reference date.",
+   "operator": "greater_than",
+   "value": 0,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "as on 31.03.2014",
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "shall not exceed the ceiling fixed for individuals",
+   "source_start": 249,
+   "source_end": 299,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The total loan amount for all eligible purposes from all banks taken together must not exceed the ceiling fixed for individuals.",
+   "attribute_key": "new:total_loan_amount_all_banks",
+   "attribute_status": "proposed",
+   "attribute_reason": "A quantity, so a numeric attribute is used; registry key x_total_loan_within_fixed_ceiling is a yes/no form of a quantity.",
+   "operator": "less_than_or_equal",
+   "value": null,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.6,
+   "ambiguity": "The ceiling fixed for individuals is not stated in the eligibility text; the benefits limit redemption to Rs 1,00,000 per individual weaver, which may be this ceiling, and the sentence may cap the amount covered rather than bar the borrower.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Scheduled Commercial Banks/Cooperative Banks, Urban Cooperative Banks, and RRBs",
+   "source_start": 251,
+   "source_end": 330,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "The debt must be owed to a Scheduled Commercial Bank, Cooperative Bank, Urban Cooperative Bank or Regional Rural Bank.",
+   "attribute_key": "new:lender_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records the type of institution that gave the loan.",
+   "operator": "in",
+   "value": [
+    "scheduled_commercial_bank",
+    "cooperative_bank",
+    "urban_cooperative_bank",
+    "regional_rural_bank"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.75,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Branches/Institutions in the State of Andhra Pradesh",
+   "source_start": 346,
+   "source_end": 398,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "The loan must have been taken through a bank branch/institution in the State of Andhra Pradesh.",
+   "attribute_key": "new:lending_branch_state",
+   "attribute_status": "proposed",
+   "attribute_reason": "The standard state key is the borrower's residence; the text restricts the location of the lending branch, so a general key with the state as value is proposed.",
+   "operator": "equals",
+   "value": "andhra_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.75,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "directly availed loans",
+   "source_start": 414,
+   "source_end": 436,
+   "statement_ids": [
+    "S12",
+    "S5"
+   ],
+   "condition_text": "Category (a): the loan was availed directly by the individual (individual borrower).",
+   "attribute_key": "new:borrower_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records in whose name the loan was taken (individual or group); registry keys such as x_applicant_is_individual_or_group merge alternatives.",
+   "operator": "equals",
+   "value": "individual",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Individual Weavers",
+   "source_start": 386,
+   "source_end": 404,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Category (a): the individual borrower is a weaver.",
+   "attribute_key": "is_weaver",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean for a weaver.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Weaver Groups having availed loans",
+   "source_start": 471,
+   "source_end": 505,
+   "statement_ids": [
+    "S13",
+    "S6"
+   ],
+   "condition_text": "Category (b): the loan was availed by a Weaver Group (covered pro-rata as per the amount drawn by each member).",
+   "attribute_key": "new:borrower_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same general borrower type key; value weaver_group.",
+   "operator": "equals",
+   "value": "weaver_group",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "availed the benefit of debt redemption for the same purpose as a member of Group of DWACRA / MEPMA, SHG",
+   "source_start": 30,
+   "source_end": 133,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "A Weaver Group member who has already availed debt redemption for the same purpose as a member of a DWACRA/MEPMA/SHG group is not eligible.",
+   "attribute_key": "x_availed_debt_redemption_under_dwacra_mepma_shg",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Availed debt redemption under DWACRA, MEPMA, or SHG' is exactly this earlier-benefit concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Credit extended to holders of Weaver Credit Cards",
+   "source_start": 652,
+   "source_end": 701,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "Category (c): the credit was extended to the borrower as a holder of a Weaver Credit Card.",
+   "attribute_key": "new:has_weaver_credit_card",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records holding a Weaver Credit Card, which is a specific credit instrument distinct from any loan or card.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Weavers",
+   "source_start": 715,
+   "source_end": 722,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Category (d): the borrower is a weaver.",
+   "attribute_key": "is_weaver",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean for a weaver.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "having Power Loom Units",
+   "source_start": 723,
+   "source_end": 746,
+   "statement_ids": [
+    "S15",
+    "S7"
+   ],
+   "condition_text": "Category (d): the weaver has a power loom unit.",
+   "attribute_key": "new:has_power_loom_unit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records having a power loom unit.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "below 5 HP capacity",
+   "source_start": 747,
+   "source_end": 766,
+   "statement_ids": [
+    "S15",
+    "S7"
+   ],
+   "condition_text": "Category (d): the power loom unit's capacity (power connection) is below 5 HP.",
+   "attribute_key": "new:power_loom_unit_capacity_hp",
+   "attribute_status": "proposed",
+   "attribute_reason": "A quantity, so a numeric attribute for the power loom unit's connected capacity in horsepower is proposed.",
+   "operator": "less_than",
+   "value": 5,
+   "unit": "other",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "availing of the existing 50% Power subsidy scheme",
+   "source_start": 779,
+   "source_end": 828,
+   "statement_ids": [
+    "S15",
+    "S7"
+   ],
+   "condition_text": "Category (d): the weaver is availing the existing 50% power subsidy scheme for power looms.",
+   "attribute_key": "new:availing_power_subsidy_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records current enrolment in the power-loom electricity subsidy scheme; this is current receipt of another benefit.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       }
+      ]
+     },
+     {
+      "node_id": "N4",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C8"
+       },
+       {
+        "node_id": "N5",
+        "op": "NOT",
+        "children": [
+         {
+          "condition_id": "C9"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "condition_id": "C10"
+     },
+     {
+      "node_id": "N6",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C11"
+       },
+       {
+        "condition_id": "C12"
+       },
+       {
+        "condition_id": "C13"
+       },
+       {
+        "condition_id": "C14"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:loan_purpose",
+   "display_name": "Loan purpose",
+   "definition": "The purpose for which a loan was sanctioned/availed (e.g. weaving, agriculture, housing, education, business).",
+   "data_type": "enum",
+   "values": [
+    "weaving",
+    "agriculture",
+    "housing",
+    "education",
+    "business",
+    "vehicle",
+    "consumption",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "purpose of loan",
+    "loan objective"
+   ],
+   "related_but_distinct": [
+    "loan_default_history",
+    "outstanding loan amount",
+    "lender type"
+   ],
+   "verification": "Loan sanction letter or bank loan account statement",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "for weaving purposes"
+   ]
+  },
+  {
+   "key": "new:outstanding_loan_amount",
+   "display_name": "Outstanding loan amount",
+   "definition": "The unpaid balance of the person's loan on a given reference date, in rupees.",
+   "data_type": "number",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "loan outstanding",
+    "loan balance",
+    "debt outstanding"
+   ],
+   "related_but_distinct": [
+    "loan amount sanctioned",
+    "loan_default_history",
+    "overdue amount"
+   ],
+   "verification": "Bank loan account statement or certificate from the lending branch",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "outstanding on 31.03.2014"
+   ]
+  },
+  {
+   "key": "new:total_loan_amount_all_banks",
+   "display_name": "Total loan amount from all banks",
+   "definition": "The total amount of loans taken by the person for the relevant (eligible) purposes from all banks taken together, in rupees.",
+   "data_type": "number",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "aggregate loan amount",
+    "total borrowing"
+   ],
+   "related_but_distinct": [
+    "outstanding loan amount",
+    "loan amount from a single bank"
+   ],
+   "verification": "Loan statements from all lending banks / bank certificates",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "shall not exceed the ceiling fixed for individuals"
+   ]
+  },
+  {
+   "key": "new:lender_type",
+   "display_name": "Type of lending institution",
+   "definition": "The type of institution that extended the loan (e.g. scheduled commercial bank, cooperative bank, urban cooperative bank, regional rural bank, NBFC, microfinance institution).",
+   "data_type": "enum",
+   "values": [
+    "scheduled_commercial_bank",
+    "cooperative_bank",
+    "urban_cooperative_bank",
+    "regional_rural_bank",
+    "nbfc",
+    "microfinance_institution",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "lending bank type",
+    "financial institution type"
+   ],
+   "related_but_distinct": [
+    "lending branch state",
+    "loan purpose"
+   ],
+   "verification": "Loan sanction letter or passbook naming the lender",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Scheduled Commercial Banks/Cooperative Banks, Urban Cooperative Banks, and RRBs"
+   ]
+  },
+  {
+   "key": "new:lending_branch_state",
+   "display_name": "State of lending branch",
+   "definition": "The state in which the bank branch/institution that extended the loan is located.",
+   "data_type": "enum",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "loan branch location",
+    "bank branch state"
+   ],
+   "related_but_distinct": [
+    "state (residence of the person)",
+    "lender type"
+   ],
+   "verification": "Loan sanction letter or passbook showing the branch address",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Branches/Institutions in the State of Andhra Pradesh"
+   ]
+  },
+  {
+   "key": "new:borrower_type",
+   "display_name": "Borrower type",
+   "definition": "In whose name the loan was availed: an individual borrower directly, or a group such as a weaver group, SHG or joint liability group.",
+   "data_type": "enum",
+   "values": [
+    "individual",
+    "weaver_group",
+    "self_help_group",
+    "joint_liability_group",
+    "cooperative_society",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "loanee type",
+    "individual or group loan"
+   ],
+   "related_but_distinct": [
+    "applies_as_organisation",
+    "is_shg_member"
+   ],
+   "verification": "Loan sanction letter / loan account records",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "directly availed loans",
+    "Weaver Groups having availed loans"
+   ]
+  },
+  {
+   "key": "new:has_weaver_credit_card",
+   "display_name": "Holds a Weaver Credit Card",
+   "definition": "Whether the person holds a Weaver Credit Card (WCC) issued by a bank for handloom/powerloom weavers.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "WCC holder",
+    "weaver credit card"
+   ],
+   "related_but_distinct": [
+    "Kisan Credit Card",
+    "has_bank_account",
+    "weaver identity card"
+   ],
+   "verification": "Weaver Credit Card / bank records",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Credit extended to holders of Weaver Credit Cards"
+   ]
+  },
+  {
+   "key": "new:has_power_loom_unit",
+   "display_name": "Has a power loom unit",
+   "definition": "Whether the person owns or operates a power loom unit.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "powerloom unit owner",
+    "power loom weaver"
+   ],
+   "related_but_distinct": [
+    "handloom ownership",
+    "is_weaver"
+   ],
+   "verification": "Electricity connection records or Handlooms & Textiles Department registration",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "having Power Loom Units"
+   ]
+  },
+  {
+   "key": "new:power_loom_unit_capacity_hp",
+   "display_name": "Power loom unit capacity (HP)",
+   "definition": "The power connection/capacity of the person's power loom unit in horsepower (HP).",
+   "data_type": "number",
+   "values": [],
+   "unit": "HP",
+   "synonyms": [
+    "connected load",
+    "power connection capacity"
+   ],
+   "related_but_distinct": [
+    "number of looms",
+    "has power loom unit"
+   ],
+   "verification": "Electricity service connection records",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "below 5 HP capacity"
+   ]
+  },
+  {
+   "key": "new:availing_power_subsidy_scheme",
+   "display_name": "Availing power loom power subsidy scheme",
+   "definition": "Whether the person is currently availing the existing (50%) electricity power subsidy scheme for power loom units.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "power tariff subsidy",
+    "electricity subsidy for power looms"
+   ],
+   "related_but_distinct": [
+    "other subsidies availed",
+    "has power loom unit"
+   ],
+   "verification": "Electricity distribution company / Handlooms & Textiles Department records",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "availing of the existing 50% Power subsidy scheme"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C9"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S27",
+    "S28"
+   ],
+   "text": "The Assistant Director (H&T) obtains the list of potential beneficiaries from the Banks and convenes the District Level Committee (DLC) meeting with prior approval of the District Collector, in coordination with the LDM."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S30"
+   ],
+   "text": "Timeframe: within 7 days after scrutiny by the Bankers and Handlooms & Textiles Department Officers."
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S32"
+   ],
+   "text": "The DLC scrutinises the list for genuineness of claims and, if in order, approves the list and recommends redemption of the debt."
+  },
+  {
+   "statement_ids": [
+    "S33",
+    "S34",
+    "S35",
+    "S36"
+   ],
+   "text": "Based on the DLC recommendation, the Commissioner of Handlooms and Textiles releases funds directly to the Banks from a central account, within 7 days after scrutiny by the DLC."
+  },
+  {
+   "statement_ids": [
+    "S37",
+    "S38",
+    "S39",
+    "S40"
+   ],
+   "text": "Benefits given under the scheme are noted in the Loan Pass Books or Weavers Credit Cards on the day the benefit is released to individual weavers."
+  },
+  {
+   "statement_ids": [
+    "S41",
+    "S42",
+    "S43",
+    "S44"
+   ],
+   "text": "A weaver aggrieved by exclusion from the list or wrong calculation of the waiver may represent through the lending branch or directly to the Grievance Redressing Officer of the lending institution; representations are disposed of within 30 days."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S18"
+   ],
+   "text": "Redemption (waiver) of debt owed to Scheduled Commercial Banks/Cooperative Banks, Urban Cooperative Banks and RRBs in Andhra Pradesh."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S20"
+   ],
+   "text": "Total redemption of loans taken for weaving purposes limited to Rs 1,00,000 for an Individual Weaver."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S23"
+   ],
+   "text": "Total redemption limited to Rs 5,00,000 for Weaver Groups, with the redemption of loan outstanding per individual within the group limited to Rs 1,00,000."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Weaver Group loans are covered pro-rata as per the amount drawn by each member, the aggregate amount subject to the overall ceiling."
+  },
+  {
+   "statement_ids": [
+    "S24",
+    "S25",
+    "S26"
+   ],
+   "text": "Weavers whose loans are redeemed become eligible for fresh finance from the lending institutions, provided the amount waived equals the loan outstanding."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "eligibility_condition",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "description",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "exclusion",
+  "S17": "description",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "The 'ceiling fixed for individuals' is not quantified in the eligibility text (the benefits cap redemption at Rs 1,00,000 per individual); it is unclear whether a larger total loan disqualifies the borrower or only caps the amount waived."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "The DWACRA/MEPMA/SHG dual-benefit exclusion is stated only for members of Weaver Groups; S17 says its purpose is to avoid dual benefits to the same person, so it may also be meant to apply to individual borrowers."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S11"
+    ],
+    "findings": [
+     {
+      "statement_id": "S11",
+      "verdict": "already_covered",
+      "explanation": "Lead-in sentence introducing the borrower categories (a)-(d); it carries no requirement of its own. Its meaning (any one of the listed categories) is expressed by the OR over categories (a) C6+C7, (b) C8 with the C9 exclusion, (c) C10 and (d) C11-C14."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1",
+     "S11",
+     "S17"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "already_covered",
+      "explanation": "Names the scheme and that it is run by the Government of Andhra Pradesh; the only restriction it implies (loans from bank branches in Andhra Pradesh) is already C5. No separate residence requirement is stated."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "already_covered",
+      "explanation": "Lead-in sentence for borrower categories (a)-(d); it has no requirement of its own and its 'any one of these categories' meaning is the OR over C6+C7, C8 (with C9 exclusion), C10 and C11-C14."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "not_a_condition",
+      "explanation": "States the purpose of the S16 exclusion (avoiding dual benefits under two government schemes); the exclusion itself is C9 and this sentence adds no separate checkable requirement."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 9,
+   "omitted": [
+    "S1",
+    "S11",
+    "S17"
+   ],
+   "omitted_after_gap": [
+    "S1",
+    "S11",
+    "S17"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 11,
+   "exclusion": 1,
+   "benefit": 9,
+   "application_instruction": 18
+  }
+ },
+ "coverage": {
+  "statements": 44,
+  "classified": 44,
+  "condition_statements": 12,
+  "condition_statements_cited": 11,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 733,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:20",
+    "ok": true,
+    "input_tokens": 6589,
+    "output_tokens": 4842,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "733_extraction_1796212340457.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:20",
+    "ok": true,
+    "input_tokens": 7019,
+    "output_tokens": 99,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "733_gap_review_1796212340485.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:22:20",
+    "ok": true,
+    "input_tokens": 1477,
+    "output_tokens": 457,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "733_blind_review_1796212340488.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:20",
+    "ok": true,
+    "input_tokens": 7089,
+    "output_tokens": 218,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "733_gap_review_1796212340494.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:22:20",
+    "ok": true,
+    "input_tokens": 2086,
+    "output_tokens": 107,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "733_logic_reconstruction_1796212340499.json"
+   }
+  ],
+  "input_tokens": 24260,
+  "output_tokens": 5723,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 699,
+  "target_audience": 115,
+  "eligibility": 829,
+  "exclusions": 281,
+  "benefits": 842,
+  "application_process": 1498
+ }
+}

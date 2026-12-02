@@ -1,0 +1,1134 @@
+{
+ "scheme_id": 1468,
+ "scheme_name": "Financial Assistance for Purchase of Battery Operated Vehicles",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be a resident of Puducherry",
+   "source_start": 14,
+   "source_end": 46,
+   "statement_ids": [
+    "S6",
+    "S2"
+   ],
+   "condition_text": "The applicant must be a resident of Puducherry.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Residence in a named State/UT is expressed with the standard state attribute and the UT as value.",
+   "operator": "equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "specifically provided only for Companies or Societies",
+   "source_start": 177,
+   "source_end": 230,
+   "statement_ids": [
+    "S9",
+    "S3",
+    "S5"
+   ],
+   "condition_text": "The applicant must be a business entity that is a Company or a Society (the investment subsidy is provided only for Companies or Societies).",
+   "attribute_key": "x_is_business_entity_type",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry enum 'Business entity type' is exactly the concept of the legal form of the applying entity; the allowed forms are given as values.",
+   "operator": "in",
+   "value": [
+    "company",
+    "society"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "The restriction to Companies or Societies is stated for the investment subsidy (the scheme's stated benefit) in the description and benefits sections; the target audience is 'Business Entity'.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Promoter’s Contribution of 10% on the cost of the vehicle",
+   "source_start": 289,
+   "source_end": 346,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The applicant must provide a promoter's contribution of 10% of the cost of the vehicle.",
+   "attribute_key": "new:promoter_contribution_percent",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry attribute for the promoter's own contribution (margin money) as a percentage of the project/asset cost; it is a quantity, so a numeric percent attribute is proposed.",
+   "operator": "greater_than_or_equal",
+   "value": 10,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.75,
+   "ambiguity": "The text says 'a Promoter’s Contribution of 10%' without stating whether 10% is a minimum or an exact share; read as at least 10%.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "if situated in the Union Territory of Puducherry",
+   "source_start": 420,
+   "source_end": 468,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "The immovable property offered as collateral security is situated in the Union Territory of Puducherry.",
+   "attribute_key": "new:collateral_property_state",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing attribute records where the property offered as collateral is located; this is different from the applicant's state of residence.",
+   "operator": "equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "valued at not less than the amount of the term loan sanctioned",
+   "source_start": 479,
+   "source_end": 541,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Collateral property situated in Puducherry must be valued at not less than the term loan sanctioned (at least 100% of the loan amount).",
+   "attribute_key": "new:collateral_value_percent_of_loan",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing attribute for the value of collateral security relative to the loan amount; a numeric percent attribute is proposed. x_property_value_covers_loan_amount is a yes/no attribute that cannot express the 150%/200%/50% thresholds used in the same text.",
+   "operator": "greater_than_or_equal",
+   "value": 100,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "situated outside the Union Territory of Puducherry",
+   "source_start": 604,
+   "source_end": 654,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The immovable property offered as collateral security is situated outside the Union Territory of Puducherry.",
+   "attribute_key": "new:collateral_property_state",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same proposed attribute as C4 (location of the collateral property), used with not_equals.",
+   "operator": "not_equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "in the case of land with a building",
+   "source_start": 712,
+   "source_end": 747,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The collateral property offered is land with a building.",
+   "attribute_key": "new:collateral_property_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing attribute describes the kind of immovable property offered as collateral (land with building vs only land).",
+   "operator": "equals",
+   "value": "land_with_building",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "not less than 150% of the loan amount",
+   "source_start": 674,
+   "source_end": 711,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "For collateral property outside Puducherry consisting of land with a building, its value must be not less than 150% of the loan amount.",
+   "attribute_key": "new:collateral_value_percent_of_loan",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same proposed numeric attribute as C5.",
+   "operator": "greater_than_or_equal",
+   "value": 150,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "if the property offered is only land",
+   "source_start": 790,
+   "source_end": 826,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The collateral property offered is only land.",
+   "attribute_key": "new:collateral_property_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same proposed attribute as C7.",
+   "operator": "equals",
+   "value": "land_only",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N7",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "not less than 200% of the loan amount",
+   "source_start": 752,
+   "source_end": 789,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "For collateral property outside Puducherry consisting only of land, its value must be not less than 200% of the loan amount.",
+   "attribute_key": "new:collateral_value_percent_of_loan",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same proposed numeric attribute as C5.",
+   "operator": "greater_than_or_equal",
+   "value": 200,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N7",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "promoted by Women",
+   "source_start": 847,
+   "source_end": 864,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The unit is promoted by a woman.",
+   "attribute_key": "gender",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard gender enum; the promoter must be female.",
+   "operator": "equals",
+   "value": "female",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N9",
+   "confidence": 0.8,
+   "ambiguity": "The condition is about the promoter(s) of the unit; it is not stated whether all or only some promoters must belong to the category.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "Scheduled Caste / Scheduled Tribe",
+   "source_start": 867,
+   "source_end": 900,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The unit is promoted by a person belonging to a Scheduled Caste or Scheduled Tribe.",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard social_category enum with values sc and st.",
+   "operator": "in",
+   "value": [
+    "sc",
+    "st"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N9",
+   "confidence": 0.8,
+   "ambiguity": "The condition is about the promoter(s) of the unit.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "Differently abled persons",
+   "source_start": 903,
+   "source_end": 928,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The unit is promoted by a differently abled person.",
+   "attribute_key": "is_disabled",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean 'Person with disability' is exactly 'differently abled person'.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N9",
+   "confidence": 0.8,
+   "ambiguity": "The condition is about the promoter(s) of the unit; no minimum disability percentage is stated.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "reduced and fixed at 50% of the loan amount",
+   "source_start": 996,
+   "source_end": 1039,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "For units promoted by women / SC / ST / differently abled persons, the collateral property value required is reduced and fixed at 50% of the loan amount.",
+   "attribute_key": "new:collateral_value_percent_of_loan",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same proposed numeric attribute as C5.",
+   "operator": "greater_than_or_equal",
+   "value": 50,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N8",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C5"
+       }
+      ]
+     },
+     {
+      "node_id": "N4",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C6"
+       },
+       {
+        "node_id": "N5",
+        "op": "OR",
+        "children": [
+         {
+          "node_id": "N6",
+          "op": "AND",
+          "children": [
+           {
+            "condition_id": "C7"
+           },
+           {
+            "condition_id": "C8"
+           }
+          ]
+         },
+         {
+          "node_id": "N7",
+          "op": "AND",
+          "children": [
+           {
+            "condition_id": "C9"
+           },
+           {
+            "condition_id": "C10"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node_id": "N8",
+      "op": "AND",
+      "children": [
+       {
+        "node_id": "N9",
+        "op": "OR",
+        "children": [
+         {
+          "condition_id": "C11"
+         },
+         {
+          "condition_id": "C12"
+         },
+         {
+          "condition_id": "C13"
+         }
+        ]
+       },
+       {
+        "condition_id": "C14"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:promoter_contribution_percent",
+   "display_name": "Promoter's contribution (% of cost)",
+   "definition": "The promoter's own contribution (margin money) towards the cost of the asset/project being financed, expressed as a percentage of that cost.",
+   "data_type": "number",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "margin money",
+    "own contribution",
+    "beneficiary contribution",
+    "promoter's margin"
+   ],
+   "related_but_distinct": [
+    "loan amount",
+    "subsidy amount",
+    "capital investment"
+   ],
+   "verification": "Loan sanction documents / proof of payment of the promoter's share to the vendor or lender",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "Promoter’s Contribution of 10% on the cost of the vehicle"
+   ]
+  },
+  {
+   "key": "new:collateral_property_state",
+   "display_name": "State/UT where collateral property is located",
+   "definition": "The State or Union Territory in which the immovable property offered as collateral security for a loan is situated.",
+   "data_type": "enum",
+   "values": [
+    "36 states/UTs as snake_case, e.g. puducherry, tamil_nadu"
+   ],
+   "unit": null,
+   "synonyms": [
+    "location of mortgaged property",
+    "collateral location"
+   ],
+   "related_but_distinct": [
+    "state (applicant's state of residence)",
+    "district"
+   ],
+   "verification": "Title deed / encumbrance certificate / property valuation report of the collateral property",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "if situated in the Union Territory of Puducherry",
+    "situated outside the Union Territory of Puducherry"
+   ]
+  },
+  {
+   "key": "new:collateral_property_type",
+   "display_name": "Type of collateral property",
+   "definition": "The kind of immovable property offered as collateral security for a loan.",
+   "data_type": "enum",
+   "values": [
+    "land_with_building",
+    "land_only",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "nature of mortgaged property",
+    "collateral property type"
+   ],
+   "related_but_distinct": [
+    "owns_agricultural_land",
+    "has_pucca_house",
+    "house_type"
+   ],
+   "verification": "Title deed and valuation report of the property offered as collateral",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "in the case of land with a building",
+    "if the property offered is only land"
+   ]
+  },
+  {
+   "key": "new:collateral_value_percent_of_loan",
+   "display_name": "Collateral value as % of loan",
+   "definition": "The assessed value of the security (immovable property) offered as collateral, expressed as a percentage of the loan amount sanctioned.",
+   "data_type": "number",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "collateral coverage ratio",
+    "security cover",
+    "value of mortgaged property relative to loan"
+   ],
+   "related_but_distinct": [
+    "x_property_value_covers_loan_amount (yes/no coverage only)",
+    "loan amount",
+    "promoter contribution"
+   ],
+   "verification": "Property valuation report by an approved valuer compared with the loan sanction letter",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "valued at not less than the amount of the term loan sanctioned",
+    "not less than 150% of the loan amount",
+    "not less than 200% of the loan amount"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C11",
+  "C12",
+  "C13",
+  "C14"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S73",
+    "S126"
+   ],
+   "text": "Necessary KYC and supporting documents (uploaded online)"
+  },
+  {
+   "statement_ids": [
+    "S72",
+    "S125"
+   ],
+   "text": "Bio-data of the Promoter, Partner or Director (entered online)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "text": "Applications are accepted online through the PIPDIC portal."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S97",
+    "S98",
+    "S99",
+    "S100",
+    "S101"
+   ],
+   "text": "Links: user manual https://pipdic.in/uploads/PIPDIC_docs/user_manual.pdf; how to apply https://pipdic.in/how_to_apply; applicant login https://pipdic.in/customer_login; application https://pipdic.in/forms; grievance form https://pipdic.in/grievance_form."
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S32",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S102",
+    "S103",
+    "S104",
+    "S105"
+   ],
+   "text": "Registration: visit the PIPDIC website, click 'Login', then the 'New customer' link; enter username, email-id, password and captcha and click 'Register'."
+  },
+  {
+   "statement_ids": [
+    "S39",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S106",
+    "S107",
+    "S108",
+    "S109"
+   ],
+   "text": "Log in with the registered email-id; enter the OTP sent to the registered email and click 'Login' to access the customer dashboard."
+  },
+  {
+   "statement_ids": [
+    "S45",
+    "S47",
+    "S48",
+    "S49",
+    "S50",
+    "S110",
+    "S111",
+    "S112",
+    "S113"
+   ],
+   "text": "Update the profile via 'Edit Profile', provide all required details and click 'Submit'."
+  },
+  {
+   "statement_ids": [
+    "S51",
+    "S52",
+    "S54",
+    "S55",
+    "S114",
+    "S115",
+    "S116"
+   ],
+   "text": "Start the loan application from the customer dashboard via the 'Applications' tab."
+  },
+  {
+   "statement_ids": [
+    "S56",
+    "S58",
+    "S59",
+    "S60",
+    "S117",
+    "S118",
+    "S119"
+   ],
+   "text": "Review the checklist of general terms and conditions, interest rate structure, investigation fees and collateral security norms; confirm the documents are gathered and click 'I Agree'."
+  },
+  {
+   "statement_ids": [
+    "S61",
+    "S63",
+    "S64",
+    "S120",
+    "S121"
+   ],
+   "text": "Fill the multi-step loan application form with all mandatory details."
+  },
+  {
+   "statement_ids": [
+    "S65",
+    "S67",
+    "S68",
+    "S122",
+    "S123"
+   ],
+   "text": "Read and agree to the declaration (true information, absence of unauthorized borrowing arrangements, consent to verification), tick 'I agree to terms' and submit."
+  },
+  {
+   "statement_ids": [
+    "S69",
+    "S71",
+    "S72",
+    "S73",
+    "S124",
+    "S125",
+    "S126"
+   ],
+   "text": "Enter the bio-data of the Promoter/Partner/Director and upload KYC and supporting documents."
+  },
+  {
+   "statement_ids": [
+    "S74",
+    "S76",
+    "S77",
+    "S78",
+    "S127",
+    "S128",
+    "S129"
+   ],
+   "text": "Pay the applicable application fee (online payment redirects to a payment summary page)."
+  },
+  {
+   "statement_ids": [
+    "S79",
+    "S81",
+    "S82",
+    "S83",
+    "S130",
+    "S131",
+    "S132"
+   ],
+   "text": "After payment a receipt is generated, which can be printed or saved as PDF."
+  },
+  {
+   "statement_ids": [
+    "S84",
+    "S85",
+    "S133",
+    "S134"
+   ],
+   "text": "Track application status via 'View My application' on the dashboard."
+  },
+  {
+   "statement_ids": [
+    "S86",
+    "S87",
+    "S88",
+    "S135",
+    "S136",
+    "S137"
+   ],
+   "text": "Application fee: Rs 100 for loans up to Rs 25,00,000; Rs 200 for loans above Rs 25,00,000."
+  },
+  {
+   "statement_ids": [
+    "S92",
+    "S93",
+    "S94",
+    "S95",
+    "S96",
+    "S138",
+    "S139",
+    "S140",
+    "S141",
+    "S142"
+   ],
+   "text": "Grievance/help: Managing Director, PIPDIC, No.60, Romain Rolland Street, Puducherry 605001; phone 0413-2334361; email info@pipdic.com; General Manager (Administration) mobile 9894653835."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "Financial assistance for the purchase of battery operated vehicles."
+  },
+  {
+   "statement_ids": [
+    "S3",
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "text": "Investment subsidy of Rs 80,000 provided by the Ministry of New and Renewable Energy, Government of India, only for Companies or Societies."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "application_instruction",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "eligibility_condition",
+  "S10": "description",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "exception",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "irrelevant",
+  "S26": "irrelevant",
+  "S27": "irrelevant",
+  "S28": "irrelevant",
+  "S29": "irrelevant",
+  "S30": "irrelevant",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "irrelevant",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "irrelevant",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "irrelevant",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "irrelevant",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "irrelevant",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "irrelevant",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "irrelevant",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "irrelevant",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "document",
+  "S74": "application_instruction",
+  "S75": "irrelevant",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "irrelevant",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "irrelevant",
+  "S90": "irrelevant",
+  "S91": "irrelevant",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "document",
+  "S127": "application_instruction",
+  "S128": "application_instruction",
+  "S129": "application_instruction",
+  "S130": "application_instruction",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S68"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: This is an application step: the applicant must read and accept a standard declaration (true information, absence of unauthorized borrowing arrangements, consent to verification) before submitting. Ac"
+  },
+  {
+   "statement_ids": [
+    "S123"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Duplicate of S68: a procedural declaration step in the online application. The content 'absence of unauthorized borrowing arrangements' is undefined, so it is not encoded as a condition."
+  },
+  {
+   "statement_ids": [
+    "S68"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S123"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "reason": "These 'Conditions' are loan-financing terms (promoter contribution and collateral security valuation) listed under the benefits section; they are encoded as conditions because the text presents them as requirements, but they concern the loan sanctioned rather than a personal attribute of the applicant."
+  },
+  {
+   "statement_ids": [
+    "S68",
+    "S123"
+   ],
+   "reason": "The application declaration covers 'absence of unauthorized borrowing arrangements'; it is part of the application declaration and is not encoded as a separate eligibility condition."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C2: value(s) ['company', 'society'] not allowed for x_is_business_entity_type"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S68",
+     "S123"
+    ],
+    "findings": [
+     {
+      "statement_id": "S68",
+      "verdict": "ambiguous",
+      "explanation": "This is an application step: the applicant must read and accept a standard declaration (true information, absence of unauthorized borrowing arrangements, consent to verification) before submitting. Accepting the declaration is a procedural step, not a qualifying criterion. The phrase 'absence of unauthorized borrowing arrangements' hints at a disqualifying circumstance, but the text does not say what an unauthorized borrowing arrangement is, so no checkable condition can be stated safely and none is added."
+     },
+     {
+      "statement_id": "S123",
+      "verdict": "ambiguous",
+      "explanation": "Duplicate of S68: a procedural declaration step in the online application. The content 'absence of unauthorized borrowing arrangements' is undefined, so it is not encoded as a condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 9,
+   "omitted": [
+    "S68",
+    "S123"
+   ],
+   "omitted_after_gap": [
+    "S68",
+    "S123"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 4,
+   "application_instruction": 108,
+   "eligibility_condition": 6,
+   "benefit": 2,
+   "exception": 1,
+   "irrelevant": 19,
+   "document": 2
+  }
+ },
+ "coverage": {
+  "statements": 142,
+  "classified": 142,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 6
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1468,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:53",
+    "ok": true,
+    "input_tokens": 8719,
+    "output_tokens": 6103,
+    "latency_s": 0.03,
+    "attempts": 1,
+    "raw": "1468_extraction_1796212134006.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 3847,
+    "output_tokens": 441,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1468_blind_review_1796212134065.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 9338,
+    "output_tokens": 227,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1468_gap_review_1796212134075.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 4480,
+    "output_tokens": 146,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1468_logic_reconstruction_1796212134083.json"
+   }
+  ],
+  "input_tokens": 26384,
+  "output_tokens": 6917,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 649,
+  "target_audience": 58,
+  "eligibility": 53,
+  "exclusions": 12,
+  "benefits": 1049,
+  "application_process": 8388
+ }
+}

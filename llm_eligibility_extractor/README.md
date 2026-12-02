@@ -39,7 +39,7 @@ python -m venv .venv
 
 | Variable | Meaning |
 |---|---|
-| `LLM_PROVIDER` | `nvidia` (default; free, rate-limited), `anthropic`, `openai`, `gemini` |
+| `LLM_PROVIDER` | `nvidia` (default; free, rate-limited), `anthropic`, `openai`, `gemini`, `agent` (prompts go to a file queue that Claude Code subagents answer; see `tools/agent_queue.py`; needs `LLM_AGENT_DIR`) |
 | `LLM_MODEL` | Model id. Defaults: nvidia `nvidia/nemotron-3.5-super-vl-120b-a12b`, anthropic `claude-opus-5-5`; required for openai and gemini |
 | `LLM_API_KEY` | Key; otherwise `NVIDIA_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` from the environment, `api_keys.env` or `.env` |
 | `LLM_MAX_CONCURRENCY` | Parallel calls (default 4) |

@@ -1,0 +1,1 @@
+{"findings": [{"statement_id": "S4", "verdict": "not_a_condition", "explanation": "Target-audience metadata saying the scheme is for individuals; the individual labourer requirement is already implied by C1, and the tag adds no separate checkable requirement."}], "new_conditions": [], "new_custom_attribute_proposals": []}

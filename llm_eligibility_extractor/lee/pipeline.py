@@ -47,6 +47,8 @@ class Context:
     def call(self, sid, purpose, provider, system, user, schema, name):
         rec = {"scheme_id": sid, "purpose": purpose, "provider": provider.name, "model": provider.model,
                "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        if hasattr(provider, "current_sid"):
+            provider.current_sid = sid
         try:
             r = provider.generate(system, user, schema, name)
         except ProviderError as e:
