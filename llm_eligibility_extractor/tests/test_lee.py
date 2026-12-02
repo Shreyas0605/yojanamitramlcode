@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(HERE, "benchmark"))
 from lee.outputs import build  # noqa: E402
 from lee.pipeline import Context, process  # noqa: E402
 from lee.preprocess import clean_with_map, locate, preprocess  # noqa: E402
-from lee.providers import Result  # noqa: E402
+from lee.providers import ProviderError, Result  # noqa: E402
 from lee.registry import Registry  # noqa: E402
 import score  # noqa: E402
 
@@ -30,6 +30,8 @@ class Fake:
         self.answers = answers
 
     def generate(self, system, user, schema, name):
+        if name not in self.answers:
+            raise ProviderError(f"no scripted answer for {name}")
         return Result(json.dumps(self.answers[name]), 100, 50, 0.01, self.model, self.name, 1)
 
 
@@ -181,3 +183,15 @@ def test_blind_reviewer_omission_triggers_gap_and_cannot_rubber_stamp():
     assert "S1" in rv["omitted"] and "S1" not in rv["omitted_after_gap"]
     c6 = next(c for c in r["conditions"] if c["condition_id"] == "C6")
     assert c6["evidence_status"] == "verified" and r["extraction_status"] == "needs_review"
+
+
+def test_logic_reconstruction_replaces_draft_tree_only_when_complete():
+    better = {"logic_nodes": [{"node_id": "N1", "op": "AND", "children": ["C1", "C2", "N2", "N3"]},
+                              {"node_id": "N2", "op": "OR", "children": ["C3", "C4"]},
+                              {"node_id": "N3", "op": "NOT", "children": ["C5"]}], "logic_root": "N1"}
+    incomplete = {"logic_nodes": [{"node_id": "N1", "op": "AND", "children": ["C1"]}], "logic_root": "N1"}
+    with tempfile.TemporaryDirectory() as t:
+        r = process(SCHEME, ctx({"extraction": extraction(), "logic_reconstruction": better}, t))
+        assert r["quality"]["logic_pass"] == "used" and '"OR"' in json.dumps(r["logic_tree"])
+        r2 = process(SCHEME, ctx({"extraction": extraction(), "logic_reconstruction": incomplete}, t))
+        assert r2["quality"]["logic_pass"].startswith("not used") and '"OR"' not in json.dumps(r2["logic_tree"])

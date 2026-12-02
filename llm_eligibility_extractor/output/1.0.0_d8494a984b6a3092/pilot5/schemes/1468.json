@@ -1,0 +1,644 @@
+{
+ "scheme_id": 1468,
+ "scheme_name": "Financial Assistance for Purchase of Battery Operated Vehicles",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Puducherry",
+   "source_start": 24,
+   "source_end": 46,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant must be a resident of Puducherry.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Residence in a named state/UT maps to the standard state attribute.",
+   "operator": "equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "business-entity",
+   "source_start": 12,
+   "source_end": 27,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must be a business entity.",
+   "attribute_key": "new:applicant_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "The scheme restricts applicants to business entities; no standard attribute covers applicant type.",
+   "operator": "equals",
+   "value": "business_entity",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "The applicant must provide a Promoter’s Contribution of 10% on the cost of the vehicle.",
+   "source_start": 260,
+   "source_end": 347,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The applicant must provide a promoter's contribution of 10% of the vehicle cost.",
+   "attribute_key": "new:promoter_contribution_percent",
+   "attribute_status": "proposed",
+   "attribute_reason": "Promoter's contribution percentage is a scheme-specific numeric requirement not covered by standard attributes.",
+   "operator": "equals",
+   "value": 10,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "The collateral security required in the form of immovable property, if situated in the Union Territory of Puducherry, shall be valued at not less than the amount of the term loan sanctioned.",
+   "source_start": 352,
+   "source_end": 542,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "If collateral immovable property is situated in Puducherry, its value must be not less than the term loan amount.",
+   "attribute_key": "new:collateral_value_to_loan_ratio",
+   "attribute_status": "proposed",
+   "attribute_reason": "Collateral value relative to loan amount is a scheme-specific numeric requirement not covered by standard attributes.",
+   "operator": "greater_than_or_equal",
+   "value": 100,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "Applies only when collateral property is situated in Puducherry.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "its value must be not less than 150% of the loan amount in the case of land with a building",
+   "source_start": 656,
+   "source_end": 747,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "If collateral immovable property is outside Puducherry and is land with a building, its value must be not less than 150% of the loan amount.",
+   "attribute_key": "new:collateral_value_to_loan_ratio",
+   "attribute_status": "proposed",
+   "attribute_reason": "Collateral value relative to loan amount is a scheme-specific numeric requirement not covered by standard attributes.",
+   "operator": "greater_than_or_equal",
+   "value": 150,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "Applies only when collateral property is outside Puducherry and is land with a building.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "not less than 200% of the loan amount if the property offered is only land.",
+   "source_start": 752,
+   "source_end": 827,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "If collateral immovable property is outside Puducherry and is only land, its value must be not less than 200% of the loan amount.",
+   "attribute_key": "new:collateral_value_to_loan_ratio",
+   "attribute_status": "proposed",
+   "attribute_reason": "Collateral value relative to loan amount is a scheme-specific numeric requirement not covered by standard attributes.",
+   "operator": "greater_than_or_equal",
+   "value": 200,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "Applies only when collateral property is outside Puducherry and is only land.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exception",
+   "source_section": "benefits",
+   "source_text": "If the unit is promoted by Women / Scheduled Caste / Scheduled Tribe / Differently abled persons, the value of the property to be offered as collateral security is reduced and fixed at 50% of the loan amount.",
+   "source_start": 832,
+   "source_end": 1040,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "If the unit is promoted by women, SC, ST, or differently abled persons, collateral property value must be not less than 50% of the loan amount.",
+   "attribute_key": "new:collateral_value_to_loan_ratio",
+   "attribute_status": "proposed",
+   "attribute_reason": "Collateral value relative to loan amount is a scheme-specific numeric requirement not covered by standard attributes.",
+   "operator": "greater_than_or_equal",
+   "value": 50,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": "Applies only when the unit is promoted by women, SC, ST, or differently abled persons.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": []
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:applicant_type",
+   "display_name": "Applicant type",
+   "definition": "The type of entity applying for the scheme (e.g., business entity, individual, society).",
+   "data_type": "enum",
+   "values": [
+    "business_entity",
+    "individual",
+    "society",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "applicant category",
+    "entity type"
+   ],
+   "related_but_distinct": [
+    "is_business_entity",
+    "applies_as_organisation"
+   ],
+   "verification": "Registration documents or entity classification in application form.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "business-entity"
+   ]
+  },
+  {
+   "key": "new:promoter_contribution_percent",
+   "display_name": "Promoter contribution percentage",
+   "definition": "The percentage of the vehicle cost that the applicant must contribute as promoter's contribution.",
+   "data_type": "number",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "promoter's contribution",
+    "margin money percentage"
+   ],
+   "related_but_distinct": [
+    "annual_income",
+    "capital_investment"
+   ],
+   "verification": "Loan application or sanction letter showing promoter contribution.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "The applicant must provide a Promoter’s Contribution of 10% on the cost of the vehicle."
+   ]
+  },
+  {
+   "key": "new:collateral_value_to_loan_ratio",
+   "display_name": "Collateral value to loan ratio",
+   "definition": "The value of immovable property offered as collateral expressed as a percentage of the term loan amount.",
+   "data_type": "number",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "collateral coverage ratio",
+    "security value ratio"
+   ],
+   "related_but_distinct": [
+    "x_property_value_covers_loan_amount",
+    "land_size_acres"
+   ],
+   "verification": "Property valuation certificate and loan sanction documents.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1468
+   ],
+   "source_evidence": [
+    "The collateral security required in the form of immovable property, if situated in the Union Territory of Puducherry, shall be valued at not less than the amount of the term loan sanctioned.",
+    "its value must be not less than 150% of the loan amount in the case of land with a building",
+    "not less than 200% of the loan amount if the property offered is only land."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C7"
+ ],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S3",
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "text": "Investment subsidy of ₹80,000/- provided by the Ministry of New and Renewable Energy, Govt. of India, specifically for Companies or Societies."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "The applicant must provide a Promoter’s Contribution of 10% on the cost of the vehicle."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Collateral security required in the form of immovable property, if situated in the Union Territory of Puducherry, shall be valued at not less than the amount of the term loan sanctioned."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "If the immovable property used as collateral security is situated outside the Union Territory of Puducherry, its value must be not less than 150% of the loan amount in the case of land with a building, or not less than 200% of the loan amount if the property offered is only land."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "If the unit is promoted by Women / Scheduled Caste / Scheduled Tribe / Differently abled persons, the value of the property to be offered as collateral security is reduced and fixed at 50% of the loan amount."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "benefit",
+  "S4": "application_instruction",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "description",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "post_approval_obligation",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "irrelevant",
+  "S26": "irrelevant",
+  "S27": "irrelevant",
+  "S28": "irrelevant",
+  "S29": "irrelevant",
+  "S30": "irrelevant",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "irrelevant",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "irrelevant",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "irrelevant",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "irrelevant",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "irrelevant",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "irrelevant",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "irrelevant",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "irrelevant",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "irrelevant",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "irrelevant",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "irrelevant",
+  "S90": "irrelevant",
+  "S91": "irrelevant",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "application_instruction",
+  "S129": "application_instruction",
+  "S130": "application_instruction",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "C2: added by the gap review (independent reviewer found a requirement)",
+   "C3: added by the gap review (independent reviewer found a requirement)",
+   "C4: added by the gap review (independent reviewer found a requirement)",
+   "C5: added by the gap review (independent reviewer found a requirement)",
+   "C6: added by the gap review (independent reviewer found a requirement)",
+   "C7: added by the gap review (independent reviewer found a requirement)",
+   "logic reference '/C4' does not exist",
+   "logic reference '/C5' does not exist",
+   "logic reference '/C6' does not exist",
+   "logic reference '/C7' does not exist",
+   "C7 (exception) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S5",
+     "S11",
+     "S12",
+     "S13",
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S5",
+      "verdict": "missing_condition",
+      "explanation": "The target audience restricts applicants to business entities, which is an eligibility condition not covered by C1 (residency only)."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "missing_condition",
+      "explanation": "The promoter's contribution requirement is an eligibility condition for the loan/subsidy and is not covered by C1."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "missing_condition",
+      "explanation": "The collateral valuation rule for immovable property situated in Puducherry is an eligibility condition not covered by C1."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "missing_condition",
+      "explanation": "The collateral valuation rules for immovable property situated outside Puducherry are eligibility conditions not covered by C1."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "missing_condition",
+      "explanation": "The reduced collateral valuation for units promoted by women, SC, ST, or differently abled persons is an exception condition not covered by C1."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 7,
+   "omitted": [
+    "S5",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 4,
+   "benefit": 4,
+   "application_instruction": 110,
+   "eligibility_condition": 1,
+   "post_approval_obligation": 4,
+   "irrelevant": 19
+  }
+ },
+ "coverage": {
+  "statements": 142,
+  "classified": 142,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1468,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:15:37",
+    "ok": true,
+    "input_tokens": 8955,
+    "output_tokens": 2966,
+    "latency_s": 27.83,
+    "attempts": 1,
+    "raw": "1468_extraction_1796204771777.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:16:11",
+    "ok": true,
+    "input_tokens": 3845,
+    "output_tokens": 374,
+    "latency_s": 5.44,
+    "attempts": 1,
+    "raw": "1468_blind_review_1796204777218.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:16:17",
+    "ok": true,
+    "input_tokens": 9265,
+    "output_tokens": 1831,
+    "latency_s": 16.36,
+    "attempts": 1,
+    "raw": "1468_gap_review_1796204794018.json"
+   },
+   {
+    "scheme_id": 1468,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:16:34",
+    "ok": true,
+    "input_tokens": 4269,
+    "output_tokens": 172,
+    "latency_s": 1.52,
+    "attempts": 1,
+    "raw": "1468_logic_reconstruction_1796204795541.json"
+   }
+  ],
+  "input_tokens": 26334,
+  "output_tokens": 5343,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 649,
+  "target_audience": 58,
+  "eligibility": 53,
+  "exclusions": 12,
+  "benefits": 1049,
+  "application_process": 8388
+ }
+}

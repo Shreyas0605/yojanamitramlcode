@@ -1,0 +1,455 @@
+{
+ "scheme_id": 2555,
+ "scheme_name": "Atma Nirbhar Bagwani Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident and farmer of Arunachal Pradesh",
+   "source_start": 24,
+   "source_end": 64,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant must be a resident of Arunachal Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence; matches the named state Arunachal Pradesh exactly.",
+   "operator": "equals",
+   "value": "arunachal_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident and farmer of Arunachal Pradesh",
+   "source_start": 24,
+   "source_end": 64,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant must be a farmer.",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for farmer status; matches the concept exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "exception",
+   "source_section": "description",
+   "source_text": "loan amount exceeding 1.6 Lakhs in case of individuals",
+   "source_start": 572,
+   "source_end": 626,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "For individuals, collateral security is required when the loan amount exceeds 160000 INR.",
+   "attribute_key": "new:collateral_required_threshold_individual",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for collateral thresholds; this is a scheme-specific numeric threshold for individuals.",
+   "operator": "greater_than",
+   "value": 160000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exception",
+   "source_section": "description",
+   "source_text": "10 lakhs for SHGs/FPOs",
+   "source_start": 631,
+   "source_end": 653,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "For SHGs/FPOs, collateral security is required when the loan amount exceeds 1000000 INR.",
+   "attribute_key": "new:collateral_required_threshold_shg_fpo",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for collateral thresholds; this is a scheme-specific numeric threshold for SHGs/FPOs.",
+   "operator": "greater_than",
+   "value": 1000000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:collateral_required_threshold_individual",
+   "display_name": "Collateral required threshold for individuals",
+   "definition": "The loan amount above which an individual beneficiary must provide collateral security in the shape of land/property or an acceptable guarantee.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "collateral limit individual",
+    "individual collateral threshold"
+   ],
+   "related_but_distinct": [
+    "new:collateral_required_threshold_shg_fpo",
+    "loan_amount"
+   ],
+   "verification": "Loan sanction documents or bank credit assessment",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2555
+   ],
+   "source_evidence": [
+    "loan amount exceeding 1.6 Lakhs in case of individuals"
+   ]
+  },
+  {
+   "key": "new:collateral_required_threshold_shg_fpo",
+   "display_name": "Collateral required threshold for SHGs/FPOs",
+   "definition": "The loan amount above which an SHG or FPO beneficiary must provide collateral security in the shape of land/property or an acceptable guarantee.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "collateral limit SHG FPO",
+    "SHG FPO collateral threshold"
+   ],
+   "related_but_distinct": [
+    "new:collateral_required_threshold_individual",
+    "loan_amount"
+   ],
+   "verification": "Loan sanction documents or bank credit assessment",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2555
+   ],
+   "source_evidence": [
+    "10 lakhs for SHGs/FPOs"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C3",
+  "C4"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S24",
+    "S27",
+    "S28",
+    "S29"
+   ],
+   "text": "duly filled application form and proposal along with a self-attested passport size photograph"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S24",
+    "S27",
+    "S28",
+    "S29"
+   ],
+   "text": "Submit duly filled application form and proposal along with a self-attested passport size photograph to the Horticulture Development Office in their respective Circle during office working hours."
+  },
+  {
+   "statement_ids": [
+    "S26",
+    "S31"
+   ],
+   "text": "Application Form: https://cdn.s3waas.gov.in/s3819f46e52c25763a55cc642422644317/uploads/2022/05/2022052453.pdf"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "45% subsidy from the Government of Arunachal Pradesh, 45% bank finance, and 10% beneficiary's contribution."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "Cultivation of fruits like apples, walnut, orange, kiwi, and persimmon."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Line of credit provided by State Bank Of India, Arunachal Pradesh Rural Bank, and Arunachal Pradesh Cooperative Apex Bank."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "45 percent government subsidy, 45 percent bank loan, and 10 percent contributed by the farmer."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "No collateral for loans up to Rs 1.60 lakh."
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "For SHGs, no collateral needed up to Rs 10 lakhs."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "Provide collateral security in the shape of land/property or an acceptable guarantee for a loan amount exceeding 1.6 Lakhs in case of individuals and 10 lakhs for SHGs/FPOs."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "post_approval_obligation",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C3: added by the gap review (independent reviewer found a requirement)",
+   "C4: added by the gap review (independent reviewer found a requirement)",
+   "C3 (exception) is not placed in the logic tree",
+   "C4 (exception) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S3",
+     "S15",
+     "S20",
+     "S21"
+    ],
+    "findings": [
+     {
+      "statement_id": "S3",
+      "verdict": "missing_condition",
+      "explanation": "S3 states a collateral requirement for loans above specified thresholds. This is an eligibility condition (an exception to the no-collateral rule) that is not covered by C1 or C2. It should be split into two atomic conditions: one for individuals and one for SHGs/FPOs."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "S15 is target_audience metadata listing 'individual'. It does not state an eligibility requirement and is not covered by C1/C2."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "S20 is a benefit statement ('no collateral for loans up to Rs 1.60 lakh'), not an eligibility condition."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "not_a_condition",
+      "explanation": "S21 is a benefit statement ('no collateral needed up to Rs 10 lakhs for SHGs'), not an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 7,
+   "omitted": [
+    "S3",
+    "S15",
+    "S20",
+    "S21"
+   ],
+   "omitted_after_gap": [
+    "S15",
+    "S20",
+    "S21"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "not used: 2 condition(s) not placed",
+  "label_counts": {
+   "description": 13,
+   "benefit": 6,
+   "post_approval_obligation": 1,
+   "eligibility_condition": 1,
+   "application_instruction": 10
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2555,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:16:35",
+    "ok": true,
+    "input_tokens": 6312,
+    "output_tokens": 1360,
+    "latency_s": 9.67,
+    "attempts": 3,
+    "raw": "2555_extraction_1796204818690.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:16:58",
+    "ok": true,
+    "input_tokens": 1068,
+    "output_tokens": 279,
+    "latency_s": 11.33,
+    "attempts": 1,
+    "raw": "2555_blind_review_1796204830026.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:17:10",
+    "ok": true,
+    "input_tokens": 6520,
+    "output_tokens": 896,
+    "latency_s": 7.3,
+    "attempts": 3,
+    "raw": "2555_gap_review_1796204846333.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:17:26",
+    "ok": true,
+    "input_tokens": 1303,
+    "output_tokens": 135,
+    "latency_s": 1.2,
+    "attempts": 3,
+    "raw": "2555_logic_reconstruction_1796204853911.json"
+   }
+  ],
+  "input_tokens": 15203,
+  "output_tokens": 2670,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 917,
+  "target_audience": 48,
+  "eligibility": 70,
+  "benefits": 526,
+  "application_process": 872
+ }
+}

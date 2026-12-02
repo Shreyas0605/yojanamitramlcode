@@ -1,0 +1,136 @@
+{
+ "schemes": 40,
+ "status": {
+  "completed": 4,
+  "needs_review": 36
+ },
+ "conditions": 310,
+ "conditions_by_type": {
+  "inclusion": 258,
+  "exclusion": 41,
+  "exception": 9,
+  "priority": 2
+ },
+ "attribute_status": {
+  "proposed": 134,
+  "existing_standard": 74,
+  "existing_custom": 90,
+  "unresolved": 12
+ },
+ "evidence_status": {
+  "verified": 302,
+  "not_found": 8
+ },
+ "statements": 2265,
+ "statements_classified": 2264,
+ "condition_statements": 262,
+ "condition_statements_cited": 247,
+ "unresolved_items": 201,
+ "independent_reviews": 39,
+ "independent_reviews_with_issues": 28,
+ "reviewer_omissions_found": 177,
+ "reviewer_omissions_left_after_gap": 140,
+ "top_flags": [
+  [
+   "#: added by the gap review (independent reviewer found a requirement)",
+   41
+  ],
+  [
+   "#: added by the gap review (labelled as a condition but uncited)",
+   13
+  ],
+  [
+   "#: value encoded in attribute name # (use a general attribute + value)",
+   13
+  ],
+  [
+   "# (exception) is not placed in the logic tree",
+   8
+  ],
+  [
+   "#: evidence not_found",
+   8
+  ],
+  [
+   "logic reference # does not exist",
+   7
+  ],
+  [
+   "# (inclusion) is not placed in the logic tree",
+   6
+  ],
+  [
+   "# custom attribute proposal(s) not used by any condition were dropped",
+   3
+  ],
+  [
+   "# (exclusion) is not placed in the logic tree",
+   2
+  ],
+  [
+   "gap review (labelled as a condition but uncited) failed: nvidia failed after # attempts: T",
+   1
+  ],
+  [
+   "gap review (independent reviewer found a requirement) failed: nvidia failed after # attemp",
+   1
+  ],
+  [
+   "independent review could not be completed",
+   1
+  ],
+  [
+   "independent reviewer sees no requirement in # (cited by the extraction)",
+   1
+  ],
+  [
+   "#: new attribute new:x_has_registered_land_record_before_accident has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:x_death_or_disability_due_to_accident has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:x_is_legal_heir_or_relative_of_deceased has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:x_has_valid_permanent_driving_license has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:death_excluded_cause has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:deceased_worker_died_due_to_accident has no proposal",
+   1
+  ],
+  [
+   "#: attribute # is not in the registry",
+   1
+  ],
+  [
+   "#: new attribute new:daughter_unmarried has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:is_wild_animal_attack_victim has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:has_proof_of_wild_animal_attack has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:attack_by_excluded_creature has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:is_legal_heir_or_relative_of_deceased has no proposal",
+   1
+  ]
+ ],
+ "custom_attribute_proposals": 123
+}

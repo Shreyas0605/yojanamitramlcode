@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "output", "1.0.0_d8494a984b6a3092")
 KEYS = ["condition_precision", "condition_recall", "condition_f1", "exclusion_recall", "exclusion_precision", "exception_recall",
         "standard_attribute_mapping", "custom_attribute_discovery", "operator_accuracy", "value_accuracy", "unit_accuracy",
-        "negation_accuracy", "logic_tree_accuracy", "wrongly_eligible_rate_random_profiles", "evidence_correctness",
+        "negation_accuracy", "logic_tree_accuracy", "logic_structure_accuracy_found_conditions_only", "wrongly_eligible_rate_random_profiles", "evidence_correctness",
         "source_coverage", "condition_vs_noncondition_accuracy", "statement_label_accuracy", "unresolved_statement_rate"]
 
 

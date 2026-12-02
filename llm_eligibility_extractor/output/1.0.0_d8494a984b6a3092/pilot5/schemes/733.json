@@ -1,0 +1,662 @@
+{
+ "scheme_id": 733,
+ "scheme_name": "Scheme For Waiver Of Loans To Handloom And Powerloom Sector",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "loans disbursed to Individual Weavers and Weaver Groups for weaving purposes that were outstanding on 31.03.2014",
+   "source_start": 7,
+   "source_end": 119,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Loan was disbursed to an Individual Weaver or Weaver Group for weaving purposes and was outstanding on 31.03.2014",
+   "attribute_key": "new:loan_outstanding_on_31_03_2014",
+   "attribute_status": "proposed",
+   "attribute_reason": "Specific date-based loan status concept not covered by standard attributes.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "31.03.2014",
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The total amount of loan for all eligible purposes from all banks taken together shall not exceed the ceiling fixed for individuals",
+   "source_start": 168,
+   "source_end": 299,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Total loan amount for all eligible purposes from all banks taken together does not exceed the ceiling fixed for individuals",
+   "attribute_key": "new:total_loan_amount_all_banks",
+   "attribute_status": "proposed",
+   "attribute_reason": "Aggregate loan amount across all banks for eligible purposes; ceiling value is scheme-specific and not stated.",
+   "operator": "less_than_or_equal",
+   "value": null,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": "Ceiling value for individuals is not specified in the text.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Individual Weavers who have directly availed loans for weaving purposes",
+   "source_start": 386,
+   "source_end": 457,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Applicant is an Individual Weaver who has directly availed a loan for weaving purposes",
+   "attribute_key": "new:individual_weaver_direct_loan_weaving",
+   "attribute_status": "proposed",
+   "attribute_reason": "Specific borrower category combining occupation, direct loan availing, and purpose.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Weaver Groups having availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member",
+   "source_start": 471,
+   "source_end": 585,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant is a Weaver Group that has availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member",
+   "attribute_key": "new:weaver_group_pro_rata_loan_weaving",
+   "attribute_status": "proposed",
+   "attribute_reason": "Specific borrower category for Weaver Groups with pro-rata loan drawing.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Credit extended to holders of Weaver Credit Cards",
+   "source_start": 652,
+   "source_end": 701,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "Applicant is a holder of a Weaver Credit Card to whom credit has been extended",
+   "attribute_key": "new:weaver_credit_card_holder",
+   "attribute_status": "proposed",
+   "attribute_reason": "Specific borrower category based on Weaver Credit Card holding.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Weavers having Power Loom Units below 5 HP capacity and who are availing of the existing 50% Power subsidy scheme",
+   "source_start": 715,
+   "source_end": 828,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Applicant is a Weaver having a Power Loom Unit below 5 HP capacity and availing the existing 50% Power subsidy scheme",
+   "attribute_key": "new:power_loom_unit_below_5_hp",
+   "attribute_status": "proposed",
+   "attribute_reason": "Power loom unit capacity threshold concept not covered by standard attributes.",
+   "operator": "less_than",
+   "value": 5,
+   "unit": "kilometres",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "HP is a unit of power, not distance; no standard unit exists for horsepower.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "who are availing of the existing 50% Power subsidy scheme",
+   "source_start": 771,
+   "source_end": 828,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Applicant is availing the existing 50% Power subsidy scheme",
+   "attribute_key": "new:availing_50_percent_power_subsidy",
+   "attribute_status": "proposed",
+   "attribute_reason": "Participation in a specific power subsidy scheme not covered by standard attributes.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "any member of Weaver Group availed the benefit of debt redemption for the same purpose as a member of Group of DWACRA / MEPMA, SHG",
+   "source_start": 3,
+   "source_end": 133,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Member of a Weaver Group has availed the benefit of debt redemption for the same purpose as a member of a Group of DWACRA / MEPMA / SHG",
+   "attribute_key": "x_has_availed_benefit_earlier_for_same_purpose",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: availed benefit earlier for same purpose under DWACRA/MEPMA/SHG group.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N4",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N2",
+    "op": "AND",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "node_id": "N1",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C3"
+       },
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C8"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:loan_outstanding_on_31_03_2014",
+   "display_name": "Loan outstanding on 31.03.2014",
+   "definition": "Whether the loan was disbursed for weaving purposes and remained outstanding on 31 March 2014.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "outstanding loan on 31.03.2014"
+   ],
+   "related_but_distinct": [
+    "loan_default_history",
+    "has_outstanding_or_misused_government_loan_for_same_purpose"
+   ],
+   "verification": "Bank loan records or statement as on 31.03.2014",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "loans disbursed to Individual Weavers and Weaver Groups for weaving purposes that were outstanding on 31.03.2014"
+   ]
+  },
+  {
+   "key": "new:total_loan_amount_all_banks",
+   "display_name": "Total loan amount from all banks",
+   "definition": "Aggregate amount of loan for all eligible purposes taken from all banks together.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "aggregate loan from all banks"
+   ],
+   "related_but_distinct": [
+    "x_aggregate_loan_not_exceeding_maximum_limit",
+    "annual_family_income"
+   ],
+   "verification": "Bank loan statements or sanction letters from all lending institutions",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "The total amount of loan for all eligible purposes from all banks taken together shall not exceed the ceiling fixed for individuals"
+   ]
+  },
+  {
+   "key": "new:individual_weaver_direct_loan_weaving",
+   "display_name": "Individual Weaver with direct loan for weaving",
+   "definition": "Applicant is an individual weaver who has directly availed a loan for weaving purposes.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "individual weaver direct loan"
+   ],
+   "related_but_distinct": [
+    "is_weaver",
+    "is_self_employed"
+   ],
+   "verification": "Weaver identity proof and loan sanction document",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Individual Weavers who have directly availed loans for weaving purposes"
+   ]
+  },
+  {
+   "key": "new:weaver_group_pro_rata_loan_weaving",
+   "display_name": "Weaver Group with pro-rata loan for weaving",
+   "definition": "Applicant is a weaver group that has availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "weaver group pro-rata loan"
+   ],
+   "related_but_distinct": [
+    "x_is_shg_applicant",
+    "x_is_self_help_group"
+   ],
+   "verification": "Group registration and member-wise loan drawal records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Weaver Groups having availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member"
+   ]
+  },
+  {
+   "key": "new:weaver_credit_card_holder",
+   "display_name": "Weaver Credit Card holder",
+   "definition": "Applicant is a holder of a Weaver Credit Card to whom credit has been extended.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "weaver credit card"
+   ],
+   "related_but_distinct": [
+    "has_credit_card",
+    "is_weaver"
+   ],
+   "verification": "Weaver Credit Card issued by the competent authority",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Credit extended to holders of Weaver Credit Cards"
+   ]
+  },
+  {
+   "key": "new:power_loom_unit_below_5_hp",
+   "display_name": "Power loom unit capacity below 5 HP",
+   "definition": "Capacity of the power loom unit in horsepower, below 5 HP.",
+   "data_type": "number",
+   "values": [],
+   "unit": "kilometres",
+   "synonyms": [
+    "power loom unit HP",
+    "loom capacity HP"
+   ],
+   "related_but_distinct": [
+    "land_size_acres",
+    "owns_agricultural_land"
+   ],
+   "verification": "Electricity connection or machinery specification certificate",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "Weavers having Power Loom Units below 5 HP capacity and who are availing of the existing 50% Power subsidy scheme"
+   ]
+  },
+  {
+   "key": "new:availing_50_percent_power_subsidy",
+   "display_name": "Availing 50% power subsidy scheme",
+   "definition": "Applicant is currently availing the existing 50% power subsidy scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "50% power subsidy beneficiary"
+   ],
+   "related_but_distinct": [
+    "x_availing_similar_benefits_under_any_government_scheme"
+   ],
+   "verification": "Power subsidy scheme enrollment or benefit receipt proof",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    733
+   ],
+   "source_evidence": [
+    "who are availing of the existing 50% Power subsidy scheme"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C8"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "The scheme redeems the debt accrued by the farmers, Self-Help Groups, Weavers, etc., to the Scheduled Commercial Banks/Cooperative Banks, Urban Cooperative Banks, and RRBs, through their Branches/Institutions in the State of Andhra Pradesh."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S20"
+   ],
+   "text": "The total amount eligible for redemption of loans taken for weaving purposes shall be limited to ₹ 1,00,000 for Individual Weaver."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22"
+   ],
+   "text": "The total amount eligible for redemption of loans taken for weaving purposes shall be limited to ₹ 5,00,000 for Weaver Groups"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Within the Weaver Groups, the eligibility for the redemption of the loan outstanding per individual will be limited to ₹ 1,00,000."
+  },
+  {
+   "statement_ids": [
+    "S24",
+    "S25",
+    "S26"
+   ],
+   "text": "The weavers whose loans are redeemed under the scheme will be eligible for fresh finance from the lending institutions, provided, the amount waived is equal to the loan outstanding."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "exclusion",
+  "S17": "description",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "independent reviewer found a requirement; gap review could not run"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "The ceiling fixed for individuals is not specified in the text."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "HP is a unit of power; no standard unit exists for horsepower, so 'kilometres' is used as a placeholder."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "gap review (independent reviewer found a requirement) failed: nvidia failed after 8 attempts: Truncated: output cut off at max_tokens=16000 (raise LLM_MAX_OUTPUT_TOKENS)",
+   "C1: value encoded in attribute name 'new:loan_outstanding_on_31_03_2014' (use a general attribute + value)",
+   "C6: value encoded in attribute name 'new:power_loom_unit_below_5_hp' (use a general attribute + value)",
+   "C7: value encoded in attribute name 'new:availing_50_percent_power_subsidy' (use a general attribute + value)",
+   "C7 (inclusion) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S11"
+    ],
+    "findings": [
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "S11 is an introductory heading ('The following categories of borrowers are eligible under the scheme:') that introduces the specific eligibility categories detailed in S12–S15. It does not itself state a checkable requirement, and those categories are already covered by extracted conditions C3–C7."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 8,
+   "omitted": [
+    "S17"
+   ],
+   "omitted_after_gap": [
+    "S17"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "not used: 1 condition(s) not placed",
+  "label_counts": {
+   "description": 9,
+   "eligibility_condition": 7,
+   "exclusion": 1,
+   "benefit": 9,
+   "application_instruction": 18
+  }
+ },
+ "coverage": {
+  "statements": 44,
+  "classified": 44,
+  "condition_statements": 8,
+  "condition_statements_cited": 7,
+  "unresolved_items": 4
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 733,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:25:01",
+    "ok": true,
+    "input_tokens": 6869,
+    "output_tokens": 3648,
+    "latency_s": 26.73,
+    "attempts": 1,
+    "raw": "733_extraction_1796205329189.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:25:29",
+    "ok": true,
+    "input_tokens": 7184,
+    "output_tokens": 109,
+    "latency_s": 1.36,
+    "attempts": 2,
+    "raw": "733_gap_review_1796205333566.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:25:33",
+    "ok": true,
+    "input_tokens": 1447,
+    "output_tokens": 400,
+    "latency_s": 5.94,
+    "attempts": 1,
+    "raw": "733_blind_review_1796205339506.json"
+   },
+   {
+    "scheme_id": 733,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:32:18",
+    "ok": true,
+    "input_tokens": 1929,
+    "output_tokens": 105,
+    "latency_s": 1.48,
+    "attempts": 5,
+    "raw": "733_logic_reconstruction_1796205783054.json"
+   }
+  ],
+  "input_tokens": 17429,
+  "output_tokens": 4262,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 699,
+  "target_audience": 115,
+  "eligibility": 829,
+  "exclusions": 281,
+  "benefits": 842,
+  "application_process": 1498
+ }
+}

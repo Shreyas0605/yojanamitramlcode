@@ -90,6 +90,11 @@ REVIEW_SCHEMA = _obj({
         "explanation": {"type": "string"}})},
 })
 
+LOGIC_SCHEMA = _obj({
+    "logic_nodes": MODEL_OUTPUT_SCHEMA["properties"]["logic_nodes"],
+    "logic_root": _STR_OR_NULL,
+})
+
 BLIND_REVIEW_SCHEMA = _obj({
     "requirements": {"type": "array", "items": _obj({
         "statement_ids": {"type": "array", "items": {"type": "string"}},

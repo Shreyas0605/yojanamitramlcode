@@ -133,14 +133,21 @@ def logic_check(gold, rec, pairs, rng, gA=None, pA=None, n=400):
             return (not req) if lst[0][1] else req       # literal value of the written condition
         return f
     agree, fe, total = 0, 0, 0
+    shared_names = {v for v in names if v.startswith("m")}
+    struct_agree = 0
     for _ in range(n):
         asg = {x: rng.random() < 0.5 for x in names}
         g = tree_eval(gold.get("logic"), leaf(gvars, asg))
         p = tree_eval(rec.get("logic_tree"), leaf(pvars, asg))
+        # structure-only view: conditions found by only one side are held at "requirement met"
+        asg2 = {x: (asg[x] if x in shared_names else True) for x in names}
+        g2 = tree_eval(gold.get("logic"), leaf(gvars, asg2))
+        p2 = tree_eval(rec.get("logic_tree"), leaf(pvars, asg2))
+        struct_agree += g2 == p2
         agree += g == p
         fe += p and not g
         total += 1
-    return agree == total, fe / total
+    return agree == total, fe / total, struct_agree == total
 
 
 def rate(a, b):
@@ -151,7 +158,7 @@ def score_split(golds, recs):
     rng = random.Random(7)
     M = dict.fromkeys(["g", "p", "tp", "g_excl", "tp_excl", "p_excl", "tp_pexcl", "g_exc", "tp_exc", "std_n", "std_ok", "cus_n",
                        "cus_ok", "op_ok", "val_n", "val_ok", "unit_ok", "neg_ok", "ev_ok", "logic_ok", "logic_n",
-                       "cov_n", "cov_ok", "lab_n", "lab_ok", "bin_ok", "unres", "stmts"], 0)
+                       "cov_n", "cov_ok", "lab_n", "lab_ok", "bin_ok", "unres", "stmts", "struct_ok"], 0)
     fe_rates, per_scheme = [], []
     for sid, gold in golds.items():
         rec = recs.get(sid)
@@ -184,9 +191,10 @@ def score_split(golds, recs):
                 M["unit_ok"] += (g["unit"] or "").lower().replace("inr", "inr") == (p["unit"] or "").lower()
             M["ev_ok"] += p["evidence"] == "verified" and bool(g["stmts"] & p["stmts"])
         if gold.get("logic") or rec.get("logic_tree"):
-            ok, fer = logic_check(gold, rec, pairs, rng, gA, pA)
+            ok, fer, sok = logic_check(gold, rec, pairs, rng, gA, pA)
             M["logic_n"] += 1
             M["logic_ok"] += ok
+            M["struct_ok"] += sok
             fe_rates.append(fer)
         glab, plab = gold.get("statements") or {}, rec.get("statement_labels") or {}
         cited = {x for c in rec["conditions"] for x in c["statement_ids"]}
@@ -214,6 +222,7 @@ def score_split(golds, recs):
             "operator_accuracy": rate(M["op_ok"], M["tp"]), "value_accuracy": rate(M["val_ok"], M["val_n"]),
             "unit_accuracy": rate(M["unit_ok"], M["val_n"]), "negation_accuracy": rate(M["neg_ok"], M["tp"]),
             "logic_tree_accuracy": rate(M["logic_ok"], M["logic_n"]),
+            "logic_structure_accuracy_found_conditions_only": rate(M["struct_ok"], M["logic_n"]),
             "wrongly_eligible_rate_random_profiles": round(sum(fe_rates) / len(fe_rates), 4) if fe_rates else None,
             "evidence_correctness": rate(M["ev_ok"], M["tp"]),
             "source_coverage": rate(M["cov_ok"], M["cov_n"]),

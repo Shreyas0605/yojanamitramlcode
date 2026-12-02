@@ -1,0 +1,332 @@
+{
+ "scheme_id": 2333,
+ "scheme_name": "Fatal Accident Relief - Telangana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be the nominee/dependant / legal heir of the deceased registered worker.",
+   "source_start": 3,
+   "source_end": 96,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is nominee, dependant, or legal heir of the deceased registered worker.",
+   "attribute_key": "new:applicant_is_nominee_dependant_or_legal_heir_of_deceased_registered_worker",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers being nominee/dependant/legal heir of a deceased registered construction worker.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The deceased must have been a registered building or construction worker with the Telangana Building and Other Construction Workers Welfare Board.",
+   "source_start": 101,
+   "source_end": 247,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Deceased worker was registered with the Telangana Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "new:deceased_registered_with_tbocwwb",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers registration of a deceased worker with TB&OCWWB specifically.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The construction worker should have died on the spot or due to the injuries caused by an accident that occurred either in the work place or anywhere else.",
+   "source_start": 251,
+   "source_end": 405,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Deceased worker died on the spot or due to injuries caused by an accident at the workplace or anywhere else.",
+   "attribute_key": "new:deceased_worker_died_due_to_accident",
+   "attribute_status": "unresolved",
+   "attribute_reason": "Matches the standard custom attribute x_deceased_worker_died_due_to_accident exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "AND",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:applicant_is_nominee_dependant_or_legal_heir_of_deceased_registered_worker",
+   "display_name": "Applicant is nominee, dependant, or legal heir of deceased registered worker",
+   "definition": "Whether the applicant is the nominee, dependant, or legal heir of a deceased registered building or other construction worker.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "nominee/dependant/legal heir of deceased registered worker"
+   ],
+   "related_but_distinct": [
+    "is_nominee_of_deceased_registered_construction_worker_kbocwwb",
+    "is_nominee_or_dependent_or_legal_heir"
+   ],
+   "verification": "Legal heir certificate, nominee declaration, or dependency proof issued by competent authority.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2333
+   ],
+   "source_evidence": [
+    "The applicant should be the nominee/dependant / legal heir of the deceased registered worker."
+   ]
+  },
+  {
+   "key": "new:deceased_registered_with_tbocwwb",
+   "display_name": "Deceased registered with Telangana Building and Other Construction Workers Welfare Board",
+   "definition": "Whether the deceased building or other construction worker was registered with the Telangana Building and Other Construction Workers Welfare Board (TB&OCWWB).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "deceased registered building or construction worker with TB&OCWWB"
+   ],
+   "related_but_distinct": [
+    "x_deceased_registered_with_ukbocwwb",
+    "x_deceased_registered_with_bbocwwb",
+    "x_registered_with_board"
+   ],
+   "verification": "Registration certificate or card from TB&OCWWB.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2333
+   ],
+   "source_evidence": [
+    "The deceased must have been a registered building or construction worker with the Telangana Building and Other Construction Workers Welfare Board."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S18",
+    "S26"
+   ],
+   "text": "attach copies of all the mandatory documents (self-attest, if required)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Visit the official website and click on Downloads at the top of menu options."
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "Click on the download button corresponding to the scheme name."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Fill in all mandatory fields in the application form and attach copies of all mandatory documents (self-attest, if required)."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Submit the duly filled and signed application form along with documents to the concerned officer in the labour department."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Request a receipt or acknowledgment from the concerned authority."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "Ensure the receipt contains essential details such as date and time of submission and a unique identification number (if applicable)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "A relief amount of ₹6,00,000/- is provided to the nominee, dependents, or legal heirs of the deceased registered worker."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "C3: new attribute new:deceased_worker_died_due_to_accident has no proposal"
+  ],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 3,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 3,
+   "benefit": 1,
+   "application_instruction": 21
+  }
+ },
+ "coverage": {
+  "statements": 29,
+  "classified": 29,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2333,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:40:05",
+    "ok": true,
+    "input_tokens": 6235,
+    "output_tokens": 1752,
+    "latency_s": 11.77,
+    "attempts": 7,
+    "raw": "2333_extraction_1796206366472.json"
+   },
+   {
+    "scheme_id": 2333,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:42:46",
+    "ok": true,
+    "input_tokens": 921,
+    "output_tokens": 139,
+    "latency_s": 9.52,
+    "attempts": 1,
+    "raw": "2333_blind_review_1796206375998.json"
+   },
+   {
+    "scheme_id": 2333,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:42:56",
+    "ok": true,
+    "input_tokens": 1143,
+    "output_tokens": 67,
+    "latency_s": 1.03,
+    "attempts": 4,
+    "raw": "2333_logic_reconstruction_1796206402005.json"
+   }
+  ],
+  "input_tokens": 8299,
+  "output_tokens": 1958,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 495,
+  "target_audience": 48,
+  "eligibility": 405,
+  "benefits": 129,
+  "application_process": 1595
+ }
+}

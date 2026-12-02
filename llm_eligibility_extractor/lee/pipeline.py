@@ -20,16 +20,18 @@ from jsonschema import Draft202012Validator
 
 from . import VERSION
 from .preprocess import locate, preprocess
-from .prompts import (SYSTEM_BLIND, SYSTEM_EXTRACT, SYSTEM_GAP, blind_prompt, extraction_prompt, gap_prompt)
+from .prompts import (SYSTEM_BLIND, SYSTEM_EXTRACT, SYSTEM_GAP, SYSTEM_LOGIC, blind_prompt, extraction_prompt,
+                      gap_prompt, logic_prompt)
 from .providers import ProviderError, parse_json
 from .registry import value_in_key
-from .schema import BLIND_REVIEW_SCHEMA, GAP_REVIEW_SCHEMA, MODEL_OUTPUT_SCHEMA, RECORD_SCHEMA, REVIEW_SCHEMA
+from .schema import (BLIND_REVIEW_SCHEMA, GAP_REVIEW_SCHEMA, LOGIC_SCHEMA, MODEL_OUTPUT_SCHEMA, RECORD_SCHEMA,
+                     REVIEW_SCHEMA)
 
 COND_LABELS = {"eligibility_condition", "exclusion", "exception", "priority"}
 STRONG = re.compile(r"(?i)\b(must|should|shall|not eligible|ineligible|only|eligible|required to|need to|age|income)\b")
 NUMERIC_OPS = {"greater_than", "greater_than_or_equal", "less_than", "less_than_or_equal", "between"}
 _VAL = {"model": Draft202012Validator(MODEL_OUTPUT_SCHEMA), "gap": Draft202012Validator(GAP_REVIEW_SCHEMA),
-        "review": Draft202012Validator(REVIEW_SCHEMA), "blind": Draft202012Validator(BLIND_REVIEW_SCHEMA), "record": Draft202012Validator(RECORD_SCHEMA)}
+        "review": Draft202012Validator(REVIEW_SCHEMA), "blind": Draft202012Validator(BLIND_REVIEW_SCHEMA), "logic": Draft202012Validator(LOGIC_SCHEMA), "record": Draft202012Validator(RECORD_SCHEMA)}
 
 
 class Context:
@@ -217,7 +219,7 @@ def process(raw_scheme: dict, ctx: Context) -> dict:
         for c in new:
             evidence(c)
             c["_from_gap"] = True
-            flags.append(f"{c['id']}: added by the gap review ({why}); its place in the logic tree was set automatically")
+            flags.append(f"{c['id']}: added by the gap review ({why})")
         conds += new
         for pr in g["new_custom_attribute_proposals"]:
             proposals.setdefault(pr["key"], pr)
@@ -305,7 +307,27 @@ def process(raw_scheme: dict, ctx: Context) -> dict:
         flags.append(f"{len(dropped)} custom attribute proposal(s) not used by any condition were dropped")
 
     # ---------------- stage 5: logic
-    tree, logic_flags, parent = _logic(out["logic_nodes"], out["logic_root"], conds)
+    nodes, root = out["logic_nodes"], out["logic_root"]
+    logic_pass = None
+    elig = [c for c in conds if c["type"] != "priority"]
+    if len(elig) >= 2:
+        # dedicated logic reconstruction over the FINAL condition list (incl. gap/reviewer additions)
+        try:
+            lg, lerrs = _ask_json(ctx, sid, "logic_reconstruction", ctx.provider, SYSTEM_LOGIC, logic_prompt(sch, conds),
+                                  LOGIC_SCHEMA, _VAL["logic"], calls, norm_notes)
+        except ProviderError as e:
+            lg, lerrs = None, [str(e)]
+        if lg and not lerrs:
+            ids = {c["id"] for c in elig}
+            refs = {ch for n in lg["logic_nodes"] for ch in n["children"]}
+            if lg["logic_root"] and ids <= refs:
+                nodes, root = lg["logic_nodes"], lg["logic_root"]
+                logic_pass = "used"
+            else:
+                logic_pass = f"not used: {len(ids - refs)} condition(s) not placed"
+        else:
+            logic_pass = "failed: " + "; ".join(lerrs[:2])
+    tree, logic_flags, parent = _logic(nodes, root, conds)
     flags += logic_flags
 
     # ---------------- final record (+ stage 6)
@@ -326,7 +348,7 @@ def process(raw_scheme: dict, ctx: Context) -> dict:
         if ev != "verified":
             flags.append(f"{c['id']}: evidence {ev}")
     quality = {"flags": flags, "missing_labels": missing_labels, "gap_review": gap_info,
-               "structural_normalisations": norm_notes, "independent_review": blind_info,
+               "structural_normalisations": norm_notes, "independent_review": blind_info, "logic_pass": logic_pass,
                "label_counts": _count(labels.values())}
     record = {**base, "conditions": rec_conds, "logic_tree": tree,
               "custom_attribute_proposals": [dict(p, source_scheme_ids=[sid],

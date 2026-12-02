@@ -86,6 +86,21 @@ Read every numbered statement (S-ids) of the scheme and return the JSON object d
    * Statements in the description or target_audience that restrict WHO may apply (e.g. "for marine
      fishermen of coastal districts") are eligibility conditions even when the eligibility section does
      not repeat them.
+   * AFTER-APPROVAL RULES ARE NOT CONDITIONS. Grounds for cancelling, stopping, recovering or forfeiting a
+     benefit once granted are post_approval_obligations. Examples: misconduct, false information found
+     later, death, remarriage after the grant, the unit closing within N years, plagiarism, misuse of
+     funds. Who may APPLY is eligibility; what happens AFTER selection is not.
+   * NO META-CONDITIONS. Never invent an attribute that stands for other conditions ("meets any one of the
+     following", "eligible for full assistance", "fulfils all criteria"). Structure is expressed ONLY with
+     logic nodes.
+   * ALTERNATIVES KEEP THEIR OWN REQUIREMENTS. When a text lists alternative categories (a), (b), (c), each
+     with extra requirements, or gives a threshold that depends on a category, every alternative gets its
+     own condition(s) and its own AND group inside an OR. Examples:
+     - "income up to Rs 30,000 in rural areas and Rs 25,000 in urban areas" ->
+       OR(AND(residence_area=rural, income<=30000), AND(residence_area=urban, income<=25000));
+     - "teachers of (a) universities with NAAC accreditation or (b) deemed universities" ->
+       OR(AND(category=a, naac=true), category=b).
+     Never merge a list of alternatives into one vague condition.
 
 4. LOGIC — a flat list of logic_nodes {{node_id, op: AND|OR|NOT, children}}. Children are condition ids
    or node ids. Set logic_root to the top node.
@@ -152,6 +167,26 @@ def gap_prompt(scheme, uncovered: list, conditions: list, standard_text: str, cu
             f"new_custom_attribute_proposals.\n\nRULES OF THE MAIN EXTRACTION\n{RULES}\n"
             f"STANDARD ATTRIBUTES\n{standard_text}\n\nCUSTOM ATTRIBUTES\n{custom_text}\n\n"
             f"FULL SCHEME FOR CONTEXT\n{render_statements(scheme)}\n")
+
+
+SYSTEM_LOGIC = ("You build the logical structure of a scheme's eligibility from its complete list of atomic conditions. "
+                "You do not add, remove or change conditions; you only decide how they combine (AND / OR / NOT), "
+                "following the scheme text exactly. Answer with one JSON object.")
+
+
+def logic_prompt(scheme, conds: list) -> str:
+    lines = [f"{c['id']} [{c['type']}] ({', '.join(c.get('statement_ids') or [])}) {c.get('condition_text', '')} :: "
+             f"{c.get('attribute_key')} {c.get('operator')} {json.dumps(c.get('value'), ensure_ascii=False)}"
+             for c in conds if c["type"] != "priority"]
+    return ("Combine these conditions into the scheme's real eligibility logic.\n"
+            "* Every condition below appears exactly once (or more, if the text reuses it in several branches).\n"
+            "* Exclusions go under NOT.\n"
+            "* Alternatives (OR) and per-alternative requirements (OR of ANDs) follow the text.\n"
+            "* Exceptions and relaxations become alternatives to the rule they relax.\n"
+            "* A condition that applies only in some cases becomes OR(NOT(case), condition).\n"
+            "* Use node ids N1, N2, ...\n\n"
+            f"CONDITIONS\n" + "\n".join(lines) + f"\n\nSCHEME TEXT\n{render_statements(scheme)}\n\n"
+            'Return {"logic_nodes": [{"node_id": "N1", "op": "AND", "children": ["C1", "N2"]}], "logic_root": "N1"}.\n')
 
 
 SYSTEM_BLIND = ("You independently read an Indian government scheme and list EVERY requirement a person must meet "
