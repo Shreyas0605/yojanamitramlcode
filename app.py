@@ -130,7 +130,7 @@ CORS(app, supports_credentials=True)
 
 # File Upload Config (stored outside static/ so uploads are never served unauthenticated)
 UPLOAD_FOLDER = os.path.join('instance', 'uploads', 'documents')
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf', 'webp'}
 # Only create upload folder in writable environments (not on Vercel serverless)
 try:
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -2399,8 +2399,24 @@ def upload_document():
         if ai_result.get('is_yojanamitra_answer_sheet') and session.get('user_type', 'user') == 'user':
             try:
                 from ymcore import sheets as _ym_sheets
-                with open(file_path, 'rb') as fh:
-                    sheet_scan = _ym_sheets.scan(db.session.get(User, user_id), fh.read())
+                target_user = db.session.get(User, user_id)
+                pages = _ym_sheets.expand_upload_pages(file_bytes, max_pages=10)
+                if len(pages) == 1:
+                    sheet_scan = _ym_sheets.scan(target_user, pages[0])
+                else:
+                    saved_all, confirm_all = [], []
+                    last_scan = None
+                    for page_bytes in pages:
+                        last_scan = _ym_sheets.scan(target_user, page_bytes)
+                        saved_all.extend(last_scan.get('saved') or [])
+                        confirm_all.extend(last_scan.get('needs_confirmation') or [])
+                    sheet_scan = {
+                        'sheet_code': last_scan['sheet_code'] if last_scan else '',
+                        'page': f"1-{len(pages)}",
+                        'pages': len(pages),
+                        'saved': saved_all,
+                        'needs_confirmation': confirm_all,
+                    }
                 ai_result.setdefault('extracted_data', {})
                 ai_result['extracted_data'] = {'answer_sheet': sheet_scan['sheet_code'],
                                                'answers_saved': len(sheet_scan['saved']),
@@ -5726,17 +5742,14 @@ def center_beneficiary_profile(member_id):
 
 
 def _center_profile_scan_extract(upload):
-    """OCR a center profile form without changing any account data."""
+    """OCR a center profile form (image or PDF) without changing any account data."""
     payload = upload.stream.read(12 * 1024 * 1024 + 1)
     if not payload or len(payload) > 12 * 1024 * 1024:
         raise ValueError('File is empty or exceeds the 12 MB limit.')
-    image = PIL.Image.open(io.BytesIO(payload)).convert('RGB')
-    buf = io.BytesIO()
-    image.thumbnail((1800, 2400))
-    image.save(buf, format='JPEG', quality=88)
     from pydantic import BaseModel
     from typing import Any
-    from ymcore import llm, store
+    from ymcore import llm, sheets, store
+    prepared_images = sheets.prepare_images(payload, max_pages=4, dpi=180)
     class ProfileScan(BaseModel):
         class Config:
             extra = 'forbid'
@@ -5753,7 +5766,7 @@ def _center_profile_scan_extract(upload):
                 'For account fields use the exact keys name and mobile. Return answers as attribute_id -> typed value, confidence as attribute_id -> 0..1, printed_user_id as text or null, and printed_user_id_confidence as 0..1. '
                 'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers or guess the member ID.'),
         schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000,
-        images=[(buf.getvalue(), 'image/jpeg')], order=os.getenv('YM_LLM_ORDER'))
+        images=prepared_images, order=os.getenv('YM_LLM_ORDER'))
     return result.data, result.provider, schema_ids
 
 
@@ -5896,13 +5909,10 @@ def center_scan_beneficiary_profile(member_id):
     if not payload or len(payload) > 12 * 1024 * 1024:
         return jsonify({'error': 'File is empty or exceeds the 12 MB limit.'}), 400
     try:
-        image = PIL.Image.open(io.BytesIO(payload)).convert('RGB')
-        buf = io.BytesIO()
-        image.thumbnail((1800, 2400))
-        image.save(buf, format='JPEG', quality=88)
         from pydantic import BaseModel
         from typing import Any
-        from ymcore import llm, store
+        from ymcore import llm, sheets, store
+        prepared_images = sheets.prepare_images(payload, max_pages=4, dpi=180)
         class ProfileScan(BaseModel):
             class Config:
                 extra = 'forbid'
@@ -5919,7 +5929,7 @@ def center_scan_beneficiary_profile(member_id):
                     'Return answers as attribute_id -> typed value and confidence as attribute_id -> 0..1. '
                     'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers.'),
             schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000,
-            images=[(buf.getvalue(), 'image/jpeg')], order=os.getenv('YM_LLM_ORDER'))
+            images=prepared_images, order=os.getenv('YM_LLM_ORDER'))
         extracted = result.data
         if extracted.printed_user_id and re.sub(r'\W', '', extracted.printed_user_id).upper() not in {
                 re.sub(r'\W', '', f'YM-{user.id:06d}').upper(), str(user.id)}:
@@ -6070,14 +6080,21 @@ def center_scan_user_sheets(member_id):
             results.append({'filename': file.filename, 'error': 'File exceeds the 15 MB limit.'})
             continue
         try:
-            result = sheets.scan(user, payload, code=code)
-            result['filename'] = file.filename
-            saved_any = saved_any or bool(result.get('saved'))
-            results.append(result)
-        except (sheets.SheetError, omr.AlignmentError) as e:
+            pages = sheets.expand_upload_pages(payload, max_pages=20)
+        except sheets.SheetError as e:
             results.append({'filename': file.filename, 'error': str(e)})
-        except llm.LLMUnavailable:
-            results.append({'filename': file.filename, 'error': 'Handwriting transcription is unavailable right now.'})
+            continue
+        for page_idx, page_bytes in enumerate(pages, start=1):
+            label = file.filename if len(pages) == 1 else f"{file.filename} (page {page_idx})"
+            try:
+                result = sheets.scan(user, page_bytes, code=code)
+                result['filename'] = label
+                saved_any = saved_any or bool(result.get('saved'))
+                results.append(result)
+            except (sheets.SheetError, omr.AlignmentError) as e:
+                results.append({'filename': label, 'error': str(e)})
+            except llm.LLMUnavailable:
+                results.append({'filename': label, 'error': 'Handwriting transcription is unavailable right now.'})
     matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None) if saved_any else None
     _record_center_activity(access, user, 'sheet_upload',
                             item_count=sum(1 for result in results if not result.get('error')),
@@ -6136,23 +6153,30 @@ def center_bulk_scan_sheets():
             results.append({'filename': file.filename, 'error': 'File or batch exceeds its size limit.'})
             continue
         try:
-            _, _, code, _ = omr.align(payload)
-            row = M.QuestionnaireSheet.query.get(code)
-            if row is None:
-                raise sheets.SheetError(f'Unrecognized questionnaire sheet code {code}.')
-            user = db.session.get(User, row.user_id)
-            if user is None or not _center_owns_user(access, user):
-                raise sheets.SheetError('The sheet owner account is not accessible from this Cyber Center.')
-            result = sheets.scan(user, payload, code=code)
-            result.update({'filename': file.filename, 'user_id': user.id,
-                           'member_id': sheets.member_id(user), 'user_name': user.name})
-            if result.get('saved'):
-                changed_user_ids.add(user.id)
-            results.append(result)
-        except (sheets.SheetError, omr.AlignmentError) as e:
+            pages = sheets.expand_upload_pages(payload, max_pages=20)
+        except sheets.SheetError as e:
             results.append({'filename': file.filename, 'error': str(e)})
-        except llm.LLMUnavailable:
-            results.append({'filename': file.filename, 'error': 'Handwriting transcription is unavailable right now.'})
+            continue
+        for page_idx, page_bytes in enumerate(pages, start=1):
+            label = file.filename if len(pages) == 1 else f"{file.filename} (page {page_idx})"
+            try:
+                _, _, code, _ = omr.align(page_bytes)
+                row = M.QuestionnaireSheet.query.get(code)
+                if row is None:
+                    raise sheets.SheetError(f'Unrecognized questionnaire sheet code {code}.')
+                user = db.session.get(User, row.user_id)
+                if user is None or not _center_owns_user(access, user):
+                    raise sheets.SheetError('The sheet owner account is not accessible from this Cyber Center.')
+                result = sheets.scan(user, page_bytes, code=code)
+                result.update({'filename': label, 'user_id': user.id,
+                               'member_id': sheets.member_id(user), 'user_name': user.name})
+                if result.get('saved'):
+                    changed_user_ids.add(user.id)
+                results.append(result)
+            except (sheets.SheetError, omr.AlignmentError) as e:
+                results.append({'filename': label, 'error': str(e)})
+            except llm.LLMUnavailable:
+                results.append({'filename': label, 'error': 'Handwriting transcription is unavailable right now.'})
     summaries = {}
     for user_id in sorted(changed_user_ids):
         user = db.session.get(User, user_id)

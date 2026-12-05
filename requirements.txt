@@ -22,3 +22,4 @@ pydantic
 numpy
 opencv-python-headless
 anthropic>=2.14
+PyMuPDF

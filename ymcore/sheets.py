@@ -144,6 +144,66 @@ def page_image(row, user, page: int) -> bytes:
                         member_id=member_id(user))
 
 
+def is_pdf(data: bytes) -> bool:
+    """Return True when raw bytes look like a PDF document."""
+    return bool(data) and b"%PDF-" in data[:1024]
+
+
+def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> list[bytes]:
+    """Render pages of a PDF into PNG byte buffers."""
+    if not data:
+        raise SheetError("The PDF file is empty.")
+    try:
+        import fitz  # PyMuPDF
+        doc = fitz.open(stream=data, filetype="pdf")
+        try:
+            if doc.page_count == 0:
+                raise SheetError("The PDF file has no pages.")
+            pages = []
+            for page in doc[:max_pages]:
+                pix = page.get_pixmap(dpi=dpi, alpha=False)
+                pages.append(pix.tobytes("png"))
+            return pages
+        finally:
+            doc.close()
+    except ImportError:
+        pass
+    except SheetError:
+        raise
+    except Exception as e:
+        raise SheetError(f"The PDF file could not be read ({e}).")
+
+    try:
+        import pypdfium2
+        pdf = pypdfium2.PdfDocument(data)
+        try:
+            if len(pdf) == 0:
+                raise SheetError("The PDF file has no pages.")
+            pages = []
+            for i in range(min(len(pdf), max_pages)):
+                bitmap = pdf[i].render(scale=dpi / 72.0)
+                pil_img = bitmap.to_pil().convert("RGB")
+                buf = io.BytesIO()
+                pil_img.save(buf, format="PNG")
+                pages.append(buf.getvalue())
+            return pages
+        finally:
+            pdf.close()
+    except ImportError:
+        raise SheetError("PDF uploads require PyMuPDF or pypdfium2 to be installed.")
+    except SheetError:
+        raise
+    except Exception as e:
+        raise SheetError(f"The PDF file could not be read ({e}).")
+
+
+def expand_upload_pages(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> list[bytes]:
+    """Return a list of single-page image byte buffers for either an image or a PDF."""
+    if is_pdf(data):
+        return pdf_pages_to_images(data, dpi=dpi, max_pages=max_pages)
+    return [data]
+
+
 def prepare_image(data: bytes) -> tuple:
     """Auto-rotate, normalise and downscale an uploaded photo for the vision model. Returns (jpeg, mime)."""
     from PIL import Image, ImageOps
@@ -159,6 +219,11 @@ def prepare_image(data: bytes) -> tuple:
     out = io.BytesIO()
     img.save(out, format="JPEG", quality=90)
     return out.getvalue(), "image/jpeg"
+
+
+def prepare_images(data: bytes, *, max_pages: int = 5, dpi: int = 180) -> list[tuple[bytes, str]]:
+    """Normalise an uploaded image or PDF (up to max_pages) into [(jpeg, mime), ...] for vision models."""
+    return [prepare_image(page) for page in expand_upload_pages(data, dpi=dpi, max_pages=max_pages)]
 
 
 def get_sheet(user, code: str):
@@ -366,8 +431,10 @@ def interpret_reads(items: list, reads: list, *, items_all: Optional[list] = Non
 # Scan entry point
 # --------------------------------------------------------------------------- #
 def scan(user, data: bytes, *, code: Optional[str] = None) -> dict:
-    """Read one photographed page of an answer sheet and save every clearly marked answer."""
+    """Read one photographed or PDF page of an answer sheet and save every clearly marked answer."""
     from . import omr
+    if is_pdf(data):
+        data = pdf_pages_to_images(data, dpi=200, max_pages=1)[0]
     try:
         warped, dark, read_code, page = omr.align(data)
     except omr.AlignmentError as e:
@@ -457,7 +524,7 @@ class DocRead(_Base):
 
 
 def classify_document(data: bytes) -> dict:
-    image = prepare_image(data)
+    images = prepare_images(data, max_pages=5, dpi=180)
     prompt = ("Identify this document. If it is an Indian government document (Aadhaar card, ration card, income "
               "certificate, caste certificate, disability certificate, domicile certificate, bank passbook, marks card, "
               "etc.) set doc_type to its name and copy the key fields exactly as printed (e.g. Name, Date of Birth, "
@@ -467,5 +534,5 @@ def classify_document(data: bytes) -> dict:
               "cannot read. Return JSON: {\"doc_type\": str, \"is_yojanamitra_answer_sheet\": bool, "
               "\"extracted_data\": {field: value}, \"confidence\": 0.0-1.0}.")
     res = llm.generate_json(system=VISION_SYSTEM, prompt=prompt, schema=DocRead, purpose="document_classification",
-                            images=[image], max_tokens=1500, timeout=120)
+                            images=images, max_tokens=1500, timeout=120)
     return res.data.model_dump()

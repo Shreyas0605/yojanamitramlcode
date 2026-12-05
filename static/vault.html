@@ -2102,7 +2102,10 @@
       const doc = allDocs.find(d => d.id === id);
       if (!doc) return;
       document.getElementById('doc-image-title').innerText = doc.docType + ' Preview';
-      document.getElementById('doc-preview-wrap').innerHTML = `<img src="${esc(doc.url)}" alt="${esc(doc.docType)}">`;
+      const isPdf = /\.pdf(\?|$)/i.test(doc.originalName || doc.filename || '');
+      document.getElementById('doc-preview-wrap').innerHTML = isPdf
+        ? `<iframe src="${esc(doc.url)}" title="${esc(doc.docType)}" style="width:100%;height:70vh;border:0;border-radius:8px;background:#fff;"></iframe>`
+        : `<img src="${esc(doc.url)}" alt="${esc(doc.docType)}">`;
       document.getElementById('download-btn').href = doc.url;
       document.getElementById('doc-image-modal').classList.add('open');
     }
