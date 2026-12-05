@@ -5747,10 +5747,13 @@ def _center_profile_scan_extract(upload):
     payload = upload.stream.read(12 * 1024 * 1024 + 1)
     if not payload or len(payload) > 12 * 1024 * 1024:
         raise ValueError('File is empty or exceeds the 12 MB limit.')
+    import gc
     from pydantic import BaseModel
     from typing import Any
     from ymcore import llm, sheets, store
-    prepared_images = sheets.prepare_images(payload, max_pages=10, dpi=150, max_px=1600)
+    prepared_images = sheets.prepare_images(payload, max_pages=10, dpi=120, max_px=1200)
+    del payload
+    gc.collect()
     class ProfileScan(BaseModel):
         class Config:
             extra = 'forbid'
@@ -5910,10 +5913,13 @@ def center_scan_beneficiary_profile(member_id):
     if not payload or len(payload) > 12 * 1024 * 1024:
         return jsonify({'error': 'File is empty or exceeds the 12 MB limit.'}), 400
     try:
+        import gc
         from pydantic import BaseModel
         from typing import Any
         from ymcore import llm, sheets, store
-        prepared_images = sheets.prepare_images(payload, max_pages=10, dpi=150, max_px=1600)
+        prepared_images = sheets.prepare_images(payload, max_pages=10, dpi=120, max_px=1200)
+        del payload
+        gc.collect()
         class ProfileScan(BaseModel):
             class Config:
                 extra = 'forbid'

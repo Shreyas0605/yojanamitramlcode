@@ -175,6 +175,12 @@ def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20, max
             return pages
         finally:
             doc.close()
+            try:
+                fitz.TOOLS.store_shrink(100)
+            except Exception:
+                pass
+            import gc
+            gc.collect()
     except ImportError:
         pass
     except SheetError:
@@ -233,7 +239,7 @@ def prepare_image(data: bytes) -> tuple:
     return out.getvalue(), "image/jpeg"
 
 
-def prepare_images(data: bytes, *, max_pages: int = 10, dpi: int = 150, max_px: int = 1600) -> list[tuple[bytes, str]]:
+def prepare_images(data: bytes, *, max_pages: int = 10, dpi: int = 120, max_px: int = 1200) -> list[tuple[bytes, str]]:
     """Normalise an uploaded image or PDF (up to max_pages) into [(jpeg, mime), ...] for vision models."""
     if is_pdf(data):
         pages = pdf_pages_to_images(data, dpi=dpi, max_pages=max_pages, max_px=max_px, fmt="jpeg")
