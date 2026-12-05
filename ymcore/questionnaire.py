@@ -145,9 +145,14 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
             if desc and desc not in slot["reasons"] and len(slot["reasons"]) < 4:
                 slot["reasons"].append(desc)
 
-    # Resolve dependencies in order. If a parent is unknown, ask only that parent now;
-    # regenerate the questionnaire after its answer so an irrelevant child question
-    # can never be shown alongside it.
+    # Resolve dependencies in order. A dependent question stays in the list, gated by `show_if`,
+    # and its parent is asked too (the client hides it until the parent answer makes it apply).
+    def _gate(rule, hidden):
+        op = rule.get("op", "eq")
+        if hidden and op == "eq":        # hidden when parent == value -> shown when it differs
+            op = "ne"
+        return {"attribute": rule["attr"], "op": op, "value": rule.get("value")}
+
     for aid in list(by_attr):
         attr = by_attr[aid]["attr"]
         for rule, hidden in ((attr.applicable_if, False), (attr.form_hidden_if, True)):
@@ -162,7 +167,7 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
                 break
             p = by_attr.setdefault(parent_id, {"attr": parent, "kind": "ask", "note": "", "schemes": {}, "reasons": []})
             p["schemes"].update(by_attr[aid]["schemes"])
-            by_attr.pop(aid, None)
+            by_attr[aid]["show_if"] = _gate(rule, hidden)
             break
 
     # A child-specific condition needs a child-count answer first. The profile form already
@@ -188,7 +193,7 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
         p = by_attr.setdefault("num_children", {"attr": parent, "kind": "ask", "note": "",
                                                   "schemes": {}, "reasons": []})
         p["schemes"].update(slot["schemes"])
-        by_attr.pop(aid, None)
+        slot["show_if"] = {"attribute": "num_children", "op": "gt", "value": 0}
 
     def weight(slot):
         return (0 if slot["kind"] == "clarify" else 1, -len(slot["schemes"]))

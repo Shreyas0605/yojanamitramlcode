@@ -14,10 +14,12 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
   <link href="style.css?v=2" rel="stylesheet" />
   <link href="css/ym-liquid-glass.css?v=4" rel="stylesheet" />
-  <link href="css/nav-pill.css?v=2" rel="stylesheet" />
-  <script src="js/nav-pill.js?v=3" defer></script>
+  <link href="css/nav-pill.css?v=3" rel="stylesheet" />
+  <link href="css/ym-guide-modal.css?v=1" rel="stylesheet" />
+  <script src="js/nav-pill.js?v=4" defer></script>
+  <script src="js/ym-guide-modal.js?v=1" defer></script>
   <link href="css/contextual-ai-unified.css?v=3" rel="stylesheet" />
-  <script src="js/ym-theme.js?v=2"></script>
+  <script src="js/ym-theme.js?v=3"></script>
   <style>
     *,
     *::before,
@@ -1874,20 +1876,45 @@
     const ICON_MAP = { aadhaar: ico('i-card'), pan: ico('i-card'), income: ico('i-rupee'), ration: ico('i-home'), default: ico('i-doc') };
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    function vaultToast(msg, isError = false) {
+      const existing = document.getElementById('ym-vault-toast');
+      if (existing) existing.remove();
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const el = document.createElement('div');
+      el.id = 'ym-vault-toast';
+      const bg = isLight ? 'rgba(28,28,30,0.94)' : 'rgba(255,255,255,0.94)';
+      const fg = isError ? (isLight ? '#ff6961' : '#dc2626') : (isLight ? '#f5f5f7' : '#111113');
+      const border = isError ? 'rgba(255,69,58,0.42)' : (isLight ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.08)');
+      el.style.cssText = `position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);background:${bg};color:${fg};border:1px solid ${border};border-radius:14px;padding:11px 18px;font-size:13px;font-weight:500;letter-spacing:-0.01em;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,0.24);z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;opacity:0;transition:all .22s ease;`;
+      el.textContent = msg;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'translate(-50%,0)'; });
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translate(-50%,-8px)'; setTimeout(() => el.remove(), 220); }, 3800);
+    }
+
     document.addEventListener('DOMContentLoaded', () => { loadDocuments(); checkMismatches(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDocImage(); closeDocData(); } });
 
     async function loadDocuments() {
       try {
-        const res = await fetch('/api/documents');
-        const data = await res.json();
-        allDocs = data.documents;
+        const res = await fetch('/api/documents', { credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = res.status === 401 ? 'Please sign in to view your documents.' : (data.error || 'Could not load your documents.');
+          document.getElementById('doc-grid').innerHTML = `<div class="empty">${esc(msg)}</div>`;
+          vaultToast(msg, true);
+          return;
+        }
+        allDocs = data.documents || [];
         renderGrid(allDocs);
         updateStats(allDocs);
         updateStorage(allDocs);
         updateMissingDocs(allDocs);
         loadProfileData();
-      } catch (err) { console.error('Load failed', err); }
+      } catch (err) {
+        document.getElementById('doc-grid').innerHTML = '<div class="empty">Unable to load documents. Check your connection and refresh.</div>';
+        vaultToast('Unable to load documents. Please try again.', true);
+      }
     }
 
     async function loadProfileData() {
@@ -1967,36 +1994,62 @@
       const loader = document.getElementById('uploadLoader');
       loader.style.display = 'flex';
       const sheetNotes = [];
+      const errors = [];
+      let uploadedCount = 0;
       for (let file of files) {
         const formData = new FormData();
         formData.append('file', file);
         try {
-          const res = await fetch('/api/documents/upload', { method: 'POST', body: formData });
+          const res = await fetch('/api/documents/upload', { method: 'POST', credentials: 'include', body: formData });
           const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const fallback = res.status === 413 ? 'File is too large (max 15 MB).' : (res.status === 401 ? 'Please sign in to upload documents.' : 'Could not upload this file. Please try again.');
+            errors.push(`${file.name}: ${data.error || fallback}`);
+            continue;
+          }
+          uploadedCount++;
           const s = data.sheet_scan;
           if (s && s.error) sheetNotes.push('Answer sheet: ' + s.error);
           else if (s) sheetNotes.push('Answer sheet ' + s.sheet_code + ' (page ' + s.page + '): ' + s.saved.length +
             ' answer(s) saved' + (s.needs_confirmation.length ? ', ' + s.needs_confirmation.length +
               ' need confirming on your dashboard' : '') + '.');
-        } catch (err) { console.error(err); }
+        } catch (err) {
+          errors.push(`${file.name}: Unable to connect while uploading. Check your internet and try again.`);
+        }
       }
       loader.style.display = 'none';
-      if (sheetNotes.length) alert(sheetNotes.join('\n'));
+      if (errors.length) vaultToast(errors.join(' · '), true);
+      else if (sheetNotes.length) vaultToast(sheetNotes.join(' '));
+      else if (uploadedCount > 0) vaultToast(uploadedCount === 1 ? 'Document uploaded and analysed.' : `${uploadedCount} documents uploaded and analysed.`);
       loadDocuments();
       checkMismatches();
     }
 
     async function deleteDocument(id) {
       if (!confirm('Delete this document?')) return;
-      await fetch(`/api/documents/${id}`, { method: 'POST' });
-      loadDocuments();
+      try {
+        const res = await fetch(`/api/documents/${id}`, { method: 'POST', credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          vaultToast(data.error || 'Could not delete this document.', true);
+          return;
+        }
+        vaultToast('Document deleted.');
+        loadDocuments();
+      } catch (err) {
+        vaultToast('Unable to connect while deleting. Check your internet and try again.', true);
+      }
     }
 
     async function checkMismatches() {
+      const list = document.getElementById('issuesList');
       try {
-        const res = await fetch('/api/documents/cross-validate');
-        const data = await res.json();
-        const list = document.getElementById('issuesList');
+        const res = await fetch('/api/documents/cross-validate', { credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (list) list.innerHTML = `<div class="at-sub" style="color:#ef4444;">${esc(data.error || 'Could not check document consistency.')}</div>`;
+          return;
+        }
         if (data.issues && data.issues.length) {
           list.innerHTML = data.issues.map(i => `
         <div class="activity-item">
@@ -2006,17 +2059,28 @@
         } else {
           list.innerHTML = '<div class="at-sub">No issues found. Profile matches your documents perfectly.</div>';
         }
-      } catch (e) { }
+      } catch (e) {
+        if (list) list.innerHTML = '<div class="at-sub" style="color:#ef4444;">Unable to check document consistency right now.</div>';
+      }
     }
 
     async function syncProfile() {
-      const res = await fetch('/api/documents/sync-profile', { method: 'POST' });
-      const data = await res.json();
-      if (data.error) alert(data.error);
-      else alert(data.fields && data.fields.length ? 'Added to your profile: ' + data.fields.join(', ') +
-        (data.not_overwritten && data.not_overwritten.length ? '\n(Kept your own answers for: ' + data.not_overwritten.join(', ') + ')' : '')
-        : 'Your profile already has everything these documents show.');
-      loadProfileData();
+      try {
+        const res = await fetch('/api/documents/sync-profile', { method: 'POST', credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          vaultToast(data.error || 'Could not sync profile from documents.', true);
+          return;
+        }
+        const msg = data.fields && data.fields.length
+          ? 'Added to your profile: ' + data.fields.join(', ') +
+            (data.not_overwritten && data.not_overwritten.length ? ' (kept your own answers for: ' + data.not_overwritten.join(', ') + ')' : '')
+          : 'Your profile already has everything these documents show.';
+        vaultToast(msg);
+        loadProfileData();
+      } catch (err) {
+        vaultToast('Unable to connect while syncing your profile. Check your internet and try again.', true);
+      }
     }
 
     function openModal() { document.getElementById('upload-modal').classList.add('open'); }

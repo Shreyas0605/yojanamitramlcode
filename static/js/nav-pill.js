@@ -125,6 +125,18 @@
     switchButton.addEventListener('click', function () { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'); });
   }
 
+  var guideSlot = pill.querySelector('.ym-pill-theme-slot');
+  if (guideSlot && !guideSlot.querySelector('.ym-guide-button')) {
+    var guideButton = document.createElement('button');
+    guideButton.className = 'ym-guide-button';
+    guideButton.type = 'button';
+    guideButton.setAttribute('data-guide-open', '');
+    guideButton.textContent = '?';
+    guideButton.setAttribute('aria-label', 'Open YojanaMitra user guide');
+    guideButton.title = 'YojanaMitra user guide';
+    guideSlot.appendChild(guideButton);
+  }
+
   var popover = pill.querySelector('.ym-pill-popover');
   var paletteButton = pill.querySelector('.ym-pill-palette');
   if (paletteButton && popover) {

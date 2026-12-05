@@ -1,4 +1,5 @@
 """Automated tests for YM-SLM (run from slm/: python -m pytest -q tests)."""
+import gzip
 import json
 import os
 import random
@@ -17,8 +18,13 @@ DATA = os.path.join(HERE, "data")
 
 
 def jl(name, n=None):
+    """Load a JSONL dataset. Large corpora are shipped gzipped (checksums in MANIFEST.sha256)."""
+    path = os.path.join(DATA, name)
+    opener = gzip.open if not os.path.exists(path) and os.path.exists(path + ".gz") else open
+    if opener is gzip.open:
+        path += ".gz"
     out = []
-    with open(os.path.join(DATA, name), encoding="utf-8") as fh:
+    with opener(path, "rt", encoding="utf-8") as fh:
         for i, line in enumerate(fh):
             if n is not None and i >= n:
                 break

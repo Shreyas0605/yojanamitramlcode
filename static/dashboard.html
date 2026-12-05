@@ -6276,9 +6276,9 @@
 
     function updateForecast(data) {
       fcDataGlobal = data;
-      var nowCount = (data.now && data.now.count) ? data.now.count : 0;
+      var nowCount = (data.now && data.now.count != null) ? data.now.count : 0;
       var nowEl = document.getElementById('fc-now-count');
-      if (nowEl && nowCount > 0) nowEl.textContent = nowCount;
+      if (nowEl) nowEl.textContent = nowCount;
       var nowRing = document.getElementById('fc-ring-now');
       if (nowRing && nowCount > 0) {
         var pct = Math.min(nowCount / 50, 1);
@@ -6323,9 +6323,9 @@
       if (schemes != null && schEl) schEl.textContent = schemes;
       if (score != null && scEl) scEl.textContent = score;
       if (docs != null && dEl) dEl.textContent = docs;
-      if (dsEl) { dsEl.textContent = schemes > 0 ? '+' + schemes + ' matched' : 'No matches yet'; dsEl.style.color = schemes > 0 ? 'var(--green)' : 'var(--red)'; }
-      if (dscEl) { dscEl.textContent = score >= 80 ? '✓ Strong profile' : (hints && hints[0] ? 'Add: ' + hints[0] : 'Complete profile'); dscEl.style.color = score >= 80 ? 'var(--green)' : 'var(--amber)'; }
-      if (ddEl) { ddEl.textContent = docs > 0 ? docs + ' in vault' : 'Upload docs'; ddEl.style.color = docs > 0 ? 'var(--green)' : 'var(--muted)'; }
+      if (dsEl) { dsEl.textContent = schemes > 0 ? '+' + schemes + ' matched' : 'No matches yet'; dsEl.style.color = ''; }
+      if (dscEl) { dscEl.textContent = score >= 80 ? '✓ Strong profile' : (hints && hints[0] ? 'Add: ' + hints[0] : 'Complete profile'); dscEl.style.color = ''; }
+      if (ddEl) { ddEl.textContent = docs > 0 ? docs + ' in vault' : 'Upload docs'; ddEl.style.color = ''; }
     };
   </script>
 
@@ -6867,16 +6867,21 @@
       }
       window.fetchAndRenderRecommendations = fetchAndRenderRecommendations;
 
-      function showToast(message) {
+      function showToast(message, type) {
         var existing = document.getElementById('app-toast');
         if (existing) existing.remove();
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        var isError = type === 'error';
+        var bg = isLight ? 'rgba(28,28,30,0.94)' : 'rgba(255,255,255,0.94)';
+        var fg = isError ? (isLight ? '#ff6961' : '#dc2626') : (isLight ? '#f5f5f7' : '#111113');
+        var border = isError ? 'rgba(255,69,58,0.42)' : (isLight ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.08)');
         var toast = document.createElement('div');
         toast.id = 'app-toast';
-        toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.18);z-index:9999;opacity:0;transition:opacity .25s ease;pointer-events:none;white-space:nowrap;';
+        toast.style.cssText = 'position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);background:' + bg + ';color:' + fg + ';border:1px solid ' + border + ';padding:11px 18px;border-radius:14px;font-size:13px;font-weight:500;letter-spacing:-0.01em;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,0.24);z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;opacity:0;transition:all .22s ease;pointer-events:none;';
         toast.textContent = message;
         document.body.appendChild(toast);
-        requestAnimationFrame(function () { toast.style.opacity = '1'; });
-        setTimeout(function () { toast.style.opacity = '0'; setTimeout(function () { toast.remove(); }, 300); }, 3500);
+        requestAnimationFrame(function () { toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)'; });
+        setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,-8px)'; setTimeout(function () { toast.remove(); }, 250); }, 3600);
       }
       window.showToast = showToast;
 
@@ -8237,7 +8242,7 @@
             clearTimeout(timeoutId);
             reData = await batchRes.json();
 
-            if (!batchRes.ok) throw new Error(reData.error || 'Server error');
+            if (!batchRes.ok) throw new Error(reData.error || 'Something went wrong on our end. Please try again.');
 
             // Refresh local cache of locked saved verdicts
             await loadSavedVerdicts();
@@ -8308,7 +8313,7 @@
 
         } catch (err) {
           console.error('Phase 3 Lifecycle Failure:', err);
-          showToast('⚠️ Re-evaluation failed: ' + err.message, 5000);
+          showToast('Could not refresh your matches right now. Please try again.', 'error');
           closePhase3();
         }
       }
@@ -8965,7 +8970,7 @@
         const res = await fetch('/api/profile', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (res.ok) { epShowToast('Profile saved successfully!', 'success'); if (typeof getCacheUserId === 'function' && typeof clearAllCache === 'function') getCacheUserId().then(uid => clearAllCache(uid)); setTimeout(() => { closeEditProfileModal(); location.reload(); }, 1400); }
         else { const err = await res.json(); epShowToast(err.error || 'Save failed.', 'error'); }
-      } catch (e) { epShowToast('Network error. Please try again.', 'error'); }
+      } catch (e) { epShowToast('Unable to connect. Please check your internet connection and try again.', 'error'); }
       finally { btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 2H4L2 4v10a1 1 0 001 1h10a1 1 0 001-1V3a1 1 0 00-1-1zM5 2v4h6V2M8 8v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Save Profile'; btn.disabled = false; }
     }
     function epShowToast(msg, type) { const t = document.getElementById('ep-toast'); t.textContent = msg; t.className = type || ''; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
@@ -9576,474 +9581,7 @@
     if (typeof applyForScheme === 'function') window.applyForScheme = applyForScheme;
     if (typeof auditCurrentScheme === 'function') window.auditCurrentScheme = auditCurrentScheme;
   </script>
-  <script>
-    // ═══════════════════════════════════════════════════════════════════════
-    // FEEDBACK LOOP — accuracy measurement system
-    // ═══════════════════════════════════════════════════════════════════════
-    var _feedbackCache = {};
-    var _currentSchemes = [];
-
-    async function loadFeedbackCache() {
-      try {
-        const res = await fetch('/api/feedback/all', { credentials: 'include' });
-        if (!res.ok) return;
-        const data = await res.json();
-        _feedbackCache = {};
-        (data.feedback || []).forEach(function (f) { _feedbackCache[f.schemeId] = f; });
-        document.querySelectorAll('[id^="fb-row-"]').forEach(function (el) {
-          var sid = parseInt(el.id.replace('fb-row-', ''));
-          var s = _currentSchemes.find(function (x) { return x.id === sid; });
-          if (s) el.innerHTML = _renderFeedbackRow(s);
-        });
-        _checkPendingFollowUps();
-      } catch (e) { }
-    }
-
-    function _renderFeedbackRow(s) {
-      var existing = _feedbackCache[s.id];
-      var sid = s.id;
-      var matchScore = 'null'; // matchPercentage removed as requested
-      var verdict = s.verdict || '';
-      if (!existing || !existing.didApply) {
-        return '<div style="border-top:0.5px solid #f1f5f9;padding-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-          '<span style="font-size:11px;color:#94a3b8;flex:1;">Did you apply?</span>' +
-          '<button onclick="submitFeedback(' + sid + ',\'Yes\',' + matchScore + ',\'' + verdict + '\')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #22c55e;color:#15803d;background:#f0fdf4;cursor:pointer;font-weight:600;"> Yes</button>' +
-          '<button onclick="submitFeedback(' + sid + ',\'Planning\',' + matchScore + ',\'' + verdict + '\')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #f59e0b;color:#92400e;background:#fffbeb;cursor:pointer;font-weight:600;"> Plan</button>' +
-          '<button onclick="submitFeedback(' + sid + ',\'No\',' + matchScore + ',\'' + verdict + '\')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #e2e8f0;color:#64748b;background:#f8fafc;cursor:pointer;"> No</button>' +
-          '</div>';
-      }
-      if (existing.didApply === 'Yes' && !existing.outcome) {
-        return '<div style="border-top:0.5px solid #f1f5f9;padding-top:7px;font-size:11px;color:#15803d;font-weight:600;">✓ Applied · <span style="color:#94a3b8;font-weight:400;">Outcome pending</span> <button onclick="showOutcomeModal(' + sid + ',' + (existing.id || 0) + ')" style="font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid #1a56db;color:#1a56db;background:transparent;cursor:pointer;margin-left:4px;">Update</button></div>';
-      }
-      if (existing.didApply === 'Planning') {
-        return '<div style="border-top:0.5px solid #f1f5f9;padding-top:7px;font-size:11px;color:#d97706;font-weight:600;">⏳ Planning · <button onclick="submitFeedback(' + sid + ',\'Yes\',' + matchScore + ',\'' + verdict + '\')" style="font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid #22c55e;color:#15803d;background:transparent;cursor:pointer;">Applied now</button></div>';
-      }
-      if (existing.outcome === 'Approved') return '<div style="border-top:0.5px solid #f1f5f9;padding-top:7px;font-size:11px;color:#15803d;font-weight:600;">🎉 Approved</div>';
-      if (existing.outcome === 'Rejected') return '<div style="border-top:0.5px solid #f1f5f9;padding-top:7px;font-size:11px;color:#dc2626;font-weight:600;">✗ Rejected <span style="color:#94a3b8;font-weight:400;">' + (existing.rejectionReasonCode || '') + '</span></div>';
-      if (existing.didApply === 'No') return '<div style="border-top:0.5px solid #f1f5f9;padding-top:7px;font-size:11px;color:#94a3b8;">Not applied</div>';
-      return '';
-    }
-
-    async function submitFeedback(schemeId, didApply, matchScore, aiVerdict) {
-      try {
-        const res = await fetch('/api/feedback', {
-          method: 'POST', credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ schemeId, didApply, matchScore, aiVerdict })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          _feedbackCache[schemeId] = data.feedback;
-          var row = document.getElementById('fb-row-' + schemeId);
-          var s = _currentSchemes.find(function (x) { return x.id === schemeId; });
-          if (row && s) row.innerHTML = _renderFeedbackRow(s);
-          if (didApply === 'No') _showNotAppliedModal(schemeId, data.feedback.id);
-        }
-      } catch (e) { }
-    }
-
-    function _showNotAppliedModal(schemeId, feedbackId) {
-      var m = document.getElementById('fb-reason-modal');
-      if (!m) return;
-      document.getElementById('fb-reason-scheme-id').value = schemeId;
-      document.getElementById('fb-reason-feedback-id').value = feedbackId;
-      document.getElementById('fb-reason-text').value = '';
-      m.style.display = 'flex';
-    }
-
-    async function submitNotAppliedReason() {
-      var schemeId = parseInt(document.getElementById('fb-reason-scheme-id').value);
-      var reason = document.getElementById('fb-reason-text').value.trim();
-      if (reason) {
-        await fetch('/api/feedback', {
-          method: 'POST', credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ schemeId, didApply: 'No', reasonNotApplied: reason })
-        });
-        if (_feedbackCache[schemeId]) _feedbackCache[schemeId].reasonNotApplied = reason;
-      }
-      document.getElementById('fb-reason-modal').style.display = 'none';
-    }
-
-    function showOutcomeModal(schemeId, feedbackId) {
-      var m = document.getElementById('fb-outcome-modal');
-      if (!m) return;
-      document.getElementById('fb-outcome-scheme-id').value = schemeId;
-      document.getElementById('fb-outcome-feedback-id').value = feedbackId;
-      document.getElementById('fb-outcome-detail').value = '';
-      document.querySelectorAll('#fb-outcome-modal .fb-outcome-btn').forEach(function (b) { b.classList.remove('sel'); });
-      var rj = document.getElementById('fb-rejection-reason');
-      if (rj) rj.style.display = 'none';
-      m.style.display = 'flex';
-    }
-
-    function selectOutcome(btn, outcome) {
-      document.querySelectorAll('#fb-outcome-modal .fb-outcome-btn').forEach(function (b) { b.classList.remove('sel'); });
-      btn.classList.add('sel');
-      btn.dataset.outcome = outcome;
-      var rj = document.getElementById('fb-rejection-reason');
-      if (rj) rj.style.display = outcome === 'Rejected' ? 'block' : 'none';
-    }
-
-    async function submitOutcome() {
-      var feedbackId = parseInt(document.getElementById('fb-outcome-feedback-id').value);
-      var schemeId = parseInt(document.getElementById('fb-outcome-scheme-id').value);
-      var selBtn = document.querySelector('#fb-outcome-modal .fb-outcome-btn.sel');
-      if (!selBtn) { alert('Please select an outcome'); return; }
-      var outcome = selBtn.dataset.outcome;
-      var reasonCode = document.getElementById('fb-rejection-code') ? document.getElementById('fb-rejection-code').value : null;
-      var detail = document.getElementById('fb-outcome-detail') ? document.getElementById('fb-outcome-detail').value : null;
-      try {
-        const res = await fetch('/api/feedback/' + feedbackId, {
-          method: 'POST', credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ outcome, rejectionReasonCode: reasonCode, rejectionDetail: detail })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          _feedbackCache[schemeId] = data.feedback;
-          var row = document.getElementById('fb-row-' + schemeId);
-          var s = _currentSchemes.find(function (x) { return x.id === schemeId; });
-          if (row && s) row.innerHTML = _renderFeedbackRow(s);
-          document.getElementById('fb-outcome-modal').style.display = 'none';
-          var toast = document.getElementById('ep-toast');
-          if (toast) {
-            toast.textContent = outcome === 'Approved' ? '🎉 Congratulations! Approval recorded.' : 'Thank you — outcome recorded and will improve matching accuracy.';
-            toast.style.cssText = 'display:block;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;max-width:420px;text-align:center;';
-            setTimeout(function () { toast.style.display = 'none'; }, 5000);
-          }
-        }
-      } catch (e) { }
-    }
-
-    async function _checkPendingFollowUps() {
-      try {
-        const res = await fetch('/api/feedback/pending', { credentials: 'include' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const pending = data.pendingFollowUps || [];
-        if (!pending.length) return;
-        var banner = document.getElementById('fb-followup-banner');
-        if (banner) {
-          banner.style.display = 'flex';
-          var cnt = document.getElementById('fb-followup-count');
-          if (cnt) cnt.textContent = pending.length;
-          banner._pending = pending;
-        }
-      } catch (e) { }
-    }
-
-    function openFirstFollowUp() {
-      var banner = document.getElementById('fb-followup-banner');
-      if (!banner || !banner._pending || !banner._pending.length) return;
-      var p = banner._pending[0];
-      showOutcomeModal(p.schemeId, p.id);
-    }
-
-  </script>
-  <!-- ═══ FEEDBACK OUTCOME MODAL ══════════════════════════════════════════ -->
-  <div id="fb-outcome-modal" style="display:none;position:fixed;inset:0;z-index:9999;
-       background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;">
-    <div style="background:var(--surface,#1e2533);border:1px solid var(--border,#2d3748);
-                border-radius:16px;padding:28px;width:min(420px,90vw);box-shadow:0 24px 64px rgba(0,0,0,0.4);">
-      <input type="hidden" id="fb-outcome-scheme-id">
-      <input type="hidden" id="fb-outcome-feedback-id">
-
-      <div style="font-size:16px;font-weight:700;margin-bottom:6px;color:var(--text-1,#f1f5f9);">
-        How did it go?
-      </div>
-      <div style="font-size:13px;color:var(--text-3,#94a3b8);margin-bottom:20px;">
-        Your outcome helps us improve matching accuracy for everyone.
-      </div>
-
-      <!-- Outcome buttons -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Approved')" style="padding:12px;border-radius:10px;border:2px solid #22c55e;background:transparent;
-                 color:#22c55e;font-weight:700;font-size:13px;cursor:pointer;">
-          Approved
-        </button>
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Rejected')" style="padding:12px;border-radius:10px;border:2px solid #ef4444;background:transparent;
-                 color:#ef4444;font-weight:700;font-size:13px;cursor:pointer;">
-          Rejected
-        </button>
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Pending')" style="padding:12px;border-radius:10px;border:2px solid #f59e0b;background:transparent;
-                 color:#f59e0b;font-weight:600;font-size:13px;cursor:pointer;">
-          Still Pending
-        </button>
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Withdrew')" style="padding:12px;border-radius:10px;border:2px solid #64748b;background:transparent;
-                 color:#94a3b8;font-weight:600;font-size:13px;cursor:pointer;">
-          Withdrew
-        </button>
-      </div>
-
-      <!-- Rejection reason (shown when Rejected selected) -->
-      <div id="fb-rejection-section" style="display:none;margin-bottom:14px;">
-        <div style="font-size:12px;font-weight:600;color:var(--text-2,#cbd5e1);margin-bottom:8px;">
-          Why were you rejected? (helps fix matching)
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;">
-          <button class="fb-reason-btn" onclick="selectReason(this,'age')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">Age</button>
-          <button class="fb-reason-btn" onclick="selectReason(this,'income')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">Income</button>
-          <button class="fb-reason-btn" onclick="selectReason(this,'caste')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">Caste/Category</button>
-          <button class="fb-reason-btn" onclick="selectReason(this,'docs')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">Missing Documents</button>
-          <button class="fb-reason-btn" onclick="selectReason(this,'state')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">State/Residence</button>
-          <button class="fb-reason-btn" onclick="selectReason(this,'already_beneficiary')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">Already a beneficiary</button>
-          <button class="fb-reason-btn" onclick="selectReason(this,'other')" style="padding:5px 12px;border-radius:20px;border:1px solid #475569;background:transparent;
-                   color:#94a3b8;font-size:12px;cursor:pointer;">Other</button>
-        </div>
-        <textarea id="fb-outcome-detail" placeholder="Optional: any additional detail…" style="margin-top:10px;width:100%;padding:9px;border-radius:8px;
-                 border:1px solid #334155;background:var(--surface-2,#263044);
-                 color:var(--text-1,#f1f5f9);font-size:12px;resize:vertical;min-height:60px;
-                 box-sizing:border-box;"></textarea>
-      </div>
-
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button onclick="document.getElementById('fb-outcome-modal').style.display='none'" style="padding:9px 18px;border-radius:8px;border:1px solid #334155;background:transparent;
-                 color:#94a3b8;font-size:13px;cursor:pointer;">Cancel</button>
-        <button onclick="submitOutcome()" style="padding:9px 20px;border-radius:8px;border:none;
-                 background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;
-                 font-size:13px;font-weight:600;cursor:pointer;">Save Outcome</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ 30-DAY FOLLOW-UP BANNER ═════════════════════════════════════════ -->
-  <div id="fb-followup-banner" style="display:none;position:fixed;bottom:80px;right:24px;
-       z-index:8000;background:var(--surface,#1e2533);border:1px solid #6366f1;
-       border-radius:14px;padding:16px 20px;width:300px;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
-    <div style="font-size:13px;font-weight:700;color:var(--text-1,#f1f5f9);margin-bottom:6px;">
-      📋 How did your application go?
-    </div>
-    <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;" id="fb-followup-scheme-name">
-      You applied for a scheme 30 days ago.
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button onclick="openOutcomeModal(fbFollowupData.feedbackId, fbFollowupData.schemeId)" style="flex:1;padding:7px;border-radius:7px;border:none;
-               background:#6366f1;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">
-        Tell us the outcome
-      </button>
-      <button onclick="document.getElementById('fb-followup-banner').style.display='none'" style="padding:7px 12px;border-radius:7px;border:1px solid #334155;
-               background:transparent;color:#94a3b8;font-size:12px;cursor:pointer;">
-        Later
-      </button>
-    </div>
-  </div>
-
-  <script>
-    // ── Outcome modal helpers ─────────────────────────────────────────────
-    var fbFollowupData = {};
-    function selectOutcome(btn, outcome) {
-      document.querySelectorAll('#fb-outcome-modal .fb-outcome-btn').forEach(function (b) {
-        b.style.opacity = '0.5'; b.style.fontWeight = '600';
-      });
-      btn.style.opacity = '1'; btn.style.fontWeight = '800';
-      btn.dataset.outcome = outcome;
-      var rj = document.getElementById('fb-rejection-section');
-      if (rj) rj.style.display = outcome === 'Rejected' ? 'block' : 'none';
-    }
-    function selectReason(btn, reason) {
-      document.querySelectorAll('#fb-outcome-modal .fb-reason-btn').forEach(function (b) {
-        b.style.background = 'transparent'; b.style.color = '#94a3b8';
-        b.style.borderColor = '#475569';
-      });
-      btn.style.background = '#334155'; btn.style.color = '#e2e8f0';
-      btn.style.borderColor = '#6366f1';
-      btn.dataset.reason = reason;
-    }
-    function openOutcomeModal(feedbackId, schemeId) {
-      var m = document.getElementById('fb-outcome-modal');
-      document.getElementById('fb-outcome-scheme-id').value = schemeId;
-      document.getElementById('fb-outcome-feedback-id').value = feedbackId;
-      document.getElementById('fb-outcome-detail').value = '';
-      document.querySelectorAll('#fb-outcome-modal .fb-outcome-btn').forEach(function (b) {
-        b.style.opacity = '1'; b.style.fontWeight = '600'; delete b.dataset.outcome;
-      });
-      document.querySelectorAll('#fb-outcome-modal .fb-reason-btn').forEach(function (b) {
-        b.style.background = 'transparent'; b.style.color = '#94a3b8';
-        b.style.borderColor = '#475569'; delete b.dataset.reason;
-      });
-      document.getElementById('fb-rejection-section').style.display = 'none';
-      m.style.display = 'flex';
-    }
-    async function submitOutcome() {
-      var feedbackId = parseInt(document.getElementById('fb-outcome-feedback-id').value);
-      var schemeId = parseInt(document.getElementById('fb-outcome-scheme-id').value);
-      var selBtn = document.querySelector('#fb-outcome-modal .fb-outcome-btn[data-outcome]');
-      if (!selBtn) { alert('Please select an outcome.'); return; }
-      var outcome = selBtn.dataset.outcome;
-      var reasonBtn = document.querySelector('#fb-outcome-modal .fb-reason-btn[data-reason]');
-      var reason = reasonBtn ? reasonBtn.dataset.reason : null;
-      var detail = document.getElementById('fb-outcome-detail').value || null;
-      try {
-        var res = await fetch('/api/feedback/' + feedbackId, {
-          method: 'POST', credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ outcome: outcome, rejectionReasonCode: reason, rejectionDetail: detail, schemeId: schemeId })
-        });
-        document.getElementById('fb-outcome-modal').style.display = 'none';
-        document.getElementById('fb-followup-banner').style.display = 'none';
-        if (res.ok) {
-          var toast = document.getElementById('ep-toast');
-          if (toast) {
-            toast.textContent = outcome === 'Approved'
-              ? '🎉 Congratulations! Outcome recorded.'
-              : 'Thank you — your feedback improves accuracy for everyone.';
-            toast.className = 'show ' + (outcome === 'Approved' ? 'success' : '');
-            setTimeout(function () { toast.className = ''; }, 3500);
-          }
-          // Refresh the scheme card feedback state
-          if (typeof loadFeedbackState === 'function') loadFeedbackState();
-        }
-      } catch (e) { alert('Error recording outcome: ' + e.message); }
-    }
-
-    // ── 30-day follow-up check on page load ──────────────────────────────
-    async function checkFollowUps() {
-      try {
-        var res = await fetch('/api/feedback/pending', { credentials: 'include' });
-        if (!res.ok) return;
-        var data = await res.json();
-        var pending = (data.pending || []).filter(function (p) { return p.followUpDue; });
-        if (pending.length === 0) return;
-        // Show banner for the oldest pending follow-up
-        var oldest = pending[0];
-        fbFollowupData = { feedbackId: oldest.id, schemeId: oldest.schemeId };
-        var nameEl = document.getElementById('fb-followup-scheme-name');
-        if (nameEl) nameEl.textContent = 'You applied for "' + oldest.schemeName + '". How did it go?';
-        document.getElementById('fb-followup-banner').style.display = 'block';
-      } catch (e) { }
-    }
-    // Check for follow-ups 3 seconds after page load (non-blocking)
-    setTimeout(checkFollowUps, 3000);
-
-    // ═══════════════════════════════════════════════════════════════════════
-    // FEEDBACK LOOP MODALS (LEGACY QUESTIONS PURGED)
-    // ═══════════════════════════════════════════════════════════════════════
-  </script>
-
-  <!-- ═══════════════════════════════════════════════════════
-     FEEDBACK LOOP MODALS
-═══════════════════════════════════════════════════════ -->
-
-  <!-- Follow-up banner — shown when outcomes are due -->
-  <div id="fb-followup-banner" style="display:none;position:fixed;bottom:80px;right:24px;
-     background:#1a56db;color:#fff;border-radius:12px;padding:12px 16px;
-     align-items:center;gap:12px;box-shadow:0 8px 24px rgba(26,86,219,.3);
-     z-index:1000;max-width:320px;">
-    <div>
-      <div style="font-size:13px;font-weight:700;">📋 Follow-up needed</div>
-      <div style="font-size:11.5px;opacity:.85;margin-top:2px;">
-        <span id="fb-followup-count">0</span> scheme(s) applied — what was the outcome?
-      </div>
-    </div>
-    <button onclick="openFirstFollowUp()" style="background:#fff;color:#1a56db;border:none;border-radius:8px;
-           padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
-      Update →
-    </button>
-    <button onclick="this.parentElement.style.display='none'"
-      style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0 4px;opacity:.7;">✕</button>
-  </div>
-
-  <!-- Stage 1b: Not-applied reason modal -->
-  <div id="fb-reason-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
-     z-index:2000;align-items:center;justify-content:center;">
-    <div style="background:#fff;border-radius:16px;padding:24px;width:90%;max-width:400px;
-              box-shadow:0 20px 60px rgba(0,0,0,.2);">
-      <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:6px;">Why didn't you apply?</div>
-      <div style="font-size:12.5px;color:#64748b;margin-bottom:16px;">
-        This helps us understand gaps — your answer improves the system for everyone.
-      </div>
-      <textarea id="fb-reason-text" rows="3"
-        placeholder="e.g. Documents not ready, scheme closed, not sure how to apply..." style="width:100%;border:1px solid #e2e8f0;border-radius:8px;padding:10px;
-             font-size:13px;resize:none;font-family:inherit;box-sizing:border-box;"></textarea>
-      <input type="hidden" id="fb-reason-scheme-id">
-      <input type="hidden" id="fb-reason-feedback-id">
-      <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
-        <button onclick="document.getElementById('fb-reason-modal').style.display='none'" style="padding:8px 16px;border:1px solid #e2e8f0;border-radius:8px;
-               font-size:13px;cursor:pointer;background:#fff;color:#64748b;">Skip</button>
-        <button onclick="submitNotAppliedReason()" style="padding:8px 18px;background:#1a56db;color:#fff;border:none;
-               border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Submit</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stage 2: Outcome modal -->
-  <div id="fb-outcome-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
-     z-index:2000;align-items:center;justify-content:center;">
-    <div style="background:#fff;border-radius:16px;padding:24px;width:90%;max-width:420px;
-              box-shadow:0 20px 60px rgba(0,0,0,.2);">
-      <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;">What was the outcome?</div>
-      <div style="font-size:12.5px;color:#64748b;margin-bottom:18px;">
-        Your response directly improves matching accuracy for all users.
-      </div>
-      <input type="hidden" id="fb-outcome-scheme-id">
-      <input type="hidden" id="fb-outcome-feedback-id">
-
-      <!-- Outcome buttons -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Approved')" style="padding:12px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;
-               background:#fff;font-size:13px;font-weight:600;color:#0f172a;transition:all .15s;">
-          ✅ Approved
-        </button>
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Rejected')" style="padding:12px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;
-               background:#fff;font-size:13px;font-weight:600;color:#0f172a;transition:all .15s;">
-          ❌ Rejected
-        </button>
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Pending')" style="padding:12px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;
-               background:#fff;font-size:13px;font-weight:600;color:#0f172a;transition:all .15s;">
-          ⏳ Still pending
-        </button>
-        <button class="fb-outcome-btn" onclick="selectOutcome(this,'Withdrew')" style="padding:12px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;
-               background:#fff;font-size:13px;font-weight:600;color:#0f172a;transition:all .15s;">
-          ↩️ Withdrew
-        </button>
-      </div>
-
-      <!-- Rejection reason — only shown when Rejected selected -->
-      <div id="fb-rejection-reason" style="display:none;margin-bottom:14px;">
-        <label style="font-size:12px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">
-          Main reason for rejection:
-        </label>
-        <select id="fb-rejection-code" style="width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;
-               font-size:13px;font-family:inherit;">
-          <option value="">Select reason</option>
-          <option value="income">Income too high / too low</option>
-          <option value="age">Age out of range</option>
-          <option value="caste">Caste / category mismatch</option>
-          <option value="docs">Missing documents</option>
-          <option value="state">Wrong state / not a resident</option>
-          <option value="already_availed">Already availed a similar scheme</option>
-          <option value="occupation">Occupation not matching</option>
-          <option value="other">Other reason</option>
-        </select>
-      </div>
-
-      <textarea id="fb-outcome-detail" rows="2" placeholder="Any additional details? (optional)" style="width:100%;border:1px solid #e2e8f0;border-radius:8px;padding:10px;
-             font-size:12.5px;resize:none;font-family:inherit;box-sizing:border-box;
-             margin-bottom:14px;"></textarea>
-
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button onclick="document.getElementById('fb-outcome-modal').style.display='none'" style="padding:8px 16px;border:1px solid #e2e8f0;border-radius:8px;
-               font-size:13px;cursor:pointer;background:#fff;color:#64748b;">Cancel</button>
-        <button onclick="submitOutcome()" style="padding:8px 20px;background:#1a56db;color:#fff;border:none;
-               border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Submit →</button>
-      </div>
-    </div>
-  </div>
-
   <style>
-    .fb-outcome-btn.sel {
-      border-color: #1a56db !important;
-      background: #eff4ff !important;
-      color: #1a56db !important;
-    }
-
     /* ═══════ DARK BENTO DASHBOARD (Feature28 Style) ═══════ */
     body {
       background-color: #161616 !important;

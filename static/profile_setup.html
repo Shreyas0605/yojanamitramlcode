@@ -162,13 +162,14 @@
       z-index: 50;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       padding: calc(14px + env(safe-area-inset-top, 0px)) clamp(16px, 4.5vw, 72px) 0;
       pointer-events: none
     }
 
     .logo,
-    .acts {
+    .acts,
+    .home-btn {
       pointer-events: auto;
       position: relative;
       z-index: 51
@@ -195,12 +196,12 @@
 
     .acts {
       display: flex;
-      gap: clamp(8px, 1vw, 14px)
+      gap: clamp(6px, .7vw, 10px)
     }
 
     .ib {
-      width: clamp(38px, 3.6vw, 54px);
-      height: clamp(38px, 3.6vw, 54px);
+      width: clamp(34px, 2.7vw, 42px);
+      height: clamp(34px, 2.7vw, 42px);
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -874,6 +875,22 @@
       text-align: center
     }
 
+    #center-print-dialog .glass { max-width: 540px; padding: 30px; text-align: left; overflow: visible; }
+    #center-print-dialog h3 { margin: 0 0 8px; font: 400 2.15rem/1 "Bebas Neue", sans-serif; letter-spacing: .04em; }
+    #center-print-dialog p { margin: 0 0 20px; color: var(--tx2); }
+    .center-language-picker { position: relative; margin: 10px 0 22px; }
+    .center-language-trigger { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 17px; border: 1px solid var(--fldbd); border-radius: 16px; background: linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035)),var(--fld); color: var(--tx); font: 600 1rem "Hanken Grotesk",system-ui,sans-serif; text-align: left; box-shadow: inset 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.12); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    .center-language-trigger:focus-visible,.center-language-trigger[aria-expanded="true"] { outline: 2px solid var(--or2); outline-offset: 2px; }
+    .center-language-trigger svg { width: 17px; height: 17px; flex: none; transition: transform .18s ease; }
+    .center-language-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .center-language-options { position: absolute; z-index: 120; top: calc(100% + 8px); left: 0; right: 0; max-height: 260px; overflow: auto; padding: 7px; border: 1px solid var(--bd); border-radius: 17px; background: rgba(24,24,28,.94); box-shadow: 0 18px 48px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08); backdrop-filter: blur(30px) saturate(165%); -webkit-backdrop-filter: blur(30px) saturate(165%); }
+    :root[data-theme="light"] .center-language-options { background: rgba(250,248,245,.96); box-shadow: 0 18px 48px rgba(45,32,20,.2),inset 0 1px #fff; }
+    .center-language-option { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 13px; border: 0; border-radius: 11px; background: transparent; color: var(--tx); font: 500 .98rem "Hanken Grotesk",system-ui,sans-serif; text-align: left; }
+    .center-language-option:hover,.center-language-option[aria-selected="true"] { background: rgba(242,122,46,.16); color: var(--or2); }
+    .center-language-option .language-code { color: var(--mut); font-size: .76rem; letter-spacing: .08em; }
+    #center-print-error { min-height: 20px; margin: 8px 0 0; color: var(--err); font-size: .88rem; }
+    @media(max-width:560px) { #center-print-dialog .glass { padding: 24px 20px; } }
+
     .done h3 {
       font: 400 2.6rem/1 "Bebas Neue";
       letter-spacing: .03em;
@@ -1507,6 +1524,7 @@
   </svg>
   <div id="bgglow"></div>
   <header class="nav">
+    <a class="ib home-btn" id="home-btn" href="/" aria-label="Home" title="Home"><svg class="ic"><use href="#i-home" /></svg></a>
     <div class="acts">
       <button class="ib" id="thm" aria-label="Toggle light or dark theme"><svg class="ic">
           <use href="#i-sun" id="thmi" />
@@ -1581,13 +1599,13 @@
         <form id="frm" novalidate autocomplete="off">
           <div class="grid" id="grid"></div>
         </form>
-        <div class="mf"><button type="button" class="ghost" id="back" hidden>Back</button><button type="button"
+        <div class="mf"><button type="button" class="ghost" id="back" hidden>Back</button><button type="button" class="ghost center-print" id="print-center-profile" hidden>Print</button><button type="button"
             class="cta" id="save" style="margin-left:auto">Save &amp; Continue <svg class="ic">
               <use href="#i-arrow" />
             </svg></button></div>
       </section>
       <section class="mlist glass" id="mlist" aria-label="Other sections"></section>
-      <div class="msave"><button type="button" class="ghost" id="back2" hidden>Back</button><button type="button"
+      <div class="msave"><button type="button" class="ghost center-print" id="print-center-profile-mobile" hidden>Print</button><button type="button" class="ghost" id="back2" hidden>Back</button><button type="button"
           class="cta" id="save2">Save &amp; Continue <svg class="ic">
             <use href="#i-arrow" />
           </svg></button></div>
@@ -1607,10 +1625,31 @@
     </div>
   </div>
 
+  <div id="center-print-dialog" class="done" role="dialog" aria-modal="true" aria-labelledby="center-print-title">
+    <div class="glass" style="max-width:440px;text-align:left">
+      <h3 id="center-print-title">Print profile form</h3>
+      <p>Choose the language for the printable form.</p>
+      <label id="center-print-language-label" style="display:block;margin:18px 0 7px;font-weight:700">Form language</label>
+      <div class="center-language-picker" id="center-language-picker">
+        <button type="button" class="center-language-trigger" id="center-print-language-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="center-print-language-label center-print-language-value"><span id="center-print-language-value">English</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="center-language-options" id="center-print-language-options" role="listbox" aria-labelledby="center-print-language-label" hidden></div>
+        <input type="hidden" id="center-print-language" value="en">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><button type="button" class="ghost" id="center-print-cancel">Cancel</button><button type="button" class="cta" id="center-print-confirm">Print form</button></div>
+      <div id="center-print-error" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
   <script>
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
     const I = (n, s) => `<svg class="ic"${s ? ` width="${s}" height="${s}"` : ''}><use href="#${n}"/></svg>`;
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
     const NEXT = () => window.innerWidth <= 768 ? '/mobile_app.html#dash' : '/dashboard';
+    const centerParams = new URLSearchParams(location.search);
+    const centerMode = centerParams.get('center') === '1';
+    const centerMemberId = centerParams.get('member_id') || '';
+    const centerProfileEndpoint = '/api/v2/center/users/' + encodeURIComponent(centerMemberId) + '/profile';
+    const LANGS = [['en', 'English', 'EN'], ['hi', 'हिन्दी', 'HI'], ['kn', 'ಕನ್ನಡ', 'KN'], ['te', 'తెలుగు', 'TE'], ['ta', 'தமிழ்', 'TA'], ['ml', 'മലയാളം', 'ML'], ['bn', 'বাংলা', 'BN'], ['mr', 'मराठी', 'MR'], ['gu', 'ગુજરાતી', 'GU'], ['pa', 'ਪੰਜਾਬੀ', 'PA']];
     const yn = ['Yes', 'No'];
     const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman & Nicobar Islands', 'Chandigarh', 'Dadra & Nagar Haveli and Daman & Diu', 'Delhi', 'Jammu & Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'];
     const NONE = 'None of these';
@@ -1621,7 +1660,7 @@
     const SECS = [
       {
         id: 'personal', t: 'Personal Identity', s: 'Let’s start with who you are and where you live.', ic: 'i-user', f: [
-          { k: 'name', l: 'Full Name', ic: 'i-user', req: 1, ph: 'Enter your full name', fw: 1 },
+          { k: 'name', l: 'Full Name', ic: 'i-user', req: 1, ph: 'Enter your full name', fw: 1, max: 100 },
           { k: 'dob', l: 'Date of Birth', ic: 'i-cal', req: 1, ph: 'DD / MM / YYYY', fw: 1, dob: 1 },
           { k: 'age', l: 'Age', ic: 'i-cal', calc: 1 },
           { k: 'gender', l: 'Gender', ic: 'i-user', req: 1, sel: ['Male', 'Female', 'Other'], ph: 'Select gender' },
@@ -1811,18 +1850,145 @@
     const DOC_VALUE = { 'Aadhaar': 'aadhaar', 'PAN': 'pan', 'Ration card': 'ration_card', 'Income certificate': 'income_certificate', 'Caste certificate': 'caste_certificate', 'Bank passbook': 'bank_passbook', 'Land records': 'land_records', 'Disability certificate': 'disability_certificate', 'Domicile certificate': 'domicile_certificate', 'Voter ID': 'voter_id', 'Marks card / degree': 'marks_card' };
     const ACH_VALUE = { 'Sports': 'sports_certificate', 'Arts / cultural': 'arts_certificate', 'NCC': 'ncc_certificate', 'NSS': 'nss_certificate', 'Merit / scholarship': 'merit_certificate', 'Participation': 'participation_certificate', 'Ex-serviceman': 'ex_serviceman_certificate', 'Freedom fighter': 'freedom_fighter_certificate' };
     function attrFor(k) { return ATTR[k] }
-    function fromStored(key, value) { if (value == null) return ''; const f = all.find(x => x.k === key); if (f && f.dob) { const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]} / ${m[2]} / ${m[1]}` : String(value) } if (f && f.sel) { const opts = (catalog[attrFor(key)] || {}).options || []; const opt = opts.find(o => o.value === value || o.label === value); const label = opt ? opt.label : String(value); if (key === 'marital' && /single\s*\(unmarried\)|never married/i.test(label)) return 'Single'; return label } if (f && f.multi) { const opts = (catalog[attrFor(key)] || {}).options || []; return (Array.isArray(value) ? value : []).map(v => { const o = opts.find(x => x.value === v || x.label === v); if (o) return o.label; const map = key === 'docs' ? DOC_VALUE : ACH_VALUE; return Object.keys(map).find(l => map[l] === v) || v }) } if (typeof value === 'boolean') return value ? 'Yes' : 'No'; if (typeof value === 'number') return String(value); return String(value) }
+    function fromStored(key, value) {
+      if (value == null) return '';
+      const f = all.find(x => x.k === key);
+      if (f && f.dob) { const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]} / ${m[2]} / ${m[1]}` : String(value) }
+      if (f && f.sel) {
+        if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+        const options = (catalog[attrFor(key)] || {}).options || [];
+        const match = options.find(option => String(option.value).toLowerCase() === String(value).toLowerCase() || String(option.label).toLowerCase() === String(value).toLowerCase());
+        let label = match ? match.label : String(value);
+        if (key === 'marital' && /^(never[_ -]?married|single\s*\(unmarried\))$/i.test(label)) return 'Single';
+        const normalized = label.toLowerCase().replace(/[_-]+/g, ' ').trim();
+        const localMatch = f.sel.find(option => option.toLowerCase() === normalized);
+        if (localMatch) return localMatch;
+        if (key === 'gender') { const gender = f.sel.find(option => option.toLowerCase() === normalized); if (gender) return gender; }
+        if (['citizen','hasration','bank','aadhaar','inccert','minority','tribal','widow','orphan','domicile','senior','govfam','farmer','land','disabled','pucca','bocw','pension','dropout','firstgen','landless'].includes(key)) {
+          if (['true','1','yes'].includes(normalized)) return 'Yes';
+          if (['false','0','no'].includes(normalized)) return 'No';
+        }
+        return label;
+      }
+      if (f && f.multi) { const options = (catalog[attrFor(key)] || {}).options || []; return (Array.isArray(value) ? value : []).map(item => { const option = options.find(candidate => candidate.value === item || candidate.label === item); if (option) return option.label; const map = key === 'docs' ? DOC_VALUE : ACH_VALUE; return Object.keys(map).find(label => map[label] === item) || item }); }
+      if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+      if (typeof value === 'number') return String(value);
+      return String(value);
+    }
     function toStored(key, value) { const f = all.find(x => x.k === key); if (f && f.dob) { const m = String(value).match(/^(\d{2}) \/ (\d{2}) \/ (\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null } if (f && f.multi) { if (!Array.isArray(value) || value.includes(NONE)) return []; const map = key === 'docs' ? DOC_VALUE : ACH_VALUE; return value.map(v => map[v] || v) } if (f && f.sel) { const options = (catalog[attrFor(key)] || {}).options || []; const o = options.find(x => x.label === value || x.value === value); return o ? o.label : value } if (f && f.num) return value === '' ? null : Number(value); if (f && f.dec) return value === '' ? null : Number(value); if (['citizen', 'hasration', 'bank', 'aadhaar', 'inccert', 'minority', 'tribal', 'widow', 'orphan', 'domicile', 'senior', 'govfam', 'farmer', 'land', 'disabled', 'pucca', 'bocw', 'pension', 'dropout', 'firstgen', 'landless'].includes(key)) return value === '' ? null : value === 'Yes'; return value === '' ? null : value }
-    async function saveToSystem() { if (!userId) return false; const attributes = {}, nextValues = {}; for (const [key, attr] of Object.entries(ATTR)) { const hasValue = Object.prototype.hasOwnProperty.call(D, key), hasBaseline = Object.prototype.hasOwnProperty.call(serverBaseline, key); if (!hasValue && !hasBaseline) continue; const next = hasValue ? toStored(key, D[key]) : null, previous = serverBaseline[key]; if (JSON.stringify(next) !== JSON.stringify(previous)) attributes[attr] = next; nextValues[key] = next } const account = {}; if (Object.prototype.hasOwnProperty.call(D, 'name') && D.name !== serverBaseline.name) account.name = D.name.trim(); if (Object.prototype.hasOwnProperty.call(D, 'mobile') && D.mobile !== serverBaseline.mobile) account.mobile = D.mobile.trim(); if (!Object.keys(attributes).length && !Object.keys(account).length) return true; try { const r = await fetch('/api/v2/profile', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes, account }) }); const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.message || Object.values(data.errors || {}).join(', ') || 'Could not save your profile.'); for (const [k, v] of Object.entries(nextValues)) serverBaseline[k] = v; if (account.name !== undefined) serverBaseline.name = account.name; if (account.mobile !== undefined) serverBaseline.mobile = account.mobile; return true } catch (e) { alert(e.message || 'Could not save your profile. Please try again.'); return false } }
-    async function initProfile() { try { const ur = await fetch('/api/user', { credentials: 'include' }); if (!ur.ok) { location.replace('/auth.html#login'); return } const ud = await ur.json(), user = ud.user || {}; userId = user.id; if (!userId) { location.replace('/auth.html#login'); return } KEY = `ym_profile_draft_${userId}`; const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { D = saved.d || {}; if (saved.v === 2) { done = new Set(saved.done || []); act = Math.min(saved.act || 0, SECS.length - 1) } } if (new URLSearchParams(location.search).has('edit')) act = 0; const [pr, cr] = await Promise.all([fetch('/api/v2/profile', { credentials: 'include' }), fetch('/api/v2/attributes', { credentials: 'include' })]); if (!pr.ok) throw new Error('Unable to load your saved profile.'); const pd = await pr.json(); if (cr.ok) { const cd = await cr.json(); (cd.attributes || []).forEach(a => catalog[a.id] = a) } const account = pd.account || {}; if (account.name) D.name = account.name; if (account.mobile) D.mobile = account.mobile; serverBaseline.name = account.name || ''; serverBaseline.mobile = account.mobile || ''; for (const [key, attr] of Object.entries(ATTR)) { const fact = (pd.attributes || {})[attr]; if (fact && fact.value !== undefined) { const val = fromStored(key, fact.value); D[key] = val; serverBaseline[key] = toStored(key, val) } } profileReady = true; calcAge(); nav(); form(false); ring(); saveProfile(); const first = (user.name || account.name || '').trim().split(/\s+/)[0]; if (first) $('#nm').textContent = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase(); $('#acc').href = NEXT(); } catch (e) { console.error('Profile setup failed', e); alert(e.message || 'Unable to load your profile.'); } }
+    async function saveToSystem() { if (!userId) return false; const attributes = {}, nextValues = {}; for (const [key, attr] of Object.entries(ATTR)) { const hasValue = Object.prototype.hasOwnProperty.call(D, key), hasBaseline = Object.prototype.hasOwnProperty.call(serverBaseline, key); if (!hasValue && !hasBaseline) continue; const next = hasValue ? toStored(key, D[key]) : null, previous = serverBaseline[key]; if (JSON.stringify(next) !== JSON.stringify(previous)) attributes[attr] = next; nextValues[key] = next } const account = {}; if (Object.prototype.hasOwnProperty.call(D, 'name') && D.name !== serverBaseline.name) account.name = D.name.trim(); if (Object.prototype.hasOwnProperty.call(D, 'mobile') && D.mobile !== serverBaseline.mobile) account.mobile = D.mobile.trim(); if (!Object.keys(attributes).length && !Object.keys(account).length) return true; try { const r = await fetch(centerMode ? centerProfileEndpoint : '/api/v2/profile', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes, account }) }); const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.message || Object.values(data.errors || {}).join(', ') || data.error || 'Could not save your profile.'); for (const [k, v] of Object.entries(nextValues)) serverBaseline[k] = v; if (account.name !== undefined) serverBaseline.name = account.name; if (account.mobile !== undefined) serverBaseline.mobile = account.mobile; return true } catch (e) { alert(e.message || 'Could not save your profile. Please try again.'); return false } }
+    async function initProfile() { try {
+      if (centerMode) {
+        if (!/^YM-\d{1,12}$/i.test(centerMemberId)) throw new Error('A valid Cyber Center user ID is required.');
+        const pr = await fetch(centerProfileEndpoint, { credentials: 'include', cache: 'no-store' });
+        if (!pr.ok) { const err = await pr.json().catch(() => ({})); throw new Error(err.message || err.error || 'Unable to load this beneficiary profile.'); }
+        const pd = await pr.json(), account = pd.account || {}; userId = account.id;
+        if (!userId) throw new Error('This beneficiary record is missing its user ID.');
+        KEY = `ym_center_profile_draft_${centerMemberId}`;
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved) { D = saved.d || {}; if (saved.v === 2) { done = new Set(saved.done || []); act = Math.min(saved.act || 0, SECS.length - 1); } }
+        serverBaseline.name = account.name === 'New applicant' ? '' : (account.name || '');
+        serverBaseline.mobile = account.mobile || '';
+        if (account.name && account.name !== 'New applicant' && !D.name) D.name = account.name;
+        if (account.mobile && !D.mobile) D.mobile = account.mobile;
+        const cr = await fetch('/api/v2/attributes', { credentials: 'include' });
+        if (cr.ok) { const cd = await cr.json(); (cd.attributes || []).forEach(a => catalog[a.id] = a); }
+        for (const [key, attr] of Object.entries(ATTR)) { const fact = (pd.attributes || {})[attr]; if (fact && fact.value !== undefined) { const val = fromStored(key, fact.value); D[key] = val; serverBaseline[key] = toStored(key, val); } }
+        $$('.center-print').forEach(button => { button.hidden = false; button.addEventListener('click', openCenterPrintDialog); });
+        $('#mt').insertAdjacentHTML('afterend', '<span id="center-user-id" style="display:inline-flex;margin-top:8px;padding:5px 10px;border:1px solid var(--tilebd);border-radius:20px;color:var(--or2);font-size:12px;font-weight:700">Cyber Center User · ' + centerMemberId + '</span>');
+        $('#dt').textContent = 'Profile saved';
+        $('#done p').textContent = 'The beneficiary profile is saved. You can now run the questionnaire or print the profile form.';
+        $('#go').textContent = 'Return to Cyber Center'; $('#go').href = '/local_admin.html';
+      } else {
+        const ur = await fetch('/api/user', { credentials: 'include' }); if (!ur.ok) { location.replace('/auth.html#login'); return; }
+        const ud = await ur.json(), user = ud.user || {}; userId = user.id; if (!userId) { location.replace('/auth.html#login'); return; }
+        KEY = `ym_profile_draft_${userId}`; const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { D = saved.d || {}; if (saved.v === 2) { done = new Set(saved.done || []); act = Math.min(saved.act || 0, SECS.length - 1); } }
+        if (new URLSearchParams(location.search).has('edit')) act = 0;
+        const [pr, cr] = await Promise.all([fetch('/api/v2/profile', { credentials: 'include' }), fetch('/api/v2/attributes', { credentials: 'include' })]);
+        if (!pr.ok) throw new Error('Unable to load your saved profile.'); const pd = await pr.json();
+        if (cr.ok) { const cd = await cr.json(); (cd.attributes || []).forEach(a => catalog[a.id] = a); }
+        const account = pd.account || {}; if (account.name) D.name = account.name; if (account.mobile) D.mobile = account.mobile;
+        serverBaseline.name = account.name || ''; serverBaseline.mobile = account.mobile || '';
+        for (const [key, attr] of Object.entries(ATTR)) { const fact = (pd.attributes || {})[attr]; if (fact && fact.value !== undefined) { const val = fromStored(key, fact.value); D[key] = val; serverBaseline[key] = toStored(key, val); } }
+        const first = (user.name || account.name || '').trim().split(/\s+/)[0]; if (first) $('#nm').textContent = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase(); $('#acc').href = NEXT();
+      }
+      if (new URLSearchParams(location.search).has('edit')) act = 0;
+      profileReady = true; calcAge(); nav(); form(false); ring(); saveProfile();
+    } catch (e) { console.error('Profile setup failed', e); alert(e.message || 'Unable to load your profile.'); } }
     async function go(i) { if (!profileReady) return; closeMenu(); if (!(await saveToSystem())) return; act = i; saveProfile(); nav(); form(true); scrollTo({ top: 0, behavior: 'smooth' }) }
-    async function next() { if (!valid() || !profileReady) return; if (act === SECS.length - 1) { const missing = SECS.flatMap(vis).find(f => f.req && !filled(f)); if (missing) { act = SECS.findIndex(s => s.f.includes(missing)); nav(); form(true); scrollTo({ top: 0, behavior: 'smooth' }); alert(`Please complete the required field: ${missing.l}.`); return } } done.add(act); if (!(await saveToSystem())) { done.delete(act); return } saveProfile(); if (act < SECS.length - 1) { act++; nav(); form(true); scrollTo({ top: 0, behavior: 'smooth' }) } else { nav(); ring(); $('#done').classList.add('open'); $('#go').href = NEXT(); $('#go').focus() } }
+    async function next() { if (!valid() || !profileReady) return; if (act === SECS.length - 1) { const missing = SECS.flatMap(vis).find(f => f.req && !filled(f)); if (missing) { act = SECS.findIndex(s => s.f.includes(missing)); nav(); form(true); scrollTo({ top: 0, behavior: 'smooth' }); alert(`Please complete the required field: ${missing.l}.`); return } } done.add(act); if (!(await saveToSystem())) { done.delete(act); return } saveProfile(); if (act < SECS.length - 1) { act++; nav(); form(true); scrollTo({ top: 0, behavior: 'smooth' }) } else { nav(); ring(); $('#done').classList.add('open'); $('#go').href = centerMode ? '/local_admin.html' : NEXT(); $('#go').textContent = centerMode ? 'Return to Cyber Center' : 'See my schemes'; $('#go').focus() } }
+
+    const CENTER_PRINT_TEXT = {
+      en: {title:'Beneficiary Profile Form',subtitle:'Complete the fields that apply. Leave others blank.',name:'Full Name',id:'User ID',code:'Scan code',date:'Printed on',sections:{personal:'Personal Identity',economic:'Economic Profile',social:'Social Profile',work:'Occupation & Employment',edu:'Education',disability:'Disability',docs:'Documents & Verification'}},
+      hi: {title:'लाभार्थी प्रोफ़ाइल फ़ॉर्म',subtitle:'लागू होने वाले फ़ील्ड भरें। अन्य फ़ील्ड खाली छोड़ें।',name:'पूरा नाम',id:'उपयोगकर्ता आईडी',code:'स्कैन कोड',date:'प्रिंट की तारीख',sections:{personal:'व्यक्तिगत पहचान',economic:'आर्थिक प्रोफ़ाइल',social:'सामाजिक प्रोफ़ाइल',work:'व्यवसाय और रोजगार',edu:'शिक्षा',disability:'दिव्यांगता',docs:'दस्तावेज़ और सत्यापन'},labels:{'Date of Birth':'जन्म तिथि','Age':'आयु','Gender':'लिंग','Marital Status':'वैवाहिक स्थिति','Indian Citizen':'भारतीय नागरिक','Mobile Number':'मोबाइल नंबर','Residence Type':'निवास का प्रकार','State':'राज्य','District':'ज़िला','Block / Taluk':'ब्लॉक / तालुक','PIN Code':'पिन कोड','Address':'पता','Annual Personal Income':'वार्षिक व्यक्तिगत आय','Annual Family Income':'वार्षिक पारिवारिक आय','Income Slab':'आय वर्ग','Caste Category':'जाति वर्ग','Religion':'धर्म','Total Family Members':'परिवार के कुल सदस्य','Number of Children':'बच्चों की संख्या','Daughters':'बेटियाँ','Sons':'बेटे','Occupation':'व्यवसाय','Employment Status':'रोजगार की स्थिति','Highest Education Level':'उच्चतम शिक्षा स्तर','Education Status':'शिक्षा की स्थिति','Current Course':'वर्तमान पाठ्यक्रम','Disability Status':'दिव्यांगता की स्थिति','Documents Held':'उपलब्ध दस्तावेज़','Anything else we should know?':'अन्य जानकारी'}},
+      kn: {title:'ಫಲಾನುಭವಿಯ ಪ್ರೊಫೈಲ್ ಫಾರ್ಮ್',subtitle:'ಅನ್ವಯಿಸುವ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ. ಉಳಿದವುಗಳನ್ನು ಖಾಲಿ ಬಿಡಿ.',name:'ಪೂರ್ಣ ಹೆಸರು',id:'ಬಳಕೆದಾರ ಐಡಿ',code:'ಸ್ಕ್ಯಾನ್ ಕೋಡ್',date:'ಮುದ್ರಿಸಿದ ದಿನಾಂಕ',sections:{personal:'ವೈಯಕ್ತಿಕ ಗುರುತು',economic:'ಆರ್ಥಿಕ ವಿವರಗಳು',social:'ಸಾಮಾಜಿಕ ವಿವರಗಳು',work:'ಉದ್ಯೋಗ ಮತ್ತು ಕೆಲಸ',edu:'ಶಿಕ್ಷಣ',disability:'ಅಂಗವೈಕಲ್ಯ',docs:'ದಾಖಲೆಗಳು ಮತ್ತು ಪರಿಶೀಲನೆ'},labels:{'Date of Birth':'ಜನ್ಮ ದಿನಾಂಕ','Age':'ವಯಸ್ಸು','Gender':'ಲಿಂಗ','Marital Status':'ವೈವಾಹಿಕ ಸ್ಥಿತಿ','Indian Citizen':'ಭಾರತೀಯ ಪ್ರಜೆ','Mobile Number':'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ','Residence Type':'ವಾಸಸ್ಥಳದ ವಿಧ','State':'ರಾಜ್ಯ','District':'ಜಿಲ್ಲೆ','Block / Taluk':'ಬ್ಲಾಕ್ / ತಾಲ್ಲೂಕು','PIN Code':'ಪಿನ್ ಕೋಡ್','Address':'ವಿಳಾಸ','Annual Personal Income':'ವಾರ್ಷಿಕ ವೈಯಕ್ತಿಕ ಆದಾಯ','Annual Family Income':'ವಾರ್ಷಿಕ ಕುಟುಂಬ ಆದಾಯ','Income Slab':'ಆದಾಯ ವರ್ಗ','Caste Category':'ಜಾತಿ ವರ್ಗ','Religion':'ಧರ್ಮ','Total Family Members':'ಕುಟುಂಬದ ಒಟ್ಟು ಸದಸ್ಯರು','Number of Children':'ಮಕ್ಕಳ ಸಂಖ್ಯೆ','Daughters':'ಹೆಣ್ಣು ಮಕ್ಕಳು','Sons':'ಗಂಡು ಮಕ್ಕಳು','Occupation':'ವೃತ್ತಿ','Employment Status':'ಉದ್ಯೋಗ ಸ್ಥಿತಿ','Highest Education Level':'ಗರಿಷ್ಠ ಶಿಕ್ಷಣ ಮಟ್ಟ','Education Status':'ಶಿಕ್ಷಣ ಸ್ಥಿತಿ','Current Course':'ಪ್ರಸ್ತುತ ಕೋರ್ಸ್','Disability Status':'ಅಂಗವೈಕಲ್ಯ ಸ್ಥಿತಿ','Documents Held':'ಲಭ್ಯವಿರುವ ದಾಖಲೆಗಳು','Anything else we should know?':'ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ'}},
+      te: {title:'లబ్ధిదారుడి ప్రొఫైల్ ఫారం',subtitle:'వర్తించే వివరాలను పూరించండి. మిగతావి ఖాళీగా ఉంచండి.',name:'పూర్తి పేరు',id:'వినియోగదారు ID',code:'స్కాన్ కోడ్',date:'ముద్రించిన తేదీ',sections:{personal:'వ్యక్తిగత గుర్తింపు',economic:'ఆర్థిక వివరాలు',social:'సామాజిక వివరాలు',work:'వృత్తి మరియు ఉపాధి',edu:'విద్య',disability:'వైకల్యం',docs:'పత్రాలు మరియు ధృవీకరణ'},labels:{'Date of Birth':'పుట్టిన తేదీ','Age':'వయస్సు','Gender':'లింగం','Marital Status':'వైవాహిక స్థితి','Indian Citizen':'భారతీయ పౌరుడు','Mobile Number':'మొబైల్ నంబర్','Residence Type':'నివాస రకం','State':'రాష్ట్రం','District':'జిల్లా','Block / Taluk':'బ్లాక్ / తాలూకా','PIN Code':'పిన్ కోడ్','Address':'చిరునామా','Annual Personal Income':'వార్షిక వ్యక్తిగత ఆదాయం','Annual Family Income':'వార్షిక కుటుంబ ఆదాయం','Income Slab':'ఆదాయ వర్గం','Caste Category':'కుల వర్గం','Religion':'మతం','Total Family Members':'కుటుంబ సభ్యుల సంఖ్య','Number of Children':'పిల్లల సంఖ్య','Occupation':'వృత్తి','Employment Status':'ఉపాధి స్థితి','Highest Education Level':'గరిష్ఠ విద్యా స్థాయి','Education Status':'విద్యా స్థితి','Current Course':'ప్రస్తుత కోర్సు','Disability Status':'వైకల్య స్థితి','Documents Held':'ఉన్న పత్రాలు'}},
+      ta: {title:'பயனாளி சுயவிவரப் படிவம்',subtitle:'பொருந்தும் விவரங்களை நிரப்பவும். மற்றவற்றை காலியாக விடவும்.',name:'முழுப் பெயர்',id:'பயனர் அடையாள எண்',code:'ஸ்கேன் குறியீடு',date:'அச்சிட்ட தேதி',sections:{personal:'தனிப்பட்ட அடையாளம்',economic:'பொருளாதார விவரம்',social:'சமூக விவரம்',work:'தொழில் மற்றும் வேலை',edu:'கல்வி',disability:'மாற்றுத்திறன்',docs:'ஆவணங்கள் மற்றும் சரிபார்ப்பு'},labels:{'Date of Birth':'பிறந்த தேதி','Age':'வயது','Gender':'பாலினம்','Marital Status':'திருமண நிலை','Indian Citizen':'இந்திய குடிமகன்','Mobile Number':'கைபேசி எண்','Residence Type':'வசிப்பிடம் வகை','State':'மாநிலம்','District':'மாவட்டம்','Block / Taluk':'வட்டம் / தாலுகா','PIN Code':'அஞ்சல் குறியீடு','Address':'முகவரி','Annual Personal Income':'ஆண்டு தனிநபர் வருமானம்','Annual Family Income':'ஆண்டு குடும்ப வருமானம்','Income Slab':'வருமானப் பிரிவு','Caste Category':'சாதிப் பிரிவு','Religion':'மதம்','Total Family Members':'மொத்த குடும்ப உறுப்பினர்கள்','Number of Children':'குழந்தைகள் எண்ணிக்கை','Occupation':'தொழில்','Employment Status':'வேலை நிலை','Highest Education Level':'உயர்ந்த கல்வி நிலை','Education Status':'கல்வி நிலை','Current Course':'தற்போதைய பாடநெறி','Disability Status':'மாற்றுத்திறன் நிலை','Documents Held':'கைவசம் உள்ள ஆவணங்கள்'}},
+      ml: {title:'ഗുണഭോക്തൃ പ്രൊഫൈൽ ഫോം',subtitle:'ബാധകമായ വിവരങ്ങൾ പൂരിപ്പിക്കുക. മറ്റുള്ളവ ഒഴിച്ചിടുക.',name:'പൂർണ്ണ പേര്',id:'ഉപയോക്തൃ ഐഡി',code:'സ്കാൻ കോഡ്',date:'അച്ചടിച്ച തീയതി',sections:{personal:'വ്യക്തിഗത തിരിച്ചറിയൽ',economic:'സാമ്പത്തിക വിവരങ്ങൾ',social:'സാമൂഹിക വിവരങ്ങൾ',work:'തൊഴിലും ജോലിയും',edu:'വിദ്യാഭ്യാസം',disability:'വൈകല്യം',docs:'രേഖകളും പരിശോധനയും'},labels:{'Date of Birth':'ജനനത്തീയതി','Age':'പ്രായം','Gender':'ലിംഗം','Marital Status':'വൈവാഹിക നില','Indian Citizen':'ഇന്ത്യൻ പൗരൻ','Mobile Number':'മൊബൈൽ നമ്പർ','Residence Type':'താമസത്തിന്റെ തരം','State':'സംസ്ഥാനം','District':'ജില്ല','Block / Taluk':'ബ്ലോക്ക് / താലൂക്ക്','PIN Code':'പിൻ കോഡ്','Address':'വിലാസം','Annual Personal Income':'വാർഷിക വ്യക്തിഗത വരുമാനം','Annual Family Income':'വാർഷിക കുടുംബ വരുമാനം','Income Slab':'വരുമാന വിഭാഗം','Caste Category':'ജാതി വിഭാഗം','Religion':'മതം','Total Family Members':'കുടുംബാംഗങ്ങളുടെ എണ്ണം','Number of Children':'കുട്ടികളുടെ എണ്ണം','Occupation':'തൊഴിൽ','Employment Status':'തൊഴിൽ നില','Highest Education Level':'ഉയർന്ന വിദ്യാഭ്യാസ നില','Education Status':'വിദ്യാഭ്യാസ നില','Current Course':'നിലവിലെ കോഴ്‌സ്','Disability Status':'വൈകല്യ നില','Documents Held':'കൈവശമുള്ള രേഖകൾ'}},
+      bn: {title:'উপভোক্তার প্রোফাইল ফর্ম',subtitle:'প্রযোজ্য তথ্য পূরণ করুন। অন্যগুলি ফাঁকা রাখুন।',name:'পুরো নাম',id:'ব্যবহারকারী আইডি',code:'স্ক্যান কোড',date:'মুদ্রণের তারিখ',sections:{personal:'ব্যক্তিগত পরিচয়',economic:'অর্থনৈতিক তথ্য',social:'সামাজিক তথ্য',work:'পেশা ও কর্মসংস্থান',edu:'শিক্ষা',disability:'প্রতিবন্ধিতা',docs:'নথি ও যাচাই'},labels:{'Date of Birth':'জন্ম তারিখ','Age':'বয়স','Gender':'লিঙ্গ','Marital Status':'বৈবাহিক অবস্থা','Indian Citizen':'ভারতীয় নাগরিক','Mobile Number':'মোবাইল নম্বর','Residence Type':'বাসস্থানের ধরন','State':'রাজ্য','District':'জেলা','Block / Taluk':'ব্লক / তালুক','PIN Code':'পিন কোড','Address':'ঠিকানা','Annual Personal Income':'বার্ষিক ব্যক্তিগত আয়','Annual Family Income':'বার্ষিক পারিবারিক আয়','Income Slab':'আয়ের স্তর','Caste Category':'জাতি বিভাগ','Religion':'ধর্ম','Total Family Members':'পরিবারের মোট সদস্য','Number of Children':'সন্তানের সংখ্যা','Occupation':'পেশা','Employment Status':'কর্মসংস্থানের অবস্থা','Highest Education Level':'সর্বোচ্চ শিক্ষার স্তর','Education Status':'শিক্ষার অবস্থা','Current Course':'বর্তমান কোর্স','Disability Status':'প্রতিবন্ধিতার অবস্থা','Documents Held':'উপলব্ধ নথি'}},
+      mr: {title:'लाभार्थी प्रोफाइल फॉर्म',subtitle:'लागू असलेली माहिती भरा. इतर माहिती रिकामी ठेवा.',name:'पूर्ण नाव',id:'वापरकर्ता आयडी',code:'स्कॅन कोड',date:'छापल्याची तारीख',sections:{personal:'वैयक्तिक ओळख',economic:'आर्थिक माहिती',social:'सामाजिक माहिती',work:'व्यवसाय आणि रोजगार',edu:'शिक्षण',disability:'दिव्यांगत्व',docs:'कागदपत्रे आणि पडताळणी'},labels:{'Date of Birth':'जन्मतारीख','Age':'वय','Gender':'लिंग','Marital Status':'वैवाहिक स्थिती','Indian Citizen':'भारतीय नागरिक','Mobile Number':'मोबाईल क्रमांक','Residence Type':'निवासाचा प्रकार','State':'राज्य','District':'जिल्हा','Block / Taluk':'ब्लॉक / तालुका','PIN Code':'पिन कोड','Address':'पत्ता','Annual Personal Income':'वार्षिक वैयक्तिक उत्पन्न','Annual Family Income':'वार्षिक कौटुंबिक उत्पन्न','Income Slab':'उत्पन्न गट','Caste Category':'जात प्रवर्ग','Religion':'धर्म','Total Family Members':'कुटुंबातील एकूण सदस्य','Number of Children':'मुलांची संख्या','Occupation':'व्यवसाय','Employment Status':'रोजगार स्थिती','Highest Education Level':'शिक्षणाची सर्वोच्च पातळी','Education Status':'शिक्षण स्थिती','Current Course':'सध्याचा अभ्यासक्रम','Disability Status':'दिव्यांगत्व स्थिती','Documents Held':'उपलब्ध कागदपत्रे'}},
+      gu: {title:'લાભાર્થી પ્રોફાઇલ ફોર્મ',subtitle:'લાગુ પડતી વિગતો ભરો. બાકીની ખાલી રાખો.',name:'પૂરું નામ',id:'વપરાશકર્તા ID',code:'સ્કેન કોડ',date:'છાપ્યાની તારીખ',sections:{personal:'વ્યક્તિગત ઓળખ',economic:'આર્થિક વિગતો',social:'સામાજિક વિગતો',work:'વ્યવસાય અને રોજગાર',edu:'શિક્ષણ',disability:'દિવ્યાંગતા',docs:'દસ્તાવેજો અને ચકાસણી'},labels:{'Date of Birth':'જન્મ તારીખ','Age':'ઉંમર','Gender':'લિંગ','Marital Status':'વૈવાહિક સ્થિતિ','Indian Citizen':'ભારતીય નાગરિક','Mobile Number':'મોબાઇલ નંબર','Residence Type':'રહેઠાણનો પ્રકાર','State':'રાજ્ય','District':'જિલ્લો','Block / Taluk':'બ્લોક / તાલુકો','PIN Code':'પિન કોડ','Address':'સરનામું','Annual Personal Income':'વાર્ષિક વ્યક્તિગત આવક','Annual Family Income':'વાર્ષિક કુટુંબ આવક','Income Slab':'આવક વર્ગ','Caste Category':'જાતિ વર્ગ','Religion':'ધર્મ','Total Family Members':'કુટુંબના કુલ સભ્યો','Number of Children':'બાળકોની સંખ્યા','Occupation':'વ્યવસાય','Employment Status':'રોજગાર સ્થિતિ','Highest Education Level':'ઉચ્ચતમ શિક્ષણ સ્તર','Education Status':'શિક્ષણ સ્થિતિ','Current Course':'વર્તમાન અભ્યાસક્રમ','Disability Status':'દિવ્યાંગતા સ્થિતિ','Documents Held':'ઉપલબ્ધ દસ્તાવેજો'}},
+      pa: {title:'ਲਾਭਪਾਤਰੀ ਪ੍ਰੋਫ਼ਾਈਲ ਫਾਰਮ',subtitle:'ਲਾਗੂ ਵੇਰਵੇ ਭਰੋ। ਬਾਕੀ ਖਾਲੀ ਛੱਡੋ।',name:'ਪੂਰਾ ਨਾਮ',id:'ਵਰਤੋਂਕਾਰ ਆਈਡੀ',code:'ਸਕੈਨ ਕੋਡ',date:'ਛਾਪਣ ਦੀ ਮਿਤੀ',sections:{personal:'ਨਿੱਜੀ ਪਛਾਣ',economic:'ਆਰਥਿਕ ਵੇਰਵੇ',social:'ਸਮਾਜਿਕ ਵੇਰਵੇ',work:'ਕਿੱਤਾ ਅਤੇ ਰੁਜ਼ਗਾਰ',edu:'ਸਿੱਖਿਆ',disability:'ਅਪੰਗਤਾ',docs:'ਦਸਤਾਵੇਜ਼ ਅਤੇ ਤਸਦੀਕ'},labels:{'Date of Birth':'ਜਨਮ ਮਿਤੀ','Age':'ਉਮਰ','Gender':'ਲਿੰਗ','Marital Status':'ਵਿਆਹੁਤਾ ਸਥਿਤੀ','Indian Citizen':'ਭਾਰਤੀ ਨਾਗਰਿਕ','Mobile Number':'ਮੋਬਾਈਲ ਨੰਬਰ','Residence Type':'ਰਿਹਾਇਸ਼ ਦੀ ਕਿਸਮ','State':'ਰਾਜ','District':'ਜ਼ਿਲ੍ਹਾ','Block / Taluk':'ਬਲਾਕ / ਤਹਿਸੀਲ','PIN Code':'ਪਿਨ ਕੋਡ','Address':'ਪਤਾ','Annual Personal Income':'ਸਾਲਾਨਾ ਨਿੱਜੀ ਆਮਦਨ','Annual Family Income':'ਸਾਲਾਨਾ ਪਰਿਵਾਰਕ ਆਮਦਨ','Income Slab':'ਆਮਦਨ ਵਰਗ','Caste Category':'ਜਾਤੀ ਵਰਗ','Religion':'ਧਰਮ','Total Family Members':'ਪਰਿਵਾਰ ਦੇ ਕੁੱਲ ਮੈਂਬਰ','Number of Children':'ਬੱਚਿਆਂ ਦੀ ਗਿਣਤੀ','Occupation':'ਕਿੱਤਾ','Employment Status':'ਰੁਜ਼ਗਾਰ ਸਥਿਤੀ','Highest Education Level':'ਉੱਚਤਮ ਸਿੱਖਿਆ ਪੱਧਰ','Education Status':'ਸਿੱਖਿਆ ਸਥਿਤੀ','Current Course':'ਮੌਜੂਦਾ ਕੋਰਸ','Disability Status':'ਅਪੰਗਤਾ ਸਥਿਤੀ','Documents Held':'ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼'}}
+    };
+    const CODE39 = {'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','$':'nwnwnwnnn','/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn','*':'nwnnwnwnn'};
+    function code39Svg(text) {
+      const chars = '*' + text.toUpperCase().replace(/[^0-9A-Z.\- $/+%]/g, '') + '*'; let x = 10, bars = '';
+      for (const ch of chars) { const pattern = CODE39[ch]; if (!pattern) continue; for (let i=0;i<pattern.length;i++) { const width = pattern[i] === 'w' ? 3 : 1; if (i % 2 === 0) bars += `<rect x="${x}" y="0" width="${width}" height="52"/>`; x += width; } x += 1; }
+      x += 10;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x} 52" role="img" aria-label="Code 39 ${centerMemberId}"><rect width="100%" height="100%" fill="white"/>${bars}</svg>`;
+    }
+    function renderCenterPrintLanguagePicker() {
+      const picker = $('#center-language-picker'), trigger = $('#center-print-language-trigger');
+      const list = $('#center-print-language-options'), value = $('#center-print-language-value'), hidden = $('#center-print-language');
+      let selected = LANGS.some(([code]) => code === lang) ? lang : 'en';
+      const selectLanguage = code => { selected = code; hidden.value = code; value.textContent = (LANGS.find(([c]) => c === code) || LANGS[0])[1]; list.querySelectorAll('[role="option"]').forEach(option => option.setAttribute('aria-selected', String(option.dataset.language === code))); };
+      list.innerHTML = LANGS.map(([code, label, short]) => `<button type="button" role="option" class="center-language-option" data-language="${code}" aria-selected="${code === selected}"><span lang="${code}">${label}</span><span class="language-code">${short}</span></button>`).join(''); selectLanguage(selected);
+      trigger.onclick = event => { event.stopPropagation(); const open = trigger.getAttribute('aria-expanded') !== 'true'; trigger.setAttribute('aria-expanded', String(open)); list.hidden = !open; if (open) list.querySelector(`[data-language="${selected}"]`)?.focus(); };
+      list.querySelectorAll('[role="option"]').forEach(option => option.onclick = () => { selectLanguage(option.dataset.language); list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); });
+      trigger.onkeydown = event => { if (['ArrowDown', 'Enter', ' '].includes(event.key)) { event.preventDefault(); trigger.click(); } else if (event.key === 'Escape') { list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); } };
+      list.onkeydown = event => { const options = [...list.querySelectorAll('[role="option"]')], index = options.indexOf(document.activeElement); if (event.key === 'Escape') { list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); options[(index + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length]?.focus(); } };
+      if (!picker.dataset.outsideListener) { document.addEventListener('click', event => { if (!picker.contains(event.target)) { list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); } }); picker.dataset.outsideListener = '1'; }
+    }
+    function openCenterPrintDialog() { if (!centerMode) return; $('#center-print-error').textContent = ''; renderCenterPrintLanguagePicker(); $('#center-print-dialog').classList.add('open'); }
+    $('#center-print-cancel').onclick = () => $('#center-print-dialog').classList.remove('open');
+    $('#center-print-confirm').onclick = () => printCenterProfileForm($('#center-print-language').value);
+    function printAnswerMarkup(field) {
+      if (field.sel || field.multi) {
+        const choices = field.sel || field.multi;
+        return `<div class="choices">${choices.map(choice => `<span class="choice"><i class="tickbox" aria-hidden="true"></i><span>${escapeHtml(choice)}</span></span>`).join('')}</div>`;
+      }
+      const sizes = { name: 24, dob: 8, mobile: 10, pin: 6, income: 12, faminc: 12, disabpct: 3, notes: 36, addr: 36, district: 22, block: 22, fatherocc: 20, motherocc: 20, course: 22, inst: 20 };
+      const count = sizes[field.k] || 20;
+      return `<div class="answer-boxes" aria-label="Write one character in each box">${Array.from({ length: count }, () => '<i class="letter-box"></i>').join('')}</div>`;
+    }
+    function printCenterProfileForm(language) {
+      const error = $('#center-print-error'); error.textContent = '';
+      try {
+      const text = CENTER_PRINT_TEXT[language] || CENTER_PRINT_TEXT.en;
+      const translatedLabels = text.labels || {};
+      const sections = SECS.map(section => `<section><h2>${escapeHtml(text.sections[section.id] || section.t)}</h2><div class="fields">${section.f.filter(field => !field.calc).map(field => `<div class="field"><div class="label">${escapeHtml(translatedLabels[field.l] || field.l)}</div>${printAnswerMarkup(field)}</div>`).join('')}</div></section>`).join('');
+      const html = `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(text.title)} · ${centerMemberId}</title><style>
+        @page{size:A4;margin:0}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:11px Arial,Helvetica,sans-serif;color:#171717;background:#fff}.paper{width:100%;max-width:182mm;margin:0 auto;padding:2mm;overflow:hidden}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #f97316;padding:0 0 8px;min-width:0}.brand{font-size:18px;font-weight:800}.sub{color:#555;margin-top:4px;line-height:1.35}.idbox{text-align:right;flex:none;max-width:45%}.idbox strong{display:block;font-size:15px;color:#d85c00}.barcode{width:min(54mm,100%);height:12mm;margin:5px 0 2px auto}.barcode svg{width:100%;height:100%}.scantext{font:9px monospace;letter-spacing:1px}.date{font-size:9px;color:#666;margin-top:4px}h1{font-size:18px;margin:9px 0 4px;overflow-wrap:anywhere}section{margin:10px 0 0;break-inside:auto;min-width:0}h2{font-size:12px;color:#a34808;border-bottom:1px solid #ddd;padding-bottom:4px;margin:0 0 6px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;min-width:0}.field{min-width:0;min-height:40px;border:1px solid #aaa;border-radius:3px;padding:5px 6px;break-inside:avoid}.label{font-weight:700;font-size:10px;line-height:1.25;margin-bottom:5px;overflow-wrap:anywhere}.answer-boxes{display:flex;flex-wrap:wrap;align-items:center;gap:1px;min-height:14px}.letter-box{display:inline-block;width:13px;height:16px;border:1px solid #666;background:#fff}.choices{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:flex-start}.choice{display:inline-flex;align-items:flex-start;gap:4px;max-width:100%;line-height:1.25}.choice span{overflow-wrap:anywhere}.tickbox{display:inline-block;flex:none;width:11px;height:11px;border:1px solid #333;border-radius:1px;margin-top:1px}.note{font-size:8px;color:#666;margin-top:9px;line-height:1.35}@media screen{body{background:#e9e9e9;padding:12px}.paper{background:#fff;padding:8mm;box-shadow:0 2px 14px #0002}}@media print{body{padding:14mm!important}.paper{max-width:182mm;padding:1mm;overflow:visible}.fields{gap:5px 7px}.field{padding:4px 5px}.letter-box{width:12px;height:15px}}
+      </style></head><body><main class="paper"><header class="head"><div><div class="brand">YojanaMitra</div><div class="sub">${escapeHtml(text.title)}<br>${escapeHtml(text.subtitle)}</div></div><div class="idbox"><span>${escapeHtml(text.id)}</span><strong>${centerMemberId}</strong><div class="barcode">${code39Svg(centerMemberId)}</div><div class="scantext">*${centerMemberId}*</div><div class="date">${escapeHtml(text.date)}: ${new Date().toLocaleDateString()}</div></div></header><h1>${escapeHtml(text.title)}</h1>${sections}<p class="note">Keep the user ID and barcode visible. Write one character in each box and mark choices clearly.</p></main></body></html>`;
+      const printSafeHtml = html.replace('</style>', '@page{size:A4;margin:10mm 4mm 4mm}@media print{body{padding:0!important}.paper{max-width:none;padding:8mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}}section{break-inside:avoid-page;page-break-inside:avoid}section h2{break-after:avoid-page;page-break-after:avoid}</style>');
+      const frame = document.createElement('iframe'); frame.title = 'Printable beneficiary profile'; frame.setAttribute('aria-hidden', 'true');
+      frame.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:.01;pointer-events:none;'; document.body.appendChild(frame);
+      if (!frame.contentWindow) throw new Error('Print preview could not be created.');
+      const printUrl = URL.createObjectURL(new Blob([printSafeHtml], { type: 'text/html;charset=utf-8' }));
+      frame.onload = () => {
+        try { frame.contentWindow.addEventListener('afterprint', () => { URL.revokeObjectURL(printUrl); frame.remove(); }, { once: true }); frame.contentWindow.focus(); frame.contentWindow.print(); $('#center-print-dialog').classList.remove('open'); }
+        catch (e) { console.error('Cyber Center print preview failed', e); URL.revokeObjectURL(printUrl); frame.remove(); error.textContent = 'Could not open the print preview. Please try again.'; }
+      };
+      frame.onerror = () => { URL.revokeObjectURL(printUrl); frame.remove(); error.textContent = 'Could not load the print preview. Please try again.'; };
+      frame.src = printUrl;
+      setTimeout(() => { URL.revokeObjectURL(printUrl); frame.remove(); }, 120000);
+      } catch (e) { console.error('Cyber Center profile print failed', e); error.textContent = 'Could not open the print preview. Please try again.'; }
+    }
     $('#save').onclick = $('#save2').onclick = next; $('#back').onclick = $('#back2').onclick = () => act > 0 && go(act - 1);
     $('#frm').addEventListener('submit', e => { e.preventDefault(); next() }); $('#frm').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); next() } });
     /* header: theme, language, menu, account */
     const ti = () => { const l = document.documentElement.getAttribute('data-theme') === 'light'; $('#thmi').setAttribute('href', l ? '#i-moon' : '#i-sun') }; ti();
     $('#thm').onclick = () => { const l = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', l); try { localStorage.setItem('ym_theme', l) } catch (e) { } ti() };
-    const LANGS = [['en', 'English', 'EN'], ['hi', 'हिन्दी', 'HI'], ['kn', 'ಕನ್ನಡ', 'KN'], ['te', 'తెలుగు', 'TE'], ['ta', 'தமிழ்', 'TA'], ['ml', 'മലയാളം', 'ML'], ['bn', 'বাংলা', 'BN'], ['mr', 'मराठी', 'MR']];
     let lang = 'en'; try { lang = localStorage.getItem('ym_lang') || 'en' } catch (e) { }
     function setLang(c) { lang = c; try { localStorage.setItem('ym_lang', c) } catch (e) { } $$('#lgd button').forEach(b => b.classList.toggle('sel', b.dataset.c == c)); if (window.YMTranslate) window.YMTranslate.set(c) }
     window.gtInit = () => { if (window.YMTranslate) window.YMTranslate.init() };

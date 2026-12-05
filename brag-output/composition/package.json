@@ -1,0 +1,11 @@
+{
+  "name": "comp-tmp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.12 preview",
+    "check": "npx --yes hyperframes@0.10.12 check",
+    "render": "npx --yes hyperframes@0.10.12 render",
+    "share": "npx --yes hyperframes@0.10.12 share"
+  }
+}

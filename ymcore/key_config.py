@@ -13,7 +13,7 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 _ROOT = Path(__file__).resolve().parent.parent
-_KEY_NAMES = ("NVIDIA_API_KEY", "GEMINI_API_KEY")
+_KEY_NAMES = ("NVIDIA_API_KEY", "NVIDIA_INTEGRATED_API_KEY", "GEMINI_API_KEY", "FREELLMAPI_API_KEY")
 _lock = threading.RLock()
 _base_env: dict[str, str | None] | None = None
 _signature: tuple | None = None
@@ -51,7 +51,10 @@ def refresh_api_keys() -> set[str]:
         values = dotenv_values(path) if signature[1] is not None else {}
         changed: set[str] = set()
         for name in _KEY_NAMES:
-            value = values.get(name)
+            # Parallel extraction workers receive a distinct key in NVIDIA_API_KEY.
+            # Do not replace it with the shared local key-file value.
+            worker_key_override = os.getenv("YM_NVIDIA_WORKER_KEY_OVERRIDE") == "1"
+            value = None if worker_key_override and name.startswith("NVIDIA_") else values.get(name)
             value = value.strip() if isinstance(value, str) else ""
             effective = value or _base_env.get(name)
             current = os.environ.get(name)

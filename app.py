@@ -128,8 +128,8 @@ app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable static file caching for d
 db = SQLAlchemy(app)
 CORS(app, supports_credentials=True)
 
-# File Upload Config
-UPLOAD_FOLDER = 'static/uploads/documents'
+# File Upload Config (stored outside static/ so uploads are never served unauthenticated)
+UPLOAD_FOLDER = os.path.join('instance', 'uploads', 'documents')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
 # Only create upload folder in writable environments (not on Vercel serverless)
 try:
@@ -216,7 +216,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 # Secure Session Settings (Enable in Production)
-if os.getenv('RENDER') or os.getenv('FLASK_ENV') == 'production':
+if os.getenv('RENDER') or os.getenv('VERCEL') or os.getenv('FLASK_ENV') == 'production':
     app.config['SESSION_COOKIE_SECURE'] = True
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     print("🔒 Applied Secure Session Config for Production")
@@ -227,7 +227,41 @@ def add_security_headers(response):
     response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
     # COEP: unsafe-none is usually okay for GSI, but 'credentialless' or 'require-corp' might be needed for high isolation
     # For now,COOP is the most critical for the popup to communicate back to the opener.
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
+    response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    response.headers.setdefault('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
+    # A strict Content-Security-Policy is intentionally not set: the pages rely on inline
+    # scripts/handlers, so a policy would need a nonce/hash migration first.
     return response
+
+
+# ----------------- Login brute-force protection -----------------
+# Simple in-process sliding window. Deployments running multiple workers should put a
+# shared limiter (Redis / reverse-proxy rate limit) in front; this still stops single-host abuse.
+_LOGIN_FAILS = {}
+_LOGIN_WINDOW_S = float(os.getenv('LOGIN_RATE_WINDOW_S', '300'))
+_LOGIN_MAX_PER_IP = int(os.getenv('LOGIN_RATE_MAX_PER_IP', '10'))
+_LOGIN_MAX_PER_EMAIL = int(os.getenv('LOGIN_RATE_MAX_PER_EMAIL', '5'))
+
+
+def _login_rate_limited(ip, email):
+    now = time.time()
+    cutoff = now - _LOGIN_WINDOW_S
+    for key in list(_LOGIN_FAILS):
+        _LOGIN_FAILS[key] = [t for t in _LOGIN_FAILS[key] if t > cutoff]
+        if not _LOGIN_FAILS[key]:
+            _LOGIN_FAILS.pop(key, None)
+    ip_hits = _LOGIN_FAILS.get(('ip', ip), [])
+    email_hits = _LOGIN_FAILS.get(('email', email), [])
+    return len(ip_hits) >= _LOGIN_MAX_PER_IP or len(email_hits) >= _LOGIN_MAX_PER_EMAIL
+
+
+def _login_note_failure(ip, email):
+    now = time.time()
+    _LOGIN_FAILS.setdefault(('ip', ip), []).append(now)
+    if email:
+        _LOGIN_FAILS.setdefault(('email', email), []).append(now)
 
 # ----------------- SendGrid Setup -----------------
 import sendgrid
@@ -461,10 +495,17 @@ def get_config():
         'public_app_url': os.getenv('PUBLIC_APP_URL') or os.getenv('RENDER_EXTERNAL_URL', '')
     })
 
+def _session_user_id():
+    """Return the logged-in standard user's ID, or None for unauthenticated/admin sessions."""
+    if session.get('user_type', 'user') != 'user':
+        return None
+    return session.get('user_id')
+
+
 @app.route('/api/profile', methods=['GET'])
 def get_profile_for_desktop():
     """Return the current user's profile for the Electron Portal Helper desktop widget."""
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
 
@@ -505,19 +546,51 @@ def get_profile_for_desktop():
 
 @app.route('/api/auth/google', methods=['POST'])
 def google_auth():
-    """Verify Google ID token and log user in"""
-    data = request.json
-    token = data.get('credential')
-    if not token:
-        return jsonify({'error': 'No token provided'}), 400
-        
+    """Verify a Google ID or access token and log the user in."""
+    data = request.get_json(silent=True) or {}
+    credential = data.get('credential')
+    access_token = data.get('access_token')
+    if not credential and not access_token:
+        return jsonify({'error': 'Missing credential.'}), 400
+
     try:
-        # Client ID for YojanaMitra (Pulled from .env)
+        # Client ID for YojanaMitra (pulled from .env).
         CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', "886008127383-v80l90m0uukpgov20n0223n748ivcc5d.apps.googleusercontent.com")
-        idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), CLIENT_ID)
-        
-        email = idinfo['email']
-        name = idinfo.get('name', email.split('@')[0])
+
+        if access_token:
+            # Access tokens are opaque: ask Google for token metadata and profile.
+            # Never accept browser-supplied identity fields as proof of identity.
+            import requests
+
+            token_info_response = requests.get(
+                'https://oauth2.googleapis.com/tokeninfo',
+                params={'access_token': access_token}, timeout=8,
+            )
+            if token_info_response.status_code != 200:
+                return jsonify({'error': 'Google verification failed.'}), 401
+            token_info = token_info_response.json()
+            if token_info.get('aud') != CLIENT_ID and token_info.get('azp') != CLIENT_ID:
+                return jsonify({'error': 'Google verification failed.'}), 401
+
+            profile_response = requests.get(
+                'https://www.googleapis.com/oauth2/v3/userinfo',
+                headers={'Authorization': f'Bearer {access_token}'}, timeout=8,
+            )
+            if profile_response.status_code != 200:
+                return jsonify({'error': 'Google verification failed.'}), 401
+            profile = profile_response.json()
+            if (not profile.get('email') or
+                    str(profile.get('email_verified')).lower() != 'true'):
+                return jsonify({'error': 'Google verification failed.'}), 401
+            email = profile['email'].lower().strip()
+            name = profile.get('name') or email.split('@')[0]
+        else:
+            # Keep the existing ID-token flow unchanged.
+            idinfo = id_token.verify_oauth2_token(credential, google_requests.Request(), CLIENT_ID)
+            if not idinfo.get('email') or not idinfo.get('email_verified'):
+                return jsonify({'error': 'Google verification failed.'}), 401
+            email = idinfo['email'].lower().strip()
+            name = idinfo.get('name', email.split('@')[0])
         
         user = User.query.filter_by(email=email).first()
         if not user:
@@ -529,6 +602,7 @@ def google_auth():
             db.session.commit()
             print(f"🆕 Created new user via Google: {email}")
         
+        session.clear()
         session['user_id'] = user.id
         session['user_name'] = user.name
         session['user_type'] = 'user'
@@ -544,7 +618,7 @@ def google_auth():
 @app.route('/api/view-document/<int:doc_id>')
 def view_document(doc_id):
     """Securely serve document without exposing path"""
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     print(f"📡 view_document: doc_id={doc_id}, session user_id={user_id}, user_type={session.get('user_type')}")
     
     if not user_id:
@@ -623,23 +697,97 @@ def api_classify_schemes():
 
 # ============ CONDITIONS DATA ENDPOINT ============
 _conditions_cache = None
+_COND_AGE_FIELDS = {'age', 'min_age', 'max_age'}
+_COND_INCOME_FIELDS = {'annual_income', 'annual_family_income', 'family_income', 'income'}
+
+
+def _conditions_from_db():
+    """Rebuild the legacy flat condition map from the authoritative `conditions` table.
+
+    The static all_extracted_conditions.json is not shipped with every deployment, but the
+    same conditions are persisted for matching. Only shapes the client evaluator understands
+    are emitted; any condition it cannot represent marks the scheme for custom verification so
+    a scheme is never reported eligible on incomplete evidence.
+    """
+    out = {}
+    rows = db.session.query(Condition.scheme_id, Condition.field, Condition.operator,
+                            Condition.value, Condition.is_ambiguous).all()
+    for sid, field, op, raw, ambiguous in rows:
+        try:
+            val = json.loads(raw)
+        except Exception:
+            val = raw
+        flat = out.setdefault(sid, {})
+
+        def _verify():
+            flat['custom_verification_required'] = True
+            flat.setdefault('custom_verification_reason', 'custom_criteria')
+
+        if ambiguous:
+            _verify()
+            continue
+        if op in ('one_of', 'in'):
+            new = list(val) if isinstance(val, (list, tuple)) else [val]
+        elif op == 'eq':
+            new = val
+        elif op == 'boolean':
+            new = val if isinstance(val, bool) else str(val).strip().lower() in ('true', '1', 'yes')
+        elif op in ('gte', 'lte') and field in _COND_AGE_FIELDS:
+            key = 'min_age' if op == 'gte' else 'max_age'
+            if key in flat and flat[key] != val:
+                _verify()
+                continue
+            flat[key] = val
+            continue
+        elif op in ('gte', 'lte') and field in _COND_INCOME_FIELDS:
+            key = 'income_annual_min' if op == 'gte' else 'income_annual_max'
+            if key in flat and flat[key] != val:
+                _verify()
+                continue
+            flat[key] = val
+            continue
+        else:
+            # neq / not_one_of / exists / not_exists / gt / lt / range: not representable
+            _verify()
+            continue
+        if field in flat and flat[field] != new:
+            _verify()
+            continue
+        flat[field] = new
+    return out
+
 
 @app.route('/api/conditions', methods=['GET'])
 def get_all_conditions():
     """
-    Serves all_extracted_conditions.json — the single source of truth for
-    client-side eligibility classification.
-    Covers all 4,225 schemes with ~25 conditions each.
+    Serves the conditions map used by client-side eligibility classification.
+
+    Source order: the bundled all_extracted_conditions.json when present, otherwise the
+    persisted `conditions` table (same data the matching engine scores against).
     """
     global _conditions_cache
-    if _conditions_cache is None:
+    if _conditions_cache is None or request.args.get('refresh') == '1':
         conditions_path = os.path.join(app.root_path, 'all_extracted_conditions.json')
-        try:
-            with open(conditions_path, 'r', encoding='utf-8', errors='replace') as f:
-                _conditions_cache = json.load(f)
-        except Exception as e:
-            logger.error(f"Failed to load conditions file: {e}")
+        loaded = None
+        if os.path.exists(conditions_path):
+            try:
+                with open(conditions_path, 'r', encoding='utf-8', errors='replace') as f:
+                    loaded = json.load(f)
+            except Exception as e:
+                logger.error(f"Failed to load conditions file: {e}")
+        if loaded is None:
+            try:
+                built = _conditions_from_db()
+                loaded = {str(k): {'conditions': v, '_source': 'conditions_table'}
+                          for k, v in built.items() if v}
+                logger.info(f"/api/conditions: served {len(loaded)} schemes from the conditions table")
+            except Exception as e:
+                logger.exception("Failed to rebuild conditions from database")
+                db.session.rollback()
+                loaded = None
+        if not loaded:
             return jsonify({'error': 'Conditions data unavailable'}), 503
+        _conditions_cache = loaded
 
     from flask import make_response
     resp = make_response(jsonify(_conditions_cache))
@@ -1737,23 +1885,36 @@ def serve_scrolly_video():
 
 @app.route('/<path:filename>')
 def serve_static(filename):
+    normalized = filename.replace('\\', '/').lstrip('/')
+    if normalized == 'uploads' or normalized.startswith('uploads/'):
+        return jsonify({'error': 'Forbidden'}), 403
     return send_from_directory('static', filename)
 
 # ----------------- User Auth Routes -----------------
 @app.route('/api/register', methods=['POST'])
 def register():
-    data = request.json
+    data = request.get_json(silent=True) or {}
     if not data.get('name') or not data.get('email') or not data.get('password'):
         return jsonify({'error': 'Missing required fields'}), 400
-    
-    email = data['email'].lower().strip()
+
+    email = str(data['email']).lower().strip()
+    if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email) or len(email) > 254:
+        return jsonify({'error': 'Enter a valid email address'}), 400
+    if len(str(data['password'])) < 8:
+        return jsonify({'error': 'Password must be at least 8 characters'}), 400
+    mobile = str(data.get('mobile') or '').strip()
+    if mobile:
+        digits = ''.join(ch for ch in mobile if ch.isdigit() or ch == '+')
+        if len(digits.lstrip('+')) < 10 or len(digits) > 15:
+            return jsonify({'error': 'Enter a valid mobile number'}), 400
+        mobile = digits
     if User.query.filter_by(email=email).first():
         return jsonify({'error': 'Email already registered'}), 400
     user = User(
         name=data['name'],
         email=email,
         password_hash=generate_password_hash(data['password']),
-        mobile=data.get('mobile', '')
+        mobile=mobile
     )
     db.session.add(user)
     db.session.commit()
@@ -1761,10 +1922,14 @@ def register():
 
 @app.route('/api/login', methods=['POST'])
 def login():
-    data = request.json
-    email = data.get('email', '').lower().strip()
+    data = request.get_json(silent=True) or {}
+    email = str(data.get('email') or '').lower().strip()
     password = data.get('password')
-    
+
+    client_ip = (request.headers.get('X-Forwarded-For') or request.remote_addr or '').split(',')[0].strip()
+    if _login_rate_limited(client_ip, email):
+        return jsonify({'error': 'Too many failed login attempts. Try again later.'}), 429
+
     safe_print(f"DEBUG: Login attempt for {email}")
     
     # Check if Admin
@@ -1773,7 +1938,7 @@ def login():
         safe_print(f"DEBUG: Admin found for {email}")
         if check_password_hash(admin.password_hash, password):
             session.clear()
-            session['user_id'] = admin.id
+            session['admin_id'] = admin.id
             session['user_type'] = 'admin'
             safe_print(f"DEBUG: Admin login successful for {email}")
             return jsonify({
@@ -1803,6 +1968,7 @@ def login():
     else:
         safe_print(f"DEBUG: No user found for {email}")
 
+    _login_note_failure(client_ip, email)
     return jsonify({'error': 'Invalid email or password'}), 401
 
 @app.route('/logout')
@@ -2108,7 +2274,7 @@ OUTPUT STRICT JSON ARRAY ONLY (no markdown):
 
 @app.route('/api/documents/upload', methods=['POST'])
 def upload_document():
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     
@@ -2172,7 +2338,7 @@ def upload_too_large(_error):
 
 @app.route('/api/documents', methods=['GET'])
 def get_user_documents():
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     
@@ -2181,7 +2347,7 @@ def get_user_documents():
 
 @app.route('/api/documents/<int:doc_id>', methods=['POST'])
 def delete_document(doc_id):
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     
@@ -2756,7 +2922,7 @@ def calculate_profile_score(user):
 
 @app.route('/api/profile', methods=['POST'])
 def save_profile():
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     user = db.session.get(User, user_id)
@@ -3119,6 +3285,25 @@ def distill_questions_api():
         fallback = [{"uid": f"YM-Q-{i+1}", "text": q['question'], "answerType": "yesno", "matches": [i]} for i, q in enumerate(raw_questions)]
         return jsonify(fallback), 200
 
+# Readiness items that only say the profile lacks a detail must never be a hard
+# failure: the dashboard moves any "error" item to the ineligible bucket, so an
+# unknown fact would silently become a rejection.
+_READINESS_UNKNOWN_ONLY = re.compile(
+    r"\b(?:does not (?:indicate|confirm|provide|contain|specify|mention|state|show|include)|"
+    r"not (?:provided|specified|mentioned|confirmed|available|stated|indicated)|"
+    r"no (?:information|details?|evidence|indication)|"
+    r"cannot be (?:verified|confirmed|determined)|"
+    r"insufficient (?:information|data))\b", re.I)
+
+
+def _readiness_downgrade_unknown(item):
+    """Treat a stated absence of information as an open question, not a failure."""
+    if str(item.get('type') or '').lower() in ('error', 'fail') and \
+            _READINESS_UNKNOWN_ONLY.search(str(item.get('text') or '')):
+        item['type'] = 'warning'
+    return item
+
+
 @app.route('/api/schemes/<int:scheme_id>/readiness-ai', methods=['POST', 'GET'])
 def analyze_scheme_readiness_ai(scheme_id):
     """
@@ -3256,6 +3441,7 @@ def analyze_scheme_readiness_ai(scheme_id):
                 item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
                 if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
                     item['type'] = 'warning'
+                _readiness_downgrade_unknown(item)
                 item_title_key = re.sub(r'[^a-z0-9]+', '_', item['title'].lower()).strip('_')
                 item_detail = ' '.join(str(item.get(k) or '') for k in ('text', 'description', 'reason'))
                 unrestricted_visitors = re.search(
@@ -3301,6 +3487,7 @@ def analyze_scheme_readiness_ai(scheme_id):
                         item['type'] = str(item.get('type') or item.get('status') or 'warning').lower()
                         if item['type'] not in {'success', 'warning', 'error', 'info', 'pass', 'fail', 'partial'}:
                             item['type'] = 'warning'
+                        _readiness_downgrade_unknown(item)
                         item_title_key = re.sub(r'[^a-z0-9]+', '_', item['title'].lower()).strip('_')
                         item_detail = ' '.join(str(item.get(k) or '') for k in ('text', 'description', 'reason'))
                         unrestricted_visitors = re.search(
@@ -4044,11 +4231,27 @@ Return ONLY a valid JSON array. No markdown, no explanation.
     }), 200
 
 # ----------------- Check Eligibility (no login) -----------------
+# The legacy guest scan is O(all schemes) and takes minutes on a full catalogue. Only one may
+# run at a time so it cannot be used to exhaust the worker pool; see PERFORMANCE_REPORT.md for
+# the recommended replacement with the v2 engine.
+_check_eligibility_lock = threading.Lock()
+
+
 @app.route('/api/check-eligibility', methods=['POST'])
 def check_eligibility():
     """Check eligibility without requiring login"""
-    data = request.json
+    if not _check_eligibility_lock.acquire(blocking=False):
+        return jsonify({'error': 'A full eligibility scan is already running. Please retry shortly.'}), 429
+    try:
+        return _check_eligibility_scan(request.get_json(silent=True) or {})
+    finally:
+        _check_eligibility_lock.release()
+
+
+def _check_eligibility_scan(data):
     class TempUser:
+        id = None
+
         def __init__(self, data):
             try:
                 self.age = int(data.get('age')) if data.get('age') else None
@@ -4111,6 +4314,9 @@ def check_eligibility():
     from app.engine_compat import get_orchestrator
     orch = get_orchestrator(app.config)
     schemes = Scheme.query.all()
+    # A guest has no saved answers: skip the per-scheme clarification lookup entirely
+    # (it previously raised on every scheme and cost one DB query each).
+    no_prior_answers = set()
 
     recommendations = []
     possible_schemes = []
@@ -4120,7 +4326,8 @@ def check_eligibility():
     # First-pass: identify all matching schemes
     for scheme in schemes:
         try:
-            eo = orch.evaluate_single_scheme(scheme, temp_user, use_cache=False)
+            eo = orch.evaluate_single_scheme(scheme, temp_user, use_cache=False,
+                                              user_disqualifications=no_prior_answers)
         except Exception:
             eo = None
         
@@ -4296,7 +4503,7 @@ def run_deep_analysis():
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     
-    data = request.json
+    data = request.get_json(silent=True) or {}
     scheme_ids = data.get('scheme_ids', [])
     if not scheme_ids:
         return jsonify({'error': 'No schemes provided'}), 400
@@ -4868,7 +5075,7 @@ def get_verified_cache():
 @app.route('/api/schemes/verified-cache', methods=['POST'])
 def save_verified_cache():
     """Save deep-analysis-verified schemes to DB after a run."""
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     user = db.session.get(User, user_id)
@@ -4891,7 +5098,7 @@ def save_verified_cache():
 @app.route('/api/schemes/verified-cache', methods=['DELETE'])
 def delete_verified_cache():
     """Clear user's deep-analysis-verified cache."""
-    user_id = session.get('user_id')
+    user_id = _session_user_id()
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
     user = db.session.get(User, user_id)
@@ -4932,16 +5139,23 @@ def get_user_eligibility_verdicts():
 def admin_login():
     print("Admin login request received")
     try:
-        data = request.json
-        print(f"Login attempt for: {data.get('email')}")
-        admin = Admin.query.filter_by(email=data['email']).first()
+        data = request.get_json(silent=True) or {}
+        email = str(data.get('email') or '').lower().strip()
+        password = str(data.get('password') or '')
+        client_ip = (request.headers.get('X-Forwarded-For') or request.remote_addr or '').split(',')[0].strip()
+        if _login_rate_limited(client_ip, email):
+            return jsonify({'error': 'Too many failed login attempts. Try again later.'}), 429
+        print(f"Login attempt for: {email}")
+        admin = Admin.query.filter_by(email=email).first()
         
         if not admin:
             print("Admin user not found")
+            _login_note_failure(client_ip, email)
             return jsonify({'error': 'Invalid credentials'}), 401
             
-        if not check_password_hash(admin.password_hash, data['password']):
+        if not check_password_hash(admin.password_hash, password):
             print("Password check failed")
+            _login_note_failure(client_ip, email)
             return jsonify({'error': 'Invalid credentials'}), 401
             
         session.clear()
@@ -5033,8 +5247,12 @@ def local_admin_login():
     data = request.get_json(silent=True) or {}
     email = str(data.get('email') or '').strip().lower()
     password = str(data.get('password') or '')
+    client_ip = (request.headers.get('X-Forwarded-For') or request.remote_addr or '').split(',')[0].strip()
+    if _login_rate_limited(client_ip, email):
+        return jsonify({'error': 'Too many failed login attempts. Try again later.'}), 429
     user = User.query.filter(db.func.lower(User.email) == email).first()
     if not user or not check_password_hash(user.password_hash, password):
+        _login_note_failure(client_ip, email)
         return jsonify({'error': 'Invalid email or password.'}), 401
     access = LocalAdminAccess.query.filter_by(user_id=user.id).first()
     if access and access.status == 'blocked':
@@ -5239,7 +5457,8 @@ def center_dashboard_data():
     if not access:
         return _center_access_denied()
     activity = CenterActivity.query.filter_by(local_admin_id=access.id)
-    assisted_actions = {'questionnaire_open', 'answers_saved', 'questionnaire_print', 'sheet_upload', 'eligible_list'}
+    assisted_actions = {'user_registered', 'profile_updated', 'profile_scan', 'questionnaire_open',
+                        'answers_saved', 'questionnaire_print', 'sheet_upload', 'eligible_list'}
     people_assisted = db.session.query(db.func.count(db.func.distinct(CenterActivity.user_id))).filter(
         CenterActivity.local_admin_id == access.id, CenterActivity.action.in_(assisted_actions)).scalar() or 0
     printed = db.session.query(db.func.coalesce(db.func.sum(CenterActivity.item_count), 0)).filter_by(
@@ -5264,7 +5483,8 @@ def center_dashboard_data():
         if user:
             from ymcore import sheets as _center_sheets
             recent.append({'user_id': user.id, 'member_id': _center_sheets.member_id(user),
-                           'name': user.name or user.email, 'email': user.email,
+                           'name': user.name or 'Beneficiary',
+                           'email': None if (user.email or '').endswith('@beneficiary.invalid') else user.email,
                            'last_action': row.action, 'updated_at': row.created_at.isoformat() + 'Z'})
         if len(recent) >= 20:
             break
@@ -5292,11 +5512,352 @@ def center_dashboard_data():
                     'recent_activity': recent_activity}), 200
 
 
-def _center_target(member_id):
+def _center_owns_user(access, user):
+    return bool(access and user and CenterActivity.query.filter_by(
+        local_admin_id=access.id, user_id=user.id).first() is not None)
+
+
+def _center_target(member_id, access=None):
     match = re.fullmatch(r'(?:YM-)?(\d{1,12})', str(member_id or '').strip(), re.IGNORECASE)
     if not match:
         return None
-    return db.session.get(User, int(match.group(1)))
+    user = db.session.get(User, int(match.group(1)))
+    if user is None:
+        return None
+    if access is not None and not _center_owns_user(access, user):
+        return None
+    return user
+
+
+@app.route('/api/v2/center/users', methods=['GET', 'POST'])
+def center_beneficiaries():
+    """Create a center-managed beneficiary record before opening the shared profile form."""
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    if request.method == 'GET':
+        from ymcore import sheets
+        query = CenterActivity.query.filter_by(local_admin_id=access.id).order_by(CenterActivity.created_at.desc())
+        seen, users = set(), []
+        needle = str(request.args.get('q') or '').strip().lower()
+        for activity in query.all():
+            if activity.user_id in seen:
+                continue
+            seen.add(activity.user_id)
+            user = db.session.get(User, activity.user_id)
+            if not user:
+                continue
+            member = sheets.member_id(user)
+            if needle and needle not in member.lower() and needle not in (user.name or '').lower() and needle not in (user.email or '').lower():
+                continue
+            users.append({'user_id': user.id, 'member_id': member, 'name': user.name,
+                          'email': None if (user.email or '').endswith('@beneficiary.invalid') else user.email,
+                          'mobile': user.mobile, 'last_action': activity.action,
+                          'updated_at': activity.created_at.isoformat() + 'Z'})
+        return jsonify({'users': users}), 200
+    data = request.get_json(silent=True) or {}
+    name = str(data.get('name') or 'New applicant').strip()[:100] or 'New applicant'
+    # A beneficiary can be registered without an email/password. The opaque address is
+    # deliberately non-routable and cannot be used as a real sign-in identity.
+    email = f"center-{secrets.token_hex(16)}@beneficiary.invalid"
+    user = User(name=name, email=email, password_hash=generate_password_hash(secrets.token_urlsafe(48)))
+    try:
+        db.session.add(user)
+        db.session.flush()
+        from ymcore import sheets
+        db.session.add(CenterActivity(local_admin_id=access.id, user_id=user.id,
+                                      action='user_registered', item_count=1, review_count=0))
+        db.session.commit()
+        return jsonify({'ok': True, 'user': {'id': user.id, 'member_id': sheets.member_id(user),
+                                             'name': user.name}}), 201
+    except Exception:
+        db.session.rollback()
+        logger.exception('Cyber Center beneficiary creation failed')
+        return jsonify({'error': 'Could not create the beneficiary record.'}), 500
+
+
+@app.route('/api/v2/center/users/<member_id>/profile', methods=['GET', 'PUT'])
+def center_beneficiary_profile(member_id):
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id, access)
+    if user is None:
+        return jsonify({'error': 'user_not_found', 'message': 'No user matches that member ID.'}), 404
+    from ymcore import store
+    if request.method == 'GET':
+        snap = store.snapshot(user)
+        return jsonify({'account': {'id': user.id, 'name': user.name, 'email': user.email,
+                                    'mobile': user.mobile}, 'attributes': snap.public()['attributes']}), 200
+    data = request.get_json(silent=True) or {}
+    account = data.get('account') or {}
+    # The shared profile editor sends account fields only when changed. Keep the
+    # existing database name when this save step only changes profile attributes.
+    raw_name = account.get('name')
+    if not str(raw_name or '').strip():
+        raw_name = user.name or 'New applicant'
+    name = str(raw_name or '').strip()
+    if not name or len(name) > 100:
+        return jsonify({'error': 'validation_failed', 'errors': {'name': 'Enter a name up to 100 characters.'}}), 400
+    mobile = account.get('mobile')
+    if mobile:
+        mobile = ''.join(ch for ch in str(mobile) if ch.isdigit() or ch == '+')
+        if len(mobile.lstrip('+')) < 10 or len(mobile) > 15:
+            return jsonify({'error': 'validation_failed', 'errors': {'mobile': 'Enter a valid mobile number.'}}), 400
+    values = data.get('attributes') or {}
+    if not isinstance(values, dict):
+        return jsonify({'error': 'validation_failed', 'errors': {'attributes': 'Must be an object.'}}), 400
+    try:
+        user.name = name
+        user.mobile = mobile or None
+        result = store.set_attributes(user, values, source='registration',
+                                      context={'via': 'cyber_center_profile', 'local_admin_id': access.id})
+        db.session.commit()
+        _record_center_activity(access, user, 'profile_updated', item_count=len(result.get('changed', [])))
+        return jsonify({'ok': True, 'result': result}), 200
+    except store.ProfileValidationError as exc:
+        db.session.rollback()
+        return jsonify({'error': 'validation_failed', 'errors': exc.errors}), 400
+    except Exception:
+        db.session.rollback()
+        logger.exception('Cyber Center profile update failed')
+        return jsonify({'error': 'Could not save this profile.'}), 500
+
+
+def _center_profile_scan_extract(upload):
+    """OCR a center profile form without changing any account data."""
+    payload = upload.stream.read(12 * 1024 * 1024 + 1)
+    if not payload or len(payload) > 12 * 1024 * 1024:
+        raise ValueError('File is empty or exceeds the 12 MB limit.')
+    image = PIL.Image.open(io.BytesIO(payload)).convert('RGB')
+    buf = io.BytesIO()
+    image.thumbnail((1800, 2400))
+    image.save(buf, format='JPEG', quality=88)
+    from pydantic import BaseModel
+    from typing import Any
+    from ymcore import llm, store
+    class ProfileScan(BaseModel):
+        class Config:
+            extra = 'forbid'
+        answers: dict[str, Any]
+        confidence: dict[str, float]
+        printed_user_id: str | None = None
+        printed_user_id_confidence: float = 0.0
+    store.refresh_registry()
+    schema_ids = sorted(attr.id for attr in store.REGISTRY.all())
+    result = llm.generate_json(
+        system='Extract handwritten or marked answers from a YojanaMitra beneficiary profile form. Return only visible answers. Never guess unreadable or blank fields. Use canonical attribute IDs.',
+        prompt=('Read this scanned YojanaMitra profile form. First read the printed YojanaMitra member ID exactly as shown near the barcode, and provide its confidence separately. Then extract only clearly legible, explicitly filled answers. '
+                'Use canonical attribute IDs from this list: ' + ', '.join(schema_ids) + '. '
+                'For account fields use the exact keys name and mobile. Return answers as attribute_id -> typed value, confidence as attribute_id -> 0..1, printed_user_id as text or null, and printed_user_id_confidence as 0..1. '
+                'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers or guess the member ID.'),
+        schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000,
+        images=[(buf.getvalue(), 'image/jpeg')], order=os.getenv('YM_LLM_ORDER'))
+    return result.data, result.provider, schema_ids
+
+
+def _center_profile_member_number(value):
+    compact = re.sub(r'[^A-Z0-9]', '', str(value or '').upper())
+    match = re.fullmatch(r'(?:YM)?(\d{1,12})', compact)
+    return int(match.group(1)) if match else None
+
+
+def _save_center_profile_scan(access, user, answers, confidence, schema_ids, provider):
+    from ymcore import store
+    confidence = confidence or {}
+    answers = answers or {}
+    values = {key: value for key, value in answers.items()
+              if key in schema_ids and float(confidence.get(key, 0)) >= 0.9}
+    valid, errors = store.validate_values(values)
+    if errors:
+        values = {key: value for key, value in valid.items() if key not in errors}
+    account_fields = []
+    scanned_name = answers.get('name')
+    if float(confidence.get('name', 0)) >= 0.9 and isinstance(scanned_name, str) and len(scanned_name.strip()) >= 2:
+        user.name = scanned_name.strip()[:100]
+        account_fields.append('name')
+    scanned_mobile = answers.get('mobile')
+    if float(confidence.get('mobile', 0)) >= 0.9 and scanned_mobile:
+        mobile = ''.join(ch for ch in str(scanned_mobile) if ch.isdigit() or ch == '+')
+        if 10 <= len(mobile.lstrip('+')) <= 15:
+            user.mobile = mobile
+            account_fields.append('mobile')
+    saved = store.set_attributes(user, values, source='document', verification='scanned_profile',
+                                 context={'via': 'cyber_center_profile_scan', 'local_admin_id': access.id}) if values else {'changed': []}
+    if not values:
+        db.session.commit()
+    _record_center_activity(access, user, 'profile_scan', item_count=len(saved.get('changed', [])),
+                            review_count=len(answers) - len(values))
+    return {'ok': True, 'member_id': f'YM-{user.id:06d}',
+            'saved': saved.get('changed', []) + account_fields,
+            'needs_review': [key for key in answers if key not in values and key not in account_fields],
+            'provider': provider}
+
+
+@app.route('/api/v2/center/profile-scan/preview', methods=['POST'])
+def center_profile_scan_preview():
+    """Read the printed ID and profile answers, then wait for explicit confirmation."""
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    upload = request.files.get('file')
+    if upload is None:
+        return jsonify({'error': 'Choose a scanned profile form.'}), 400
+    from itsdangerous import URLSafeTimedSerializer
+    try:
+        extracted, provider, schema_ids = _center_profile_scan_extract(upload)
+        detected_number = None
+        if float(extracted.printed_user_id_confidence or 0) >= 0.9:
+            detected_number = _center_profile_member_number(extracted.printed_user_id)
+        typed_number = _center_profile_member_number(request.form.get('member_id'))
+        target_number = detected_number or typed_number
+        if target_number is None:
+            return jsonify({'error': 'The printed member ID could not be read confidently. Enter the ID shown on the form and scan again.'}), 422
+        user = db.session.get(User, target_number)
+        if user is None and detected_number is not None and typed_number is not None and typed_number != detected_number:
+            user = db.session.get(User, typed_number)
+            if user is not None:
+                detected_number = None
+                target_number = typed_number
+        if user is None or not _center_owns_user(access, user):
+            return jsonify({'error': 'No beneficiary account was found for the member ID read from the form.' if detected_number else 'user_not_found',
+                            'printed_user_id': extracted.printed_user_id}), 404
+        serializer = URLSafeTimedSerializer(app.config['SECRET_KEY'], salt='ym-center-profile-scan-confirm')
+        token = serializer.dumps({'admin_id': access.id, 'user_id': user.id,
+                                  'answers': extracted.answers, 'confidence': extracted.confidence,
+                                  'schema_ids': schema_ids, 'provider': provider})
+        detected_id = f'YM-{detected_number:06d}' if detected_number is not None else None
+        typed_id = f'YM-{typed_number:06d}' if typed_number is not None else None
+        return jsonify({'ok': True, 'confirmation_token': token,
+                        'member_id': f'YM-{user.id:06d}', 'member_name': user.name or '',
+                        'id_source': 'printed' if detected_number is not None else 'manual_fallback',
+                        'detected_member_id': detected_id,
+                        'typed_id_differs': bool(detected_id and typed_id and detected_id != typed_id),
+                        'recognized_fields': len(extracted.answers or {})}), 200
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+    except Exception as exc:
+        db.session.rollback()
+        from ymcore.llm import LLMUnavailable
+        if isinstance(exc, LLMUnavailable):
+            return jsonify({'error': 'Profile scanning is temporarily unavailable. Try again or enter the profile manually.'}), 503
+        logger.exception('Cyber Center profile scan preview failed')
+        return jsonify({'error': 'Could not read this profile scan. Use a clear, complete image and try again.'}), 400
+
+
+@app.route('/api/v2/center/profile-scan/confirm', methods=['POST'])
+def center_profile_scan_confirm():
+    """Save a previously scanned profile only after the center admin confirms its ID."""
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
+    from ymcore import store
+    body = request.get_json(silent=True) or {}
+    try:
+        serializer = URLSafeTimedSerializer(app.config['SECRET_KEY'], salt='ym-center-profile-scan-confirm')
+        pending = serializer.loads(str(body.get('confirmation_token') or ''), max_age=900)
+    except SignatureExpired:
+        return jsonify({'error': 'This scan confirmation expired. Please scan the form again.'}), 410
+    except BadSignature:
+        return jsonify({'error': 'This scan confirmation is invalid. Please scan the form again.'}), 400
+    if pending.get('admin_id') != access.id:
+        return jsonify({'error': 'This scan belongs to a different Cyber Center session.'}), 403
+    user = db.session.get(User, int(pending.get('user_id') or 0))
+    if user is None or not _center_owns_user(access, user):
+        return jsonify({'error': 'The beneficiary account no longer exists.'}), 404
+    try:
+        result = _save_center_profile_scan(access, user, pending.get('answers'), pending.get('confidence'),
+                                           pending.get('schema_ids') or [], pending.get('provider'))
+        return jsonify(result), 200
+    except store.ProfileValidationError as exc:
+        db.session.rollback()
+        return jsonify({'error': 'validation_failed', 'errors': exc.errors}), 400
+    except Exception:
+        db.session.rollback()
+        logger.exception('Cyber Center confirmed profile scan save failed')
+        return jsonify({'error': 'Could not save this profile scan.'}), 500
+
+
+@app.route('/api/v2/center/users/<member_id>/profile-scan', methods=['POST'])
+def center_scan_beneficiary_profile(member_id):
+    """Read a printed profile form; only confidently recognized, validated values are saved."""
+    access = _active_local_admin()
+    if not access:
+        return _center_access_denied()
+    user = _center_target(member_id, access)
+    if user is None:
+        return jsonify({'error': 'user_not_found'}), 404
+    upload = request.files.get('file')
+    if upload is None:
+        return jsonify({'error': 'Choose a scanned profile form.'}), 400
+    payload = upload.stream.read(12 * 1024 * 1024 + 1)
+    if not payload or len(payload) > 12 * 1024 * 1024:
+        return jsonify({'error': 'File is empty or exceeds the 12 MB limit.'}), 400
+    try:
+        image = PIL.Image.open(io.BytesIO(payload)).convert('RGB')
+        buf = io.BytesIO()
+        image.thumbnail((1800, 2400))
+        image.save(buf, format='JPEG', quality=88)
+        from pydantic import BaseModel
+        from typing import Any
+        from ymcore import llm, store
+        class ProfileScan(BaseModel):
+            class Config:
+                extra = 'forbid'
+            answers: dict[str, Any]
+            confidence: dict[str, float]
+            printed_user_id: str | None = None
+        store.refresh_registry()
+        schema_ids = sorted(attr.id for attr in store.REGISTRY.all())
+        result = llm.generate_json(
+            system='Extract handwritten or marked answers from a YojanaMitra beneficiary profile form. Return only visible answers. Never guess unreadable or blank fields. Use canonical attribute IDs.',
+            prompt=('Read this scanned YojanaMitra profile form. Extract the printed user ID and only clearly legible, explicitly filled answers. '
+                    'Use canonical attribute IDs from this list: ' + ', '.join(schema_ids) + '. '
+                    'For the account fields use the exact keys name and mobile. '
+                    'Return answers as attribute_id -> typed value and confidence as attribute_id -> 0..1. '
+                    'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers.'),
+            schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000,
+            images=[(buf.getvalue(), 'image/jpeg')], order=os.getenv('YM_LLM_ORDER'))
+        extracted = result.data
+        if extracted.printed_user_id and re.sub(r'\W', '', extracted.printed_user_id).upper() not in {
+                re.sub(r'\W', '', f'YM-{user.id:06d}').upper(), str(user.id)}:
+            return jsonify({'error': 'The printed user ID does not match the selected beneficiary.',
+                            'printed_user_id': extracted.printed_user_id}), 409
+        confidence = extracted.confidence or {}
+        values = {key: value for key, value in extracted.answers.items()
+                  if key in schema_ids and float(confidence.get(key, 0)) >= 0.9}
+        errors = {}
+        valid, errors = store.validate_values(values)
+        if errors:
+            values = {key: value for key, value in valid.items() if key not in errors}
+        account_fields = []
+        scanned_name = extracted.answers.get('name')
+        if float(confidence.get('name', 0)) >= 0.9 and isinstance(scanned_name, str) and len(scanned_name.strip()) >= 2:
+            user.name = scanned_name.strip()[:100]
+            account_fields.append('name')
+        scanned_mobile = extracted.answers.get('mobile')
+        if float(confidence.get('mobile', 0)) >= 0.9 and scanned_mobile:
+            mobile = ''.join(ch for ch in str(scanned_mobile) if ch.isdigit() or ch == '+')
+            if 10 <= len(mobile.lstrip('+')) <= 15:
+                user.mobile = mobile
+                account_fields.append('mobile')
+        saved = store.set_attributes(user, values, source='document', verification='scanned_profile',
+                                     context={'via': 'cyber_center_profile_scan', 'local_admin_id': access.id}) if values else {'changed': []}
+        if not values:
+            db.session.commit()
+        _record_center_activity(access, user, 'profile_scan', item_count=len(saved.get('changed', [])),
+                                review_count=len(extracted.answers) - len(values))
+        return jsonify({'ok': True, 'member_id': f'YM-{user.id:06d}', 'saved': saved.get('changed', []) + account_fields,
+                        'needs_review': [key for key in extracted.answers if key not in values and key not in account_fields],
+                        'provider': result.provider}), 200
+    except Exception as exc:
+        db.session.rollback()
+        from ymcore.llm import LLMUnavailable
+        if isinstance(exc, LLMUnavailable):
+            return jsonify({'error': 'Profile scanning is temporarily unavailable. Try again or enter the profile manually.'}), 503
+        logger.exception('Cyber Center profile scan failed')
+        return jsonify({'error': 'Could not read this profile scan. Use a clear, complete image and try again.'}), 400
 
 
 @app.route('/api/v2/center/users/<member_id>/questionnaire', methods=['GET'])
@@ -5304,7 +5865,7 @@ def center_user_questionnaire(member_id):
     access = _active_local_admin()
     if not access:
         return _center_access_denied()
-    user = _center_target(member_id)
+    user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found', 'message': 'No user matches that member ID.'}), 404
     from ymcore import pipeline, sheets
@@ -5321,7 +5882,7 @@ def center_feed_user_answers(member_id):
     access = _active_local_admin()
     if not access:
         return _center_access_denied()
-    user = _center_target(member_id)
+    user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found'}), 404
     data = request.get_json(silent=True) or {}
@@ -5352,7 +5913,7 @@ def center_create_user_sheet(member_id):
     access = _active_local_admin()
     if not access:
         return _center_access_denied()
-    user = _center_target(member_id)
+    user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found'}), 404
     from ymcore import sheets
@@ -5367,9 +5928,10 @@ def center_create_user_sheet(member_id):
 
 @app.route('/api/v2/center/users/<member_id>/sheets/<code>/page/<int:page>.png', methods=['GET'])
 def center_user_sheet_page(member_id, code, page):
-    if not _active_local_admin():
+    access = _active_local_admin()
+    if not access:
         return _center_access_denied()
-    user = _center_target(member_id)
+    user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found'}), 404
     from flask import Response
@@ -5390,7 +5952,7 @@ def center_scan_user_sheets(member_id):
     access = _active_local_admin()
     if not access:
         return _center_access_denied()
-    user = _center_target(member_id)
+    user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found'}), 404
     from ymcore import llm, omr, pipeline, sheets
@@ -5429,7 +5991,7 @@ def center_user_eligible_schemes(member_id):
     access = _active_local_admin()
     if not access:
         return _center_access_denied()
-    user = _center_target(member_id)
+    user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found'}), 404
     from ymcore import pipeline, sheets
@@ -5478,8 +6040,8 @@ def center_bulk_scan_sheets():
             if row is None:
                 raise sheets.SheetError(f'Unrecognized questionnaire sheet code {code}.')
             user = db.session.get(User, row.user_id)
-            if user is None:
-                raise sheets.SheetError('The sheet owner account no longer exists.')
+            if user is None or not _center_owns_user(access, user):
+                raise sheets.SheetError('The sheet owner account is not accessible from this Cyber Center.')
             result = sheets.scan(user, payload, code=code)
             result.update({'filename': file.filename, 'user_id': user.id,
                            'member_id': sheets.member_id(user), 'user_name': user.name})
@@ -5909,8 +6471,8 @@ def validate_document():
 # ----------------- Chatbot (Gemini/AI) -----------------
 @app.route('/api/chat', methods=['POST'])
 def chat():
-    data = request.json
-    user_message = data.get('message', '')
+    data = request.get_json(silent=True) or {}
+    user_message = str(data.get('message') or '').strip()
     if not user_message:
         return jsonify({'error': 'Message is required'}), 400
     # Build context
@@ -7276,7 +7838,9 @@ def seed_schemes():
 
 @app.route('/api/test-notifications', methods=['GET'])
 def test_notifications():
-    """Trigger a simulated broadcast to test summarized/targeted notifications"""
+    """Trigger a simulated broadcast to test summarized/targeted notifications (admin only)"""
+    if not _main_admin_session():
+        return jsonify({'error': 'admin_only'}), 403
     email = request.args.get('email')
     
     if not email:
@@ -7445,9 +8009,7 @@ if __name__ == '__main__':
     print("Automated Scheme Detection: ENABLED", flush=True)
     print("Terminal Monitoring: ACTIVE (Logs will appear below)", flush=True)
     
-    if os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
-        if start_portal_helper_if_needed():
-            print("Portal Helper desktop app: STARTED", flush=True)
+    # Portal Helper starts on demand via POST /api/portal-helper/start.
 
     # Threaded dev server (forking processes is unsupported on Windows and would split the in-memory
     # scheme index and background analysis queue across processes)

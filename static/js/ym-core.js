@@ -21,14 +21,43 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function friendlyMessage(raw, status) {
+    var s = String(raw || '').trim();
+    if (!s || /^HTTP \d+$/i.test(s) || /failed to fetch|networkerror|load failed/i.test(s)) {
+      if (status === 401) return 'Please sign in to continue.';
+      if (status === 403) return 'You do not have permission to do that.';
+      if (status === 404) return 'We could not find what you requested.';
+      if (status === 413) return 'That file is too large. Please choose a smaller file.';
+      if (status === 429) return 'Too many requests right now. Please wait a moment and try again.';
+      if (status >= 500) return 'Something went wrong on our end. Please try again in a moment.';
+      return 'Unable to connect. Please check your internet connection and try again.';
+    }
+    var map = {
+      not_logged_in: 'Please sign in to continue.',
+      admin_only: 'This action is restricted to administrators.',
+      local_admin_only: 'Please sign in as a Cyber Center to continue.',
+      user_not_found: 'We could not find that user account.',
+      not_found: 'We could not find what you requested.',
+      validation_failed: 'Please check the highlighted details and try again.',
+      access_blocked: 'Cyber Center access is blocked. Please contact an administrator.'
+    };
+    return map[s] || s;
+  }
   async function api(method, url, body) {
     var opts = { method: method, credentials: 'include', headers: {} };
     if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
-    var res = await fetch(url, opts);
+    var res;
+    try {
+      res = await fetch(url, opts);
+    } catch (netErr) {
+      var nErr = new Error(friendlyMessage(netErr && netErr.message, 0));
+      nErr.status = 0; throw nErr;
+    }
     var data = null;
     try { data = await res.json(); } catch (e) { data = null; }
     if (!res.ok) {
-      var err = new Error((data && (data.message || data.error)) || ('HTTP ' + res.status));
+      var rawMsg = (data && (data.message || data.error)) || ('HTTP ' + res.status);
+      var err = new Error(friendlyMessage(rawMsg, res.status));
       err.status = res.status; err.data = data; throw err;
     }
     return data;
@@ -82,8 +111,10 @@
     '.ym-sec{font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}' +
     '.ym-spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#1a56db;border-radius:50%;animation:ymspin 1s linear infinite;margin:0 auto 14px}' +
     '@keyframes ymspin{to{transform:rotate(360deg)}}' +
-    '.ym-toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;bottom:auto;transform:translate(-50%,-12px);background:rgba(28,28,30,.94);color:#f5f5f7;padding:12px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:13px;opacity:0;transition:all .25s;z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,.35)}' +
-    '.ym-toast.show{opacity:1;transform:translate(-50%,0)}.ym-toast.error{border-color:rgba(255,69,58,.42)}.ym-toast.success{border-color:rgba(48,209,88,.38)}' +
+    '.ym-toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;bottom:auto;transform:translate(-50%,-12px);background:rgba(255,255,255,.94);color:#111113;padding:11px 18px;border:1px solid rgba(0,0,0,.08);border-radius:14px;font-size:13px;font-weight:500;letter-spacing:-.01em;opacity:0;transition:all .25s;z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,.24)}' +
+    ':root[data-theme="light"] .ym-toast{background:rgba(28,28,30,.94);color:#f5f5f7;border-color:rgba(255,255,255,.14);box-shadow:0 12px 36px rgba(0,0,0,.18)}' +
+    '.ym-toast.show{opacity:1;transform:translate(-50%,0)}.ym-toast.error{color:#dc2626;border-color:rgba(220,38,38,.35)}' +
+    ':root[data-theme="light"] .ym-toast.error{color:#ff6961;border-color:rgba(255,69,58,.42)}' +
     '.ym-hidden{display:none!important}' +
     '.ym-banner{display:flex;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:14px}';
   var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
@@ -450,7 +481,15 @@
         Matches.maybePoll(d);
         return d;
       } catch (e) {
-        if (e.status === 401) return null;
+        var dsErr = $('ps-schemes-delta');
+        if (e.status === 401) {
+          if (dsErr && dsErr.textContent.indexOf('loading') !== -1) dsErr.textContent = 'Sign in to view';
+          return null;
+        }
+        if (dsErr && dsErr.textContent.indexOf('loading') !== -1) {
+          dsErr.textContent = 'Could not load';
+          dsErr.style.color = '#ef4444';
+        }
         if (!silent) toast('Could not load your matches: ' + e.message, 'error');
         return null;
       }
@@ -481,6 +520,7 @@
       } catch (e) {
         await new Promise(function (resolve) { setTimeout(resolve, Math.max(0, 2000 - (Date.now() - startedAt))); });
         ov.close();
+        toast('Could not run match analysis: ' + ((e && e.message) || 'Please try again.'), 'error');
       } finally { Matches.busy = false; }
     },
     maybePoll: function (d) {
@@ -548,6 +588,18 @@
     },
     renderStats: function () {
       var s = (Matches.data && Matches.data.summary) || {};
+      var eligibleCount = s.eligible || 0;
+      var possibleCount = s.possible || 0;
+      var matchedTotal = eligibleCount + possibleCount;
+      var schEl = $('ps-schemes-count');
+      if (schEl) schEl.textContent = matchedTotal;
+      var dsEl = $('ps-schemes-delta');
+      if (dsEl) {
+        dsEl.textContent = matchedTotal > 0 ? (eligibleCount + ' eligible matched') : 'No matches yet';
+        dsEl.style.color = '';
+      }
+      var nowEl = $('fc-now-count');
+      if (nowEl) nowEl.textContent = eligibleCount;
       var el = $('ps-score-count'); if (el && s.eligible != null) { /* profile score widget keeps its own value */ }
       var note = $('might-note');
       if (note) {
@@ -1046,6 +1098,10 @@
   var Details = {
     ov: null,
     open: async function (id, analyse, opts) {
+      // Keep the active scheme available to legacy dashboard actions such as
+      // the AI readiness button, which are rendered outside this modal.
+      window._currentReadinessSchemeId = Number(id) || null;
+      window.currentSchemeId = window._currentReadinessSchemeId;
       opts = opts || {};
       if (Details.ov) Details.ov.close();
       Details.ov = overlay('<div class="ym-modal-head"><div><h3 id="ym-d-title">Loading…</h3><small id="ym-d-sub"></small></div><button class="ym-x" aria-label="Close">✕</button></div>' +
@@ -1235,6 +1291,8 @@
       }
       html += '<p style="font-size:11px;line-height:1.45;margin:12px 0 0;color:#85858B">Results use the same eligibility check as the scheme details. A condition marked “Needs information” is unknown, not a failed requirement.</p></div>';
       host.innerHTML = html;
+      host.style.display = 'block';
+      host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
     render: function (d, opts) {
       opts = opts || {};
@@ -1246,7 +1304,7 @@
         '<span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 13px">' + label + '</span>' +
         (d.reviewed ? '<span class="ym-cat-pill">Full guidelines analysed</span>' :
           (d.analysis === 'incomplete' ? '<span class="ym-cat-pill">Guidelines partly analysed · needs review</span>' :
-           '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>')) +
+            '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>')) +
         '</div>';
       if (d.summary || d.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(d.summary || d.description) + '</p>';
       var benefitItems = Details.splitItems(d.benefits);

@@ -16,6 +16,7 @@ psycopg2-binary
 APScheduler
 gunicorn
 openai
+truststore>=0.10.5,<1
 cloudinary
 pydantic
 numpy

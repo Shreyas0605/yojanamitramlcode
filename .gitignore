@@ -106,3 +106,10 @@ Thumbs.db
 
 # console captures of stress-test runs (contain local paths)
 stress_test/overhaul/runs/*.out
+
+# Local backups, DB snapshots, and API key notes
+*.db.*
+data/backups/
+data/scope250/backups/
+API_KEYS.md
+investigation.cany/

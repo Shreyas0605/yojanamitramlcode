@@ -273,7 +273,12 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     # produce an eligible verdict (e.g. "first postgraduate degree" vs
     # "first year of postgraduate program"). In that case, ask each condition
     # in its own quoted wording instead of trusting the shared profile field.
+    # Requirements that legitimately share the attribute but are distinguished by their own
+    # `applies_when` (e.g. 300 members for plains FPOs, 100 for hilly FPOs) are variants of one
+    # fact, not a collision. Only count a collision when the texts differ without such a
+    # discriminator.
     dynamic_texts: dict[str, set[str]] = {}
+    dynamic_variants: dict[str, set[str]] = {}
     for req in eff["requirements"].values():
         if not req.get("mandatory", True):
             continue
@@ -282,7 +287,10 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
             text = A._key(req.get("condition_text") or req.get("description") or "")
             if text:
                 dynamic_texts.setdefault(attr_id, set()).add(text)
-    ambiguous_dynamic_attrs = {attr for attr, texts in dynamic_texts.items() if len(texts) > 1}
+                dynamic_variants.setdefault(attr_id, set()).add(
+                    json.dumps(req.get("applies_when") or {}, sort_keys=True, default=str))
+    ambiguous_dynamic_attrs = {attr for attr, texts in dynamic_texts.items()
+                               if len(texts) > 1 and len(dynamic_variants.get(attr, ())) < len(texts)}
     children, children_known = snap.lookup("num_children")
     for rid, req in eff["requirements"].items():
         if req.get("subject", "applicant") == "child" and children_known and children == 0:

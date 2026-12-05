@@ -182,6 +182,11 @@ def _compare_known(attr: Attr, uv: Any, op: str, target: Any) -> Optional[bool]:
 
     # ---------------------------------------------------------------- numeric
     if t in (INT, FLOAT):
+        # In Python, bool is a subclass of int (float(True) == 1.0). Treating a
+        # malformed yes/no answer as a numeric fact can silently satisfy a
+        # threshold such as annual_income <= 100000. Keep it undecidable.
+        if isinstance(uv, bool):
+            return None
         if op == "between":
             lo, hi = _between_target(target)
             if isinstance(uv, Interval):
@@ -302,6 +307,22 @@ class ReqOutcome:
 Lookup = Callable[[str], tuple]   # attr_id -> (value_or_None, usable: bool)
 
 
+def _compare_scope(attr_id: str, attr, v, usable: bool, op: str, target):
+    """Scope applicability for a known district is conclusive (unlike free-text eligibility).
+
+    District synonyms/containment count as a match. Unknown district values remain undecided.
+    """
+    if attr_id == "district" and usable and isinstance(v, str) and v.strip():
+        u = _key(v)
+        tvs = [_key(x) for x in _as_list(target) if x is not None]
+        hit = u in tvs or any(u in t or t in u for t in tvs if u and t)
+        if op in ("eq", "in", "contains_any"):
+            return hit
+        if op in ("neq", "not_in", "not_contains"):
+            return not hit
+    return compare(attr, v if usable else None, op, target)
+
+
 def evaluate_requirement(req: dict, lookup: Lookup) -> ReqOutcome:
     """Evaluate one requirement dict against facts provided by `lookup`.
 
@@ -313,7 +334,7 @@ def evaluate_requirement(req: dict, lookup: Lookup) -> ReqOutcome:
         aw_attr_id = REGISTRY.resolve(aw.get("attribute"))
         aw_attr = REGISTRY.get(aw_attr_id)
         v, usable = lookup(aw_attr_id)
-        c = compare(aw_attr, v if usable else None, aw.get("operator", "eq"), aw.get("value"))
+        c = _compare_scope(aw_attr_id, aw_attr, v, usable, aw.get("operator", "eq"), aw.get("value"))
         if c is False:
             return ReqOutcome(NA, [aw_attr_id])
         if c is None:
@@ -324,7 +345,11 @@ def evaluate_requirement(req: dict, lookup: Lookup) -> ReqOutcome:
         return _documents_requirement(req, lookup)
     attr = REGISTRY.get(attr_id)
     v, usable = lookup(attr_id)
-    c = compare(attr, v if usable else None, req.get("operator", "eq"), req.get("value"))
+    op = req.get("operator", "eq")
+    if req.get("is_scope"):
+        c = _compare_scope(attr_id, attr, v, usable, op, req.get("value"))
+    else:
+        c = compare(attr, v if usable else None, op, req.get("value"))
     if c is None:
         return ReqOutcome(UNKNOWN, [attr_id], blocking_attr=attr_id)
     # `negate` (rule "must_not"): the applicant must NOT be in the described state.

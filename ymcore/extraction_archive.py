@@ -18,7 +18,7 @@ log = logging.getLogger("ymcore.extraction_archive")
 _lock = threading.RLock()
 _PROVIDER_FILES = {
     "nvidia": "extracted_conditions_nvidia.jsonl",
-    "gemini": "extracted_conditions_gemini.jsonl",
+    "gemini": "extracted_conditions_gemini_from_here.jsonl",
 }
 
 

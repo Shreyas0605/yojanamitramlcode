@@ -15,7 +15,8 @@ Environment
 -----------
 GEMINI_API_KEY        Gemini key (required for the Gemini provider)
 YM_GEMINI_MODEL       default "gemini-flash-latest"
-NVIDIA_API_KEY        NVIDIA NIM key (required for the NVIDIA provider)
+NVIDIA_INTEGRATED_API_KEY Dedicated key for integrate.api.nvidia.com (preferred by extraction provider)
+NVIDIA_API_KEY        Existing NVIDIA key fallback
 YM_NVIDIA_MODEL       default: $NVIDIA_MODEL or "mistralai/mistral-nemotron"
 YM_NVIDIA_THINKING    "1" to keep the model's reasoning mode on (slower)
 ANTHROPIC_API_KEY     Claude API key (optional; the Claude tier is skipped without it)
@@ -23,6 +24,9 @@ YM_ANTHROPIC_MODEL    default "claude-opus-5-5"
 YM_ANTHROPIC_EFFORT   default "high"
 YM_LLM_ORDER          provider order, default "nvidia,gemini,anthropic,nvidia_alt"
 YM_LLM_DISABLED       "1" disables all LLM calls (deterministic-only mode)
+FREELLMAPI_API_KEY    FreeLLMAPI unified key (optional)
+YM_FREELLMAPI_BASE_URL OpenAI-compatible FreeLLMAPI URL, default http://127.0.0.1:31415/v1
+YM_FREELLMAPI_MODEL   default "auto" (FreeLLMAPI active routing chain)
 """
 from __future__ import annotations
 
@@ -31,6 +35,7 @@ import logging
 import os
 import random
 import re
+import ssl
 import threading
 import time
 from dataclasses import dataclass, field
@@ -42,6 +47,13 @@ log = logging.getLogger("ymcore.llm")
 _provider_keys_seen: dict[str, str | None] = {}
 _rate_lock = threading.Lock()
 _provider_next_call: dict[str, float] = {}
+
+
+def _nvidia_api_key() -> str | None:
+    """Resolve the NVIDIA credential, allowing isolated workers to pin their own key."""
+    if os.getenv("YM_NVIDIA_WORKER_KEY_OVERRIDE") == "1":
+        return os.getenv("NVIDIA_API_KEY")
+    return os.getenv("NVIDIA_INTEGRATED_API_KEY") or os.getenv("NVIDIA_API_KEY")
 
 
 def _wait_provider_interval(provider_name: str) -> None:
@@ -61,8 +73,11 @@ def _refresh_key_file_and_circuits() -> None:
     """Refresh local credentials and reopen a provider after its key changes."""
     from .key_config import refresh_api_keys
     refresh_api_keys()
-    for name, env_name in (("nvidia", "NVIDIA_API_KEY"), ("gemini", "GEMINI_API_KEY")):
-        key = os.getenv(env_name)
+    for name, env_names in (("nvidia", ("NVIDIA_INTEGRATED_API_KEY", "NVIDIA_API_KEY")),
+                            ("gemini", ("GEMINI_API_KEY",)),
+                            ("freellmapi", ("FREELLMAPI_API_KEY",))):
+        key = _nvidia_api_key() if name == "nvidia" else next(
+            (os.getenv(env_name) for env_name in env_names if os.getenv(env_name)), None)
         if name in _provider_keys_seen and _provider_keys_seen[name] != key:
             provider = _PROVIDERS.get(name)
             if provider is not None:
@@ -225,6 +240,7 @@ class NvidiaProvider(Provider):
         super().__init__()
         self._client = None
         self._client_key = None
+        self._http_client = None
         self._lock = threading.Lock()
 
     @property
@@ -234,15 +250,26 @@ class NvidiaProvider(Provider):
         return os.getenv("YM_NVIDIA_MODEL") or "nvidia/nemotron-3.5-super-vl-120b-a12b"
 
     def configured(self) -> bool:
-        return bool(os.getenv("NVIDIA_API_KEY"))
+        return bool(_nvidia_api_key())
 
     def _get_client(self):
-        key = os.getenv("NVIDIA_API_KEY")
+        key = _nvidia_api_key()
         with self._lock:
             if self._client is None or key != self._client_key:
+                import httpx
                 from openai import OpenAI
+                import truststore
+
+                # On Windows, OpenAI/httpx's bundled CA set may not include roots
+                # trusted by the OS (for example, managed TLS inspection roots).
+                # Use the platform trust store while keeping certificate checks on.
+                if self._client is not None:
+                    self._client.close()
+                self._http_client = httpx.Client(
+                    verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT))
                 self._client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
-                                      api_key=key, max_retries=0)
+                                      api_key=key, max_retries=0,
+                                      http_client=self._http_client)
                 self._client_key = key
             return self._client
 
@@ -298,6 +325,159 @@ class NvidiaAltProvider(NvidiaProvider):
     @property
     def model(self) -> str:
         return os.getenv("YM_NVIDIA_ALT_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b"
+
+
+class DeepSeekProvider(Provider):
+    """DeepSeek OpenAI-compatible chat completions.
+
+    Official API: base URL https://api.deepseek.com; JSON output is supported.
+    Default model is the current official `deepseek-flash` (override with YM_DEEPSEEK_MODEL).
+    """
+    name = "deepseek"
+
+    def __init__(self):
+        super().__init__()
+        self._client = None
+        self._client_key = None
+        self._http_client = None
+        self._lock = threading.Lock()
+
+    @property
+    def model(self) -> str:
+        return os.getenv("YM_DEEPSEEK_MODEL") or "deepseek-flash"
+
+    def configured(self) -> bool:
+        return bool(os.getenv("DEEPSEEK_API_KEY"))
+
+    def _get_client(self):
+        key = os.getenv("DEEPSEEK_API_KEY")
+        with self._lock:
+            if self._client is None or key != self._client_key:
+                import httpx
+                from openai import OpenAI
+                import truststore
+                if self._client is not None:
+                    self._client.close()
+                self._http_client = httpx.Client(
+                    verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT))
+                self._client = OpenAI(base_url="https://api.deepseek.com", api_key=key,
+                                      max_retries=0, http_client=self._http_client)
+                self._client_key = key
+            return self._client
+
+    def complete(self, system, prompt, *, temperature, max_tokens, timeout, images=None):
+        if images:
+            raise _SkipProvider("DeepSeek pilot adapter does not support images", "images")
+        client = self._get_client()
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+        try:
+            resp = client.with_options(timeout=timeout).chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                response_format={"type": "json_object"},
+            )
+        except Exception as e:
+            msg = str(e)
+            status = getattr(e, "status_code", None)
+            if status in (401, 403) or "unauthorized" in msg.lower() or "invalid api key" in msg.lower():
+                raise _AuthError(msg) from e
+            if status in (400, 404, 413, 422):
+                raise _SkipProvider(msg) from e
+            raise _TransientError(msg, _classify(msg, status)) from e
+        choice = resp.choices[0] if resp.choices else None
+        content = (choice.message.content or "") if choice else ""
+        if choice is not None and getattr(choice, "finish_reason", None) == "length":
+            raise _Truncated("DeepSeek output hit the token limit")
+        if not content.strip():
+            raise _TransientError("empty DeepSeek response", "empty")
+        return content
+
+
+class FreeLLMAPIProvider(Provider):
+    """FreeLLMAPI's OpenAI-compatible chat-completions endpoint."""
+    name = "freellmapi"
+
+    def __init__(self):
+        super().__init__()
+        self._client = None
+        self._client_key = None
+        self._client_base_url = None
+        self._http_client = None
+        self._lock = threading.Lock()
+
+    @property
+    def model(self) -> str:
+        return os.getenv("YM_FREELLMAPI_MODEL") or "auto"
+
+    @property
+    def base_url(self) -> str:
+        return (os.getenv("YM_FREELLMAPI_BASE_URL") or
+                "http://127.0.0.1:31415/v1").rstrip("/")
+
+    def configured(self) -> bool:
+        return bool(os.getenv("FREELLMAPI_API_KEY", "").strip())
+
+    def _get_client(self):
+        key = os.getenv("FREELLMAPI_API_KEY", "").strip()
+        base_url = self.base_url
+        with self._lock:
+            if self._client is None or key != self._client_key or base_url != self._client_base_url:
+                import httpx
+                from openai import OpenAI
+                import truststore
+                if self._client is not None:
+                    self._client.close()
+                self._http_client = httpx.Client(
+                    verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT))
+                self._client = OpenAI(base_url=base_url, api_key=key, max_retries=0,
+                                      http_client=self._http_client)
+                self._client_key = key
+                self._client_base_url = base_url
+            return self._client
+
+    def complete(self, system, prompt, *, temperature, max_tokens, timeout, images=None):
+        import base64
+        client = self._get_client()
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        if images:
+            parts = [{"type": "text", "text": prompt}]
+            for data, mime in images:
+                encoded = base64.b64encode(data).decode("ascii")
+                parts.append({"type": "image_url",
+                              "image_url": {"url": f"data:{mime};base64,{encoded}"}})
+            messages.append({"role": "user", "content": parts})
+        else:
+            messages.append({"role": "user", "content": prompt})
+        try:
+            resp = client.with_options(timeout=timeout).chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                response_format={"type": "json_object"},
+            )
+        except Exception as e:
+            msg = str(e)
+            status = getattr(e, "status_code", None)
+            if status in (401, 403) or "unauthorized" in msg.lower() or "invalid api key" in msg.lower():
+                raise _AuthError(msg) from e
+            if status in (400, 404, 413, 422):
+                raise _SkipProvider(msg) from e
+            raise _TransientError(msg, _classify(msg, status)) from e
+        choice = resp.choices[0] if resp.choices else None
+        content = (choice.message.content or "") if choice else ""
+        if choice is not None and getattr(choice, "finish_reason", None) == "length":
+            raise _Truncated("FreeLLMAPI output hit the token limit")
+        if not content.strip():
+            raise _TransientError("empty FreeLLMAPI response", "empty")
+        return content
 
 
 class AnthropicProvider(Provider):
@@ -374,7 +554,8 @@ class AnthropicProvider(Provider):
 
 
 _PROVIDERS: dict[str, Provider] = {"nvidia": NvidiaProvider(), "gemini": GeminiProvider(),
-                                   "anthropic": AnthropicProvider(), "nvidia_alt": NvidiaAltProvider()}
+                                   "anthropic": AnthropicProvider(), "nvidia_alt": NvidiaAltProvider(),
+                                   "deepseek": DeepSeekProvider(), "freellmapi": FreeLLMAPIProvider()}
 DEFAULT_ORDER = "nvidia,gemini,anthropic,nvidia_alt"
 
 # Test hook: a callable(system, prompt, purpose) -> str that replaces all providers.
@@ -581,11 +762,12 @@ def generate_json(
                 if provider.circuit.is_open():
                     break
                 transient += 1
-                if transient <= 3:
+                transient_retries = max(0, int(os.environ.get("YM_LLM_TRANSIENT_RETRIES", "3")))
+                if transient <= transient_retries:
                     attempt -= 1             # transient failures don't use up the validation attempts
-                time.sleep(min(20.0, 2.0 * (2 ** (transient - 1))) * (0.75 + 0.5 * rnd.random()))
-                if transient > 3:
+                else:
                     break
+                time.sleep(min(20.0, 2.0 * (2 ** (transient - 1))) * (0.75 + 0.5 * rnd.random()))
                 continue
             try:
                 obj = _validate(raw)

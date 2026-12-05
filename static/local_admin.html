@@ -6,8 +6,10 @@
   <title>Cyber Center | YojanaMitra</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link href="css/nav-pill.css?v=2" rel="stylesheet">
-  <script src="js/nav-pill.js?v=3" defer></script>
+  <link href="css/nav-pill.css?v=3" rel="stylesheet">
+  <link href="css/ym-guide-modal.css?v=1" rel="stylesheet">
+  <script src="js/nav-pill.js?v=4" defer></script>
+  <script src="js/ym-guide-modal.js?v=1" defer></script>
   <style>
     :root{color-scheme:dark;--bg:#0b0c0f;--panel:#17181c;--panel2:#1e1f24;--line:rgba(255,255,255,.13);--muted:#a5a6af;--orange:#ff7900;--green:#19d68a;--n-bg:rgba(0,0,0,.45);--n-border:rgba(255,255,255,.1);--n-text:#fff;--n-link-hover:rgba(255,255,255,.1);--n-logo-bg:#5560f5;--n-shadow:0 10px 40px rgba(0,0,0,.2)}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 45%,rgba(249,115,22,.055),transparent 42%),var(--bg);color:#f5f5f7;font:14px 'Plus Jakarta Sans',sans-serif;min-height:100vh}
@@ -61,6 +63,27 @@
 }
     @media(max-width:1050px){.page{padding:112px 24px 48px}.workspace{grid-template-columns:250px minmax(0,1fr)}.page-heading{align-items:flex-start;flex-direction:column}.center-identity{min-width:0;width:100%}.user-work-grid{grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr)}}
     @media(max-width:760px){#global-header{top:8px;width:calc(100% - 16px);max-width:none;height:auto;min-height:58px;flex-wrap:wrap;padding:9px 12px!important;border-radius:18px!important;justify-content:space-between}#global-header nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}#global-header nav a{font-size:12px;padding:8px 11px}#global-header .header-actions{margin-left:auto}#global-header .btn-dashboard{font-size:11px;padding:8px 11px}.page{padding:102px 14px 50px}.page-heading{gap:15px;margin-bottom:18px}.heading-copy h1{font-size:27px}.heading-copy p{font-size:13px}.center-identity{gap:14px;padding:14px}.identity-meta{padding-left:14px;min-width:80px}.identity-place strong{font-size:12px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.stat-card{min-height:80px;padding:12px;gap:10px}.stat-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:17px}.stat-number{font-size:22px}.stat-label{font-size:11px}.stat-trend{display:none}.workspace{display:block}.side-menu{display:flex;overflow:auto;min-height:0;padding:8px;margin-bottom:14px;gap:6px}.side-button{flex:0 0 auto;width:auto;border:1px solid transparent;padding:10px 12px;border-radius:10px;font-size:12px}.side-button.active{margin:0}.side-button i{width:auto}.search-row{grid-template-columns:1fr;gap:8px}.search-label{text-align:left;padding:9px 12px}.surface{padding:15px}.surface-title h2{font-size:17px}.user-work-grid{grid-template-columns:1fr}.actions-panel{position:static}.questionnaire-title{flex-direction:column}.questionnaire-card{margin-top:8px}.records-table th,.records-table td{padding:10px 8px}.table-wrap{margin:0 -5px}}
+    .profile-scan-loading{display:flex;align-items:center;min-height:30px;margin-top:12px;color:#a1a1aa}
+    .profile-scan-loading[hidden]{display:none}
+    .profile-scan-loading .ym-rt-wrap{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#a1a1aa}
+    .profile-scan-loading .ym-rt-loader{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:#f4f4f5;font:700 16px ui-monospace,monospace}
+    .profile-scan-loading .ym-rt-char{display:inline-block;white-space:pre;animation:ym-profile-char-in .36s cubic-bezier(.21,.47,.32,.98) both}
+    .profile-scan-loading .ym-rt-shimmer{background-image:linear-gradient(90deg,#e4e4e7 0%,#e4e4e7 32%,#fff 50%,#e4e4e7 68%,#e4e4e7 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ym-profile-shimmer 2.2s linear infinite}
+    .profile-scan-confirm{margin-top:14px;padding:15px 16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.055);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    .profile-scan-confirm[hidden]{display:none}
+    .profile-scan-confirm p{margin:0;color:#f5f5f7;font-size:14px;font-weight:650;line-height:1.5}
+    .profile-scan-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
+    .profile-scan-confirm-actions button{min-width:82px;min-height:40px;padding:9px 16px;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(255,255,255,.09);color:#f5f5f7;font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;transition:transform .15s,background .15s,opacity .15s}
+    .profile-scan-confirm-actions button:hover{transform:translateY(-1px);background:rgba(255,255,255,.15)}
+    .profile-scan-confirm-actions .confirm-yes{border-color:transparent;background:#0a84ff;color:#fff;box-shadow:0 4px 14px rgba(10,132,255,.25)}
+    .profile-scan-confirm-actions .confirm-yes:hover{background:#168cff}
+    .profile-scan-confirm-actions button:disabled{opacity:.55;cursor:wait;transform:none}
+    .light-theme .profile-scan-confirm{border-color:rgba(20,20,24,.12);background:rgba(255,255,255,.78)}
+    .light-theme .profile-scan-confirm p{color:#201d19}
+    .light-theme .profile-scan-confirm-actions .confirm-no{background:#e9e9eb;color:#1c1c1e}
+    @keyframes ym-profile-shimmer{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes ym-profile-char-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+    @media (min-width:761px) and (max-width:1350px){body>.ym-nav-pill{top:96px!important;right:18px!important}main.page{padding-top:164px}}
     @media(prefers-reduced-motion:no-preference){.surface,.stat-card{transition:transform .18s ease,border-color .18s ease}.stat-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}}
   </style>
   <link rel="stylesheet" href="/css/contextual-ai-unified.css?v=3">
@@ -96,6 +119,7 @@
         <button class="side-button" data-center-view="bulk"><i class="fa-solid fa-cloud-arrow-up"></i>Bulk Upload</button>
         <button class="side-button" data-center-view="eligible"><i class="fa-solid fa-list-check"></i>Eligible List</button>
         <button class="side-button" data-center-view="records"><i class="fa-solid fa-users"></i>User Records</button>
+        <button class="side-button" data-center-view="manage-users"><i class="fa-solid fa-user-plus"></i>Manage Users</button>
         <button class="side-button" data-center-view="pending"><i class="fa-solid fa-shield-halved"></i>Pending Verification<span class="side-count" id="pending-count">0</span></button>
         <button class="side-button" data-center-view="reports"><i class="fa-solid fa-chart-column"></i>Reports &amp; Logs</button>
         <button class="side-button" data-center-view="settings"><i class="fa-solid fa-gear"></i>Center Settings</button>
@@ -141,6 +165,12 @@
 
         <section class="center-view" data-center-panel="records"><div class="surface"><div class="surface-title"><i class="fa-solid fa-users"></i><div><h2>Users Assisted</h2><p>Recent beneficiary records opened or updated through this center.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Email</th><th>Last activity</th><th></th></tr></thead><tbody id="recent-users-body"></tbody></table></div></div></section>
 
+        <section class="center-view" data-center-panel="manage-users">
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-user-plus"></i><div><h2>Register a Beneficiary</h2><p>Start a new profile using the standard YojanaMitra form. A unique user ID is assigned before the printable form is prepared.</p></div></div><button class="btn btn-primary" id="register-beneficiary"><i class="fa-solid fa-user-plus"></i> Register / Add New User</button><div id="register-status" class="status" role="status"></div></div>
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-cloud-arrow-up"></i><div><h2>Scan a Printed Profile</h2><p>Upload a completed profile form. We’ll read its printed member ID and ask you to confirm before saving any details.</p></div></div><form class="search-row" id="profile-scan-form"><span class="search-label">Member ID</span><input class="search-input" id="profile-scan-member-id" type="text" placeholder="Optional fallback if the printed ID is unreadable"><input class="file-input" id="profile-scan-file" type="file" accept="image/*" required></form><button class="btn btn-primary" id="scan-profile-button" style="margin-top:12px"><i class="fa-solid fa-camera"></i> Scan Profile Form</button><div id="profile-scan-loading" class="profile-scan-loading" role="status" aria-live="polite" hidden></div><div id="profile-scan-status" class="status" role="status"></div><div id="profile-scan-confirm" class="profile-scan-confirm" hidden><p id="profile-scan-confirm-text"></p><div class="profile-scan-confirm-actions"><button type="button" class="confirm-no" id="profile-scan-no">No</button><button type="button" class="confirm-yes" id="profile-scan-yes">Yes</button></div></div></div>
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-address-book"></i><div><h2>Beneficiaries Managed Here</h2><p>Recently registered or served users, with a shortcut to open their questionnaire.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>User ID</th><th>Name</th><th>Contact</th><th>Last activity</th><th></th></tr></thead><tbody id="managed-users-body"></tbody></table></div></div>
+        </section>
+
         <section class="center-view" data-center-panel="pending"><div class="surface"><div class="surface-title"><i class="fa-solid fa-shield-halved"></i><div><h2>Pending Verification</h2><p>Scanned answers that need a human review before relying on the result.</p></div></div><div id="pending-review-summary" class="empty-state">No answer sheets are currently awaiting review.</div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Recent activity</th><th></th></tr></thead><tbody id="pending-users-body"></tbody></table></div></div></section>
 
         <section class="center-view" data-center-panel="reports"><div class="surface"><div class="surface-title"><i class="fa-solid fa-chart-column"></i><div><h2>Reports &amp; Logs</h2><p>Recent user activity recorded for this Cyber Center.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Last activity</th><th>Updated</th></tr></thead><tbody id="activity-log-body"></tbody></table></div></div></section>
@@ -154,15 +184,34 @@
     let activeMemberId = '';
     let activeSheetCode = '';
     let activeQuestions = [];
+    let pendingProfileScanToken = null;
     const $ = (selector) => document.querySelector(selector);
     const escapeHtml = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const apiError = (data, response) => data.message || data.error || `Request failed (HTTP ${response.status})`;
+    const friendlyMap = {
+      local_admin_only: 'Please sign in as a Cyber Center to continue.',
+      user_not_found: 'No beneficiary account matches that Member ID.',
+      not_found: 'We could not find that item.',
+      validation_failed: 'Please check the entered details and try again.',
+      access_blocked: 'Cyber Center access is blocked. Please contact an administrator.'
+    };
+    const apiError = (data, response) => {
+      const raw = (data && (data.message || data.error)) || '';
+      if (friendlyMap[raw]) return friendlyMap[raw];
+      if (raw) return raw;
+      if (response.status === 401) return 'Please sign in to continue.';
+      if (response.status === 403) return 'You do not have permission to do that.';
+      if (response.status === 404) return 'We could not find that item.';
+      if (response.status === 413) return 'That file is too large. Please upload a smaller file.';
+      if (response.status >= 500) return 'Something went wrong on our end. Please try again.';
+      return 'Something went wrong. Please try again.';
+    };
     const userEndpoint = (suffix) => '/api/v2/center/users/' + encodeURIComponent(activeMemberId) + suffix;
     let centerDashboard = null;
 
     function setCenterView(name) {
       document.querySelectorAll('[data-center-view]').forEach(button => button.classList.toggle('active', button.dataset.centerView === name));
       document.querySelectorAll('[data-center-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.centerPanel === name));
+      if (name === 'manage-users') loadManagedUsers();
     }
 
     document.querySelectorAll('[data-center-view]').forEach(button => button.addEventListener('click', () => setCenterView(button.dataset.centerView)));
@@ -173,7 +222,7 @@
     window.setCenterTheme(localStorage.getItem('ym-center-theme') === 'light' ? 'light' : 'dark');
 
     function actionLabel(action) {
-      return ({questionnaire_open:'Questionnaire opened',answers_saved:'Answers saved',questionnaire_print:'Questionnaire printed',sheet_upload:'Answer sheet uploaded',eligible_list:'Eligibility list generated'})[action] || 'Activity recorded';
+      return ({user_registered:'New beneficiary registered',profile_updated:'Profile updated',profile_scan:'Profile scan processed',questionnaire_open:'Questionnaire opened',answers_saved:'Answers saved',questionnaire_print:'Questionnaire printed',sheet_upload:'Answer sheet uploaded',eligible_list:'Eligibility list generated'})[action] || 'Activity recorded';
     }
 
     async function loadCenterDashboard() {
@@ -209,6 +258,110 @@
         console.warn('Could not load Cyber Center activity:', error);
       }
     }
+
+    async function loadManagedUsers() {
+      const host = $('#managed-users-body');
+      if (!host) return;
+      host.innerHTML = '<tr><td colspan="5" class="muted">Loading beneficiaries…</td></tr>';
+      try {
+        const data = await requestJson('/api/v2/center/users');
+        const users = data.users || [];
+        host.innerHTML = users.map(user => `<tr><td>${escapeHtml(user.member_id)}</td><td>${escapeHtml(user.name)}</td><td>${escapeHtml(user.mobile || user.email || '—')}</td><td>${escapeHtml(actionLabel(user.last_action))}</td><td><button class="record-open" data-managed-questionnaire="${escapeHtml(user.member_id)}">Questionnaire</button> <button class="record-open" data-managed-profile="${escapeHtml(user.member_id)}">Edit profile</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No beneficiaries registered through this center yet.</td></tr>';
+        host.querySelectorAll('[data-managed-questionnaire]').forEach(button => button.addEventListener('click', async () => {
+          setCenterView('processing'); $('#member-id-input').value = button.dataset.managedQuestionnaire; await loadQuestionnaire();
+        }));
+        host.querySelectorAll('[data-managed-profile]').forEach(button => button.addEventListener('click', () => {
+          location.href = 'profile_setup.html?center=1&member_id=' + encodeURIComponent(button.dataset.managedProfile);
+        }));
+      } catch (error) { host.innerHTML = `<tr><td colspan="5" class="error">${escapeHtml(error.message)}</td></tr>`; }
+    }
+
+    $('#register-beneficiary').addEventListener('click', async () => {
+      const button = $('#register-beneficiary');
+      button.disabled = true;
+      $('#register-status').textContent = 'Creating a beneficiary record…';
+      try {
+        const data = await requestJson('/api/v2/center/users', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+        location.href = 'profile_setup.html?center=1&member_id=' + encodeURIComponent(data.user.member_id);
+      } catch (error) {
+        $('#register-status').textContent = error.message;
+        button.disabled = false;
+      }
+    });
+
+    $('#scan-profile-button').addEventListener('click', async () => {
+      const memberId = $('#profile-scan-member-id').value.trim().toUpperCase();
+      const file = $('#profile-scan-file').files[0];
+      if (!file) { $('#profile-scan-status').textContent = 'Choose a scanned profile form first.'; return; }
+      const button = $('#scan-profile-button');
+      const loading = $('#profile-scan-loading');
+      pendingProfileScanToken = null;
+      $('#profile-scan-confirm').hidden = true;
+      button.disabled = true;
+      $('#profile-scan-status').textContent = '';
+      loading.hidden = false;
+      loading.replaceChildren();
+      const scanAnimation = window.YMReasoning?.create({
+        phrases: ['Reading the printed profile', 'Recognizing profile fields', 'Checking values before saving'],
+        interval: 1800
+      });
+      if (scanAnimation) loading.appendChild(scanAnimation);
+      else loading.textContent = 'Scanning the profile form…';
+      const body = new FormData(); body.append('file', file);
+      if (memberId) body.append('member_id', memberId);
+      try {
+        const data = await requestJson('/api/v2/center/profile-scan/preview', {method:'POST',body});
+        pendingProfileScanToken = data.confirmation_token;
+        $('#profile-scan-confirm-text').textContent = 'Confirm saving details to member ID (' + data.member_id + ')?';
+        $('#profile-scan-confirm').hidden = false;
+        $('#profile-scan-status').textContent = data.id_source === 'printed'
+          ? 'Member ID read from the printed form.' + (data.typed_id_differs ? ' The typed ID differs; the printed ID will be used.' : '')
+          : 'The printed ID could not be read confidently. The optional ID you entered will be used.';
+      } catch (error) { $('#profile-scan-status').textContent = error.message; }
+      finally {
+        if (scanAnimation && scanAnimation._destroy) scanAnimation._destroy();
+        loading.hidden = true;
+        loading.replaceChildren();
+        button.disabled = false;
+      }
+    });
+
+    $('#profile-scan-no').addEventListener('click', () => {
+      pendingProfileScanToken = null;
+      $('#profile-scan-confirm').hidden = true;
+      $('#profile-scan-status').textContent = 'Cancelled. No profile details were saved.';
+    });
+
+    $('#profile-scan-yes').addEventListener('click', async () => {
+      if (!pendingProfileScanToken) return;
+      const yes = $('#profile-scan-yes');
+      const no = $('#profile-scan-no');
+      const loading = $('#profile-scan-loading');
+      yes.disabled = no.disabled = true;
+      loading.hidden = false;
+      loading.replaceChildren();
+      const saveAnimation = window.YMReasoning?.create({
+        phrases: ['Saving confirmed profile details', 'Updating the beneficiary record'], interval: 1800
+      });
+      if (saveAnimation) loading.appendChild(saveAnimation);
+      else loading.textContent = 'Saving confirmed profile details…';
+      try {
+        const data = await requestJson('/api/v2/center/profile-scan/confirm', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({confirmation_token:pendingProfileScanToken})
+        });
+        pendingProfileScanToken = null;
+        $('#profile-scan-confirm').hidden = true;
+        $('#profile-scan-status').textContent = 'Saved ' + (data.saved || []).length + ' field(s) to ' + data.member_id + '. ' + ((data.needs_review || []).length ? 'Please review: ' + data.needs_review.join(', ') : 'All read fields were saved.');
+        loadCenterDashboard(); loadManagedUsers();
+      } catch (error) { $('#profile-scan-status').textContent = error.message; }
+      finally {
+        if (saveAnimation && saveAnimation._destroy) saveAnimation._destroy();
+        loading.hidden = true;
+        loading.replaceChildren();
+        yes.disabled = no.disabled = false;
+      }
+    });
 
     function showCyberCenterPrintLoader(popup, title = 'Preparing questionnaire', subtitle = 'Building the personalised answer sheet. This may take a few moments.') {
       popup.document.open();

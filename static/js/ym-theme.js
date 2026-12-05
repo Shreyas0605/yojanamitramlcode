@@ -19,9 +19,22 @@
     if (sw) sw.setAttribute('aria-checked', String(dark));
   }
 
+  function mountGuideButton() {
+    var sw = document.getElementById('theme-switch') || document.querySelector('.ym-pill-switch');
+    if (!sw || !sw.parentElement || sw.parentElement.querySelector('.ym-guide-button')) return;
+    var guide = document.createElement('button');
+    guide.className = 'ym-guide-button';
+    guide.type = 'button';
+    guide.setAttribute('data-guide-open', '');
+    guide.textContent = '?';
+    guide.setAttribute('aria-label', 'Open YojanaMitra user guide');
+    guide.title = 'YojanaMitra user guide';
+    sw.parentElement.insertBefore(guide, sw.nextSibling);
+  }
+
   function mountSwitch() {
     syncPageTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-    if (document.getElementById('theme-switch')) return;
+    if (document.getElementById('theme-switch')) { mountGuideButton(); return; }
 
     var slot = document.querySelector('.ym-pill-theme-slot');
     var bar = document.getElementById('utility-bar');
@@ -52,6 +65,7 @@
       btn.classList.add('ym-theme-switch-floating');
       document.body.appendChild(btn);
     }
+    mountGuideButton();
   }
 
   window.YMTheme = {

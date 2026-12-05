@@ -116,7 +116,10 @@ def create_blueprint(app) -> Blueprint:
     @bp.route("/profile", methods=["PUT", "PATCH", "POST"])
     @require_user
     def put_profile(user):
-        body = request.get_json(silent=True) or {}
+        body = request.get_json(silent=True)
+        if body is None:
+            # malformed/absent JSON must not look like a successful no-op save
+            return jsonify({"error": "validation_failed", "errors": {"body": "Expected a JSON object"}}), 400
         acct = body.get("account") or {}
         errors = {}
         if "name" in acct:

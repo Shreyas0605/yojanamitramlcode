@@ -3,7 +3,7 @@
 The database table `ym_scheme_requirements` remains the matching source of truth. Each newly committed extraction is also atomically written to a provider-specific JSONL export:
 
 - `data/extracted_conditions_nvidia.jsonl`
-- `data/extracted_conditions_gemini.jsonl`
+- `data/extracted_conditions_gemini_from_here.jsonl`
 
 Each line is one scheme/text-version record and includes the requirements, logic, documents, review notes, status, model, provider and source text hash. Re-running an extraction for the same scheme text updates that provider file's matching record instead of adding a duplicate. These generated exports are Git-ignored.
 

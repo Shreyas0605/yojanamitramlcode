@@ -234,16 +234,20 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: message })
             });
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
 
             const typingEl = document.getElementById(typingId);
             if (typingEl) typingEl.remove();
 
+            if (!res.ok || !data.response) {
+                addMessage(data.error || 'The assistant could not respond right now. Please try again.', 'bot', true);
+                return;
+            }
             addMessage(data.response, 'bot');
         } catch (e) {
             const typingEl = document.getElementById(typingId);
             if (typingEl) typingEl.remove();
-            addMessage('Error connecting to assistant.', 'bot');
+            addMessage('Error connecting to assistant. Please check your connection and try again.', 'bot', true);
         }
     };
 
@@ -259,7 +263,7 @@
         return div.id;
     }
 
-    function addMessage(text, sender) {
+    function addMessage(text, sender, isError) {
         const container = document.getElementById('chat-messages');
         if (!container) return;
 
@@ -267,6 +271,7 @@
         div.className = 'message ' + sender;
         if (sender === 'bot') {
             div.innerHTML = formatAssistantResponse(text);
+            if (isError) div.style.color = '#ef4444';
         } else {
             div.textContent = text;
         }

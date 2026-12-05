@@ -217,7 +217,7 @@
         })
         .catch(function () {
             clearSpinner();
-            showToast('Network error — try again');
+            showToast('Unable to connect. Please try again.');
         })
         .finally(function () { busy = false; });
     });
