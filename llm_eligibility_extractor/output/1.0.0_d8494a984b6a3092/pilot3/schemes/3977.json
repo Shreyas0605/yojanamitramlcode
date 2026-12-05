@@ -1,0 +1,183 @@
+{
+ "scheme_id": 3977,
+ "scheme_name": "Assistance to Handloom Artisans - Uttarakhand",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a resident of Uttarakhand.",
+   "source_start": 3,
+   "source_end": 51,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a resident of Uttarakhand.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence.",
+   "operator": "equals",
+   "value": "uttarakhand",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a disaster-affected artisan.",
+   "source_start": 55,
+   "source_end": 105,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is a disaster-affected artisan.",
+   "attribute_key": "new:is_disaster_affected_artisan",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for disaster-affected artisan; this is a distinct concept combining disaster-affected status and artisan occupation.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_disaster_affected_artisan",
+   "display_name": "Disaster-affected artisan",
+   "definition": "An artisan who has been affected by a disaster, qualifying for assistance under this scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "disaster-affected handloom artisan"
+   ],
+   "related_but_distinct": [
+    "is_artisan",
+    "x_is_disaster_affected",
+    "x_is_disaster_affected_artisan"
+   ],
+   "verification": "Verification report from Patwari, Tehsildar, Sub-Divisional Magistrate, or District Magistrate confirming disaster impact on artisan tools, equipment, raw materials, or products.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3977
+   ],
+   "source_evidence": [
+    "The applicant must be a disaster-affected artisan."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6",
+    "S7"
+   ],
+   "text": "For the repurchase of damaged tools and equipment: ₹ 5,000/- per artisan for the repurchase of tools. For damage to raw materials or products under production or finished: ₹ 5,000/- per artisan for raw materials."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 2,
+   "benefit": 2,
+   "application_instruction": 12
+  }
+ },
+ "coverage": {
+  "statements": 19,
+  "classified": 19,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3977,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:09:23",
+    "ok": true,
+    "input_tokens": 5547,
+    "output_tokens": 927,
+    "latency_s": 7.01,
+    "attempts": 1,
+    "raw": "3977_extraction_1796200771805.json"
+   }
+  ],
+  "input_tokens": 5547,
+  "output_tokens": 927,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 371,
+  "target_audience": 48,
+  "eligibility": 111,
+  "benefits": 323,
+  "application_process": 1174
+ }
+}

@@ -1,0 +1,47 @@
+{"scheme_id": 4158, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "description", "S3": "eligibility_condition", "S4": "description", "S5": "eligibility_condition",
+  "S6": "eligibility_condition", "S7": "eligibility_condition", "S8": "eligibility_condition", "S9": "eligibility_condition", "S10": "irrelevant",
+  "S11": "post_approval_obligation", "S12": "benefit", "S13": "benefit", "S14": "description", "S15": "exclusion",
+  "S16": "exclusion", "S17": "exclusion", "S18": "benefit", "S19": "eligibility_condition", "S20": "irrelevant",
+  "S21": "benefit", "S22": "benefit", "S23": "irrelevant", "S24": "benefit", "S25": "irrelevant",
+  "S26": "benefit", "S27": "irrelevant", "S28": "eligibility_condition", "S29": "irrelevant", "S30": "irrelevant",
+  "S31": "application_instruction", "S32": "irrelevant", "S33": "irrelevant", "S34": "application_instruction", "S35": "irrelevant",
+  "S36": "application_instruction", "S37": "application_instruction", "S38": "irrelevant", "S39": "application_instruction", "S40": "irrelevant",
+  "S41": "irrelevant", "S42": "application_instruction", "S43": "irrelevant", "S44": "irrelevant", "S45": "application_instruction",
+  "S46": "application_instruction", "S47": "irrelevant", "S48": "application_instruction", "S49": "irrelevant", "S50": "application_instruction",
+  "S51": "irrelevant", "S52": "application_instruction", "S53": "irrelevant", "S54": "irrelevant", "S55": "post_approval_obligation",
+  "S56": "exclusion", "S57": "exception", "S58": "irrelevant", "S59": "application_instruction", "S60": "application_instruction",
+  "S61": "application_instruction", "S62": "application_instruction", "S63": "application_instruction", "S64": "irrelevant", "S65": "application_instruction",
+  "S66": "application_instruction", "S67": "application_instruction", "S68": "application_instruction", "S69": "application_instruction", "S70": "application_instruction",
+  "S71": "irrelevant", "S72": "irrelevant", "S73": "post_approval_obligation", "S74": "exclusion", "S75": "exception"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "should be a domicile of Haryana", "concept": "applicant is a domicile of Haryana", "attribute_key": "is_domicile_of_state", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "residing in the state for at least the last 15 years", "concept": "number of years the applicant has been residing in Haryana", "attribute_key": "years_in_state", "operator": "greater_than_or_equal", "value": 15, "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S6", "S3"], "evidence_quote": "The applicant should be unmarried", "concept": "applicant has never married", "attribute_key": "marital_status", "operator": "equals", "value": "never_married", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S7", "S3"], "evidence_quote": "should have attained the age of 45 years", "concept": "applicant's age", "attribute_key": "age", "operator": "greater_than_or_equal", "value": 45, "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S8", "S3"], "evidence_quote": "verified annual income of up to ₹1.80 lakh", "concept": "verified annual family income", "attribute_key": "annual_family_income", "operator": "less_than_or_equal", "value": 180000, "unit": "INR_per_year", "negated": false, "applies_to": "household", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S9"], "evidence_quote": "should possess a Family ID", "concept": "applicant holds a Haryana Family ID (Parivar Pehchan Patra)", "attribute_key": "custom:has_haryana_family_id", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G7", "type": "inclusion", "statement_ids": ["S19", "S28"], "evidence_quote": "The financial assistance will continue until the beneficiary turns 60 years old", "concept": "applicant's age is below 60 (assistance stops at 60)", "attribute_key": "age", "operator": "less_than", "value": 60, "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": "Upper age limit is implied by the benefit duration ('until the beneficiary turns 60'), not stated as an explicit entry criterion."},
+  {"id": "G8", "type": "exclusion", "statement_ids": ["S17"], "evidence_quote": "already drawing any other pension/financial assistance/annuity from any Government/ Autonomous body", "concept": "already receiving another pension, financial assistance or annuity from any Government or autonomous body", "attribute_key": "custom:receives_other_government_pension_or_assistance", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G9", "type": "exclusion", "statement_ids": ["S15", "S16"], "evidence_quote": "detected of having more than one bank account under the PFMS", "concept": "person has been detected holding more than one bank account under PFMS (becomes ineligible for State social security schemes)", "attribute_key": "custom:detected_with_multiple_pfms_bank_accounts", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G10", "type": "exclusion", "statement_ids": ["S56", "S74"], "evidence_quote": "shifting to a place outside Haryana State for a period exceeding three months", "concept": "duration of the beneficiary's stay outside Haryana State", "attribute_key": "custom:months_stayed_outside_haryana", "operator": "greater_than", "value": 3, "unit": "months", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G11", "type": "exception", "statement_ids": ["S57", "S75"], "evidence_quote": "in a case involving real hardship, the District Social Welfare Officer may permit payment", "concept": "District Social Welfare Officer has permitted payment during absence from Haryana because of real hardship (shifting absolutely essential)", "attribute_key": "custom:dswo_permission_for_hardship_absence", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G12", "type": "exception", "statement_ids": ["S57", "S75"], "evidence_quote": "for a period of absence up to one year", "concept": "duration of the beneficiary's stay outside Haryana State (relaxed limit of one year)", "attribute_key": "custom:months_stayed_outside_haryana", "operator": "less_than_or_equal", "value": 12, "unit": "months", "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": [
+   {"op": "OR", "items": ["G1", "G2"]},
+   "G3", "G4", "G7", "G5", "G6",
+   {"op": "NOT", "items": ["G8"]},
+   {"op": "NOT", "items": ["G9"]},
+   {"op": "OR", "items": [{"op": "NOT", "items": ["G10"]}, {"op": "AND", "items": ["G11", "G12"]}]}
+ ]},
+ "custom_attributes": [
+  {"key": "custom:has_haryana_family_id", "definition": "Applicant possesses a Haryana Family ID (Parivar Pehchan Patra) registered with HPPA", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:receives_other_government_pension_or_assistance", "definition": "Applicant is currently drawing any other pension, financial assistance or annuity from any Government or autonomous body", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:detected_with_multiple_pfms_bank_accounts", "definition": "Person has been detected having more than one bank account under PFMS", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:months_stayed_outside_haryana", "definition": "Length of the current period of stay outside Haryana State, in months", "data_type": "integer", "unit": "months", "values": null},
+  {"key": "custom:dswo_permission_for_hardship_absence", "definition": "District Social Welfare Officer has permitted payment during absence from Haryana on grounds of real hardship", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "S6 'whether male or female' is not a gender restriction, so no gender condition. Upper age <60 inferred from S19/S28 (flagged ambiguous). Residence rule S5 is domicile OR >=15 years residence. S56/S57: stay outside Haryana >3 months makes the beneficiary ordinarily ineligible for payment, unless the DSWO permits it for real hardship for an absence up to one year. S11 (recovery on false claims or marriage after grant) treated as post-approval obligation."}

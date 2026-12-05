@@ -1,0 +1,525 @@
+{
+ "scheme_id": 581,
+ "scheme_name": "AICTE e-Shodh Sindhu Scheme (eSS)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "AICTE approved Government/ Government-aided institutes",
+   "source_start": 3,
+   "source_end": 57,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The institute must be an AICTE approved Government or Government-aided institute.",
+   "attribute_key": "x_is_aicte_approved_government_or_government_aided_institute",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for AICTE approved Government or Government-aided institutes.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The institute must have a digital library network having internet bandwidth (32 Mbps) and Wi-Fi connectivity with one or more static IP address",
+   "source_start": 62,
+   "source_end": 205,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The institute must have a digital library network with 32 Mbps bandwidth, Wi-Fi connectivity and one or more static IP address.",
+   "attribute_key": "x_has_digital_library_network_32mbps_wifi_static_ip",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for digital library network with 32 Mbps bandwidth, Wi-Fi and static IP.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The proposed coordinator must be full-time regular faculty with at least 10 year of experience in teaching and research with publications to his/her credit",
+   "source_start": 210,
+   "source_end": 365,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The proposed coordinator must be full-time regular faculty with at least 10 years of experience in teaching and research with publications to his/her credit.",
+   "attribute_key": "x_coordinator_full_time_regular_faculty_10_years_experience_publications",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for coordinator being full-time regular faculty with 10+ years teaching/research experience and publications.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "a co-coordinator who must be a faculty with at least 7 year of experience in teaching and research",
+   "source_start": 402,
+   "source_end": 500,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The institute must identify a co-coordinator who is a faculty with at least 7 years of experience in teaching and research.",
+   "attribute_key": "x_co_coordinator_faculty_7_years_experience",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for co-coordinator being faculty with 7+ years teaching/research experience.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Mechanical Engineering, if applies for ASME",
+   "source_start": 549,
+   "source_end": 592,
+   "statement_ids": [
+    "S9",
+    "S10"
+   ],
+   "condition_text": "If the institute applies for ASME, it must have a PG Course in Mechanical Engineering.",
+   "attribute_key": "x_has_pg_course_in_mechanical_engineering_if_applying_for_asme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for PG Course in Mechanical Engineering if applying for ASME.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Civil Engineering, if applies for ASCE",
+   "source_start": 598,
+   "source_end": 636,
+   "statement_ids": [
+    "S9",
+    "S11"
+   ],
+   "condition_text": "If the institute applies for ASCE, it must have a PG Course in Civil Engineering.",
+   "attribute_key": "x_has_pg_course_in_civil_engineering_if_applying_for_asce",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for PG Course in Civil Engineering if applying for ASCE.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pharmacy, if applies for Bentham Science",
+   "source_start": 642,
+   "source_end": 682,
+   "statement_ids": [
+    "S9",
+    "S12"
+   ],
+   "condition_text": "If the institute applies for Bentham Science, it must have a PG Course in Pharmacy.",
+   "attribute_key": "x_has_pg_course_in_pharmacy_if_applying_for_bentham_science",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for PG Course in Pharmacy if applying for Bentham Science.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Any discipline, if applies for Web of Science/ Scopus",
+   "source_start": 688,
+   "source_end": 741,
+   "statement_ids": [
+    "S9",
+    "S13"
+   ],
+   "condition_text": "If the institute applies for Web of Science/ Scopus, it must have a PG Course in any discipline.",
+   "attribute_key": "x_has_pg_course_in_any_discipline_if_applying_for_web_of_science_or_scopus",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry key for PG Course in any discipline if applying for Web of Science/ Scopus.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     },
+     {
+      "condition_id": "C7"
+     },
+     {
+      "condition_id": "C8"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S21",
+    "S45"
+   ],
+   "text": "Attach all the below mentioned essential documents along with the filled application form."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S16",
+    "S42"
+   ],
+   "text": "Download the Application form for E-Shodh Sindhu Scheme."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S43"
+   ],
+   "text": "Fill in the required information."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S44"
+   ],
+   "text": "Verify that every page of the application form has signature and stamp of the Institute’s Head."
+  },
+  {
+   "statement_ids": [
+    "S22",
+    "S46"
+   ],
+   "text": "Ensure all the information is correct and then sent the Application form along with all the essential documents through registered post/speed post to: Advisor (IDC), Institutional Development Cell, All India Council for Technical Education, Nelson Mandela Marg, Vasant Kunj, New Delhi-110070."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S30",
+    "S53"
+   ],
+   "text": "Applications are invited in the month of October-November every year."
+  },
+  {
+   "statement_ids": [
+    "S33",
+    "S55"
+   ],
+   "text": "Only application received through registered post/speed post will be considered, no applications will be entertained through email."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Subscriptions of e-Resources like Web of Science, Scopus, ASME, ASCE and Bentham Science to institutions."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "Duration of Subscriptions: Initially for one calendar year, renewable for further year on the basis of usage by institute and fulfilments of other essential eligibility criteria."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "ambiguous",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "ambiguous",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "ambiguous",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "ambiguous",
+  "S53": "application_instruction",
+  "S54": "ambiguous",
+  "S55": "application_instruction",
+  "S56": "ambiguous",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "ambiguous",
+  "S65": "ambiguous"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S52"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S54"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S56"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S64"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S65"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S28",
+    "S31",
+    "S34",
+    "S52",
+    "S54",
+    "S56",
+    "S64",
+    "S65"
+   ],
+   "reason": "Statement contains only the word 'True' or '<br>' with no discernible eligibility meaning."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 9,
+   "benefit": 2,
+   "application_instruction": 42,
+   "ambiguous": 8
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 65,
+  "classified": 65,
+  "condition_statements": 9,
+  "condition_statements_cited": 9,
+  "unresolved_items": 9
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 581,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:54:03",
+    "ok": true,
+    "input_tokens": 6687,
+    "output_tokens": 3109,
+    "latency_s": 26.47,
+    "attempts": 1,
+    "raw": "581_extraction_1796199872594.json"
+   },
+   {
+    "scheme_id": 581,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:54:32",
+    "ok": true,
+    "input_tokens": 2659,
+    "output_tokens": 13,
+    "latency_s": 0.85,
+    "attempts": 3,
+    "raw": "581_independent_review_1796199880051.json"
+   }
+  ],
+  "input_tokens": 9346,
+  "output_tokens": 3122,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 488,
+  "target_audience": 63,
+  "eligibility": 742,
+  "benefits": 309,
+  "application_process": 2265
+ }
+}

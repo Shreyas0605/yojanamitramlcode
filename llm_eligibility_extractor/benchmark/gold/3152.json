@@ -1,0 +1,55 @@
+{"scheme_id": 3152, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "eligibility_condition", "S3": "benefit", "S4": "benefit", "S5": "description",
+  "S6": "irrelevant", "S7": "description", "S8": "irrelevant", "S9": "post_approval_obligation", "S10": "post_approval_obligation",
+  "S11": "post_approval_obligation", "S12": "post_approval_obligation", "S13": "post_approval_obligation", "S14": "post_approval_obligation", "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation", "S17": "post_approval_obligation", "S18": "description", "S19": "description", "S20": "eligibility_condition",
+  "S21": "eligibility_condition", "S22": "eligibility_condition", "S23": "exception", "S24": "exception", "S25": "exclusion",
+  "S26": "exclusion", "S27": "eligibility_condition", "S28": "application_instruction", "S29": "description", "S30": "eligibility_condition",
+  "S31": "benefit", "S32": "eligibility_condition", "S33": "benefit", "S34": "benefit", "S35": "irrelevant",
+  "S36": "irrelevant", "S37": "application_instruction", "S38": "irrelevant", "S39": "irrelevant", "S40": "application_instruction",
+  "S41": "application_instruction", "S42": "irrelevant", "S43": "application_instruction", "S44": "irrelevant", "S45": "irrelevant",
+  "S46": "application_instruction", "S47": "irrelevant", "S48": "application_instruction", "S49": "irrelevant", "S50": "application_instruction",
+  "S51": "irrelevant", "S52": "description", "S53": "irrelevant", "S54": "post_approval_obligation", "S55": "irrelevant",
+  "S56": "description", "S57": "irrelevant", "S58": "application_instruction", "S59": "application_instruction", "S60": "application_instruction",
+  "S61": "irrelevant", "S62": "application_instruction", "S63": "application_instruction", "S64": "application_instruction", "S65": "description",
+  "S66": "post_approval_obligation", "S67": "description"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S20"], "evidence_quote": "native of Madhya Pradesh", "concept": "applicant is a native (domicile) of Madhya Pradesh", "attribute_key": "is_domicile_of_state", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S21"], "evidence_quote": "male applicant", "concept": "applicant is male", "attribute_key": "gender", "operator": "equals", "value": "male", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S21", "S2", "S32"], "evidence_quote": "should be 60 years or above", "concept": "age of a male applicant", "attribute_key": "age", "operator": "greater_than_or_equal", "value": 60, "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S22"], "evidence_quote": "female applicant", "concept": "applicant is female", "attribute_key": "gender", "operator": "equals", "value": "female", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S22", "S2", "S32"], "evidence_quote": "should be 58 years or above", "concept": "age of a female applicant (2-year relaxation for women)", "attribute_key": "age", "operator": "greater_than_or_equal", "value": 58, "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G6", "type": "exception", "statement_ids": ["S23"], "evidence_quote": "no age limit for disabled citizens whose disability is more than 60%", "concept": "certified disability percentage above 60% (no age limit applies)", "attribute_key": "disability_percentage", "operator": "greater_than", "value": 60, "unit": "percent", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G7", "type": "exception", "statement_ids": ["S24"], "evidence_quote": "the husband and wife want to travel together", "concept": "applicant travels together with his/her spouse", "attribute_key": "custom:travelling_together_with_spouse", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G8", "type": "exception", "statement_ids": ["S24"], "evidence_quote": "if one of the spouses is eligible", "concept": "the applicant's spouse is eligible for the scheme", "attribute_key": "custom:spouse_eligible_for_teerth_darshan", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "spouse", "ambiguous": null},
+  {"id": "G9", "type": "exclusion", "statement_ids": ["S25"], "evidence_quote": "should not be a taxpayer", "concept": "applicant is an (income) taxpayer", "attribute_key": "is_income_tax_payer", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G10", "type": "exclusion", "statement_ids": ["S26", "S32"], "evidence_quote": "should not have taken the benefit of Teerth Darshan Yojna earlier", "concept": "applicant has already availed the Teerth Darshan Yojana earlier (one-time benefit)", "attribute_key": "custom:previously_availed_teerth_darshan", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G11", "type": "inclusion", "statement_ids": ["S27"], "evidence_quote": "should be physically and mentally fit for the journey", "concept": "applicant is physically and mentally fit for the journey", "attribute_key": "custom:physically_and_mentally_fit_for_journey", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G12", "type": "exclusion", "statement_ids": ["S27"], "evidence_quote": "suffering from any infectious disease like TB, congestive cardiac, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, infectious leprosy", "concept": "applicant suffers from an infectious or listed serious disease (TB, congestive cardiac, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, infectious leprosy, etc.)", "attribute_key": "custom:suffers_from_infectious_or_listed_serious_disease", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G13", "type": "inclusion", "statement_ids": ["S30"], "evidence_quote": "mandatory for the applicant to provide a medical certificate that he is physically and mentally fit and not suffering from any infectious disease", "concept": "applicant holds a medical certificate of physical and mental fitness and freedom from infectious disease", "attribute_key": "custom:has_medical_fitness_certificate", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": [
+   "G1",
+   {"op": "OR", "items": [
+     {"op": "AND", "items": ["G2", "G3"]},
+     {"op": "AND", "items": ["G4", "G5"]},
+     "G6",
+     {"op": "AND", "items": ["G7", "G8"]}
+   ]},
+   {"op": "NOT", "items": ["G9"]},
+   {"op": "NOT", "items": ["G10"]},
+   "G11",
+   {"op": "NOT", "items": ["G12"]},
+   "G13"
+ ]},
+ "custom_attributes": [
+  {"key": "custom:travelling_together_with_spouse", "definition": "Applicant wants to travel on the pilgrimage together with his/her spouse", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:spouse_eligible_for_teerth_darshan", "definition": "The applicant's spouse independently meets the scheme's eligibility", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:previously_availed_teerth_darshan", "definition": "Applicant has already taken the benefit of the Mukhyamantri Teerth Darshan Yojana earlier", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:physically_and_mentally_fit_for_journey", "definition": "Applicant is physically and mentally fit to undertake the pilgrimage journey", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:suffers_from_infectious_or_listed_serious_disease", "definition": "Applicant suffers from an infectious disease or one of the listed conditions (TB, congestive cardiac, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, infectious leprosy, etc.)", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:has_medical_fitness_certificate", "definition": "Applicant holds a medical certificate stating physical and mental fitness and absence of infectious disease", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Age: male >=60 (S21), female >=58 (S22; S2/S32 phrase it as 'above 60' with 2-year relaxation for women, S21/S22 thresholds used). The age requirement is waived for disability >60% (S23) and for a spouse travelling with an eligible spouse (S24); these waive age only. S9-S17 are journey conduct rules (post-approval). S28 group size <=25 treated as an application instruction, S31 caretaker entitlement as a benefit. 'Taxpayer' read as income-tax payer."}

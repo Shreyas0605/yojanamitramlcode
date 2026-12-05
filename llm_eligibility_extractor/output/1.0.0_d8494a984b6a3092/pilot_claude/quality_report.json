@@ -1,0 +1,50 @@
+{
+ "schemes": 40,
+ "status": {
+  "needs_review": 38,
+  "completed": 2
+ },
+ "conditions": 393,
+ "conditions_by_type": {
+  "inclusion": 323,
+  "exclusion": 52,
+  "exception": 13,
+  "priority": 5
+ },
+ "attribute_status": {
+  "existing_standard": 113,
+  "existing_custom": 86,
+  "proposed": 194
+ },
+ "evidence_status": {
+  "verified": 393
+ },
+ "statements": 2265,
+ "statements_classified": 2265,
+ "condition_statements": 298,
+ "condition_statements_cited": 295,
+ "unresolved_items": 289,
+ "independent_reviews": 40,
+ "independent_reviews_with_issues": 37,
+ "reviewer_omissions_found": 218,
+ "reviewer_omissions_left_after_gap": 216,
+ "top_flags": [
+  [
+   "#: added by the gap review (independent reviewer found a requirement)",
+   2
+  ],
+  [
+   "independent reviewer sees no requirement in # (cited by the extraction)",
+   1
+  ],
+  [
+   "#: value(s) # not allowed for x_is_business_entity_type",
+   1
+  ],
+  [
+   "#: value encoded in attribute name # (use a general attribute + value)",
+   1
+  ]
+ ],
+ "custom_attribute_proposals": 155
+}

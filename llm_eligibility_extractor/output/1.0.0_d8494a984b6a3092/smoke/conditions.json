@@ -1,0 +1,83 @@
+[
+ {
+  "condition_id": "C1",
+  "condition_type": "inclusion",
+  "source_section": "eligibility",
+  "source_text": "The applicant should be a native of Madhya Pradesh.",
+  "source_start": 3,
+  "source_end": 54,
+  "statement_ids": [
+   "S3"
+  ],
+  "condition_text": "The applicant is a native of Madhya Pradesh.",
+  "attribute_key": "new:applicant_is_native_of_madhya_pradesh",
+  "attribute_status": "proposed",
+  "attribute_reason": "Standard is_domicile_of_state does not specify Madhya Pradesh; state refers to residence not native status; registry custom x_is_domicile_of_madhya_pradesh refers to parents, not the applicant.",
+  "operator": "is_true",
+  "value": true,
+  "unit": null,
+  "negated": false,
+  "applies_to": "applicant",
+  "time_reference": null,
+  "logic_group_id": "N1",
+  "confidence": 0.9,
+  "ambiguity": null,
+  "evidence_status": "verified",
+  "added_by_gap_review": false,
+  "scheme_id": 3707
+ },
+ {
+  "condition_id": "C2",
+  "condition_type": "inclusion",
+  "source_section": "eligibility",
+  "source_text": "The age of the applicant (male or female) is 60 years or more.",
+  "source_start": 58,
+  "source_end": 120,
+  "statement_ids": [
+   "S4"
+  ],
+  "condition_text": "Applicant age is 60 years or more.",
+  "attribute_key": "age",
+  "attribute_status": "existing_standard",
+  "attribute_reason": "Standard attribute age matches concept, unit (years), and integer type exactly.",
+  "operator": "greater_than_or_equal",
+  "value": 60,
+  "unit": "years",
+  "negated": false,
+  "applies_to": "applicant",
+  "time_reference": null,
+  "logic_group_id": "N1",
+  "confidence": 0.95,
+  "ambiguity": null,
+  "evidence_status": "verified",
+  "added_by_gap_review": false,
+  "scheme_id": 3707
+ },
+ {
+  "condition_id": "C3",
+  "condition_type": "inclusion",
+  "source_section": "eligibility",
+  "source_text": "The applicant should belong to a family living below the poverty line as per the criteria set by the Government of India.",
+  "source_start": 124,
+  "source_end": 245,
+  "statement_ids": [
+   "S5"
+  ],
+  "condition_text": "Applicant's family lives below the poverty line as per Government of India criteria.",
+  "attribute_key": "is_bpl",
+  "attribute_status": "existing_standard",
+  "attribute_reason": "Standard attribute is_bpl matches the Below Poverty Line concept and boolean type exactly.",
+  "operator": "is_true",
+  "value": true,
+  "unit": null,
+  "negated": false,
+  "applies_to": "household",
+  "time_reference": null,
+  "logic_group_id": "N1",
+  "confidence": 0.9,
+  "ambiguity": null,
+  "evidence_status": "verified",
+  "added_by_gap_review": false,
+  "scheme_id": 3707
+ }
+]

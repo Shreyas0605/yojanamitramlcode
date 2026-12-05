@@ -1,0 +1,99 @@
+{
+ "schemes": 60,
+ "status": {
+  "needs_review": 40,
+  "completed": 19,
+  "failed": 1
+ },
+ "conditions": 386,
+ "conditions_by_type": {
+  "inclusion": 293,
+  "exclusion": 87,
+  "exception": 4,
+  "priority": 2
+ },
+ "attribute_status": {
+  "proposed": 188,
+  "existing_standard": 76,
+  "existing_custom": 119,
+  "unresolved": 3
+ },
+ "evidence_status": {
+  "verified": 376,
+  "not_found": 10
+ },
+ "statements": 3250,
+ "statements_classified": 3208,
+ "condition_statements": 432,
+ "condition_statements_cited": 414,
+ "unresolved_items": 101,
+ "independent_reviews": 39,
+ "independent_reviews_with_issues": 0,
+ "top_flags": [
+  [
+   "#: added by the gap review; its place in the logic tree was set automatically",
+   29
+  ],
+  [
+   "# node # has # children",
+   10
+  ],
+  [
+   "#: evidence not_found",
+   10
+  ],
+  [
+   "# custom attribute proposal(s) not used by any condition were dropped",
+   3
+  ],
+  [
+   "# (exception) is not placed in the logic tree",
+   3
+  ],
+  [
+   "# (exclusion) is not placed in the logic tree",
+   3
+  ],
+  [
+   "#: attribute # is not in the registry",
+   2
+  ],
+  [
+   "# (inclusion) is not placed in the logic tree",
+   2
+  ],
+  [
+   "#: operator greater_than_or_equal on yes/no attribute x_production_started_on_or_after_#_#",
+   1
+  ],
+  [
+   "#: new attribute new:x_is_new_small_medium_manufacturing_enterprise_backward_block has no ",
+   1
+  ],
+  [
+   "independent review could not be completed",
+   1
+  ],
+  [
+   "#: operator greater_than_or_equal on yes/no attribute x_bride_age_at_least_#",
+   1
+  ],
+  [
+   "#: operator greater_than_or_equal on yes/no attribute x_groom_age_at_least_#",
+   1
+  ],
+  [
+   "provider failure",
+   1
+  ],
+  [
+   "logic reference # does not exist",
+   1
+  ],
+  [
+   "#: exclusion is not under # (would make the excluded group a requirement)",
+   1
+  ]
+ ],
+ "custom_attribute_proposals": 183
+}

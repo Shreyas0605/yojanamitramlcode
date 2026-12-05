@@ -1,0 +1,312 @@
+{
+ "scheme_id": 1835,
+ "scheme_name": "Soil Resource Management and Inputs Quality Control",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "should be a citizen of Puducherry",
+   "source_start": 16,
+   "source_end": 49,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant must be a citizen (resident) of the Union Territory of Puducherry.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "'Citizen of Puducherry' denotes residence/belonging to the named UT; the prompt directs residence, domicile or nativity in a named state to the general state attribute with the state as the value.",
+   "operator": "equals",
+   "value": "puducherry",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "'Citizen of Puducherry' is not a legal status; it is read as residence in the UT of Puducherry. It may be intended as domicile/permanent residence.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "should be a Farmer",
+   "source_start": 67,
+   "source_end": 85,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant must be a farmer.",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean attribute 'Farmer' is exactly the concept stated.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S27"
+   ],
+   "text": "Visit the Office of the Additional Director of Agriculture (Land Use Planning & Quality Control) during office hours and request the hard copy of the prescribed application form from the Deputy Director of Agriculture (Chemistry)."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S28"
+   ],
+   "text": "Fill in all mandatory fields, paste a passport-sized photograph (signed across, if required), and attach copies of all mandatory documents (self-attested, if required)."
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S24",
+    "S29"
+   ],
+   "text": "Submit the duly filled and signed application form and the documents to the Deputy Director of Agriculture (Chemistry)."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S30"
+   ],
+   "text": "On receipt, the application is entered in the application receipt register and a unique number is assigned to the applicant, used for further reference and as acknowledgement."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S10"
+   ],
+   "text": "Farmers can give soil and water samples to the soil testing lab (Office of the Additional Director of Agriculture (LUP & QC), Thatanchavady, Puducherry) for analysis and recommendation free of cost."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Farmers of the Puducherry region are provided with soil health cards for their cultivable lands within a month."
+  },
+  {
+   "statement_ids": [
+    "S12",
+    "S13"
+   ],
+   "text": "Quality analysis of seeds, fertilizers and pesticides; samples taken by notified quality inspectors are analysed to determine input quality."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Farmers with doubts about the quality of seeds, fertilizers or pesticides may contact the agricultural officer concerned and submit a sample for quality assessment."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S2",
+     "S10"
+    ],
+    "findings": [
+     {
+      "statement_id": "S2",
+      "verdict": "already_covered",
+      "explanation": "S2 describes the benefit (free soil and water sample analysis); its only restriction on who benefits is 'the farmers', which is already captured by C2 (applicant must be a farmer). The lab location (Thatanchavady, Puducherry) is where the service is delivered, not an applicant requirement."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "already_covered",
+      "explanation": "S10 restates the benefit for 'farmers from the Puducherry region'; being a farmer is covered by C2 and belonging to Puducherry is covered by C1. No new requirement."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 2,
+   "omitted": [
+    "S2",
+    "S10"
+   ],
+   "omitted_after_gap": [
+    "S2",
+    "S10"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 7,
+   "eligibility_condition": 2,
+   "benefit": 5,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1835,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:53",
+    "ok": true,
+    "input_tokens": 6236,
+    "output_tokens": 1217,
+    "latency_s": 0.13,
+    "attempts": 1,
+    "raw": "1835_extraction_1796212134005.json"
+   },
+   {
+    "scheme_id": 1835,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 1287,
+    "output_tokens": 68,
+    "latency_s": 0.01,
+    "attempts": 1,
+    "raw": "1835_blind_review_1796212134020.json"
+   },
+   {
+    "scheme_id": 1835,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 6443,
+    "output_tokens": 168,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1835_gap_review_1796212134067.json"
+   },
+   {
+    "scheme_id": 1835,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 1390,
+    "output_tokens": 23,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1835_logic_reconstruction_1796212134081.json"
+   }
+  ],
+  "input_tokens": 15356,
+  "output_tokens": 1476,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 941,
+  "target_audience": 48,
+  "eligibility": 86,
+  "benefits": 799,
+  "application_process": 1976
+ }
+}

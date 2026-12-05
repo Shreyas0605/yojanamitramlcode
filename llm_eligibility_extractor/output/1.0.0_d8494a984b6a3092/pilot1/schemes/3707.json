@@ -1,0 +1,207 @@
+{
+ "scheme_id": 3707,
+ "scheme_name": "Indira Gandhi National Vridhavastha Pension Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "native of Madhya Pradesh",
+   "source_start": 29,
+   "source_end": 53,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "The applicant is a native of Madhya Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "The statement requires the applicant to be a native of Madhya Pradesh; per the attribute guidance, `state` is used for residence, domicile or nativity in a named state.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "60 years or more",
+   "source_start": 103,
+   "source_end": 119,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant's age is 60 years or more.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "The statement sets a minimum age of 60 years for the applicant (male or female).",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "family living below the poverty line",
+   "source_start": 157,
+   "source_end": 193,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant's family lives below the poverty line as per the criteria set by the Government of India.",
+   "attribute_key": "is_bpl",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "The statement requires the applicant's family to be below the poverty line per Government of India criteria.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "Pension amount: ₹ 600/- per month."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "irrelevant",
+  "S3": "eligibility_condition",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "application_instruction",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 1,
+   "irrelevant": 1,
+   "eligibility_condition": 3,
+   "benefit": 1,
+   "application_instruction": 33
+  }
+ },
+ "coverage": {
+  "statements": 39,
+  "classified": 39,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3707,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:51:09",
+    "ok": true,
+    "input_tokens": 5984,
+    "output_tokens": 8773,
+    "latency_s": 63.54,
+    "attempts": 1,
+    "raw": "3707_extraction_1796196133195.json"
+   }
+  ],
+  "input_tokens": 5984,
+  "output_tokens": 8773,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 252,
+  "target_audience": 48,
+  "eligibility": 245,
+  "benefits": 44,
+  "application_process": 3167
+ }
+}

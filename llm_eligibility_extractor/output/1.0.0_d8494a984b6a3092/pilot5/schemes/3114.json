@@ -1,0 +1,463 @@
+{
+ "scheme_id": 3114,
+ "scheme_name": "Asangathit Karmakaar Mrtyu Evan Divyaang Sahaayata Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between the ages of 18 and 60",
+   "source_start": 31,
+   "source_end": 60,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Age of unorganized worker is between 18 and 60 years inclusive",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches concept, unit and data type.",
+   "operator": "between",
+   "value": [
+    18,
+    60
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered as beneficiaries under Section 10 (3) of the Act",
+   "source_start": 106,
+   "source_end": 165,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Unorganized worker is registered as a beneficiary under Section 10 (3) of the Act",
+   "attribute_key": "new:registered_under_section_10_3_of_the_act",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers registration under a specific Act section; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death due to suicide, drug or substance abuse",
+   "source_start": 217,
+   "source_end": 262,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Death of registered worker is due to suicide, drug or substance abuse",
+   "attribute_key": "new:cause_of_death",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers cause of death; this is a distinct eligibility concept.",
+   "operator": "in",
+   "value": [
+    "suicide",
+    "drug_abuse",
+    "substance_abuse"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death due to fighting with each other with the intent to commit a crime",
+   "source_start": 267,
+   "source_end": 338,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Death of registered worker is due to fighting with each other with the intent to commit a crime",
+   "attribute_key": "new:cause_of_death",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same attribute as C3; different value representing fighting with intent to commit a crime.",
+   "operator": "equals",
+   "value": "fighting_with_intent_to_commit_crime",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death or accident of a family member",
+   "source_start": 424,
+   "source_end": 460,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Claim is for death or accident of a family member rather than death of the registered worker",
+   "attribute_key": "new:claim_is_for_family_member_death_or_accident",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers whether a claim is for a family member; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "have benefited from the Financial Assistance and Rehabilitation Assistance Scheme for unorganized workers suffering from silicosis run by the Board",
+   "source_start": 483,
+   "source_end": 630,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Beneficiary has already benefited from the Financial Assistance and Rehabilitation Assistance Scheme for unorganized workers suffering from silicosis run by the Board",
+   "attribute_key": "x_already_benefited_silicosis_scheme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registered custom attribute.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N2_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C3"
+       },
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:registered_under_section_10_3_of_the_act",
+   "display_name": "Registered under Section 10 (3) of the Act",
+   "definition": "Whether the unorganized worker is registered as a beneficiary under Section 10 (3) of the relevant Act.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered as beneficiary under Section 10 (3)"
+   ],
+   "related_but_distinct": [
+    "is_registered_unorganized_worker",
+    "has_registration_number"
+   ],
+   "verification": "Registration certificate or record from Chhattisgarh Unorganized Workers State Social Security Board",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "registered as beneficiaries under Section 10 (3) of the Act"
+   ]
+  },
+  {
+   "key": "new:cause_of_death",
+   "display_name": "Cause of death",
+   "definition": "The cause of death of the registered unorganized worker.",
+   "data_type": "enum",
+   "values": [
+    "suicide",
+    "drug_abuse",
+    "substance_abuse",
+    "fighting_with_intent_to_commit_crime",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "reason for death"
+   ],
+   "related_but_distinct": [
+    "x_death_due_to_suicide",
+    "x_death_due_to_accident",
+    "x_death_due_to_suicide_or_natural_causes"
+   ],
+   "verification": "Death certificate or medical report",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "death due to suicide, drug or substance abuse",
+    "death due to fighting with each other with the intent to commit a crime"
+   ]
+  },
+  {
+   "key": "new:claim_is_for_family_member_death_or_accident",
+   "display_name": "Claim is for family member death or accident",
+   "definition": "Whether the benefit claim is for the death or accident of a family member rather than the death of the registered worker.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "claim for death of family member"
+   ],
+   "related_but_distinct": [
+    "x_claim_for_death_of_family_member"
+   ],
+   "verification": "Application form and supporting documents indicating the person for whom the claim is made",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "death or accident of a family member"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C3",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "On Death ₹ 1,00,000/-; Permanent Disability ₹ 50,000/-"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "exclusion",
+  "S7": "exclusion",
+  "S8": "exclusion",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "The phrase \"fighting with each other with the intent to commit a crime\" is unclear whether it refers to the worker fighting another person or family members fighting each other, and whether the worker must be a participant."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C2: value encoded in attribute name 'new:registered_under_section_10_3_of_the_act' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 7,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 2,
+   "exclusion": 3,
+   "benefit": 1,
+   "application_instruction": 54
+  }
+ },
+ "coverage": {
+  "statements": 63,
+  "classified": 63,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3114,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:43:22",
+    "ok": true,
+    "input_tokens": 7019,
+    "output_tokens": 2725,
+    "latency_s": 19.62,
+    "attempts": 8,
+    "raw": "3114_extraction_1796206692306.json"
+   },
+   {
+    "scheme_id": 3114,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:48:12",
+    "ok": true,
+    "input_tokens": 1726,
+    "output_tokens": 299,
+    "latency_s": 4.24,
+    "attempts": 2,
+    "raw": "3114_blind_review_1796206699986.json"
+   },
+   {
+    "scheme_id": 3114,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:48:19",
+    "ok": true,
+    "input_tokens": 2058,
+    "output_tokens": 79,
+    "latency_s": 0.98,
+    "attempts": 1,
+    "raw": "3114_logic_reconstruction_1796206703383.json"
+   }
+  ],
+  "input_tokens": 10803,
+  "output_tokens": 3103,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 288,
+  "target_audience": 40,
+  "eligibility": 652,
+  "benefits": 87,
+  "application_process": 2564
+ }
+}

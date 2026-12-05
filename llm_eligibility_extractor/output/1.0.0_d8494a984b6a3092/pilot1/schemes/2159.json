@@ -1,0 +1,78 @@
+{
+ "scheme_id": 2159,
+ "scheme_name": "Award Winning Tiatr Festival",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 44,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2159,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:06:02",
+    "ok": true,
+    "input_tokens": 6320,
+    "output_tokens": 16000,
+    "latency_s": 184.15,
+    "attempts": 4,
+    "raw": "2159_extraction_1796197168370.json"
+   },
+   {
+    "scheme_id": 2159,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:09:28",
+    "ok": true,
+    "input_tokens": 6364,
+    "output_tokens": 16000,
+    "latency_s": 161.59,
+    "attempts": 1,
+    "raw": "2159_extraction_repair_1796197329964.json"
+   }
+  ],
+  "input_tokens": 12684,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 976,
+  "target_audience": 48,
+  "eligibility": 1091,
+  "benefits": 725,
+  "application_process": 1332
+ }
+}

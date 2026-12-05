@@ -1,0 +1,222 @@
+{
+ "scheme_id": 1675,
+ "scheme_name": "Reimbursement of the MS-CIT Course",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The children&#39;s parents/guardians should be registered construction workers.",
+   "source_start": 3,
+   "source_end": 82,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant's parent or guardian is a registered construction worker.",
+   "attribute_key": "x_parent_is_registered_construction_worker",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry key for parent being a registered construction worker.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "parent",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The construction worker should be registered under the MBOCWW.",
+   "source_start": 86,
+   "source_end": 148,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The construction worker is registered under the Maharashtra Building and Other Construction Workers Welfare Board (MBOCWW).",
+   "attribute_key": "x_registered_with_maharashtra_bocwwb",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry key for registration with Maharashtra BOCWWB.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "parent",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be enrolled in a government-recognized MS-CIT course.",
+   "source_start": 153,
+   "source_end": 225,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant is enrolled in a government-recognized MS-CIT course.",
+   "attribute_key": "x_enrolled_in_ms_cit_course",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry key for enrollment in a government-recognized MS-CIT course.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S19"
+   ],
+   "text": "Download the application form from the MBOCWW official website."
+  },
+  {
+   "statement_ids": [
+    "S13",
+    "S14",
+    "S15",
+    "S20",
+    "S21"
+   ],
+   "text": "Fill in all mandatory fields in the application form, attach copies of all mandatory documents (self-attest if required), and submit the duly filled and signed application form along with the documents to the Labor Commissioner/Government Labor Officer."
+  },
+  {
+   "statement_ids": [
+    "S16",
+    "S17",
+    "S18",
+    "S22",
+    "S23"
+   ],
+   "text": "Request a receipt or acknowledgment from the concerned authority; ensure it contains essential details such as the date and time of submission and a unique identification number (if applicable)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S7"
+   ],
+   "text": "Reimbursement of the MS-CIT (Maharashtra State Certificate in Information Technology) course fees for up to two children of registered construction workers."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "benefit",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 3,
+   "benefit": 1,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 23,
+  "classified": 23,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1675,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:58:36",
+    "ok": true,
+    "input_tokens": 5475,
+    "output_tokens": 1175,
+    "latency_s": 11.98,
+    "attempts": 1,
+    "raw": "1675_extraction_1796200128926.json"
+   }
+  ],
+  "input_tokens": 5475,
+  "output_tokens": 1175,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 347,
+  "target_audience": 48,
+  "eligibility": 231,
+  "benefits": 161,
+  "application_process": 1369
+ }
+}

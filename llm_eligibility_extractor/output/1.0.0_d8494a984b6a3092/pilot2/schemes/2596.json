@@ -1,0 +1,351 @@
+{
+ "scheme_id": 2596,
+ "scheme_name": "Maulana Azad National Fellowship For Minority Students",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a part of one of the minority communities (Buddhist, Christian, Jain, Muslim, Sikh, or Zoroastrian (Parsi)).",
+   "source_start": 3,
+   "source_end": 135,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Applicant belongs to one of the notified minority communities: Buddhist, Christian, Jain, Muslim, Sikh, or Zoroastrian (Parsi).",
+   "attribute_key": "is_minority",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for religious minority status.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Applicant must qualify the UGC-NET or Joint CSIR-UGC NET examination.",
+   "source_start": 139,
+   "source_end": 208,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Applicant has qualified UGC-NET or Joint CSIR-UGC NET examination.",
+   "attribute_key": "x_has_qualified_ugc_net_or_joint_csir_ugc_net",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute in registry for this qualification.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "If  applicant does not complete his/her research work during the period of fellowship shall not be eligible to apply again under this scheme.",
+   "source_start": 212,
+   "source_end": 353,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Applicant previously failed to complete research work during a fellowship period under this scheme.",
+   "attribute_key": "x_previously_failed_to_complete_research_during_fellowship",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute in registry for this prior failure.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "If applicant completely or partially availed any fellowship earlier shall also not be eligible for fellowship under this scheme.",
+   "source_start": 357,
+   "source_end": 485,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant has completely or partially availed any fellowship earlier.",
+   "attribute_key": "x_completely_or_partially_availed_any_fellowship_earlier",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute in registry for earlier fellowship availing.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Employees of any university, college, educational institution, or central, state, or union territory government are not eligible for fellowships, even if they are on study leave or end of life (EOL) leave to pursue an M.Phil. or Ph.D. course",
+   "source_start": 489,
+   "source_end": 730,
+   "statement_ids": [
+    "S14",
+    "S16"
+   ],
+   "condition_text": "Applicant is an employee of any university, college, educational institution, or central, state, or union territory government.",
+   "attribute_key": "x_is_employee_of_university_college_educational_institution_or_government",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute in registry for this employee category.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Only 2 students per family are allowed to take benefit of this scheme.",
+   "source_start": 4,
+   "source_end": 74,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "More than 2 students per family are taking benefit of this scheme.",
+   "attribute_key": "x_more_than_2_students_per_family_taking_benefit_of_this_scheme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute in registry for this family limit.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [
+  "C3",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S19",
+    "S27"
+   ],
+   "text": "The candidates should apply and appear in UGC-NET / Joint CSIR-UGC Test for both i.e. Junior Research Fellowship (JRF) as well as Eligibility for Assistant Professor."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S28"
+   ],
+   "text": "This fellowship is awarded only through UGC-NET / Joint CSIR-UGC Test."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S29"
+   ],
+   "text": "Applicant have to visit the official portal https://nta.ac.in/ for UGC-NET and https://csirhrdg.res.in/ for CSIR-UGC."
+  },
+  {
+   "statement_ids": [
+    "S26",
+    "S30"
+   ],
+   "text": "For the candidates who had already taken admission into M.Phil / Ph.D while applying for the concerned UGC-NET/ Joint CSIR-UGC Test, the validity period of the offer is three months w.e.f. the date of issue of Award letter."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S17",
+    "S18"
+   ],
+   "text": "The rate of fellowship for JRF and SRF is at par with the UGC fellowship, presently the rates are as follows: Fellowship in Science Humanities and Social Science: ₹ 31,000/- p.m. for initial two years (JRF), and ₹ 35,000/- pm. for remaining tenure (SRF); Fellowship in Engineering & Technology: ₹ 31,000/- p.m. for initial two years (JRF), and ₹ 35,000/- pm. for remaining tenure (SRF); Contingency for Humanities & Social Sciences: ₹ 10,000/- p.a. for initial two years, and ₹ 20,500/- p.a. for remaining tenure; Contingency for Sciences, Engineering & Technology: ₹ 12,000/- p.a. for initial two years, and ₹ 25,000/- p.a. for remaining tenure; Escorts/Reader assistance (All subjects): ₹ 2,000/- p.m. in cases of physically and visually handicapped candidate."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "exclusion",
+  "S13": "exclusion",
+  "S14": "exclusion",
+  "S15": "exclusion",
+  "S16": "exclusion",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "NOT node N2 has 4 children"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 9,
+   "eligibility_condition": 2,
+   "exclusion": 5,
+   "benefit": 2,
+   "application_instruction": 12
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2596,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:44:06",
+    "ok": true,
+    "input_tokens": 6233,
+    "output_tokens": 2157,
+    "latency_s": 15.71,
+    "attempts": 1,
+    "raw": "2596_extraction_1796199264414.json"
+   },
+   {
+    "scheme_id": 2596,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:44:24",
+    "ok": true,
+    "input_tokens": 2140,
+    "output_tokens": 13,
+    "latency_s": 0.64,
+    "attempts": 1,
+    "raw": "2596_independent_review_1796199265057.json"
+   }
+  ],
+  "input_tokens": 8373,
+  "output_tokens": 2170,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1087,
+  "target_audience": 48,
+  "eligibility": 730,
+  "exclusions": 293,
+  "benefits": 807,
+  "application_process": 1222
+ }
+}

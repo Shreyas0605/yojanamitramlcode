@@ -1,0 +1,448 @@
+{
+ "scheme_id": 269,
+ "scheme_name": "Thakur Sen Negi Utkrisht Chatravriti Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "bona fide of Himachal Pradesh",
+   "source_start": 29,
+   "source_end": 58,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant should be a bona fide of Himachal Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard concept: state of residence/domicile in Himachal Pradesh.",
+   "operator": "equals",
+   "value": "himachal_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a Student.",
+   "source_start": 63,
+   "source_end": 97,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant should be a student.",
+   "attribute_key": "is_student",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard concept: currently a student.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to the Scheduled Tribes Category",
+   "source_start": 122,
+   "source_end": 161,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant should belong to the Scheduled Tribes category.",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard concept: social category ST.",
+   "operator": "in",
+   "value": [
+    "st"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "passed Class 10th",
+   "source_start": 192,
+   "source_end": 209,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant should have passed Class 10th.",
+   "attribute_key": "x_passed_class_10_or_class_12_board",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom concept: passed Class X or Class XII board examination.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "top 100 Girls or top 100 Boys students",
+   "source_start": 245,
+   "source_end": 283,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant should be in the top 100 Girls or top 100 Boys students as declared in the result of the Matric Examination conducted by the Himachal Pradesh Board of School Education.",
+   "attribute_key": "x_top_100_matric_result",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom concept: in top 100 girls or top 100 boys in Matric result.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "studying in a recognized (including Professional / Technical) institution within or outside the State",
+   "source_start": 425,
+   "source_end": 526,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The applicant should be studying in a recognized (including Professional / Technical) institution within or outside the State.",
+   "attribute_key": "x_studying_in_eligible_institution",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom concept: studying in school, college, professional, PG course or technical training.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have a Bank Account",
+   "source_start": 552,
+   "source_end": 571,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The applicant should have a bank account.",
+   "attribute_key": "has_bank_account",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard concept: has a bank account.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S43",
+    "S72"
+   ],
+   "text": "Fill in the details and upload the documents."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49",
+    "S50",
+    "S51",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S59",
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S64",
+    "S65",
+    "S66",
+    "S67",
+    "S68",
+    "S69",
+    "S70",
+    "S71",
+    "S72",
+    "S73",
+    "S74",
+    "S75",
+    "S76"
+   ],
+   "text": "Apply through the National Scholarship Portal: New Registration, fill registration form, login, fill application form, upload documents, and final submit."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S13"
+   ],
+   "text": "A total of 100 girls and 100 boys will receive ₹ 11,000 per annum for two years."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S3",
+    "S12"
+   ],
+   "text": "Renewal in the 12th Class/2nd Year of the course will be subject to satisfactory performance in internal examinations of the 11th Class/1st Year Course."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "post_approval_obligation",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "post_approval_obligation",
+  "S13": "benefit",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 2,
+   "benefit": 2,
+   "post_approval_obligation": 2,
+   "eligibility_condition": 7,
+   "application_instruction": 63
+  }
+ },
+ "coverage": {
+  "statements": 76,
+  "classified": 76,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 269,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:03:43",
+    "ok": true,
+    "input_tokens": 6816,
+    "output_tokens": 2921,
+    "latency_s": 19.35,
+    "attempts": 1,
+    "raw": "269_extraction_1796200443207.json"
+   }
+  ],
+  "input_tokens": 6816,
+  "output_tokens": 2921,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 598,
+  "target_audience": 48,
+  "eligibility": 735,
+  "benefits": 80,
+  "application_process": 2815
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "scheme_id": 34,
+ "scheme_name": "Agnipath Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Youth aged 17.5 to 21 years",
+   "source_start": 0,
+   "source_end": 27,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "Applicant age is between 17.5 and 21 years inclusive",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute matches the concept, unit (years) and numeric type exactly.",
+   "operator": "between",
+   "value": [
+    17.5,
+    21
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "Service for 4 years as Agniveers"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "eligibility_condition",
+  "S3": "benefit"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 1,
+   "eligibility_condition": 1,
+   "benefit": 1
+  }
+ },
+ "coverage": {
+  "statements": 3,
+  "classified": 3,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 34,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:03:33",
+    "ok": true,
+    "input_tokens": 4946,
+    "output_tokens": 316,
+    "latency_s": 3.26,
+    "attempts": 1,
+    "raw": "34_extraction_1796200418937.json"
+   }
+  ],
+  "input_tokens": 4946,
+  "output_tokens": 316,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 65,
+  "eligibility": 28,
+  "benefits": 33
+ }
+}

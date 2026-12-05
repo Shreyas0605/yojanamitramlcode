@@ -1,0 +1,312 @@
+{
+ "scheme_id": 3707,
+ "scheme_name": "Indira Gandhi National Vridhavastha Pension Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "native of Madhya Pradesh",
+   "source_start": 29,
+   "source_end": 53,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "The applicant is a native of Madhya Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for residence, domicile or nativity in a named state.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "60 years or more",
+   "source_start": 103,
+   "source_end": 119,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The age of the applicant is 60 years or more.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for age in years.",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to a family living below the poverty line as per the criteria set by the Government of India",
+   "source_start": 145,
+   "source_end": 244,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant belongs to a family living below the poverty line as per the criteria set by the Government of India.",
+   "attribute_key": "is_bpl",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for Below Poverty Line status.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "Criteria set by the Government of India are not quoted; exact BPL definition is scheme-dependent.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S8",
+    "S22"
+   ],
+   "text": "The applicant can apply in the prescribed format along with the necessary documents for the scheme in the office of the designated officer, Gram Panchayat, or Public Service Center."
+  },
+  {
+   "statement_ids": [
+    "S10",
+    "S23"
+   ],
+   "text": "On submitting the complete application, the applicant will be compulsorily given an acknowledgment by the office"
+  },
+  {
+   "statement_ids": [
+    "S12",
+    "S24"
+   ],
+   "text": "The documents submitted along with the application will be scrutinized by the District Panchayat/ Gram Panchayat/ Urban Body/ Ward Office."
+  },
+  {
+   "statement_ids": [
+    "S14",
+    "S25"
+   ],
+   "text": "After investigation, if the documents are not found correct, according to the rules, the application will be canceled along with the reason and information will be given to the applicant in writing and the rejection order will be given."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S26"
+   ],
+   "text": "Will be maintained in the record."
+  },
+  {
+   "statement_ids": [
+    "S17",
+    "S27"
+   ],
+   "text": "After investigation, if the documents are found correct, the pension case will be approved according to the rules."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S28"
+   ],
+   "text": "Once the pension is approved, the beneficiary's name will be added to the pension proposal in the said month by the District Panchayat/Gram Panchayat/Urban Body/Ward Office, and the approved order will be maintained in the record."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S29"
+   ],
+   "text": "The amount will be deposited directly into the bank savings account of the beneficiary every month from the said month through a single click by the Directorate."
+  },
+  {
+   "statement_ids": [
+    "S30",
+    "S31"
+   ],
+   "text": "Step 1 Go to the Samajik Suraksha portal."
+  },
+  {
+   "statement_ids": [
+    "S32",
+    "S33"
+   ],
+   "text": "Step 2: Click on Samajik Suraksha pension avm arthik sahayata yojanaen."
+  },
+  {
+   "statement_ids": [
+    "S34",
+    "S38"
+   ],
+   "text": "Step 3: Now click on the left on your screen Pension Yojana hetu online aavedan."
+  },
+  {
+   "statement_ids": [
+    "S35",
+    "S39"
+   ],
+   "text": "Step 4: Fill in the required details and submit."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "Pension amount: ₹ 600/- per month."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "eligibility_condition",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "application_instruction",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 3,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 2,
+   "eligibility_condition": 3,
+   "benefit": 1,
+   "application_instruction": 33
+  }
+ },
+ "coverage": {
+  "statements": 39,
+  "classified": 39,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3707,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:45:21",
+    "ok": true,
+    "input_tokens": 6240,
+    "output_tokens": 1764,
+    "latency_s": 14.6,
+    "attempts": 1,
+    "raw": "3707_extraction_1796202935696.json"
+   },
+   {
+    "scheme_id": 3707,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:45:35",
+    "ok": true,
+    "input_tokens": 1315,
+    "output_tokens": 122,
+    "latency_s": 2.27,
+    "attempts": 2,
+    "raw": "3707_blind_review_1796202940974.json"
+   }
+  ],
+  "input_tokens": 7555,
+  "output_tokens": 1886,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 252,
+  "target_audience": 48,
+  "eligibility": 245,
+  "benefits": 44,
+  "application_process": 3167
+ }
+}

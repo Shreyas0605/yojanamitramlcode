@@ -1,0 +1,79 @@
+{
+ "scheme_id": 4158,
+ "scheme_name": "Financial Assistance to Widower and Unmarried Persons Scheme : For Unmarried",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 75,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4158,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:25:46",
+    "ok": true,
+    "input_tokens": 7115,
+    "output_tokens": 16000,
+    "latency_s": 145.94,
+    "attempts": 1,
+    "raw": "4158_extraction_1796194692415.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:28:12",
+    "ok": true,
+    "input_tokens": 7158,
+    "output_tokens": 16000,
+    "latency_s": 166.2,
+    "attempts": 1,
+    "raw": "4158_extraction_repair_1796194858614.json"
+   }
+  ],
+  "input_tokens": 14273,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 727,
+  "target_audience": 48,
+  "eligibility": 1359,
+  "exclusions": 194,
+  "benefits": 862,
+  "application_process": 3655
+ }
+}

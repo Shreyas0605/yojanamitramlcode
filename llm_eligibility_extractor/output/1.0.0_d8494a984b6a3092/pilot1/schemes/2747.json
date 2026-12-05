@@ -1,0 +1,78 @@
+{
+ "scheme_id": 2747,
+ "scheme_name": "Compensation for Human Death or Injury Caused by Wild Animals",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 63,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2747,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:54:35",
+    "ok": true,
+    "input_tokens": 6409,
+    "output_tokens": 16000,
+    "latency_s": 152.5,
+    "attempts": 1,
+    "raw": "2747_extraction_1796196427887.json"
+   },
+   {
+    "scheme_id": 2747,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:57:07",
+    "ok": true,
+    "input_tokens": 6453,
+    "output_tokens": 16000,
+    "latency_s": 150.74,
+    "attempts": 4,
+    "raw": "2747_extraction_repair_1796196594969.json"
+   }
+  ],
+  "input_tokens": 12862,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 386,
+  "target_audience": 88,
+  "eligibility": 421,
+  "benefits": 642,
+  "application_process": 3576
+ }
+}

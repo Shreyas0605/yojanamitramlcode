@@ -1,0 +1,214 @@
+{
+ "scheme_id": 1053,
+ "scheme_name": "Supply of Tool Kits to their Trained Workers",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "source_start": 2,
+   "source_end": 138,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "new:registered_with_andhra_pradesh_bocwwb",
+   "attribute_status": "proposed",
+   "attribute_reason": "The statement requires registration specifically with the Andhra Pradesh Building and Other Construction Workers Welfare Board. The registry key x_registered_with_apbocwwb refers to the Arunachal Pradesh board, a different state and board, so a new attribute is required.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:registered_with_andhra_pradesh_bocwwb",
+   "display_name": "Registered with Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "definition": "Whether the applicant holds active registration as a construction worker with the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered construction worker under AP BOCWWB"
+   ],
+   "related_but_distinct": [
+    "x_registered_with_apbocwwb (Arunachal Pradesh board)",
+    "is_registered_construction_worker"
+   ],
+   "verification": "Registration certificate or card issued by the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S10",
+    "S11",
+    "S19",
+    "S20"
+   ],
+   "text": "Visit (during office hours) the A.P. Building & Other Construction Workers Welfare Board and request a hard copy of the prescribed format of the application form from the staff exclusively entrusted to issue and collect filled-in applications."
+  },
+  {
+   "statement_ids": [
+    "S13",
+    "S21"
+   ],
+   "text": "In the application form, fill in all the mandatory fields, and attach copies of all the mandatory documents (self-attest, if required)."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S22"
+   ],
+   "text": "Submit the duly filled and signed application form along with the documents to the Assistant Labour Officer/Assistant Commissioner of Labour."
+  },
+  {
+   "statement_ids": [
+    "S17",
+    "S23"
+   ],
+   "text": "Request a receipt or acknowledgement from the Assistant Labour Officer/Assistant Commissioner of Labour to whom the application has been submitted."
+  },
+  {
+   "statement_ids": [
+    "S18",
+    "S24"
+   ],
+   "text": "Ensure that the receipt contains essential details such as the date and time of submission, and a unique identification number (if applicable)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "text": "Each worker receives a toolkit valued at ₹2,000."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Free toolkits are provided to trained workers."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "Incomplete sentence fragment ('The A.P.'); no determinable scheme or eligibility meaning on its own."
+  },
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "Scheme name references Karnataka while the eligibility statement references the Andhra Pradesh Board; the state/scope of the scheme is unclear."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "benefit": 2,
+   "eligibility_condition": 1,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 24,
+  "classified": 24,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1053,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:25:27",
+    "ok": true,
+    "input_tokens": 5493,
+    "output_tokens": 11328,
+    "latency_s": 92.65,
+    "attempts": 1,
+    "raw": "1053_extraction_1796194620326.json"
+   }
+  ],
+  "input_tokens": 5493,
+  "output_tokens": 11328,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 515,
+  "target_audience": 48,
+  "eligibility": 138,
+  "benefits": 55,
+  "application_process": 1775
+ }
+}

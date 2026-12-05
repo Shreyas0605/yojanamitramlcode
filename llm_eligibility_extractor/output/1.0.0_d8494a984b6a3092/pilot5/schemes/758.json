@@ -1,0 +1,185 @@
+{
+ "scheme_id": 758,
+ "scheme_name": "Financial Assistance and Grants to Sports Associations/ Clubs/ Sports Committees of Uttarakhand",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The recognized Sports Associations, Clubs, and Sports Committees in Uttarakhand are eligible to receive financial assistance or grants under this scheme.",
+   "source_start": 3,
+   "source_end": 156,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Applicant is a recognized Sports Association, Club, or Sports Committee in Uttarakhand.",
+   "attribute_key": "new:is_recognized_sports_association_club_or_committee_in_uttarakhand",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers recognized sports association/club/committee in a specific state; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_recognized_sports_association_club_or_committee_in_uttarakhand",
+   "display_name": "Recognized Sports Association/Club/Committee in Uttarakhand",
+   "definition": "Whether the applicant is a sports association, club, or sports committee recognized in the state of Uttarakhand.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "recognized sports association",
+    "recognized sports club",
+    "recognized sports committee"
+   ],
+   "related_but_distinct": [
+    "x_is_recognized_sports_association_club_or_committee"
+   ],
+   "verification": "Recognition certificate or registration document from the Department of Sports, Government of Uttarakhand",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    758
+   ],
+   "source_evidence": [
+    "The recognized Sports Associations, Clubs, and Sports Committees in Uttarakhand are eligible to receive financial assistance or grants under this scheme."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S10",
+    "S12"
+   ],
+   "text": "Apply for grants using the prescribed format, as per departmental rules."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "National-level competitions: ₹3.50 lakh"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "State-level competitions: ₹2.50 lakh"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "District-level competitions: ₹1.00 lakh"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "₹2.50 lakh to players selected to represent at the international level."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "description",
+  "S12": "application_instruction",
+  "S13": "description"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "reason": "The term \"recognized\" is not defined; it is unclear which authority recognizes the association/club/committee or what criteria apply."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "independent review could not be completed",
+   "C1: value encoded in attribute name 'new:is_recognized_sports_association_club_or_committee_in_uttarakhand' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": null,
+  "logic_pass": null,
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 1,
+   "benefit": 5,
+   "application_instruction": 2
+  }
+ },
+ "coverage": {
+  "statements": 13,
+  "classified": 13,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 758,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:44:06",
+    "ok": true,
+    "input_tokens": 6051,
+    "output_tokens": 825,
+    "latency_s": 7.04,
+    "attempts": 1,
+    "raw": "758_extraction_1796206456483.json"
+   }
+  ],
+  "input_tokens": 6051,
+  "output_tokens": 825,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 450,
+  "target_audience": 120,
+  "eligibility": 162,
+  "benefits": 349,
+  "application_process": 863
+ }
+}

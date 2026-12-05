@@ -1,0 +1,98 @@
+{
+  "scheme_id": 3893,
+  "annotator": "annotator-B",
+  "statements": {"S1": "eligibility_condition", "S2": "description", "S3": "irrelevant", "S4": "description", "S5": "irrelevant", "S6": "description", "S7": "irrelevant", "S8": "description", "S9": "description", "S10": "irrelevant", "S11": "description", "S12": "description", "S13": "description", "S14": "description", "S15": "irrelevant", "S16": "eligibility_condition", "S17": "benefit", "S18": "post_approval_obligation", "S19": "post_approval_obligation", "S20": "exclusion", "S21": "irrelevant", "S22": "irrelevant", "S23": "benefit", "S24": "benefit", "S25": "benefit", "S26": "benefit", "S27": "benefit", "S28": "irrelevant", "S29": "benefit", "S30": "benefit", "S31": "irrelevant", "S32": "benefit", "S33": "benefit", "S34": "benefit", "S35": "benefit", "S36": "irrelevant", "S37": "application_instruction", "S38": "application_instruction", "S39": "application_instruction", "S40": "application_instruction", "S41": "irrelevant", "S42": "application_instruction", "S43": "application_instruction", "S44": "application_instruction", "S45": "application_instruction", "S46": "application_instruction", "S47": "application_instruction", "S48": "application_instruction", "S49": "application_instruction", "S50": "application_instruction", "S51": "application_instruction", "S52": "application_instruction", "S53": "application_instruction", "S54": "application_instruction", "S55": "application_instruction", "S56": "application_instruction", "S57": "application_instruction", "S58": "application_instruction", "S59": "application_instruction", "S60": "application_instruction", "S61": "application_instruction", "S62": "application_instruction", "S63": "irrelevant", "S64": "application_instruction", "S65": "application_instruction", "S66": "application_instruction", "S67": "application_instruction", "S68": "irrelevant", "S69": "application_instruction", "S70": "application_instruction", "S71": "application_instruction", "S72": "application_instruction", "S73": "application_instruction", "S74": "application_instruction", "S75": "application_instruction", "S76": "application_instruction", "S77": "application_instruction", "S78": "application_instruction", "S79": "application_instruction", "S80": "application_instruction", "S81": "application_instruction", "S82": "application_instruction", "S83": "application_instruction", "S84": "application_instruction", "S85": "application_instruction", "S86": "application_instruction", "S87": "application_instruction"},
+  "conditions": [
+    {
+      "id": "G1",
+      "type": "inclusion",
+      "statement_ids": ["S16", "S1"],
+      "evidence_quote": "The minimum age of joining APY is 18 years",
+      "concept": "age at joining is at least 18 years",
+      "attribute_key": "age",
+      "operator": "greater_than_or_equal",
+      "value": 18,
+      "unit": "years",
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G2",
+      "type": "inclusion",
+      "statement_ids": ["S16", "S1"],
+      "evidence_quote": "maximum is 40 years",
+      "concept": "age at joining is at most 40 years",
+      "attribute_key": "age",
+      "operator": "less_than_or_equal",
+      "value": 40,
+      "unit": "years",
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G3",
+      "type": "inclusion",
+      "statement_ids": ["S1"],
+      "evidence_quote": "a savings account holder",
+      "concept": "applicant holds a savings bank (or post office savings) account",
+      "attribute_key": "custom:has_savings_bank_account",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G4",
+      "type": "exclusion",
+      "statement_ids": ["S20", "S1"],
+      "evidence_quote": "who is or has been an income tax payer",
+      "concept": "applicant currently pays income tax",
+      "attribute_key": "is_income_tax_payer",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G5",
+      "type": "exclusion",
+      "statement_ids": ["S20"],
+      "evidence_quote": "has been an income tax payer",
+      "concept": "applicant has been an income tax payer at any time in the past",
+      "attribute_key": "custom:was_income_tax_payer_in_past",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    }
+  ],
+  "logic": {
+    "op": "AND",
+    "items": ["G1", "G2", "G3", {"op": "NOT", "items": ["G4"]}, {"op": "NOT", "items": ["G5"]}]
+  },
+  "custom_attributes": [
+    {
+      "key": "custom:has_savings_bank_account",
+      "definition": "Applicant holds a savings bank account (bank or post office) from which contributions can be auto-debited",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    },
+    {
+      "key": "custom:was_income_tax_payer_in_past",
+      "definition": "Applicant has paid income tax at any time in the past (not only currently)",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    }
+  ],
+  "notes": "Age bounds are age at joining. The income-tax exclusion (S20) applies to joining from 1 Oct 2022 and covers both current and past taxpayers (S1 mentions only current), so it is split into the standard current-taxpayer key and a custom past-taxpayer key. S4 ('mainly targeted at the poor, the under-privileged and workers in the unorganized sector') states focus only and is not a requirement or priority. No explicit citizenship requirement is stated (S20 only says 'any citizen'), so none is encoded. Auto-debit and contributing until 60 (S18-S19) are post-joining obligations; Aadhaar-based KYC is one online route, not a condition. has_bank_account was not used because the text requires specifically a savings account."
+}

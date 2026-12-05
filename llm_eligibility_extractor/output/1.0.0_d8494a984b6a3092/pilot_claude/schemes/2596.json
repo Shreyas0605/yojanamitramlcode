@@ -1,0 +1,989 @@
+{
+ "scheme_id": 2596,
+ "scheme_name": "Maulana Azad National Fellowship For Minority Students",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Buddhist, Christian, Jain, Muslim, Sikh, or Zoroastrian (Parsi)",
+   "source_start": 70,
+   "source_end": 133,
+   "statement_ids": [
+    "S10",
+    "S2"
+   ],
+   "condition_text": "The applicant must belong to one of the notified minority communities: Buddhist, Christian, Jain, Muslim, Sikh or Zoroastrian (Parsi).",
+   "attribute_key": "religion",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "The religions are listed explicitly, so the standard religion enum with the listed values is used.",
+   "operator": "in",
+   "value": [
+    "buddhist",
+    "christian",
+    "jain",
+    "muslim",
+    "sikh",
+    "parsi"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Phil and Ph.D",
+   "source_start": 377,
+   "source_end": 390,
+   "statement_ids": [
+    "S3",
+    "S2"
+   ],
+   "condition_text": "The fellowship is for pursuing an M.Phil or Ph.D.",
+   "attribute_key": "new:current_course_level",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard key gives the level of the programme being pursued (education_level is the highest completed level; current_course is free text), so a general programme-level enum is proposed.",
+   "operator": "in",
+   "value": [
+    "mphil",
+    "phd"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Applicant must qualify the UGC-NET or Joint CSIR-UGC NET examination",
+   "source_start": 139,
+   "source_end": 207,
+   "statement_ids": [
+    "S11",
+    "S20"
+   ],
+   "condition_text": "The applicant must have qualified the UGC-NET or the Joint CSIR-UGC NET examination.",
+   "attribute_key": "x_has_qualified_ugc_net_or_joint_csir_ugc_net",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Qualified UGC-NET or Joint CSIR-UGC NET examination' is exactly this requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Central/State Universities (including constituent and affiliated institutions)",
+   "source_start": 514,
+   "source_end": 592,
+   "statement_ids": [
+    "S5",
+    "S4"
+   ],
+   "condition_text": "Institution option 1: the applicant studies at a Central or State University, or one of its constituent or affiliated institutions.",
+   "attribute_key": "new:institution_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "The standard institution_type covers funding/management only; the text distinguishes Central/State universities, deemed universities and Institutes of National Importance, so a general institution category enum is proposed.",
+   "operator": "in",
+   "value": [
+    "central_university",
+    "state_university",
+    "constituent_or_affiliated_institution"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "included under Section 2(f) of UGC Act, 1956",
+   "source_start": 593,
+   "source_end": 637,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Institution option 1: the university is included under Section 2(f) of the UGC Act, 1956.",
+   "attribute_key": "new:included_under_ugc_section_2f",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records inclusion in the UGC Section 2(f) list alone; registry key x_institution_is_recognized_under_ugc_or_government merges several alternatives.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "having valid accreditation from NAAC",
+   "source_start": 642,
+   "source_end": 678,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Institution option 1: the university has valid NAAC accreditation.",
+   "attribute_key": "new:institution_has_valid_naac_accreditation",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records whether the institution holds valid NAAC accreditation.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Deemed Universities under Section 3 of UGC Act",
+   "source_start": 683,
+   "source_end": 729,
+   "statement_ids": [
+    "S6",
+    "S4"
+   ],
+   "condition_text": "Institution option 2: the applicant studies at a Deemed University under Section 3 of the UGC Act.",
+   "attribute_key": "new:institution_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same general institution category enum; value deemed_university.",
+   "operator": "equals",
+   "value": "deemed_university",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "having valid accreditation from NAAC",
+   "source_start": 866,
+   "source_end": 902,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Institution option 2: the deemed university has valid NAAC accreditation.",
+   "attribute_key": "new:institution_has_valid_naac_accreditation",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same NAAC accreditation attribute, required for this alternative too.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Institution fully funded by State / Central Government",
+   "source_start": 907,
+   "source_end": 961,
+   "statement_ids": [
+    "S7",
+    "S4"
+   ],
+   "condition_text": "Institution option 3: the applicant studies at an institution fully funded by the State or Central Government.",
+   "attribute_key": "institution_type",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard institution_type with value government denotes a government (state/central funded) institution.",
+   "operator": "equals",
+   "value": "government",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "empowered to award degrees",
+   "source_start": 966,
+   "source_end": 992,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Institution option 3: the government-funded institution is empowered to award degrees.",
+   "attribute_key": "new:institution_empowered_to_award_degrees",
+   "attribute_status": "proposed",
+   "attribute_reason": "No existing key records whether the institution has degree-awarding powers.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Institutions of National Importance as notified by Ministry of Human Resource Development",
+   "source_start": 997,
+   "source_end": 1086,
+   "statement_ids": [
+    "S8",
+    "S4"
+   ],
+   "condition_text": "Institution option 4: the applicant studies at an Institution of National Importance notified by the Ministry of Human Resource Development.",
+   "attribute_key": "new:institution_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same general institution category enum; value institute_of_national_importance.",
+   "operator": "equals",
+   "value": "institute_of_national_importance",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "does not complete his/her research work during the period of fellowship shall not be eligible to apply again",
+   "source_start": 226,
+   "source_end": 334,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "An applicant who earlier held this fellowship and did not complete the research work during the fellowship period may not apply again.",
+   "attribute_key": "x_previously_failed_to_complete_research_during_fellowship",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Previously failed to complete research work during a fellowship period under this scheme' is exactly this disqualifying property.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "completely or partially availed any fellowship earlier",
+   "source_start": 370,
+   "source_end": 424,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "An applicant who has completely or partially availed any fellowship earlier is not eligible.",
+   "attribute_key": "x_completely_or_partially_availed_any_fellowship_earlier",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Completely or partially availed any fellowship earlier' is exactly this concept (any fellowship, not only PhD fellowships).",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N7",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Employees of any university, college, educational institution, or central, state, or union territory government are not eligible",
+   "source_start": 489,
+   "source_end": 617,
+   "statement_ids": [
+    "S14",
+    "S16"
+   ],
+   "condition_text": "Employees of any university, college, educational institution or Central/State/UT Government are not eligible, even if they are on study leave or EOL to pursue the M.Phil./Ph.D.",
+   "attribute_key": "x_is_employee_of_university_college_educational_institution_or_government",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is an employee of any university, college, educational institution, or central, state, or union territory government' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N8",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Only 2 students per family are allowed to take benefit of this scheme",
+   "source_start": 4,
+   "source_end": 73,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "At most 2 students per family may benefit; an applicant is excluded if 2 other members of the family have already taken the benefit of this scheme.",
+   "attribute_key": "new:family_members_availed_scheme_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "A count, so a numeric attribute for the number of other family members who have taken this scheme's benefit is proposed; registry keys about one person per family carry a value in their name.",
+   "operator": "greater_than_or_equal",
+   "value": 2,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N9",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C16",
+   "condition_type": "inclusion",
+   "source_section": "application_process",
+   "source_text": "for both i.e. Junior Research Fellowship (JRF) as well as Eligibility for Assistant Professor",
+   "source_start": 72,
+   "source_end": 165,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "The candidate must have applied and appeared in the UGC-NET / Joint CSIR-UGC Test for both Junior Research Fellowship (JRF) and Eligibility for Assistant Professor.",
+   "attribute_key": "new:net_application_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key records the category opted for in the NET application; registry key x_has_qualified_ugc_net_or_joint_csir_ugc_net records only having qualified NET, and x_qualified_net_jrf_or_csir_net_jrf records qualifying JRF, which is a different fact from the category applied for.",
+   "operator": "equals",
+   "value": "jrf_and_assistant_professor",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.65,
+   "ambiguity": "Stated in the application process as an instruction to candidates; read as requiring that the NET application covered JRF as well as Assistant Professor eligibility.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C16"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       }
+      ]
+     },
+     {
+      "node_id": "N4",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C7"
+       },
+       {
+        "condition_id": "C8"
+       }
+      ]
+     },
+     {
+      "node_id": "N5",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C9"
+       },
+       {
+        "condition_id": "C10"
+       }
+      ]
+     },
+     {
+      "condition_id": "C11"
+     }
+    ]
+   },
+   {
+    "node_id": "N6",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C12"
+     }
+    ]
+   },
+   {
+    "node_id": "N7",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C13"
+     }
+    ]
+   },
+   {
+    "node_id": "N8",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C14"
+     }
+    ]
+   },
+   {
+    "node_id": "N9",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C15"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:current_course_level",
+   "display_name": "Level of current programme of study",
+   "definition": "The level of the programme the person is currently enrolled in or pursuing (e.g. school, certificate, diploma, undergraduate degree, postgraduate degree, MPhil, PhD).",
+   "data_type": "enum",
+   "values": [
+    "school",
+    "certificate",
+    "diploma",
+    "undergraduate_degree",
+    "postgraduate_degree",
+    "postgraduate_diploma",
+    "mphil",
+    "phd",
+    "postdoctoral"
+   ],
+   "unit": null,
+   "synonyms": [
+    "course level",
+    "programme level",
+    "level of study"
+   ],
+   "related_but_distinct": [
+    "education_level (highest completed level)",
+    "current_course (course name)",
+    "year_of_study"
+   ],
+   "verification": "Admission letter or bonafide/registration certificate from the institution",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "Phil and Ph.D"
+   ]
+  },
+  {
+   "key": "new:institution_category",
+   "display_name": "Institution category",
+   "definition": "The statutory category of the higher-education institution where the person studies (central university, state university, constituent/affiliated institution of a university, deemed university, institute of national importance, private university, other).",
+   "data_type": "enum",
+   "values": [
+    "central_university",
+    "state_university",
+    "constituent_or_affiliated_institution",
+    "deemed_university",
+    "institute_of_national_importance",
+    "private_university",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "type of university",
+    "institution status"
+   ],
+   "related_but_distinct": [
+    "institution_type (funding/management)",
+    "NAAC accreditation",
+    "UGC Section 2(f) inclusion"
+   ],
+   "verification": "UGC / Ministry of Education lists of universities and institutions",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "Central/State Universities (including constituent and affiliated institutions)",
+    "Deemed Universities under Section 3 of UGC Act",
+    "Institutions of National Importance as notified by Ministry of Human Resource Development"
+   ]
+  },
+  {
+   "key": "new:included_under_ugc_section_2f",
+   "display_name": "University included under UGC Act Section 2(f)",
+   "definition": "Whether the university (or the parent university of the institution) where the person studies is included under Section 2(f) of the UGC Act, 1956.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "UGC 2(f) listed",
+    "recognised under Section 2(f)"
+   ],
+   "related_but_distinct": [
+    "UGC Section 12(B) status",
+    "deemed university under Section 3",
+    "NAAC accreditation"
+   ],
+   "verification": "UGC list of universities under Section 2(f)",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "included under Section 2(f) of UGC Act, 1956"
+   ]
+  },
+  {
+   "key": "new:institution_has_valid_naac_accreditation",
+   "display_name": "Institution has valid NAAC accreditation",
+   "definition": "Whether the university/institution where the person studies holds a currently valid accreditation from the National Assessment and Accreditation Council (NAAC).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "NAAC accredited",
+    "NAAC accreditation"
+   ],
+   "related_but_distinct": [
+    "NAAC grade",
+    "NBA accreditation",
+    "UGC recognition"
+   ],
+   "verification": "NAAC accreditation certificate / NAAC website",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "having valid accreditation from NAAC",
+    "having valid accreditation from NAAC"
+   ]
+  },
+  {
+   "key": "new:institution_empowered_to_award_degrees",
+   "display_name": "Institution empowered to award degrees",
+   "definition": "Whether the institution where the person studies has legal power to award its own degrees.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "degree-awarding institution",
+    "degree-granting powers"
+   ],
+   "related_but_distinct": [
+    "affiliated college awarding degrees of a parent university",
+    "institution_type"
+   ],
+   "verification": "Founding Act/notification of the institution or UGC records",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "empowered to award degrees"
+   ]
+  },
+  {
+   "key": "new:family_members_availed_scheme_count",
+   "display_name": "Family members who availed this scheme",
+   "definition": "The number of other members of the applicant's family who have already taken (or are taking) the benefit of the same scheme.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "siblings already benefiting",
+    "family beneficiaries count"
+   ],
+   "related_but_distinct": [
+    "total_family_members",
+    "number of students in the family"
+   ],
+   "verification": "Self-declaration verified against scheme beneficiary records",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "Only 2 students per family are allowed to take benefit of this scheme"
+   ]
+  },
+  {
+   "key": "new:net_application_category",
+   "display_name": "NET application category",
+   "definition": "The category the candidate applied for and appeared in at the UGC-NET / Joint CSIR-UGC NET examination (e.g. JRF and Assistant Professor, Assistant Professor only, PhD admission only).",
+   "data_type": "enum",
+   "values": [
+    "jrf_and_assistant_professor",
+    "assistant_professor_only",
+    "assistant_professor_and_phd_admission",
+    "phd_admission_only"
+   ],
+   "unit": null,
+   "synonyms": [
+    "NET category opted",
+    "NET application type"
+   ],
+   "related_but_distinct": [
+    "qualified UGC-NET or Joint CSIR-UGC NET",
+    "qualified NET-JRF",
+    "NET score"
+   ],
+   "verification": "NET application confirmation page / NTA or CSIR score card",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    2596
+   ],
+   "source_evidence": [
+    "for both i.e. Junior Research Fellowship (JRF) as well as Eligibility for Assistant Professor"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C12",
+  "C13",
+  "C14",
+  "C15"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S19",
+    "S27"
+   ],
+   "text": "Candidates should apply and appear in the UGC-NET / Joint CSIR-UGC Test for both Junior Research Fellowship (JRF) and Eligibility for Assistant Professor."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S28"
+   ],
+   "text": "The fellowship is awarded only through the UGC-NET / Joint CSIR-UGC Test."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S29"
+   ],
+   "text": "Apply via the official portals: https://nta.ac.in/ for UGC-NET and https://csirhrdg.res.in/ for CSIR-UGC."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "Five-year fellowships as financial assistance to minority students to pursue M.Phil and Ph.D."
+  },
+  {
+   "statement_ids": [
+    "S17",
+    "S18"
+   ],
+   "text": "Fellowship at par with UGC fellowship: Rs 31,000 per month for the initial two years (JRF) and Rs 35,000 per month for the remaining tenure (SRF), for Science, Humanities, Social Science, Engineering and Technology."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Contingency: Humanities & Social Sciences Rs 10,000 p.a. for the initial two years and Rs 20,500 p.a. for the remaining tenure; Sciences, Engineering & Technology Rs 12,000 p.a. for the initial two years and Rs 25,000 p.a. for the remaining tenure."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Escorts/Reader assistance (all subjects): Rs 2,000 per month for physically and visually handicapped candidates."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S26",
+    "S30"
+   ],
+   "text": "For candidates already admitted to M.Phil/Ph.D when applying for the UGC-NET/Joint CSIR-UGC Test, the offer is valid for three months from the date of issue of the Award letter."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "eligibility_condition",
+  "S3": "eligibility_condition",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "description",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "exclusion",
+  "S13": "exclusion",
+  "S14": "exclusion",
+  "S15": "exclusion",
+  "S16": "exclusion",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "post_approval_obligation",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "post_approval_obligation"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C16: added by the gap review (independent reviewer found a requirement)",
+   "C5: value encoded in attribute name 'new:included_under_ugc_section_2f' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S19",
+     "S26"
+    ],
+    "findings": [
+     {
+      "statement_id": "S19",
+      "verdict": "missing_condition",
+      "explanation": "Besides qualifying NET (C3), the candidate must have applied and appeared in the UGC-NET / Joint CSIR-UGC Test in the category covering both Junior Research Fellowship (JRF) and Eligibility for Assistant Professor; a candidate who applied only for Assistant Professor eligibility is not covered. Added as C16 with an ambiguity note because it is phrased as an application instruction."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "not_a_condition",
+      "explanation": "Validity of the fellowship offer (three months from the Award letter) for candidates already admitted to M.Phil/Ph.D is a rule that applies after selection, not a criterion for who may apply."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 10,
+   "omitted": [
+    "S19",
+    "S26"
+   ],
+   "omitted_after_gap": [
+    "S26"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 2,
+   "eligibility_condition": 9,
+   "exclusion": 5,
+   "benefit": 2,
+   "application_instruction": 10,
+   "post_approval_obligation": 2
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 14,
+  "condition_statements_cited": 14,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2596,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:21:48",
+    "ok": true,
+    "input_tokens": 6629,
+    "output_tokens": 4432,
+    "latency_s": 0.05,
+    "attempts": 1,
+    "raw": "2596_extraction_1796212308352.json"
+   },
+   {
+    "scheme_id": 2596,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:21:48",
+    "ok": true,
+    "input_tokens": 1376,
+    "output_tokens": 596,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2596_blind_review_1796212308417.json"
+   },
+   {
+    "scheme_id": 2596,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:21:48",
+    "ok": true,
+    "input_tokens": 7253,
+    "output_tokens": 647,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2596_gap_review_1796212308460.json"
+   },
+   {
+    "scheme_id": 2596,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:21:48",
+    "ok": true,
+    "input_tokens": 2234,
+    "output_tokens": 150,
+    "latency_s": 0.01,
+    "attempts": 1,
+    "raw": "2596_logic_reconstruction_1796212308475.json"
+   }
+  ],
+  "input_tokens": 17492,
+  "output_tokens": 5825,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 1087,
+  "target_audience": 48,
+  "eligibility": 730,
+  "exclusions": 293,
+  "benefits": 807,
+  "application_process": 1222
+ }
+}

@@ -1,0 +1,1 @@
+{"prompt_chars": 30685, "response": "{\"findings\": [{\"statement_id\": \"S15\", \"verdict\": \"not_a_condition\", \"explanation\": \"S15 is a section header ('Age of joining and contribution period') and does not state an eligibility, exclusion, exception, or priority condition itself.\"}], \"new_conditions\": [], \"new_custom_attribute_proposals\": []}"}

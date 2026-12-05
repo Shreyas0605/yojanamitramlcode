@@ -1,0 +1,78 @@
+{
+ "scheme_id": 2462,
+ "scheme_name": "Pension Scheme for the Tappers in Small Rubber Plantations",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 42,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2462,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:12:44",
+    "ok": true,
+    "input_tokens": 6244,
+    "output_tokens": 16000,
+    "latency_s": 166.96,
+    "attempts": 4,
+    "raw": "2462_extraction_1796197543787.json"
+   },
+   {
+    "scheme_id": 2462,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:15:43",
+    "ok": true,
+    "input_tokens": 6287,
+    "output_tokens": 16000,
+    "latency_s": 163.0,
+    "attempts": 1,
+    "raw": "2462_extraction_repair_1796197708192.json"
+   }
+  ],
+  "input_tokens": 12531,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 810,
+  "target_audience": 48,
+  "eligibility": 1228,
+  "benefits": 456,
+  "application_process": 1879
+ }
+}

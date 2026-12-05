@@ -1,0 +1,265 @@
+{
+ "scheme_id": 2555,
+ "scheme_name": "Atma Nirbhar Bagwani Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "individual",
+   "source_start": 12,
+   "source_end": 22,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Applicant type is individual",
+   "attribute_key": "x_applicant_type_individual",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute for applicant type individual.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident and farmer of Arunachal Pradesh",
+   "source_start": 24,
+   "source_end": 64,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant is a resident of Arunachal Pradesh",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence.",
+   "operator": "equals",
+   "value": "arunachal_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident and farmer of Arunachal Pradesh",
+   "source_start": 24,
+   "source_end": 64,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant is a farmer",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for farmer status.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S27",
+    "S28"
+   ],
+   "text": "duly filled application form and proposai along with a self-attested passport size photograph to the Horticulture Development Office in their respective Circle during the Office working hours"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S27",
+    "S28"
+   ],
+   "text": "submit duly filled application form and proposai along with a self-attested passport size photograph to the Horticulture Development Office in their respective Circle during Office working hours"
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S30",
+    "S31"
+   ],
+   "text": "Application Form: https://cdn.s3waas.gov.in/s3819f46e52c25763a55cc642422644317/uploads/2022/05/2022052453.pdf"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "45% subsidy from the Government of Arunachal Pradesh, 45% bank finance, and 10% beneficiary's contribution"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "cultivation of fruits like apples, walnut, orange, kiwi, and persimmon"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "line of credit provided by State Bank Of India, Arunachal Pradesh Rural Bank, and Arunachal Pradesh Cooperative Apex Bank"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "45 percent government subsidy, 45 percent bank loan and 10 percent contributed by the farmer"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "no collateral for loans up to Rs 1.60 lakh"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "for SHGs, no collateral needed up to Rs 10 lakhs"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "provide collateral security in the shape of land/property or an acceptable guarantee for a loan amount exceeding 1.6 Lakhs in case of individuals and 10 lakhs for SHGs/FPOs"
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "post_approval_obligation",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 12,
+   "benefit": 6,
+   "post_approval_obligation": 1,
+   "eligibility_condition": 2,
+   "application_instruction": 10
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2555,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:39:59",
+    "ok": true,
+    "input_tokens": 5725,
+    "output_tokens": 1470,
+    "latency_s": 11.32,
+    "attempts": 6,
+    "raw": "2555_extraction_1796199102350.json"
+   }
+  ],
+  "input_tokens": 5725,
+  "output_tokens": 1470,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 917,
+  "target_audience": 48,
+  "eligibility": 70,
+  "benefits": 526,
+  "application_process": 872
+ }
+}

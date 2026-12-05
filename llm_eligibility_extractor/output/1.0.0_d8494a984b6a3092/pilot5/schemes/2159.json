@@ -1,0 +1,718 @@
+{
+ "scheme_id": 2159,
+ "scheme_name": "Award Winning Tiatr Festival",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": null,
+   "source_text": "The applicant must be the director/producer of a tiatr that has won 1st, 2nd or 3rd place in specified competitions",
+   "source_start": null,
+   "source_end": null,
+   "statement_ids": [
+    "S4",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "condition_text": "Applicant is the director or producer of a tiatr that won 1st, 2nd or 3rd place in specified competitions",
+   "attribute_key": "new:is_director_or_producer_of_award_winning_tiatr",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard registry key x_is_director_or_producer_of_award_winning_tiatr exists but is custom; the concept is exactly director/producer of an award-winning tiatr, so a new general boolean attribute is proposed without embedding any value in its name.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "not_found",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition",
+   "source_start": 192,
+   "source_end": 267,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Tiatr won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition",
+   "attribute_key": "new:competition_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for the specific competition in which a tiatr won; a new enum attribute is proposed to capture the competition category.",
+   "operator": "in",
+   "value": [
+    "tiatr_academy_goa_popular_tiatr_competition"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "won 1st, 2nd or 3rd prize in Kala Academy Group &#39;A&#39; tiatr Competition",
+   "source_start": 331,
+   "source_end": 408,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Tiatr won 1st, 2nd or 3rd prize in Kala Academy Group 'A' tiatr Competition",
+   "attribute_key": "new:competition_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same competition-category concept as C2; the value differs but the attribute is reusable.",
+   "operator": "in",
+   "value": [
+    "kala_academy_group_a_tiatr_competition"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "won 1st, 2nd or 3rd prize in Kala Academy Group &#39;B&#39; tiatr Competition",
+   "source_start": 472,
+   "source_end": 549,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Tiatr won 1st, 2nd or 3rd prize in Kala Academy Group 'B' tiatr Competition",
+   "attribute_key": "new:competition_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same competition-category concept as C2; the value differs but the attribute is reusable.",
+   "operator": "in",
+   "value": [
+    "kala_academy_group_b_tiatr_competition"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Children&#39;s Tiatr Competition",
+   "source_start": 613,
+   "source_end": 695,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Tiatr won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Children's Tiatr Competition",
+   "attribute_key": "new:competition_category",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same competition-category concept as C2; the value differs but the attribute is reusable.",
+   "operator": "in",
+   "value": [
+    "tiatr_academy_goa_childrens_tiatr_competition"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "submit self-attested copies of Aadhaar and Permanent Account Number Card along with the application",
+   "source_start": 765,
+   "source_end": 864,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Applicant submits self-attested copies of Aadhaar and PAN card with the application",
+   "attribute_key": "new:submits_self_attested_aadhaar_and_pan",
+   "attribute_status": "proposed",
+   "attribute_reason": "The requirement is to submit two specific self-attested documents together; no standard attribute covers this combined submission, so a new boolean attribute is proposed.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Presentation of tiatr including kantaram should be done exactly the way it was presented in the respective competitions.",
+   "source_start": 733,
+   "source_end": 853,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The tiatr including kantaram is presented exactly as it was presented in the respective competitions.",
+   "attribute_key": "new:tiatr_presentation_matches_competition",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers matching a tiatr presentation including kantaram to its competition presentation.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The tiatr should be shown without charging tickets.",
+   "source_start": 856,
+   "source_end": 907,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The tiatr is shown without charging tickets.",
+   "attribute_key": "new:tiatr_shown_free_without_tickets",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers whether a tiatr is shown free of ticket charges.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     }
+    ]
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_director_or_producer_of_award_winning_tiatr",
+   "display_name": "Director or producer of an award-winning tiatr",
+   "definition": "Whether the applicant is the director or producer of a tiatr that has won 1st, 2nd or 3rd place in specified competitions.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "director/producer of award-winning tiatr"
+   ],
+   "related_but_distinct": [
+    "x_is_commercial_tiatr_troupe_director_producer",
+    "x_is_writer_or_director_of_tiatr"
+   ],
+   "verification": "Certificate or award document from the competition showing 1st, 2nd or 3rd place and applicant's role as director/producer.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2159
+   ],
+   "source_evidence": [
+    "The applicant must be the director/producer of a tiatr that has won 1st, 2nd or 3rd place in specified competitions"
+   ]
+  },
+  {
+   "key": "new:competition_category",
+   "display_name": "Competition category",
+   "definition": "The specific competition in which the tiatr won 1st, 2nd or 3rd prize.",
+   "data_type": "enum",
+   "values": [
+    "tiatr_academy_goa_popular_tiatr_competition",
+    "kala_academy_group_a_tiatr_competition",
+    "kala_academy_group_b_tiatr_competition",
+    "tiatr_academy_goa_childrens_tiatr_competition"
+   ],
+   "unit": null,
+   "synonyms": [
+    "competition in which tiatr won prize"
+   ],
+   "related_but_distinct": [
+    "x_previous_competition_winner",
+    "x_participates_in_kala_academy_tiatr_competition"
+   ],
+   "verification": "Prize certificate or competition result from the named competition.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2159
+   ],
+   "source_evidence": [
+    "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition",
+    "won 1st, 2nd or 3rd prize in Kala Academy Group &#39;A&#39; tiatr Competition",
+    "won 1st, 2nd or 3rd prize in Kala Academy Group &#39;B&#39; tiatr Competition"
+   ]
+  },
+  {
+   "key": "new:submits_self_attested_aadhaar_and_pan",
+   "display_name": "Submits self-attested Aadhaar and PAN card",
+   "definition": "Whether the applicant submits self-attested copies of Aadhaar and Permanent Account Number Card along with the application.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "self-attested copies of Aadhaar and PAN card submitted"
+   ],
+   "related_but_distinct": [
+    "has_aadhaar",
+    "has_pan_card",
+    "documents_available"
+   ],
+   "verification": "Self-attested photocopies of Aadhaar and PAN card attached to the application form.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2159
+   ],
+   "source_evidence": [
+    "submit self-attested copies of Aadhaar and Permanent Account Number Card along with the application"
+   ]
+  },
+  {
+   "key": "new:tiatr_presentation_matches_competition",
+   "display_name": "Tiatr presentation matches competition presentation",
+   "definition": "Whether the tiatr including kantaram is presented exactly as it was presented in the respective competitions.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "presentation of tiatr including kantaram done exactly as in respective competitions"
+   ],
+   "related_but_distinct": [
+    "x_includes_kantaram_from_kala_academy_competition",
+    "x_tiatr_includes_required_kantaram_types"
+   ],
+   "verification": "Comparison of festival performance with the competition presentation",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2159
+   ],
+   "source_evidence": [
+    "Presentation of tiatr including kantaram should be done exactly the way it was presented in the respective competitions."
+   ]
+  },
+  {
+   "key": "new:tiatr_shown_free_without_tickets",
+   "display_name": "Tiatr shown free without charging tickets",
+   "definition": "Whether the tiatr is shown without charging tickets.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "tiatr shown without charging tickets"
+   ],
+   "related_but_distinct": [
+    "x_tiatr_shown_free_without_tickets"
+   ],
+   "verification": "Festival ticketing records or Academy confirmation",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2159
+   ],
+   "source_evidence": [
+    "The tiatr should be shown without charging tickets."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "text": "self-attested copies of Aadhaar and Permanent Account Number Card"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S29",
+    "S30",
+    "S31",
+    "S39"
+   ],
+   "text": "Take a printout of the prescribed format of the application form."
+  },
+  {
+   "statement_ids": [
+    "S33",
+    "S40"
+   ],
+   "text": "Fill in all mandatory fields, attach copies of all mandatory documents (self-attest, if required)."
+  },
+  {
+   "statement_ids": [
+    "S34",
+    "S41"
+   ],
+   "text": "Sign the application form and mention the date."
+  },
+  {
+   "statement_ids": [
+    "S36",
+    "S37",
+    "S42",
+    "S43"
+   ],
+   "text": "Submit the duly filled and signed application form along with documents to Tiatr Academy of Goa, AS-1 / AS-4, Block A, 2nd Floor, Campal Trade Centre, Opposite Kala Academy, Campal, Panaji, Goa, India – 403001."
+  },
+  {
+   "statement_ids": [
+    "S38",
+    "S44"
+   ],
+   "text": "Save a copy of the submitted application form and any acknowledgment."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "₹40,000/- for each tiatr for Tiatr Academy of Goa Popular Tiatr winners."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "₹35,000/- for each tiatr for Kala Academy Group 'A' winners."
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "₹30,000/- for each tiatr for Kala Academy Group 'B' winners."
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "₹25,000/- for each tiatr for Tiatr Academy of Goa Children Tiatr winners."
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Payment to service providers for arranging stage, lights, sound etc. at rates fixed by Tiatr Academy of Goa (applicable when no furnished auditorium is available)."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Opportunity to showcase award-winning tiatrs in various Talukas of Goa."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Venues for the festival will be decided by Tiatr Academy of Goa."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Presentation of tiatr including kantaram should be done exactly the way it was presented in the respective competitions."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "The tiatr should be shown without charging tickets."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Non-adherence to performance norms may result in withholding the payments."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "Tiatr Academy of Goa may depute an observer to verify whether the performance is as per the norms."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "description",
+  "S6": "application_instruction",
+  "S7": "description",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "post_approval_obligation",
+  "S14": "post_approval_obligation",
+  "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation",
+  "S17": "post_approval_obligation",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "Lists 'specified competitions' but does not enumerate them within the statement; the specific competitions are given separately in S9-S12, so the meaning is recoverable but S8 itself is incomplete."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C7: added by the gap review (independent reviewer found a requirement)",
+   "C8: added by the gap review (independent reviewer found a requirement)",
+   "C1: evidence not_found"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S14",
+     "S15",
+     "S16",
+     "S17"
+    ],
+    "findings": [
+     {
+      "statement_id": "S14",
+      "verdict": "missing_condition",
+      "explanation": "It states an eligibility/performance requirement for how the tiatr including kantaram must be presented, and no extracted condition covers it."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "missing_condition",
+      "explanation": "It states an eligibility/performance requirement that the tiatr be shown without charging tickets, and no extracted condition covers it."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "not_a_condition",
+      "explanation": "It describes a post-approval consequence (withholding payment for non-adherence), not an eligibility requirement for applying."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "not_a_condition",
+      "explanation": "It describes an Academy verification/observer mechanism, not an eligibility condition on the applicant."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 5,
+   "omitted": [
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+   ],
+   "omitted_after_gap": [
+    "S16",
+    "S17"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 6,
+   "application_instruction": 18,
+   "post_approval_obligation": 5,
+   "benefit": 10
+  }
+ },
+ "coverage": {
+  "statements": 44,
+  "classified": 44,
+  "condition_statements": 6,
+  "condition_statements_cited": 6,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2159,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:51:45",
+    "ok": true,
+    "input_tokens": 6877,
+    "output_tokens": 3448,
+    "latency_s": 31.57,
+    "attempts": 8,
+    "raw": "2159_extraction_1796207269433.json"
+   },
+   {
+    "scheme_id": 2159,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:57:49",
+    "ok": true,
+    "input_tokens": 1531,
+    "output_tokens": 325,
+    "latency_s": 6.21,
+    "attempts": 1,
+    "raw": "2159_blind_review_1796207275663.json"
+   },
+   {
+    "scheme_id": 2159,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:57:55",
+    "ok": true,
+    "input_tokens": 7251,
+    "output_tokens": 796,
+    "latency_s": 6.19,
+    "attempts": 1,
+    "raw": "2159_gap_review_1796207281861.json"
+   },
+   {
+    "scheme_id": 2159,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:58:01",
+    "ok": true,
+    "input_tokens": 2060,
+    "output_tokens": 105,
+    "latency_s": 1.35,
+    "attempts": 2,
+    "raw": "2159_logic_reconstruction_1796207286224.json"
+   }
+  ],
+  "input_tokens": 17719,
+  "output_tokens": 4674,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 976,
+  "target_audience": 48,
+  "eligibility": 1091,
+  "benefits": 725,
+  "application_process": 1332
+ }
+}

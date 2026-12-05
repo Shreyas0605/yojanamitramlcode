@@ -1,0 +1,578 @@
+{
+ "scheme_id": 4264,
+ "scheme_name": "Hostel Facility for Students Availing Education in Delhi",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "native of Madhya Pradesh",
+   "source_start": 29,
+   "source_end": 53,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is a native of Madhya Pradesh",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Native of a named state maps to the standard state attribute for residence, domicile or nativity.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "regular student",
+   "source_start": 87,
+   "source_end": 102,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant is a regular student",
+   "attribute_key": "new:is_regular_student",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers 'regular student' alone; closest custom attribute combines it with institution type.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "currently enrolled in or admitted to",
+   "source_start": 103,
+   "source_end": 139,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant is currently enrolled in or admitted to a course",
+   "attribute_key": "new:is_enrolled_or_admitted",
+   "attribute_status": "proposed",
+   "attribute_reason": "'Currently enrolled in or admitted to' is not exactly 'currently enrolled as a student' because it includes admission.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "undergraduate (first year) or higher class, or professional course",
+   "source_start": 143,
+   "source_end": 209,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Course is undergraduate first year, higher class, or professional course",
+   "attribute_key": "new:course_level_or_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute covers 'undergraduate (first year) or higher class, or professional course'.",
+   "operator": "in",
+   "value": [
+    "undergraduate_first_year",
+    "higher_class",
+    "professional_course"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.7,
+   "ambiguity": "Phrase 'higher class' is vague; unclear whether it means higher year of undergraduate, postgraduate, or higher secondary.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "government or recognized institution",
+   "source_start": 215,
+   "source_end": 251,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Institution is government or recognized",
+   "attribute_key": "new:institution_is_government_or_recognized",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard institution_type enum does not include 'recognized'; 'government or recognized' is a combined concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "'Recognized' does not specify the recognizing authority.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "located in Delhi",
+   "source_start": 252,
+   "source_end": 268,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Institution is located in Delhi",
+   "attribute_key": "new:institution_state",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard state attribute is for residence/domicile, not institution location.",
+   "operator": "equals",
+   "value": "delhi",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to the Scheduled Caste category",
+   "source_start": 295,
+   "source_end": 333,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant belongs to the Scheduled Caste category",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard attribute for Scheduled Caste category.",
+   "operator": "equals",
+   "value": "sc",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_regular_student",
+   "display_name": "Is a regular student",
+   "definition": "Whether the applicant is a regular student (as opposed to private, distance, or correspondence mode).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "regular student"
+   ],
+   "related_but_distinct": [
+    "x_is_regular_student_in_recognized_institution",
+    "is_student"
+   ],
+   "verification": "Enrollment certificate or bonafide certificate from the institution",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "regular student"
+   ]
+  },
+  {
+   "key": "new:is_enrolled_or_admitted",
+   "display_name": "Is enrolled in or admitted to a course",
+   "definition": "Whether the applicant is currently enrolled in or has been admitted to a course of study.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "currently enrolled in or admitted to"
+   ],
+   "related_but_distinct": [
+    "x_is_currently_enrolled_as_student"
+   ],
+   "verification": "Admission letter or enrollment certificate from the institution",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "currently enrolled in or admitted to"
+   ]
+  },
+  {
+   "key": "new:course_level_or_type",
+   "display_name": "Course level or type",
+   "definition": "Whether the course is undergraduate first year, higher class, or professional course.",
+   "data_type": "enum",
+   "values": [
+    "undergraduate_first_year",
+    "higher_class",
+    "professional_course"
+   ],
+   "unit": null,
+   "synonyms": [
+    "undergraduate (first year) or higher class, or professional course"
+   ],
+   "related_but_distinct": [
+    "x_enrolled_in_first_year_of_recognized_undergraduate_course",
+    "x_pursuing_eligible_professional_technical_course"
+   ],
+   "verification": "Course details from institution or admission letter",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "undergraduate (first year) or higher class, or professional course"
+   ]
+  },
+  {
+   "key": "new:institution_is_government_or_recognized",
+   "display_name": "Institution is government or recognized",
+   "definition": "Whether the educational institution is government-run or recognized by an appropriate authority.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "government or recognized institution"
+   ],
+   "related_but_distinct": [
+    "institution_type"
+   ],
+   "verification": "Institution recognition certificate or government affiliation",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "government or recognized institution"
+   ]
+  },
+  {
+   "key": "new:institution_state",
+   "display_name": "Institution state",
+   "definition": "The state or union territory where the educational institution is located.",
+   "data_type": "enum",
+   "values": [
+    "andhra_pradesh",
+    "arunachal_pradesh",
+    "assam",
+    "bihar",
+    "chhattisgarh",
+    "goa",
+    "gujarat",
+    "haryana",
+    "himachal_pradesh",
+    "jharkhand",
+    "karnataka",
+    "kerala",
+    "madhya_pradesh",
+    "maharashtra",
+    "manipur",
+    "meghalaya",
+    "mizoram",
+    "nagaland",
+    "odisha",
+    "punjab",
+    "rajasthan",
+    "sikkim",
+    "tamil_nadu",
+    "telangana",
+    "tripura",
+    "uttar_pradesh",
+    "uttarakhand",
+    "west_bengal",
+    "delhi",
+    "jammu_and_kashmir",
+    "ladakh",
+    "lakshadweep",
+    "puducherry",
+    "andaman_and_nicobar_islands",
+    "chandigarh",
+    "dadra_and_nagar_haveli_and_daman_and_diu"
+   ],
+   "unit": null,
+   "synonyms": [
+    "located in Delhi",
+    "institution located in"
+   ],
+   "related_but_distinct": [
+    "state"
+   ],
+   "verification": "Institution address or affiliation details",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "located in Delhi"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "prescribed Form-A"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "After taking admission in higher education institutions located in Delhi, application has to be submitted to the Residential Commissioner, Madhya Pradesh Bhawan, New Delhi."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Submit the application in the prescribed Form-A through the concerned institution to the Special Commissioner, Madhya Pradesh."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Appeal to: Residential Commissioner Madhya Pradesh Bhawan, New Delhi and Principal Secretary, Madhya Pradesh Government, Scheduled Caste Welfare Department, Bhopal"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Financial assistance is available for students from Madhya Pradesh who are pursuing higher education at institutions (universities and colleges) in Delhi."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Monthly rent: ₹1,000/- per month; Scholarship: ₹500/- per month; Water and electricity expenses: ₹100/- per month; One-time grant (at the time of admission): ₹2,000/-"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Payments are made into the bank accounts of the applicants."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "eligibility_condition",
+  "S4": "description",
+  "S5": "irrelevant",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "Phrase 'scheduled castes and students of Madhya Pradesh' is ambiguous: could mean SC students from Madhya Pradesh, or SC students from any state plus Madhya Pradesh students of any category."
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "Phrase 'higher class' is vague; unclear whether it means higher year of undergraduate, postgraduate, or higher secondary. 'Recognized institution' does not specify the recognizing authority."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "Statement is incomplete ('Appeal:' with no further details); eligibility meaning cannot be determined."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S3"
+   ],
+   "findings": [
+    {
+     "statement_id": "S3",
+     "verdict": "already_covered",
+     "explanation": "S3's requirements are all already captured: 'scheduled castes' is covered by C7 (applicant belongs to the Scheduled Caste category) from S8; 'students of Madhya Pradesh' is covered by C1 (applicant is a native of Madhya Pradesh) from S6; 'studying in Delhi metropolis' is covered by C6 (institution is located in Delhi) from S7. No additional atomic eligibility condition is introduced by S3."
+    },
+    {
+     "statement_id": "S3",
+     "verdict": "already_covered",
+     "explanation": "S3's requirements are all already captured: 'scheduled castes' is covered by C7 (applicant belongs to the Scheduled Caste category) from S8; 'students of Madhya Pradesh' is covered by C1 (applicant is a native of Madhya Pradesh) from S6; 'studying in Delhi metropolis' is covered by C6 (institution is located in Delhi) from S7. No additional atomic eligibility condition is introduced by S3."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 4,
+   "irrelevant": 1,
+   "benefit": 4,
+   "application_instruction": 7
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 19,
+  "classified": 19,
+  "condition_statements": 4,
+  "condition_statements_cited": 3,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4264,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:18:28",
+    "ok": true,
+    "input_tokens": 5559,
+    "output_tokens": 16000,
+    "latency_s": 205.35,
+    "attempts": 3,
+    "raw": "4264_extraction_1796197919780.json"
+   },
+   {
+    "scheme_id": 4264,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:21:59",
+    "ok": true,
+    "input_tokens": 5602,
+    "output_tokens": 15574,
+    "latency_s": 164.57,
+    "attempts": 4,
+    "raw": "4264_extraction_repair_1796198104253.json"
+   },
+   {
+    "scheme_id": 4264,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:25:04",
+    "ok": true,
+    "input_tokens": 5742,
+    "output_tokens": 3161,
+    "latency_s": 28.69,
+    "attempts": 3,
+    "raw": "4264_gap_review_1796198138826.json"
+   },
+   {
+    "scheme_id": 4264,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:25:38",
+    "ok": true,
+    "input_tokens": 1529,
+    "output_tokens": 9622,
+    "latency_s": 109.95,
+    "attempts": 1,
+    "raw": "4264_independent_review_1796198248777.json"
+   }
+  ],
+  "input_tokens": 18432,
+  "output_tokens": 44357,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 645,
+  "target_audience": 48,
+  "eligibility": 334,
+  "benefits": 456,
+  "application_process": 986
+ }
+}

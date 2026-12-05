@@ -1,0 +1,66 @@
+{
+ "by_provider_model_purpose": [
+  {
+   "calls": 40,
+   "failed_calls": 0,
+   "input_tokens": 273545,
+   "output_tokens": 142707,
+   "latency_s": 2.0900000000000003,
+   "provider": "agent",
+   "model": "claude-opus-5-5 via Claude Code subagents",
+   "purpose": "extraction",
+   "usd": null
+  },
+  {
+   "calls": 46,
+   "failed_calls": 0,
+   "input_tokens": 344204,
+   "output_tokens": 14225,
+   "latency_s": 0.14,
+   "provider": "agent",
+   "model": "claude-opus-5-5 via Claude Code subagents",
+   "purpose": "gap_review",
+   "usd": null
+  },
+  {
+   "calls": 40,
+   "failed_calls": 0,
+   "input_tokens": 86892,
+   "output_tokens": 3277,
+   "latency_s": 0.05,
+   "provider": "agent",
+   "model": "claude-opus-5-5 via Claude Code subagents",
+   "purpose": "logic_reconstruction",
+   "usd": null
+  },
+  {
+   "calls": 40,
+   "failed_calls": 0,
+   "input_tokens": 68934,
+   "output_tokens": 17630,
+   "latency_s": 0.27999999999999997,
+   "provider": "agent",
+   "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "purpose": "blind_review",
+   "usd": null
+  }
+ ],
+ "total_usd": 0.0,
+ "per_scheme": {
+  "input_tokens": 19339.375,
+  "output_tokens": 4445.975,
+  "calls": 4.15,
+  "usd": 0.0,
+  "latency_s": 0.06400000000000002
+ },
+ "prices_usd_per_mtok": {
+  "agent/claude-opus-5-5 via Claude Code subagents": [
+   null,
+   null
+  ],
+  "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)": [
+   null,
+   null
+  ]
+ }
+}

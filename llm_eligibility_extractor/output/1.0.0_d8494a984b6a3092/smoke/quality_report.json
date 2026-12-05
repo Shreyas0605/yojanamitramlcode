@@ -1,0 +1,26 @@
+{
+ "schemes": 1,
+ "status": {
+  "completed": 1
+ },
+ "conditions": 3,
+ "conditions_by_type": {
+  "inclusion": 3
+ },
+ "attribute_status": {
+  "proposed": 1,
+  "existing_standard": 2
+ },
+ "evidence_status": {
+  "verified": 3
+ },
+ "statements": 39,
+ "statements_classified": 39,
+ "condition_statements": 3,
+ "condition_statements_cited": 3,
+ "unresolved_items": 0,
+ "independent_reviews": 0,
+ "independent_reviews_with_issues": 0,
+ "top_flags": [],
+ "custom_attribute_proposals": 1
+}

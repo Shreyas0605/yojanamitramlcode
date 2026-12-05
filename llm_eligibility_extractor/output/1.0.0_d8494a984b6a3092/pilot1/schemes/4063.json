@@ -1,0 +1,63 @@
+{
+ "scheme_id": 4063,
+ "scheme_name": "Higher Education Assistance Scheme",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "provider: nvidia failed after 6 attempts: RateLimitError: Error code: 429"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "provider failure"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 67,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4063,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:13:01",
+    "ok": true,
+    "input_tokens": 6656,
+    "output_tokens": 16000,
+    "latency_s": 179.05,
+    "attempts": 2,
+    "raw": "4063_extraction_1796197562254.json"
+   }
+  ],
+  "input_tokens": 6656,
+  "output_tokens": 16000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1104,
+  "target_audience": 48,
+  "eligibility": 856,
+  "exclusions": 169,
+  "benefits": 339,
+  "application_process": 2779
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "scheme_id": 3977,
+ "scheme_name": "Assistance to Handloom Artisans - Uttarakhand",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Uttarakhand",
+   "source_start": 27,
+   "source_end": 50,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a resident of Uttarakhand.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence; matches the named state Uttarakhand exactly.",
+   "operator": "equals",
+   "value": "uttarakhand",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "disaster-affected artisan",
+   "source_start": 79,
+   "source_end": 104,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is a disaster-affected artisan.",
+   "attribute_key": "new:is_disaster_affected_artisan",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute combines disaster-affected status with artisan occupation; this is a distinct reusable concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "individual",
+   "source_start": 12,
+   "source_end": 22,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "The applicant is an individual.",
+   "attribute_key": "new:applicant_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "The statement restricts the target audience to individuals, which is a distinct eligibility concept not covered by any standard attribute.",
+   "operator": "equals",
+   "value": "individual",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_disaster_affected_artisan",
+   "display_name": "Disaster-affected artisan",
+   "definition": "An artisan whose livelihood or assets have been affected by a disaster, qualifying for assistance under this scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "disaster-affected handloom artisan"
+   ],
+   "related_but_distinct": [
+    "is_artisan",
+    "x_is_disaster_affected",
+    "x_is_disaster_affected_artisan"
+   ],
+   "verification": "Verification by Patwari, Tehsildar, Sub-Divisional Magistrate and District Magistrate as per application process.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3977
+   ],
+   "source_evidence": [
+    "disaster-affected artisan"
+   ]
+  },
+  {
+   "key": "new:applicant_type",
+   "display_name": "Applicant type",
+   "definition": "The category of entity applying for the scheme, such as an individual, organisation, or group.",
+   "data_type": "enum",
+   "values": [
+    "individual",
+    "organisation",
+    "group",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "applicant category",
+    "applicant class"
+   ],
+   "related_but_distinct": [
+    "applies_as_organisation",
+    "is_shg_member"
+   ],
+   "verification": "Application form or identity document indicating the applicant is a natural person.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3977
+   ],
+   "source_evidence": [
+    "individual"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6",
+    "S7"
+   ],
+   "text": "Assistance to disaster-affected artisans: ₹5,000 per artisan for repurchase of damaged tools and equipment; ₹5,000 per artisan for damage to raw materials or products under production or finished."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "reason": "The phrase \"disaster-affected artisan\" is not further defined; it is unclear what type of disaster, what level of damage, or what artisan activities qualify."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S3",
+     "S13"
+    ],
+    "findings": [
+     {
+      "statement_id": "S3",
+      "verdict": "missing_condition",
+      "explanation": "The target audience restricts applicants to individuals, which is an eligibility condition not covered by C1 or C2. C1 covers residency and C2 covers being a disaster-affected artisan, but neither covers the applicant type being an individual. New condition: applicant_type equals individual."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "This statement describes an application process requirement (verification of damage and replacement by a competent authority), not an eligibility condition for the applicant. It is already covered as an application instruction and does not state who qualifies or is disqualified."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 4,
+   "omitted": [
+    "S3",
+    "S13"
+   ],
+   "omitted_after_gap": [
+    "S13"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 2,
+   "benefit": 2,
+   "application_instruction": 12
+  }
+ },
+ "coverage": {
+  "statements": 19,
+  "classified": 19,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3977,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:32:25",
+    "ok": true,
+    "input_tokens": 5547,
+    "output_tokens": 952,
+    "latency_s": 7.86,
+    "attempts": 7,
+    "raw": "3977_extraction_1796202322881.json"
+   },
+   {
+    "scheme_id": 3977,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:35:22",
+    "ok": true,
+    "input_tokens": 759,
+    "output_tokens": 136,
+    "latency_s": 3.03,
+    "attempts": 1,
+    "raw": "3977_blind_review_1796202325915.json"
+   },
+   {
+    "scheme_id": 3977,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:35:25",
+    "ok": true,
+    "input_tokens": 5676,
+    "output_tokens": 441,
+    "latency_s": 3.78,
+    "attempts": 1,
+    "raw": "3977_gap_review_1796202329701.json"
+   }
+  ],
+  "input_tokens": 11982,
+  "output_tokens": 1529,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 371,
+  "target_audience": 48,
+  "eligibility": 111,
+  "benefits": 323,
+  "application_process": 1174
+ }
+}

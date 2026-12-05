@@ -1,0 +1,58 @@
+{"scheme_id": 1108, "annotator": "annotator-D",
+ "statements": {
+  "S1": "description", "S2": "exclusion", "S3": "description",
+  "S4": "eligibility_condition", "S5": "eligibility_condition", "S6": "eligibility_condition", "S7": "eligibility_condition", "S8": "eligibility_condition",
+  "S9": "application_instruction", "S10": "exclusion",
+  "S11": "benefit", "S12": "benefit", "S13": "benefit", "S14": "benefit", "S15": "benefit",
+  "S16": "irrelevant", "S17": "application_instruction", "S18": "irrelevant", "S19": "application_instruction", "S20": "application_instruction",
+  "S21": "irrelevant", "S22": "irrelevant", "S23": "application_instruction", "S24": "irrelevant",
+  "S25": "application_instruction", "S26": "application_instruction", "S27": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S4"], "evidence_quote": "The applicant or their parent must have a registered land record before the date of the accident",
+   "concept": "applicant had a registered land record (registered farmer) before the date of the accident", "attribute_key": "custom:had_registered_land_record_before_accident", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S4"], "evidence_quote": "The applicant or their parent must have a registered land record before the date of the accident",
+   "concept": "applicant's parent had a registered land record before the date of the accident", "attribute_key": "custom:had_registered_land_record_before_accident", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "parent", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "The death or disability must be caused by an accident",
+   "concept": "the death or disability of the insured person was caused by an accident", "attribute_key": "custom:death_or_disability_caused_by_accident", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S6"], "evidence_quote": "must be the registered farmer, their spouse, or any legal heir (son/daughter)",
+   "concept": "the deceased/disabled person is the registered farmer, the farmer's spouse, or a legal heir (son/daughter)", "attribute_key": "custom:insured_person_relation_to_registered_farmer", "operator": "in", "value": ["registered_farmer", "spouse", "legal_heir_son_or_daughter"],
+   "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S7"], "evidence_quote": "For vehicular accident",
+   "concept": "the accident was a vehicular accident (trigger for the driving-licence requirement)", "attribute_key": "custom:is_vehicular_accident", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S7"], "evidence_quote": "must possess a valid driving license",
+   "concept": "holds a valid driving licence (required in a vehicular accident)", "attribute_key": "custom:has_valid_driving_license", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": "text says 'the applicant'; in a vehicular accident this most likely refers to the deceased/injured person who was driving"},
+  {"id": "G7", "type": "inclusion", "statement_ids": ["S8"], "evidence_quote": "between 5 to 70 years of age",
+   "concept": "age of the insured (deceased/disabled) person is between 5 and 70 years", "attribute_key": "age", "operator": "between", "value": [5, 70],
+   "unit": "years", "negated": false, "applies_to": "other_person", "ambiguous": "text says 'the beneficiary'; read as the deceased/disabled person covered by the insurance"},
+  {"id": "G8", "type": "exclusion", "statement_ids": ["S2", "S10"], "evidence_quote": "does not cover natural or suicidal deaths",
+   "concept": "the death was a natural death", "attribute_key": "custom:is_natural_death", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null},
+  {"id": "G9", "type": "exclusion", "statement_ids": ["S2", "S10"], "evidence_quote": "does not cover natural or suicidal deaths",
+   "concept": "the death was a suicide", "attribute_key": "custom:is_suicide", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": [
+   {"op": "OR", "items": ["G1", "G2"]},
+   "G3", "G4",
+   {"op": "OR", "items": [{"op": "NOT", "items": ["G5"]}, "G6"]},
+   "G7",
+   {"op": "NOT", "items": ["G8"]},
+   {"op": "NOT", "items": ["G9"]}
+ ]},
+ "custom_attributes": [
+  {"key": "custom:had_registered_land_record_before_accident", "definition": "The person had a registered land record (as a registered farmer) before the date of the accident", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:death_or_disability_caused_by_accident", "definition": "The death or disability being claimed for was caused by an accident", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:insured_person_relation_to_registered_farmer", "definition": "Relationship of the deceased/disabled person to the registered farmer", "data_type": "enum", "unit": null, "values": ["registered_farmer", "spouse", "legal_heir_son_or_daughter", "other"]},
+  {"key": "custom:is_vehicular_accident", "definition": "The accident causing death/injury was a vehicular accident", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:has_valid_driving_license", "definition": "Holds a valid driving licence", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:is_natural_death", "definition": "The death occurred from natural causes", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:is_suicide", "definition": "The death was a suicide", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Claim-type scheme: applicant is the successor/claimant, conditions mostly concern the deceased/disabled person (applies_to other_person). Driving licence is required only for vehicular accidents. S2 and S10 state the same natural/suicide exclusion (S10 text contains an HTML entity, so the quote is taken from S2). S9/S17 150-day filing deadline treated as an application deadline, not encoded."
+}

@@ -1,0 +1,1 @@
+{"prompt_chars": 4679, "response": "{\"requirements\": [{\"statement_ids\": [\"S8\"], \"kind\": \"inclusion\", \"requirement\": \"Applicant must be a citizen (resident) of Puducherry.\"}, {\"statement_ids\": [\"S9\", \"S2\", \"S10\"], \"kind\": \"inclusion\", \"requirement\": \"Applicant must be a farmer (of the Puducherry region).\"}]}"}

@@ -1,0 +1,765 @@
+{
+ "scheme_id": 3152,
+ "scheme_name": "Mukhyamantri Teerth Darshan Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "native of Madhya Pradesh",
+   "source_start": 29,
+   "source_end": 53,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Applicant is a native of Madhya Pradesh",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence/domicile; matches 'native of Madhya Pradesh' exactly.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "60 years or above",
+   "source_start": 101,
+   "source_end": 118,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Male applicant age is 60 years or above",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute; condition applies to male applicants.",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "58 years or above",
+   "source_start": 168,
+   "source_end": 185,
+   "statement_ids": [
+    "S22"
+   ],
+   "condition_text": "Female applicant age is 58 years or above",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute; condition applies to female applicants.",
+   "operator": "greater_than_or_equal",
+   "value": 58,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "disability is more than 60%",
+   "source_start": 243,
+   "source_end": 270,
+   "statement_ids": [
+    "S23"
+   ],
+   "condition_text": "Disabled citizen has certified disability percentage more than 60%",
+   "attribute_key": "disability_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for certified disability percentage; unit is percent.",
+   "operator": "greater_than",
+   "value": 60,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "if one of the spouses is eligible, the life partner can also go on the journey, even if his age is less than 60 years",
+   "source_start": 332,
+   "source_end": 449,
+   "statement_ids": [
+    "S24"
+   ],
+   "condition_text": "If one spouse is eligible, the life partner may accompany even if below the standard age limit",
+   "attribute_key": "new:spouse_accompaniment_allowed",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers a spouse accompanying an eligible beneficiary despite being below the age limit; this is a distinct exception pathway.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "spouse",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "should not be a taxpayer",
+   "source_start": 471,
+   "source_end": 495,
+   "statement_ids": [
+    "S25"
+   ],
+   "condition_text": "Applicant is a taxpayer",
+   "attribute_key": "is_income_tax_payer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for income tax payer status; exclusion is expressed via NOT logic rather than a negated attribute.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "should not have taken the benefit of Teerth Darshan Yojna earlier",
+   "source_start": 517,
+   "source_end": 582,
+   "statement_ids": [
+    "S26"
+   ],
+   "condition_text": "Applicant has previously taken the benefit of Teerth Darshan Yojana",
+   "attribute_key": "new:previously_availed_teerth_darshan_benefit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers prior receipt of this specific scheme's benefit; distinct from generic loan default or earlier application concepts.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "physically and mentally fit for the journey",
+   "source_start": 614,
+   "source_end": 657,
+   "statement_ids": [
+    "S27"
+   ],
+   "condition_text": "Applicant is physically and mentally fit for the journey",
+   "attribute_key": "x_is_mentally_and_physically_healthy",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the registry custom attribute for mental and physical fitness.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "should not be suffering from any infectious disease like TB, congestive cardiac, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, infectious leprosy, etc.",
+   "source_start": 662,
+   "source_end": 861,
+   "statement_ids": [
+    "S27"
+   ],
+   "condition_text": "Applicant is not suffering from any infectious disease such as TB, congestive cardiac disease, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, or infectious leprosy",
+   "attribute_key": "new:has_infectious_disease",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers absence of specific infectious diseases; this is a distinct health condition concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "such group will not exceed 25 persons",
+   "source_start": 990,
+   "source_end": 1027,
+   "statement_ids": [
+    "S28"
+   ],
+   "condition_text": "Group size does not exceed 25 persons",
+   "attribute_key": "new:group_size",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers group size for pilgrimage applications; this is a distinct count concept.",
+   "operator": "less_than_or_equal",
+   "value": 25,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "providing false information and hiding facts",
+   "source_start": 1056,
+   "source_end": 1100,
+   "statement_ids": [
+    "S29"
+   ],
+   "condition_text": "Applicant provided false information and hid facts",
+   "attribute_key": "x_furnished_false_information_or_fraudulent_activity",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the registry custom attribute for false information or fraudulent activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "provide a medical certificate that he is physically and mentally fit and not suffering from any infectious disease",
+   "source_start": 1225,
+   "source_end": 1339,
+   "statement_ids": [
+    "S30"
+   ],
+   "condition_text": "Applicant provides a medical certificate of physical and mental fitness and absence of infectious disease",
+   "attribute_key": "new:medical_certificate_fitness",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers a medical certificate for journey fitness; this is a distinct document/condition concept.",
+   "operator": "exists",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Single pilgrims above 65 years of age and 60% of disabled citizens are eligible to take a helper (Caretaker)",
+   "source_start": 1354,
+   "source_end": 1462,
+   "statement_ids": [
+    "S31"
+   ],
+   "condition_text": "Single pilgrim above 65 years of age or disabled citizen with 60% disability is eligible to take a helper",
+   "attribute_key": "new:eligible_for_helper",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers eligibility to take a helper/caretaker; this is a distinct scheme-specific concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N2_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       },
+       {
+        "condition_id": "C11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     }
+    ]
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "condition_id": "C9"
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "condition_id": "C12"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:spouse_accompaniment_allowed",
+   "display_name": "Spouse accompaniment allowed",
+   "definition": "Whether the life partner of an eligible applicant may accompany the journey even if below the standard age limit, when one spouse is eligible.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "life partner can also go",
+    "spouse can travel with eligible spouse"
+   ],
+   "related_but_distinct": [
+    "is_married",
+    "marital_status",
+    "age"
+   ],
+   "verification": "Application form indicating spouse details and proof of one spouse's eligibility",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3152
+   ],
+   "source_evidence": [
+    "if one of the spouses is eligible, the life partner can also go on the journey, even if his age is less than 60 years"
+   ]
+  },
+  {
+   "key": "new:previously_availed_teerth_darshan_benefit",
+   "display_name": "Previously availed Teerth Darshan benefit",
+   "definition": "Whether the applicant has already taken the benefit of the Teerth Darshan Yojana earlier.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "taken benefit of Teerth Darshan Yojna earlier",
+    "availed scheme benefit before"
+   ],
+   "related_but_distinct": [
+    "x_times_benefit_taken_under_scheme",
+    "earlier application",
+    "earlier receipt of a loan"
+   ],
+   "verification": "Scheme benefit records or self-declaration in application",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3152
+   ],
+   "source_evidence": [
+    "should not have taken the benefit of Teerth Darshan Yojna earlier"
+   ]
+  },
+  {
+   "key": "new:has_infectious_disease",
+   "display_name": "Has infectious disease",
+   "definition": "Whether the applicant is suffering from any infectious disease such as TB, congestive cardiac disease, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, or infectious leprosy.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "suffering from infectious disease",
+    "infectious disease like TB"
+   ],
+   "related_but_distinct": [
+    "is_disabled",
+    "has_critical_illness",
+    "disability_type"
+   ],
+   "verification": "Medical certificate from a registered medical practitioner",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3152
+   ],
+   "source_evidence": [
+    "should not be suffering from any infectious disease like TB, congestive cardiac, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, infectious leprosy, etc."
+   ]
+  },
+  {
+   "key": "new:group_size",
+   "display_name": "Group size",
+   "definition": "The number of persons in a pilgrimage group formed by the applicant.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "group will not exceed 25 persons",
+    "number of persons in group"
+   ],
+   "related_but_distinct": [
+    "total_family_members",
+    "num_children"
+   ],
+   "verification": "Group application form listing all members",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3152
+   ],
+   "source_evidence": [
+    "such group will not exceed 25 persons"
+   ]
+  },
+  {
+   "key": "new:medical_certificate_fitness",
+   "display_name": "Medical certificate of fitness",
+   "definition": "Whether the applicant provides a medical certificate stating physical and mental fitness and absence of infectious disease for the journey.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "medical certificate that he is physically and mentally fit",
+    "fitness certificate for journey"
+   ],
+   "related_but_distinct": [
+    "has_disability_certificate",
+    "has_medical_certificate",
+    "documents_available"
+   ],
+   "verification": "Medical certificate issued by a competent authority",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3152
+   ],
+   "source_evidence": [
+    "provide a medical certificate that he is physically and mentally fit and not suffering from any infectious disease"
+   ]
+  },
+  {
+   "key": "new:eligible_for_helper",
+   "display_name": "Eligible for helper",
+   "definition": "Whether the applicant is a single pilgrim above 65 years of age or a disabled citizen with 60% disability, making them eligible to take a helper (caretaker).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "eligible to take a helper",
+    "take a caretaker"
+   ],
+   "related_but_distinct": [
+    "is_disabled",
+    "age",
+    "is_senior_citizen"
+   ],
+   "verification": "Age proof and disability certificate",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3152
+   ],
+   "source_evidence": [
+    "Single pilgrims above 65 years of age and 60% of disabled citizens are eligible to take a helper (Caretaker)"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6",
+  "C7",
+  "C11"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "identity proof like Aadhaar Card/Voter Card"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "medical certificate that he is physically and mentally fit and not suffering from any infectious disease"
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "one-time assistance in a lifetime to senior citizens above 60 years of age (2 years relaxation in case of women) to visit a prescribed pilgrimage outside the state"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "senior citizens of the state are made to travel to the identified pilgrimage sites of the country free of cost"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "pilgrims travel by special train, breakfast, food, and pure drinking water, arrangements for stay at pilgrimage places, travel by bus where necessary, and other facilities are made available by IRCTC"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "document",
+  "S17": "application_instruction",
+  "S18": "description",
+  "S19": "description",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "eligibility_condition",
+  "S23": "eligibility_condition",
+  "S24": "eligibility_condition",
+  "S25": "eligibility_condition",
+  "S26": "eligibility_condition",
+  "S27": "eligibility_condition",
+  "S28": "eligibility_condition",
+  "S29": "exclusion",
+  "S30": "document",
+  "S31": "exception",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "reason": "Phrase '60% of disabled citizens' is ambiguous: it may mean citizens with disability percentage above 60%, or 60% of the disabled citizen population; interpreted as disability_percentage greater_than 60 based on context with S27."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "reason": "Phrase '60% of disabled citizens' is ambiguous: may mean citizens with disability percentage of 60% or more, or 60% of the disabled citizen population; interpreted as disability_percentage equal to 60 based on context with S23."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "reason": "Unclear whether the 25-person group limit is a hard eligibility condition or an administrative cap on group applications."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "reason": "Unclear whether deprivation of benefits applies at application stage or only after approval, and whether it is a permanent or temporary disqualification."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C13 (inclusion) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 10,
+   "application_instruction": 41,
+   "document": 2,
+   "eligibility_condition": 9,
+   "exclusion": 1,
+   "exception": 1,
+   "benefit": 3
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 67,
+  "classified": 67,
+  "condition_statements": 11,
+  "condition_statements_cited": 11,
+  "unresolved_items": 4
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3152,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:10:51",
+    "ok": true,
+    "input_tokens": 7242,
+    "output_tokens": 4605,
+    "latency_s": 32.91,
+    "attempts": 3,
+    "raw": "3152_extraction_1796200898300.json"
+   },
+   {
+    "scheme_id": 3152,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:11:38",
+    "ok": true,
+    "input_tokens": 3662,
+    "output_tokens": 13,
+    "latency_s": 0.98,
+    "attempts": 7,
+    "raw": "3152_independent_review_1796201015025.json"
+   }
+  ],
+  "input_tokens": 10904,
+  "output_tokens": 4618,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 2454,
+  "target_audience": 48,
+  "eligibility": 1463,
+  "benefits": 695,
+  "application_process": 2375
+ }
+}

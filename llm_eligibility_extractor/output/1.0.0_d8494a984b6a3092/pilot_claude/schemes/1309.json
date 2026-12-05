@@ -1,0 +1,503 @@
+{
+ "scheme_id": 1309,
+ "scheme_name": "West Bengal Transport Workers’ Social Security Scheme: Assistance for Education of Children",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "West Bengal Transport Workers",
+   "source_start": 5,
+   "source_end": 34,
+   "statement_ids": [
+    "S1"
+   ],
+   "condition_text": "The scheme is for transport workers of West Bengal.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "A restriction to a named state is expressed with the standard state attribute and the state value.",
+   "operator": "equals",
+   "value": "west_bengal",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.65,
+   "ambiguity": "Only the scheme name ties the worker to West Bengal; the text does not say whether residence in West Bengal or working in West Bengal is required.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "offers one-time financial aid to beneficiaries",
+   "source_start": 137,
+   "source_end": 183,
+   "statement_ids": [
+    "S1"
+   ],
+   "condition_text": "The applicant must be an enrolled beneficiary of the West Bengal Transport Workers' Social Security Scheme.",
+   "attribute_key": "new:social_security_scheme_enrolment",
+   "attribute_status": "proposed",
+   "attribute_reason": "The aid is given to beneficiaries of the parent social security scheme (S5 refers to the time of enrolment); no standard or registry key captures enrolment in a specific social security scheme.",
+   "operator": "equals",
+   "value": "west_bengal_transport_workers_social_security_scheme",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.7,
+   "ambiguity": "The text says the aid goes to 'beneficiaries' and mentions enrolment, but does not separately state the enrolment requirement.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 18 and 60 years of age",
+   "source_start": 25,
+   "source_end": 55,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must be between 18 and 60 years of age at the time of enrolment.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute in years; 'between 18 and 60' taken as an inclusive range.",
+   "operator": "between",
+   "value": [
+    18,
+    60
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "at the time of enrolment",
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "unorganized worker",
+   "source_start": 113,
+   "source_end": 131,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant must be an unorganized worker.",
+   "attribute_key": "x_is_unorganized_worker",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is an unorganized worker' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "employed in the operation of commercial vehicles",
+   "source_start": 132,
+   "source_end": 180,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant must be employed in the operation of commercial vehicles such as cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks or buses.",
+   "attribute_key": "new:employed_in_commercial_vehicle_operation",
+   "attribute_status": "proposed",
+   "attribute_reason": "Being employed in operating commercial vehicles (driver, conductor, helper, etc.) is broader than the standard occupation value 'driver' and is not covered by any registry key.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "vehicle must be used for commercial purposes",
+   "source_start": 323,
+   "source_end": 367,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant's vehicle must be used for commercial purposes and not solely for personal or family use.",
+   "attribute_key": "x_vehicle_used_for_commercial_purposes",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Vehicle used for commercial purposes' is exactly this concept; 'not solely for personal or family use' restates it.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:social_security_scheme_enrolment",
+   "display_name": "Social security scheme enrolment",
+   "definition": "The named government social security / welfare scheme under which the person is enrolled (registered) as a beneficiary.",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered beneficiary of scheme",
+    "scheme enrolment",
+    "enrolled under social security scheme"
+   ],
+   "related_but_distinct": [
+    "earlier receipt of a benefit",
+    "x_registered_with_state_social_security_board",
+    "is_bocw_registered"
+   ],
+   "verification": "Beneficiary registration / enrolment card or number issued by the Labour Department under the scheme",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    1309
+   ],
+   "source_evidence": [
+    "offers one-time financial aid to beneficiaries"
+   ]
+  },
+  {
+   "key": "new:employed_in_commercial_vehicle_operation",
+   "display_name": "Employed in operation of commercial vehicles",
+   "definition": "The person works (e.g. as driver, conductor, cleaner or helper) in the operation of commercial transport vehicles such as cars, taxis, vans, auto-rickshaws, tempos, lorries, trucks or buses.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "transport worker",
+    "motor transport worker",
+    "commercial vehicle worker"
+   ],
+   "related_but_distinct": [
+    "occupation = driver",
+    "x_has_commercial_vehicle_driver_license",
+    "x_owns_four_wheeler_vehicle",
+    "x_vehicle_used_for_commercial_purposes"
+   ],
+   "verification": "Employer / union certificate, driving or conductor licence, or vehicle permit showing commercial use",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1309
+   ],
+   "source_evidence": [
+    "employed in the operation of commercial vehicles"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S28",
+    "S29"
+   ],
+   "text": "Visit the eDistrict 2.0 portal and click on Log In/Sign Up."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S30",
+    "S31",
+    "S32"
+   ],
+   "text": "Register: in the User Login window click 'Register', fill in all details, choose a username, click 'Register', and enter the OTP received on mobile."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S33",
+    "S34"
+   ],
+   "text": "Log in with username or email and captcha, click 'Sign In', enter the OTP and click 'Submit'."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S27",
+    "S35",
+    "S36"
+   ],
+   "text": "After login, from the Dashboard's right side menu apply for the concerned scheme."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S1",
+    "S2"
+   ],
+   "text": "One-time financial aid towards the education of the beneficiary's children (maximum two), based on the level of education."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Higher Secondary/Diploma: Rs 4,000; Graduation/Diploma: Rs 6,000; Post-Graduation: Rs 10,000; Engineering/Medical: Rs 30,000."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "eligibility_condition",
+  "S2": "description",
+  "S3": "irrelevant",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "irrelevant",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Lists the benefit amount for each education level of the child (Higher Secondary/Diploma, Graduation/Diploma, Post-Graduation, Engineering/Medical). It implies assistance is paid only for these levels"
+  },
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S1",
+    "S8"
+   ],
+   "reason": "The aid is limited to a maximum of two children and is paid by education level (Higher Secondary/Diploma, Graduation, Post-Graduation, Engineering/Medical), but the text does not state explicit eligibility requirements for the child (e.g. whether the child must be currently enrolled or have passed the level); treated as benefit structure."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S2",
+     "S8"
+    ],
+    "findings": [
+     {
+      "statement_id": "S2",
+      "verdict": "not_a_condition",
+      "explanation": "Describes how the assistance amount is structured (by level of education); it does not restrict who may apply."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "ambiguous",
+      "explanation": "Lists the benefit amount for each education level of the child (Higher Secondary/Diploma, Graduation/Diploma, Post-Graduation, Engineering/Medical). It implies assistance is paid only for these levels, but the text does not state an eligibility requirement for the child (e.g. currently enrolled vs passed), so it is kept as benefit structure rather than an extracted condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 6,
+   "omitted": [
+    "S2",
+    "S8"
+   ],
+   "omitted_after_gap": [
+    "S2",
+    "S8"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "eligibility_condition": 4,
+   "description": 2,
+   "irrelevant": 2,
+   "benefit": 1,
+   "application_instruction": 27
+  }
+ },
+ "coverage": {
+  "statements": 36,
+  "classified": 36,
+  "condition_statements": 4,
+  "condition_statements_cited": 4,
+  "unresolved_items": 4
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1309,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 5973,
+    "output_tokens": 2289,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1309_extraction_1796212239733.json"
+   },
+   {
+    "scheme_id": 1309,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 979,
+    "output_tokens": 299,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1309_blind_review_1796212239798.json"
+   },
+   {
+    "scheme_id": 1309,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 6248,
+    "output_tokens": 175,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1309_gap_review_1796212239808.json"
+   },
+   {
+    "scheme_id": 1309,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 1272,
+    "output_tokens": 29,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1309_logic_reconstruction_1796212239820.json"
+   }
+  ],
+  "input_tokens": 14472,
+  "output_tokens": 2792,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 344,
+  "target_audience": 48,
+  "eligibility": 410,
+  "benefits": 171,
+  "application_process": 1340
+ }
+}

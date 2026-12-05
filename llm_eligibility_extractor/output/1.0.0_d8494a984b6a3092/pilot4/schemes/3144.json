@@ -1,0 +1,1008 @@
+{
+ "scheme_id": 3144,
+ "scheme_name": "Internship Scheme By The Unique Identification Authority Of India (UIDAI)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a citizen of India.",
+   "source_start": 27,
+   "source_end": 70,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant is a citizen of India.",
+   "attribute_key": "is_citizen",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches Indian citizenship requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a bonafide student of any recognized University/ Institution within India or abroad.",
+   "source_start": 75,
+   "source_end": 183,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Applicant is a bonafide student of a recognized University/Institution within India or abroad.",
+   "attribute_key": "x_is_bonafide_student_of_recognized_institution_india_abroad",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "studying in the 3rd / 4th year (Final or pre-final) in B.Tech / BE course of any discipline",
+   "source_start": 290,
+   "source_end": 381,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "Applicant is studying in the 3rd or 4th year (final or pre-final) of a B.Tech/BE course of any discipline.",
+   "attribute_key": "x_studying_eligible_bachelors_final_year",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches final/pre-final year of eligible Bachelor's degree.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "secured a minimum of 60% marks (GPA avg of 6.0) in all prior semester examinations.",
+   "source_start": 386,
+   "source_end": 469,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "Applicant secured at least 60% marks (GPA avg 6.0) in all prior semester examinations.",
+   "attribute_key": "exam_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for marks in last qualifying exam; unit is percent.",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "graduate student having completed/ appeared in the term-end exams of the 1st year/2nd semester of their post-graduate programme or pursuing research/ PhD",
+   "source_start": 509,
+   "source_end": 662,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Applicant is a graduate student who has completed/appeared in term-end exams of 1st year/2nd semester of post-graduate programme, or is pursuing research/PhD.",
+   "attribute_key": "x_pursuing_postgraduate_course_abroad",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "No exact standard/custom attribute for this combined graduate/PG/research status; proposed as new boolean concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.7,
+   "ambiguity": "Wording 'graduate student having completed/ appeared... of their post-graduate programme' is ambiguous; could mean completed graduation and now in PG, or currently a graduate student in PG.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "secured not less than 60% or equivalent marks in Graduation.",
+   "source_start": 667,
+   "source_end": 727,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Applicant secured not less than 60% or equivalent marks in Graduation.",
+   "attribute_key": "exam_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for marks in qualifying exam; unit is percent.",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The students who have appeared in the final exam or just completed Graduation/PG and waiting for admission to higher studies or job may also be considered for internship",
+   "source_start": 741,
+   "source_end": 910,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Applicant has appeared in final exam or just completed Graduation/PG and is waiting for admission to higher studies or job.",
+   "attribute_key": "x_appeared_final_exam_or_completed_grad_pg_waiting_admission_job",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "They have secured 60 % or more cumulative marks in all the years/semesters of their graduation/ post-graduation till the date of application.",
+   "source_start": 987,
+   "source_end": 1128,
+   "statement_ids": [
+    "S22"
+   ],
+   "condition_text": "Applicant secured 60% or more cumulative marks in all years/semesters of graduation/post-graduation till date of application.",
+   "attribute_key": "exam_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for marks in qualifying exam; unit is percent.",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "till the date of application",
+   "logic_group_id": "N5",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The period between the month of declaration of the result of the final exam and the desired month of the internship should not exceed six months.",
+   "source_start": 1152,
+   "source_end": 1297,
+   "statement_ids": [
+    "S23"
+   ],
+   "condition_text": "Period between month of declaration of final exam result and desired month of internship does not exceed six months.",
+   "attribute_key": "x_result_to_internship_gap_not_exceed_six_months",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The student must be registered for a PhD at an Indian institution.",
+   "source_start": 1330,
+   "source_end": 1396,
+   "statement_ids": [
+    "S25"
+   ],
+   "condition_text": "Student is registered for a PhD at an Indian institution.",
+   "attribute_key": "x_registered_for_phd_in_india",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should fulfil ANY ONE of the following conditions:",
+   "source_start": 188,
+   "source_end": 252,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "Applicant satisfies at least one of the alternative eligibility conditions A, B, or C.",
+   "attribute_key": "new:fulfils_any_one_alternative_eligibility_condition",
+   "attribute_status": "proposed",
+   "attribute_reason": "S18 states an 'ANY ONE' requirement over the alternatives in S19-S23; no standard attribute captures this logical grouping.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "These fellowships are for six to nine months (extendable to 12 months) on Computer Science (Including, but Not Limited to It Act and Cyber Laws Related to Data Privacy, Cyber Security, Digital Economy, Block Chain, Quantum Computing, Computer Vision, Artificial Intelligence, Machine Learning and Big Data Analytics) and on Public Policy and Management.",
+   "source_start": 1402,
+   "source_end": 1755,
+   "statement_ids": [
+    "S26"
+   ],
+   "condition_text": "Fellowship field of study is Computer Science or Public Policy and Management.",
+   "attribute_key": "new:fellowship_field_of_study",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers fellowship subject area; this is a distinct reusable concept.",
+   "operator": "in",
+   "value": [
+    "Computer Science",
+    "Public Policy and Management"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C3"
+       },
+       {
+        "condition_id": "C4"
+       }
+      ]
+     },
+     {
+      "node_id": "N4",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       }
+      ]
+     },
+     {
+      "node_id": "N5",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C7"
+       },
+       {
+        "condition_id": "C8"
+       },
+       {
+        "condition_id": "C9"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "condition_id": "C11"
+   },
+   {
+    "condition_id": "C12"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:fulfils_any_one_alternative_eligibility_condition",
+   "display_name": "Fulfil any one alternative eligibility condition",
+   "definition": "Boolean flag indicating that the applicant meets at least one of the mutually alternative eligibility conditions listed under the scheme (e.g., B.Tech/BE final/pre-final year, graduate/PG term-end, or appeared/completed and waiting for admission/job).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "satisfies any one of the following conditions",
+    "meets any alternative eligibility criterion"
+   ],
+   "related_but_distinct": [
+    "is_student",
+    "education_level",
+    "year_of_study",
+    "exam_percentage"
+   ],
+   "verification": "Student certificate, enrolment letter, marksheets, or proof of waiting for admission/job as applicable to the chosen alternative.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3144
+   ],
+   "source_evidence": [
+    "The applicant should fulfil ANY ONE of the following conditions:"
+   ]
+  },
+  {
+   "key": "new:fellowship_field_of_study",
+   "display_name": "Fellowship field of study",
+   "definition": "The academic subject area in which the fellowship is offered.",
+   "data_type": "enum",
+   "values": [
+    "Computer Science",
+    "Public Policy and Management"
+   ],
+   "unit": null,
+   "synonyms": [
+    "fellowship subject",
+    "fellowship discipline"
+   ],
+   "related_but_distinct": [
+    "current_course",
+    "education_level"
+   ],
+   "verification": "Fellowship scheme document or award letter specifying the field.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3144
+   ],
+   "source_evidence": [
+    "These fellowships are for six to nine months (extendable to 12 months) on Computer Science (Including, but Not Limited to It Act and Cyber Laws Related to Data Privacy, Cyber Security, Digital Economy, Block Chain, Quantum Computing, Computer Vision, Artificial Intelligence, Machine Learning and Big Data Analytics) and on Public Policy and Management."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S81",
+    "S82",
+    "S83",
+    "S86",
+    "S89",
+    "S90",
+    "S91",
+    "S92",
+    "S95"
+   ],
+   "text": "Duly filled and signed application form in the prescribed format, along with required self-attested documents."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S81",
+    "S82",
+    "S83",
+    "S86"
+   ],
+   "text": "Email duly filled and signed application form in prescribed format along with required self-attested documents to webadmin-uidai@nic.in."
+  },
+  {
+   "statement_ids": [
+    "S85",
+    "S87",
+    "S94",
+    "S96"
+   ],
+   "text": "Candidates applying for a 1-year Internship should apply within 6 months from the completion of the final exam."
+  },
+  {
+   "statement_ids": [
+    "S88",
+    "S89",
+    "S90",
+    "S91",
+    "S92",
+    "S95"
+   ],
+   "text": "Till online application facility is in place, prospective candidates may apply to UIDAI ROs/Technology Centre/Divisions of HQ in the prescribed form as per Annexure-X (containing Designation of DD Concerned and postal address)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32"
+   ],
+   "text": "Technical stipend: B.Tech. Premises ₹30,000 per month; Remote ₹15,000 per month."
+  },
+  {
+   "statement_ids": [
+    "S27",
+    "S28",
+    "S29], "
+   ],
+   "text": "Technical stipend: M.Tech. Premises ₹40,000 per month; Remote ₹20,000 per month."
+  },
+  {
+   "statement_ids": [
+    "S27",
+    "S28",
+    "S29], "
+   ],
+   "text": "Technical stipend: PhD Premises ₹50,000 per month; Remote ₹25,000 per month."
+  },
+  {
+   "statement_ids": [
+    "S42",
+    "S43",
+    "S44], "
+   ],
+   "text": "Professional stipend: MBA Premises ₹40,000 per month; Remote ₹20,000 per month."
+  },
+  {
+   "statement_ids": [
+    "S56",
+    "S57], "
+   ],
+   "text": "Non-Technical stipend: UG in Economics/Law Premises ₹20,000 per month; Remote ₹10,000 per month; PG in Economics/Law Premises ₹30,000 per month; Remote ₹15,000 per month."
+  },
+  {
+   "statement_ids": [
+    "S72",
+    "S73"
+   ],
+   "text": "Basic lodging facilities available on payment basis in UIDAI Technology Centre only."
+  },
+  {
+   "statement_ids": [
+    "S74"
+   ],
+   "text": "Access to office internet at sole discretion of supervising officer, subject to compliance with Information Security Policy of UIDAI."
+  },
+  {
+   "statement_ids": [
+    "S79",
+    "S80"
+   ],
+   "text": "Experience certificate issued at end of internship subject to completion of assigned work and recommendation by concerned reporting officer."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Interns not completing the requisite period will not be issued any certificate."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "post_approval_obligation",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "eligibility_condition",
+  "S23": "eligibility_condition",
+  "S24": "description",
+  "S25": "eligibility_condition",
+  "S26": "description",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "benefit",
+  "S37": "benefit",
+  "S38": "benefit",
+  "S39": "benefit",
+  "S40": "benefit",
+  "S41": "benefit",
+  "S42": "benefit",
+  "S43": "benefit",
+  "S44": "benefit",
+  "S45": "benefit",
+  "S46": "benefit",
+  "S47": "benefit",
+  "S48": "benefit",
+  "S49": "benefit",
+  "S50": "benefit",
+  "S51": "benefit",
+  "S52": "benefit",
+  "S53": "benefit",
+  "S54": "benefit",
+  "S55": "benefit",
+  "S56": "benefit",
+  "S57": "benefit",
+  "S58": "benefit",
+  "S59": "benefit",
+  "S60": "benefit",
+  "S61": "benefit",
+  "S62": "benefit",
+  "S63": "benefit",
+  "S64": "benefit",
+  "S65": "benefit",
+  "S66": "benefit",
+  "S67": "benefit",
+  "S68": "benefit",
+  "S69": "benefit",
+  "S70": "benefit",
+  "S71": "benefit",
+  "S72": "benefit",
+  "S73": "benefit",
+  "S74": "benefit",
+  "S75": "benefit",
+  "S76": "benefit",
+  "S77": "benefit",
+  "S78": "benefit",
+  "S79": "benefit",
+  "S80": "benefit",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S78"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S85"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S87"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S94"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S96"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "Introductory statement for options A/B/C; contains no standalone eligibility requirement beyond referring to the sub-options."
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "reason": "Section header 'For Fellowship' with no eligibility content of its own; S25 carries the fellowship condition."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "reason": "Describes fellowship duration and subject fields; does not state an eligibility condition."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "Internship period (at least six weeks, not exceeding 12 months) describes scheme duration, not applicant eligibility."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "Place of internship (Technology Centre Bengaluru, Regional offices, Headquarters, or remote under Project Supervisor) describes work location, not applicant eligibility."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C11: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "1 custom attribute proposal(s) not used by any condition were dropped"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S18"
+    ],
+    "findings": [
+     {
+      "statement_id": "S18",
+      "verdict": "missing_condition",
+      "explanation": "S18 introduces an 'ANY ONE' alternative group over S19-S23, but no extracted condition captures this OR relationship or the umbrella requirement itself. The existing C3-C9 flatten the alternatives into separate conditions without encoding that satisfying any one is sufficient, so the statement's eligibility logic is missing."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "already_covered",
+      "explanation": "S19 is fully covered by C3 (3rd/4th year B.Tech/BE) and C4 (60% marks in prior semesters)."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "already_covered",
+      "explanation": "S20 is fully covered by C5 (graduate student / PG term-end / research/PhD) and C6 (60% in Graduation)."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "already_covered",
+      "explanation": "S21 is fully covered by C7 (appeared/completed and waiting for admission/job)."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "already_covered",
+      "explanation": "S22 is fully covered by C8 (60% cumulative marks till date of application)."
+     },
+     {
+      "statement_id": "S23",
+      "verdict": "already_covered",
+      "explanation": "S23 is fully covered by C9 (result-to-internship gap not exceeding six months)."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S10",
+     "S11",
+     "S13",
+     "S26",
+     "S78",
+     "S85",
+     "S87",
+     "S94",
+     "S96"
+    ],
+    "findings": [
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Defines the internship duration range; it is a scheme parameter, not an eligibility requirement on the applicant."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "States a consequence for non-completion (no certificate); it is a post-approval obligation/benefit condition, not an eligibility criterion."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Specifies the place of work and supervision; it is a logistical/work-location rule, not an eligibility condition."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "missing_condition",
+      "explanation": "Restricts fellowships to specific subject areas; no extracted condition covers the fellowship field-of-study requirement."
+     },
+     {
+      "statement_id": "S78",
+      "verdict": "not_a_condition",
+      "explanation": "Requires the intern to bring their own laptop; it is a logistical requirement, not an eligibility condition."
+     },
+     {
+      "statement_id": "S85",
+      "verdict": "not_a_condition",
+      "explanation": "Sets an application deadline for 1-year internships; it is an application instruction, not an eligibility condition."
+     },
+     {
+      "statement_id": "S87",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate application deadline; not an eligibility condition."
+     },
+     {
+      "statement_id": "S94",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate application deadline; not an eligibility condition."
+     },
+     {
+      "statement_id": "S96",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate application deadline; not an eligibility condition."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Defines the internship duration range; it is a scheme parameter, not an eligibility requirement on the applicant."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "States a consequence for non-completion (no certificate); it is a post-approval obligation/benefit condition, not an eligibility criterion."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Specifies the place of work and supervision; it is a logistical/work-location rule, not an eligibility condition."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "missing_condition",
+      "explanation": "Restricts fellowships to specific subject areas; no extracted condition covers the fellowship field-of-study requirement."
+     },
+     {
+      "statement_id": "S78",
+      "verdict": "not_a_condition",
+      "explanation": "Requires the intern to bring their own laptop; it is a logistical requirement, not an eligibility condition."
+     },
+     {
+      "statement_id": "S85",
+      "verdict": "not_a_condition",
+      "explanation": "Sets an application deadline for 1-year internships; it is an application instruction, not an eligibility condition."
+     },
+     {
+      "statement_id": "S87",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate application deadline; not an eligibility condition."
+     },
+     {
+      "statement_id": "S94",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate application deadline; not an eligibility condition."
+     },
+     {
+      "statement_id": "S96",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate application deadline; not an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 14,
+   "omitted": [
+    "S10",
+    "S11",
+    "S13",
+    "S26",
+    "S78",
+    "S85",
+    "S87",
+    "S94",
+    "S96"
+   ],
+   "omitted_after_gap": [
+    "S10",
+    "S11",
+    "S13",
+    "S78",
+    "S85",
+    "S87",
+    "S94",
+    "S96"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 16,
+   "post_approval_obligation": 1,
+   "eligibility_condition": 9,
+   "benefit": 54,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 96,
+  "classified": 96,
+  "condition_statements": 9,
+  "condition_statements_cited": 9,
+  "unresolved_items": 13
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3144,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:42:23",
+    "ok": true,
+    "input_tokens": 7928,
+    "output_tokens": 4630,
+    "latency_s": 39.0,
+    "attempts": 5,
+    "raw": "3144_extraction_1796202820166.json"
+   },
+   {
+    "scheme_id": 3144,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:43:40",
+    "ok": true,
+    "input_tokens": 8301,
+    "output_tokens": 736,
+    "latency_s": 14.71,
+    "attempts": 1,
+    "raw": "3144_gap_review_1796202834899.json"
+   },
+   {
+    "scheme_id": 3144,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:43:54",
+    "ok": true,
+    "input_tokens": 2676,
+    "output_tokens": 798,
+    "latency_s": 15.14,
+    "attempts": 1,
+    "raw": "3144_blind_review_1796202850043.json"
+   },
+   {
+    "scheme_id": 3144,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:44:10",
+    "ok": true,
+    "input_tokens": 8652,
+    "output_tokens": 1131,
+    "latency_s": 19.25,
+    "attempts": 1,
+    "raw": "3144_gap_review_1796202869296.json"
+   }
+  ],
+  "input_tokens": 27557,
+  "output_tokens": 7295,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1601,
+  "target_audience": 48,
+  "eligibility": 1755,
+  "benefits": 2189,
+  "application_process": 1527
+ }
+}

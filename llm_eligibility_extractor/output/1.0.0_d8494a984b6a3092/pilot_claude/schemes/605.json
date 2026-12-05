@@ -1,0 +1,1405 @@
+{
+ "scheme_id": 605,
+ "scheme_name": "Financial Assistance To Cultural Organizations With National Presence",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant Organization",
+   "source_start": 3,
+   "source_end": 29,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "The applicant must be an organization (applying as an organisation, not an individual).",
+   "attribute_key": "applies_as_organisation",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean 'Applying for an organisation' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution",
+   "source_start": 69,
+   "source_end": 262,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "The organization must have a properly constituted managing body / governing body / governing council whose powers, duties and responsibilities are clearly defined in a written constitution.",
+   "attribute_key": "x_has_properly_constituted_governing_body",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Has a properly constituted governing body with powers, duties, and responsibilities mentioned in writing' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have facilities, resources, personnel and experience to take up the project",
+   "source_start": 280,
+   "source_end": 355,
+   "statement_ids": [
+    "S34"
+   ],
+   "condition_text": "The organization must have the facilities, resources, personnel and experience to take up the project for which the grant is sought.",
+   "attribute_key": "x_has_facilities_resources_personnel_experience",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Has facilities, resources, personnel, and experience for the event or project' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "No objective standard is given for adequate facilities, resources, personnel and experience.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered in India",
+   "source_start": 428,
+   "source_end": 447,
+   "statement_ids": [
+    "S35"
+   ],
+   "condition_text": "The organization must be registered in India.",
+   "attribute_key": "new:registration_country",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key for the country in which an organisation is registered; registry key x_registered_in_india_with_all_india_national_presence_and_operational_presence merges three separate facts.",
+   "operator": "equals",
+   "value": "india",
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "The Act under which registration is required is not specified.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "having an all India Character with national presence",
+   "source_start": 448,
+   "source_end": 500,
+   "statement_ids": [
+    "S35",
+    "S2"
+   ],
+   "condition_text": "The organization must have an all-India character with national presence.",
+   "attribute_key": "x_has_national_presence",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Has all India character with national presence' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "should have operational presence at national/international level",
+   "source_start": 505,
+   "source_end": 569,
+   "statement_ids": [
+    "S35"
+   ],
+   "condition_text": "The organization must have operational presence at the national or international level.",
+   "attribute_key": "x_has_operational_presence",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Has operational presence at national or international level' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The activities of the organization should be primarily or significantly cultural",
+   "source_start": 577,
+   "source_end": 657,
+   "statement_ids": [
+    "S36"
+   ],
+   "condition_text": "The organization's activities must be primarily or significantly cultural.",
+   "attribute_key": "x_is_cultural_organisation",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Activities are primarily or significantly cultural' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "capacity to do at least 20 events/programmes in a year",
+   "source_start": 694,
+   "source_end": 748,
+   "statement_ids": [
+    "S37"
+   ],
+   "condition_text": "The organization must have the capacity to conduct at least 20 events/programmes in a year.",
+   "attribute_key": "new:annual_event_capacity",
+   "attribute_status": "proposed",
+   "attribute_reason": "Quantity: number of events/programmes an organisation can conduct per year; registry key x_events_assisted_in_financial_year counts events assisted, a different concept.",
+   "operator": "greater_than_or_equal",
+   "value": 20,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": "per year",
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "adequate working strength artistes/staff/volunteers",
+   "source_start": 785,
+   "source_end": 836,
+   "statement_ids": [
+    "S38"
+   ],
+   "condition_text": "The organization must have an adequate working strength of artistes, staff or volunteers.",
+   "attribute_key": "x_has_adequate_working_strength",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Has adequate working strength of artistes, staff or volunteers' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "'Adequate' is not quantified.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "spent ₹1 crore or more during 3 of the last 5 years on cultural activities",
+   "source_start": 873,
+   "source_end": 947,
+   "statement_ids": [
+    "S39"
+   ],
+   "condition_text": "The organization must have spent Rs 1 crore or more on cultural activities in each of at least 3 of the last 5 years.",
+   "attribute_key": "new:annual_cultural_expenditure",
+   "attribute_status": "proposed",
+   "attribute_reason": "Quantity: amount an organisation spends on cultural activities per year; no standard or registry key exists.",
+   "operator": "greater_than_or_equal",
+   "value": 10000000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": "in at least 3 of the last 5 years",
+   "logic_group_id": "N1",
+   "confidence": 0.75,
+   "ambiguity": "It is not fully explicit whether Rs 1 crore must be spent in each of 3 years or in total over 3 of the last 5 years; read as per year.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "description",
+   "source_text": "a previous grant/Utilization Certificate is pending",
+   "source_start": 2958,
+   "source_end": 3009,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Applications from organizations against which a previous grant / Utilization Certificate is pending will not be considered.",
+   "attribute_key": "new:has_pending_utilization_certificate",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key for having an outstanding utilization certificate / unsettled previous grant.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": "at the time of application",
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "application_process",
+   "source_text": "Canvassing by the applicant organizations in any form",
+   "source_start": 1656,
+   "source_end": 1709,
+   "statement_ids": [
+    "S71",
+    "S82"
+   ],
+   "condition_text": "Canvassing in any form by the applicant organization disqualifies it from financial assistance.",
+   "attribute_key": "new:engaged_in_canvassing",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key for canvassing/lobbying for the grant.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.75,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "condition_id": "C9"
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C11"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C12"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:registration_country",
+   "display_name": "Country of registration",
+   "definition": "The country in which the organisation is legally registered.",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered in",
+    "country of incorporation"
+   ],
+   "related_but_distinct": [
+    "x_registered_in_india_with_all_india_national_presence_and_operational_presence",
+    "x_has_national_presence"
+   ],
+   "verification": "Registration certificate of the organisation",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "registered in India"
+   ]
+  },
+  {
+   "key": "new:annual_event_capacity",
+   "display_name": "Annual event/programme capacity",
+   "definition": "Number of events or programmes the organisation has the capacity to conduct in a year.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "events per year",
+    "programmes per year"
+   ],
+   "related_but_distinct": [
+    "x_events_assisted_in_financial_year",
+    "x_msme_unit_events_in_financial_year"
+   ],
+   "verification": "Annual reports / list of events conducted in previous years",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "capacity to do at least 20 events/programmes in a year"
+   ]
+  },
+  {
+   "key": "new:annual_cultural_expenditure",
+   "display_name": "Annual expenditure on cultural activities",
+   "definition": "Amount in rupees the organisation spent on cultural activities in a year.",
+   "data_type": "number",
+   "values": [],
+   "unit": "INR_per_year",
+   "synonyms": [
+    "spending on cultural activities",
+    "cultural spend"
+   ],
+   "related_but_distinct": [
+    "annual_income",
+    "x_organisation_cultural_profile_three_years"
+   ],
+   "verification": "Audited statements of accounts for the relevant years",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "spent ₹1 crore or more during 3 of the last 5 years on cultural activities"
+   ]
+  },
+  {
+   "key": "new:has_pending_utilization_certificate",
+   "display_name": "Pending utilization certificate for a previous grant",
+   "definition": "A previous government grant to the applicant is unsettled because its Utilization Certificate has not yet been submitted/accepted.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "UC pending",
+    "previous grant pending"
+   ],
+   "related_but_distinct": [
+    "x_has_obtained_more_than_one_grant_in_a_financial_year",
+    "loan_default_history"
+   ],
+   "verification": "Ministry records of grants released and utilization certificates received",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "a previous grant/Utilization Certificate is pending"
+   ]
+  },
+  {
+   "key": "new:engaged_in_canvassing",
+   "display_name": "Canvassing for the grant",
+   "definition": "The applicant has canvassed or lobbied in any form to influence the decision on its application.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "lobbying",
+    "canvassing"
+   ],
+   "related_but_distinct": [],
+   "verification": "Ministry / selection committee records",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "Canvassing by the applicant organizations in any form"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C11",
+  "C12"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S50",
+    "S51",
+    "S52",
+    "S72"
+   ],
+   "text": "Applications are called through an advertisement on the Ministry of Culture website (https://indiaculture.gov.in)."
+  },
+  {
+   "statement_ids": [
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S73",
+    "S74",
+    "S75"
+   ],
+   "text": "Submit two copies of the complete application to Section Officer (P. Arts. I), Room No.205, 2nd Floor, D-Block, Puratatva Bhawan, GPO Complex, INA, New Delhi-110023."
+  },
+  {
+   "statement_ids": [
+    "S59",
+    "S60",
+    "S76"
+   ],
+   "text": "Every page of the application and enclosures must be signed by the authorized signatory and stamped with the organization's seal."
+  },
+  {
+   "statement_ids": [
+    "S61",
+    "S62",
+    "S77"
+   ],
+   "text": "The two copies must be submitted in two separate file covers."
+  },
+  {
+   "statement_ids": [
+    "S63",
+    "S64",
+    "S78"
+   ],
+   "text": "All pages must be numbered on the top right-hand corner, back-to-back."
+  },
+  {
+   "statement_ids": [
+    "S65",
+    "S66",
+    "S79"
+   ],
+   "text": "An index showing the page numbers of the required documents must be attached on top of the application."
+  },
+  {
+   "statement_ids": [
+    "S67",
+    "S68",
+    "S69",
+    "S80",
+    "S81"
+   ],
+   "text": "Applications in the prescribed pro forma should be recommended by and routed through the Cultural Department/Wing of the Central/State Government/UT Administration, a Zonal Cultural Centre or a National Academy (NSD, SNA, LKA, CCRT, IGNCA or similar); the Ministry may at its discretion entertain an application directly."
+  },
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "text": "Applications are appraised by the Expert Advisory Committee and then by the administrative authority in the Ministry of Culture."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "Financial assistance to meet expenditure on conducting cultural programmes/festivals."
+  },
+  {
+   "statement_ids": [
+    "S45"
+   ],
+   "text": "An organization would normally be given financial assistance of Rs 1.00 crore."
+  },
+  {
+   "statement_ids": [
+    "S46",
+    "S47"
+   ],
+   "text": "Assistance is limited to Rs 2.00 crore, enhanceable up to Rs 5.00 crore in exceptional/deserving cases with approval of HCM."
+  },
+  {
+   "statement_ids": [
+    "S48",
+    "S49"
+   ],
+   "text": "Assistance is restricted to a maximum of 67% of the approved cost; the balance 33% is the organization's matching share (other than contributions by State/UT Government, Union Ministries, PSUs, Universities etc.)."
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "text": "Normally up to 25% of the grant may be used for maintenance (staff salary, office and miscellaneous expenses) and construction/repairs/extension/restoration/renovation of the building."
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S43",
+    "S44"
+   ],
+   "text": "Normally up to 75% of the grant is to be used for honorarium and other expenses on showcasing/production of events for preservation or promotion of cultural heritage and arts, including research projects on promotion of art and culture."
+  },
+  {
+   "statement_ids": [
+    "S5",
+    "S6",
+    "S8"
+   ],
+   "text": "The grant is paid in two instalments (75% at approval, 25% later); the balance is released on the basis of actual expenditure, subject to the sanctioned maximum."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "Second instalment released only on receipt of a Utilization Certificate (GFR-19(e)), audited statement of accounts and other CA-certified documents."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "The organization is open to inspection by officers of the Ministry of Culture or the State Government."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Project accounts must be maintained properly and separately, submitted when required and are subject to check by Central/State Government officers or the CAG."
+  },
+  {
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "text": "Submit a detailed break-up of expenditure on maintenance and on construction/repairs/renovation of the building."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Maintain a record of assets acquired from the grant and not dispose of, encumber or divert them without prior written approval of the Government of India."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "If the grant is not used for approved purposes, payment may be stopped and earlier grants recovered."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "Exercise reasonable economy in the working of the approved project."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Furnish quarterly progress reports with physical achievements and item-wise expenditure."
+  },
+  {
+   "statement_ids": [
+    "S18",
+    "S19"
+   ],
+   "text": "Organize at least 2 activities (function, lecture, seminar, workshop, exhibition etc.) in schools in the vicinity; a certificate from the school principal is mandatory for release of the 2nd instalment."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25"
+   ],
+   "text": "Maintain subsidiary accounts of the grant, a hand-written machine-numbered cash book, a grant-in-aid register, separate ledgers for each item of expenditure, and separate accounts for Central Government grants."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Accounts are open to audit at any time by the CAG or his nominee."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Submit a CA-audited statement of accounts showing expenditure and utilization of the grant in preceding years."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "If the Utilization Certificate is not submitted within the prescribed period, refund the whole grant with interest unless specially exempted."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "The organization is open to review by the Ministry of Culture through a committee or otherwise."
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "Do not invite foreign delegations for supported events without permission of the Ministry of External Affairs, routed through the Ministry of Culture."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "Subject to such other conditions as the Government may impose from time to time."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "post_approval_obligation",
+  "S8": "benefit",
+  "S9": "post_approval_obligation",
+  "S10": "post_approval_obligation",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "post_approval_obligation",
+  "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation",
+  "S17": "exclusion",
+  "S18": "post_approval_obligation",
+  "S19": "post_approval_obligation",
+  "S20": "post_approval_obligation",
+  "S21": "post_approval_obligation",
+  "S22": "post_approval_obligation",
+  "S23": "post_approval_obligation",
+  "S24": "post_approval_obligation",
+  "S25": "post_approval_obligation",
+  "S26": "post_approval_obligation",
+  "S27": "post_approval_obligation",
+  "S28": "post_approval_obligation",
+  "S29": "post_approval_obligation",
+  "S30": "post_approval_obligation",
+  "S31": "post_approval_obligation",
+  "S32": "description",
+  "S33": "eligibility_condition",
+  "S34": "eligibility_condition",
+  "S35": "eligibility_condition",
+  "S36": "eligibility_condition",
+  "S37": "eligibility_condition",
+  "S38": "eligibility_condition",
+  "S39": "eligibility_condition",
+  "S40": "benefit",
+  "S41": "benefit",
+  "S42": "benefit",
+  "S43": "benefit",
+  "S44": "benefit",
+  "S45": "benefit",
+  "S46": "benefit",
+  "S47": "benefit",
+  "S48": "benefit",
+  "S49": "benefit",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "exclusion",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "exclusion"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Target-audience tags (Government Organisation, Institution, NGO, Registered Societies, Trust) may suggest eligible organisation types, but the eligibility text never limits the type of organisation; o"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S40"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S41"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S43"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S68"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S69"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S80"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S81"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "reason": "Target audience lists Government Organisation, Institution, NGO, Registered Societies and Trust; the eligibility text does not restrict organisation type, so only 'applicant is an organization' (C1) was encoded."
+  },
+  {
+   "statement_ids": [
+    "S68",
+    "S80"
+   ],
+   "reason": "Recommendation/routing through a cultural department or national academy is treated as an application requirement because S69 lets the Ministry entertain applications directly."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S43"
+    ],
+    "findings": [
+     {
+      "statement_id": "S43",
+      "verdict": "not_a_condition",
+      "explanation": "This is a rule on how the grant must be utilized (normally up to 75% on honorarium and expenses for showcasing/production of cultural events and research projects); it describes permissible use of the benefit, not who may apply."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S7",
+     "S9",
+     "S10",
+     "S11",
+     "S13",
+     "S14",
+     "S15",
+     "S16",
+     "S18",
+     "S19",
+     "S20",
+     "S21",
+     "S22",
+     "S23",
+     "S24",
+     "S25",
+     "S26",
+     "S27",
+     "S28",
+     "S29",
+     "S30",
+     "S32",
+     "S40",
+     "S41",
+     "S43",
+     "S48",
+     "S49",
+     "S68",
+     "S69",
+     "S80",
+     "S81"
+    ],
+    "findings": [
+     {
+      "statement_id": "S7",
+      "verdict": "not_a_condition",
+      "explanation": "Condition for releasing the second instalment after approval (Utilization Certificate, audited accounts); a post-approval obligation."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "Grantee must be open to inspection after receiving assistance; post-approval obligation."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Maintenance and audit of project accounts by the grantee; post-approval obligation."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Grantee must submit a break-up of expenditure; post-approval reporting duty."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Record and non-disposal of assets acquired from the grant; post-approval obligation."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "Grant may be stopped and recovered if misused; an after-approval rule, not an eligibility condition."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "Duty to exercise economy in the approved project; post-approval obligation."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "not_a_condition",
+      "explanation": "Quarterly progress reports by the grantee; post-approval obligation."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "not_a_condition",
+      "explanation": "Grantee must organize at least 2 activities in nearby schools, certified for release of the 2nd instalment (S19); a post-approval obligation, not a condition to apply."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "not_a_condition",
+      "explanation": "School principal's certificate required for release of the 2nd instalment; post-approval requirement."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "Lead-in to the registers/accounts the grantee must maintain; post-approval obligation."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "not_a_condition",
+      "explanation": "Subsidiary accounts to be maintained by the grantee; post-approval obligation."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "not_a_condition",
+      "explanation": "Cash book register to be maintained by the grantee; post-approval obligation."
+     },
+     {
+      "statement_id": "S23",
+      "verdict": "not_a_condition",
+      "explanation": "Grant-in-aid register to be maintained by the grantee; post-approval obligation."
+     },
+     {
+      "statement_id": "S24",
+      "verdict": "not_a_condition",
+      "explanation": "Separate ledgers for each expenditure item; post-approval obligation."
+     },
+     {
+      "statement_id": "S25",
+      "verdict": "not_a_condition",
+      "explanation": "Accounting procedure for grants released; post-approval obligation."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "not_a_condition",
+      "explanation": "Grantee accounts open to CAG audit; post-approval obligation."
+     },
+     {
+      "statement_id": "S27",
+      "verdict": "not_a_condition",
+      "explanation": "Submission of CA-audited statement of accounts by the grantee; post-approval obligation."
+     },
+     {
+      "statement_id": "S28",
+      "verdict": "not_a_condition",
+      "explanation": "Refund with interest if the Utilization Certificate is not submitted; after-approval recovery rule."
+     },
+     {
+      "statement_id": "S29",
+      "verdict": "not_a_condition",
+      "explanation": "Grantee open to review by the Ministry; post-approval obligation."
+     },
+     {
+      "statement_id": "S30",
+      "verdict": "not_a_condition",
+      "explanation": "Permission needed before inviting foreign delegations to supported events; post-approval obligation."
+     },
+     {
+      "statement_id": "S32",
+      "verdict": "ambiguous",
+      "explanation": "Target-audience tags (Government Organisation, Institution, NGO, Registered Societies, Trust) may suggest eligible organisation types, but the eligibility text never limits the type of organisation; only 'applicant is an organization' (C1) is stated, so no type restriction is added."
+     },
+     {
+      "statement_id": "S40",
+      "verdict": "not_a_condition",
+      "explanation": "Lead-in to the items for which assistance may be used; describes the benefit, not who qualifies."
+     },
+     {
+      "statement_id": "S41",
+      "verdict": "not_a_condition",
+      "explanation": "Up to 25% of the grant may be used for maintenance and building works; a rule on use of the benefit."
+     },
+     {
+      "statement_id": "S43",
+      "verdict": "not_a_condition",
+      "explanation": "Up to 75% of the grant to be used for honorarium and event/research expenses; a rule on use of the benefit."
+     },
+     {
+      "statement_id": "S48",
+      "verdict": "not_a_condition",
+      "explanation": "Assistance capped at 67% of approved cost; a benefit ceiling."
+     },
+     {
+      "statement_id": "S49",
+      "verdict": "not_a_condition",
+      "explanation": "Organization bears the balance 33% as matching share; a funding term of the benefit, not an applicant attribute stated as an eligibility test."
+     },
+     {
+      "statement_id": "S68",
+      "verdict": "not_a_condition",
+      "explanation": "Recommendation/routing of the application through a cultural department or national academy is an application procedure, and S69 lets the Ministry entertain applications directly."
+     },
+     {
+      "statement_id": "S69",
+      "verdict": "not_a_condition",
+      "explanation": "Ministry's discretion to accept applications directly; application procedure."
+     },
+     {
+      "statement_id": "S80",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S68; application routing procedure."
+     },
+     {
+      "statement_id": "S81",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S69; application procedure."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 30,
+   "omitted": [
+    "S7",
+    "S9",
+    "S10",
+    "S11",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S32",
+    "S40",
+    "S41",
+    "S43",
+    "S48",
+    "S49",
+    "S68",
+    "S69",
+    "S80",
+    "S81"
+   ],
+   "omitted_after_gap": [
+    "S7",
+    "S9",
+    "S10",
+    "S11",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S32",
+    "S40",
+    "S41",
+    "S43",
+    "S48",
+    "S49",
+    "S68",
+    "S69",
+    "S80",
+    "S81"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 5,
+   "benefit": 13,
+   "post_approval_obligation": 23,
+   "exclusion": 3,
+   "eligibility_condition": 7,
+   "application_instruction": 31
+  }
+ },
+ "coverage": {
+  "statements": 82,
+  "classified": 82,
+  "condition_statements": 10,
+  "condition_statements_cited": 10,
+  "unresolved_items": 34
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 605,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:51",
+    "ok": true,
+    "input_tokens": 8752,
+    "output_tokens": 5415,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "605_extraction_1796212251245.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:51",
+    "ok": true,
+    "input_tokens": 9225,
+    "output_tokens": 94,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "605_gap_review_1796212251317.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:20:51",
+    "ok": true,
+    "input_tokens": 3468,
+    "output_tokens": 1736,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "605_blind_review_1796212251320.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:51",
+    "ok": true,
+    "input_tokens": 10914,
+    "output_tokens": 1334,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "605_gap_review_1796212251327.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:51",
+    "ok": true,
+    "input_tokens": 4033,
+    "output_tokens": 65,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "605_logic_reconstruction_1796212251334.json"
+   }
+  ],
+  "input_tokens": 36392,
+  "output_tokens": 8644,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 5213,
+  "target_audience": 264,
+  "eligibility": 1640,
+  "benefits": 637,
+  "application_process": 3679
+ }
+}

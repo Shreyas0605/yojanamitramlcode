@@ -1,0 +1,2046 @@
+{
+ "scheme_id": 991,
+ "scheme_name": "Capital Subsidy",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All new micro manufacturing enterprises established anywhere in the state.",
+   "source_start": 5,
+   "source_end": 79,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The enterprise is a new micro manufacturing enterprise established anywhere in Tamil Nadu.",
+   "attribute_key": "new:x_is_new_micro_manufacturing_enterprise",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for new micro manufacturing enterprise; custom registry key x_is_new_micro_manufacturing_enterprise matches exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All new small and medium enterprises under following 24 thrust sectors established anywhere in the state",
+   "source_start": 85,
+   "source_end": 189,
+   "statement_ids": [
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29"
+   ],
+   "condition_text": "The enterprise is a new small and medium enterprise in one of the listed thrust sectors established anywhere in Tamil Nadu.",
+   "attribute_key": "new:x_is_new_small_medium_manufacturing_enterprise_backward_block",
+   "attribute_status": "unresolved",
+   "attribute_reason": "No standard attribute exists for new small and medium manufacturing enterprise in a thrust sector; custom registry key x_is_new_small_medium_manufacturing_enterprise_backward_block is the closest listed concept for new small/medium manufacturing enterprises.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.75,
+   "ambiguity": "The statement lists 29 sector items though it says 24 thrust sectors; the exact sector list and whether all listed items qualify is unclear.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All new small and medium manufacturing enterprises established in any of the 254 industrially backward blocks in the state.",
+   "source_start": 1077,
+   "source_end": 1200,
+   "statement_ids": [
+    "S30"
+   ],
+   "condition_text": "The enterprise is a new small and medium manufacturing enterprise established in any of the 254 industrially backward blocks in Tamil Nadu.",
+   "attribute_key": "x_is_new_small_medium_manufacturing_enterprise_backward_block",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry key exactly matches new small or medium manufacturing enterprise in an industrially backward block.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All new agro-based small and medium manufacturing enterprises established in any of the 388 blocks in the state.",
+   "source_start": 1204,
+   "source_end": 1316,
+   "statement_ids": [
+    "S31"
+   ],
+   "condition_text": "The enterprise is a new agro-based small and medium manufacturing enterprise established in any of the 388 blocks in Tamil Nadu.",
+   "attribute_key": "x_is_new_agro_based_industry_385_blocks",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry key matches new agro-based industry in specified blocks, though the statement says 388 blocks while the registry key says 385 blocks.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.75,
+   "ambiguity": "Statement says 388 blocks; registry key refers to 385 blocks. The exact block count and list are unclear.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Existing manufacturing enterprises of the above categories which have taken up substantial expansion/diversification of the existing activities.",
+   "source_start": 1320,
+   "source_end": 1464,
+   "statement_ids": [
+    "S32"
+   ],
+   "condition_text": "The enterprise is an existing manufacturing enterprise in one of the above categories that has taken up substantial expansion or diversification of existing activities.",
+   "attribute_key": "x_is_existing_enterprise_expansion_diversification",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry key exactly matches existing enterprise with expansion or diversification.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": "The term 'substantial expansion/diversification' is not quantified.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Following list of Manufacturing Enterprises/activities are not eligible -",
+   "source_start": 0,
+   "source_end": 73,
+   "statement_ids": [
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49",
+    "S50",
+    "S51",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S59",
+    "S60"
+   ],
+   "condition_text": "The enterprise or activity is one of the listed excluded manufacturing enterprises or activities.",
+   "attribute_key": "x_activity_ineligible_under_karnataka_industrial_policy",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "No standard or custom attribute exactly matches 'excluded manufacturing activity under Tamil Nadu Capital Subsidy scheme'; the closest listed custom key is x_activity_ineligible_under_karnataka_industrial_policy but it refers to Karnataka policy, so it is not an exact concept match.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.6,
+   "ambiguity": "No exact attribute exists for excluded activity under this Tamil Nadu scheme; the nearest registry key is Karnataka-specific and may not be the same concept.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Sugar.",
+   "source_start": 78,
+   "source_end": 84,
+   "statement_ids": [
+    "S35"
+   ],
+   "condition_text": "The enterprise is engaged in sugar manufacturing.",
+   "attribute_key": "new:excluded_activity_sugar",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for sugar manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Distilleries, brewery and malt extraction.",
+   "source_start": 88,
+   "source_end": 130,
+   "statement_ids": [
+    "S36"
+   ],
+   "condition_text": "The enterprise is engaged in distilleries, brewery, or malt extraction.",
+   "attribute_key": "new:excluded_activity_distilleries_brewery_malt_extraction",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for distilleries, brewery, or malt extraction as excluded activities.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Units utilizing Molasses/ rectified spirit/ de-natured spirit as raw material for manufacture of potable alcohol.",
+   "source_start": 134,
+   "source_end": 247,
+   "statement_ids": [
+    "S37"
+   ],
+   "condition_text": "The enterprise utilizes molasses, rectified spirit, or de-natured spirit as raw material for manufacture of potable alcohol.",
+   "attribute_key": "new:excluded_activity_potable_alcohol_from_molasses_spirit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for units using molasses or spirit to manufacture potable alcohol.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Fertiliser (except bio-fertilisers).",
+   "source_start": 251,
+   "source_end": 287,
+   "statement_ids": [
+    "S38"
+   ],
+   "condition_text": "The enterprise is engaged in fertiliser manufacturing, except bio-fertilisers.",
+   "attribute_key": "new:excluded_activity_fertiliser_except_bio_fertilisers",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for fertiliser manufacturing exclusion with bio-fertiliser exception.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Mining and quarrying.",
+   "source_start": 291,
+   "source_end": 312,
+   "statement_ids": [
+    "S39"
+   ],
+   "condition_text": "The enterprise is engaged in mining and quarrying.",
+   "attribute_key": "new:excluded_activity_mining_and_quarrying",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for mining and quarrying as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Iron and steel smelting.",
+   "source_start": 316,
+   "source_end": 340,
+   "statement_ids": [
+    "S40"
+   ],
+   "condition_text": "The enterprise is engaged in iron and steel smelting.",
+   "attribute_key": "new:excluded_activity_iron_and_steel_smelting",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for iron and steel smelting as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Beedis/ cigarettes/ cigars/ gutka and tobacco-based products.",
+   "source_start": 344,
+   "source_end": 405,
+   "statement_ids": [
+    "S41"
+   ],
+   "condition_text": "The enterprise is engaged in manufacturing beedis, cigarettes, cigars, gutka, or tobacco-based products.",
+   "attribute_key": "new:excluded_activity_tobacco_products",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for tobacco-based products as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "All types of Saw Mills.",
+   "source_start": 409,
+   "source_end": 432,
+   "statement_ids": [
+    "S42"
+   ],
+   "condition_text": "The enterprise is a saw mill of any type.",
+   "attribute_key": "new:excluded_activity_saw_mills",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for saw mills as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Cement.",
+   "source_start": 436,
+   "source_end": 443,
+   "statement_ids": [
+    "S43"
+   ],
+   "condition_text": "The enterprise is engaged in cement manufacturing.",
+   "attribute_key": "new:excluded_activity_cement",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for cement manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C16",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Aluminium smelting.",
+   "source_start": 448,
+   "source_end": 467,
+   "statement_ids": [
+    "S44"
+   ],
+   "condition_text": "The enterprise is engaged in aluminium smelting.",
+   "attribute_key": "new:excluded_activity_aluminium_smelting",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for aluminium smelting as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C17",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Calcium carbide.",
+   "source_start": 472,
+   "source_end": 488,
+   "statement_ids": [
+    "S45"
+   ],
+   "condition_text": "The enterprise is engaged in calcium carbide manufacturing.",
+   "attribute_key": "new:excluded_activity_calcium_carbide",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for calcium carbide manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C18",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Slaughter house.",
+   "source_start": 493,
+   "source_end": 509,
+   "statement_ids": [
+    "S46"
+   ],
+   "condition_text": "The enterprise is a slaughter house.",
+   "attribute_key": "new:excluded_activity_slaughter_house",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for slaughter house as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C19",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Re-packing of drugs/ medicine/ chemical, without any processing or value addition.",
+   "source_start": 514,
+   "source_end": 596,
+   "statement_ids": [
+    "S47"
+   ],
+   "condition_text": "The enterprise is engaged in re-packing of drugs, medicine, or chemicals without any processing or value addition.",
+   "attribute_key": "new:excluded_activity_repacking_without_value_addition",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for re-packing without processing or value addition as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C20",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Azoic/ reactive dyes.",
+   "source_start": 601,
+   "source_end": 622,
+   "statement_ids": [
+    "S48"
+   ],
+   "condition_text": "The enterprise is engaged in manufacturing azoic or reactive dyes.",
+   "attribute_key": "new:excluded_activity_azoic_reactive_dyes",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for azoic or reactive dyes manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C21",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Fire cracker.",
+   "source_start": 627,
+   "source_end": 640,
+   "statement_ids": [
+    "S49"
+   ],
+   "condition_text": "The enterprise is engaged in fire cracker manufacturing.",
+   "attribute_key": "new:excluded_activity_fire_cracker",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for fire cracker manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C22",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Industries manufacturing and or utilizing Ozone depleting substances.",
+   "source_start": 645,
+   "source_end": 714,
+   "statement_ids": [
+    "S50"
+   ],
+   "condition_text": "The enterprise manufactures or utilizes ozone depleting substances.",
+   "attribute_key": "new:excluded_activity_ozone_depleting_substances",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for ozone depleting substances as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C23",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Poultry.",
+   "source_start": 719,
+   "source_end": 727,
+   "statement_ids": [
+    "S51"
+   ],
+   "condition_text": "The enterprise is engaged in poultry.",
+   "attribute_key": "new:excluded_activity_poultry",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for poultry as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C24",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Cyanide.",
+   "source_start": 732,
+   "source_end": 740,
+   "statement_ids": [
+    "S52"
+   ],
+   "condition_text": "The enterprise is engaged in cyanide manufacturing or related activity.",
+   "attribute_key": "new:excluded_activity_cyanide",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for cyanide as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C25",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Caustic soda.",
+   "source_start": 745,
+   "source_end": 758,
+   "statement_ids": [
+    "S53"
+   ],
+   "condition_text": "The enterprise is engaged in caustic soda manufacturing.",
+   "attribute_key": "new:excluded_activity_caustic_soda",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for caustic soda manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C26",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Potassium chloride.",
+   "source_start": 763,
+   "source_end": 782,
+   "statement_ids": [
+    "S54"
+   ],
+   "condition_text": "The enterprise is engaged in potassium chloride manufacturing.",
+   "attribute_key": "new:excluded_activity_potassium_chloride",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for potassium chloride manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C27",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Nylon fibre.",
+   "source_start": 787,
+   "source_end": 799,
+   "statement_ids": [
+    "S55"
+   ],
+   "condition_text": "The enterprise is engaged in nylon fibre manufacturing.",
+   "attribute_key": "new:excluded_activity_nylon_fibre",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for nylon fibre manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C28",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Rayon fibre.",
+   "source_start": 804,
+   "source_end": 816,
+   "statement_ids": [
+    "S56"
+   ],
+   "condition_text": "The enterprise is engaged in rayon fibre manufacturing.",
+   "attribute_key": "new:excluded_activity_rayon_fibre",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for rayon fibre manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C29",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Polyester fibre.",
+   "source_start": 821,
+   "source_end": 837,
+   "statement_ids": [
+    "S57"
+   ],
+   "condition_text": "The enterprise is engaged in polyester fibre manufacturing.",
+   "attribute_key": "new:excluded_activity_polyester_fibre",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for polyester fibre manufacturing as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C30",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "One time use and throw away plastics.",
+   "source_start": 842,
+   "source_end": 879,
+   "statement_ids": [
+    "S58"
+   ],
+   "condition_text": "The enterprise is engaged in manufacturing one time use and throw away plastics.",
+   "attribute_key": "new:excluded_activity_one_time_use_throw_away_plastics",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for one time use and throw away plastics as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C31",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "All service MSMEs.",
+   "source_start": 884,
+   "source_end": 902,
+   "statement_ids": [
+    "S59"
+   ],
+   "condition_text": "The enterprise is a service MSME.",
+   "attribute_key": "new:excluded_activity_service_msme",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for service MSMEs as an excluded activity.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C32",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Any other enterprise/ activity as may be notified by Government.",
+   "source_start": 908,
+   "source_end": 972,
+   "statement_ids": [
+    "S60"
+   ],
+   "condition_text": "The enterprise or activity is notified by the Government as ineligible.",
+   "attribute_key": "new:excluded_activity_government_notified",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exists for government-notified excluded enterprises or activities.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.8,
+   "ambiguity": "The specific notified activities are not listed; eligibility depends on future government notification.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N4",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       },
+       {
+        "condition_id": "C8"
+       },
+       {
+        "condition_id": "C9"
+       },
+       {
+        "condition_id": "C10"
+       },
+       {
+        "condition_id": "C11"
+       },
+       {
+        "condition_id": "C12"
+       },
+       {
+        "condition_id": "C13"
+       },
+       {
+        "condition_id": "C14"
+       },
+       {
+        "condition_id": "C15"
+       },
+       {
+        "condition_id": "C16"
+       },
+       {
+        "condition_id": "C17"
+       },
+       {
+        "condition_id": "C18"
+       },
+       {
+        "condition_id": "C19"
+       },
+       {
+        "condition_id": "C20"
+       },
+       {
+        "condition_id": "C21"
+       },
+       {
+        "condition_id": "C22"
+       },
+       {
+        "condition_id": "C23"
+       },
+       {
+        "condition_id": "C24"
+       },
+       {
+        "condition_id": "C25"
+       },
+       {
+        "condition_id": "C26"
+       },
+       {
+        "condition_id": "C27"
+       },
+       {
+        "condition_id": "C28"
+       },
+       {
+        "condition_id": "C29"
+       },
+       {
+        "condition_id": "C30"
+       },
+       {
+        "condition_id": "C31"
+       },
+       {
+        "condition_id": "C32"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:x_is_new_micro_manufacturing_enterprise",
+   "display_name": "Is a new micro manufacturing enterprise",
+   "definition": "The enterprise is a newly established micro manufacturing enterprise.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "new micro manufacturing enterprise"
+   ],
+   "related_but_distinct": [
+    "is_msme",
+    "is_new_micro_or_small_enterprise"
+   ],
+   "verification": "Enterprise registration certificate, MSME registration, commencement of production records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "All new micro manufacturing enterprises established anywhere in the state."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_sugar",
+   "display_name": "Excluded activity: Sugar",
+   "definition": "The enterprise is engaged in sugar manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "sugar manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Sugar."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_distilleries_brewery_malt_extraction",
+   "display_name": "Excluded activity: Distilleries, brewery and malt extraction",
+   "definition": "The enterprise is engaged in distilleries, brewery, or malt extraction.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "distillery",
+    "brewery",
+    "malt extraction"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, excise registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Distilleries, brewery and malt extraction."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_potable_alcohol_from_molasses_spirit",
+   "display_name": "Excluded activity: Units using molasses/rectified spirit/de-natured spirit for potable alcohol",
+   "definition": "The enterprise utilizes molasses, rectified spirit, or de-natured spirit as raw material for manufacture of potable alcohol.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "potable alcohol from molasses",
+    "rectified spirit for potable alcohol"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Raw material procurement records, excise license, product details",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Units utilizing Molasses/ rectified spirit/ de-natured spirit as raw material for manufacture of potable alcohol."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_fertiliser_except_bio_fertilisers",
+   "display_name": "Excluded activity: Fertiliser except bio-fertilisers",
+   "definition": "The enterprise is engaged in fertiliser manufacturing, excluding bio-fertilisers.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "fertiliser manufacturing",
+    "chemical fertiliser"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Fertiliser (except bio-fertilisers)."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_mining_and_quarrying",
+   "display_name": "Excluded activity: Mining and quarrying",
+   "definition": "The enterprise is engaged in mining and quarrying.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "mining",
+    "quarrying"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Mining lease, industrial license, activity classification",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Mining and quarrying."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_iron_and_steel_smelting",
+   "display_name": "Excluded activity: Iron and steel smelting",
+   "definition": "The enterprise is engaged in iron and steel smelting.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "iron smelting",
+    "steel smelting"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Iron and steel smelting."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_tobacco_products",
+   "display_name": "Excluded activity: Tobacco-based products",
+   "definition": "The enterprise is engaged in manufacturing beedis, cigarettes, cigars, gutka, or tobacco-based products.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "beedis",
+    "cigarettes",
+    "cigars",
+    "gutka",
+    "tobacco products"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Beedis/ cigarettes/ cigars/ gutka and tobacco-based products."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_saw_mills",
+   "display_name": "Excluded activity: Saw mills",
+   "definition": "The enterprise is a saw mill of any type.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "saw mill",
+    "sawmills"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, activity classification, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "All types of Saw Mills."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_cement",
+   "display_name": "Excluded activity: Cement",
+   "definition": "The enterprise is engaged in cement manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "cement manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Cement."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_aluminium_smelting",
+   "display_name": "Excluded activity: Aluminium smelting",
+   "definition": "The enterprise is engaged in aluminium smelting.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "aluminium smelting"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Aluminium smelting."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_calcium_carbide",
+   "display_name": "Excluded activity: Calcium carbide",
+   "definition": "The enterprise is engaged in calcium carbide manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "calcium carbide manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Calcium carbide."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_slaughter_house",
+   "display_name": "Excluded activity: Slaughter house",
+   "definition": "The enterprise is a slaughter house.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "slaughterhouse",
+    "abattoir"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Trade license, activity classification, municipal registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Slaughter house."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_repacking_without_value_addition",
+   "display_name": "Excluded activity: Re-packing without processing or value addition",
+   "definition": "The enterprise is engaged in re-packing of drugs, medicine, or chemicals without any processing or value addition.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "re-packing without value addition",
+    "repacking of drugs medicine chemical"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Process description, factory inspection report, product details",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Re-packing of drugs/ medicine/ chemical, without any processing or value addition."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_azoic_reactive_dyes",
+   "display_name": "Excluded activity: Azoic/reactive dyes",
+   "definition": "The enterprise is engaged in manufacturing azoic or reactive dyes.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "azoic dyes",
+    "reactive dyes"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Azoic/ reactive dyes."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_fire_cracker",
+   "display_name": "Excluded activity: Fire cracker",
+   "definition": "The enterprise is engaged in fire cracker manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "firecracker",
+    "fire cracker manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, explosives license",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Fire cracker."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_ozone_depleting_substances",
+   "display_name": "Excluded activity: Ozone depleting substances",
+   "definition": "The enterprise manufactures or utilizes ozone depleting substances.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "ozone depleting substances",
+    "ODS"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, raw material records, environmental clearance",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Industries manufacturing and or utilizing Ozone depleting substances."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_poultry",
+   "display_name": "Excluded activity: Poultry",
+   "definition": "The enterprise is engaged in poultry.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "poultry farming",
+    "poultry"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Trade license, activity classification, farm registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Poultry."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_cyanide",
+   "display_name": "Excluded activity: Cyanide",
+   "definition": "The enterprise is engaged in cyanide manufacturing or related activity.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "cyanide manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, safety clearance",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Cyanide."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_caustic_soda",
+   "display_name": "Excluded activity: Caustic soda",
+   "definition": "The enterprise is engaged in caustic soda manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "caustic soda manufacturing",
+    "sodium hydroxide"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Caustic soda."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_potassium_chloride",
+   "display_name": "Excluded activity: Potassium chloride",
+   "definition": "The enterprise is engaged in potassium chloride manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "potassium chloride manufacturing",
+    "muriate of potash"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Potassium chloride."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_nylon_fibre",
+   "display_name": "Excluded activity: Nylon fibre",
+   "definition": "The enterprise is engaged in nylon fibre manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "nylon fibre manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Nylon fibre."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_rayon_fibre",
+   "display_name": "Excluded activity: Rayon fibre",
+   "definition": "The enterprise is engaged in rayon fibre manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "rayon fibre manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Rayon fibre."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_polyester_fibre",
+   "display_name": "Excluded activity: Polyester fibre",
+   "definition": "The enterprise is engaged in polyester fibre manufacturing.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "polyester fibre manufacturing"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Polyester fibre."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_one_time_use_throw_away_plastics",
+   "display_name": "Excluded activity: One time use and throw away plastics",
+   "definition": "The enterprise is engaged in manufacturing one time use and throw away plastics.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "single use plastics",
+    "disposable plastics"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Industrial license, product details, factory registration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "One time use and throw away plastics."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_service_msme",
+   "display_name": "Excluded activity: Service MSMEs",
+   "definition": "The enterprise is a service MSME.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "service sector MSME",
+    "service enterprise"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "MSME registration, activity classification, Udyam certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "All service MSMEs."
+   ]
+  },
+  {
+   "key": "new:excluded_activity_government_notified",
+   "display_name": "Excluded activity: Government notified enterprise or activity",
+   "definition": "The enterprise or activity is notified by the Government as ineligible under the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "notified ineligible activity",
+    "government notified exclusion"
+   ],
+   "related_but_distinct": [
+    "x_activity_ineligible_under_karnataka_industrial_policy"
+   ],
+   "verification": "Government notification, official gazette, scheme guidelines",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    991
+   ],
+   "source_evidence": [
+    "Any other enterprise/ activity as may be notified by Government."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "C24",
+  "C25",
+  "C26",
+  "C27",
+  "C28",
+  "C29",
+  "C30",
+  "C31",
+  "C32"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S66",
+    "S67",
+    "S68",
+    "S69",
+    "S70",
+    "S71",
+    "S72",
+    "S73",
+    "S74",
+    "S75",
+    "S76",
+    "S77",
+    "S78",
+    "S79"
+   ],
+   "text": "Access the User Manual for Online Application. Step 1: Registration. Visit the Official Website/Portal of the Micro, Small, and Medium Enterprises Department of the Government of Tamil Nadu. In the top ribbon, click 'Login / Registration'. In the registration form, fill in the mandatory details accurately, Name, Date of Birth, Aadhaar Number, Email ID, and Mobile Number. Create a new password. The password must contain a minimum of 8 characters, 1 Upper Case Letter, 1 Lower Case Letter, and 1 Numeric Field. Fill in the captcha code, and click 'Register'."
+  },
+  {
+   "statement_ids": [
+    "S80",
+    "S81",
+    "S82",
+    "S83"
+   ],
+   "text": "Step 2: Login. Visit the Login Page and click 'Login', and then fill in the credentials received on your registered Email ID and the registered Mobile Number."
+  },
+  {
+   "statement_ids": [
+    "S84",
+    "S85",
+    "S86",
+    "S87",
+    "S88",
+    "S89"
+   ],
+   "text": "Step 3: Form Filling. After successfully logging in, hover over 'Schemes' in the top ribbon, and then click on the concerned scheme from the dropdown. On the next page, hover over 'Apply Online' in the top ribbon, and then click on 'New Application' from the dropdown. Fill in all the mandatory fields of the Application Form. Carefully review all the information provided, acknowledge and agree to the terms and conditions, declaration, and privacy policy, and then click 'Proceed'. Note down the reference number appearing on the screen and then click 'Close'."
+  },
+  {
+   "statement_ids": [
+    "S90",
+    "S91",
+    "S92",
+    "S93",
+    "S94"
+   ],
+   "text": "Step 4: Upload Documents. Now, hover over 'Schemes' in the top ribbon, and then click 'Upload Documents' from the dropdown. On the next page, provide the Application ID and click 'Submit'. On the next page, upload all the mandatory documents in the specified format and size. After uploading the documents, click 'View' to verify the documents uploaded for correctness."
+  },
+  {
+   "statement_ids": [
+    "S95",
+    "S96",
+    "S97"
+   ],
+   "text": "Step 5: Submission. Fill in all the checkboxes appearing at the bottom of the screen and then click 'Submit Application'. The message regarding the submission of the online application to GM/DIC / RJD will be received on your mobile phone."
+  },
+  {
+   "statement_ids": [
+    "S98",
+    "S99",
+    "S100",
+    "S101",
+    "S102",
+    "S103"
+   ],
+   "text": "(Optional) Step 6: Track Application Status. You can check the status of your application here. The portal may provide updates via email or SMS regarding your application status."
+  },
+  {
+   "statement_ids": [
+    "S104",
+    "S105"
+   ],
+   "text": "NOTE 1: The application and the documents submitted through the online portal are sufficient and there is no need to submit the hard copy of the application and documents to GM/DIC/RJD either in person or by Post."
+  },
+  {
+   "statement_ids": [
+    "S106",
+    "S107"
+   ],
+   "text": "NOTE 2: The application should be submitted within 1 year from the date of commencement of commercial production."
+  },
+  {
+   "statement_ids": [
+    "S108",
+    "S109",
+    "S110",
+    "S111",
+    "S112",
+    "S113",
+    "S114"
+   ],
+   "text": "Access the Preview of the Application Form here. Access the Sample of a Filled Application Form here. Access the User Manual for Online Application here."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S61"
+   ],
+   "text": "25% capital subsidy on the value of eligible plant and machinery, subject to a maximum of ₹ 150,00,000."
+  },
+  {
+   "statement_ids": [
+    "S62"
+   ],
+   "text": "Additional capital subsidy for enterprises set up by Women / Scheduled Caste / Scheduled Tribe / Differently Abled and Transgender entrepreneurs at the rate of 5% on the value of eligible plant and machinery, subject to a maximum of ₹ 5,00,000."
+  },
+  {
+   "statement_ids": [
+    "S63"
+   ],
+   "text": "Additional Capital subsidy of 10% for micro-enterprises on the investment made in plant and machinery value, subjected to a maximum of ₹ 5,00,000."
+  },
+  {
+   "statement_ids": [
+    "S64"
+   ],
+   "text": "All existing Micro and Small Manufacturing Enterprises set up anywhere in Tamil Nadu graduating to higher category by undertaking expansion/diversification are eligible for a 5% additional capital subsidy subject to a maximum of ₹ 25,00,000 for scaling up."
+  },
+  {
+   "statement_ids": [
+    "S65"
+   ],
+   "text": "Additional Capital Subsidy at the rate of 25% of plant and machinery value installed to promote such technology subjected to a maximum of ₹ 10,00,000 for new and existing enterprises promotes cleaner and environmentally friendly technologies."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "eligibility_condition",
+  "S23": "eligibility_condition",
+  "S24": "eligibility_condition",
+  "S25": "eligibility_condition",
+  "S26": "eligibility_condition",
+  "S27": "eligibility_condition",
+  "S28": "eligibility_condition",
+  "S29": "eligibility_condition",
+  "S30": "eligibility_condition",
+  "S31": "eligibility_condition",
+  "S32": "eligibility_condition",
+  "S33": "application_instruction",
+  "S34": "exclusion",
+  "S35": "exclusion",
+  "S36": "exclusion",
+  "S37": "exclusion",
+  "S38": "exclusion",
+  "S39": "exclusion",
+  "S40": "exclusion",
+  "S41": "exclusion",
+  "S42": "exclusion",
+  "S43": "exclusion",
+  "S44": "exclusion",
+  "S45": "exclusion",
+  "S46": "exclusion",
+  "S47": "exclusion",
+  "S48": "exclusion",
+  "S49": "exclusion",
+  "S50": "exclusion",
+  "S51": "exclusion",
+  "S52": "exclusion",
+  "S53": "exclusion",
+  "S54": "exclusion",
+  "S55": "exclusion",
+  "S56": "exclusion",
+  "S57": "exclusion",
+  "S58": "exclusion",
+  "S59": "exclusion",
+  "S60": "exclusion",
+  "S61": "benefit",
+  "S62": "benefit",
+  "S63": "benefit",
+  "S64": "benefit",
+  "S65": "benefit",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "ambiguous",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "ambiguous",
+  "S113": "ambiguous",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "application_instruction",
+  "S129": "application_instruction",
+  "S130": "application_instruction",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction",
+  "S143": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S68"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S112"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S113"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S68",
+    "S112",
+    "S113"
+   ],
+   "reason": "Statement contains only 'True' with no clear eligibility meaning."
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "reason": "Refers to an external eligibility checker link; no eligibility criteria are stated in the statement text itself."
+  },
+  {
+   "statement_ids": [
+    "S60"
+   ],
+   "reason": "Refers to 'any other enterprise/ activity as may be notified by Government' without specifying the activities."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C2: new attribute new:x_is_new_small_medium_manufacturing_enterprise_backward_block has no proposal",
+   "3 custom attribute proposal(s) not used by any condition were dropped"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 29,
+   "application_instruction": 76,
+   "exclusion": 27,
+   "benefit": 5,
+   "ambiguous": 3
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 143,
+  "classified": 143,
+  "condition_statements": 56,
+  "condition_statements_cited": 56,
+  "unresolved_items": 6
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 991,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:59:18",
+    "ok": true,
+    "input_tokens": 8282,
+    "output_tokens": 13194,
+    "latency_s": 105.84,
+    "attempts": 5,
+    "raw": "991_extraction_1796200303864.json"
+   },
+   {
+    "scheme_id": 991,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:01:43",
+    "ok": true,
+    "input_tokens": 7330,
+    "output_tokens": 13,
+    "latency_s": 1.05,
+    "attempts": 2,
+    "raw": "991_independent_review_1796200307950.json"
+   }
+  ],
+  "input_tokens": 15612,
+  "output_tokens": 13207,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 510,
+  "target_audience": 58,
+  "eligibility": 1586,
+  "exclusions": 973,
+  "benefits": 1008,
+  "application_process": 5738
+ }
+}

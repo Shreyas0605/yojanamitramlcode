@@ -1,0 +1,1617 @@
+[
+ {
+  "scheme_id": 6,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "node_id": "N2_any",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C7"
+        },
+        {
+         "condition_id": "C8"
+        },
+        {
+         "condition_id": "C9"
+        },
+        {
+         "condition_id": "C10"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 79,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C7"
+      },
+      {
+       "condition_id": "C8"
+      },
+      {
+       "condition_id": "C9"
+      },
+      {
+       "condition_id": "C10"
+      },
+      {
+       "condition_id": "C11"
+      },
+      {
+       "condition_id": "C14"
+      },
+      {
+       "condition_id": "C15"
+      },
+      {
+       "condition_id": "C16"
+      }
+     ]
+    },
+    {
+     "condition_id": "C12"
+    },
+    {
+     "condition_id": "C17"
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C13"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 581,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C12"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C8"
+      },
+      {
+       "condition_id": "C9"
+      },
+      {
+       "condition_id": "C10"
+      },
+      {
+       "condition_id": "C11"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 605,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C10"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C11"
+      },
+      {
+       "condition_id": "C12"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 733,
+  "logic_tree": {
+   "node_id": "N4",
+   "op": "AND",
+   "children": [
+    {
+     "node_id": "N2",
+     "op": "AND",
+     "children": [
+      {
+       "condition_id": "C1"
+      },
+      {
+       "condition_id": "C2"
+      },
+      {
+       "node_id": "N1",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C4"
+        },
+        {
+         "condition_id": "C5"
+        },
+        {
+         "condition_id": "C6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C8"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 758,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 817,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C8"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "node_id": "N2_any",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C5"
+        },
+        {
+         "condition_id": "C6"
+        },
+        {
+         "condition_id": "C7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1053,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1108,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C6"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1309,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1328,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1445,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1468,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": []
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1643,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1757,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C4"
+      }
+     ]
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C5"
+      }
+     ]
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C8"
+    },
+    {
+     "condition_id": "C9"
+    },
+    {
+     "condition_id": "C10"
+    },
+    {
+     "condition_id": "C11"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1835,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 1926,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "node_id": "N3",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C1"
+        },
+        {
+         "condition_id": "C2"
+        }
+       ]
+      },
+      {
+       "node_id": "N4",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C4"
+        }
+       ]
+      },
+      {
+       "condition_id": "C5"
+      }
+     ]
+    },
+    {
+     "condition_id": "C6"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2059,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C8"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2159,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C2"
+      },
+      {
+       "condition_id": "C3"
+      },
+      {
+       "condition_id": "C4"
+      },
+      {
+       "condition_id": "C5"
+      }
+     ]
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C8"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2195,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C8"
+    },
+    {
+     "condition_id": "C9"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2333,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "node_id": "N2",
+     "op": "AND",
+     "children": [
+      {
+       "condition_id": "C2"
+      },
+      {
+       "condition_id": "C3"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2555,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2593,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C1"
+      },
+      {
+       "condition_id": "C2"
+      },
+      {
+       "condition_id": "C3"
+      },
+      {
+       "condition_id": "C4"
+      },
+      {
+       "condition_id": "C5"
+      }
+     ]
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "node_id": "N4",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C6"
+        },
+        {
+         "condition_id": "C7"
+        },
+        {
+         "condition_id": "C8"
+        },
+        {
+         "condition_id": "C9"
+        },
+        {
+         "condition_id": "C10"
+        },
+        {
+         "condition_id": "C11"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2596,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C8"
+      },
+      {
+       "condition_id": "C9"
+      },
+      {
+       "condition_id": "C10"
+      },
+      {
+       "condition_id": "C11"
+      }
+     ]
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "node_id": "N3_any",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C4"
+        },
+        {
+         "condition_id": "C5"
+        },
+        {
+         "condition_id": "C6"
+        },
+        {
+         "condition_id": "C7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2700,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "node_id": "N3",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C2"
+        },
+        {
+         "condition_id": "C5"
+        }
+       ]
+      },
+      {
+       "node_id": "N4",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C5"
+        },
+        {
+         "node_id": "N5",
+         "op": "OR",
+         "children": [
+          {
+           "condition_id": "C4"
+          },
+          {
+           "condition_id": "C6"
+          },
+          {
+           "condition_id": "C7"
+          },
+          {
+           "condition_id": "C8"
+          },
+          {
+           "condition_id": "C9"
+          },
+          {
+           "condition_id": "C10"
+          },
+          {
+           "condition_id": "C11"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2747,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C5"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 2829,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C2"
+      },
+      {
+       "condition_id": "C3"
+      },
+      {
+       "condition_id": "C4"
+      }
+     ]
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C7"
+      }
+     ]
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C10"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3018,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "node_id": "N2",
+     "op": "AND",
+     "children": [
+      {
+       "condition_id": "C8"
+      },
+      {
+       "condition_id": "C9"
+      },
+      {
+       "condition_id": "C10"
+      },
+      {
+       "condition_id": "C11"
+      }
+     ]
+    },
+    {
+     "node_id": "N_gap_C12",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C12"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3114,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "node_id": "N2_any",
+       "op": "OR",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C4"
+        },
+        {
+         "condition_id": "C5"
+        },
+        {
+         "condition_id": "C6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3143,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C5"
+      }
+     ]
+    },
+    {
+     "condition_id": "C6"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3144,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C11"
+    },
+    {
+     "condition_id": "C12"
+    },
+    {
+     "condition_id": "C13"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "node_id": "N3",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C4"
+        }
+       ]
+      },
+      {
+       "node_id": "N4",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C5"
+        },
+        {
+         "condition_id": "C6"
+        }
+       ]
+      },
+      {
+       "node_id": "N5",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C7"
+        },
+        {
+         "condition_id": "C8"
+        },
+        {
+         "condition_id": "C9"
+        }
+       ]
+      },
+      {
+       "node_id": "N6",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C10"
+        },
+        {
+         "condition_id": "C14"
+        },
+        {
+         "condition_id": "C15"
+        },
+        {
+         "condition_id": "C16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3152,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "node_id": "N3",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C2"
+        },
+        {
+         "condition_id": "C6"
+        },
+        {
+         "condition_id": "C7"
+        },
+        {
+         "condition_id": "C8"
+        },
+        {
+         "condition_id": "C9"
+        }
+       ]
+      },
+      {
+       "node_id": "N4",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C6"
+        },
+        {
+         "condition_id": "C7"
+        },
+        {
+         "condition_id": "C8"
+        },
+        {
+         "condition_id": "C9"
+        }
+       ]
+      },
+      {
+       "condition_id": "C5"
+      }
+     ]
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C8"
+    },
+    {
+     "condition_id": "C9"
+    },
+    {
+     "node_id": "N10",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C10"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3234,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C2"
+      },
+      {
+       "condition_id": "C3"
+      }
+     ]
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C7"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3579,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C9"
+      }
+     ]
+    },
+    {
+     "node_id": "N3",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C10"
+      }
+     ]
+    },
+    {
+     "node_id": "N4",
+     "op": "OR",
+     "children": []
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3707,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3883,
+  "logic_tree": {
+   "node_id": "N_root",
+   "op": "AND",
+   "children": [
+    {
+     "node_id": "N1",
+     "op": "OR",
+     "children": [
+      {
+       "node_id": "N2",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C1"
+        },
+        {
+         "condition_id": "C2"
+        },
+        {
+         "condition_id": "C3"
+        },
+        {
+         "condition_id": "C4"
+        }
+       ]
+      },
+      {
+       "node_id": "N3",
+       "op": "AND",
+       "children": [
+        {
+         "condition_id": "C5"
+        },
+        {
+         "condition_id": "C6"
+        },
+        {
+         "condition_id": "C7"
+        },
+        {
+         "condition_id": "C8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "condition_id": "C9"
+    },
+    {
+     "condition_id": "C10"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3893,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C5"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 3977,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 4158,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    },
+    {
+     "condition_id": "C4"
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "node_id": "N2",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C7"
+      }
+     ]
+    },
+    {
+     "node_id": "N_gap_C9",
+     "op": "NOT",
+     "children": [
+      {
+       "condition_id": "C9"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "scheme_id": 4338,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "node_id": "N2",
+     "op": "OR",
+     "children": [
+      {
+       "condition_id": "C1"
+      },
+      {
+       "condition_id": "C2"
+      },
+      {
+       "condition_id": "C3"
+      },
+      {
+       "condition_id": "C4"
+      }
+     ]
+    },
+    {
+     "condition_id": "C5"
+    },
+    {
+     "condition_id": "C6"
+    },
+    {
+     "condition_id": "C7"
+    },
+    {
+     "condition_id": "C8"
+    }
+   ]
+  }
+ }
+]

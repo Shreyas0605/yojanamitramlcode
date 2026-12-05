@@ -1,0 +1,480 @@
+{
+ "scheme_id": 1108,
+ "scheme_name": "Farmers Accidental Insurance Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant or their parent must have a registered land record before the date of the accident.",
+   "source_start": 2,
+   "source_end": 99,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant or their parent has a registered land record before the date of the accident.",
+   "attribute_key": "x_has_registered_land_record_before_accident",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for registered land record before accident date.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "before the date of the accident",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The death or disability must be caused by an accident.",
+   "source_start": 104,
+   "source_end": 158,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The death or disability is caused by an accident.",
+   "attribute_key": "x_death_or_disability_due_to_accident",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for death or permanent disability due to accident.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The deceased/disabled person must be the registered farmer, their spouse, or any legal heir (son/daughter).",
+   "source_start": 163,
+   "source_end": 270,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The deceased/disabled person is the registered farmer, their spouse, or any legal heir (son/daughter).",
+   "attribute_key": "new:deceased_disabled_person_relation",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers relation to registered farmer as farmer, spouse, or legal heir son/daughter.",
+   "operator": "in",
+   "value": [
+    "registered_farmer",
+    "spouse",
+    "legal_heir_son_daughter"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must possess a valid driving license in case of death/injury (For vehicular accident).",
+   "source_start": 275,
+   "source_end": 375,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant possesses a valid driving license in case of death/injury for vehicular accident.",
+   "attribute_key": "x_has_valid_permanent_driving_license",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for valid permanent driving license.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "Applies only for vehicular accident; unclear whether mandatory for non-vehicular accidents.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The beneficiary must be between 5 to 70 years of age (For accidental death or permanent disability).",
+   "source_start": 380,
+   "source_end": 480,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The beneficiary age is between 5 and 70 years inclusive.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches concept, unit years, integer type.",
+   "operator": "between",
+   "value": [
+    5,
+    70
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "description",
+   "source_text": "The scheme does not cover natural or suicidal deaths.",
+   "source_start": 249,
+   "source_end": 302,
+   "statement_ids": [
+    "S2",
+    "S10"
+   ],
+   "condition_text": "The death is natural or suicidal.",
+   "attribute_key": "x_death_excluded_cause",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for death caused by an excluded cause.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Application should be made in the office of the concerned District Agriculture Officer within 150 days.",
+   "source_start": 485,
+   "source_end": 588,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The application is made in the office of the concerned District Agriculture Officer within 150 days.",
+   "attribute_key": "new:application_within_150_days",
+   "attribute_status": "proposed",
+   "attribute_reason": "S9 combines a deadline and an office requirement; no standard attribute covers both.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C6"
+     }
+    ]
+   },
+   {
+    "condition_id": "C7"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:deceased_disabled_person_relation",
+   "display_name": "Deceased/disabled person relation to registered farmer",
+   "definition": "Relationship of the deceased or disabled person to the registered farmer under the scheme.",
+   "data_type": "enum",
+   "values": [
+    "registered_farmer",
+    "spouse",
+    "legal_heir_son_daughter"
+   ],
+   "unit": null,
+   "synonyms": [
+    "beneficiary relation",
+    "farmer family relation"
+   ],
+   "related_but_distinct": [
+    "is_legal_heir",
+    "x_is_legal_heir",
+    "x_is_legal_heir_or_relative_of_deceased"
+   ],
+   "verification": "Land records, marriage certificate, birth certificate, or legal heir certificate.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1108
+   ],
+   "source_evidence": [
+    "The deceased/disabled person must be the registered farmer, their spouse, or any legal heir (son/daughter)."
+   ]
+  },
+  {
+   "key": "new:application_within_150_days",
+   "display_name": "Application within 150 days at District Agriculture Officer office",
+   "definition": "Whether the application is submitted in the office of the concerned District Agriculture Officer within 150 days of the accident.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "apply within 150 days",
+    "submit application to District Agriculture Officer within 150 days"
+   ],
+   "related_but_distinct": [
+    "x_apply_within_150_days",
+    "x_registered_in_district_office"
+   ],
+   "verification": "Application submission record or receipt from the District Agriculture Officer office showing date within 150 days.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1108
+   ],
+   "source_evidence": [
+    "Application should be made in the office of the concerned District Agriculture Officer within 150 days."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "valid driving license in case of death/injury (For vehicular accident)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S9",
+    "S17",
+    "S25"
+   ],
+   "text": "Application should be made in the office of the concerned District Agriculture Officer within 150 days."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S20",
+    "S21",
+    "S26"
+   ],
+   "text": "The application must be submitted to the concerned District Agriculture Officer."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Accidental death/ 100% permanent Disability ₹2,00,000/-"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "In case of Accidently Loss of two eyes or two limbs or Hand and leg ₹2,00,000/-"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "In case of Accidently Loss of one eye and one limb ₹2,00,000/-"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "In case of Accidently Loss of one eye or one limb ₹2,00,000/-"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "exclusion",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "application_instruction",
+  "S10": "exclusion",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "Benefit table header is malformed and contains no usable eligibility meaning."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C7: added by the gap review; its place in the logic tree was set automatically"
+  ],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S9"
+   ],
+   "findings": [
+    {
+     "statement_id": "S9",
+     "verdict": "missing_condition",
+     "explanation": "S9 states an application deadline (within 150 days) and a designated office, which is an eligibility condition not covered by C1-C6. C6 only addresses excluded causes of death (natural/suicidal) and does not cover timing or office requirements."
+    },
+    {
+     "statement_id": "S9",
+     "verdict": "not_a_condition",
+     "explanation": "S9 is an application instruction rather than an eligibility condition; it is already represented by application_process statements S17, S25, S26 and does not need a new condition."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 2,
+   "exclusion": 2,
+   "eligibility_condition": 5,
+   "application_instruction": 13,
+   "benefit": 5
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 27,
+  "classified": 27,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1108,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:51:29",
+    "ok": true,
+    "input_tokens": 5320,
+    "output_tokens": 2030,
+    "latency_s": 14.67,
+    "attempts": 1,
+    "raw": "1108_extraction_1796199709712.json"
+   },
+   {
+    "scheme_id": 1108,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:51:49",
+    "ok": true,
+    "input_tokens": 5535,
+    "output_tokens": 498,
+    "latency_s": 6.17,
+    "attempts": 2,
+    "raw": "1108_gap_review_1796199718890.json"
+   },
+   {
+    "scheme_id": 1108,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:51:58",
+    "ok": true,
+    "input_tokens": 1590,
+    "output_tokens": 13,
+    "latency_s": 0.68,
+    "attempts": 2,
+    "raw": "1108_independent_review_1796199728399.json"
+   }
+  ],
+  "input_tokens": 12445,
+  "output_tokens": 2541,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 302,
+  "target_audience": 48,
+  "eligibility": 588,
+  "exclusions": 72,
+  "benefits": 306,
+  "application_process": 572
+ }
+}

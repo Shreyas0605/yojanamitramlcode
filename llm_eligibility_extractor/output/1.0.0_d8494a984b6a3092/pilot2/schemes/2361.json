@@ -1,0 +1,474 @@
+{
+ "scheme_id": 2361,
+ "scheme_name": "Mukhyamantri Samajik Samrasta Antarjatiya Vivah Shagun Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Both spouses should be citizens of India",
+   "source_start": 3,
+   "source_end": 43,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Both spouses are citizens of India",
+   "attribute_key": "is_citizen",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for Indian citizenship applies to both spouses.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "one spouse must belong to the Scheduled Caste community",
+   "source_start": 49,
+   "source_end": 104,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "One spouse belongs to the Scheduled Caste community",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for social category; value restricted to sc for at least one spouse.",
+   "operator": "in",
+   "value": [
+    "sc"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The beneficiary (he or she) should be a permanent resident of Haryana State",
+   "source_start": 191,
+   "source_end": 266,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The beneficiary is a permanent resident of Haryana State",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence; Haryana is the required state.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "The beneficiary (he or she) should not have received benefits under a similar scheme",
+   "source_start": 274,
+   "source_end": 358,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The beneficiary has not received benefits under a similar scheme",
+   "attribute_key": "x_received_similar_incentive_other_central_scheme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches receiving similar incentive under another Central Government scheme.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The beneficiary can apply for the incentive within 3 years from the date of marriage",
+   "source_start": 366,
+   "source_end": 450,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Application is made within 3 years from the date of marriage",
+   "attribute_key": "new:application_within_3_years_of_marriage",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for application window after marriage; this is a distinct time-bound eligibility condition.",
+   "operator": "is_true",
+   "value": true,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "from the date of marriage",
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The bride should be at least 18 years old",
+   "source_start": 458,
+   "source_end": 499,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Bride is at least 18 years old",
+   "attribute_key": "x_bride_age_at_least_18",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches bride being at least 18 years old.",
+   "operator": "greater_than_or_equal",
+   "value": 18,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The groom should be at least 21 years old",
+   "source_start": 507,
+   "source_end": 548,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "Groom is at least 21 years old",
+   "attribute_key": "x_groom_age_at_least_21",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches groom being at least 21 years old.",
+   "operator": "greater_than_or_equal",
+   "value": 21,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The benefit of the scheme is only applicable for the first marriage",
+   "source_start": 556,
+   "source_end": 623,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The marriage is the first marriage of the couple",
+   "attribute_key": "new:first_marriage",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for first marriage; this is a distinct eligibility condition.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:application_within_3_years_of_marriage",
+   "display_name": "Application within 3 years of marriage",
+   "definition": "Whether the incentive application is submitted within 3 years from the date of marriage.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": "years",
+   "synonyms": [
+    "apply within 3 years of marriage"
+   ],
+   "related_but_distinct": [
+    "x_apply_within_18_months_of_marriage"
+   ],
+   "verification": "Marriage certificate and application date",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2361
+   ],
+   "source_evidence": [
+    "The beneficiary can apply for the incentive within 3 years from the date of marriage"
+   ]
+  },
+  {
+   "key": "new:first_marriage",
+   "display_name": "First marriage",
+   "definition": "Whether the marriage is the first marriage of the couple.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "only applicable for the first marriage"
+   ],
+   "related_but_distinct": [],
+   "verification": "Marriage certificate or affidavit",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2361
+   ],
+   "source_evidence": [
+    "The benefit of the scheme is only applicable for the first marriage"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C4"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5",
+    "S16"
+   ],
+   "text": "financial assistance of ₹2,50,000/- is given to the couple when a Non-Scheduled Caste boy or girl marries a Scheduled Caste girl/boy"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "amount is deposited in the joint account of the couple for 3 years lock-in period"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "₹1,25,000/- directly transferred to the joint account of the couple immediately after the marriage"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "remaining ₹1,25,000/- deposited in the couple's joint fixed deposit account for a lock-in period of 3 years, without the facility for its pre-mature encashment"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "description",
+  "S8": "description",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "exclusion",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "benefit",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "C6: operator greater_than_or_equal on yes/no attribute x_bride_age_at_least_18",
+   "C7: operator greater_than_or_equal on yes/no attribute x_groom_age_at_least_21"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 6,
+   "benefit": 5,
+   "eligibility_condition": 6,
+   "exclusion": 1,
+   "application_instruction": 57
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 75,
+  "classified": 75,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2361,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:03:39",
+    "ok": true,
+    "input_tokens": 6777,
+    "output_tokens": 3002,
+    "latency_s": 23.37,
+    "attempts": 1,
+    "raw": "2361_extraction_1796200442375.json"
+   },
+   {
+    "scheme_id": 2361,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:04:02",
+    "ok": true,
+    "input_tokens": 2955,
+    "output_tokens": 13,
+    "latency_s": 1.45,
+    "attempts": 4,
+    "raw": "2361_independent_review_1796200466191.json"
+   }
+  ],
+  "input_tokens": 9732,
+  "output_tokens": 3015,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 795,
+  "target_audience": 48,
+  "eligibility": 624,
+  "benefits": 490,
+  "application_process": 3645
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "scheme_id": 991,
+ "scheme_name": "Capital Subsidy",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 143,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 991,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:12:10",
+    "ok": true,
+    "input_tokens": 8282,
+    "output_tokens": 16000,
+    "latency_s": 207.53,
+    "attempts": 1,
+    "raw": "991_extraction_1796197537611.json"
+   },
+   {
+    "scheme_id": 991,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:15:37",
+    "ok": true,
+    "input_tokens": 8325,
+    "output_tokens": 16000,
+    "latency_s": 191.89,
+    "attempts": 3,
+    "raw": "991_extraction_repair_1796197735578.json"
+   }
+  ],
+  "input_tokens": 16607,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 510,
+  "target_audience": 58,
+  "eligibility": 1586,
+  "exclusions": 973,
+  "benefits": 1008,
+  "application_process": 5738
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "history": [
+  {
+   "command": "run",
+   "ids": [
+    3707
+   ],
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "review_mode": "risky",
+   "version": "1.0.0",
+   "at": "2026-12-02T12:20:48"
+  }
+ ]
+}

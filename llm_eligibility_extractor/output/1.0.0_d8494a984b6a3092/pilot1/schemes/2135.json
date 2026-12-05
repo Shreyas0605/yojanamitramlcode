@@ -1,0 +1,283 @@
+{
+ "scheme_id": 2135,
+ "scheme_name": "Janani Sahayogi Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Madhya Pradesh",
+   "source_start": 27,
+   "source_end": 53,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a resident of Madhya Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute 'state' exactly matches state of residence with enum value madhya_pradesh.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "woman",
+   "source_start": 91,
+   "source_end": 96,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is female.",
+   "attribute_key": "gender",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute 'gender' matches the woman/female requirement.",
+   "operator": "equals",
+   "value": "female",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "pregnant",
+   "source_start": 82,
+   "source_end": 90,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is pregnant.",
+   "attribute_key": "is_pregnant",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute 'is_pregnant' exactly matches being pregnant.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to a Below Poverty Line (BPL) family",
+   "source_start": 121,
+   "source_end": 164,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant belongs to a Below Poverty Line (BPL) family.",
+   "attribute_key": "is_bpl",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute 'is_bpl' exactly matches BPL family status.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "valid BPL Health Card",
+   "source_start": 198,
+   "source_end": 219,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant holds a valid BPL Health Card.",
+   "attribute_key": "x_has_bpl_health_card",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute 'x_has_bpl_health_card' exactly matches holding a valid BPL Health Card.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "valid BPL Health Card such as Blue, Yellow, or Antyodaya Card"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "The applicant should visit a government or accredited private hospital participating in the Janani Sahayogi Yojana."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "The applicant should visit a government or accredited private hospital participating in the Janani Sahayogi Yojana."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Free delivery services (both normal and cesarean) for pregnant women belonging to BPL families."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Free maternal and newborn healthcare, including antenatal, delivery, postnatal, and neonatal services."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Free abortion and emergency obstetric care when medically required."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Free medicines, diagnostics, and hospitalization at government or accredited private hospitals."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Linkage with Janani Suraksha Yojana (JSY) for eligible women to receive additional incentives."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "application_instruction",
+  "S14": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 4,
+   "benefit": 5,
+   "application_instruction": 2
+  }
+ },
+ "coverage": {
+  "statements": 14,
+  "classified": 14,
+  "condition_statements": 4,
+  "condition_statements_cited": 4,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2135,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:08:44",
+    "ok": true,
+    "input_tokens": 5128,
+    "output_tokens": 8730,
+    "latency_s": 79.22,
+    "attempts": 1,
+    "raw": "2135_extraction_1796197203667.json"
+   }
+  ],
+  "input_tokens": 5128,
+  "output_tokens": 8730,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 460,
+  "target_audience": 48,
+  "eligibility": 266,
+  "benefits": 476,
+  "application_process": 239
+ }
+}
