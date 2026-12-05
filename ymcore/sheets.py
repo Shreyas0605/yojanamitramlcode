@@ -233,7 +233,7 @@ def prepare_image(data: bytes) -> tuple:
     return out.getvalue(), "image/jpeg"
 
 
-def prepare_images(data: bytes, *, max_pages: int = 3, dpi: int = 150, max_px: int = 1600) -> list[tuple[bytes, str]]:
+def prepare_images(data: bytes, *, max_pages: int = 10, dpi: int = 150, max_px: int = 1600) -> list[tuple[bytes, str]]:
     """Normalise an uploaded image or PDF (up to max_pages) into [(jpeg, mime), ...] for vision models."""
     if is_pdf(data):
         pages = pdf_pages_to_images(data, dpi=dpi, max_pages=max_pages, max_px=max_px, fmt="jpeg")
@@ -539,7 +539,7 @@ class DocRead(_Base):
 
 
 def classify_document(data: bytes) -> dict:
-    images = prepare_images(data, max_pages=5, dpi=180)
+    images = prepare_images(data, max_pages=10, dpi=150)
     prompt = ("Identify this document. If it is an Indian government document (Aadhaar card, ration card, income "
               "certificate, caste certificate, disability certificate, domicile certificate, bank passbook, marks card, "
               "etc.) set doc_type to its name and copy the key fields exactly as printed (e.g. Name, Date of Birth, "

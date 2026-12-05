@@ -5750,7 +5750,7 @@ def _center_profile_scan_extract(upload):
     from pydantic import BaseModel
     from typing import Any
     from ymcore import llm, sheets, store
-    prepared_images = sheets.prepare_images(payload, max_pages=2, dpi=150, max_px=1600)
+    prepared_images = sheets.prepare_images(payload, max_pages=10, dpi=150, max_px=1600)
     class ProfileScan(BaseModel):
         class Config:
             extra = 'forbid'
@@ -5913,7 +5913,7 @@ def center_scan_beneficiary_profile(member_id):
         from pydantic import BaseModel
         from typing import Any
         from ymcore import llm, sheets, store
-        prepared_images = sheets.prepare_images(payload, max_pages=2, dpi=150, max_px=1600)
+        prepared_images = sheets.prepare_images(payload, max_pages=10, dpi=150, max_px=1600)
         class ProfileScan(BaseModel):
             class Config:
                 extra = 'forbid'
