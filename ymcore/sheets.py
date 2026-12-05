@@ -149,8 +149,8 @@ def is_pdf(data: bytes) -> bool:
     return bool(data) and b"%PDF-" in data[:1024]
 
 
-def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> list[bytes]:
-    """Render pages of a PDF into PNG byte buffers."""
+def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20, max_px: int = 2200, fmt: str = "png") -> list[bytes]:
+    """Render pages of a PDF into bounded-size image byte buffers."""
     if not data:
         raise SheetError("The PDF file is empty.")
     try:
@@ -161,8 +161,17 @@ def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> 
                 raise SheetError("The PDF file has no pages.")
             pages = []
             for page in doc[:max_pages]:
-                pix = page.get_pixmap(dpi=dpi, alpha=False)
-                pages.append(pix.tobytes("png"))
+                rect = page.rect
+                long_side = max(rect.width, rect.height, 1.0)
+                zoom = min(dpi / 72.0, max_px / long_side)
+                pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+                try:
+                    if fmt == "jpeg":
+                        pages.append(pix.tobytes("jpeg", jpg_quality=85))
+                    else:
+                        pages.append(pix.tobytes("png"))
+                finally:
+                    del pix
             return pages
         finally:
             doc.close()
@@ -181,10 +190,13 @@ def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> 
                 raise SheetError("The PDF file has no pages.")
             pages = []
             for i in range(min(len(pdf), max_pages)):
-                bitmap = pdf[i].render(scale=dpi / 72.0)
+                page = pdf[i]
+                w, h = page.get_size()
+                scale = min(dpi / 72.0, max_px / max(w, h, 1.0))
+                bitmap = page.render(scale=scale)
                 pil_img = bitmap.to_pil().convert("RGB")
                 buf = io.BytesIO()
-                pil_img.save(buf, format="PNG")
+                pil_img.save(buf, format="JPEG" if fmt == "jpeg" else "PNG", quality=85)
                 pages.append(buf.getvalue())
             return pages
         finally:
@@ -200,7 +212,7 @@ def pdf_pages_to_images(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> 
 def expand_upload_pages(data: bytes, *, dpi: int = 200, max_pages: int = 20) -> list[bytes]:
     """Return a list of single-page image byte buffers for either an image or a PDF."""
     if is_pdf(data):
-        return pdf_pages_to_images(data, dpi=dpi, max_pages=max_pages)
+        return pdf_pages_to_images(data, dpi=dpi, max_pages=max_pages, max_px=2200, fmt="png")
     return [data]
 
 
@@ -221,9 +233,12 @@ def prepare_image(data: bytes) -> tuple:
     return out.getvalue(), "image/jpeg"
 
 
-def prepare_images(data: bytes, *, max_pages: int = 5, dpi: int = 180) -> list[tuple[bytes, str]]:
+def prepare_images(data: bytes, *, max_pages: int = 3, dpi: int = 150, max_px: int = 1600) -> list[tuple[bytes, str]]:
     """Normalise an uploaded image or PDF (up to max_pages) into [(jpeg, mime), ...] for vision models."""
-    return [prepare_image(page) for page in expand_upload_pages(data, dpi=dpi, max_pages=max_pages)]
+    if is_pdf(data):
+        pages = pdf_pages_to_images(data, dpi=dpi, max_pages=max_pages, max_px=max_px, fmt="jpeg")
+        return [(p, "image/jpeg") for p in pages]
+    return [prepare_image(data)]
 
 
 def get_sheet(user, code: str):

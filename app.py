@@ -5743,13 +5743,14 @@ def center_beneficiary_profile(member_id):
 
 def _center_profile_scan_extract(upload):
     """OCR a center profile form (image or PDF) without changing any account data."""
+    upload.stream.seek(0)
     payload = upload.stream.read(12 * 1024 * 1024 + 1)
     if not payload or len(payload) > 12 * 1024 * 1024:
         raise ValueError('File is empty or exceeds the 12 MB limit.')
     from pydantic import BaseModel
     from typing import Any
     from ymcore import llm, sheets, store
-    prepared_images = sheets.prepare_images(payload, max_pages=4, dpi=180)
+    prepared_images = sheets.prepare_images(payload, max_pages=2, dpi=150, max_px=1600)
     class ProfileScan(BaseModel):
         class Config:
             extra = 'forbid'
@@ -5765,7 +5766,7 @@ def _center_profile_scan_extract(upload):
                 'Use canonical attribute IDs from this list: ' + ', '.join(schema_ids) + '. '
                 'For account fields use the exact keys name and mobile. Return answers as attribute_id -> typed value, confidence as attribute_id -> 0..1, printed_user_id as text or null, and printed_user_id_confidence as 0..1. '
                 'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers or guess the member ID.'),
-        schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000,
+        schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000, timeout=75,
         images=prepared_images, order=os.getenv('YM_LLM_ORDER'))
     return result.data, result.provider, schema_ids
 
@@ -5912,7 +5913,7 @@ def center_scan_beneficiary_profile(member_id):
         from pydantic import BaseModel
         from typing import Any
         from ymcore import llm, sheets, store
-        prepared_images = sheets.prepare_images(payload, max_pages=4, dpi=180)
+        prepared_images = sheets.prepare_images(payload, max_pages=2, dpi=150, max_px=1600)
         class ProfileScan(BaseModel):
             class Config:
                 extra = 'forbid'
@@ -5928,7 +5929,7 @@ def center_scan_beneficiary_profile(member_id):
                     'For the account fields use the exact keys name and mobile. '
                     'Return answers as attribute_id -> typed value and confidence as attribute_id -> 0..1. '
                     'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers.'),
-            schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000,
+            schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000, timeout=75,
             images=prepared_images, order=os.getenv('YM_LLM_ORDER'))
         extracted = result.data
         if extracted.printed_user_id and re.sub(r'\W', '', extracted.printed_user_id).upper() not in {
