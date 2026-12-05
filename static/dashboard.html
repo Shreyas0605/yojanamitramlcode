@@ -6872,16 +6872,29 @@
         if (existing) existing.remove();
         var isLight = document.documentElement.getAttribute('data-theme') === 'light';
         var isError = type === 'error';
-        var bg = isLight ? 'rgba(28,28,30,0.94)' : 'rgba(255,255,255,0.94)';
-        var fg = isError ? (isLight ? '#ff6961' : '#dc2626') : (isLight ? '#f5f5f7' : '#111113');
-        var border = isError ? 'rgba(255,69,58,0.42)' : (isLight ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.08)');
+        var topOffset = 18;
+        var els = document.querySelectorAll('#global-header, .ym-nav-pill, header, nav');
+        for (var i = 0; i < els.length; i++) {
+          var r = els[i].getBoundingClientRect();
+          if (r.height > 0 && r.top < 120 && r.left < 480) {
+            topOffset = Math.max(topOffset, Math.ceil(r.bottom + 12));
+          }
+        }
+        var bg = isLight ? 'rgba(255,255,255,0.78)' : 'rgba(28,28,32,0.74)';
+        var fg = isError ? (isLight ? '#dc2626' : '#ff5a52') : (isLight ? '#111113' : '#f5f5f7');
+        var border = isError
+          ? (isLight ? 'rgba(220,38,38,0.32)' : 'rgba(255,69,58,0.42)')
+          : (isLight ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.16)');
+        var shadow = isLight
+          ? '0 12px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.85)'
+          : '0 14px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.14)';
         var toast = document.createElement('div');
         toast.id = 'app-toast';
-        toast.style.cssText = 'position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);background:' + bg + ';color:' + fg + ';border:1px solid ' + border + ';padding:11px 18px;border-radius:14px;font-size:13px;font-weight:500;letter-spacing:-0.01em;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(0,0,0,0.24);z-index:2147483647;max-width:min(520px,calc(100vw - 32px));text-align:center;opacity:0;transition:all .22s ease;pointer-events:none;';
+        toast.style.cssText = 'position:fixed;top:' + topOffset + 'px;left:max(18px,env(safe-area-inset-left));transform:translateY(-10px);background:' + bg + ';color:' + fg + ';border:1px solid ' + border + ';padding:10px 18px;border-radius:9999px;font-size:13px;font-weight:500;letter-spacing:-0.01em;backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:' + shadow + ';z-index:2147483647;max-width:min(460px,calc(100vw - 36px));text-align:left;opacity:0;transition:all .24s cubic-bezier(.22,1,.36,1);pointer-events:none;';
         toast.textContent = message;
         document.body.appendChild(toast);
-        requestAnimationFrame(function () { toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)'; });
-        setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,-8px)'; setTimeout(function () { toast.remove(); }, 250); }, 3600);
+        requestAnimationFrame(function () { toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; });
+        setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translateY(-8px)'; setTimeout(function () { toast.remove(); }, 240); }, 3600);
       }
       window.showToast = showToast;
 

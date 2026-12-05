@@ -150,3 +150,71 @@ def test_google_auth_requires_verified_email_and_clears_prior_session(flask_app)
         assert "admin_id" not in sess
         assert sess.get("user_type") == "user"
         assert sess.get("user_id") is not None
+
+
+def test_dev_access_gate_blocks_until_valid_admin_totp(flask_app):
+    import base64, hashlib, hmac, struct, time
+
+    def _totp(secret):
+        key = base64.b32decode(secret + "=" * ((8 - len(secret) % 8) % 8), casefold=True)
+        counter = int(time.time() // 30)
+        digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()
+        off = digest[-1] & 0x0F
+        val = struct.unpack(">I", digest[off:off + 4])[0] & 0x7FFFFFFF
+        return f"{val % 1000000:06d}"
+
+    secret = "JBSWY3DPEHPK3PXP"
+    with flask_app.app_context():
+        _make_user("gate_user@example.com", password="Password123!")
+        Auth = _model("MainAdminAuthenticator")
+        row = M.db.session.get(Auth, 1)
+        if row is None:
+            row = Auth(id=1)
+            M.db.session.add(row)
+        row.secret = secret
+        row.enabled = True
+        M.db.session.commit()
+
+    flask_app.config["ENFORCE_DEV_GATE_IN_TESTS"] = True
+    try:
+        client = flask_app.test_client()
+        client.environ_base["REMOTE_ADDR"] = "10.0.0.99"
+
+        # Blocked before entering code
+        r_home = client.get("/")
+        assert r_home.status_code == 302
+        assert "/dev-access" in r_home.headers["Location"]
+        assert client.get("/auth.html").status_code == 302
+        assert client.get("/api/schemes").status_code == 403
+
+        # Gate, admin portal, and health remain reachable
+        assert client.get("/dev-access").status_code == 200
+        assert client.get("/admin.html").status_code == 200
+        assert client.get("/api/health").status_code == 200
+
+        # Invalid TOTP is rejected
+        assert client.post("/api/dev-access/verify", json={"code": "000000"}).status_code == 403
+
+        # Valid TOTP unlocks the session for 15 minutes across pages and refreshes
+        code = _totp(secret)
+        ok = client.post("/api/dev-access/verify", json={"code": code, "next": "/auth.html"})
+        assert ok.status_code == 200
+        assert ok.get_json()["redirect"] == "/auth.html"
+        assert ok.get_json()["expires_in"] == 900
+        assert client.get("/").status_code == 200
+        assert client.get("/").status_code == 200
+
+        login_resp = client.post("/api/login", json={"email": "gate_user@example.com", "password": "Password123!"})
+        assert login_resp.status_code == 200
+        assert client.get("/dashboard").status_code == 200
+        assert client.get("/dashboard").status_code == 200
+
+        # Once the 15-minute limit expires, the session ends and access is gated again
+        with client.session_transaction() as sess:
+            sess["dev_access_expires_at"] = time.time() - 1
+        assert client.get("/dashboard").status_code == 302
+        assert client.get("/api/schemes").status_code == 403
+        with client.session_transaction() as sess:
+            assert "user_id" not in sess
+    finally:
+        flask_app.config.pop("ENFORCE_DEV_GATE_IN_TESTS", None)

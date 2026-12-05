@@ -231,9 +231,101 @@ def add_security_headers(response):
     response.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
     response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
     response.headers.setdefault('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
+    if (response.mimetype or '').startswith('text/html'):
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
     # A strict Content-Security-Policy is intentionally not set: the pages rely on inline
     # scripts/handlers, so a policy would need a nonce/hash migration first.
     return response
+
+
+# ----------------- Under-Development Access Gate -----------------
+_DEV_GATE_PUBLIC_PATHS = {
+    '/dev-access',
+    '/api/dev-access/verify',
+    '/api/health',
+    '/admin.html',
+    '/favicon.ico',
+}
+_DEV_GATE_PUBLIC_PREFIXES = (
+    '/api/admin/',
+    '/css/',
+    '/js/',
+    '/img/',
+    '/static/css/',
+    '/static/js/',
+    '/static/img/',
+)
+
+
+def _safe_dev_redirect(target):
+    raw = str(target or '').strip()
+    if not raw or not raw.startswith('/') or raw.startswith('//') or raw.startswith('/\\'):
+        return '/'
+    if raw.startswith('/dev-access'):
+        return '/'
+    return raw
+
+
+_DEV_GATE_TTL_S = 15 * 60  # 15-minute access session
+
+
+@app.before_request
+def enforce_dev_access_gate():
+    """Require main-admin access code; each verified session lasts 15 minutes."""
+    if app.config.get('TESTING') and not app.config.get('ENFORCE_DEV_GATE_IN_TESTS'):
+        return None
+    path = request.path or '/'
+    if path in _DEV_GATE_PUBLIC_PATHS or path.startswith(_DEV_GATE_PUBLIC_PREFIXES):
+        return None
+    if _main_admin_session():
+        return None
+    expires_at = session.get('dev_access_expires_at')
+    if expires_at is not None:
+        try:
+            if time.time() < float(expires_at):
+                return None
+        except (TypeError, ValueError):
+            pass
+        # 15-minute access window expired — end the session
+        session.clear()
+    if path.startswith('/api/'):
+        return jsonify({
+            'error': 'dev_access_required',
+            'message': 'This app is under development, please get access from admin.'
+        }), 403
+    from urllib.parse import quote
+    next_path = request.full_path.rstrip('?') if request.query_string else path
+    return redirect('/dev-access?next=' + quote(_safe_dev_redirect(next_path), safe=''))
+
+
+@app.route('/dev-access', methods=['GET'])
+def dev_access_gate():
+    if _main_admin_session():
+        return redirect(_safe_dev_redirect(request.args.get('next')))
+    expires_at = session.get('dev_access_expires_at')
+    try:
+        if expires_at is not None and time.time() < float(expires_at):
+            return redirect(_safe_dev_redirect(request.args.get('next')))
+    except (TypeError, ValueError):
+        pass
+    return send_from_directory('static', 'dev_access.html')
+
+
+@app.route('/api/dev-access/verify', methods=['POST'])
+def verify_dev_access_code():
+    client_ip = (request.headers.get('X-Forwarded-For') or request.remote_addr or '').split(',')[0].strip()
+    if _login_rate_limited(client_ip, 'dev-access'):
+        return jsonify({'error': 'Too many attempts. Please wait a few minutes and try again.'}), 429
+    auth = db.session.get(MainAdminAuthenticator, 1)
+    if not auth or not auth.enabled or not auth.secret:
+        return jsonify({'error': 'Access codes are not configured yet. Please contact the administrator.'}), 503
+    data = request.get_json(silent=True) or {}
+    code = str(data.get('code') or '').strip()
+    if not _verify_main_admin_totp(code):
+        _login_note_failure(client_ip, 'dev-access')
+        return jsonify({'error': 'Invalid code. Please check with the administrator and try again.'}), 403
+    session['dev_access_expires_at'] = time.time() + _DEV_GATE_TTL_S
+    return jsonify({'ok': True, 'redirect': _safe_dev_redirect(data.get('next')), 'expires_in': _DEV_GATE_TTL_S}), 200
 
 
 # ----------------- Login brute-force protection -----------------
@@ -602,7 +694,10 @@ def google_auth():
             db.session.commit()
             print(f"🆕 Created new user via Google: {email}")
         
+        _dev_exp = session.get('dev_access_expires_at')
         session.clear()
+        if _dev_exp is not None:
+            session['dev_access_expires_at'] = _dev_exp
         session['user_id'] = user.id
         session['user_name'] = user.name
         session['user_type'] = 'user'
@@ -1958,7 +2053,10 @@ def login():
     if user:
         safe_print(f"DEBUG: User found for {email}")
         if check_password_hash(user.password_hash, password):
+            _dev_exp = session.get('dev_access_expires_at')
             session.clear()
+            if _dev_exp is not None:
+                session['dev_access_expires_at'] = _dev_exp
             session['user_id'] = user.id
             session['user_type'] = 'user'
             safe_print(f"DEBUG: User login successful for {email}")
@@ -5259,7 +5357,10 @@ def local_admin_login():
         return jsonify({'error': 'Cyber Center access is blocked. Contact administrator.'}), 403
     if not access or access.status != 'approved':
         return jsonify({'error': 'Local-admin access is not approved yet.'}), 403
+    _dev_exp = session.get('dev_access_expires_at')
     session.clear()
+    if _dev_exp is not None:
+        session['dev_access_expires_at'] = _dev_exp
     session['user_id'] = user.id
     session['user_type'] = 'user'
     session['local_admin_id'] = access.id
