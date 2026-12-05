@@ -36,6 +36,7 @@ instance/
 !testsprite.config.json
 !mcp.json
 !concept_registry.json
+!data/deepseek_extractions.json
 *.txt
 !runtime.txt
 *.log
@@ -53,6 +54,8 @@ static/frames/
 # Unignore scrolly videos for animation
 !static/scrolly.mp4
 !static/scrolly_c.mp4
+# Homepage overview videos are served directly from the static directory.
+!static/videos/*.mp4
 # Track these UI images for frontend display
 !static/img/scene*.png
 !static/img/fire.png
