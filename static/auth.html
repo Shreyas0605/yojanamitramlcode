@@ -1275,20 +1275,7 @@
     }
 
     async function signedInDestination({ firstSignup = false, localAdmin = false } = {}) {
-      if (firstSignup) return '/profile_setup.html';
-      if (localAdmin) return dashUrl();
-      try {
-        const response = await fetch('/api/v2/profile', { credentials: 'include' });
-        if (response.ok) {
-          const profile = await response.json();
-          const values = profile.attributes || {};
-          const has = key => values[key] && values[key].value !== null && values[key].value !== '';
-          const missingCritical = !(profile.account && profile.account.name) || !has('state') ||
-            !has('date_of_birth') || !has('annual_income') || !has('social_category') ||
-            !has('gender') || !has('occupation');
-          if (missingCritical) return '/profile_setup.html';
-        }
-      } catch (_) { }
+      if (firstSignup && !localAdmin) return '/profile_setup.html';
       return dashUrl();
     }
 
@@ -1538,8 +1525,9 @@
                 body: JSON.stringify({ credential: response.credential })
               });
               if (res.ok) {
+                const gData = await res.json().catch(() => ({}));
                 showAlert('Google sign-in successful!', 'success');
-                const destination = await signedInDestination();
+                const destination = await signedInDestination({ firstSignup: !!(gData && gData.is_new_user) });
                 setTimeout(() => location.href = destination, 650);
               } else {
                 const err = await res.json().catch(() => ({}));

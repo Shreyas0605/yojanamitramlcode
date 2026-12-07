@@ -284,10 +284,21 @@
     // Render a small, safe Markdown-like subset so assistant answers with
     // headings, paragraphs, numbered steps, and bullets remain scannable.
     function formatAssistantResponse(value) {
-        const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({
+        const decode = (t) => {
+            if (window.YMDecodePlain) return window.YMDecodePlain(t);
+            let out = String(t == null ? '' : t);
+            const el = document.createElement('textarea');
+            for (let i = 0; i < 4 && out.includes('&'); i++) {
+                el.innerHTML = out;
+                if (el.value === out) break;
+                out = el.value;
+            }
+            return out.replace(/<\s*br\s*\/?\s*>/gi, '\n').replace(/<[^>]+>/g, '');
+        };
+        const escapeHtml = (text) => decode(text).replace(/[&<>"']/g, (ch) => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[ch]));
-        let source = String(value == null ? '' : value).replace(/\r\n?/g, '\n').trim();
+        let source = decode(value).replace(/\r\n?/g, '\n').trim();
         if (!source) return '<div class="chat-response"><p></p></div>';
 
         source = source

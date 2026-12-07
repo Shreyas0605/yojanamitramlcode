@@ -27,7 +27,7 @@ from datetime import datetime
 from typing import Any, Iterable, Optional
 
 from . import attributes as A
-from . import extraction, inference, llm, questionnaire, store
+from . import deepseek_archive, extraction, inference, llm, questionnaire, segment, store
 from .attributes import REGISTRY, STATIC
 from .logic import (MET, NA, NOT_MET, UNKNOWN, ReqOutcome, evaluate_requirement, evaluate_tree,
                     failing_requirements, relevant_unknowns, NOT_APPLICABLE, Interval)
@@ -75,7 +75,8 @@ class SchemeIndex:
         q = M.db.session.query
         return (q(M.db.func.count(S.id)).filter(S.is_active.is_(True)).scalar(),
                 q(M.db.func.max(S.id)).scalar(), q(M.db.func.count(C.id)).scalar(),
-                q(M.db.func.max(RS.id)).scalar(), q(M.db.func.count(RS.id)).scalar())
+                q(M.db.func.max(RS.id)).scalar(), q(M.db.func.count(RS.id)).scalar(),
+                deepseek_archive.signature())
 
     def signature(self) -> str:
         """Content fingerprint of everything that decides eligibility (scheme texts, conditions,
@@ -101,7 +102,8 @@ class SchemeIndex:
             fresh = self._entries and self._sig is not None and time.time() - self._built_at < 3600
             if fresh and sig == self._sig:
                 return self._entries
-            if fresh and sig[:3] == self._sig[:3]:
+            if (fresh and sig[:3] == self._sig[:3] and sig[5:] == self._sig[5:]
+                    and (sig[3] or 0) >= (self._sig[3] or 0) and sig[4] >= self._sig[4]):
                 # only new requirement sets: refresh just the affected schemes
                 last = self._sig[3] or 0
                 RS = M.SchemeRequirementSet
@@ -146,19 +148,25 @@ class SchemeIndex:
         structured = build_structured(s.id, conds)
         th = extraction.text_hash(s, conds)
         current = [r for r in (rows or []) if r.text_hash == th]
-        # the latest complete analysis wins; otherwise the latest incomplete one (shown, never decisive)
-        ok = next((r for r in reversed(current) if r.status == "ok"), None) or             next((r for r in reversed(current) if r.status == "incomplete"), None)
-        aiset = extraction.parse_set(ok) if ok is not None else None
+        # A complete DeepSeek archive result is authoritative for this exact scheme
+        # text. Otherwise keep the established DB rule-set selection unchanged.
+        ok = None
+        aiset = deepseek_archive.complete_for(s.id, th)
+        if aiset is None:
+            # the latest complete analysis wins; otherwise the latest incomplete one (shown, never decisive)
+            ok = next((r for r in reversed(current) if r.status == "ok"), None) or \
+                next((r for r in reversed(current) if r.status == "incomplete"), None)
+            aiset = extraction.parse_set(ok) if ok is not None else None
         # analysis has failed repeatedly: labelled as such (summary data can reject, never confirm)
-        failed = ok is None and sum(1 for r in current if r.status == "failed") >= 2
+        failed = aiset is None and ok is None and sum(1 for r in current if r.status == "failed") >= 2
         eff = extraction.combine(structured, aiset)
         states = set()
         for rq in structured["requirements"].values():
             if rq["attribute"] == "state" and rq["operator"] in ("eq", "in") and rq.get("mandatory"):
                 v = rq["value"]
                 states |= set(v if isinstance(v, list) else [v])
-        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s.description or "")).strip()
-        return Entry(s.id, s.name or "", s.category or "", desc[:400], (s.benefits or "")[:300],
+        desc = segment.clean(s.description or "")
+        return Entry(s.id, segment.clean(s.name or ""), segment.clean(s.category or ""), desc[:400], segment.html_to_text(s.benefits or "")[:300],
                      s.application_link or "", states, structured, th, aiset, eff, failed)
 
     def _build(self) -> dict:
@@ -221,6 +229,66 @@ def _fact_brief(snap: store.Snapshot, attr_id: str) -> Optional[dict]:
         disp = store.display_value(a, f.value)
     return {"attribute": f.attr, "label": a.label if a else f.attr, "display": disp, "kind": f.kind,
             "source": f.source, "stale": f.stale, "conflict": f.conflict, "explanation": f.explanation}
+
+
+def _blocking_reason(req: dict, outcome: ReqOutcome, snap: store.Snapshot, description: str,
+                     *, answered_condition: bool = False) -> str:
+    condition = f'“{description.rstrip(".")}”'
+    if outcome.blocking_attr == "num_children" and req.get("subject") == "child":
+        return "This requirement applies to a child, and you have no children listed in your profile."
+    if answered_condition:
+        if req.get("exclusion_form"):
+            return f"You indicated that this exclusion applies to you: {condition}."
+        return f"You indicated that you don’t meet this requirement: {condition}."
+
+    attr = REGISTRY.get(req.get("attribute"))
+    if attr is None:
+        return f"You don’t meet this requirement: {condition}."
+    value, usable = snap.lookup(attr.id)
+    op = req.get("operator", "eq")
+    target = req.get("value")
+    if value is NOT_APPLICABLE:
+        return f"Your current circumstances don’t satisfy this requirement: {condition}."
+    if attr.id == "state" and op in ("eq", "in", "neq", "not_in") and usable:
+        if (op in ("neq", "not_in")) != bool(req.get("negate")):
+            return f"The scheme excludes residents of {attr.option_label(value)}."
+        states = [attr.option_label(item) for item in (target if isinstance(target, list) else [target])]
+        if len(states) == 1:
+            return f"You don’t live in {states[0]}."
+        if states:
+            return f"You live in {attr.option_label(value)}. The scheme is open to residents of {', '.join(states)}."
+
+    if attr.id == "documents_available" and not req.get("negate") and op in ("contains_any", "contains_all", "eq", "in"):
+        targets = target if isinstance(target, list) else [target]
+        names = ", ".join(attr.option_label(item) for item in targets)
+        if len(targets) == 1:
+            return f"You don’t have the required document: {names}."
+        if op == "contains_all":
+            return f"You’re missing at least one of the required documents: {names}."
+        return f"You don’t have any of the accepted documents: {names}."
+
+    if usable and isinstance(value, bool) and attr.label.startswith("Has "):
+        verb = "have" if value else "don’t have"
+        return f"You {verb} {attr.label[4:]}. The scheme’s rule is {condition}."
+    if usable and value is not None and attr.id in outcome.attrs:
+        fact = _fact_brief(snap, attr.id)
+        if fact and fact["display"]:
+            verbs = {"gt": "more than", "gte": "at least", "lt": "less than", "lte": "at most"}
+            if attr.type in (A.INT, A.FLOAT) and not req.get("negate"):
+                if op in verbs and type(target) in (int, float):
+                    condition = f'{verbs[op]} {store.display_value(attr, target)}'
+                elif op == "between" and isinstance(target, (list, tuple)) and len(target) == 2 and all(
+                        type(bound) in (int, float) for bound in target):
+                    low, high = (store.display_value(attr, bound) for bound in target)
+                    condition = f"between {low} and {high}"
+                if not condition.startswith("“"):
+                    if attr.id == "age":
+                        return f'You’re {fact["display"]} old. Applicants must be {condition} old.'
+                    return f'Your {attr.label.lower()} is {fact["display"]}. The scheme requires {condition}.'
+            if attr.id == "age" and isinstance(value, int):
+                return f'You’re {fact["display"]} old. The scheme’s age rule is {condition}.'
+            return f'Your profile lists “{fact["display"]}” for {attr.label.lower()}. The scheme’s rule is {condition}.'
+    return f"You don’t meet this requirement: {condition}."
 
 
 def is_verbatim_condition(rq: dict) -> bool:
@@ -329,7 +397,9 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
 
     def _block(rid):
         rq = eff["requirements"][rid]
-        return {"id": rid, "description": _text(rq), "attribute": rq["attribute"],
+        description = _text(rq)
+        return {"id": rid, "description": description, "attribute": rq["attribute"],
+                "reason": _blocking_reason(rq, outcomes[rid], snap, description, answered_condition=rid in cond_attr),
                 "acquirable": bool(rq.get("acquirable")), "source": rq.get("source"),
                 "evidence": rq.get("evidence", "")[:300]}
 
@@ -678,9 +748,9 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
              for u in r["unresolved"]]
     r["questionnaire"] = questionnaire.build(items, snap, limit=question_limit) if r["status"] == POSSIBLE else {"questions": [], "total": 0}
     r["analysis"] = analysis
-    r["eligibility_text"] = getattr(scheme, "eligibility", None) or ""
-    r["application_process"] = getattr(scheme, "application_process", None) or ""
-    r["documents_required"] = getattr(scheme, "documents_required", None) or ""
+    r["eligibility_text"] = segment.html_to_text(getattr(scheme, "eligibility", None) or "")
+    r["application_process"] = segment.html_to_text(getattr(scheme, "application_process", None) or "")
+    r["documents_required"] = segment.html_to_text(getattr(scheme, "documents_required", None) or "")
     r["conflicts"] = [c.public() for c in snap.conflicts if any(
         a in {u["attribute"] for u in r["unresolved"]} for a in c.attrs)]
     return r

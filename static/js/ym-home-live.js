@@ -1,7 +1,8 @@
 /* Hydrate index.html preview widgets with the logged-in user's real data without altering UI styles */
 (function () {
   function esc(s) {
-    return String(s == null ? '' : s)
+    var clean = window.YMDecodePlain ? window.YMDecodePlain(s) : String(s == null ? '' : s);
+    return String(clean)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');

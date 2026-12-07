@@ -1107,9 +1107,10 @@ class MySchemeScraper(BaseScraper):
                                     
                                     if isinstance(data, dict):
                                         # 1. Prefer markdown versions if this is a container dict
-                                        for md_key in ['eligibilityDescription_md', 'benefitsDescription_md', 'description_md', 'content_md', 'text_md', 'markdown']:
+                                        mode_prefix = f"{data['mode'].strip()}:\n" if isinstance(data.get('mode'), str) and data['mode'].strip() else ''
+                                        for md_key in ['eligibilityDescription_md', 'benefitsDescription_md', 'process_md', 'description_md', 'content_md', 'text_md', 'markdown']:
                                             if data.get(md_key):
-                                                return data.get(md_key).strip()
+                                                return mode_prefix + data.get(md_key).strip()
                                         
                                         # 2. Try common direct text keys (expanded list)
                                         for text_key in ['description', 'text', 'content', 'label', 'value', 'title', 'criteriaDescription', 'benefitDescription']:

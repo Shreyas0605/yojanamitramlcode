@@ -357,6 +357,11 @@
       position: relative;
       display: flex;
       align-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
     }
 
     .glass-search-wrap svg {
@@ -388,6 +393,86 @@
 
     .glass-search-input::placeholder {
       color: #94a3b8;
+    }
+
+    .scheme-search-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 1100;
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid rgba(148, 163, 184, .28);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, .18);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .scheme-search-suggestions[hidden] {
+      display: none;
+    }
+
+    .scheme-search-suggestion {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .scheme-search-suggestion:hover,
+    .scheme-search-suggestion[aria-selected="true"] {
+      background: rgba(59, 130, 246, .09);
+    }
+
+    .scheme-search-suggestion-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .scheme-search-suggestion-meta {
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .scheme-search-suggestions-empty {
+      padding: 12px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    body.as-dark-mode .scheme-search-suggestions {
+      border-color: rgba(255, 255, 255, .12);
+      background: rgba(24, 24, 27, .97);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .4);
+    }
+
+    body.as-dark-mode .scheme-search-suggestion {
+      color: #f4f4f5;
+    }
+
+    body.as-dark-mode .scheme-search-suggestion:hover,
+    body.as-dark-mode .scheme-search-suggestion[aria-selected="true"] {
+      background: rgba(59, 130, 246, .2);
+    }
+
+    body.as-dark-mode .scheme-search-suggestion-meta,
+    body.as-dark-mode .scheme-search-suggestions-empty {
+      color: #a1a1aa;
     }
 
     /* Custom select trigger */
@@ -844,6 +929,152 @@
 
     #benefitAnalysisModal {
       background: rgba(10, 15, 30, 0.65) !important;
+    }
+
+    /* Apple-inspired Benefit Advisor card, tuned for both appearance modes. */
+    #benefitAnalysisModal .ym-advisor-card {
+      overflow: hidden; border: 1px solid rgba(255,255,255,.72) !important; border-radius: 28px !important;
+      color: #17181c; background: rgba(255,255,255,.94) !important;
+      box-shadow: 0 32px 90px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.85) inset !important;
+      backdrop-filter: blur(28px) saturate(1.35); -webkit-backdrop-filter: blur(28px) saturate(1.35);
+    }
+    #benefitAnalysisModal .ym-advisor-body { padding: 30px !important; }
+    #benefitAnalysisModal .ym-advisor-heading { display:flex; align-items:flex-start; gap:15px; padding:4px 2px 22px; border-bottom:1px solid rgba(15,23,42,.08); margin-bottom:20px; }
+    #benefitAnalysisModal .ym-advisor-heading-copy { flex:1; min-width:0; }
+    #benefitAnalysisModal .ym-advisor-eyebrow { margin:2px 0 7px; color:#1769ff; font-size:10px; font-weight:800; letter-spacing:.13em; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-title { margin:0 0 5px!important; font-size:1.28rem!important; line-height:1.25; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { margin:0!important; font-size:.88rem; line-height:1.5; }
+    #benefitAnalysisModal .ym-advisor-close { width:36px; height:36px; flex:0 0 36px; border:1px solid rgba(15,23,42,.1); border-radius:50%; background:rgba(15,23,42,.04); color:inherit; }
+    #benefitAnalysisModal .ym-advisor-section-label { margin:0 0 10px; color:#8a8d95; font-size:10px; font-weight:800; letter-spacing:.12em; }
+    #benefitAnalysisModal .ym-advisor-comparison { padding:16px!important; }
+    #benefitAnalysisModal .ym-advisor-options { display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); align-items:center; gap:10px; }
+    #benefitAnalysisModal .ym-advisor-option { min-width:0; min-height:104px; padding:14px; border:1px solid rgba(15,23,42,.08); border-radius:16px; background:rgba(255,255,255,.68); }
+    #benefitAnalysisModal .ym-advisor-option.recommended { border-color:rgba(37,99,235,.2); background:linear-gradient(145deg,rgba(239,246,255,.95),rgba(248,250,255,.8)); }
+    #benefitAnalysisModal .ym-advisor-option-label { display:block; margin-bottom:10px; color:#8a8d95; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#1769ff; }
+    #benefitAnalysisModal .ym-advisor-option-name { display:block; max-width:100%!important; font-size:.82rem!important; line-height:1.45; text-align:left!important; }
+    #benefitAnalysisModal .ym-advisor-flow { display:grid; width:32px; height:32px; place-items:center; border:1px solid rgba(37,99,235,.12); border-radius:50%; color:#1769ff; background:rgba(239,246,255,.9); }
+    #benefitAnalysisModal .ym-advisor-actions { display:grid!important; grid-template-columns:1fr; gap:9px!important; margin-top:18px; }
+    #benefitAnalysisModal #comp-btn-proceed, #benefitAnalysisModal #comp-btn-switch { width:100%; padding:12px 16px!important; font-size:.88rem!important; white-space:normal; }
+    #benefitAnalysisModal #comp-icon-box {
+      width: 54px !important; height: 54px !important; margin: 0 auto 16px !important;
+      border: 1px solid rgba(37,99,235,.12); border-radius: 17px !important;
+      background: linear-gradient(145deg,#eef5ff,#e5edff) !important; color: #1769ff !important;
+    }
+    #benefitAnalysisModal #comp-icon { color: #1769ff !important; }
+    #benefitAnalysisModal #comp-main-icon { color: #1769ff !important; }
+    #benefitAnalysisModal #comp-main-title { color: #17181c !important; letter-spacing: -.035em; }
+    #benefitAnalysisModal #comp-main-subtitle { color: #777b84 !important; }
+    #benefitAnalysisModal #comp-alert-box {
+      padding: 15px 16px !important; border: 1px solid rgba(59,130,246,.12) !important; border-radius: 17px !important;
+      color: #334155 !important; background: rgba(239,246,255,.9) !important; box-shadow: none !important;
+    }
+    #benefitAnalysisModal #comp-alert-box strong { color: #1d4ed8; }
+    #benefitAnalysisModal .ym-advisor-comparison {
+      padding: 15px 16px !important; border: 1px solid rgba(15,23,42,.07) !important; border-radius: 17px !important;
+      color: #202127 !important; background: rgba(246,247,249,.92) !important;
+    }
+    #benefitAnalysisModal #comp-target-name, #benefitAnalysisModal #comp-alt-name { color: #202127 !important; overflow-wrap: anywhere; }
+    #benefitAnalysisModal #comp-alt-name { color: #1769ff !important; }
+    #benefitAnalysisModal #comp-btn-proceed, #benefitAnalysisModal #comp-btn-switch { min-height: 48px; border-radius: 15px !important; }
+    #benefitAnalysisModal #comp-btn-proceed { font-weight: 650; }
+    #benefitAnalysisModal #comp-btn-proceed { border:1px solid rgba(17,24,39,.16); background:rgba(255,255,255,.72); color:#30343b; }
+    #benefitAnalysisModal #comp-btn-proceed:hover { background:#f3f6fb; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-card, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-card {
+      border-color: rgba(255,255,255,.12) !important; color: #f5f5f7; background: rgba(28,29,32,.96) !important;
+      box-shadow: 0 32px 90px rgba(0,0,0,.58), 0 1px 0 rgba(255,255,255,.05) inset !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal #comp-main-title, [data-theme="dark"] #benefitAnalysisModal #comp-main-title,
+    body.as-dark-mode #benefitAnalysisModal #comp-target-name, [data-theme="dark"] #benefitAnalysisModal #comp-target-name { color: #f5f5f7 !important; }
+    body.as-dark-mode #benefitAnalysisModal #comp-alt-name, [data-theme="dark"] #benefitAnalysisModal #comp-alt-name { color: #93b4ff !important; }
+    body.as-dark-mode #benefitAnalysisModal #comp-main-subtitle, [data-theme="dark"] #benefitAnalysisModal #comp-main-subtitle { color: #a1a1aa !important; }
+    body.as-dark-mode #benefitAnalysisModal #comp-icon-box, [data-theme="dark"] #benefitAnalysisModal #comp-icon-box {
+      border-color: rgba(96,165,250,.2); background: linear-gradient(145deg,#202c40,#20253a) !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal #comp-alert-box, [data-theme="dark"] #benefitAnalysisModal #comp-alert-box {
+      border-color: rgba(96,165,250,.17) !important; color: #cbd5e1 !important; background: rgba(30,58,92,.42) !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal #comp-alert-box strong, [data-theme="dark"] #benefitAnalysisModal #comp-alert-box strong { color: #93c5fd; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-comparison, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-comparison {
+      border-color: rgba(255,255,255,.08) !important; color: #e4e4e7 !important; background: rgba(255,255,255,.055) !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-heading, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-heading { border-color:rgba(255,255,255,.09); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-option, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option { border-color:rgba(255,255,255,.09); background:rgba(255,255,255,.035); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended { border-color:rgba(96,165,250,.24); background:linear-gradient(145deg,rgba(30,58,92,.42),rgba(30,41,59,.24)); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-section-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option-label,
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-section-label, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option-label { color:#a1a1aa; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label,
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#93b4ff; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-flow, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-flow { border-color:rgba(96,165,250,.2); color:#93b4ff; background:rgba(30,58,92,.4); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-close, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-close { border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.06); color:#f4f4f5; }
+    body.as-dark-mode #benefitAnalysisModal #comp-btn-proceed, [data-theme="dark"] #benefitAnalysisModal #comp-btn-proceed {
+      color: #f4f4f5; border-color: rgba(255,255,255,.22); background:rgba(255,255,255,.055);
+    }
+    /* Reference composition: centered brand masthead, editorial heading, orange decision action. */
+    #benefitAnalysisModal .modal-dialog { max-width:960px; width:calc(100% - 36px); }
+    #benefitAnalysisModal .ym-advisor-card { position:relative; max-height:calc(100vh - 36px); overflow-y:auto; border-radius:42px!important; }
+    #benefitAnalysisModal .ym-advisor-body { padding:30px 42px 42px!important; }
+    #benefitAnalysisModal .ym-advisor-brand { display:flex; flex-direction:column; align-items:center; margin:0 auto 40px; text-align:center; }
+    #benefitAnalysisModal .ym-advisor-logo { display:grid; width:82px; height:78px; place-items:center; margin-bottom:12px; border-radius:20px; color:#fff; background:linear-gradient(145deg,#ff7612,#e95000); font-size:34px; font-weight:800; letter-spacing:-.06em; box-shadow:0 12px 30px rgba(242,91,0,.24); }
+    #benefitAnalysisModal .ym-advisor-brand-name { margin-bottom:10px; color:#f36a10; font-size:19px; font-weight:800; letter-spacing:.16em; }
+    #benefitAnalysisModal .ym-advisor-brandline { display:flex; align-items:center; justify-content:center; gap:24px; color:#aeb0b6; font-size:17px; font-weight:800; letter-spacing:.14em; }
+    #benefitAnalysisModal .ym-advisor-brandline:before, #benefitAnalysisModal .ym-advisor-brandline:after { width:92px; height:1px; content:""; background:linear-gradient(90deg,transparent,#f36a10); }
+    #benefitAnalysisModal .ym-advisor-brandline:after { transform:rotate(180deg); }
+    #benefitAnalysisModal .ym-advisor-heading { align-items:center; padding:0 18px 0; border:0; margin:0 0 38px; }
+    #benefitAnalysisModal #comp-icon-box { width:112px!important; height:110px!important; flex:0 0 112px; margin:0!important; border-radius:24px!important; }
+    #benefitAnalysisModal #comp-icon { font-size:48px; }
+    #benefitAnalysisModal .ym-advisor-heading-copy { border-left:1px solid rgba(128,128,128,.35); padding-left:32px; }
+    #benefitAnalysisModal .ym-advisor-eyebrow { display:none; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-title { font-size:2.05rem!important; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { font-size:1.35rem; }
+    #benefitAnalysisModal .ym-advisor-close { position:absolute; top:28px; right:30px; width:62px; height:62px; border-radius:50%; font-size:24px; z-index:2; }
+    #benefitAnalysisModal #comp-alert-box { padding:22px 26px!important; border-radius:24px!important; margin-bottom:34px!important; }
+    #benefitAnalysisModal #comp-alert-icon { display:grid; width:48px; height:48px; flex:0 0 48px; place-items:center; border-radius:50%; color:#111!important; background:#f36a10; font-size:22px; }
+    #benefitAnalysisModal #comp-alert-text-label { font-size:1.15rem!important; }
+    #benefitAnalysisModal #comp-alt-reason { font-size:1.08rem!important; line-height:1.5; }
+    #benefitAnalysisModal .ym-advisor-section-label { font-size:14px; margin:0 0 14px; }
+    #benefitAnalysisModal .ym-advisor-comparison { padding:20px!important; border-radius:26px!important; margin-bottom:38px!important; }
+    #benefitAnalysisModal .ym-advisor-option { min-height:190px; padding:22px; border-radius:24px; }
+    #benefitAnalysisModal .ym-advisor-option-label { font-size:14px; margin-bottom:16px; }
+    #benefitAnalysisModal .ym-advisor-option-name { font-size:1.3rem!important; }
+    #benefitAnalysisModal .ym-advisor-flow { width:64px; height:64px; font-size:30px; }
+    #benefitAnalysisModal #comp-btn-proceed, #benefitAnalysisModal #comp-btn-switch { min-height:110px; padding:18px 40px!important; border-radius:30px!important; font-size:1.35rem!important; font-weight:750!important; }
+    #benefitAnalysisModal #comp-btn-proceed { order:0; color:white!important; border:1px solid #f36a10!important; background:linear-gradient(110deg,#ff7412,#d94b00)!important; box-shadow:0 14px 32px rgba(229,83,0,.2); }
+    #benefitAnalysisModal #comp-btn-switch { order:1; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-card, body.as-dark-mode #benefitAnalysisModal .ym-advisor-card { border-color:#343438!important; color:#f5f5f7; background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.035),transparent 60%),linear-gradient(145deg,#151516,#101011)!important; box-shadow:0 35px 100px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04) inset!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon-box, body.as-dark-mode #benefitAnalysisModal #comp-icon-box { border-color:rgba(243,106,16,.12); color:#ff7412!important; background:linear-gradient(145deg,#392113,#28180f)!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon, body.as-dark-mode #benefitAnalysisModal #comp-icon { color:#ff7412!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-heading #comp-main-title, body.as-dark-mode #benefitAnalysisModal .ym-advisor-heading #comp-main-title { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle, body.as-dark-mode #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { color:#a6a6ab!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box, body.as-dark-mode #benefitAnalysisModal #comp-alert-box { border-color:#363638!important; color:#b9b9bd!important; background:linear-gradient(145deg,#1b1b1d,#171718)!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box strong, body.as-dark-mode #benefitAnalysisModal #comp-alert-box strong { color:#ff7412; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-comparison, body.as-dark-mode #benefitAnalysisModal .ym-advisor-comparison { border-color:#303033!important; color:#f4f4f5!important; background:linear-gradient(145deg,#19191b,#151516)!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option { border-color:#353538; background:linear-gradient(145deg,#242426,#1e1e20); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended { border-color:#4b3427; background:linear-gradient(145deg,#302219,#241a14); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option-label { color:#a1a1a6; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#ff7412; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option-name, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option-name { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alt-name, body.as-dark-mode #benefitAnalysisModal #comp-alt-name { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-flow, body.as-dark-mode #benefitAnalysisModal .ym-advisor-flow { border-color:#4b3427; color:#ff7412; background:linear-gradient(145deg,#302219,#241a14); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-close, body.as-dark-mode #benefitAnalysisModal .ym-advisor-close { border-color:#3a3a3d; background:rgba(255,255,255,.07); color:#fff; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-brandline, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-brandline { color:#62646b; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-heading-copy, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-heading-copy { border-color:rgba(15,23,42,.18); }
+    [data-theme="light"] #benefitAnalysisModal #comp-btn-proceed, body:not(.as-dark-mode) #benefitAnalysisModal #comp-btn-proceed { color:#fff!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-icon-box, body:not(.as-dark-mode) #benefitAnalysisModal #comp-icon-box { border-color:rgba(243,106,16,.14); background:linear-gradient(145deg,#fff1e6,#ffe5d2)!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-icon, body:not(.as-dark-mode) #benefitAnalysisModal #comp-icon { color:#ed650b!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-alert-box, body:not(.as-dark-mode) #benefitAnalysisModal #comp-alert-box { border-color:rgba(243,106,16,.14)!important; background:linear-gradient(145deg,#fffaf6,#fff4eb)!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-alert-box strong, body:not(.as-dark-mode) #benefitAnalysisModal #comp-alert-box strong { color:#e85b00; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-option.recommended, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-option.recommended { border-color:rgba(243,106,16,.18); background:linear-gradient(145deg,#fff4e9,#fffaf5); }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#e85b00; }
+    [data-theme="light"] #benefitAnalysisModal #comp-alt-name, body:not(.as-dark-mode) #benefitAnalysisModal #comp-alt-name { color:#e85b00!important; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-flow, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-flow { border-color:rgba(243,106,16,.18); color:#e85b00; background:#fff4e9; }
+    @media(max-width:700px) { #benefitAnalysisModal .modal-dialog { width:calc(100% - 22px); margin:11px auto; } #benefitAnalysisModal .ym-advisor-body { padding:24px 20px!important; } #benefitAnalysisModal .ym-advisor-brand { margin-bottom:28px; } #benefitAnalysisModal .ym-advisor-logo { width:62px;height:60px;font-size:27px; } #benefitAnalysisModal .ym-advisor-heading { gap:12px; padding:0 2px; margin-bottom:25px; } #benefitAnalysisModal #comp-icon-box { width:68px!important;height:68px!important;flex-basis:68px; } #benefitAnalysisModal #comp-icon { font-size:30px; } #benefitAnalysisModal .ym-advisor-heading-copy { padding-left:16px; } #benefitAnalysisModal .ym-advisor-heading #comp-main-title { font-size:1.25rem!important; } #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { font-size:.9rem; } #benefitAnalysisModal .ym-advisor-close { top:14px;right:14px;width:40px;height:40px;font-size:16px; } #benefitAnalysisModal #comp-alert-box { padding:16px!important;margin-bottom:24px!important; } #benefitAnalysisModal .ym-advisor-option { min-height:unset;padding:15px; } #benefitAnalysisModal .ym-advisor-option-name { font-size:.95rem!important; } #benefitAnalysisModal .ym-advisor-flow { width:38px;height:38px;font-size:17px; } #benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch { min-height:70px;padding:14px!important;font-size:1rem!important;border-radius:20px!important; } }
+    @media (max-width: 575px) {
+      #benefitAnalysisModal .modal-dialog { margin: 14px; }
+      #benefitAnalysisModal .ym-advisor-body { padding: 23px !important; }
+      #benefitAnalysisModal .ym-advisor-options { grid-template-columns:1fr; gap:8px; }
+      #benefitAnalysisModal .ym-advisor-flow { margin:auto; transform:rotate(90deg); }
+      #benefitAnalysisModal .ym-advisor-option { min-height:unset; }
     }
 
     /* Keep backdrop but it's now a backup layer */
@@ -1552,7 +1783,6 @@
       color: #a2a4a9 !important;
     }
 
-    body.as-dark-mode .glass-search-wrap,
     body.as-dark-mode .glass-select-trigger {
       background: #232427 !important;
       border: 1px solid #38393d !important;
@@ -1565,7 +1795,8 @@
     }
 
     body.as-dark-mode .glass-search-input {
-      background: transparent !important;
+      background: #232427 !important;
+      border-color: #38393d !important;
       color: #f2f2f3 !important;
     }
 
@@ -1762,7 +1993,11 @@
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.35-4.35" />
             </svg>
-            <input type="text" id="search-input" class="glass-search-input" placeholder="Search by name, benefits...">
+            <input type="text" id="search-input" class="glass-search-input" placeholder="Search by name, benefits..."
+              autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+              aria-controls="scheme-search-suggestions">
+            <div id="scheme-search-suggestions" class="scheme-search-suggestions" role="listbox"
+              aria-label="Scheme search suggestions" hidden></div>
           </div>
         </div>
         <!-- Category -->
@@ -1942,7 +2177,7 @@
           </div>
         </div>
         <!-- Filter button -->
-        <button class="glass-filter-btn" onclick="loadSchemes(1)">
+        <button class="glass-filter-btn" onclick="applySchemeFilters()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round">
             <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
@@ -2010,6 +2245,104 @@
     let currentPage = 1;
     let totalPages = 1;
     let totalItems = 0;
+    let schemeSuggestionTimer = null;
+    let schemeSuggestionRequest = 0;
+    let activeSchemeSuggestion = -1;
+
+    function hideSchemeSuggestions() {
+      const input = document.getElementById('search-input');
+      const list = document.getElementById('scheme-search-suggestions');
+      if (!input || !list) return;
+      schemeSuggestionRequest++;
+      list.hidden = true;
+      list.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activeSchemeSuggestion = -1;
+    }
+
+    function applySchemeFilters() {
+      clearTimeout(schemeSuggestionTimer);
+      hideSchemeSuggestions();
+      loadSchemes(1);
+    }
+
+    function setActiveSchemeSuggestion(index) {
+      const input = document.getElementById('search-input');
+      const options = Array.from(document.querySelectorAll('#scheme-search-suggestions [role="option"]'));
+      if (!options.length) return;
+      activeSchemeSuggestion = (index + options.length) % options.length;
+      options.forEach((option, optionIndex) => {
+        const active = optionIndex === activeSchemeSuggestion;
+        option.setAttribute('aria-selected', String(active));
+        if (active) {
+          input.setAttribute('aria-activedescendant', option.id);
+          option.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function chooseSchemeSuggestion(scheme) {
+      const input = document.getElementById('search-input');
+      input.value = decodeHTMLEntities(scheme.name || '');
+      hideSchemeSuggestions();
+      loadSchemes(1);
+    }
+
+    async function searchSchemeSuggestions(query) {
+      const requestId = ++schemeSuggestionRequest;
+      const list = document.getElementById('scheme-search-suggestions');
+      const input = document.getElementById('search-input');
+
+      try {
+        const params = new URLSearchParams({
+          q: query,
+          category: document.getElementById('category-filter').value || 'All',
+          state: document.getElementById('state-filter').value || 'All',
+          page: '1',
+          limit: '7'
+        });
+        const res = await fetch(`/api/schemes?${params}`, { credentials: 'include' });
+        if (!res.ok) throw new Error(`Suggestion request failed (HTTP ${res.status})`);
+        const data = await res.json();
+        if (requestId !== schemeSuggestionRequest || input.value.trim() !== query) return;
+
+        const ranked = data.schemes || [];
+
+        list.replaceChildren();
+        activeSchemeSuggestion = -1;
+        if (!ranked.length) {
+          const empty = document.createElement('div');
+          empty.className = 'scheme-search-suggestions-empty';
+          empty.textContent = 'No matching schemes found.';
+          list.appendChild(empty);
+        } else {
+          ranked.forEach((scheme, index) => {
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.id = `scheme-search-option-${requestId}-${index}`;
+            option.className = 'scheme-search-suggestion';
+            option.setAttribute('role', 'option');
+            option.setAttribute('aria-selected', 'false');
+
+            const name = document.createElement('span');
+            name.className = 'scheme-search-suggestion-name';
+            name.textContent = decodeHTMLEntities(scheme.name || 'Untitled scheme');
+            const meta = document.createElement('span');
+            meta.className = 'scheme-search-suggestion-meta';
+            meta.textContent = [decodeHTMLEntities(scheme.category || 'General'), scheme.state || ''].filter(Boolean).join(' · ');
+            option.append(name, meta);
+            option.addEventListener('click', () => chooseSchemeSuggestion(scheme));
+            list.appendChild(option);
+          });
+        }
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+      } catch (error) {
+        if (requestId === schemeSuggestionRequest) hideSchemeSuggestions();
+        console.warn('Could not load scheme search suggestions:', error);
+      }
+    }
 
     // ── Decode HTML entities & strip markdown artifacts ──────────────────
     function decodeHTMLEntities(text) {
@@ -2083,6 +2416,7 @@
     // ── Main load function ────────────────────────────────────────────────
     async function loadSchemes(page) {
       page = page || 1;
+      hideSchemeSuggestions();
       const query = document.getElementById('search-input').value.trim();
       const category = document.getElementById('category-filter').value;
       const state = document.getElementById('state-filter').value;
@@ -2173,8 +2507,39 @@
 
     // ── Search on Enter key ───────────────────────────────────────────────
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('search-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') loadSchemes(1);
+      const searchInput = document.getElementById('search-input');
+      const suggestions = document.getElementById('scheme-search-suggestions');
+      searchInput.addEventListener('input', () => {
+        clearTimeout(schemeSuggestionTimer);
+        const query = searchInput.value.trim();
+        if (query.length < 2) {
+          schemeSuggestionRequest++;
+          hideSchemeSuggestions();
+          return;
+        }
+        schemeSuggestionTimer = setTimeout(() => searchSchemeSuggestions(query), 220);
+      });
+      searchInput.addEventListener('keydown', e => {
+        const options = suggestions.querySelectorAll('[role="option"]');
+        if (e.key === 'ArrowDown' && !suggestions.hidden) {
+          e.preventDefault();
+          setActiveSchemeSuggestion(activeSchemeSuggestion + 1);
+        } else if (e.key === 'ArrowUp' && !suggestions.hidden) {
+          e.preventDefault();
+          setActiveSchemeSuggestion(activeSchemeSuggestion - 1);
+        } else if (e.key === 'Enter') {
+          if (!suggestions.hidden && activeSchemeSuggestion >= 0 && options[activeSchemeSuggestion]) {
+            e.preventDefault();
+            options[activeSchemeSuggestion].click();
+          } else {
+            applySchemeFilters();
+          }
+        } else if (e.key === 'Escape') {
+          hideSchemeSuggestions();
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.glass-search-wrap')) hideSchemeSuggestions();
       });
       // Reset page to 1 when filters change
       ['category-filter', 'state-filter'].forEach(id => {
@@ -2473,6 +2838,50 @@
     // ── Benefit Advisor & Conflict Resolution ─────────────────────────────
     var currentSchemeData = null;
 
+    function showBenefitReviewModal() {
+      var modalEl = document.getElementById('benefitAnalysisModal');
+      if (!modalEl || !window.bootstrap || !bootstrap.Modal) throw new Error('Scheme review dialog is unavailable on this page.');
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+
+    function beginBenefitReview(schemeName) {
+      if (window.YMAppleUI && typeof window.YMAppleUI.closeDetails === 'function') window.YMAppleUI.closeDetails();
+      var title = document.getElementById('comp-main-title');
+      var subtitle = document.getElementById('comp-main-subtitle');
+      var alertText = document.getElementById('comp-alt-reason');
+      var targetName = document.getElementById('comp-target-name');
+      var alternativeName = document.getElementById('comp-alt-name');
+      var alternativeLabel = document.getElementById('comp-alt-label');
+      if (title) title.innerText = 'Checking scheme';
+      if (subtitle) subtitle.innerText = 'Loading this scheme’s conflict and benefit review.';
+      if (alertText) alertText.innerText = 'Please wait while the catalog and saved profile are checked.';
+      if (targetName) targetName.innerText = schemeName || 'Selected scheme';
+      if (alternativeLabel) alternativeLabel.innerText = 'Review status';
+      if (alternativeName) alternativeName.innerText = 'Checking…';
+      showBenefitReviewModal();
+    }
+
+    function showBenefitReviewFailure(error) {
+      var title = document.getElementById('comp-main-title');
+      var subtitle = document.getElementById('comp-main-subtitle');
+      var alertText = document.getElementById('comp-alt-reason');
+      var alternativeLabel = document.getElementById('comp-alt-label');
+      var alternativeName = document.getElementById('comp-alt-name');
+      if (title) title.innerText = 'Review could not be completed';
+      if (subtitle) subtitle.innerText = 'The scheme review encountered an error.';
+      if (alertText) alertText.innerText = error && error.message ? error.message : 'Please try again.';
+      if (alternativeLabel) alternativeLabel.innerText = 'Review status';
+      if (alternativeName) alternativeName.innerText = 'Unavailable';
+      try { showBenefitReviewModal(); } catch (_) { alert('Could not open scheme review: ' + (error && error.message || 'Please try again.')); }
+    }
+
+    function fetchReviewRequest(url, options) {
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 5000);
+      return fetch(url, Object.assign({}, options || {}, { signal: controller.signal }))
+        .finally(function () { clearTimeout(timeout); });
+    }
+
     function openPortalDirect() {
       var s = currentSchemeData;
       if (s && s.applicationLink) {
@@ -2482,19 +2891,21 @@
       }
     }
 
-    async function openBenefitAnalysisDirect(schemeId) {
+    async function openBenefitAnalysisDirect(schemeId, schemePreview) {
       try {
-        // Ensure _schemes_cache is loaded for conflict/alternative lookup
-        if (!window._schemes_cache || window._schemes_cache.length < 50) {
-          const res = await fetch('/api/schemes?limit=5000', { credentials: 'include' });
-          const data = await res.json();
-          window._schemes_cache = data.schemes || [];
-        }
-
+        beginBenefitReview(schemePreview && schemePreview.name);
+      } catch (e) {
+        console.error('Could not start scheme review:', e);
+        alert('Could not open scheme review: ' + (e.message || 'Please try again.'));
+        return;
+      }
+      try {
         // Fetch specific scheme details for criteria (including conflicts)
-        const schemeRes = await fetch(`api/schemes/${schemeId}`);
+        const schemeRes = await fetchReviewRequest(`/api/schemes/${schemeId}`, { credentials: 'include' });
+        if (!schemeRes.ok) throw new Error('Scheme details could not be loaded (' + schemeRes.status + ').');
         const schemeData = await schemeRes.json();
         const scheme = schemeData.scheme;
+        if (!scheme || String(scheme.id) !== String(schemeId)) throw new Error('Scheme details were missing from the server response.');
         const criteria = scheme.criteria || {};
 
         // Build currentSchemeData with conflicts from criteria
@@ -2504,54 +2915,100 @@
           category: scheme.category,
           applicationLink: scheme.applicationLink,
           matchPercentage: 50,
-          conflicts: (criteria.mutuallyExclusiveWith || []).map(String)
+          conflicts: normalizeConflictRefs(scheme.conflicts || criteria.mutuallyExclusiveWith || scheme.mutually_exclusive_with)
         };
 
         // Directly open the benefit analysis modal
-        checkAlternatives(schemeId, scheme.category, scheme.applicationLink, scheme.name);
+        await checkAlternatives(schemeId, scheme.category, scheme.applicationLink, scheme.name);
       } catch (e) {
         console.error('Error opening benefit analysis:', e);
-        alert('Error loading scheme details. Please try again.');
+        showBenefitReviewFailure(e && e.name === 'AbortError' ? new Error('Loading scheme details timed out after 5 seconds.') : e);
       }
     }
+    window.openBenefitAnalysisDirect = openBenefitAnalysisDirect;
 
     async function applyForScheme(id) {
-      // Ensure _schemes_cache is loaded BEFORE checking alternatives
-      if (!window._schemes_cache || window._schemes_cache.length < 50) {
-        try {
-          const res = await fetch('/api/schemes?limit=5000', { credentials: 'include' });
-          const data = await res.json();
-          window._schemes_cache = data.schemes || [];
-        } catch (e) {
-          console.error('Error loading schemes:', e);
-        }
+      try {
+        const res = await fetch('/api/schemes/' + id, { credentials: 'include' });
+        if (!res.ok) throw new Error('Scheme details could not be loaded (' + res.status + ').');
+        const data = await res.json();
+        const raw = data.scheme || data;
+        if (!raw || String(raw.id) !== String(id)) throw new Error('Scheme details were missing from the server response.');
+        const criteria = raw.criteria || {};
+        currentSchemeData = Object.assign({}, raw, {
+          id: raw.id,
+          applicationLink: raw.applicationLink || raw.application_link,
+          conflicts: normalizeConflictRefs(raw.conflicts || criteria.mutuallyExclusiveWith || raw.mutually_exclusive_with)
+        });
+        if (!window._schemes_cache) window._schemes_cache = [];
+        const index = window._schemes_cache.findIndex(function (item) { return String(item.id) === String(id); });
+        if (index === -1) window._schemes_cache.push(currentSchemeData);
+        else window._schemes_cache[index] = Object.assign({}, window._schemes_cache[index], currentSchemeData);
+        await checkAlternatives(id, currentSchemeData.category, currentSchemeData.applicationLink, currentSchemeData.name);
+      } catch (e) {
+        console.error('Error opening scheme review:', e);
+        alert('Could not open scheme review: ' + (e.message || 'Please try again.'));
       }
+    }
+    window.applyForScheme = applyForScheme;
 
-      var s = currentSchemeData;
-      if (!s) {
-        var schemes = window._schemes_cache || [];
-        s = schemes.find(function (x) { return x.id == id; });
+    function normalizeConflictRefs(value) {
+      if (value == null || value === '') return [];
+      if (Array.isArray(value)) return value.map(String).map(function (item) { return item.trim(); }).filter(Boolean);
+      if (typeof value === 'object') return Object.values(value).map(String).map(function (item) { return item.trim(); }).filter(Boolean);
+      var text = String(value).trim();
+      if (!text) return [];
+      try {
+        var parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) return parsed.map(String).map(function (item) { return item.trim(); }).filter(Boolean);
+      } catch (_) { }
+      return text.split(',').map(function (item) { return item.trim().replace(/^['\"\[]+|['\"\]]+$/g, ''); }).filter(Boolean);
+    }
+
+    function loadBenefitAdvisorScores() {
+      if (!window._benefitAdvisorScoresPromise) {
+        window._benefitAdvisorScoresPromise = (async function () {
+          var controller = new AbortController();
+          var timeout = setTimeout(function () { controller.abort(); }, 5000);
+          try {
+            const res = await fetch('/api/recommendations_old', { credentials: 'include', signal: controller.signal });
+            if (res.status === 401) { window._benefitAdvisorScoresPromise = null; return { __authRequired: true }; }
+            if (!res.ok) { window._benefitAdvisorScoresPromise = null; return {}; }
+            const data = await res.json();
+            const scored = {};
+            (data.recommendations || []).concat(data.possibly_eligible || []).forEach(function (item) {
+              const score = Number(item.matchPercentage);
+              if (item.id != null && Number.isFinite(score) && score >= 0 && score <= 100) {
+                scored[String(item.id)] = score;
+              }
+            });
+            return scored;
+          } catch (e) {
+            console.warn('Benefit Advisor scores unavailable:', e);
+            window._benefitAdvisorScoresPromise = null;
+            if (e && e.name === 'AbortError') return { __timedOut: true };
+            return {};
+          } finally {
+            clearTimeout(timeout);
+          }
+        })();
       }
-      if (!s) return;
-
-      checkAlternatives(id, s.category, s.applicationLink, s.name);
+      return window._benefitAdvisorScoresPromise;
     }
 
     async function checkAlternatives(targetId, category, link, name) {
       var schemes = window._schemes_cache || [];
-      var scheme = currentSchemeData || schemes.find(function (s) { return s.id == targetId; });
-      var conflictsArray = [];
-      if (scheme && scheme.conflicts) {
-        if (Array.isArray(scheme.conflicts)) { conflictsArray = scheme.conflicts; }
-        else if (typeof scheme.conflicts === 'string') { conflictsArray = scheme.conflicts.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return s; }); }
-      }
+      var scheme = currentSchemeData && String(currentSchemeData.id) === String(targetId)
+        ? currentSchemeData : schemes.find(function (s) { return String(s.id) === String(targetId); });
+      var criteria = scheme && scheme.criteria || {};
+      var conflictsArray = normalizeConflictRefs(scheme && (scheme.conflicts || criteria.mutuallyExclusiveWith || scheme.mutually_exclusive_with));
 
       var conflictNames = [];
       for (const cid of conflictsArray) {
         var confScheme = schemes.find(function (s) { return String(s.id) === String(cid) || s.name === String(cid); });
         if (!confScheme) {
           try {
-            const res = await fetch('/api/schemes/' + cid);
+            const res = await fetchReviewRequest('/api/schemes/' + cid, { credentials: 'include' });
             if (res.ok) {
               const data = await res.json();
               const sObj = data.scheme || data;
@@ -2568,8 +3025,50 @@
       }
 
       var hasConflict = conflictsArray.length > 0;
-      var alternatives = schemes.filter(function (s) { return s.category === category && s.id != targetId; });
-      var hBox = document.getElementById('comp-icon-box'), hIcon = document.getElementById('comp-icon'), mTitle = document.getElementById('comp-main-title'), mIcon = document.getElementById('comp-main-icon'), mainTitle = document.getElementById('comp-main-title'), subTitle = document.getElementById('comp-main-subtitle'), alertBox = document.getElementById('comp-alert-box'), alertIcon = document.getElementById('comp-alert-icon'), alertText = document.getElementById('comp-alt-reason'), switchBtn = document.getElementById('comp-btn-switch'), proceedBtn = document.getElementById('comp-btn-proceed');
+      var hBox = document.getElementById('comp-icon-box'), hIcon = document.getElementById('comp-icon'), mTitle = document.getElementById('comp-main-title'), mIcon = document.getElementById('comp-main-icon'), mainTitle = document.getElementById('comp-main-title'), subTitle = document.getElementById('comp-main-subtitle'), alertBox = document.getElementById('comp-alert-box'), alertIcon = document.getElementById('comp-alert-icon'), alertText = document.getElementById('comp-alt-reason'), switchBtn = document.getElementById('comp-btn-switch'), proceedBtn = document.getElementById('comp-btn-proceed'), altLabel = document.getElementById('comp-alt-label');
+      if (!hasConflict) {
+        mainTitle.innerText = 'No recorded conflict';
+        subTitle.innerText = 'No conflict is linked to this scheme in the catalog. Checking profile scores for benefit alternatives…';
+        alertText.innerText = 'The conflict check is complete. Benefit comparison is still loading.';
+        document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Conflict status';
+        document.getElementById('comp-alt-name').innerText = 'No recorded conflict';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+        showBenefitReviewModal();
+      }
+      var advisorScores = hasConflict ? {} : await loadBenefitAdvisorScores();
+      schemes.forEach(function (s) {
+        var score = advisorScores[String(s.id)];
+        if (score === undefined) delete s.matchPercentage;
+        else s.matchPercentage = score;
+      });
+      if (scheme) {
+        var targetScore = advisorScores[String(targetId)];
+        if (targetScore === undefined) delete scheme.matchPercentage;
+        else scheme.matchPercentage = targetScore;
+      }
+      var alternatives = schemes.filter(function (s) {
+        return s.category === category && s.id != targetId && advisorScores[String(s.id)] !== undefined;
+      });
+      if (!hasConflict && advisorScores.__authRequired) {
+        hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary';
+        mTitle.innerText = 'Official page check'; mTitle.className = 'modal-title fw-bold text-dark mb-0';
+        mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+        mainTitle.innerText = 'No recorded conflict';
+        subTitle.innerText = 'The server did not recognize a signed-in profile for personalized scheme matching.';
+        alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4';
+        alertIcon.className = 'fas fa-info-circle me-2';
+        alertText.innerText = 'No conflict is recorded for this scheme. The recommendation service returned 401, so it could not evaluate benefit alternatives.';
+        switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+        document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Benefit comparison';
+        document.getElementById('comp-alt-name').innerText = 'Not evaluated';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+        showBenefitReviewModal();
+        return;
+      }
       if (hasConflict) {
         hBox.className = 'bg-danger bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-exclamation-triangle text-danger'; mTitle.innerText = 'Conflict Warning'; mTitle.className = 'modal-title fw-bold text-danger mb-0'; mIcon.className = 'fas fa-shield-alt text-danger fa-3x mb-3'; mainTitle.innerText = 'Mutual Exclusivity Conflict'; subTitle.innerText = "Applying for '" + name + "' may disqualify you from other active schemes."; alertBox.className = 'alert alert-danger small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-ban me-2'; alertText.innerHTML = '<strong>Warning:</strong> This scheme conflicts with: <span class="fw-bold">' + conflictNames.join(', ') + '</span>.'; switchBtn.innerText = 'Review Conflicting Schemes'; switchBtn.className = 'btn d-none';
         switchBtn.onclick = function () {
@@ -2578,17 +3077,37 @@
           var conf = schemes.find(function (s) { return String(s.id) === String(cId) || s.name === String(cId); });
           if (conf) showSchemeDetails(conf.id);
         };
-        proceedBtn.innerText = 'Apply Anyway';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
         document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Conflicting scheme';
         document.getElementById('comp-alt-name').innerText = conflictNames[0] || 'Conflicting Scheme';
       } else if (alternatives.length > 0) {
         var bestAlt = alternatives.reduce(function (prev, current) { return (prev.matchPercentage || 0) > (current.matchPercentage || 0) ? prev : current; });
-        if (bestAlt && (bestAlt.matchPercentage || 0) > (scheme ? (scheme.matchPercentage || 0) : 0)) {
-          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-lightbulb text-warning fa-3x mb-3'; mainTitle.innerText = 'Wait! Better Value Detected'; subTitle.innerText = 'We found a potentially more beneficial alternative for your profile.'; alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2'; alertText.innerText = "We found '" + bestAlt.name + "' in the same category (" + category + ") which might offer better coverage."; switchBtn.innerText = 'Check Recommended Scheme'; switchBtn.className = 'btn btn-primary fw-bold py-2 shadow-sm d-inline-block'; document.getElementById('comp-target-name').innerText = name; document.getElementById('comp-alt-name').innerText = bestAlt.name; switchBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); showSchemeDetails(bestAlt.id); }; proceedBtn.innerText = 'No thanks, continue with original choice';
-        } else { if (link) window.open(link, '_blank'); else showSchemeDetails(targetId); return; }
-      } else { if (link) window.open(link, '_blank'); else showSchemeDetails(targetId); return; }
-      proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.open(link, '_blank'); else alert('Application link not available.'); };
-      new bootstrap.Modal(document.getElementById('benefitAnalysisModal')).show();
+        var currentScore = advisorScores[String(targetId)];
+        if (bestAlt && currentScore !== undefined && bestAlt.matchPercentage > currentScore) {
+          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-lightbulb text-warning fa-3x mb-3'; mainTitle.innerText = 'Wait! Better Value Detected'; subTitle.innerText = 'We found a potentially more beneficial alternative for your profile.'; alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2'; alertText.innerText = "We found '" + bestAlt.name + "' in the same category (" + category + ") which might offer better coverage."; switchBtn.innerText = 'Check Recommended Scheme'; switchBtn.className = 'btn btn-primary fw-bold py-2 shadow-sm d-inline-block'; document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = 'Better match'; document.getElementById('comp-alt-name').innerText = bestAlt.name; switchBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); showSchemeDetails(bestAlt.id); }; proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        } else {
+          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+          mainTitle.innerText = currentScore === undefined ? 'No recorded conflict' : 'No higher-scoring alternative found';
+          subTitle.innerText = currentScore === undefined ? (advisorScores.__timedOut ? 'No conflict is recorded for this scheme. Profile scoring exceeded the 5-second limit.' : 'The catalog has no conflict recorded for this scheme, and a profile comparison score is unavailable.') : 'No scheme in this category scored higher for the saved profile.';
+          alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2';
+          alertText.innerText = currentScore === undefined ? (advisorScores.__timedOut ? 'The conflict check is complete. Benefit comparison took too long, so it was stopped; you can still continue to the official page.' : 'No conflicting scheme is linked in the catalog for this scheme. You can continue to its official application page.') : 'The Benefit Advisor found no better-scoring alternative among the evaluated schemes.';
+          switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+          document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = currentScore === undefined ? 'Conflict status' : 'Comparison result'; document.getElementById('comp-alt-name').innerText = currentScore === undefined ? 'No recorded conflict' : 'No better match found';
+          proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        }
+      } else {
+        hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+        mainTitle.innerText = advisorScores[String(targetId)] === undefined ? 'No recorded conflict' : 'No higher-scoring alternative found';
+        subTitle.innerText = advisorScores[String(targetId)] === undefined ? (advisorScores.__timedOut ? 'No conflict is recorded for this scheme. Profile scoring exceeded the 5-second limit.' : 'The catalog has no conflict recorded for this scheme, and a profile comparison score is unavailable.') : 'No other evaluated scheme in this category scored higher.';
+        alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2';
+        alertText.innerText = advisorScores[String(targetId)] === undefined ? (advisorScores.__timedOut ? 'The conflict check is complete. Benefit comparison took too long, so it was stopped; you can still continue to the official page.' : 'No conflicting scheme is linked in the catalog for this scheme. You can continue to its official application page.') : 'The Benefit Advisor found no better-scoring alternative among the evaluated schemes.';
+        switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+        document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = advisorScores[String(targetId)] === undefined ? 'Conflict status' : 'Comparison result'; document.getElementById('comp-alt-name').innerText = advisorScores[String(targetId)] === undefined ? 'No recorded conflict' : 'No better match found';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+      }
+      proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+      showBenefitReviewModal();
     }
 
     // ── Portal Helper ─────────────────────────────────────────────────────
@@ -3158,35 +3677,68 @@
             style="padding:7px 18px;border-radius:9px;border:1.5px solid #e2e8f0;background:#fff;font-size:13px;font-weight:600;color:#64748b;cursor:pointer;font-family:inherit;">Close</button>
           <button id="modal-apply-btn"
             style="padding:7px 20px;border-radius:9px;border:none;background:#f97316;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:inherit;"
-            onclick="applyForScheme(currentSchemeId)">
-            View and Apply
+            onclick="openPortalDirect()">
+            View on Official Page
           </button>
         </div>
       </div>
     </div>
   </div>
 
+  <style>
+    #benefitAnalysisModal .modal-dialog{width:calc(100% - 32px);max-width:800px}
+    #benefitAnalysisModal .ym-advisor-card{max-height:calc(100vh - 32px);border-radius:32px!important}
+    #benefitAnalysisModal .ym-advisor-body{padding:22px 32px 28px!important}
+    #benefitAnalysisModal .ym-advisor-brand{margin-bottom:24px}
+    #benefitAnalysisModal .ym-advisor-logo{width:58px;height:56px;margin-bottom:7px;border-radius:15px;font-size:25px}
+    #benefitAnalysisModal .ym-advisor-brand-name{margin-bottom:5px;font-size:14px}
+    #benefitAnalysisModal .ym-advisor-brandline{gap:16px;font-size:12px}
+    #benefitAnalysisModal .ym-advisor-brandline:before,#benefitAnalysisModal .ym-advisor-brandline:after{width:58px}
+    #benefitAnalysisModal .ym-advisor-heading{gap:16px;padding:0 10px;margin-bottom:24px}
+    #benefitAnalysisModal #comp-icon-box{display:grid!important;place-items:center!important;align-self:center;width:72px!important;height:72px!important;flex:0 0 72px;margin:0!important;padding:0!important;line-height:1;border-radius:18px!important}
+    #benefitAnalysisModal #comp-icon{display:block;font-size:34px;line-height:1;margin:0!important}
+    #benefitAnalysisModal .ym-advisor-heading-copy{padding-left:20px}
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-title{font-size:1.55rem!important}
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle{font-size:1rem}
+    #benefitAnalysisModal .ym-advisor-close{top:18px;right:18px;width:44px;height:44px;font-size:17px}
+    #benefitAnalysisModal #comp-alert-box{gap:14px;padding:14px 18px!important;border-radius:18px!important;margin-bottom:22px!important}
+    #benefitAnalysisModal #comp-alert-icon{width:36px;height:36px;flex-basis:36px;font-size:17px}
+    #benefitAnalysisModal #comp-alert-text-label{font-size:.95rem!important}
+    #benefitAnalysisModal #comp-alt-reason{font-size:.92rem!important}
+    #benefitAnalysisModal .ym-advisor-section-label{margin-bottom:9px;font-size:11px}
+    #benefitAnalysisModal .ym-advisor-comparison{padding:14px!important;border-radius:20px!important;margin-bottom:24px!important}
+    #benefitAnalysisModal .ym-advisor-options{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:10px}
+    #benefitAnalysisModal .ym-advisor-option{min-height:132px;padding:16px;border-radius:18px}
+    #benefitAnalysisModal .ym-advisor-option-label{margin-bottom:11px;font-size:11px}
+    #benefitAnalysisModal .ym-advisor-option-name{font-size:1rem!important}
+    #benefitAnalysisModal .ym-advisor-flow{width:42px;height:42px;font-size:20px}
+    #benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:76px;padding:13px 24px!important;border-radius:21px!important;font-size:1rem!important}
+    @media(max-width:700px){#benefitAnalysisModal .modal-dialog{width:calc(100% - 20px);margin:10px auto}#benefitAnalysisModal .ym-advisor-body{padding:20px 18px 22px!important}#benefitAnalysisModal .ym-advisor-brand{margin-bottom:20px}#benefitAnalysisModal .ym-advisor-heading{gap:11px;padding:0 2px;margin-bottom:20px}#benefitAnalysisModal #comp-icon-box{width:58px!important;height:58px!important;flex-basis:58px}#benefitAnalysisModal #comp-icon{font-size:27px}#benefitAnalysisModal .ym-advisor-heading-copy{padding-left:13px}#benefitAnalysisModal .ym-advisor-heading #comp-main-title{font-size:1.2rem!important}#benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle{font-size:.85rem}#benefitAnalysisModal .ym-advisor-options{grid-template-columns:1fr;gap:7px}#benefitAnalysisModal .ym-advisor-option{min-height:unset;padding:13px}#benefitAnalysisModal .ym-advisor-flow{width:32px;height:32px;font-size:15px}#benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:62px;padding:12px!important;font-size:.92rem!important}}
+  </style>
   <!-- Benefit Advisor & Conflict Resolution Modal -->
   <div class="modal fade" id="benefitAnalysisModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content" style="border-radius:16px;border:none;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
-        <div class="modal-body p-4">
-          <!-- Icon Box -->
-          <div id="comp-icon-box" class="bg-primary bg-opacity-10 p-2 rounded-3"
-            style="width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-            <i id="comp-icon" class="fas fa-balance-scale text-primary fa-lg"></i>
+      <div class="modal-content ym-advisor-card">
+        <div class="modal-body p-4 ym-advisor-body">
+          <button type="button" class="ym-advisor-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+          <div class="ym-advisor-brand">
+            <div class="ym-advisor-logo">YM</div>
+            <div class="ym-advisor-brand-name">YOJANAMITRA</div>
+            <div class="ym-advisor-brandline">SCHEME REVIEW</div>
           </div>
-
-          <!-- Header -->
-          <div class="text-center mb-3">
-            <i id="comp-main-icon" class="fas fa-lightbulb text-warning fa-3x mb-3"></i>
-            <h5 id="comp-main-title" class="fw-bold mb-1" style="font-size:1.1rem;">Better Value Detected</h5>
-            <p id="comp-main-subtitle" class="text-muted mb-0" style="font-size:0.875rem;">We found a potentially more
-              beneficial alternative for your profile.</p>
+          <div class="ym-advisor-heading">
+            <div id="comp-icon-box" class="bg-primary bg-opacity-10 rounded-4 ym-advisor-iconbox">
+              <i id="comp-icon" class="fas fa-balance-scale text-primary"></i>
+            </div>
+            <div class="ym-advisor-heading-copy">
+              <h5 id="comp-main-title" class="fw-bold">Better Value Detected</h5>
+              <p id="comp-main-subtitle" class="text-muted">We found a potentially more beneficial alternative for your profile.</p>
+              <i id="comp-main-icon" class="fas fa-lightbulb" aria-hidden="true" style="display:none"></i>
+            </div>
           </div>
 
           <!-- Alert Box -->
-          <div id="comp-alert-box" class="alert alert-info small text-start border-0 shadow-sm mb-3" role="alert">
+          <div id="comp-alert-box" class="alert alert-info small text-start border-0 shadow-sm mb-3 ym-advisor-alert" role="alert">
             <div style="display:flex;align-items:start;gap:8px;">
               <i id="comp-alert-icon" class="fas fa-info-circle me-2 mt-1"></i>
               <div>
@@ -3197,20 +3749,23 @@
           </div>
 
           <!-- Scheme Comparison -->
-          <div class="bg-light rounded-3 p-3 mb-3" style="font-size:0.85rem;">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="text-muted">Current Choice:</span>
-              <span id="comp-target-name" class="fw-bold text-end" style="max-width:55%;font-size:0.8rem;"></span>
-            </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="text-muted">Recommended:</span>
-              <span id="comp-alt-name" class="fw-bold text-end"
-                style="max-width:55%;font-size:0.8rem;color:#1a56db;"></span>
+          <div class="ym-advisor-section-label">SCHEME COMPARISON</div>
+          <div class="ym-advisor-comparison mb-3">
+            <div class="ym-advisor-options">
+              <div class="ym-advisor-option">
+                <span class="ym-advisor-option-label">Your selection</span>
+                <span id="comp-target-name" class="fw-bold ym-advisor-option-name"></span>
+              </div>
+              <div class="ym-advisor-flow"><i class="fas fa-arrow-right"></i></div>
+              <div class="ym-advisor-option recommended">
+                <span id="comp-alt-label" class="ym-advisor-option-label">Recommended</span>
+                <span id="comp-alt-name" class="fw-bold ym-advisor-option-name"></span>
+              </div>
             </div>
           </div>
 
           <!-- Action Buttons -->
-          <div class="d-flex gap-2">
+          <div class="d-flex gap-2 ym-advisor-actions">
             <button id="comp-btn-switch" class="btn btn-primary flex-fill fw-bold py-2 shadow-sm"
               style="border-radius:10px;font-size:0.9rem;">
               Check Recommended
@@ -3666,7 +4221,7 @@ void main() {
   <script src="js/ai_toggle.js?v=3"></script>
   <script src="js/mobile_menu.js?v=2"></script>
   <script src="js/ym-chat-theme.js"></script>
-  <script src="js/ym-core.js?v=5"></script>
+  <script src="js/ym-core.js?v=9"></script>
   <script src="js/ym-apple-select.js"></script>
   <script>
     (function syncAllSchemesAccountAction() {

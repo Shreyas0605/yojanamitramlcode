@@ -627,8 +627,9 @@
   // ── Utility ───────────────────────────────────────────────────────────────
 
   function escapeHtml(str) {
+    const clean = window.YMDecodePlain ? window.YMDecodePlain(str) : String(str == null ? '' : str);
     const div = document.createElement('div');
-    div.textContent = str;
+    div.textContent = clean;
     return div.innerHTML;
   }
 

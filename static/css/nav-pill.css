@@ -35,3 +35,11 @@
 .ym-nav-pill .tp-lang{display:flex!important;align-items:center!important;gap:9px!important;padding:9px 10px!important;border-radius:9px!important;background:transparent!important;color:#e5e7eb!important;font-family:inherit!important;font-size:13px!important;font-weight:500!important;cursor:pointer}
 .ym-nav-pill .tp-lang:hover,.ym-nav-pill .tp-lang.active{background:rgba(242,122,46,.14)!important;color:#ffad70!important}
 .ym-nav-pill .tp-divider{height:1px!important;margin:4px 0!important;background:rgba(255,255,255,.1)!important}
+:root[data-theme="light"] .ym-nav-pill .ym-guide-button{background:rgba(15,23,42,.08)!important;border-color:rgba(15,23,42,.18)!important;color:#c2410c!important}
+:root[data-theme="light"] .ym-nav-pill .ym-theme-switch,:root[data-theme="light"] .ym-nav-pill .ym-pill-switch{background:rgba(15,23,42,.10)!important;border-color:rgba(15,23,42,.18)!important}
+:root[data-theme="light"] .ym-nav-pill .ym-theme-switch .knob,:root[data-theme="light"] .ym-nav-pill .ym-pill-switch .knob{background:#ffffff!important;box-shadow:0 2px 6px rgba(15,23,42,.24)!important}
+:root[data-theme="light"] .ym-nav-pill .ym-theme-switch .ic,:root[data-theme="light"] .ym-nav-pill .ym-pill-switch svg{stroke:#c2410c!important}
+:root[data-theme="light"] .ym-nav-pill .ym-pill-palette,:root[data-theme="light"] .ym-nav-pill .ym-pill-language,:root[data-theme="light"] .ym-nav-pill #translate-fab,:root[data-theme="light"] .ym-nav-pill #perf-motion-toggle{background:rgba(15,23,42,.08)!important;border-color:rgba(15,23,42,.18)!important;color:#18181b!important}
+:root[data-theme="light"] .ym-nav-pill #translate-fab svg{stroke:#18181b!important}
+:root[data-theme="light"] .ym-nav-pill .ym-pill-popover,:root[data-theme="light"] .ym-nav-pill .ym-pill-language-menu,:root[data-theme="light"] .ym-nav-pill #translate-panel,:root[data-theme="light"] .ym-nav-pill #translate-panel-header{background:rgba(255,255,255,.97)!important;border-color:rgba(15,23,42,.12)!important;color:#18181b!important;box-shadow:0 16px 38px rgba(15,23,42,.16)!important}
+:root[data-theme="light"] .ym-nav-pill .ym-pill-popover button,:root[data-theme="light"] .ym-nav-pill .ym-pill-language-menu button,:root[data-theme="light"] .ym-nav-pill .tp-lang{color:#18181b!important}

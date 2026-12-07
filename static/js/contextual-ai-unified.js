@@ -182,8 +182,9 @@
     }
 
     function renderReply(text) {
-        const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        document.getElementById('ym-body').innerHTML = `<div class="ym-result-card"><div class="ym-result-text">${esc(text)}</div></div>`;
+        const clean = window.YMDecodePlain ? window.YMDecodePlain(text) : String(text == null ? '' : text);
+        const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        document.getElementById('ym-body').innerHTML = `<div class="ym-result-card"><div class="ym-result-text">${esc(clean)}</div></div>`;
     }
 
     async function getSafeProfile() {

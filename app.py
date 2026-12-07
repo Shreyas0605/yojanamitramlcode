@@ -188,13 +188,21 @@ cloudinary.config(
 )
 
 # ----------------- Utility Functions -----------------
-def strip_markdown(text):
+def strip_markdown(text, *, preserve_list_items=False):
     """Return readable plain text for scheme fields and AI responses."""
     if not text:
         return ""
-    text = html_lib.unescape(str(text))
+    text = str(text)
+    for _ in range(5):
+        nxt = html_lib.unescape(text)
+        if nxt == text:
+            break
+        text = nxt
     text = re.sub(r'(?i)<br\s*/?>', '\n', text)
+    if preserve_list_items:
+        text = re.sub(r'(?i)<\s*/(?:li|p|div)\s*>', '\n', text)
     text = re.sub(r'<[^>]*>', '', text)
+    text = html_lib.unescape(text).replace('\xa0', ' ')
     text = re.sub(r'```(?:[\w+-]+)?\s*([\s\S]*?)```', r'\1', text)
     text = re.sub(r'(?m)^\s{0,3}#{1,6}\s*', '', text)
     text = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'\1 (\2)', text)
@@ -273,6 +281,11 @@ _DEV_GATE_TTL_S = 15 * 60  # 15-minute access session
 def enforce_dev_access_gate():
     """Require main-admin access code; each verified session lasts 15 minutes."""
     if app.config.get('TESTING') and not app.config.get('ENFORCE_DEV_GATE_IN_TESTS'):
+        return None
+    if (not os.getenv('RENDER')
+            and os.getenv('FLASK_ENV', '').lower() != 'production'
+            and request.remote_addr in ('127.0.0.1', '::1', None)
+            and (request.host or '').split(':')[0].lower() in ('localhost', '127.0.0.1')):
         return None
     path = request.path or '/'
     if path in _DEV_GATE_PUBLIC_PATHS or path.startswith(_DEV_GATE_PUBLIC_PREFIXES):
@@ -1318,8 +1331,8 @@ class Scheme(db.Model):
                 'orphanRequirement': self.orphan_requirement,
                 'tribal_requirement': self.tribal_requirement,
                 'exclusions': self.exclusions,
-                'applicationProcess': self.application_process,
-                'documentsRequired': self.documents_required
+                'applicationProcess': strip_markdown(self.application_process),
+                'documentsRequired': strip_markdown(self.documents_required, preserve_list_items=True)
             }
         }
 
@@ -1517,8 +1530,8 @@ class PendingScheme(db.Model):
                 'orphanRequirement': self.orphan_requirement or 'Any',
                 'tribalRequirement': self.tribal_requirement or 'Any',
                 'exclusions': self.exclusions,
-                'applicationProcess': self.application_process,
-                'documentsRequired': self.documents_required
+                'applicationProcess': strip_markdown(self.application_process),
+                'documentsRequired': strip_markdown(self.documents_required, preserve_list_items=True)
             },
             'status': self.status,
             'sourceId': self.source_id,
@@ -2485,6 +2498,35 @@ def delete_document(doc_id):
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
+@app.route('/api/documents/<int:doc_id>/extracted-data', methods=['PATCH', 'POST'])
+def update_document_extracted_data(doc_id):
+    user_id = _session_user_id()
+    if not user_id:
+        return jsonify({'error': 'Not logged in'}), 401
+    doc = UserDocument.query.filter_by(id=doc_id, user_id=user_id).first()
+    if not doc:
+        return jsonify({'error': 'Document not found'}), 404
+    body = request.get_json(silent=True) or {}
+    updates = body.get('extracted_data')
+    if not isinstance(updates, dict):
+        return jsonify({'error': 'extracted_data must be an object'}), 400
+    try:
+        current = json.loads(doc.extracted_data) if doc.extracted_data else {}
+        if not isinstance(current, dict):
+            current = {}
+        for k, v in updates.items():
+            key = str(k).strip()
+            if not key:
+                continue
+            current[key] = v
+        doc.extracted_data = json.dumps(current)
+        db.session.commit()
+        return jsonify({'ok': True, 'document': doc.to_dict()}), 200
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': str(e)}), 500
+
+
 @app.route('/api/documents/sync-profile', methods=['POST'])
 def sync_profile_from_vault():
     """
@@ -2511,9 +2553,20 @@ def sync_profile_from_vault():
 
     FIELD = {'gender': 'gender', 'sex': 'gender', 'date of birth': 'date_of_birth', 'dob': 'date_of_birth',
              'annual income': 'annual_family_income', 'annual family income': 'annual_family_income',
-             'caste': 'social_category', 'category': 'social_category', 'sub-caste': 'sub_caste',
+             'annual personal income': 'annual_income', 'income slab': 'income_slab',
+             'caste': 'social_category', 'category': 'social_category', 'caste category': 'social_category',
+             'sub-caste': 'sub_caste', 'religion': 'religion', 'marital status': 'marital_status',
+             'state': 'state', 'district': 'district', 'block / taluk': 'block_taluk', 'pin code': 'pin_code',
+             'address': 'address', 'residence type': 'residence_area', 'occupation': 'occupation',
+             'employment status': 'employment_status', 'education status': 'education_status',
+             'highest education level': 'education_level', 'education level': 'education_level',
+             'aadhaar available': 'has_aadhaar', 'bank account': 'has_bank_account',
+             'ration card available': 'has_ration_card', 'income certificate available': 'has_income_certificate',
+             'domicile certificate': 'has_domicile_certificate', 'indian citizen': 'is_citizen',
+             'disability status': 'is_disabled', 'disability type': 'disability_type',
              'ration card type': 'ration_card_type', 'card type': 'ration_card_type',
-             'disability percentage': 'disability_percentage', 'percentage of disability': 'disability_percentage'}
+             'disability percentage': 'disability_percentage', 'disability percentage (%)': 'disability_percentage',
+             'percentage of disability': 'disability_percentage'}
     DOC_TYPES = [('aadhaar', 'aadhaar'), ('income cert', 'income_certificate'), ('ration', 'ration_card'),
                  ('bpl card', 'ration_card'), ('passbook', 'bank_passbook'), ('bank', 'bank_passbook'),
                  ('domicile', 'domicile_certificate'), ('residence certificate', 'domicile_certificate'),
@@ -2545,7 +2598,8 @@ def sync_profile_from_vault():
         for k, v in (ex.items() if isinstance(ex, dict) else []):
             attr_id = FIELD.get(str(k).strip().lower())
             if attr_id and v not in (None, ''):
-                proposals.setdefault(attr_id, _iso_date(v) if attr_id == 'date_of_birth' else v)
+                cleaned_v = _clean_scan_value(_R.get(attr_id), v)
+                proposals.setdefault(attr_id, _iso_date(cleaned_v) if attr_id == 'date_of_birth' else cleaned_v)
 
     snap = _S.snapshot(user)
     values, skipped = {}, []
@@ -3131,12 +3185,24 @@ def get_schemes():
             Scheme.allowed_states.ilike('%"All India"%')
         )
 
-    # Text search — apply at DB level for speed when no extra Python filter needed
+    # Match every typed word independently so order and punctuation don't matter.
+    # Keep predictions and the applied results on this same query path.
     if query:
-        schemes_query = schemes_query.filter(
-            Scheme.name.ilike(f'%{query}%') |
-            Scheme.description.ilike(f'%{query}%')
-        )
+        query_tokens = re.findall(r'[a-z0-9]+', query)
+        token_aliases = {'matric': ('metric',), 'metric': ('matric',)}
+        if not query_tokens:
+            schemes_query = schemes_query.filter(Scheme.id == -1)
+        else:
+            for token in query_tokens:
+                variants = (token,) + token_aliases.get(token, ())
+                token_match = None
+                for variant in variants:
+                    variant_match = (
+                        Scheme.name.ilike(f'%{variant}%') |
+                        Scheme.description.ilike(f'%{variant}%')
+                    )
+                    token_match = variant_match if token_match is None else token_match | variant_match
+                schemes_query = schemes_query.filter(token_match)
 
     total_items = schemes_query.count()
     total_pages = max(1, (total_items + limit - 1) // limit)
@@ -3161,6 +3227,87 @@ def get_schemes():
         'total_pages': total_pages,
         'total_items': total_items,
     }), 200
+
+@app.route('/api/schemes/featured', methods=['GET'])
+def get_featured_schemes():
+    """Return a curated mix of nearest-deadline, popular, and recently added schemes."""
+    from sqlalchemy import func
+    now = datetime.utcnow()
+    picked = []
+    seen_ids = set()
+
+    def _add(scheme, tag):
+        if not scheme or scheme.id in seen_ids:
+            return
+        seen_ids.add(scheme.id)
+        snippet = strip_markdown(scheme.benefits or scheme.description or '')
+        snippet = re.sub(r'\s+', ' ', snippet).strip()
+        if len(snippet) > 135:
+            snippet = snippet[:132].rsplit(' ', 1)[0] + '...'
+        cat = strip_markdown(scheme.category or 'Government Scheme')
+        picked.append({
+            'id': scheme.id,
+            'name': strip_markdown(scheme.name or ''),
+            'role': f'{cat} · {tag}' if cat else tag,
+            'text': snippet or 'View eligibility criteria, benefits, and required documents.',
+            'tag': tag,
+        })
+
+    # 1. Nearest upcoming deadlines (when expires_at is populated)
+    expiring = (Scheme.query
+                .filter(Scheme.is_active.is_(True), Scheme.expires_at.isnot(None), Scheme.expires_at >= now)
+                .order_by(Scheme.expires_at.asc())
+                .limit(4).all())
+    for s in expiring:
+        _add(s, f"Ends {s.expires_at.strftime('%d %b')}")
+
+    # 2. Most popular / applied schemes (from application feedback & eligible match counts)
+    try:
+        pop_rows = (db.session.query(ApplicationFeedback.scheme_id, func.count(ApplicationFeedback.id).label('cnt'))
+                    .group_by(ApplicationFeedback.scheme_id)
+                    .order_by(func.count(ApplicationFeedback.id).desc())
+                    .limit(6).all())
+        for sid, _ in pop_rows:
+            _add(db.session.get(Scheme, sid), 'Popular')
+    except Exception:
+        db.session.rollback()
+
+    if len(picked) < 5:
+        try:
+            from ymcore.models import M as _YM
+            match_rows = (db.session.query(_YM.EligibilityResult.scheme_id, func.count(_YM.EligibilityResult.id).label('cnt'))
+                          .filter(_YM.EligibilityResult.status == 'eligible')
+                          .group_by(_YM.EligibilityResult.scheme_id)
+                          .order_by(func.count(_YM.EligibilityResult.id).desc())
+                          .limit(6).all())
+            for sid, _ in match_rows:
+                _add(db.session.get(Scheme, sid), 'Popular')
+        except Exception:
+            db.session.rollback()
+
+    if len(picked) < 6:
+        flagship = (Scheme.query
+                    .filter(Scheme.is_active.is_(True),
+                            Scheme.application_link.isnot(None), Scheme.application_link != '',
+                            Scheme.benefits.isnot(None), Scheme.benefits != '')
+                    .filter(Scheme.name.ilike('%Pradhan Mantri%') | Scheme.name.ilike('%PM %') | Scheme.name.ilike('%National%'))
+                    .order_by(Scheme.id.asc())
+                    .limit(6).all())
+        for s in flagship:
+            _add(s, 'Popular')
+
+    # 3. Recently added schemes
+    recent = (Scheme.query
+              .filter(Scheme.is_active.is_(True))
+              .order_by(Scheme.created_at.desc(), Scheme.id.desc())
+              .limit(8).all())
+    for s in recent:
+        if len(picked) >= 10:
+            break
+        _add(s, 'Latest')
+
+    return jsonify({'schemes': picked[:10]}), 200
+
 
 @app.route('/api/schemes/<int:scheme_id>', methods=['GET'])
 def get_scheme(scheme_id):
@@ -5762,16 +5909,257 @@ def _center_profile_scan_extract(upload):
         printed_user_id: str | None = None
         printed_user_id_confidence: float = 0.0
     store.refresh_registry()
-    schema_ids = sorted(attr.id for attr in store.REGISTRY.all())
+    attrs = sorted(store.REGISTRY.all(), key=lambda a: a.id)
+    schema_ids = [attr.id for attr in attrs]
+    schema_guide = []
+    for attr in attrs:
+        opts = [o.value for o in getattr(attr, 'options', []) or []]
+        if opts:
+            schema_guide.append(f"{attr.id} ({attr.label}: {'|'.join(opts)})")
+        else:
+            schema_guide.append(f"{attr.id} ({attr.label})")
     result = llm.generate_json(
-        system='Extract handwritten or marked answers from a YojanaMitra beneficiary profile form. Return only visible answers. Never guess unreadable or blank fields. Use canonical attribute IDs.',
+        system='Extract handwritten or marked answers from a YojanaMitra beneficiary profile form. Return only visible answers. Never guess unreadable or blank fields. Use exact canonical attribute IDs and option values.',
         prompt=('Read this scanned YojanaMitra profile form. First read the printed YojanaMitra member ID exactly as shown near the barcode, and provide its confidence separately. Then extract only clearly legible, explicitly filled answers. '
-                'Use canonical attribute IDs from this list: ' + ', '.join(schema_ids) + '. '
+                'Use exact canonical attribute IDs and allowed option values from this list: ' + '; '.join(schema_guide) + '. '
                 'For account fields use the exact keys name and mobile. Return answers as attribute_id -> typed value, confidence as attribute_id -> 0..1, printed_user_id as text or null, and printed_user_id_confidence as 0..1. '
                 'For dates use YYYY-MM-DD. For unknown/blank fields omit them. Do not infer answers or guess the member ID.'),
         schema=ProfileScan, purpose='cyber_center_profile_scan', temperature=0, max_tokens=5000, timeout=75,
         images=prepared_images, order=os.getenv('YM_LLM_ORDER'))
     return result.data, result.provider, schema_ids
+
+
+_SCAN_KEY_ALIASES = {
+    'full_name': 'name',
+    'beneficiary_name': 'name',
+    'applicant_name': 'name',
+    'mobile_number': 'mobile',
+    'phone': 'mobile',
+    'phone_number': 'mobile',
+    'annual_personal_income': 'annual_income',
+    'personal_annual_income': 'annual_income',
+    'ration_card_available': 'has_ration_card',
+    'bank_account': 'has_bank_account',
+    'aadhaar_available': 'has_aadhaar',
+    'income_certificate_available': 'has_income_certificate',
+    'caste_category': 'social_category',
+    'category': 'social_category',
+    'minority_status': 'is_minority',
+    'tribal': 'is_tribal',
+    'widow_single_woman': 'is_single_woman',
+    'widow': 'is_widow',
+    'orphan': 'is_orphan',
+    'domicile_certificate': 'has_domicile_certificate',
+    'senior_citizen_at_home': 'has_senior_citizen_at_home',
+    'farmer': 'is_farmer',
+    'own_agricultural_land': 'owns_agricultural_land',
+    'government_employee_in_family': 'govt_employee_in_family',
+    'highest_education_level': 'education_level',
+    'disability_status': 'is_disabled',
+    'documents_held': 'documents_available',
+    'own_pucca_house': 'has_pucca_house',
+    'owns_pucca_house': 'has_pucca_house',
+    'receiving_pension': 'is_pensioner',
+    'school_dropout': 'is_school_dropout',
+    'first_in_family_higher_education': 'is_first_gen_student',
+    'first_in_family_for_higher_education': 'is_first_gen_student',
+    'landless': 'is_landless',
+    'registered_bocw_worker': 'is_bocw_registered',
+    'residence_type': 'residence_area',
+    'bpl': 'is_bpl',
+    'ews': 'is_ews',
+    'student': 'is_student',
+    'unemployed': 'is_unemployed',
+    'self_employed': 'is_self_employed',
+    'senior_citizen': 'is_senior_citizen',
+}
+
+_SCAN_VALUE_ALIASES = {
+    'marital_status': {
+        'single': 'never_married',
+        'unmarried': 'never_married',
+    },
+    'income_slab': {
+        'below 1l': 'below_1l',
+        '1l-2.5l': '1l_2_5l',
+        '₹1l-2.5l': '1l_2_5l',
+        '1l - 2.5l': '1l_2_5l',
+        '1l-3l': '1l_3l',
+        '₹1l-3l': '1l_3l',
+        '3l-5l': '3l_5l',
+        '₹3l-5l': '3l_5l',
+        '5l-8l': '5l_8l',
+        '₹5l-8l': '5l_8l',
+        'above 8l': 'above_8l',
+    },
+    'education_level': {
+        'higher secondary (12th pass)': 'higher_secondary',
+        '12th pass': 'higher_secondary',
+        '12th': 'higher_secondary',
+        'secondary (10th pass)': 'secondary',
+        '10th pass': 'secondary',
+        '10th': 'secondary',
+    },
+    'education_status': {
+        'currently studying': 'pursuing',
+        'studying': 'pursuing',
+        'dropped out': 'dropped_out',
+        'never enrolled': 'never_enrolled',
+    },
+    'disability_type': {
+        'locomotor disability': 'locomotor',
+        'visual impairment': 'visual',
+        'hearing impairment': 'hearing',
+        'intellectual disability': 'intellectual',
+        'mental illness': 'mental_illness',
+        'multiple disabilities': 'multiple',
+    },
+    'social_category': {
+        'obc ii': 'obc_ii',
+        'obc-ii': 'obc_ii',
+    },
+}
+
+_SCAN_MULTI_ALIASES = {
+    'achievement_certificates': {
+        'sports': 'sports_certificate',
+        'arts': 'arts_certificate',
+        'ncc': 'ncc_certificate',
+        'nss': 'nss_certificate',
+        'merit': 'merit_certificate',
+        'participation': 'participation_certificate',
+        'ex-serviceman': 'ex_serviceman_certificate',
+        'ex serviceman': 'ex_serviceman_certificate',
+        'freedom fighter': 'freedom_fighter_certificate',
+    },
+}
+
+
+def _clean_scan_value(attr, raw_val):
+    """Coerce common form/LLM value formats to canonical attribute formats before validation."""
+    from ymcore import attributes as A
+    if attr is None or raw_val is None:
+        return raw_val
+    if attr.id == 'date_of_birth' and isinstance(raw_val, str):
+        s = raw_val.strip()
+        m = re.fullmatch(r'(\d{1,2})[/-](\d{1,2})[/-](\d{4})', s)
+        if m:
+            d, mo, y = m.groups()
+            return f'{y}-{int(mo):02d}-{int(d):02d}'
+        return s
+    if attr.type in (A.INT, A.FLOAT) and isinstance(raw_val, str):
+        cleaned = re.sub(r'[₹,\s%]', '', raw_val.strip())
+        if cleaned:
+            return cleaned
+    if attr.type == A.ENUM and isinstance(raw_val, str):
+        s = raw_val.strip()
+        low = s.lower()
+        alias_map = _SCAN_VALUE_ALIASES.get(attr.id, {})
+        if low in alias_map:
+            return alias_map[low]
+        slug = re.sub(r'[^a-z0-9]+', '_', low).strip('_')
+        valid_vals = {o.value for o in (attr.options or [])}
+        if slug in valid_vals:
+            return slug
+        for o in (attr.options or []):
+            if o.label.lower() == low:
+                return o.value
+        return s
+    if attr.type == A.MULTI:
+        items = raw_val if isinstance(raw_val, list) else [x.strip() for x in str(raw_val).split(',') if x.strip()]
+        valid_vals = {o.value for o in (attr.options or [])}
+        alias_map = _SCAN_MULTI_ALIASES.get(attr.id, {})
+        out = []
+        for item in items:
+            s = str(item).strip()
+            low = s.lower()
+            mapped = alias_map.get(low)
+            if not mapped:
+                slug = re.sub(r'[^a-z0-9]+', '_', low).strip('_')
+                if slug in valid_vals:
+                    mapped = slug
+                else:
+                    for o in (attr.options or []):
+                        if o.label.lower() == low:
+                            mapped = o.value
+                            break
+            if mapped and mapped in valid_vals and mapped not in out:
+                out.append(mapped)
+        return out
+    return raw_val
+
+
+def _normalize_profile_scan(raw_answers, raw_confidence, schema_ids):
+    """Map aliases, normalize values, validate against registry, and build review entries."""
+    from ymcore import store
+    store.refresh_registry()
+    raw_answers = raw_answers or {}
+    raw_confidence = raw_confidence or {}
+    schema_set = set(schema_ids or [])
+
+    mapped_answers = {}
+    mapped_confidence = {}
+    for raw_key, raw_val in raw_answers.items():
+        if raw_val is None or raw_val == '' or raw_val == []:
+            continue
+        key = _SCAN_KEY_ALIASES.get(raw_key, raw_key)
+        conf = float(raw_confidence.get(raw_key, raw_confidence.get(key, 0.0)) or 0.0)
+        if key not in mapped_answers or conf > mapped_confidence.get(key, 0.0):
+            mapped_answers[key] = raw_val
+            mapped_confidence[key] = conf
+
+    attr_candidates = {}
+    for key, val in mapped_answers.items():
+        if key in ('name', 'mobile'):
+            continue
+        attr = store.REGISTRY.get(key)
+        attr_candidates[key] = _clean_scan_value(attr, val)
+
+    valid_attrs, attr_errors = store.validate_values(attr_candidates)
+    entries = []
+    normalized_answers = {}
+
+    for key, raw_val in mapped_answers.items():
+        conf = round(float(mapped_confidence.get(key, 0.0)), 2)
+        if key == 'name':
+            s = str(raw_val).strip()[:100]
+            ok = len(s) >= 2
+            normalized_answers[key] = s
+            entries.append({
+                'key': 'name', 'label': 'Full Name', 'value': s, 'display': s,
+                'confidence': conf, 'confident': bool(ok and conf >= 0.9),
+                'valid': ok, 'error': None if ok else 'Name is too short',
+            })
+        elif key == 'mobile':
+            m = ''.join(ch for ch in str(raw_val) if ch.isdigit() or ch == '+')
+            ok = 10 <= len(m.lstrip('+')) <= 15
+            normalized_answers[key] = m or str(raw_val)
+            entries.append({
+                'key': 'mobile', 'label': 'Mobile Number', 'value': m or str(raw_val), 'display': m or str(raw_val),
+                'confidence': conf, 'confident': bool(ok and conf >= 0.9),
+                'valid': ok, 'error': None if ok else 'Invalid mobile number',
+            })
+        elif key in valid_attrs:
+            attr = store.REGISTRY.get(key)
+            val = valid_attrs[key]
+            normalized_answers[key] = val
+            entries.append({
+                'key': key, 'label': attr.label if attr else key,
+                'value': val, 'display': store.display_value(attr, val),
+                'confidence': conf, 'confident': bool(conf >= 0.9),
+                'valid': True, 'error': None,
+            })
+        elif key in schema_set or key in attr_errors:
+            attr = store.REGISTRY.get(key)
+            val = attr_candidates.get(key, raw_val)
+            normalized_answers[key] = val
+            entries.append({
+                'key': key, 'label': attr.label if attr else key,
+                'value': val, 'display': ', '.join(map(str, val)) if isinstance(val, list) else str(val),
+                'confidence': conf, 'confident': False,
+                'valid': False, 'error': attr_errors.get(key, 'Needs manual review'),
+            })
+    return normalized_answers, mapped_confidence, entries
 
 
 def _center_profile_member_number(value):
@@ -5780,22 +6168,34 @@ def _center_profile_member_number(value):
     return int(match.group(1)) if match else None
 
 
-def _save_center_profile_scan(access, user, answers, confidence, schema_ids, provider):
+def _save_center_profile_scan(access, user, answers, confidence, schema_ids, provider, selected_keys=None, overrides=None):
     from ymcore import store
     confidence = confidence or {}
-    answers = answers or {}
+    answers = dict(answers or {})
+    if isinstance(overrides, dict):
+        store.refresh_registry()
+        for k, v in overrides.items():
+            if k in ('name', 'mobile'):
+                answers[k] = v
+            elif k in schema_ids:
+                answers[k] = _clean_scan_value(store.REGISTRY.get(k), v)
+    selected_set = set(selected_keys) if selected_keys is not None else None
+    def _is_selected(k):
+        if selected_set is not None:
+            return k in selected_set
+        return float(confidence.get(k, 0)) >= 0.9
     values = {key: value for key, value in answers.items()
-              if key in schema_ids and float(confidence.get(key, 0)) >= 0.9}
+              if key in schema_ids and _is_selected(key)}
     valid, errors = store.validate_values(values)
     if errors:
         values = {key: value for key, value in valid.items() if key not in errors}
     account_fields = []
     scanned_name = answers.get('name')
-    if float(confidence.get('name', 0)) >= 0.9 and isinstance(scanned_name, str) and len(scanned_name.strip()) >= 2:
+    if _is_selected('name') and isinstance(scanned_name, str) and len(scanned_name.strip()) >= 2:
         user.name = scanned_name.strip()[:100]
         account_fields.append('name')
     scanned_mobile = answers.get('mobile')
-    if float(confidence.get('mobile', 0)) >= 0.9 and scanned_mobile:
+    if _is_selected('mobile') and scanned_mobile:
         mobile = ''.join(ch for ch in str(scanned_mobile) if ch.isdigit() or ch == '+')
         if 10 <= len(mobile.lstrip('+')) <= 15:
             user.mobile = mobile
@@ -5804,10 +6204,11 @@ def _save_center_profile_scan(access, user, answers, confidence, schema_ids, pro
                                  context={'via': 'cyber_center_profile_scan', 'local_admin_id': access.id}) if values else {'changed': []}
     if not values:
         db.session.commit()
-    _record_center_activity(access, user, 'profile_scan', item_count=len(saved.get('changed', [])),
-                            review_count=len(answers) - len(values))
+    _record_center_activity(access, user, 'profile_scan', item_count=len(saved.get('changed', [])) + len(account_fields),
+                            review_count=max(0, len(answers) - len(values) - len(account_fields)))
     return {'ok': True, 'member_id': f'YM-{user.id:06d}',
             'saved': saved.get('changed', []) + account_fields,
+            'saved_count': len(saved.get('changed', [])) + len(account_fields),
             'needs_review': [key for key in answers if key not in values and key not in account_fields],
             'provider': provider}
 
@@ -5840,9 +6241,10 @@ def center_profile_scan_preview():
         if user is None or not _center_owns_user(access, user):
             return jsonify({'error': 'No beneficiary account was found for the member ID read from the form.' if detected_number else 'user_not_found',
                             'printed_user_id': extracted.printed_user_id}), 404
+        norm_answers, norm_confidence, entries = _normalize_profile_scan(extracted.answers, extracted.confidence, schema_ids)
         serializer = URLSafeTimedSerializer(app.config['SECRET_KEY'], salt='ym-center-profile-scan-confirm')
         token = serializer.dumps({'admin_id': access.id, 'user_id': user.id,
-                                  'answers': extracted.answers, 'confidence': extracted.confidence,
+                                  'answers': norm_answers, 'confidence': norm_confidence,
                                   'schema_ids': schema_ids, 'provider': provider})
         detected_id = f'YM-{detected_number:06d}' if detected_number is not None else None
         typed_id = f'YM-{typed_number:06d}' if typed_number is not None else None
@@ -5851,7 +6253,8 @@ def center_profile_scan_preview():
                         'id_source': 'printed' if detected_number is not None else 'manual_fallback',
                         'detected_member_id': detected_id,
                         'typed_id_differs': bool(detected_id and typed_id and detected_id != typed_id),
-                        'recognized_fields': len(extracted.answers or {})}), 200
+                        'recognized_fields': len(entries),
+                        'entries': entries}), 200
     except ValueError as exc:
         return jsonify({'error': str(exc)}), 400
     except Exception as exc:
@@ -5885,8 +6288,15 @@ def center_profile_scan_confirm():
     if user is None or not _center_owns_user(access, user):
         return jsonify({'error': 'The beneficiary account no longer exists.'}), 404
     try:
+        selected_keys = body.get('selected_keys')
+        if not isinstance(selected_keys, list):
+            selected_keys = None
+        overrides = body.get('overrides')
+        if not isinstance(overrides, dict):
+            overrides = None
         result = _save_center_profile_scan(access, user, pending.get('answers'), pending.get('confidence'),
-                                           pending.get('schema_ids') or [], pending.get('provider'))
+                                           pending.get('schema_ids') or [], pending.get('provider'),
+                                           selected_keys=selected_keys, overrides=overrides)
         return jsonify(result), 200
     except store.ProfileValidationError as exc:
         db.session.rollback()
@@ -6119,7 +6529,7 @@ def center_user_eligible_schemes(member_id):
     user = _center_target(member_id, access)
     if user is None:
         return jsonify({'error': 'user_not_found'}), 404
-    from ymcore import pipeline, sheets
+    from ymcore import pipeline, segment, sheets
     matches = pipeline.run_matches(user, sync_budget_s=0, allow_llm=False, question_limit=None)
     schemes = []
     for item in matches.get('eligible', []):
@@ -6127,16 +6537,28 @@ def center_user_eligible_schemes(member_id):
         docs = detail.get('documents') or []
         requirements = [{'name': str(doc.get('name') or '').strip(), 'mandatory': bool(doc.get('mandatory', True))}
                         for doc in docs if doc.get('name')]
-        if not requirements:
-            raw = detail.get('documents_required') or ''
-            requirements = [{'name': part.strip(' •-\t'), 'mandatory': True}
-                            for part in str(raw).replace('\r', '').split('\n') if part.strip(' •-\t')]
-        schemes.append({'id': item['id'], 'name': item['name'], 'category': item.get('category'),
-                        'description': item.get('description') or detail.get('summary') or '',
+        seen_docs = {re.sub(r'[^a-z0-9]+', ' ', r['name'].lower()).strip() for r in requirements}
+        raw_docs = detail.get('documents_required') or ''
+        for part in str(raw_docs).replace('\r', '').split('\n'):
+            doc_name = part.strip(' •-\t')
+            if not doc_name:
+                continue
+            doc_key = re.sub(r'[^a-z0-9]+', ' ', doc_name.lower()).strip()
+            if doc_key and doc_key not in seen_docs:
+                seen_docs.add(doc_key)
+                requirements.append({'name': doc_name, 'mandatory': True})
+        raw_benefits = segment.html_to_text(item.get('benefits') or detail.get('benefits') or '')
+        benefits_list = [ln.lstrip('•-* ').strip() for ln in raw_benefits.splitlines() if ln.strip()]
+        if not benefits_list and raw_benefits.strip():
+            benefits_list = [raw_benefits.strip()]
+        desc_clean = segment.clean(item.get('description') or detail.get('summary') or '')
+        short_desc = (desc_clean[:177].rsplit(' ', 1)[0] + '...') if len(desc_clean) > 180 else desc_clean
+        schemes.append({'id': item['id'], 'name': segment.clean(item['name']), 'category': segment.clean(item.get('category') or ''),
+                        'description': short_desc, 'benefits': benefits_list,
                         'documents': requirements, 'application_link': detail.get('application_link')})
     _record_center_activity(access, user, 'eligible_list', item_count=len(schemes))
     return jsonify({'user': {'id': user.id, 'member_id': sheets.member_id(user),
-                             'name': user.name, 'email': user.email},
+                             'name': user.name, 'email': user.email, 'state': getattr(user, 'state', None)},
                     'summary': matches.get('summary', {}), 'eligible_schemes': schemes}), 200
 
 
@@ -7855,7 +8277,54 @@ def init_db():
             scheme_count = Scheme.query.count()
         print(f"Current scheme count: {scheme_count}")
         db.session.commit()
+        _sync_required_documents_from_json()
         print("Database initialized successfully!")
+
+
+def _sync_required_documents_from_json():
+    """Populate Scheme.documents_required from bundled MyScheme JSON when missing (e.g. fresh deploy DB)."""
+    try:
+        populated = Scheme.query.filter(Scheme.documents_required.isnot(None), Scheme.documents_required != '').count()
+        if populated >= 100:
+            return
+        json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'myscheme_required_documents_all_schemes.json')
+        if not os.path.isfile(json_path):
+            return
+        with open(json_path, 'r', encoding='utf-8') as fh:
+            data = json.load(fh)
+        def _norm_n(s):
+            return re.sub(r'[^a-z0-9]+', ' ', str(s or '').lower()).strip()
+        def _slug(u):
+            m = re.search(r'/schemes/([^/?#]+)', str(u or '').lower())
+            return m.group(1) if m else ''
+        by_slug, by_name = {}, {}
+        for item in data.get('schemes', []):
+            docs = item.get('documents_required')
+            if not isinstance(docs, list) or not docs:
+                continue
+            cleaned = [re.sub(r'\s+', ' ', str(d).strip()) for d in docs if str(d).strip()]
+            if not cleaned:
+                continue
+            val = '\n'.join(cleaned)
+            sl = (_slug(item.get('scheme_url')) or str(item.get('slug') or '')).strip().lower()
+            if sl:
+                by_slug[sl] = val
+            nm = _norm_n(item.get('scheme_name'))
+            if nm:
+                by_name[nm] = val
+        updated = 0
+        for s in Scheme.query.all():
+            sl = _slug(s.application_link)
+            val = by_slug.get(sl) if sl in by_slug else by_name.get(_norm_n(s.name))
+            if val and (s.documents_required or '').strip() != val:
+                s.documents_required = val
+                updated += 1
+        if updated:
+            db.session.commit()
+            print(f"Synced documents_required for {updated} schemes.")
+    except Exception as exc:
+        db.session.rollback()
+        print(f"Document sync skipped: {exc}")
 
 
 def _load_bundled_scheme_catalog():

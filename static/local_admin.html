@@ -69,18 +69,96 @@
     .profile-scan-loading .ym-rt-loader{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:#f4f4f5;font:700 16px ui-monospace,monospace}
     .profile-scan-loading .ym-rt-char{display:inline-block;white-space:pre;animation:ym-profile-char-in .36s cubic-bezier(.21,.47,.32,.98) both}
     .profile-scan-loading .ym-rt-shimmer{background-image:linear-gradient(90deg,#e4e4e7 0%,#e4e4e7 32%,#fff 50%,#e4e4e7 68%,#e4e4e7 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ym-profile-shimmer 2.2s linear infinite}
-    .profile-scan-confirm{margin-top:14px;padding:15px 16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.055);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    .profile-scan-confirm{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.64);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif}
     .profile-scan-confirm[hidden]{display:none}
-    .profile-scan-confirm p{margin:0;color:#f5f5f7;font-size:14px;font-weight:650;line-height:1.5}
-    .profile-scan-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
-    .profile-scan-confirm-actions button{min-width:82px;min-height:40px;padding:9px 16px;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(255,255,255,.09);color:#f5f5f7;font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;transition:transform .15s,background .15s,opacity .15s}
+    .apple-modal-card{width:100%;max-width:740px;max-height:86vh;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:#161618;box-shadow:0 28px 64px rgba(0,0,0,.58);overflow:hidden}
+    .apple-review-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .apple-review-title{margin:0;color:#f5f5f7;font-size:16px;font-weight:650;letter-spacing:-.01em}
+    .apple-review-sub{margin:3px 0 0;color:#a1a1aa;font-size:12.5px}
+    .apple-review-head-right{display:flex;align-items:center;gap:10px}
+    .apple-review-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .apple-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+    .apple-pill-ok{background:rgba(48,209,88,.16);color:#30d158}
+    .apple-pill-warn{background:rgba(255,159,10,.16);color:#ff9f0a}
+    .apple-close-x{width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#e4e4e7;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .apple-close-x:hover{background:rgba(255,255,255,.16)}
+    .apple-table-head{display:grid;grid-template-columns:1.1fr 1.4fr 118px;gap:12px;padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.08);color:#8e8e93;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .apple-review-list{flex:1;overflow-y:auto;padding:0 20px}
+    .apple-review-row{display:grid;grid-template-columns:1.1fr 1.4fr 118px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);transition:opacity .15s,background .15s}
+    .apple-review-row:last-child{border-bottom:none}
+    .apple-review-row.is-uncertain{background:rgba(255,159,10,.05);margin:0 -20px;padding:11px 20px}
+    .apple-review-row.is-rejected{opacity:.52}
+    .apple-review-field{min-width:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .apple-review-label{color:#a1a1aa;font-size:13px;font-weight:500}
+    .apple-conf-tag{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:rgba(48,209,88,.14);color:#30d158}
+    .apple-conf-tag.low{background:rgba(255,159,10,.18);color:#ff9f0a}
+    .apple-conf-tag.err{background:rgba(255,69,58,.18);color:#ff453a}
+    .apple-review-val-wrap{min-width:0}
+    .apple-review-val{color:#f5f5f7;font-size:13.5px;font-weight:600;word-break:break-word}
+    .apple-edit-input{width:100%;padding:6px 10px;border-radius:9px;border:1px solid #0a84ff;background:rgba(255,255,255,.08);color:#f5f5f7;font:500 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;outline:none}
+    .apple-toggle-group{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px}
+    .apple-mark-btn{width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#a1a1aa;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s,background .15s,color .15s,border-color .15s}
+    .apple-mark-btn:hover{transform:scale(1.07)}
+    .apple-mark-btn.tick.active{background:#30d158;border-color:#30d158;color:#061b0b;box-shadow:0 3px 10px rgba(48,209,88,.28)}
+    .apple-mark-btn.cross.active{background:#ff453a;border-color:#ff453a;color:#fff;box-shadow:0 3px 10px rgba(255,69,58,.26)}
+    .apple-mark-btn.edit.active{background:#0a84ff;border-color:#0a84ff;color:#fff}
+    .apple-mark-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+    .profile-scan-confirm-actions{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02)}
+    .profile-scan-confirm-actions button{min-width:96px;min-height:38px;padding:8px 16px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(255,255,255,.08);color:#f5f5f7;font:600 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;cursor:pointer;transition:transform .15s,background .15s,opacity .15s}
     .profile-scan-confirm-actions button:hover{transform:translateY(-1px);background:rgba(255,255,255,.15)}
-    .profile-scan-confirm-actions .confirm-yes{border-color:transparent;background:#0a84ff;color:#fff;box-shadow:0 4px 14px rgba(10,132,255,.25)}
-    .profile-scan-confirm-actions .confirm-yes:hover{background:#168cff}
-    .profile-scan-confirm-actions button:disabled{opacity:.55;cursor:wait;transform:none}
-    .light-theme .profile-scan-confirm{border-color:rgba(20,20,24,.12);background:rgba(255,255,255,.78)}
-    .light-theme .profile-scan-confirm p{color:#201d19}
-    .light-theme .profile-scan-confirm-actions .confirm-no{background:#e9e9eb;color:#1c1c1e}
+    .profile-scan-confirm-actions .confirm-yes{border-color:transparent;background:#f5f5f7;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+    .profile-scan-confirm-actions .confirm-yes:hover{background:#fff}
+    .profile-scan-confirm-actions button:disabled{opacity:.5;cursor:wait;transform:none}
+    @media (max-width:640px){.apple-table-head{display:none}.apple-review-row{grid-template-columns:1fr;gap:8px}.apple-toggle-group{justify-content:flex-start}}
+    .light-theme .apple-modal-card{border-color:rgba(20,20,24,.12);background:#fff;box-shadow:0 24px 56px rgba(0,0,0,.18)}
+    .light-theme .apple-review-head,.light-theme .profile-scan-confirm-actions{border-color:rgba(20,20,24,.1)}
+    .light-theme .apple-review-title,.light-theme .apple-review-val,.light-theme .apple-edit-input{color:#1c1c1e}
+    .light-theme .apple-review-sub,.light-theme .apple-review-label{color:#6e6e73}
+    .light-theme .apple-review-row{border-bottom-color:rgba(20,20,24,.08)}
+    .light-theme .apple-mark-btn,.light-theme .apple-close-x{border-color:rgba(20,20,24,.15);background:#f2f2f7;color:#52525b}
+    .light-theme .apple-edit-input{background:#f2f2f7}
+    .light-theme .profile-scan-confirm-actions .confirm-no{background:#e5e5ea;color:#1c1c1e;border-color:transparent}
+    .light-theme .profile-scan-confirm-actions .confirm-yes{background:#0a84ff;color:#fff}
+    .apple-docs-picker{margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(28,28,30,.62);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif}
+    .apple-docs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .apple-docs-title{font-size:13.5px;font-weight:650;color:#f5f5f7;letter-spacing:-.01em}
+    .apple-docs-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .apple-seg-btn{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#e4e4e7;font:600 12px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;cursor:pointer;transition:background .15s}
+    .apple-seg-btn:hover{background:rgba(255,255,255,.14)}
+    .apple-print-pill{padding:7px 15px;border-radius:999px;border:none;background:#0a84ff;color:#fff;font:600 12.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(10,132,255,.28);display:inline-flex;align-items:center;gap:6px;transition:background .15s,opacity .15s}
+    .apple-print-pill:hover{background:#168cff}
+    .apple-print-pill:disabled{opacity:.45;cursor:not-allowed}
+    .apple-search-wrap{position:relative;margin-bottom:12px}
+    .apple-search-box{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);transition:border-color .15s,background .15s}
+    .apple-search-box:focus-within{border-color:#0a84ff;background:rgba(255,255,255,.09)}
+    .apple-search-box i{color:#8e8e93;font-size:13px}
+    .apple-search-input{flex:1;min-width:0;border:none;background:transparent;color:#f5f5f7;font:500 13.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;outline:none}
+    .apple-search-input::placeholder{color:#8e8e93}
+    .apple-search-clear{border:none;background:rgba(255,255,255,.12);color:#d4d4d8;width:20px;height:20px;border-radius:999px;font-size:12px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+    .apple-search-clear.visible{display:inline-flex}
+    .apple-predict-dd{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;max-height:250px;overflow-y:auto;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(28,28,30,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+    .apple-predict-dd[hidden]{display:none}
+    .apple-predict-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 14px;border:none;border-bottom:1px solid rgba(255,255,255,.07);background:transparent;color:#f5f5f7;cursor:pointer;font-family:inherit;transition:background .12s}
+    .apple-predict-item:last-child{border-bottom:none}
+    .apple-predict-item:hover{background:rgba(10,132,255,.16)}
+    .apple-predict-name{font-size:13px;font-weight:600;color:#f5f5f7}
+    .apple-predict-meta{font-size:11.5px;color:#8e8e93;margin-top:2px}
+    .apple-predict-badge{font-size:10.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:rgba(48,209,88,.15);color:#30d158;flex-shrink:0}
+    .apple-predict-badge.all{background:rgba(255,255,255,.1);color:#a1a1aa}
+    .apple-docs-list{border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.025);max-height:360px;overflow-y:auto}
+    .apple-doc-row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;transition:background .12s}
+    .apple-doc-row:last-child{border-bottom:none}
+    .apple-doc-row:hover{background:rgba(255,255,255,.04)}
+    .apple-doc-row input[type="checkbox"]{width:17px;height:17px;margin-top:2px;accent-color:#0a84ff;cursor:pointer;flex-shrink:0}
+    .apple-doc-name{font-size:13.5px;font-weight:600;color:#f5f5f7}
+    .apple-doc-meta{font-size:12px;color:#8e8e93;margin-top:3px;line-height:1.4}
+    .light-theme .apple-docs-picker{border-color:rgba(20,20,24,.12);background:rgba(255,255,255,.88)}
+    .light-theme .apple-docs-title,.light-theme .apple-doc-name,.light-theme .apple-search-input,.light-theme .apple-predict-name{color:#1c1c1e}
+    .light-theme .apple-seg-btn{border-color:rgba(20,20,24,.12);background:#f2f2f7;color:#1c1c1e}
+    .light-theme .apple-search-box{border-color:rgba(20,20,24,.12);background:#f2f2f7}
+    .light-theme .apple-predict-dd{border-color:rgba(20,20,24,.12);background:rgba(255,255,255,.97)}
+    .light-theme .apple-docs-list{border-color:rgba(20,20,24,.1);background:rgba(242,242,247,.55)}
+    .light-theme .apple-doc-row,.light-theme .apple-predict-item{border-bottom-color:rgba(20,20,24,.08)}
     @keyframes ym-profile-shimmer{0%{background-position:100% 50%}100%{background-position:0% 50%}}
     @keyframes ym-profile-char-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
     @media (min-width:761px) and (max-width:1350px){body>.ym-nav-pill{top:96px!important;right:18px!important}main.page{padding-top:164px}}
@@ -160,14 +238,39 @@
         </section>
 
         <section class="center-view" data-center-panel="eligible">
-          <div class="surface"><div class="surface-title"><i class="fa-solid fa-list-check"></i><div><h2>Generate Eligible List</h2><p>Enter a user ID to recalculate current eligibility and print each matching scheme with its document checklist.</p></div></div><form class="search-row" id="eligible-user-form"><span class="search-label">User ID</span><input class="search-input" id="eligible-member-id" type="text" placeholder="YM-000123" required><button class="btn btn-primary" id="eligible-fetch-button">Fetch &amp; Print List</button></form><div id="eligible-status" class="status" role="status"></div></div>
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-list-check"></i><div><h2>Generate Eligible List</h2><p>Enter a user ID to recalculate current eligibility and print each matching scheme with its benefit amount and document checklist.</p></div></div><form class="search-row" id="eligible-user-form"><span class="search-label">User ID</span><input class="search-input" id="eligible-member-id" type="text" placeholder="YM-000123" required><select class="search-input ym-print-lang-select" id="eligible-print-lang" aria-label="Print language" style="max-width:170px"></select><button class="btn btn-primary" id="eligible-fetch-button">Fetch &amp; Print List</button></form><div id="eligible-status" class="status" role="status"></div></div>
+          <div class="surface">
+            <div class="surface-title"><i class="fa-solid fa-file-circle-check"></i><div><h2>Print Required Docs</h2><p>Look up a user’s eligible schemes, select the ones they want to apply for, and print the required documents, benefit amount, and short description.</p></div></div>
+            <form class="search-row" id="docs-user-form"><span class="search-label">User ID</span><input class="search-input" id="docs-member-id" type="text" placeholder="YM-000123" required><button class="btn btn-primary" id="docs-fetch-button"><i class="fa-solid fa-print"></i> Print Required Docs</button></form>
+            <div id="docs-status" class="status" role="status"></div>
+            <div id="docs-scheme-picker" class="apple-docs-picker" hidden>
+              <div class="apple-docs-head">
+                <strong id="docs-picker-title" class="apple-docs-title">Select eligible schemes</strong>
+                <div class="apple-docs-actions">
+                  <select class="apple-seg-btn ym-print-lang-select" id="docs-print-lang" aria-label="Print language"></select>
+                  <button type="button" class="apple-seg-btn" id="docs-select-all">Select all</button>
+                  <button type="button" class="apple-seg-btn" id="docs-clear-all">Clear</button>
+                  <button type="button" class="apple-print-pill" id="docs-print-selected"><i class="fa-solid fa-print"></i> Print Selected (0)</button>
+                </div>
+              </div>
+              <div class="apple-search-wrap">
+                <div class="apple-search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="docs-search-input" class="apple-search-input" placeholder="Search schemes by name, category, or keyword…" autocomplete="off">
+                  <button type="button" id="docs-search-clear" class="apple-search-clear" aria-label="Clear search">×</button>
+                </div>
+                <div id="docs-predict-dropdown" class="apple-predict-dd" hidden></div>
+              </div>
+              <div id="docs-scheme-list" class="apple-docs-list"></div>
+            </div>
+          </div>
         </section>
 
         <section class="center-view" data-center-panel="records"><div class="surface"><div class="surface-title"><i class="fa-solid fa-users"></i><div><h2>Users Assisted</h2><p>Recent beneficiary records opened or updated through this center.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>Member ID</th><th>Name</th><th>Email</th><th>Last activity</th><th></th></tr></thead><tbody id="recent-users-body"></tbody></table></div></div></section>
 
         <section class="center-view" data-center-panel="manage-users">
           <div class="surface"><div class="surface-title"><i class="fa-solid fa-user-plus"></i><div><h2>Register a Beneficiary</h2><p>Start a new profile using the standard YojanaMitra form. A unique user ID is assigned before the printable form is prepared.</p></div></div><button class="btn btn-primary" id="register-beneficiary"><i class="fa-solid fa-user-plus"></i> Register / Add New User</button><div id="register-status" class="status" role="status"></div></div>
-          <div class="surface"><div class="surface-title"><i class="fa-solid fa-cloud-arrow-up"></i><div><h2>Scan a Printed Profile</h2><p>Upload a completed profile form. We’ll read its printed member ID and ask you to confirm before saving any details.</p></div></div><form class="search-row" id="profile-scan-form"><span class="search-label">Member ID</span><input class="search-input" id="profile-scan-member-id" type="text" placeholder="Optional fallback if the printed ID is unreadable"><input class="file-input" id="profile-scan-file" type="file" accept="image/*,.pdf,application/pdf" required></form><button class="btn btn-primary" id="scan-profile-button" style="margin-top:12px"><i class="fa-solid fa-camera"></i> Scan Profile Form</button><div id="profile-scan-loading" class="profile-scan-loading" role="status" aria-live="polite" hidden></div><div id="profile-scan-status" class="status" role="status"></div><div id="profile-scan-confirm" class="profile-scan-confirm" hidden><p id="profile-scan-confirm-text"></p><div class="profile-scan-confirm-actions"><button type="button" class="confirm-no" id="profile-scan-no">No</button><button type="button" class="confirm-yes" id="profile-scan-yes">Yes</button></div></div></div>
+          <div class="surface"><div class="surface-title"><i class="fa-solid fa-cloud-arrow-up"></i><div><h2>Scan a Printed Profile</h2><p>Upload a completed profile form. We’ll read its printed member ID and ask you to confirm before saving any details.</p></div></div><form class="search-row" id="profile-scan-form"><span class="search-label">Member ID</span><input class="search-input" id="profile-scan-member-id" type="text" placeholder="Optional fallback if the printed ID is unreadable"><input class="file-input" id="profile-scan-file" type="file" accept="image/*,.pdf,application/pdf" required></form><button class="btn btn-primary" id="scan-profile-button" style="margin-top:12px"><i class="fa-solid fa-camera"></i> Scan Profile Form</button><div id="profile-scan-loading" class="profile-scan-loading" role="status" aria-live="polite" hidden></div><div id="profile-scan-status" class="status" role="status"></div><div id="profile-scan-confirm" class="profile-scan-confirm" hidden><div class="apple-modal-card"><div class="apple-review-head"><div><p class="apple-review-title" id="profile-scan-confirm-text"></p><p class="apple-review-sub" id="profile-scan-confirm-sub">Review extracted entries below. Use ✓, ✗, or ✎ Edit before updating.</p></div><div class="apple-review-head-right"><div class="apple-review-pills" id="profile-scan-pills"></div><button type="button" class="apple-close-x" id="profile-scan-close-x" aria-label="Close">×</button></div></div><div class="apple-table-head"><span>Field</span><span>Extracted Value</span><span style="text-align:right">Action</span></div><div class="apple-review-list" id="profile-scan-entries"></div><div class="profile-scan-confirm-actions"><button type="button" class="confirm-no" id="profile-scan-no">Close</button><button type="button" class="confirm-yes" id="profile-scan-yes">Update Profile</button></div></div></div></div>
           <div class="surface"><div class="surface-title"><i class="fa-solid fa-address-book"></i><div><h2>Beneficiaries Managed Here</h2><p>Recently registered or served users, with a shortcut to open their questionnaire.</p></div></div><div class="table-wrap"><table class="records-table"><thead><tr><th>User ID</th><th>Name</th><th>Contact</th><th>Last activity</th><th></th></tr></thead><tbody id="managed-users-body"></tbody></table></div></div>
         </section>
 
@@ -179,7 +282,7 @@
       </div>
     </div>
   </main>
-  <script src="js/ym-core.js?v=5"></script>
+  <script src="js/ym-core.js?v=9"></script>
   <script>
     let activeMemberId = '';
     let activeSheetCode = '';
@@ -289,6 +392,146 @@
       }
     });
 
+    let pendingProfileScanEntries = [];
+    let pendingProfileScanSelection = new Set();
+    let pendingProfileScanOverrides = {};
+    let editingProfileScanKey = null;
+
+    function renderProfileScanReviewCard() {
+      const listEl = $('#profile-scan-entries');
+      const pillsEl = $('#profile-scan-pills');
+      listEl.replaceChildren();
+      pillsEl.replaceChildren();
+      let confidentCount = 0;
+      let reviewCount = 0;
+      pendingProfileScanEntries.forEach(entry => {
+        const hasOverride = Object.prototype.hasOwnProperty.call(pendingProfileScanOverrides, entry.key);
+        const isConfident = entry.confident || hasOverride;
+        const isValid = entry.valid || hasOverride;
+        if (isConfident) confidentCount += 1;
+        else reviewCount += 1;
+        const selected = pendingProfileScanSelection.has(entry.key);
+        const isEditing = editingProfileScanKey === entry.key;
+
+        const row = document.createElement('div');
+        row.className = 'apple-review-row' + (!isConfident ? ' is-uncertain' : '') + (!selected ? ' is-rejected' : '');
+
+        const fieldCol = document.createElement('div');
+        fieldCol.className = 'apple-review-field';
+        const lbl = document.createElement('span');
+        lbl.className = 'apple-review-label';
+        lbl.textContent = entry.label || entry.key;
+        fieldCol.appendChild(lbl);
+
+        const tag = document.createElement('span');
+        const pct = Math.round((Number(entry.confidence) || 0) * 100);
+        if (hasOverride) {
+          tag.className = 'apple-conf-tag';
+          tag.textContent = 'Edited';
+        } else if (!isValid) {
+          tag.className = 'apple-conf-tag err';
+          tag.textContent = entry.error ? entry.error : 'Invalid';
+        } else if (!entry.confident) {
+          tag.className = 'apple-conf-tag low';
+          tag.textContent = pct + '% · Review';
+        } else {
+          tag.className = 'apple-conf-tag';
+          tag.textContent = pct + '%';
+        }
+        fieldCol.appendChild(tag);
+
+        const valCol = document.createElement('div');
+        valCol.className = 'apple-review-val-wrap';
+        if (isEditing) {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'apple-edit-input';
+          inp.value = hasOverride ? pendingProfileScanOverrides[entry.key] : (entry.display || String(entry.value ?? ''));
+          const commitEdit = () => {
+            const trimmed = inp.value.trim();
+            if (trimmed) {
+              pendingProfileScanOverrides[entry.key] = trimmed;
+              pendingProfileScanSelection.add(entry.key);
+            }
+            editingProfileScanKey = null;
+            renderProfileScanReviewCard();
+          };
+          inp.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter') { ev.preventDefault(); commitEdit(); }
+            if (ev.key === 'Escape') { editingProfileScanKey = null; renderProfileScanReviewCard(); }
+          });
+          inp.addEventListener('blur', commitEdit);
+          valCol.appendChild(inp);
+          setTimeout(() => inp.focus(), 0);
+        } else {
+          const val = document.createElement('div');
+          val.className = 'apple-review-val';
+          val.textContent = hasOverride ? pendingProfileScanOverrides[entry.key] : (entry.display || String(entry.value ?? ''));
+          valCol.appendChild(val);
+        }
+
+        const toggle = document.createElement('div');
+        toggle.className = 'apple-toggle-group';
+        const tickBtn = document.createElement('button');
+        tickBtn.type = 'button';
+        tickBtn.className = 'apple-mark-btn tick' + (selected ? ' active' : '');
+        tickBtn.title = isValid ? 'Accept field' : 'Edit or skip invalid field';
+        tickBtn.textContent = '✓';
+        tickBtn.disabled = !isValid;
+        tickBtn.addEventListener('click', () => {
+          pendingProfileScanSelection.add(entry.key);
+          renderProfileScanReviewCard();
+        });
+
+        const crossBtn = document.createElement('button');
+        crossBtn.type = 'button';
+        crossBtn.className = 'apple-mark-btn cross' + (!selected ? ' active' : '');
+        crossBtn.title = 'Skip field';
+        crossBtn.textContent = '✗';
+        crossBtn.addEventListener('click', () => {
+          pendingProfileScanSelection.delete(entry.key);
+          renderProfileScanReviewCard();
+        });
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'apple-mark-btn edit' + (isEditing ? ' active' : '');
+        editBtn.title = 'Edit value';
+        editBtn.textContent = '✎';
+        editBtn.addEventListener('click', () => {
+          editingProfileScanKey = isEditing ? null : entry.key;
+          renderProfileScanReviewCard();
+        });
+
+        toggle.append(tickBtn, crossBtn, editBtn);
+        row.append(fieldCol, valCol, toggle);
+        listEl.appendChild(row);
+      });
+
+      const okPill = document.createElement('span');
+      okPill.className = 'apple-pill apple-pill-ok';
+      okPill.textContent = '✓ ' + confidentCount + ' confident';
+      pillsEl.appendChild(okPill);
+      if (reviewCount > 0) {
+        const warnPill = document.createElement('span');
+        warnPill.className = 'apple-pill apple-pill-warn';
+        warnPill.textContent = '✗ ' + reviewCount + ' needs review';
+        pillsEl.appendChild(warnPill);
+      }
+      $('#profile-scan-yes').textContent = 'Update Profile (' + pendingProfileScanSelection.size + ')';
+      $('#profile-scan-yes').disabled = pendingProfileScanSelection.size === 0;
+    }
+
+    function closeProfileScanModal() {
+      pendingProfileScanToken = null;
+      pendingProfileScanEntries = [];
+      pendingProfileScanSelection = new Set();
+      pendingProfileScanOverrides = {};
+      editingProfileScanKey = null;
+      $('#profile-scan-confirm').hidden = true;
+      $('#profile-scan-status').textContent = 'Cancelled. No profile details were saved.';
+    }
+
     $('#scan-profile-button').addEventListener('click', async () => {
       const memberId = $('#profile-scan-member-id').value.trim().toUpperCase();
       const file = $('#profile-scan-file').files[0];
@@ -296,6 +539,10 @@
       const button = $('#scan-profile-button');
       const loading = $('#profile-scan-loading');
       pendingProfileScanToken = null;
+      pendingProfileScanEntries = [];
+      pendingProfileScanSelection = new Set();
+      pendingProfileScanOverrides = {};
+      editingProfileScanKey = null;
       $('#profile-scan-confirm').hidden = true;
       button.disabled = true;
       $('#profile-scan-status').textContent = '';
@@ -312,7 +559,12 @@
       try {
         const data = await requestJson('/api/v2/center/profile-scan/preview', {method:'POST',body});
         pendingProfileScanToken = data.confirmation_token;
-        $('#profile-scan-confirm-text').textContent = 'Confirm saving details to member ID (' + data.member_id + ')?';
+        pendingProfileScanEntries = Array.isArray(data.entries) ? data.entries : [];
+        pendingProfileScanSelection = new Set(
+          pendingProfileScanEntries.filter(e => e.confident && e.valid).map(e => e.key)
+        );
+        $('#profile-scan-confirm-text').textContent = 'YojanaMitra Beneficiary Profile Form Extracted Data · ' + data.member_id;
+        renderProfileScanReviewCard();
         $('#profile-scan-confirm').hidden = false;
         $('#profile-scan-status').textContent = data.id_source === 'printed'
           ? 'Member ID read from the printed form.' + (data.typed_id_differs ? ' The typed ID differs; the printed ID will be used.' : '')
@@ -326,11 +578,8 @@
       }
     });
 
-    $('#profile-scan-no').addEventListener('click', () => {
-      pendingProfileScanToken = null;
-      $('#profile-scan-confirm').hidden = true;
-      $('#profile-scan-status').textContent = 'Cancelled. No profile details were saved.';
-    });
+    $('#profile-scan-no').addEventListener('click', closeProfileScanModal);
+    $('#profile-scan-close-x').addEventListener('click', closeProfileScanModal);
 
     $('#profile-scan-yes').addEventListener('click', async () => {
       if (!pendingProfileScanToken) return;
@@ -348,11 +597,20 @@
       try {
         const data = await requestJson('/api/v2/center/profile-scan/confirm', {
           method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({confirmation_token:pendingProfileScanToken})
+          body:JSON.stringify({
+            confirmation_token: pendingProfileScanToken,
+            selected_keys: Array.from(pendingProfileScanSelection),
+            overrides: pendingProfileScanOverrides
+          })
         });
         pendingProfileScanToken = null;
+        pendingProfileScanEntries = [];
+        pendingProfileScanSelection = new Set();
+        pendingProfileScanOverrides = {};
+        editingProfileScanKey = null;
         $('#profile-scan-confirm').hidden = true;
-        $('#profile-scan-status').textContent = 'Saved ' + (data.saved || []).length + ' field(s) to ' + data.member_id + '. ' + ((data.needs_review || []).length ? 'Please review: ' + data.needs_review.join(', ') : 'All read fields were saved.');
+        const savedCount = typeof data.saved_count === 'number' ? data.saved_count : (data.saved || []).length;
+        $('#profile-scan-status').textContent = 'Saved ' + savedCount + ' field(s) to ' + data.member_id + '.';
         loadCenterDashboard(); loadManagedUsers();
       } catch (error) { $('#profile-scan-status').textContent = error.message; }
       finally {
@@ -578,33 +836,285 @@
       finally { button.disabled = false; }
     }
 
+    const YM_PRINT_LANGS = [
+      { code: 'en', label: 'English' },
+      { code: 'hi', label: 'हिन्दी (Hindi)' },
+      { code: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
+      { code: 'te', label: 'తెలుగు (Telugu)' },
+      { code: 'ta', label: 'தமிழ் (Tamil)' },
+      { code: 'ml', label: 'മലയാളം (Malayalam)' },
+      { code: 'bn', label: 'বাংলা (Bengali)' },
+      { code: 'mr', label: 'मराठी (Marathi)' },
+      { code: 'gu', label: 'ગુજરાતી (Gujarati)' },
+      { code: 'pa', label: 'ਪੰਜਾਬੀ (Punjabi)' }
+    ];
+    (function initPrintLangSelects() {
+      let saved = 'en';
+      try { saved = localStorage.getItem('ym_lang') || 'en'; } catch (_) {}
+      document.querySelectorAll('.ym-print-lang-select').forEach(sel => {
+        sel.replaceChildren();
+        YM_PRINT_LANGS.forEach(l => {
+          const opt = document.createElement('option');
+          opt.value = l.code;
+          opt.textContent = '🌐 ' + l.label;
+          if (l.code === saved) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+    })();
+
+    function renderPrintableReport(popup, data, schemesList, reportTitle, reportSub, printLang) {
+      const lang = (printLang && printLang !== 'en') ? printLang : 'en';
+      const content = (schemesList || []).map(function (scheme, index) {
+        const docs = (scheme.documents || []).map(function (doc) {
+          const name = typeof doc === 'string' ? doc : (doc && doc.name) || '';
+          if (!name) return '';
+          const requirement = typeof doc === 'object' && doc && doc.mandatory === false ? 'Optional' : 'Required';
+          return '<li><span class="check-box"></span><span>' + escapeHtml(name) + '</span><small>' + requirement + '</small></li>';
+        }).join('');
+        const benefits = Array.isArray(scheme.benefits) ? scheme.benefits.filter(Boolean).map(item => '<li>' + escapeHtml(item) + '</li>').join('') : '';
+        return '<section class="scheme-card"><div class="scheme-top"><span class="scheme-number">SCHEME ' + String(index + 1).padStart(2, '0') + '</span><span class="category">' + escapeHtml(scheme.category || 'Government scheme') + '</span></div><h2>' + escapeHtml(scheme.name || 'Government scheme') + '</h2>' + (scheme.description ? '<p class="description">' + escapeHtml(scheme.description) + '</p>' : '') + (benefits ? '<div class="section-label">BENEFIT AMOUNT &amp; DETAILS</div><ul class="benefits">' + benefits + '</ul>' : '') + '<div class="section-label">DOCUMENT CHECKLIST</div>' + (docs ? '<ul class="documents">' + docs + '</ul>' : '<p class="muted">No document checklist is published for this scheme.</p>') + (scheme.application_link ? '<p class="official">Official application: <span>' + escapeHtml(scheme.application_link) + '</span></p>' : '') + '</section>';
+      }).join('') || '<p>No schemes selected or currently classified as eligible for this profile.</p>';
+      const translateHead = lang !== 'en'
+        ? '<style>.goog-te-banner-frame,.skiptranslate,#goog-gt-tt{display:none!important}body{top:0!important}</style>'
+        : '';
+      const translateScript = lang !== 'en'
+        ? '<div id="google_translate_element" style="position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden"></div>' +
+          '<script>window.ymPrintTranslateInit=function(){new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"' + lang + '",autoDisplay:false},"google_translate_element");var tries=0,t=setInterval(function(){tries++;var s=document.querySelector("select.goog-te-combo");if(s){s.value="' + lang + '";s.dispatchEvent(new Event("change",{bubbles:true}));clearInterval(t);setTimeout(function(){window.print();},1800);}else if(tries>30){clearInterval(t);window.print();}},150);};<\/script>' +
+          '<script src="https://translate.google.com/translate_a/element.js?cb=ymPrintTranslateInit" async onerror="window.print()"><\/script>'
+        : '';
+      popup.document.open();
+      popup.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(reportTitle) + ' · ' + escapeHtml(data.user.member_id) + '</title><style>@page{size:A4 portrait;margin:13mm 14mm}*{box-sizing:border-box}body{font:13px Arial,Helvetica,sans-serif;line-height:1.48;color:#172033;max-width:820px;margin:26px auto;padding:0 24px;background:#fff}.brand{text-align:center;padding:6px 0 18px;border-bottom:2px solid #f97316}.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f97316;color:#fff;font-weight:800;font-size:13px;vertical-align:middle;margin-right:8px}.brand-name{font-weight:800;font-size:22px;vertical-align:middle;letter-spacing:-.5px}.brand-name span{color:#ef6d12}.subtitle{font-size:11px;letter-spacing:2px;color:#6b7280;margin-top:5px;text-transform:uppercase}.report-title{text-align:center;margin:20px 0 14px}.report-title h1{font-size:22px;margin:0 0 4px}.report-title p{color:#667085;margin:0}.applicant{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;padding:13px 15px;border:1px solid #e2e5ea;border-radius:10px;background:#fafafa;margin:16px 0 18px}.applicant div{min-width:0}.label{display:block;color:#778091;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:3px}.value{font-weight:700;overflow-wrap:anywhere}.scheme-card{border:1px solid #dfe3e9;border-left:4px solid #f97316;border-radius:10px;padding:15px 16px;margin:12px 0;break-inside:avoid;page-break-inside:avoid}.scheme-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.scheme-number,.category{font-size:9px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#9a4a0b}.category{letter-spacing:0;text-transform:none;color:#a04d0c;background:#fff3e8;border:1px solid #fed7aa;padding:4px 9px;border-radius:20px}.scheme-card h2{font-size:16px;line-height:1.28;margin:0 0 7px;color:#111827}.description{margin:0 0 10px;color:#475467}.section-label{font-size:9px;font-weight:800;letter-spacing:.09em;color:#a04d0c;margin:12px 0 5px}.benefits{margin:0;padding-left:18px;color:#344054}.benefits li{padding:2px 0}.documents{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.documents li{display:flex;align-items:flex-start;gap:7px;border:1px solid #eceef1;border-radius:7px;padding:7px 8px;min-width:0}.check-box{width:12px;height:12px;flex:none;border:1.4px solid #f97316;border-radius:3px;margin-top:2px}.documents li span:nth-child(2){flex:1;overflow-wrap:anywhere}.documents small{font-size:8px;color:#667085;white-space:nowrap}.muted{color:#667085;margin:0}.official{border-top:1px solid #eceef1;padding-top:8px;margin:12px 0 0;color:#667085;font-size:10px;overflow-wrap:anywhere}.official span{color:#344054}.footer{border-top:1px solid #e5e7eb;padding-top:9px;margin-top:18px;color:#8a909b;font-size:9px;display:flex;justify-content:space-between;gap:12px}@media screen{body{background:#eef0f3;padding:28px;max-width:860px}.paper{background:#fff;padding:28px 34px;box-shadow:0 8px 32px #18223020;border-radius:8px}}@media print{body{max-width:none;margin:0;padding:0}.paper{padding:0}.footer{position:fixed;bottom:-7mm;left:0;right:0}.scheme-card{break-inside:avoid}}</style>' + translateHead + '</head><body><main class="paper"><header class="brand"><span class="mark">YM</span><span class="brand-name">Yojana<span>Mitra</span></span><div class="subtitle">Smart Welfare Portal</div></header><div class="report-title"><h1>' + escapeHtml(reportTitle) + '</h1><p>' + escapeHtml(reportSub) + '</p></div><section class="applicant"><div><span class="label">Applicant</span><span class="value">' + escapeHtml(data.user.name || 'Applicant') + '</span></div><div><span class="label">User ID</span><span class="value">' + escapeHtml(data.user.member_id) + '</span></div><div><span class="label">State</span><span class="value">' + escapeHtml(data.user.state || '—') + '</span></div><div><span class="label">Email</span><span class="value">' + escapeHtml(data.user.email || '—') + '</span></div><div><span class="label">Prepared</span><span class="value">' + escapeHtml(new Date().toLocaleDateString()) + '</span></div><div><span class="label">Schemes included</span><span class="value">' + String((schemesList || []).length) + '</span></div></section>' + content + '<footer class="footer"><span>YojanaMitra · Keep this checklist with your application papers.</span><span>Prepared for ' + escapeHtml(data.user.member_id) + '</span></footer></main>' + translateScript + '</body></html>');
+      popup.document.close();
+      if (lang === 'en') {
+        popup.onload = function () { setTimeout(function () { popup.print(); }, 250); };
+      }
+    }
+
     async function printEligibleSchemes() {
       const popup = window.open('', '_blank');
       if (!popup) { alert('Allow pop-ups to print the eligible schemes report.'); return; }
-      const stopLoader = showCyberCenterPrintLoader(popup, 'Preparing eligible schemes', 'Gathering eligible schemes and their document checklists. This may take a few moments.');
+      const stopLoader = showCyberCenterPrintLoader(popup, 'Preparing eligible schemes', 'Gathering eligible schemes, benefits, and document checklists. This may take a few moments.');
       try {
         const data = await requestJson(userEndpoint('/eligible-schemes'));
-        const content = (data.eligible_schemes || []).map(function (scheme, index) {
-          const docs = (scheme.documents || []).map(function (doc) {
-            const name = typeof doc === 'string' ? doc : (doc && doc.name) || '';
-            if (!name) return '';
-            const requirement = typeof doc === 'object' && doc && doc.mandatory === false ? 'Optional' : 'Required';
-            return '<li><span class="check-box"></span><span>' + escapeHtml(name) + '</span><small>' + requirement + '</small></li>';
-          }).join('');
-          const benefits = Array.isArray(scheme.benefits) ? scheme.benefits.filter(Boolean).map(item => '<li>' + escapeHtml(item) + '</li>').join('') : '';
-          return '<section class="scheme-card"><div class="scheme-top"><span class="scheme-number">SCHEME ' + String(index + 1).padStart(2, '0') + '</span><span class="category">' + escapeHtml(scheme.category || 'Government scheme') + '</span></div><h2>' + escapeHtml(scheme.name || 'Government scheme') + '</h2>' + (scheme.description ? '<p class="description">' + escapeHtml(scheme.description) + '</p>' : '') + (benefits ? '<div class="section-label">BENEFIT</div><ul class="benefits">' + benefits + '</ul>' : '') + '<div class="section-label">DOCUMENT CHECKLIST</div>' + (docs ? '<ul class="documents">' + docs + '</ul>' : '<p class="muted">No document checklist is published for this scheme.</p>') + (scheme.application_link ? '<p class="official">Official application: <span>' + escapeHtml(scheme.application_link) + '</span></p>' : '') + '</section>';
-        }).join('') || '<p>No schemes are currently classified as eligible for this profile.</p>';
         stopLoader();
-        popup.document.open();
-        popup.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eligible schemes · ' + escapeHtml(data.user.member_id) + '</title><style>@page{size:A4 portrait;margin:13mm 14mm}*{box-sizing:border-box}body{font:13px Arial,Helvetica,sans-serif;line-height:1.48;color:#172033;max-width:820px;margin:26px auto;padding:0 24px;background:#fff}.brand{text-align:center;padding:6px 0 18px;border-bottom:2px solid #f97316}.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f97316;color:#fff;font-weight:800;font-size:13px;vertical-align:middle;margin-right:8px}.brand-name{font-weight:800;font-size:22px;vertical-align:middle;letter-spacing:-.5px}.brand-name span{color:#ef6d12}.subtitle{font-size:11px;letter-spacing:2px;color:#6b7280;margin-top:5px;text-transform:uppercase}.report-title{text-align:center;margin:20px 0 14px}.report-title h1{font-size:22px;margin:0 0 4px}.report-title p{color:#667085;margin:0}.applicant{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;padding:13px 15px;border:1px solid #e2e5ea;border-radius:10px;background:#fafafa;margin:16px 0 18px}.applicant div{min-width:0}.label{display:block;color:#778091;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:3px}.value{font-weight:700;overflow-wrap:anywhere}.scheme-card{border:1px solid #dfe3e9;border-left:4px solid #f97316;border-radius:10px;padding:15px 16px;margin:12px 0;break-inside:avoid;page-break-inside:avoid}.scheme-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.scheme-number,.category{font-size:9px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#9a4a0b}.category{letter-spacing:0;text-transform:none;color:#a04d0c;background:#fff3e8;border:1px solid #fed7aa;padding:4px 9px;border-radius:20px}.scheme-card h2{font-size:16px;line-height:1.28;margin:0 0 7px;color:#111827}.description{margin:0 0 10px;color:#475467}.section-label{font-size:9px;font-weight:800;letter-spacing:.09em;color:#a04d0c;margin:12px 0 5px}.benefits{margin:0;padding-left:18px;color:#344054}.benefits li{padding:2px 0}.documents{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.documents li{display:flex;align-items:flex-start;gap:7px;border:1px solid #eceef1;border-radius:7px;padding:7px 8px;min-width:0}.check-box{width:12px;height:12px;flex:none;border:1.4px solid #f97316;border-radius:3px;margin-top:2px}.documents li span:nth-child(2){flex:1;overflow-wrap:anywhere}.documents small{font-size:8px;color:#667085;white-space:nowrap}.muted{color:#667085;margin:0}.official{border-top:1px solid #eceef1;padding-top:8px;margin:12px 0 0;color:#667085;font-size:10px;overflow-wrap:anywhere}.official span{color:#344054}.footer{border-top:1px solid #e5e7eb;padding-top:9px;margin-top:18px;color:#8a909b;font-size:9px;display:flex;justify-content:space-between;gap:12px}@media screen{body{background:#eef0f3;padding:28px;max-width:860px}.paper{background:#fff;padding:28px 34px;box-shadow:0 8px 32px #18223020;border-radius:8px}}@media print{body{max-width:none;margin:0;padding:0}.paper{padding:0}.footer{position:fixed;bottom:-7mm;left:0;right:0}.scheme-card{break-inside:avoid}}</style></head><body><main class="paper"><header class="brand"><span class="mark">YM</span><span class="brand-name">Yojana<span>Mitra</span></span><div class="subtitle">Smart Welfare Portal</div></header><div class="report-title"><h1>Eligible Schemes &amp; Documents</h1><p>Personalised eligibility summary</p></div><section class="applicant"><div><span class="label">Applicant</span><span class="value">' + escapeHtml(data.user.name || 'Applicant') + '</span></div><div><span class="label">User ID</span><span class="value">' + escapeHtml(data.user.member_id) + '</span></div><div><span class="label">State</span><span class="value">' + escapeHtml(data.user.state || '—') + '</span></div><div><span class="label">Email</span><span class="value">' + escapeHtml(data.user.email || '—') + '</span></div><div><span class="label">Prepared</span><span class="value">' + escapeHtml(new Date().toLocaleDateString()) + '</span></div><div><span class="label">Eligible schemes</span><span class="value">' + String((data.eligible_schemes || []).length) + '</span></div></section>' + content + '<footer class="footer"><span>YojanaMitra · Keep this checklist with your application papers.</span><span>Prepared for ' + escapeHtml(data.user.member_id) + '</span></footer></main></body></html>');
-        popup.document.close(); popup.onload = function () { setTimeout(function () { popup.print(); }, 250); };
+        const lang = ($('#eligible-print-lang') && $('#eligible-print-lang').value) || 'en';
+        renderPrintableReport(popup, data, data.eligible_schemes || [], 'Eligible Schemes & Documents', 'Personalised eligibility summary', lang);
         loadCenterDashboard();
       } catch (error) { stopLoader(); popup.close(); $('#user-action-status').textContent = error.message; }
     }
 
+    let docsCacheData = null;
+    let docsSelectedIndices = new Set();
+    let docsSearchTimer = null;
+
+    function updateDocsSelectedCount() {
+      const count = docsSelectedIndices.size;
+      const btn = $('#docs-print-selected');
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-print"></i> Print Selected (' + count + ')';
+        btn.disabled = count === 0;
+      }
+    }
+
+    function renderDocsSchemeList(filterText) {
+      if (!docsCacheData) return;
+      const list = docsCacheData.eligible_schemes || [];
+      const q = String(filterText || '').trim().toLowerCase();
+      const container = $('#docs-scheme-list');
+      container.replaceChildren();
+      let shown = 0;
+      list.forEach(function (scheme, idx) {
+        const hay = ((scheme.name || '') + ' ' + (scheme.category || '') + ' ' + (scheme.description || '') + ' ' + (Array.isArray(scheme.benefits) ? scheme.benefits.join(' ') : '')).toLowerCase();
+        if (q && hay.indexOf(q) === -1) return;
+        shown += 1;
+        const row = document.createElement('label');
+        row.className = 'apple-doc-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = docsSelectedIndices.has(idx);
+        cb.addEventListener('change', function () {
+          if (cb.checked) docsSelectedIndices.add(idx);
+          else docsSelectedIndices.delete(idx);
+          updateDocsSelectedCount();
+        });
+        const info = document.createElement('div');
+        info.style.flex = '1';
+        const title = document.createElement('div');
+        title.className = 'apple-doc-name';
+        title.textContent = scheme.name || 'Government scheme';
+        const meta = document.createElement('div');
+        meta.className = 'apple-doc-meta';
+        const benefitText = Array.isArray(scheme.benefits) && scheme.benefits.length ? scheme.benefits[0] : (scheme.description || '');
+        meta.textContent = (scheme.category ? scheme.category + ' · ' : '') + benefitText.slice(0, 120) + ' · ' + ((scheme.documents || []).length) + ' doc(s)';
+        info.append(title, meta);
+        row.append(cb, info);
+        container.appendChild(row);
+      });
+      if (!shown) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'padding:16px;text-align:center;font-size:13px;color:#8e8e93';
+        empty.textContent = 'No matching schemes in this list. Pick from the search dropdown above to add one.';
+        container.appendChild(empty);
+      }
+      updateDocsSelectedCount();
+    }
+
+    function hideDocsPredict() {
+      const dd = $('#docs-predict-dropdown');
+      if (dd) { dd.hidden = true; dd.replaceChildren(); }
+    }
+
+    async function updateDocsPredict(query) {
+      const dd = $('#docs-predict-dropdown');
+      const q = String(query || '').trim();
+      if (!q) { hideDocsPredict(); return; }
+      const ql = q.toLowerCase();
+      const localList = (docsCacheData && docsCacheData.eligible_schemes) || [];
+      const localMatches = [];
+      localList.forEach(function (s, idx) {
+        const hay = ((s.name || '') + ' ' + (s.category || '') + ' ' + (s.description || '')).toLowerCase();
+        if (hay.indexOf(ql) !== -1) localMatches.push({ scheme: s, eligibleIdx: idx, isEligible: true });
+      });
+      let remoteMatches = [];
+      try {
+        const res = await fetch('/api/schemes?q=' + encodeURIComponent(q) + '&limit=6', { credentials: 'include' });
+        if (res.ok) {
+          const payload = await res.json();
+          const existingIds = new Set(localList.map(s => s.id));
+          remoteMatches = (payload.schemes || [])
+            .filter(s => !existingIds.has(s.id))
+            .slice(0, 5)
+            .map(s => ({ scheme: s, eligibleIdx: -1, isEligible: false }));
+        }
+      } catch (_) {}
+
+      const combined = localMatches.slice(0, 5).concat(remoteMatches).slice(0, 8);
+      dd.replaceChildren();
+      if (!combined.length) {
+        const none = document.createElement('div');
+        none.style.cssText = 'padding:12px 14px;font-size:12.5px;color:#8e8e93';
+        none.textContent = 'No schemes matched "' + q + '".';
+        dd.appendChild(none);
+        dd.hidden = false;
+        return;
+      }
+      combined.forEach(function (hit) {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'apple-predict-item';
+        const left = document.createElement('div');
+        left.style.minWidth = '0';
+        const nm = document.createElement('div');
+        nm.className = 'apple-predict-name';
+        nm.textContent = hit.scheme.name || 'Government scheme';
+        const mt = document.createElement('div');
+        mt.className = 'apple-predict-meta';
+        mt.textContent = hit.scheme.category || 'Government scheme';
+        left.append(nm, mt);
+        const badge = document.createElement('span');
+        badge.className = 'apple-predict-badge' + (hit.isEligible ? '' : ' all');
+        badge.textContent = hit.isEligible ? 'Eligible' : 'Add scheme';
+        item.append(left, badge);
+        item.addEventListener('click', function () {
+          if (hit.isEligible) {
+            docsSelectedIndices.add(hit.eligibleIdx);
+          } else if (docsCacheData) {
+            const s = hit.scheme;
+            const cr = s.criteria || {};
+            const docs = String(cr.documentsRequired || '').replace(/\r/g, '').split('\n').map(x => x.trim()).filter(Boolean).map(n => ({ name: n, mandatory: true }));
+            const bens = String(s.benefits || '').replace(/\r/g, '').split('\n').map(x => x.trim()).filter(Boolean);
+            docsCacheData.eligible_schemes.push({
+              id: s.id, name: s.name, category: s.category || '',
+              description: (s.description || '').slice(0, 180),
+              benefits: bens, documents: docs, application_link: s.applicationLink || ''
+            });
+            docsSelectedIndices.add(docsCacheData.eligible_schemes.length - 1);
+          }
+          $('#docs-search-input').value = hit.scheme.name || '';
+          $('#docs-search-clear').classList.add('visible');
+          hideDocsPredict();
+          renderDocsSchemeList($('#docs-search-input').value);
+        });
+        dd.appendChild(item);
+      });
+      dd.hidden = false;
+    }
+
+    async function fetchSchemesForDocs() {
+      const memberId = $('#docs-member-id').value.trim().toUpperCase();
+      if (!memberId) return;
+      const button = $('#docs-fetch-button');
+      button.disabled = true;
+      $('#docs-scheme-picker').hidden = true;
+      $('#docs-status').textContent = 'Fetching eligible schemes for ' + memberId + '…';
+      try {
+        const data = await requestJson('/api/v2/center/users/' + encodeURIComponent(memberId) + '/eligible-schemes');
+        docsCacheData = data;
+        const list = data.eligible_schemes || [];
+        docsSelectedIndices = new Set(list.map((_, i) => i));
+        $('#docs-search-input').value = '';
+        $('#docs-search-clear').classList.remove('visible');
+        hideDocsPredict();
+        if (!list.length) {
+          $('#docs-status').textContent = 'No eligible schemes found for ' + data.user.member_id + '.';
+          return;
+        }
+        $('#docs-picker-title').textContent = 'Eligible schemes for ' + data.user.member_id + (data.user.name ? ' (' + data.user.name + ')' : '');
+        renderDocsSchemeList('');
+        $('#docs-scheme-picker').hidden = false;
+        $('#docs-status').textContent = 'Found ' + list.length + ' eligible scheme(s). Search or check schemes, then click Print Selected.';
+      } catch (error) {
+        $('#docs-status').textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    $('#docs-search-input').addEventListener('input', function () {
+      const val = this.value;
+      $('#docs-search-clear').classList.toggle('visible', Boolean(val.trim()));
+      renderDocsSchemeList(val);
+      clearTimeout(docsSearchTimer);
+      docsSearchTimer = setTimeout(function () { updateDocsPredict(val); }, 180);
+    });
+    $('#docs-search-clear').addEventListener('click', function () {
+      $('#docs-search-input').value = '';
+      this.classList.remove('visible');
+      hideDocsPredict();
+      renderDocsSchemeList('');
+      $('#docs-search-input').focus();
+    });
+    document.addEventListener('click', function (ev) {
+      if (!ev.target.closest('.apple-search-wrap')) hideDocsPredict();
+    });
+
+    $('#docs-select-all').addEventListener('click', function () {
+      const list = (docsCacheData && docsCacheData.eligible_schemes) || [];
+      docsSelectedIndices = new Set(list.map((_, i) => i));
+      renderDocsSchemeList($('#docs-search-input').value);
+    });
+    $('#docs-clear-all').addEventListener('click', function () {
+      docsSelectedIndices = new Set();
+      renderDocsSchemeList($('#docs-search-input').value);
+    });
+    $('#docs-print-selected').addEventListener('click', function () {
+      if (!docsCacheData) return;
+      const selected = [];
+      (docsCacheData.eligible_schemes || []).forEach(function (s, idx) {
+        if (docsSelectedIndices.has(idx)) selected.push(s);
+      });
+      if (!selected.length) return;
+      const popup = window.open('', '_blank');
+      if (!popup) { alert('Allow pop-ups to print the required documents checklist.'); return; }
+      const lang = ($('#docs-print-lang') && $('#docs-print-lang').value) || 'en';
+      renderPrintableReport(popup, docsCacheData, selected, 'Required Documents Checklist', 'Selected schemes, benefits & application documents', lang);
+    });
+
     async function localAdminLogout() { try { sessionStorage.removeItem('ym-local-admin-active'); } catch (_) {} await fetch('/api/logout', {method:'POST',credentials:'include'}); location.replace('auth.html#login'); }
     $('#user-search-form').addEventListener('submit', function (event) { event.preventDefault(); loadQuestionnaire(); });
     $('#eligible-user-form').addEventListener('submit', function (event) { event.preventDefault(); fetchAndPrintEligible(); });
+    $('#docs-user-form').addEventListener('submit', function (event) { event.preventDefault(); fetchSchemesForDocs(); });
     checkCenterAccess();
   </script>
   <script src="/js/contextual-ai-unified.js?v=3"></script>

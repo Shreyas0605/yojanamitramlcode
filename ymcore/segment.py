@@ -48,16 +48,20 @@ class Unit:
 
 
 def html_to_text(s) -> str:
-    """Strip HTML but keep list/paragraph boundaries as newlines (they separate conditions)."""
+    """Strip HTML and decode (even double-escaped) entities while keeping list/paragraph newlines."""
     if not s:
         return ""
     s = str(s)
+    for _ in range(5):
+        nxt = html.unescape(s)
+        if nxt == s:
+            break
+        s = nxt
     s = re.sub(r"(?i)<\s*(br|/p|/li|/div|/tr|/h[1-6])\s*/?>", "\n", s)
     s = re.sub(r"(?i)<\s*li[^>]*>", "\n• ", s)
     s = re.sub(r"<[^>]+>", " ", s)
-    # every HTML entity (&#39; &quot; &rsquo; ...): scheme texts copied from portals contain them, and a
-    # model quoting "applicant's" must match the source "applicant&#39;s"
-    s = html.unescape(html.unescape(s)).replace("\xa0", " ")
+    s = html.unescape(s).replace("\xa0", " ")
+    s = re.sub(r"[\u200b-\u200f\u202a-\u202e\ufeff]", "", s)
     s = re.sub(r"[ \t\r\f\v]+", " ", s)
     s = re.sub(r"\n\s*", "\n", s)
     return s.strip()

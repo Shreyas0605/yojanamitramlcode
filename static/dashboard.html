@@ -266,7 +266,8 @@
       transform: translateY(-1px);
       box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
     }
-.btn-ghost {
+
+    .btn-ghost {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -4656,6 +4657,38 @@
       color: #71717a;
     }
 
+    :root[data-theme="light"] .ym-rt-wrap,
+    body[data-theme="light"] .ym-rt-wrap {
+      color: #3f3f46;
+    }
+
+    :root[data-theme="light"] .ym-rt-loader,
+    body[data-theme="light"] .ym-rt-loader {
+      color: #18181b;
+    }
+
+    :root[data-theme="light"] .ym-rt-shimmer,
+    body[data-theme="light"] .ym-rt-shimmer {
+      background-image: linear-gradient(90deg, #3f3f46 0%, #3f3f46 32%, #09090b 50%, #3f3f46 68%, #3f3f46 100%);
+    }
+
+    :root[data-theme="light"] .ym-fullscreen-matching,
+    body[data-theme="light"] .ym-fullscreen-matching {
+      background: rgba(248, 250, 252, 0.94);
+    }
+
+    :root[data-theme="light"] .ym-fullscreen-matching .ym-rt-badge,
+    body[data-theme="light"] .ym-fullscreen-matching .ym-rt-badge {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #27272a;
+    }
+
+    :root[data-theme="light"] .ym-fullscreen-matching .ym-rt-sub,
+    body[data-theme="light"] .ym-fullscreen-matching .ym-rt-sub {
+      color: #52525b;
+    }
+
     /* ═══════ DARK CHATBOT UI (Matched to Dashboard) ═══════ */
     #chatbox.chatbox {
       background: #161616 !important;
@@ -4728,12 +4761,22 @@
       stroke: #09090b !important;
     }
   </style>
-<script src="/js/ym-translation.js?v=1" defer></script>
+  <script src="/js/ym-translation.js?v=1" defer></script>
 
-<style>
-  .bento-edit-btn.bento-edit-profile-btn{background:linear-gradient(135deg,#ff8a24,#ed6500);border-color:rgba(255,153,69,.72);color:#fff;box-shadow:0 7px 20px rgba(237,101,0,.2)}
-  .bento-edit-btn.bento-edit-profile-btn:hover{background:linear-gradient(135deg,#ff9a3d,#f27608);border-color:#ffad70;box-shadow:0 9px 24px rgba(237,101,0,.28)}
-</style>
+  <style>
+    .bento-edit-btn.bento-edit-profile-btn {
+      background: linear-gradient(135deg, #ff8a24, #ed6500);
+      border-color: rgba(255, 153, 69, .72);
+      color: #fff;
+      box-shadow: 0 7px 20px rgba(237, 101, 0, .2)
+    }
+
+    .bento-edit-btn.bento-edit-profile-btn:hover {
+      background: linear-gradient(135deg, #ff9a3d, #f27608);
+      border-color: #ffad70;
+      box-shadow: 0 9px 24px rgba(237, 101, 0, .28)
+    }
+  </style>
 </head>
 
 <body>
@@ -4825,7 +4868,7 @@
   <script>
     async function handleLogout() {
       console.log("Logout triggered...");
-      try { sessionStorage.removeItem('ym-local-admin-active'); } catch (_) {}
+      try { sessionStorage.removeItem('ym-local-admin-active'); } catch (_) { }
       try {
         await fetch('/api/logout', {
           method: 'POST',
@@ -5115,52 +5158,308 @@
       <div id="profileScoreSub"></div>
     </div>
 
+    <!-- ═══════ TESTIMONIAL MARQUEE (ported from testimonial-marquee.tsx) ═══════ -->
+    <style>
+      .ym-tm {
+        --tm-bg: #1d1d1d;
+        --tm-border: rgba(255, 255, 255, 0.07);
+        --tm-card-bg: rgba(255, 255, 255, 0.05);
+        --tm-card-bg-hover: rgba(255, 255, 255, 0.10);
+        --tm-card-border: rgba(255, 255, 255, 0.08);
+        --tm-title: #ffffff;
+        --tm-text: #a1a1aa;
+        --tm-name: #ffffff;
+        --tm-sub: #71717a;
+        --tm-shadow: rgba(0, 0, 0, 0.35);
+        --tm-avatar-bg: rgba(249, 115, 22, 0.16);
+        --tm-avatar-fg: #fb923c;
+        --tm-gap: 16px;
+        background: none;
+        border: 0;
+        padding: 0;
+        margin-bottom: 24px;
+        overflow: hidden;
+      }
+
+      html[data-theme="light"] .ym-tm,
+      body.light .ym-tm,
+      body[data-theme="light"] .ym-tm {
+        --tm-bg: transparent;
+        --tm-border: rgba(0, 0, 0, 0.08);
+        --tm-card-bg: #ffffff;
+        --tm-card-bg-hover: #f9fafb;
+        --tm-card-border: rgba(0, 0, 0, 0.08);
+        --tm-title: #111827;
+        --tm-text: #4b5563;
+        --tm-name: #111827;
+        --tm-sub: #6b7280;
+        --tm-shadow: rgba(15, 23, 42, 0.07);
+        --tm-avatar-bg: #fff3eb;
+        --tm-avatar-fg: #c2410c;
+      }
+      html[data-theme="light"] .ym-tm-card,
+      body.light .ym-tm-card,
+      body[data-theme="light"] .ym-tm-card {
+        box-shadow: 0 4px 16px var(--tm-shadow);
+      }
+
+      .ym-tm-head {
+        padding: 0;
+        margin-bottom: 8px;
+      }
+
+      .ym-tm-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--tm-title);
+      }
+
+      .ym-tm-sub {
+        font-size: 12.5px;
+        color: var(--tm-sub);
+        margin-top: 2px;
+      }
+
+      .ym-tm-row {
+        display: flex;
+        overflow: hidden;
+        padding: 8px 0;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      }
+
+      .ym-tm-track {
+        display: flex;
+        flex-shrink: 0;
+        justify-content: flex-start;
+        gap: var(--tm-gap);
+        min-width: 100%;
+        padding-right: var(--tm-gap);
+        will-change: transform;
+        backface-visibility: hidden;
+        animation: ym-tm-left var(--tm-duration, 40s) linear infinite;
+      }
+
+      .ym-tm-row.is-right .ym-tm-track {
+        animation-name: ym-tm-right;
+      }
+
+      .ym-tm-row:hover .ym-tm-track {
+        animation-play-state: paused;
+      }
+
+      @keyframes ym-tm-left {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+
+        to {
+          transform: translate3d(-100%, 0, 0);
+        }
+      }
+
+      @keyframes ym-tm-right {
+        from {
+          transform: translate3d(-100%, 0, 0);
+        }
+
+        to {
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ym-tm-track {
+          animation: none;
+        }
+      }
+
+      .ym-tm-card {
+        position: relative;
+        flex-shrink: 0;
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+        border-radius: 16px;
+        background: var(--tm-card-bg);
+        border: 1px solid var(--tm-card-border);
+        transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+        transform: translateZ(0);
+      }
+
+      .ym-tm-card:hover {
+        background: var(--tm-card-bg-hover);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px var(--tm-shadow);
+      }
+
+      .ym-tm-quote {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--tm-text);
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .ym-tm-person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .ym-tm-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        background: var(--tm-avatar-bg);
+        color: var(--tm-avatar-fg);
+        border: 1px solid var(--tm-card-border);
+      }
+
+      .ym-tm-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .ym-tm-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--tm-name);
+        line-height: 1.2;
+      }
+
+      .ym-tm-role {
+        font-size: 12px;
+        color: var(--tm-sub);
+        margin-top: 2px;
+      }
+
+      @media (max-width: 640px) {
+        .ym-tm-card {
+          width: 270px;
+        }
+      }
+    </style>
+
+    <section class="ym-tm a5" id="ym-testimonials" aria-label="Recent and most visited schemes">
+      <div class="ym-tm-head">
+        <div class="ym-tm-title">Latest & Most Applied Schemes</div>
+      </div>
+      <div class="ym-tm-row" data-dir="left" data-speed="45"></div>
+      <div class="ym-tm-row is-right" data-dir="right" data-speed="50"></div>
+    </section>
+
+    <script>
+      (function () {
+        function esc(s) {
+          var clean = window.YMDecodePlain ? window.YMDecodePlain(s) : String(s == null ? '' : s);
+          return String(clean).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+        }
+        function initials(n) { return String(n || '').replace(/[^A-Za-z ]/g, '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase() || 'YM'; }
+        function card(it) {
+          return '<div class="ym-tm-card" data-scheme-id="' + esc(it.id || '') + '" style="cursor:pointer">' +
+            '<div class="ym-tm-person" style="margin-bottom:12px"><div class="ym-tm-avatar">' + esc(initials(it.name)) + '</div><div>' +
+            '<div class="ym-tm-name">' + esc(it.name) + '</div>' +
+            (it.role ? '<div class="ym-tm-role">' + esc(it.role) + '</div>' : '') + '</div></div>' +
+            '<p class="ym-tm-quote" style="margin:0">' + esc(it.text) + '</p></div>';
+        }
+        function fill(list) { var out = list.slice(); while (out.length < 8) out = out.concat(list); return out; }
+        function renderMarquee(items) {
+          if (!items || !items.length) return;
+          var half = Math.ceil(items.length / 2);
+          var sets = [items.slice(0, half), items.slice(half)];
+          document.querySelectorAll('#ym-testimonials .ym-tm-row').forEach(function (row, i) {
+            var html = fill(sets[i] && sets[i].length ? sets[i] : items).map(card).join('');
+            var dur = (parseFloat(row.getAttribute('data-speed')) || 40) + 's';
+            row.innerHTML =
+              '<div class="ym-tm-track" style="--tm-duration:' + dur + '">' + html + '</div>' +
+              '<div class="ym-tm-track" aria-hidden="true" style="--tm-duration:' + dur + '">' + html + '</div>';
+          });
+          document.querySelectorAll('#ym-testimonials .ym-tm-card[data-scheme-id]').forEach(function (el) {
+            el.addEventListener('click', function () {
+              var sid = parseInt(el.getAttribute('data-scheme-id'), 10);
+              if (sid && window.YM && window.YM.details && window.YM.details.open) {
+                window.YM.details.open(sid);
+              }
+            });
+          });
+        }
+        fetch('/api/schemes/featured', { credentials: 'include' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && Array.isArray(d.schemes) && d.schemes.length) renderMarquee(d.schemes); })
+          .catch(function () {});
+      })();
+    </script>
+
     <!-- ═══════ FULL-WIDTH ELIGIBLE SCHEMES ═══════ -->
     <div class="schemes-section a5">
-      <div class="sec-head">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="sec-title">Verified High-Fidelity Matches</div>
-          <span id="rec-count-badge"
-            style="display:none;background:rgba(255,255,255,0.1);color:#e4e4e7;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.03em;">Verified
-            Pool</span>
+      <div class="sec-head" style="align-items:flex-end;margin-bottom:14px">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="sec-title" style="font-size:19px;letter-spacing:-0.015em">Verified High-Fidelity Matches</div>
+            <span id="rec-count-badge"
+              style="display:none;background:rgba(255,255,255,0.1);color:#e4e4e7;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em;">Verified
+              Pool</span>
+          </div>
+          <div class="sec-sub">Schemes matched to your profile with high accuracy.</div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <div class="sec-all" onclick="window.location.href='all_schemes.html'">View All →</div>
-        </div>
+        <span id="ym-audit-hint" class="ym-audit-hint" style="display:none">Not seeing a scheme you believe you qualify for?</span>
       </div>
 
-      <!-- Eligibility view toggle — sits between sec-head and scheme grid -->
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">
-        <button class="elig-view-btn active" id="tab-guaranteed" onclick="YM.matches.setTab('eligible')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          Fully Eligible
-          <span id="guaranteed-count-badge"
-            style="font-size:10px;font-weight:700;background:rgba(255,255,255,0.25);padding:1px 7px;border-radius:20px;margin-left:2px;"></span>
-        </button>
-        <button class="elig-view-btn" id="tab-might" onclick="YM.matches.setTab('possible')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-          Possibly Eligible
-          <span id="might-count-badge"
-            style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:2px;background:rgba(26,86,219,0.1);color:var(--blue);"></span>
-        </button>
-        <button id="resolve-match-trigger" onclick="YM.q.open()"
-          style="margin-left:auto;display:none;align-items:center;gap:6px;padding:6px 14px;border-radius:7px;border:none;background:#f97316;font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:0 2px 8px rgba(249,115,22,.25);">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-            <line x1="12" y1="17" x2="12.01" y2="17" />
-          </svg>
-          Resolve &amp; Match
-        </button>
+      <!-- Eligibility view toggle + actions toolbar (boxless) -->
+      <div class="ym-matches-toolbar">
+        <div class="ym-tabs-group">
+          <button class="elig-view-btn active" id="tab-guaranteed" onclick="YM.matches.setTab('eligible')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Fully Eligible
+            <span id="guaranteed-count-badge"
+              style="font-size:10.5px;font-weight:700;background:rgba(0,0,0,0.08);padding:1px 7px;border-radius:999px;margin-left:2px;"></span>
+          </button>
+          <button class="elig-view-btn" id="tab-might" onclick="YM.matches.setTab('possible')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            Possibly Eligible
+            <span id="might-count-badge"
+              style="font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:2px;background:rgba(255,255,255,0.1);color:#e4e4e7;"></span>
+          </button>
+        </div>
+        <div class="ym-actions-group">
+          <span class="ym-toolbar-sep" aria-hidden="true"></span>
+          <button id="resolve-match-trigger" onclick="YM.q.open()"
+            style="display:none;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;border:none;background:#f97316;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:0 2px 10px rgba(249,115,22,.28);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            Answer questions
+          </button>
+          <button type="button" id="ym-run-audit-btn" class="ym-run-audit-btn" style="display:none">
+            <span aria-hidden="true">✦</span> Run an audit
+          </button>
+          <div class="sec-all" onclick="window.location.href='all_schemes.html'">View All →</div>
+        </div>
       </div>
 
 
@@ -5472,40 +5771,173 @@
     </div>
   </div>
 
+  <style>
+    #benefitAnalysisModal .ym-advisor-card { overflow:hidden; border:1px solid rgba(255,255,255,.72)!important; border-radius:28px!important; color:#17181c; background:rgba(255,255,255,.96)!important; box-shadow:0 32px 90px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.85) inset!important; backdrop-filter:blur(28px) saturate(1.35); -webkit-backdrop-filter:blur(28px) saturate(1.35); }
+    #benefitAnalysisModal .ym-advisor-header { padding:18px 24px!important; border:0!important; background:transparent!important; }
+    #benefitAnalysisModal .ym-advisor-header { display:flex; align-items:flex-start; gap:15px; padding:26px 26px 0!important; }
+    #benefitAnalysisModal .ym-advisor-header > .d-flex { flex:1; min-width:0; align-items:flex-start!important; gap:15px!important; }
+    #benefitAnalysisModal .ym-advisor-body { padding:0 26px 26px!important; }
+    #benefitAnalysisModal #comp-modal-title { margin:2px 0 7px!important; color:#1769ff!important; font-size:10px!important; font-weight:800!important; letter-spacing:.13em; }
+    #benefitAnalysisModal #comp-main-title { margin:0 0 5px!important; font-size:1.28rem; line-height:1.25; }
+    #benefitAnalysisModal #comp-main-subtitle { margin:0!important; font-size:.88rem; line-height:1.5; }
+    #benefitAnalysisModal #comp-icon-box { min-width:52px; min-height:52px; display:grid; place-items:center; border:1px solid rgba(37,99,235,.12); border-radius:17px!important; background:linear-gradient(145deg,#eef5ff,#e5edff)!important; }
+    #benefitAnalysisModal #comp-icon, #benefitAnalysisModal #comp-main-icon { color:#1769ff!important; }
+    #benefitAnalysisModal #comp-main-title { color:#17181c!important; letter-spacing:-.035em; }
+    #benefitAnalysisModal #comp-main-subtitle { color:#777b84!important; }
+    #benefitAnalysisModal .ym-advisor-comparison { padding:16px; border:1px solid rgba(15,23,42,.07); border-radius:17px; background:rgba(246,247,249,.92); }
+    #benefitAnalysisModal .ym-advisor-section-label { margin:0 0 10px; color:#8a8d95; font-size:10px; font-weight:800; letter-spacing:.12em; }
+    #benefitAnalysisModal .ym-advisor-options { display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); align-items:center; gap:10px; }
+    #benefitAnalysisModal .ym-advisor-choice { min-width:0; min-height:104px; padding:14px!important; border:1px solid rgba(15,23,42,.08)!important; border-radius:16px!important; background:rgba(255,255,255,.68)!important; }
+    #benefitAnalysisModal .ym-advisor-choice-recommended { border-color:rgba(37,99,235,.24)!important; background:rgba(239,246,255,.8)!important; }
+    #benefitAnalysisModal .ym-advisor-choice-label { display:block; margin-bottom:10px; color:#8a8d95; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    #benefitAnalysisModal .ym-advisor-choice-recommended .ym-advisor-choice-label { color:#1769ff; }
+    #benefitAnalysisModal .ym-advisor-choice-name { line-height:1.45; white-space:normal; }
+    #benefitAnalysisModal .ym-advisor-flow { display:grid; width:32px; height:32px; place-items:center; border:1px solid rgba(37,99,235,.12); border-radius:50%; color:#1769ff; background:rgba(239,246,255,.9); }
+    #benefitAnalysisModal #comp-target-name, #benefitAnalysisModal #comp-alt-name { color:#202127!important; overflow-wrap:anywhere; }
+    #benefitAnalysisModal #comp-alt-name { color:#1769ff!important; }
+    #benefitAnalysisModal #comp-alert-box { padding:14px 16px!important; border:1px solid rgba(59,130,246,.12)!important; border-radius:17px!important; color:#334155!important; background:rgba(239,246,255,.9)!important; box-shadow:none!important; }
+    #benefitAnalysisModal #comp-btn-switch, #benefitAnalysisModal #comp-btn-proceed { min-height:46px; border-radius:15px!important; white-space:normal; }
+    #benefitAnalysisModal #comp-btn-proceed { display:block; width:100%; padding:11px 16px!important; border:1px solid rgba(17,24,39,.16); background:rgba(255,255,255,.72); color:#30343b!important; font-weight:650; text-align:center; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-card, body.as-dark-mode #benefitAnalysisModal .ym-advisor-card { border-color:rgba(255,255,255,.12)!important; color:#f5f5f7; background:rgba(28,29,32,.97)!important; box-shadow:0 32px 90px rgba(0,0,0,.58),0 1px 0 rgba(255,255,255,.05) inset!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-main-title, body.as-dark-mode #benefitAnalysisModal #comp-main-title, [data-theme="dark"] #benefitAnalysisModal #comp-target-name, body.as-dark-mode #benefitAnalysisModal #comp-target-name { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alt-name, body.as-dark-mode #benefitAnalysisModal #comp-alt-name { color:#93b4ff!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-main-subtitle, body.as-dark-mode #benefitAnalysisModal #comp-main-subtitle { color:#a1a1aa!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon-box, body.as-dark-mode #benefitAnalysisModal #comp-icon-box { border-color:rgba(96,165,250,.2); background:linear-gradient(145deg,#202c40,#20253a)!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-comparison, body.as-dark-mode #benefitAnalysisModal .ym-advisor-comparison { border-color:rgba(255,255,255,.08); background:rgba(255,255,255,.055); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice, body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice { border-color:rgba(255,255,255,.08)!important; background:rgba(255,255,255,.035)!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-recommended, body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-recommended { border-color:rgba(96,165,250,.2)!important; background:rgba(30,58,92,.35)!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-label,
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-section-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-section-label { color:#a1a1aa; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-recommended .ym-advisor-choice-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-recommended .ym-advisor-choice-label { color:#93b4ff; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-flow, body.as-dark-mode #benefitAnalysisModal .ym-advisor-flow { border-color:rgba(96,165,250,.2); color:#93b4ff; background:rgba(30,58,92,.4); }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box, body.as-dark-mode #benefitAnalysisModal #comp-alert-box { border-color:rgba(96,165,250,.17)!important; color:#cbd5e1!important; background:rgba(30,58,92,.42)!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-btn-proceed, body.as-dark-mode #benefitAnalysisModal #comp-btn-proceed { color:#f4f4f5!important; border-color:rgba(255,255,255,.22); background:rgba(255,255,255,.055); }
+    #benefitAnalysisModal .modal-dialog{max-width:960px;width:calc(100% - 36px)}
+    #benefitAnalysisModal .ym-advisor-card{position:relative;max-height:calc(100vh - 36px);overflow-y:auto;border-radius:42px!important}
+    #benefitAnalysisModal .ym-advisor-header{display:block!important;padding:30px 42px 0!important;border:0!important;background:transparent!important}
+    #benefitAnalysisModal .ym-advisor-header>.d-flex{display:none!important}
+    #benefitAnalysisModal .ym-advisor-body{padding:0 42px 42px!important}
+    #benefitAnalysisModal .ym-advisor-brand{display:flex;flex-direction:column;align-items:center;margin:0 auto 40px;text-align:center}
+    #benefitAnalysisModal .ym-advisor-logo{display:grid;width:82px;height:78px;place-items:center;margin-bottom:12px;border-radius:20px;color:#fff;background:linear-gradient(145deg,#ff7612,#e95000);font-size:34px;font-weight:800;letter-spacing:-.06em;box-shadow:0 12px 30px rgba(242,91,0,.24)}
+    #benefitAnalysisModal .ym-advisor-brand-name{margin-bottom:10px;color:#f36a10;font-size:19px;font-weight:800;letter-spacing:.16em}
+    #benefitAnalysisModal .ym-advisor-brandline{display:flex;align-items:center;justify-content:center;gap:24px;color:#aeb0b6;font-size:17px;font-weight:800;letter-spacing:.14em}
+    #benefitAnalysisModal .ym-advisor-brandline:before,#benefitAnalysisModal .ym-advisor-brandline:after{width:92px;height:1px;content:"";background:linear-gradient(90deg,transparent,#f36a10)}
+    #benefitAnalysisModal .ym-advisor-brandline:after{transform:rotate(180deg)}
+    #benefitAnalysisModal .ym-advisor-heading{display:flex;align-items:center;gap:15px;padding:0 18px;margin:0 0 38px;border:0}
+    #benefitAnalysisModal #comp-icon-box{width:112px!important;height:110px!important;flex:0 0 112px;margin:0!important;border-radius:24px!important}
+    #benefitAnalysisModal #comp-icon{font-size:48px}
+    #benefitAnalysisModal .ym-advisor-heading-copy{flex:1;min-width:0;padding-left:32px;border-left:1px solid rgba(128,128,128,.35)}
+    #benefitAnalysisModal #comp-modal-title{margin:2px 0 7px!important;color:#f36a10!important;font-size:10px!important;font-weight:800!important;letter-spacing:.13em}
+    #benefitAnalysisModal #comp-main-title{margin:0 0 5px!important;font-size:2.05rem;line-height:1.25}
+    #benefitAnalysisModal #comp-main-subtitle{margin:0!important;font-size:1.35rem;line-height:1.5}
+    #benefitAnalysisModal .ym-advisor-close{position:absolute;top:28px;right:30px;width:62px;height:62px;border-radius:50%;font-size:24px;z-index:2}
+    #benefitAnalysisModal #comp-alert-box{display:flex;align-items:center;gap:18px;padding:22px 26px!important;border-radius:24px!important;margin-bottom:34px!important}
+    #benefitAnalysisModal #comp-alert-icon{display:grid;width:48px;height:48px;flex:0 0 48px;place-items:center;border-radius:50%;color:#111!important;background:#f36a10;font-size:22px}
+    #benefitAnalysisModal #comp-alt-reason{font-size:1.08rem!important;line-height:1.5}
+    #benefitAnalysisModal .ym-advisor-section-label{margin:0 0 14px;font-size:14px}
+    #benefitAnalysisModal .ym-advisor-comparison{padding:20px;border-radius:26px;margin-bottom:38px}
+    #benefitAnalysisModal .ym-advisor-options{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:14px}
+    #benefitAnalysisModal .ym-advisor-choice{min-height:190px;padding:22px!important;border-radius:24px!important}
+    #benefitAnalysisModal .ym-advisor-choice-label{margin-bottom:16px;font-size:14px}
+    #benefitAnalysisModal .ym-advisor-choice-name{font-size:1.3rem!important}
+    #benefitAnalysisModal .ym-advisor-flow{display:grid;width:64px;height:64px;place-items:center;border:1px solid rgba(37,99,235,.12);border-radius:50%;color:#1769ff;background:rgba(239,246,255,.9);font-size:30px}
+    #benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:110px;padding:18px 40px!important;border-radius:30px!important;font-size:1.35rem!important;font-weight:750!important}
+    #benefitAnalysisModal #comp-btn-proceed{order:0;border:1px solid #f36a10!important;color:white!important;background:linear-gradient(110deg,#ff7412,#d94b00)!important;box-shadow:0 14px 32px rgba(229,83,0,.2)}
+    #benefitAnalysisModal #comp-btn-switch{order:1}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-card,body.as-dark-mode #benefitAnalysisModal .ym-advisor-card{border-color:#343438!important;color:#f5f5f7;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.035),transparent 60%),linear-gradient(145deg,#151516,#101011)!important;box-shadow:0 35px 100px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04) inset!important}
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon-box,body.as-dark-mode #benefitAnalysisModal #comp-icon-box{border-color:rgba(243,106,16,.12);background:linear-gradient(145deg,#392113,#28180f)!important}
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon,body.as-dark-mode #benefitAnalysisModal #comp-icon{color:#ff7412!important}
+    [data-theme="dark"] #benefitAnalysisModal #comp-main-title,body.as-dark-mode #benefitAnalysisModal #comp-main-title,[data-theme="dark"] #benefitAnalysisModal #comp-target-name,body.as-dark-mode #benefitAnalysisModal #comp-target-name{color:#f5f5f7!important}
+    [data-theme="dark"] #benefitAnalysisModal #comp-main-subtitle,body.as-dark-mode #benefitAnalysisModal #comp-main-subtitle{color:#a6a6ab!important}
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box,body.as-dark-mode #benefitAnalysisModal #comp-alert-box{border-color:#363638!important;color:#b9b9bd!important;background:linear-gradient(145deg,#1b1b1d,#171718)!important}
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box strong,body.as-dark-mode #benefitAnalysisModal #comp-alert-box strong{color:#ff7412}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-comparison,body.as-dark-mode #benefitAnalysisModal .ym-advisor-comparison{border-color:#303033;background:linear-gradient(145deg,#19191b,#151516)}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice,body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice{border-color:#353538!important;background:linear-gradient(145deg,#242426,#1e1e20)!important}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-recommended,body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-recommended{border-color:#4b3427!important;background:linear-gradient(145deg,#302219,#241a14)!important}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-label,body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-label,[data-theme="dark"] #benefitAnalysisModal .ym-advisor-section-label,body.as-dark-mode #benefitAnalysisModal .ym-advisor-section-label{color:#a1a1a6}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-recommended .ym-advisor-choice-label,body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-recommended .ym-advisor-choice-label{color:#ff7412}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-choice-name,body.as-dark-mode #benefitAnalysisModal .ym-advisor-choice-name,[data-theme="dark"] #benefitAnalysisModal #comp-alt-name,body.as-dark-mode #benefitAnalysisModal #comp-alt-name{color:#f5f5f7!important}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-flow,body.as-dark-mode #benefitAnalysisModal .ym-advisor-flow{border-color:#4b3427;color:#ff7412;background:linear-gradient(145deg,#302219,#241a14)}
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-close,body.as-dark-mode #benefitAnalysisModal .ym-advisor-close{border-color:#3a3a3d;background:rgba(255,255,255,.07);color:#fff}
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-brandline{color:#62646b}
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-heading-copy{border-color:rgba(15,23,42,.18)}
+    [data-theme="light"] #benefitAnalysisModal #comp-icon-box{border-color:rgba(243,106,16,.14);background:linear-gradient(145deg,#fff1e6,#ffe5d2)!important}
+    [data-theme="light"] #benefitAnalysisModal #comp-icon{color:#ed650b!important}
+    [data-theme="light"] #benefitAnalysisModal #comp-alert-box{border-color:rgba(243,106,16,.14)!important;background:linear-gradient(145deg,#fffaf6,#fff4eb)!important}
+    [data-theme="light"] #benefitAnalysisModal #comp-alert-box strong{color:#e85b00}
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-choice-recommended{border-color:rgba(243,106,16,.18)!important;background:linear-gradient(145deg,#fff4e9,#fffaf5)!important}
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-choice-recommended .ym-advisor-choice-label{color:#e85b00}
+    [data-theme="light"] #benefitAnalysisModal #comp-alt-name{color:#e85b00!important}
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-flow{border-color:rgba(243,106,16,.18);color:#e85b00;background:#fff4e9}
+    @media(max-width:700px){#benefitAnalysisModal .modal-dialog{width:calc(100% - 22px);margin:11px auto}#benefitAnalysisModal .ym-advisor-header{padding:24px 20px 0!important}#benefitAnalysisModal .ym-advisor-body{padding:0 20px 24px!important}#benefitAnalysisModal .ym-advisor-brand{margin-bottom:28px}#benefitAnalysisModal .ym-advisor-logo{width:62px;height:60px;font-size:27px}#benefitAnalysisModal .ym-advisor-heading{gap:12px;padding:0 2px;margin-bottom:25px}#benefitAnalysisModal #comp-icon-box{width:68px!important;height:68px!important;flex-basis:68px}#benefitAnalysisModal #comp-icon{font-size:30px}#benefitAnalysisModal .ym-advisor-heading-copy{padding-left:16px}#benefitAnalysisModal #comp-main-title{font-size:1.25rem!important}#benefitAnalysisModal #comp-main-subtitle{font-size:.9rem}#benefitAnalysisModal .ym-advisor-close{top:12px;right:12px;width:42px;height:42px;font-size:16px}#benefitAnalysisModal #comp-alert-box{padding:16px!important;margin-bottom:24px!important}#benefitAnalysisModal .ym-advisor-options{grid-template-columns:1fr;gap:8px}#benefitAnalysisModal .ym-advisor-choice{min-height:unset;padding:15px!important}#benefitAnalysisModal .ym-advisor-flow{margin:auto;transform:rotate(90deg);width:38px;height:38px;font-size:17px}#benefitAnalysisModal .ym-advisor-choice-name{font-size:.95rem!important}#benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:70px;padding:14px!important;border-radius:20px!important;font-size:1rem!important}}
+  </style>
+  <style>
+    #benefitAnalysisModal .modal-dialog{width:calc(100% - 32px);max-width:800px}
+    #benefitAnalysisModal .ym-advisor-card{max-height:calc(100vh - 32px);border-radius:32px!important}
+    #benefitAnalysisModal .ym-advisor-header{padding:22px 32px 0!important}
+    #benefitAnalysisModal .ym-advisor-body{padding:0 32px 28px!important}
+    #benefitAnalysisModal .ym-advisor-brand{display:flex;flex-direction:column;align-items:center;margin:0 auto 24px;text-align:center}
+    #benefitAnalysisModal .ym-advisor-logo{width:58px;height:56px;margin-bottom:7px;border-radius:15px;font-size:25px}
+    #benefitAnalysisModal .ym-advisor-brand-name{margin-bottom:5px;font-size:14px}
+    #benefitAnalysisModal .ym-advisor-brandline{gap:16px;font-size:12px}
+    #benefitAnalysisModal .ym-advisor-brandline:before,#benefitAnalysisModal .ym-advisor-brandline:after{width:58px}
+    #benefitAnalysisModal .ym-advisor-heading{gap:16px;padding:0 10px;margin-bottom:24px}
+    #benefitAnalysisModal #comp-icon-box{display:grid!important;place-items:center!important;align-self:center;width:72px!important;height:72px!important;flex:0 0 72px;margin:0!important;padding:0!important;line-height:1;border-radius:18px!important}
+    #benefitAnalysisModal #comp-icon{display:block;font-size:34px;line-height:1;margin:0!important}
+    #benefitAnalysisModal .ym-advisor-heading-copy{padding-left:20px}
+    #benefitAnalysisModal #comp-main-title{font-size:1.55rem!important}
+    #benefitAnalysisModal #comp-main-subtitle{font-size:1rem}
+    #benefitAnalysisModal .ym-advisor-close{top:18px;right:18px;width:44px;height:44px;font-size:17px}
+    #benefitAnalysisModal #comp-alert-box{gap:14px;padding:14px 18px!important;border-radius:18px!important;margin-bottom:22px!important}
+    #benefitAnalysisModal #comp-alert-icon{width:36px;height:36px;flex-basis:36px;font-size:17px}
+    #benefitAnalysisModal #comp-alt-reason{font-size:.92rem!important}
+    #benefitAnalysisModal .ym-advisor-section-label{margin-bottom:9px;font-size:11px}
+    #benefitAnalysisModal .ym-advisor-comparison{padding:14px;border-radius:20px;margin-bottom:24px}
+    #benefitAnalysisModal .ym-advisor-options{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:10px}
+    #benefitAnalysisModal .ym-advisor-choice{min-height:132px;padding:16px!important;border-radius:18px!important}
+    #benefitAnalysisModal .ym-advisor-choice-label{margin-bottom:11px;font-size:11px}
+    #benefitAnalysisModal .ym-advisor-choice-name{font-size:1rem!important}
+    #benefitAnalysisModal .ym-advisor-flow{width:42px;height:42px;font-size:20px}
+    #benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:76px;padding:13px 24px!important;border-radius:21px!important;font-size:1rem!important}
+    @media(max-width:700px){#benefitAnalysisModal .modal-dialog{width:calc(100% - 20px);margin:10px auto}#benefitAnalysisModal .ym-advisor-header{padding:20px 18px 0!important}#benefitAnalysisModal .ym-advisor-body{padding:0 18px 22px!important}#benefitAnalysisModal .ym-advisor-brand{margin-bottom:20px}#benefitAnalysisModal .ym-advisor-heading{gap:11px;padding:0 2px;margin-bottom:20px}#benefitAnalysisModal #comp-icon-box{width:58px!important;height:58px!important;flex-basis:58px}#benefitAnalysisModal #comp-icon{font-size:27px}#benefitAnalysisModal .ym-advisor-heading-copy{padding-left:13px}#benefitAnalysisModal #comp-main-title{font-size:1.2rem!important}#benefitAnalysisModal #comp-main-subtitle{font-size:.85rem}#benefitAnalysisModal .ym-advisor-options{grid-template-columns:1fr;gap:7px}#benefitAnalysisModal .ym-advisor-choice{min-height:unset;padding:13px!important}#benefitAnalysisModal .ym-advisor-flow{width:32px;height:32px;font-size:15px}#benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:62px;padding:12px!important;font-size:.92rem!important}}
+  </style>
   <!-- ═══════════════ BENEFIT ANALYSIS MODAL ═══════════════ -->
   <div class="modal fade" id="benefitAnalysisModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg overflow-hidden" style="border-radius:20px;">
-        <div id="comp-modal-header" class="modal-header border-0 p-4" style="background:#f8fafc;">
-          <div class="d-flex align-items-center gap-3">
-            <div id="comp-icon-box" class="bg-primary bg-opacity-10 p-2 rounded-3"><i id="comp-icon"
-                class="fas fa-balance-scale text-primary"></i></div>
-            <h5 class="modal-title fw-bold text-dark mb-0" id="comp-modal-title">Benefit Advisor</h5>
+      <div class="modal-content ym-advisor-card">
+        <div class="modal-body p-4 ym-advisor-body">
+          <button type="button" class="ym-advisor-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+          <div class="ym-advisor-brand">
+            <div class="ym-advisor-logo">YM</div>
+            <div class="ym-advisor-brand-name">YOJANAMITRA</div>
+            <div class="ym-advisor-brandline"><span id="comp-modal-title">SCHEME REVIEW</span></div>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4 text-center">
-          <div class="mb-4">
-            <div id="comp-main-icon-container"><i id="comp-main-icon"
-                class="fas fa-lightbulb text-warning fa-3x mb-3"></i></div>
-            <h5 class="fw-bold" id="comp-main-title">Wait! Better Value Detected</h5>
-            <p class="text-muted small" id="comp-main-subtitle">We analyzed your profile and found a potentially better
-              alternative.</p>
+          <div class="ym-advisor-heading">
+            <div id="comp-icon-box" class="bg-primary bg-opacity-10 rounded-4"><i id="comp-icon" class="fas fa-balance-scale"></i></div>
+            <div class="ym-advisor-heading-copy">
+              <h5 id="comp-main-title" class="fw-bold">Wait! Better Value Detected</h5>
+              <p id="comp-main-subtitle" class="text-muted">We found a potentially more beneficial alternative for your profile.</p>
+              <i id="comp-main-icon" class="fas fa-lightbulb" aria-hidden="true" style="display:none"></i>
+            </div>
           </div>
-          <div class="d-flex justify-content-center align-items-center gap-3 mb-4">
-            <div class="p-3 border rounded bg-light" style="width:46%;opacity:.7;"><small
-                class="d-block text-muted mb-1">Current Choice</small><span
-                class="fw-bold text-dark small d-block text-truncate" id="comp-target-name">Target Scheme</span></div>
-            <div class="bg-primary bg-opacity-10 rounded-circle p-2"><i
-                class="fas fa-exchange-alt text-primary small"></i></div>
-            <div class="p-3 border rounded bg-white border-primary shadow-sm" style="width:46%;"><small
-                class="d-block text-primary mb-1 fw-bold">Recommended</small><span
-                class="fw-bold text-dark small d-block text-truncate" id="comp-alt-name">Alternative Scheme</span></div>
+          <div class="ym-advisor-section-label text-start">SCHEME COMPARISON</div>
+          <div class="ym-advisor-comparison">
+            <div class="ym-advisor-options">
+              <div class="ym-advisor-choice text-start">
+                <small class="ym-advisor-choice-label">Your selection</small>
+                <span class="fw-bold text-dark small d-block ym-advisor-choice-name" id="comp-target-name">Target Scheme</span>
+              </div>
+              <div class="ym-advisor-flow"><i class="fas fa-arrow-right"></i></div>
+              <div class="ym-advisor-choice ym-advisor-choice-recommended text-start">
+                <small id="comp-alt-label" class="ym-advisor-choice-label">Recommended</small>
+                <span class="fw-bold text-dark small d-block ym-advisor-choice-name" id="comp-alt-name">Alternative Scheme</span>
+              </div>
+            </div>
           </div>
-          <div id="comp-alert-box" class="alert alert-info small text-start border-0 shadow-sm mb-4"><i
-              id="comp-alert-icon" class="fas fa-info-circle me-2"></i><span id="comp-alt-reason">This scheme offers
-              higher coverage.</span></div>
-          <div class="d-grid gap-2">
+          <div id="comp-alert-box" class="alert alert-info small text-start border-0 shadow-sm mb-4 ym-advisor-alert"><i
+              id="comp-alert-icon" class="fas fa-info-circle me-2"></i><div><strong class="d-block mb-1">Comparison:</strong><span id="comp-alt-reason">This scheme offers
+              higher coverage.</span></div></div>
+          <div class="d-grid gap-2 ym-advisor-actions">
             <button id="comp-btn-switch" class="btn btn-primary fw-bold py-2 shadow-sm"
               style="border-radius:10px;">Check Recommended Scheme</button>
             <button id="comp-btn-proceed" class="btn btn-link text-secondary text-decoration-none small">No thanks,
@@ -6718,6 +7150,8 @@
       // PHASE 1: Run JS classifier against all_extracted_conditions.json
       // ─────────────────────────────────────────────────────────────
       async function runPhase1(userProfile) {
+        // A profile change invalidates the advisor's personalized score snapshot.
+        window._benefitAdvisorScoresPromise = null;
         var grid = document.getElementById('eligibleGrid');
         if (grid) grid.innerHTML = '<div style="grid-column:1/-1;padding:60px;text-align:center;"><div class="spinner-border text-primary mb-3"></div><p style="color:var(--muted)">Matching schemes to your profile...</p></div>';
 
@@ -8256,6 +8690,7 @@
             reData = await batchRes.json();
 
             if (!batchRes.ok) throw new Error(reData.error || 'Something went wrong on our end. Please try again.');
+            window._benefitAdvisorScoresPromise = null;
 
             // Refresh local cache of locked saved verdicts
             await loadSavedVerdicts();
@@ -8266,6 +8701,7 @@
             // Fallback: trigger a separate refresh attempt
             var reRes = await fetch('/api/recommendations?refresh=1', { credentials: 'include' });
             reData = await reRes.json();
+            window._benefitAdvisorScoresPromise = null;
             await loadSavedVerdicts();
           }
 
@@ -9234,6 +9670,7 @@
         });
         var data = await res.json();
         if (!res.ok) throw new Error(data.reason || data.error || 'Failed to submit answers.');
+        window._benefitAdvisorScoresPromise = null;
         alert('Evaluation complete! Verdict: ' + data.verdict);
         if (window._readinessCache) delete window._readinessCache[currentSchemeId];
         showSchemeDetails(currentSchemeId);
@@ -9249,31 +9686,71 @@
     async function applyForScheme(id) {
       var schemes = window._schemes_cache || [];
       var s = schemes.find(function (x) { return x.id == id; });
-      if (!s) return;
 
       // Fetch scheme details to get conflicts and full data
       try {
         const res = await fetch('/api/schemes/' + id, { credentials: 'include' });
-        if (res.ok) {
-          const data = await res.json();
-          const schemeData = data.scheme || data;
-          if (schemeData) {
-            // Merge with existing data, preserving matchPercentage from cache
-            const cachedMatch = s.matchPercentage;
-            Object.assign(s, schemeData);
-            if (cachedMatch !== undefined) s.matchPercentage = cachedMatch;
-
-            // Also cache the scheme data for alternatives lookup
-            if (!window._schemes_cache) window._schemes_cache = [];
-            const existing = window._schemes_cache.find(x => x.id == id);
-            if (!existing) window._schemes_cache.push(s);
-          }
+        if (!res.ok) throw new Error('Scheme details could not be loaded (' + res.status + ').');
+        const data = await res.json();
+        const schemeData = data.scheme || data;
+        if (!schemeData || String(schemeData.id) !== String(id)) throw new Error('Scheme details were missing from the server response.');
+        if (!s) {
+          s = { id: schemeData.id || Number(id) };
+          schemes.push(s);
+          window._schemes_cache = schemes;
         }
+        // Merge with existing data, preserving matchPercentage from cache
+        const cachedMatch = s.matchPercentage;
+        Object.assign(s, schemeData);
+        if (cachedMatch !== undefined) s.matchPercentage = cachedMatch;
+        var conflictData = schemeData.conflicts || (schemeData.criteria && schemeData.criteria.mutuallyExclusiveWith) || s.conflicts || [];
+        s.conflicts = Array.isArray(conflictData) ? conflictData.map(String) : String(conflictData).split(',').map(function (value) { return value.trim(); }).filter(Boolean);
+
+        // Also cache the scheme data for alternatives lookup
+        const existing = window._schemes_cache.find(x => String(x.id) === String(id));
+        if (!existing) window._schemes_cache.push(s);
       } catch (e) {
         console.error('Error fetching scheme details:', e);
+        alert('Could not open scheme review: ' + (e.message || 'Please try again.'));
+        return;
       }
 
-      checkAlternatives(id, s.category, s.applicationLink, s.name);
+      if (!s || !s.name || !s.category) {
+        alert('Could not open scheme review: required scheme details are missing.');
+        return;
+      }
+      try {
+        await checkAlternatives(id, s.category, s.applicationLink || s.application_link, s.name);
+      } catch (e) {
+        console.error('Error opening scheme review:', e);
+        alert('Could not open scheme review: ' + (e.message || 'Please try again.'));
+      }
+    }
+
+    function loadBenefitAdvisorScores() {
+      if (!window._benefitAdvisorScoresPromise) {
+        window._benefitAdvisorScoresPromise = (async function () {
+          try {
+            const res = await fetch('/api/recommendations_old', { credentials: 'include' });
+            if (res.status === 401) { window._benefitAdvisorScoresPromise = null; return { __authRequired: true }; }
+            if (!res.ok) { window._benefitAdvisorScoresPromise = null; return {}; }
+            const data = await res.json();
+            const scored = {};
+            (data.recommendations || []).concat(data.possibly_eligible || []).forEach(function (item) {
+              const score = Number(item.matchPercentage);
+              if (item.id != null && Number.isFinite(score) && score >= 0 && score <= 100) {
+                scored[String(item.id)] = score;
+              }
+            });
+            return scored;
+          } catch (e) {
+            console.warn('Benefit Advisor scores unavailable:', e);
+            window._benefitAdvisorScoresPromise = null;
+            return {};
+          }
+        })();
+      }
+      return window._benefitAdvisorScoresPromise;
     }
 
     async function checkAlternatives(targetId, category, link, name) {
@@ -9307,8 +9784,40 @@
       }
 
       var hasConflict = conflictsArray.length > 0;
-      var alternatives = schemes.filter(function (s) { return s.category === category && s.id != targetId; });
-      var hBox = document.getElementById('comp-icon-box'), hIcon = document.getElementById('comp-icon'), mTitle = document.getElementById('comp-main-title'), mIcon = document.getElementById('comp-main-icon'), mainTitle = document.getElementById('comp-main-title'), subTitle = document.getElementById('comp-main-subtitle'), alertBox = document.getElementById('comp-alert-box'), alertIcon = document.getElementById('comp-alert-icon'), alertText = document.getElementById('comp-alt-reason'), switchBtn = document.getElementById('comp-btn-switch'), proceedBtn = document.getElementById('comp-btn-proceed');
+      var advisorScores = hasConflict ? {} : await loadBenefitAdvisorScores();
+      schemes.forEach(function (s) {
+        var score = advisorScores[String(s.id)];
+        if (score === undefined) delete s.matchPercentage;
+        else s.matchPercentage = score;
+      });
+      if (scheme) {
+        var targetScore = advisorScores[String(targetId)];
+        if (targetScore === undefined) delete scheme.matchPercentage;
+        else scheme.matchPercentage = targetScore;
+      }
+      var alternatives = schemes.filter(function (s) {
+        return s.category === category && s.id != targetId && advisorScores[String(s.id)] !== undefined;
+      });
+      var hBox = document.getElementById('comp-icon-box'), hIcon = document.getElementById('comp-icon'), mTitle = document.getElementById('comp-main-title'), mIcon = document.getElementById('comp-main-icon'), mainTitle = document.getElementById('comp-main-title'), subTitle = document.getElementById('comp-main-subtitle'), alertBox = document.getElementById('comp-alert-box'), alertIcon = document.getElementById('comp-alert-icon'), alertText = document.getElementById('comp-alt-reason'), switchBtn = document.getElementById('comp-btn-switch'), proceedBtn = document.getElementById('comp-btn-proceed'), altLabel = document.getElementById('comp-alt-label');
+      if (!hasConflict && advisorScores.__authRequired) {
+        hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary';
+        mTitle.innerText = 'Official page check'; mTitle.className = 'modal-title fw-bold text-dark mb-0';
+        mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+        mainTitle.innerText = 'No recorded conflict';
+        subTitle.innerText = 'The server did not recognize a signed-in profile for personalized scheme matching.';
+        alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4';
+        alertIcon.className = 'fas fa-info-circle me-2';
+        alertText.innerText = 'No conflict is recorded for this scheme. The recommendation service returned 401, so it could not evaluate benefit alternatives.';
+        switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+        document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Benefit comparison';
+        document.getElementById('comp-alt-name').innerText = 'Not evaluated';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+        if (window.YMAppleUI && typeof window.YMAppleUI.closeDetails === 'function') window.YMAppleUI.closeDetails();
+        new bootstrap.Modal(document.getElementById('benefitAnalysisModal')).show();
+        return;
+      }
       if (hasConflict) {
         hBox.className = 'bg-danger bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-exclamation-triangle text-danger'; mTitle.innerText = 'Conflict Warning'; mTitle.className = 'modal-title fw-bold text-danger mb-0'; mIcon.className = 'fas fa-shield-alt text-danger fa-3x mb-3'; mainTitle.innerText = 'Mutual Exclusivity Conflict'; subTitle.innerText = "Applying for '" + name + "' may disqualify you from other active schemes."; alertBox.className = 'alert alert-danger small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-ban me-2'; alertText.innerHTML = '<strong>Warning:</strong> This scheme conflicts with: <span class="fw-bold">' + conflictNames.join(', ') + '</span>.'; switchBtn.innerText = 'Review Conflicting Schemes'; switchBtn.className = 'btn d-none';
         switchBtn.onclick = function () {
@@ -9317,16 +9826,37 @@
           var conf = schemes.find(function (s) { return String(s.id) === String(cId) || s.name === String(cId); });
           if (conf) showSchemeDetails(conf.id);
         };
-        proceedBtn.innerText = 'Apply Anyway';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
         document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Conflicting scheme';
         document.getElementById('comp-alt-name').innerText = conflictNames[0] || 'Conflicting Scheme';
       } else if (alternatives.length > 0) {
         var bestAlt = alternatives.reduce(function (prev, current) { return (prev.matchPercentage || 0) > (current.matchPercentage || 0) ? prev : current; });
-        if (bestAlt && (bestAlt.matchPercentage || 0) > (scheme ? (scheme.matchPercentage || 0) : 0)) {
-          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-lightbulb text-warning fa-3x mb-3'; mainTitle.innerText = 'Wait! Better Value Detected'; subTitle.innerText = 'We found a potentially more beneficial alternative for your profile.'; alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2'; alertText.innerText = "We found '" + bestAlt.name + "' in the same category (" + category + ") which might offer better coverage."; switchBtn.innerText = 'Check Recommended Scheme'; switchBtn.className = 'btn btn-primary fw-bold py-2 shadow-sm d-inline-block'; document.getElementById('comp-target-name').innerText = name; document.getElementById('comp-alt-name').innerText = bestAlt.name; switchBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); showSchemeDetails(bestAlt.id); }; proceedBtn.innerText = 'No thanks, continue with original choice';
-        } else { if (link) window.open(link, '_blank'); else showSchemeDetails(targetId); return; }
-      } else { if (link) window.open(link, '_blank'); else showSchemeDetails(targetId); return; }
-      proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.open(link, '_blank'); else alert('Application link not available.'); };
+        var currentScore = advisorScores[String(targetId)];
+        if (bestAlt && currentScore !== undefined && bestAlt.matchPercentage > currentScore) {
+          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-lightbulb text-warning fa-3x mb-3'; mainTitle.innerText = 'Wait! Better Value Detected'; subTitle.innerText = 'We found a potentially more beneficial alternative for your profile.'; alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2'; alertText.innerText = "We found '" + bestAlt.name + "' in the same category (" + category + ") which might offer better coverage."; switchBtn.innerText = 'Check Recommended Scheme'; switchBtn.className = 'btn btn-primary fw-bold py-2 shadow-sm d-inline-block'; document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = 'Better match'; document.getElementById('comp-alt-name').innerText = bestAlt.name; switchBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); showSchemeDetails(bestAlt.id); }; proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        } else {
+          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+          mainTitle.innerText = currentScore === undefined ? 'Comparison unavailable' : 'No higher-scoring alternative found';
+          subTitle.innerText = currentScore === undefined ? 'The saved profile did not produce a comparison score for this scheme.' : 'No scheme in this category scored higher for the saved profile.';
+          alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2';
+          alertText.innerText = currentScore === undefined ? 'You can still continue to the selected scheme’s official application page.' : 'The Benefit Advisor found no better-scoring alternative among the evaluated schemes.';
+          switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+          document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = 'Comparison result'; document.getElementById('comp-alt-name').innerText = currentScore === undefined ? 'Comparison unavailable' : 'No better match found';
+          proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        }
+      } else {
+        hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+        mainTitle.innerText = advisorScores[String(targetId)] === undefined ? 'Comparison unavailable' : 'No higher-scoring alternative found';
+        subTitle.innerText = advisorScores[String(targetId)] === undefined ? 'The saved profile did not produce a comparison score for this scheme.' : 'No other evaluated scheme in this category scored higher.';
+        alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2';
+        alertText.innerText = advisorScores[String(targetId)] === undefined ? 'You can still continue to the selected scheme’s official application page.' : 'The Benefit Advisor found no better-scoring alternative among the evaluated schemes.';
+        switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+        document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = 'Comparison result'; document.getElementById('comp-alt-name').innerText = advisorScores[String(targetId)] === undefined ? 'Comparison unavailable' : 'No better match found';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+      }
+      proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+      if (window.YMAppleUI && typeof window.YMAppleUI.closeDetails === 'function') window.YMAppleUI.closeDetails();
       new bootstrap.Modal(document.getElementById('benefitAnalysisModal')).show();
     }
 
@@ -10390,6 +10920,7 @@
             });
             data = await res1.json();
             if (data.error) throw new Error(data.error);
+            window._benefitAdvisorScoresPromise = null;
           }
 
           // 2. Submit AI Contextual hashes
@@ -10404,6 +10935,7 @@
               });
               var _j = {};
               try { _j = await _r.json(); } catch (e) { _j = {}; }
+              if (_r.ok) window._benefitAdvisorScoresPromise = null;
               _reeval.push({
                 scheme_id: s_id, scheme_name: (_j.scheme && _j.scheme.name) || ("Scheme " + s_id),
                 new_status: _j.verdict || "POSSIBLE", reason: _j.justification || ""
@@ -10852,12 +11384,25 @@
         margin-top: 8px;
       }
 
-      /* Dark theme overrides for schemes section below Bento Grid */
+      .bento-edit-btn.bento-edit-profile-btn,
+      :root[data-theme="light"] .bento-edit-btn.bento-edit-profile-btn {
+        background: #f97316 !important;
+        border-color: #f97316 !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28) !important;
+      }
+      .bento-edit-btn.bento-edit-profile-btn:hover,
+      :root[data-theme="light"] .bento-edit-btn.bento-edit-profile-btn:hover {
+        background: #ea580c !important;
+        border-color: #ea580c !important;
+      }
+
+      /* Boxless matches section matching clean Apple toolbar layout */
       .schemes-section {
-        background: #1d1d1d !important;
-        border: 1px solid rgba(255, 255, 255, 0.07) !important;
-        border-radius: 18px !important;
-        padding: 24px !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 4px 0 0 !important;
         box-shadow: none !important;
       }
 
@@ -10865,20 +11410,154 @@
         color: #ffffff !important;
       }
 
+      .schemes-section .sec-sub {
+        margin-top: 4px;
+        font-size: 13px;
+        color: #8e8e93;
+      }
+
+      .schemes-section .ym-audit-hint {
+        font-size: 12.5px;
+        color: #8e8e93;
+      }
+
+      .schemes-section .ym-matches-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .schemes-section .ym-tabs-group,
+      .schemes-section .ym-actions-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .schemes-section .ym-actions-group {
+        margin-left: auto;
+        gap: 10px;
+      }
+
+      .schemes-section .ym-toolbar-sep {
+        width: 1px;
+        height: 22px;
+        background: rgba(255, 255, 255, 0.14);
+        margin-right: 4px;
+      }
+
+      .schemes-section .ym-run-audit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f4f4f5;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background .15s, border-color .15s;
+      }
+
+      .schemes-section .ym-run-audit-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
       .schemes-section .sec-all {
         color: #a1a1aa !important;
+        margin-left: 4px;
       }
 
       .schemes-section .elig-view-btn {
-        background: #262626 !important;
-        color: #d4d4d8 !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        background: transparent !important;
+        color: #a1a1aa !important;
+        border: none !important;
+        border-radius: 999px !important;
+        padding: 8px 14px !important;
+        font-weight: 600 !important;
+      }
+
+      .schemes-section .elig-view-btn:hover {
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: #ffffff !important;
       }
 
       .schemes-section .elig-view-btn.active {
         background: #ffffff !important;
         color: #09090b !important;
-        border-color: #ffffff !important;
+        border: none !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+      }
+
+      html[data-theme="light"] .schemes-section,
+      body[data-theme="light"] .schemes-section,
+      body.light-theme .schemes-section,
+      html[data-theme="light"] .schemes-section .sec-head,
+      html[data-theme="light"] .schemes-section .ym-matches-toolbar {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      html[data-theme="light"] .schemes-section .sec-title,
+      body[data-theme="light"] .schemes-section .sec-title,
+      body.light-theme .schemes-section .sec-title {
+        color: #1c1c1e !important;
+      }
+      html[data-theme="light"] .schemes-section .sec-sub,
+      html[data-theme="light"] .schemes-section .ym-audit-hint,
+      html[data-theme="light"] .schemes-section .sec-all,
+      body[data-theme="light"] .schemes-section .sec-sub,
+      body[data-theme="light"] .schemes-section .ym-audit-hint,
+      body[data-theme="light"] .schemes-section .sec-all,
+      body.light-theme .schemes-section .sec-sub,
+      body.light-theme .schemes-section .ym-audit-hint,
+      body.light-theme .schemes-section .sec-all {
+        color: #6e6e73 !important;
+      }
+      html[data-theme="light"] .schemes-section .ym-toolbar-sep,
+      body[data-theme="light"] .schemes-section .ym-toolbar-sep,
+      body.light-theme .schemes-section .ym-toolbar-sep {
+        background: rgba(0, 0, 0, 0.12);
+      }
+      html[data-theme="light"] .schemes-section .ym-run-audit-btn,
+      body[data-theme="light"] .schemes-section .ym-run-audit-btn,
+      body.light-theme .schemes-section .ym-run-audit-btn {
+        background: rgba(0, 0, 0, 0.06) !important;
+        border-color: rgba(0, 0, 0, 0.12) !important;
+        color: #1c1c1e !important;
+      }
+      html[data-theme="light"] .schemes-section .ym-run-audit-btn:hover,
+      body[data-theme="light"] .schemes-section .ym-run-audit-btn:hover {
+        background: rgba(0, 0, 0, 0.1) !important;
+      }
+      html[data-theme="light"] .schemes-section .elig-view-btn,
+      body[data-theme="light"] .schemes-section .elig-view-btn,
+      body.light-theme .schemes-section .elig-view-btn {
+        color: #52525b !important;
+      }
+      html[data-theme="light"] .schemes-section .elig-view-btn.active,
+      body[data-theme="light"] .schemes-section .elig-view-btn.active,
+      body.light-theme .schemes-section .elig-view-btn.active {
+        background: #1c1c1e !important;
+        color: #ffffff !important;
+      }
+      html[data-theme="light"] .schemes-section .elig-view-btn.active #guaranteed-count-badge {
+        background: rgba(255, 255, 255, 0.22) !important;
+        color: #ffffff !important;
+      }
+      html[data-theme="light"] .schemes-section .elig-view-btn:not(.active) #might-count-badge,
+      html[data-theme="light"] .schemes-section .elig-view-btn:not(.active) #ineligible-count-badge {
+        background: rgba(0, 0, 0, 0.08) !important;
+        color: #3f3f46 !important;
       }
 
       .schemes-section .scheme-card,
@@ -10898,6 +11577,28 @@
       .schemes-section .scheme-card p,
       .schemes-section .rec-card p {
         color: #a1a1aa !important;
+      }
+
+      html[data-theme="light"] .schemes-section .scheme-card,
+      html[data-theme="light"] .schemes-section .rec-card,
+      body[data-theme="light"] .schemes-section .scheme-card,
+      body[data-theme="light"] .schemes-section .rec-card {
+        background: #ffffff !important;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        color: #18181b !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+      }
+
+      html[data-theme="light"] .schemes-section .scheme-card h3,
+      html[data-theme="light"] .schemes-section .scheme-card h4,
+      html[data-theme="light"] .schemes-section .rec-card h3,
+      html[data-theme="light"] .schemes-section .rec-card h4 {
+        color: #111827 !important;
+      }
+
+      html[data-theme="light"] .schemes-section .scheme-card p,
+      html[data-theme="light"] .schemes-section .rec-card p {
+        color: #52525b !important;
       }
 
       #vault-doc-list {
@@ -11359,7 +12060,7 @@ void main() {
       })();
     </script>
     <script src="js/ai_toggle.js?v=3"></script>
-    <script src="js/ym-core.js?v=5"></script>
+  <script src="js/ym-core.js?v=9"></script>
     <script src="js/ym-date-wheel.js?v=1"></script>
     <script src="js/mobile_menu.js?v=2"></script>
     <script>

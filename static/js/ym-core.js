@@ -16,8 +16,29 @@
   if (window.YM && window.YM.__loaded) return;
 
   // ------------------------------------------------------------------ utils
+  var _decEl = null;
+  function decodePlain(s) {
+    var out = String(s == null ? '' : s);
+    if (!out) return '';
+    if (typeof document !== 'undefined') {
+      _decEl = _decEl || document.createElement('textarea');
+      for (var i = 0; i < 4; i++) {
+        if (out.indexOf('&') === -1) break;
+        _decEl.innerHTML = out;
+        var next = _decEl.value;
+        if (next === out) break;
+        out = next;
+      }
+    }
+    return out
+      .replace(/\u00a0/g, ' ')
+      .replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g, '')
+      .replace(/<\s*(br|\/p|\/li|\/div)\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '');
+  }
+  window.YMDecodePlain = decodePlain;
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return decodePlain(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
@@ -84,6 +105,31 @@
     setTimeout(function () { t.classList.add('show'); }, 10);
     setTimeout(function () { t.remove(); }, 3600);
   }
+  function showConnectorPill(msg, actionLabel, onAction) {
+    injectCSS();
+    var p = document.querySelector('.ym-connector-pill');
+    if (!p) {
+      p = document.createElement('div');
+      p.className = 'ym-connector-pill';
+      p.setAttribute('role', 'status');
+      document.body.appendChild(p);
+    }
+    p.replaceChildren();
+    var dot = document.createElement('span'); dot.className = 'ym-cp-dot';
+    var txt = document.createElement('span'); txt.textContent = msg;
+    p.append(dot, txt);
+    if (actionLabel && onAction) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ym-cp-btn';
+      btn.textContent = actionLabel;
+      btn.onclick = function () { p.classList.remove('show'); onAction(); };
+      p.appendChild(btn);
+    }
+    requestAnimationFrame(function () { p.classList.add('show'); });
+    clearTimeout(showConnectorPill._t);
+    showConnectorPill._t = setTimeout(function () { p.classList.remove('show'); }, 5200);
+  }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
   var CSS = '' +
@@ -122,11 +168,21 @@
     '.ym-req .ic.met{background:#dcfce7;color:#166534}.ym-req .ic.not_met{background:#fee2e2;color:#991b1b}.ym-req .ic.unknown{background:#fef3c7;color:#92400e}.ym-req .ic.na{background:#f1f5f9;color:#94a3b8}' +
     '.ym-req .fact{font-size:11.5px;color:#64748b;margin-top:3px}.ym-req details{font-size:11.5px;color:#64748b;margin-top:3px}' +
     '.ym-sec{font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}' +
+    '.ym-detail-section{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:14px 18px;margin:0 0 12px}' +
+    '.ym-detail-section .ym-sec{margin:2px 0 8px}' +
+    '.ym-detail-section .ym-req:last-child{border-bottom:none}' +
+    ':root[data-theme="light"] .ym-detail-section,body.light-theme .ym-detail-section{background:rgba(0,0,0,0.025);border-color:rgba(0,0,0,0.07)}' +
     '.ym-spin{width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#1a56db;border-radius:50%;animation:ymspin 1s linear infinite;margin:0 auto 14px}' +
     '@keyframes ymspin{to{transform:rotate(360deg)}}' +
     '.ym-toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:auto;bottom:auto;transform:translateY(-10px);background:rgba(28,28,32,.74);color:#f5f5f7;padding:10px 18px;border:1px solid rgba(255,255,255,.16);border-radius:9999px;font-size:13px;font-weight:500;letter-spacing:-.01em;opacity:0;transition:all .24s cubic-bezier(.22,1,.36,1);z-index:2147483647;max-width:min(460px,calc(100vw - 36px));text-align:left;backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}' +
     ':root[data-theme="light"] .ym-toast{background:rgba(255,255,255,.78);color:#111113;border-color:rgba(0,0,0,.09);box-shadow:0 12px 32px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.85)}' +
     '.ym-toast.show{opacity:1;transform:translateY(0)}.ym-toast.error{color:#ff5a52;border-color:rgba(255,69,58,.42)}' +
+    '.ym-connector-pill{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-14px);display:inline-flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:9999px;background:rgba(28,28,32,.84);color:#f5f5f7;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);font-size:13px;font-weight:500;letter-spacing:-.01em;z-index:2147483647;opacity:0;pointer-events:none;transition:all .26s cubic-bezier(.22,1,.36,1);max-width:min(520px,calc(100vw - 28px))}' +
+    '.ym-connector-pill.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}' +
+    '.ym-connector-pill .ym-cp-dot{width:8px;height:8px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.22);flex-shrink:0}' +
+    '.ym-connector-pill .ym-cp-btn{padding:6px 13px;border-radius:9999px;border:none;background:#f97316;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}' +
+    '.ym-connector-pill .ym-cp-btn:hover{background:#ea580c}' +
+    ':root[data-theme="light"] .ym-connector-pill,body.light-theme .ym-connector-pill{background:rgba(255,255,255,.88);color:#111113;border-color:rgba(0,0,0,.1);box-shadow:0 14px 36px rgba(0,0,0,.14)}' +
     ':root[data-theme="light"] .ym-toast.error{color:#dc2626;border-color:rgba(220,38,38,.32)}' +
     '.ym-hidden{display:none!important}' +
     '.ym-banner{display:flex;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:14px}';
@@ -478,7 +534,7 @@
       if (!$('tab-ineligible') && $('tab-might')) {
         var b = document.createElement('button');
         b.className = 'elig-view-btn'; b.id = 'tab-ineligible';
-        b.innerHTML = 'Not Eligible <span id="ineligible-count-badge" style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:2px;background:rgba(100,116,139,.12);color:#475569;"></span>';
+        b.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Not Eligible <span id="ineligible-count-badge" style="font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:2px;background:rgba(255,255,255,0.1);color:#e4e4e7;"></span>';
         b.onclick = function () { Matches.setTab('ineligible'); };
         $('tab-might').insertAdjacentElement('afterend', b);
       }
@@ -508,8 +564,31 @@
       }
     },
     excludeQS: function () { var k = Object.keys(Matches.skipped); return k.length ? '?exclude=' + encodeURIComponent(k.join(',')) : ''; },
+    isProfileIncomplete: async function () {
+      try {
+        var prof = Profile.data;
+        if (!prof || !prof.attributes) {
+          prof = await api('GET', '/api/v2/profile');
+          Profile.data = prof;
+        }
+        var attrs = (prof && prof.attributes) || {};
+        var has = function (k) { return attrs[k] && attrs[k].value !== null && attrs[k].value !== ''; };
+        var hasIncome = has('annual_income') || has('annual_family_income');
+        return !(prof.account && prof.account.name) || !has('state') || !has('date_of_birth') ||
+          !has('gender') || !has('occupation') || !has('social_category') || !hasIncome;
+      } catch (_) {
+        var facts = Matches.data && Matches.data.summary && Matches.data.summary.profile_facts;
+        return typeof facts === 'number' && facts < 6;
+      }
+    },
     run: async function () {
       if (Matches.busy) return;
+      if (await Matches.isProfileIncomplete()) {
+        showConnectorPill('Please update your profile first', 'Update Profile →', function () {
+          if (typeof window.openEditProfileModal === 'function') window.openEditProfileModal();
+        });
+        return;
+      }
       Matches.busy = true;
       var startedAt = Date.now();
       var ov = YMReasoning.fullscreen({
@@ -573,20 +652,19 @@
       Matches.renderAuditPrompt(d);
     },
     renderAuditPrompt: function (d) {
-      var grid = $('eligibleGrid'); if (!grid) return;
       var s = (d && d.summary) || {};
       var total = (s.eligible || 0) + (s.possible || 0) + (s.ineligible || 0);
-      var p = $('ym-audit-prompt');
-      if (!total) { if (p) p.remove(); return; }
-      if (!p) {
-        p = document.createElement('div');
-        p.id = 'ym-audit-prompt';
-        p.className = 'ym-banner ym-audit-prompt';
-        grid.parentNode.insertBefore(p, grid);
+      var oldPrompt = $('ym-audit-prompt');
+      if (oldPrompt) oldPrompt.remove();
+      var btn = $('ym-run-audit-btn');
+      var hint = $('ym-audit-hint');
+      if (btn) {
+        btn.style.display = total ? 'inline-flex' : 'none';
+        btn.onclick = function () { Audit.start(); };
       }
-      p.innerHTML = '<span>Feel like you are missing out on schemes you think you are eligible for?</span>' +
-        '<button type="button" class="ym-btn primary" style="margin-left:auto">Run an audit</button>';
-      p.querySelector('button').onclick = function () { Audit.start(); };
+      if (hint) {
+        hint.style.display = total ? 'inline' : 'none';
+      }
     },
     renderBanner: function (s) {
       var grid = $('eligibleGrid'); if (!grid) return;
@@ -740,7 +818,8 @@
   window.YMAppleUI = {
     renderSchemeCard: renderSchemeCard,
     openDetails: function (id, opts) { return Details.open(id, false, opts); },
-    openReadiness: function (id) { return Details.open(id, false, { openReadiness: true }); }
+    openReadiness: function (id) { return Details.open(id, false, { openReadiness: true }); },
+    closeDetails: function () { if (Details.ov) Details.ov.close(); }
   };
 
   // ================================================================== OVERLAY helper
@@ -1140,10 +1219,10 @@
           '<p style="color:#FFFFFF">Could not load this scheme: ' + esc(e.message) + '</p>';
       }
     },
-    splitItems: function (raw) {
+    splitItems: function (raw, keepLineBreaks) {
       if (!raw) return [];
-      var cleaned = String(raw)
-        .replace(/<\s*br\s*\/?\s*>/gi, '\n')
+      var cleaned = decodePlain(raw)
+        .replace(/\[([^\]]+)\]\((?:https?:\/\/|\/)[^)]+\)/g, '$1')
         .replace(/\*\*|__|`/g, '')
         // Drop standalone boolean artifacts ("True", "False") from scraped scheme data
         .replace(/^\s*(?:true|false)\s*$/gim, '')
@@ -1158,7 +1237,7 @@
       for (var i = 0; i < rawLines.length; i++) {
         var line = rawLines[i];
         var startsNewItem = /^(?:[-*•●▪>#]|\d+[.)]|[ivxlcdm]+[.)]|step\s+\d+\b)/i.test(line);
-        if (merged.length && !startsNewItem) {
+        if (!keepLineBreaks && merged.length && !startsNewItem) {
           var prev = merged[merged.length - 1];
           // Merge if previous line ended mid-sentence (no terminal punctuation)
           if (!/[.!?:;]$/.test(prev) || /[,(\/\-]$/.test(prev)) {
@@ -1177,6 +1256,8 @@
             .replace(/^\s*(?:[-*•>#]+\s*)+/g, '')
             .replace(/^\s*(?:\d+[.)]|[ivxlcdm]+[.)])\s+/i, '')
             .replace(/\s+([.,;:!?])/g, '$1')
+            .replace(/"\s+([^"]+?)\s+"/g, '"$1"')
+            .replace(/“\s+([^”]+?)\s+”/g, '“$1”')
             .replace(/\s{2,}/g, ' ')
             .trim();
         })
@@ -1184,51 +1265,119 @@
           if (!item) return false;
           if (/^(?:true|false)$/i.test(item)) return false;
           if (/^[.,;:!?'"()\[\]\-–—*_#>\s]+$/.test(item)) return false;
-          var key = item.toLowerCase();
-          if (seen[key]) return false;
+          var key = item.replace(/\(\s*https?:\/\/[^)]+\)/gi, '').replace(/https?:\/\/\S+/gi, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          if (!key || seen[key]) return false;
           seen[key] = true;
           return true;
         });
       if (!items.length) {
-        var fallback = String(raw).replace(/[*_#>`]/g, '').replace(/^\s*(?:true|false)\s*$/gim, '').trim();
+        var fallback = decodePlain(raw).replace(/\[([^\]]+)\]\((?:https?:\/\/|\/)[^)]+\)/g, '$1').replace(/[*_#>`]/g, '').replace(/^\s*(?:true|false)\s*$/gim, '').trim();
         if (fallback && !/^[.,;:!?\s]+$/.test(fallback)) items = [fallback];
       }
       return items;
     },
+    sectionBox: function (title, bodyHtml) {
+      if (!bodyHtml) return '';
+      return '<div class="ym-detail-section">' + (title ? '<div class="ym-sec">' + esc(title) + '</div>' : '') + bodyHtml + '</div>';
+    },
+    renderDocuments: function (raw, documents) {
+      var items = documents && documents.length ? documents : Details.splitItems(raw, true).map(function (name) {
+        return { name: name };
+      });
+      var statuses = { available: 'You have it', missing: 'Missing', unknown: 'Not recorded' };
+      var rows = items.map(function (item) {
+        return '<li style="padding:5px 0">' + esc(item.name) +
+          (item.mandatory === false ? ' <small>(if applicable)</small>' : '') +
+          (statuses[item.status] ? ' <small style="color:#a2a4a9">· ' + statuses[item.status] + '</small>' : '') + '</li>';
+      }).join('');
+      return rows ? Details.sectionBox('Documents required', '<ul style="margin:0;padding-left:22px;list-style:disc">' + rows + '</ul>') : '';
+    },
+    renderDescription: function (raw) {
+      var text = decodePlain(raw).replace(/\s{2,}/g, ' ').trim();
+      if (!text) return '';
+      var hasStructure = text.indexOf('•') !== -1 || /\s\d+\.\s+[A-Z]/.test(text);
+      if (!hasStructure) {
+        return '<p style="font-size:15px;color:#a2a4a9;line-height:1.55;margin:0 0 14px">' + esc(text) + '</p>';
+      }
+      var parts = text
+        .replace(/\s+(?=\d+\.\s+[A-Z])/g, '\n')
+        .replace(/\s*[•●▪]\s*/g, '\n• ')
+        .split(/\n+/)
+        .map(function (p) { return p.trim(); })
+        .filter(Boolean);
+      return '<div style="margin:0 0 14px">' + parts.map(function (part) {
+        if (part.charAt(0) === '•') {
+          return '<div class="ym-req" style="padding:6px 0"><div class="ic na">•</div><div style="flex:1;font-size:14.5px;color:#a2a4a9;line-height:1.5">' + esc(part.slice(1).trim()) + '</div></div>';
+        }
+        return '<p style="font-size:15px;color:#a2a4a9;line-height:1.55;margin:0 0 10px">' + esc(part) + '</p>';
+      }).join('') + '</div>';
+    },
+    renderProcessItems: function (procItems) {
+      if (!procItems || !procItems.length) return '';
+      var groups = [];
+      var current = { title: 'How to apply', items: [] };
+      var seenStep2Plus = false;
+      var optionNum = 1;
+      procItems.forEach(function (item) {
+        var isHeading = !/^step\s+\d+\b/i.test(item) && /:$/.test(item) && item.length <= 90;
+        if (isHeading) {
+          if (current.items.length) groups.push(current);
+          current = { title: 'How to apply · ' + item.replace(/:$/, ''), items: [] };
+          seenStep2Plus = false;
+          return;
+        }
+        if (/^step\s+1\b/i.test(item) && seenStep2Plus) {
+          if (current.items.length) groups.push(current);
+          optionNum += 1;
+          current = { title: 'How to apply · Option ' + optionNum, items: [] };
+          seenStep2Plus = false;
+        } else if (/^step\s+[2-9]\d*\b/i.test(item)) {
+          seenStep2Plus = true;
+        }
+        current.items.push(item);
+      });
+      if (current.items.length) groups.push(current);
+      return groups.map(function (g) {
+        var rows = g.items.map(function (item) {
+          return '<div class="ym-req"><div class="ic na">→</div><div style="flex:1"><div style="font-size:15px">' + esc(item) + '</div></div></div>';
+        }).join('');
+        return Details.sectionBox(g.title, rows);
+      }).join('');
+    },
+    openOfficialPage: function (scheme) {
+      if (!scheme) return;
+      var link = scheme.application_link || scheme.applicationLink;
+      if (!/^https?:\/\//i.test(String(link || ''))) {
+        toast('Official page link is unavailable for this scheme.', 'error');
+        return;
+      }
+      window.open(link, '_blank', 'noopener,noreferrer');
+    },
     renderPublic: function (s) {
       if (!Details.ov || !s) return;
-      $('ym-d-title').textContent = s.name || 'Scheme Details';
+      $('ym-d-title').textContent = decodePlain(s.name || 'Scheme Details');
       $('ym-d-sub').textContent = s.category || 'General';
       var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
         '<span class="ym-chip possible" style="font-size:13px;padding:5px 13px">Guest preview</span>' +
         '<span class="ym-cat-pill">Log in to check personal eligibility</span>' +
         '</div>';
-      if (s.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(s.description) + '</p>';
+      if (s.description) html += Details.sectionBox('', Details.renderDescription(s.description));
       var benefitItems = Details.splitItems(s.benefits);
       if (benefitItems.length) {
-        html += '<div class="ym-sec">Benefits</div>' + benefitItems.map(function (item) {
+        html += Details.sectionBox('Benefits', benefitItems.map(function (item) {
           return '<div class="ym-req"><div class="ic na">✦</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
-        }).join('');
+        }).join(''));
       }
       var eligItems = Details.splitItems(s.eligibility);
       if (eligItems.length) {
-        html += '<div class="ym-sec">Eligibility conditions</div>' + eligItems.map(function (item) {
+        html += Details.sectionBox('Eligibility conditions', eligItems.map(function (item) {
           return '<div class="ym-req"><div class="ic na">•</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
-        }).join('');
+        }).join(''));
       }
       var cr = s.criteria || {};
-      var docItems = Details.splitItems(cr.documentsRequired);
-      if (docItems.length) {
-        html += '<div class="ym-sec">Documents required</div>' + docItems.map(function (item) {
-          return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(item) + '</div></div>';
-        }).join('');
-      }
+      html += Details.renderDocuments(cr.documentsRequired);
       var procItems = Details.splitItems(cr.applicationProcess);
-      if (procItems.length) {
-        html += '<div class="ym-sec">How to apply</div>' + procItems.map(function (item) {
-          return '<div class="ym-req"><div class="ic na">→</div><div style="flex:1"><div style="font-size:15px">' + esc(item) + '</div></div></div>';
-        }).join('');
-      }
+      html += Details.renderProcessItems(procItems);
       $('ym-d-body').innerHTML = html;
       var foot = $('ym-d-foot'); foot.innerHTML = '';
       var loginBtn = document.createElement('a');
@@ -1239,10 +1388,10 @@
       if (s.applicationLink && /^https?:\/\//i.test(s.applicationLink)) {
         var l = document.createElement('a');
         l.className = 'ym-btn ghost';
-        l.textContent = 'Official page ↗';
+        l.textContent = 'View on Official Page ↗';
         l.href = s.applicationLink;
         l.target = '_blank';
-        l.rel = 'noopener';
+        l.rel = 'noopener noreferrer';
         foot.appendChild(l);
       }
     },
@@ -1310,8 +1459,8 @@
     render: function (d, opts) {
       opts = opts || {};
       if (!Details.ov) return;
-      $('ym-d-title').textContent = d.name;
-      $('ym-d-sub').textContent = d.category || 'General';
+      $('ym-d-title').textContent = decodePlain(d.name);
+      $('ym-d-sub').textContent = decodePlain(d.category || 'General');
       var label = { eligible: 'You are fully eligible', possible: 'You may be eligible', ineligible: 'You are not eligible' }[d.status];
       var html = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">' +
         '<span class="ym-chip ' + d.status + '" style="font-size:13px;padding:5px 13px">' + label + '</span>' +
@@ -1319,56 +1468,37 @@
           (d.analysis === 'incomplete' ? '<span class="ym-cat-pill">Guidelines partly analysed · needs review</span>' :
             '<span class="ym-cat-pill">Summary data · analysis ' + esc(d.analysis || 'pending') + '</span>')) +
         '</div>';
-      if (d.summary || d.description) html += '<p style="font-size:15px;color:#a2a4a9;line-height:1.5;margin:0 0 14px">' + esc(d.summary || d.description) + '</p>';
+      if (d.summary || d.description) html += Details.sectionBox('', Details.renderDescription(d.summary || d.description));
       var benefitItems = Details.splitItems(d.benefits);
       if (benefitItems.length) {
-        html += '<div class="ym-sec">Benefits</div>';
-        benefitItems.forEach(function (item) {
-          html += '<div class="ym-req"><div class="ic na">✦</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
-        });
+        html += Details.sectionBox('Benefits', benefitItems.map(function (item) {
+          return '<div class="ym-req"><div class="ic na">✦</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
+        }).join(''));
       }
       html += '<div id="ym-d-readiness-host" style="display:none"></div>';
       if (d.status === 'ineligible' && d.blocking.length) {
-        html += '<div class="ym-sec">Why not</div>' + d.blocking.map(function (b) { return '<div class="ym-readiness-panel" style="margin:6px 0">' + (b.acquirable ? '<b>You can fix this:</b> ' : '') + esc(b.description) + '</div>'; }).join('');
+        html += Details.sectionBox('Why not', d.blocking.map(function (b) { return '<div class="ym-readiness-panel" style="margin:6px 0">' + esc(b.reason || b.description) + '</div>'; }).join(''));
       }
       var reqs = (d.requirements || []).filter(function (r) { return r.mandatory; });
       var opt = (d.requirements || []).filter(function (r) { return !r.mandatory; });
       if (reqs.length) {
-        html += '<div class="ym-sec">Eligibility conditions</div>';
-        reqs.forEach(function (r) {
-          html += '<div class="ym-req"><div class="ic ' + r.status + '">' + ICON[r.status] + '</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(r.description) +
+        html += Details.sectionBox('Eligibility conditions', reqs.map(function (r) {
+          return '<div class="ym-req"><div class="ic ' + r.status + '">' + ICON[r.status] + '</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(r.description) +
             (r.needs_review ? ' <span style="font-size:12px;color:#8b8d93">(to be verified)</span>' : '') + '</div></div></div>';
-        });
+        }).join(''));
       } else {
         var eligItems = Details.splitItems(d.eligibility_text || d.eligibility);
         if (eligItems.length) {
-          html += '<div class="ym-sec">Eligibility conditions</div>';
-          eligItems.forEach(function (item) {
-            html += '<div class="ym-req"><div class="ic na">•</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
-          });
+          html += Details.sectionBox('Eligibility conditions', eligItems.map(function (item) {
+            return '<div class="ym-req"><div class="ic na">•</div><div style="flex:1"><div style="font-size:15px;font-weight:500">' + esc(item) + '</div></div></div>';
+          }).join(''));
         }
       }
-      if (opt.length) html += '<div class="ym-sec">Preferences (not required)</div>' + opt.map(function (r) { return '<div class="ym-req"><div class="ic na">•</div><div style="font-size:15px">' + esc(r.description) + '</div></div>'; }).join('');
-      if (d.documents && d.documents.length) {
-        html += '<div class="ym-sec">Documents</div>' + d.documents.map(function (x) {
-          var st = { available: '<span style="color:var(--lg-green, #4ade80)">✓ you have it</span>', missing: '<span style="color:#a2a4a9">✕ missing</span>', unknown: '<span style="color:#8b8d93">not recorded</span>' }[x.status];
-          return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(x.name) + (x.mandatory ? '' : ' <span style="font-size:12px;color:#8b8d93">(if applicable)</span>') + '</div><div style="font-size:13px">' + st + '</div></div>';
-        }).join('');
-      } else {
-        var docFallback = Details.splitItems(d.documents_required);
-        if (docFallback.length) {
-          html += '<div class="ym-sec">Documents required</div>' + docFallback.map(function (item) {
-            return '<div class="ym-req"><div style="flex:1;font-size:15px">' + esc(item) + '</div></div>';
-          }).join('');
-        }
-      }
+      if (opt.length) html += Details.sectionBox('Preferences (not required)', opt.map(function (r) { return '<div class="ym-req"><div class="ic na">•</div><div style="font-size:15px">' + esc(r.description) + '</div></div>'; }).join(''));
+      html += Details.renderDocuments(d.documents_required, d.documents);
       var procItems = Details.splitItems(d.application_process);
-      if (procItems.length) {
-        html += '<div class="ym-sec">How to apply</div>' + procItems.map(function (item) {
-          return '<div class="ym-req"><div class="ic na">→</div><div style="flex:1"><div style="font-size:15px">' + esc(item) + '</div></div></div>';
-        }).join('');
-      }
-      if (d.notes && d.notes.admin && d.notes.admin.length) html += '<div class="ym-sec">Good to know</div><ul style="font-size:14px;color:#a2a4a9;padding-left:18px;margin:0">' + d.notes.admin.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+      html += Details.renderProcessItems(procItems);
+      if (d.notes && d.notes.admin && d.notes.admin.length) html += Details.sectionBox('Good to know', '<ul style="font-size:14px;color:#a2a4a9;padding-left:18px;margin:0">' + d.notes.admin.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>');
       $('ym-d-body').innerHTML = html;
       var foot = $('ym-d-foot'); foot.innerHTML = '';
       var qs = (d.questionnaire && d.questionnaire.questions) || [];
@@ -1388,7 +1518,12 @@
         foot.appendChild(a);
       }
       if (d.application_link && /^https?:\/\//i.test(d.application_link)) {
-        var l = document.createElement('a'); l.className = 'ym-btn ghost'; l.textContent = 'Official page ↗'; l.href = d.application_link; l.target = '_blank'; l.rel = 'noopener';
+        var l = document.createElement('a');
+        l.className = 'ym-btn ghost';
+        l.textContent = 'View on Official Page ↗';
+        l.href = d.application_link;
+        l.target = '_blank';
+        l.rel = 'noopener noreferrer';
         foot.appendChild(l);
       }
       if (opts.openReadiness) Details.runReadiness(d.id, d);

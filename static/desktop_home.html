@@ -2484,6 +2484,14 @@
       padding: 20px 22px
     }
 
+    .ydocs {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--mut);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
     .yprof {
       margin-top: 16px;
       border: 1px solid var(--ln);
@@ -4559,7 +4567,7 @@
       },
       {
         k: 'y', h: 780, ic: 'i-check', tag: 'Can I apply?', l: ['Ready to apply?', 'Check before you try.'], d: 'Tap “Can I apply?” on any scheme. YojanaMitra compares every condition with your details and tells you what you meet, what you miss, and why.', st: ['Tap “Can I apply?” on a scheme card.', 'Every condition is checked against your details, one by one.', 'Conditions you meet turn green. Ones you miss turn red, with the reason.', 'You get a clear answer before you spend time applying.'], th: [.02, .24, .5, .8],
-        cv: `<div class="g yi" id="yi"><div class="hd"><i></i><i></i><i></i><span>Scheme information</span><span class="chip wh">Textiles</span></div><div class="bd"><div style="display:flex;gap:12px;align-items:center"><div class="sq">${I('i-file', 18)}</div><div><div class="xt" style="font-size:19px">Silk Weavers Support Scheme</div><div class="sm">State scheme · Livelihood support</div></div></div><div class="xh">About the scheme</div><p class="xp">Help for people who already work in silk weaving. It supports loom upgrades, raw silk costs and skill training.</p><div class="yprof"><small>About you</small><span class="chip wh">Engineering student</span><span class="chip wh">21 years</span><span class="chip wh">Karnataka</span><span class="chip wh">Has a bank account</span></div><div class="ybtn" id="yb">${I('i-bolt', 18)}<span>Can I apply?</span></div></div></div><div class="g yp" id="yp"><div class="hd"><i></i><i></i><i></i><span>Can I apply?</span><span class="chip am" id="ych">0 of 5 checked</span></div>${YR.map((r, i) => `<div class="rl yrow" id="yr${i}" style="top:${56 + i * 86}px"><span class="ti q" id="yt${i}">?</span><div><b>${r[0]}</b><small id="ys${i}">Checking against your details…</small></div></div>`).join('')}<div class="yv" id="yv"><span class="ti x">✕</span><div><b>You don’t qualify</b><small>2 of 5 conditions not met. Try schemes made for students.</small></div></div></div><div class="cursor" id="yc">${CURSOR}</div><div class="rip" id="yrp"></div>`
+        cv: `<div class="g yi" id="yi"><div class="hd"><i></i><i></i><i></i><span>Scheme information</span><span class="chip wh">Textiles</span></div><div class="bd"><div style="display:flex;gap:12px;align-items:center"><div class="sq">${I('i-file', 18)}</div><div><div class="xt" style="font-size:19px">Silk Weavers Support Scheme</div><div class="sm">State scheme · Livelihood support</div></div></div><div class="xh">About the scheme</div><p class="xp">Help for people who already work in silk weaving. It supports loom upgrades, raw silk costs and skill training.</p><div class="xh">Documents required <span class="sm">(example)</span></div><ul class="ydocs"><li>Proof of age and identity</li><li>Proof of Karnataka residence</li><li>Bank account proof</li><li>Proof of silk weaving experience</li></ul><div class="yprof"><small>About you</small><span class="chip wh">Engineering student</span><span class="chip wh">21 years</span><span class="chip wh">Karnataka</span><span class="chip wh">Has a bank account</span></div><div class="ybtn" id="yb">${I('i-bolt', 18)}<span>Can I apply?</span></div></div></div><div class="g yp" id="yp"><div class="hd"><i></i><i></i><i></i><span>Can I apply?</span><span class="chip am" id="ych">0 of 5 checked</span></div>${YR.map((r, i) => `<div class="rl yrow" id="yr${i}" style="top:${56 + i * 86}px"><span class="ti q" id="yt${i}">?</span><div><b>${r[0]}</b><small id="ys${i}">Checking against your details…</small></div></div>`).join('')}<div class="yv" id="yv"><span class="ti x">✕</span><div><b>You don’t qualify</b><small>2 of 5 conditions not met. Try schemes made for students.</small></div></div></div><div class="cursor" id="yc">${CURSOR}</div><div class="rip" id="yrp"></div>`
       },
       {
         k: 'g', h: 860, ic: 'i-file', tag: 'No smartphone? No laptop?', l: ['No smartphone?', 'No laptop? No problem!'], d: 'Simply get your questionnaire sheet from the YojanaMitra service, answer the questions, and submit it. We’ll prepare the list of government schemes you qualify for.', st: ['Get your questionnaire sheet from the YojanaMitra service.', 'Answer the questions on paper, at your own pace.', 'Hand in the sheet. The service scans it for you.', 'Your answers are checked against the schemes.', 'Your list of schemes is ready.'], th: [0, .12, .48, .62, .84],

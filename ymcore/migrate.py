@@ -118,6 +118,42 @@ def migrate_legacy_answers() -> dict:
     return stats
 
 
+def migrate_post_matric_scholarship_conflict() -> dict:
+    """Link the SC post-matric record whose published text bars other scholarships.
+
+    This is a separate catalog row from ID 19, despite its near-identical name.
+    Its eligibility text and the disability scholarship's exclusions both prohibit
+    concurrent scholarships, so keep the catalog relation reciprocal.
+    """
+    target = M.Scheme.query.get(3099)
+    partner = M.Scheme.query.get(42)
+    if not target or not partner:
+        return {"updated": 0, "reason": "scheme_record_missing"}
+
+    target_name = (target.name or "").lower().replace("-", "").replace(" ", "")
+    partner_name = (partner.name or "").lower().replace("-", "").replace(" ", "")
+    if target_name != "postmatricscholarshipforscstudents" or partner_name != "scholarshipsforstudentswithdisabilities":
+        return {"updated": 0, "reason": "scheme_identity_mismatch"}
+    if "will not hold any other scholarship" not in (target.eligibility or "").lower():
+        return {"updated": 0, "reason": "target_exclusion_not_confirmed"}
+    if "cannot hold any other scholarship" not in (partner.exclusions or "").lower():
+        return {"updated": 0, "reason": "partner_exclusion_not_confirmed"}
+
+    updated = 0
+    for scheme, other_id in ((target, partner.id), (partner, target.id)):
+        try:
+            refs = json.loads(scheme.mutually_exclusive_with or "[]")
+        except (TypeError, ValueError):
+            return {"updated": updated, "reason": "invalid_existing_conflict_data"}
+        if not isinstance(refs, list):
+            return {"updated": updated, "reason": "invalid_existing_conflict_data"}
+        if not any(str(ref) == str(other_id) for ref in refs):
+            refs.append(other_id)
+            scheme.mutually_exclusive_with = json.dumps(refs)
+            updated += 1
+    return {"updated": updated, "scheme_ids": [target.id, partner.id]}
+
+
 def _dt(v):
     if isinstance(v, datetime):
         return v
@@ -130,6 +166,7 @@ def _dt(v):
 MIGRATIONS = [
     ("legacy_profiles_v1", migrate_legacy_profiles),
     ("legacy_answers_v1", migrate_legacy_answers),
+    ("post_matric_scholarship_conflict_v1", migrate_post_matric_scholarship_conflict),
 ]
 
 
