@@ -13,7 +13,7 @@ Copy-Item .env.example .env
 .venv\Scripts\python app.py
 ```
 
-This repository is the **backend only**. The browser UI lives in the sibling [`ym_ui/`](../ym_ui) folder and is served by any static file host. Start the API and point the UI at it:
+This repository is the **backend only** (https://github.com/Shreyas0605/yojanamitra_api). The browser UI is the separate [yojanamitra_ui](https://github.com/Shreyas0605/yojanamitra_ui) repository (checked out next to this one as `ym_ui/` for local development) and is served by any static file host. Start the API and point the UI at it:
 
 ```powershell
 .venv\Scripts\python app.py                 # API on http://localhost:5000
