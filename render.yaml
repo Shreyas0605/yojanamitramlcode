@@ -9,6 +9,12 @@ services:
     envVars:
       - key: FLASK_ENV
         value: production
+      - key: UI_URL
+        sync: false
+      - key: UI_ORIGINS
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL

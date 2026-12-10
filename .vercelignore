@@ -5,8 +5,6 @@ instance/
 *.db
 *.sqlite
 *.sqlite3
-static/uploads/
-static/uploads/documents/
 node_modules/
 .pytest_cache/
 tests/

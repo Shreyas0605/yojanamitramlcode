@@ -27,6 +27,7 @@ Scenario map (requirement -> tests):
 import json
 import uuid
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytest
 from werkzeug.security import generate_password_hash
@@ -840,19 +841,20 @@ def test_omr_code_bar_roundtrip_and_checksum():
         assert omr.decode_bits(flipped) is None, i
 
 
-def test_cinematic_intro_asset_is_preloaded_on_shared_desktop_and_mobile_entry(flask_app):
-    client = flask_app.test_client()
-    for path in ("/", "/mobile_home.html"):
-        response = client.get(path)
-        assert response.status_code == 200
-        html = response.get_data(as_text=True)
-        assert 'href="/img/ym-intro.svg"' in html
+def test_cinematic_intro_asset_is_preloaded_on_shared_desktop_and_mobile_entry():
+    """The landing pages are served by the ym_ui frontend, so this checks the files directly."""
+    ui_root = Path(__file__).resolve().parents[2] / "ym_ui"
+    desktop_home = ui_root / "desktop_home.html"
+    if not desktop_home.is_file():
+        pytest.skip("ym_ui frontend not checked out next to ym_api")
+    for path in (ui_root / "desktop_home.html", ui_root / "mobile_home.html"):
+        html = path.read_text(encoding="utf-8", errors="replace")
+        assert 'href="img/ym-intro.svg"' in html
         assert "ym-launch-intro" in html
         assert "dramaticScale" in html and "prefers-reduced-motion: reduce" in html
         assert 'id="glow"' in html  # Existing landing content remains beneath the overlay.
-    svg = client.get("/img/ym-intro.svg")
-    assert svg.status_code == 200
-    assert svg.get_data(as_text=True).strip() == (
+    svg = (ui_root / "img" / "ym-intro.svg").read_text(encoding="utf-8").strip()
+    assert svg == (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 105">\n'
         '  <text x="0" y="91" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="700" fill="#FFFFFF">Y</text>\n'
         '  <text x="63" y="91" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="700" fill="#FF7900">M</text>\n'

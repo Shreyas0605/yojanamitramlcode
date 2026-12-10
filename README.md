@@ -13,12 +13,20 @@ Copy-Item .env.example .env
 .venv\Scripts\python app.py
 ```
 
-Open [http://localhost:5000](http://localhost:5000). On macOS or Linux, use `python3.11` and `.venv/bin/python`, and copy `.env.example` with `cp`. For the examples below, use the project's virtual-environment Python. Startup creates missing tables and seeds an empty catalogue from the bundled data. Use the keys in [`.env.example`](.env.example) and [`api_keys.env.example`](api_keys.env.example) to configure integrations. Keep real credentials in your local environment or hosting provider's secret settings.
+This repository is the **backend only**. The browser UI lives in the sibling [`ym_ui/`](../ym_ui) folder and is served by any static file host. Start the API and point the UI at it:
+
+```powershell
+.venv\Scripts\python app.py                 # API on http://localhost:5000
+npx serve ..\ym_ui -l 8080                   # UI on http://localhost:8080 (any static server works)
+```
+
+The UI calls the API at `http://localhost:5000` by default when it is served from localhost. Set it explicitly with `?api=http://host:port`, or edit `window.YM_API` in [`ym_ui/js/api-base.js`](../ym_ui/js/api-base.js). Startup creates missing tables and seeds an empty catalogue from the bundled data. Use the keys in [`.env.example`](.env.example) and [`api_keys.env.example`](api_keys.env.example) to configure integrations. Keep real credentials in your local environment or hosting provider's secret settings.
 
 | Setting | What it enables |
 | --- | --- |
+| `UI_URL`, `UI_ORIGINS`, `PUBLIC_API_URL` | Where the UI is hosted. `UI_URL` is used for logout/post-access redirects, `UI_ORIGINS` lists the extra UI origins allowed to call the API with cookies (defaults to `UI_URL`), and `PUBLIC_API_URL` is advertised to the UI at `/api/config` so it can find the API. Cross-origin cookies use `SameSite=None; Secure`, so the API must be served over HTTPS. |
 | `SECRET_KEY`, `DATABASE_URL` | Signed login sessions and the database connection. Use a stable secret and persistent PostgreSQL for hosting. Local development defaults to SQLite. |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates the initial administrator during database initialization. The admin panel is at `/admin.html`. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates the initial administrator during database initialization. The admin panel is `admin.html` in the UI folder. |
 | `NVIDIA_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `FREELLMAPI_API_KEY` | Configured AI integrations. Supported providers vary by feature. `YM_LLM_ORDER` controls the fallback order in the current core. |
 | `GOOGLE_CLIENT_ID` | Google sign-in. |
 | `SENDGRID_API_KEY`, `FROM_EMAIL`, `TWILIO_*`, `SMS_GATEWAY_*`, `PUBLIC_APP_URL` | Email and SMS delivery and public links in messages. |
@@ -26,25 +34,25 @@ Open [http://localhost:5000](http://localhost:5000). On macOS or Linux, use `pyt
 
 ## Features and their tech stacks
 
-Flask serves the main desktop and mobile pages as HTML, CSS, and browser JavaScript. The pages use JSON APIs backed by Python and Flask-SQLAlchemy. The repo also contains a React 18 landing-page project under [`static/yojanamitra-react/`](static/yojanamitra-react/).
+The UI is plain HTML, CSS and browser JavaScript in the [`ym_ui/`](../ym_ui) folder, served by a static host. It talks JSON to the Flask API in this repository. A legacy React landing-page project lives under [`ym_ui/assets/yojanamitra-react/`](../ym_ui/assets/yojanamitra-react).
 
 | Feature | What people can do | Tech stack and entry points |
 | --- | --- | --- |
 | Accounts and sign-in | Register, sign in with a password or Google, and sign out. | Browser forms, Flask sessions, Werkzeug password hashing, Google Auth, `User` in [`app.py`](app.py). |
 | Profile and answer history | Save personal, household, education and work details once. Reuse answers and review earlier values or conflicting facts. | Flask `/api/v2/profile`, Python attribute registry, normalization and SQLAlchemy in [`ymcore/store.py`](ymcore/store.py). |
 | Scheme catalogue | Search and filter schemes, browse featured entries, see benefits and requirements, and open official application links. | Static pages, Flask `/api/schemes`, SQLAlchemy catalogue queries and Cloudinary media URLs in [`app.py`](app.py). |
-| Translation | Change the interface language and request translations of scheme content. | JavaScript translation dictionaries and helpers, Flask translation routes, NVIDIA/Gemini and the `scheme_translation` cache. [Translation helpers](static/js/ym-translation.js) |
+| Translation | Change the interface language and request translations of scheme content. | JavaScript translation dictionaries and helpers, Flask translation routes, NVIDIA/Gemini and the `scheme_translation` cache. [Translation helpers](../ym_ui/js/ym-translation.js) |
 | Find My Matches | See eligible, possibly eligible and ineligible schemes. Answer shared follow-up questions to update several results together. | Browser JavaScript, Flask `/api/v2/matches` and `/api/v2/answers`, Python rules and questionnaires, SQLAlchemy, optional AI extraction and inference. [Matching code](ymcore/pipeline.py) |
 | Scheme details and Instant Strict Audit | See which rules pass or need more information. Answer focused follow-up questions for one scheme. | Flask `/api/v2/schemes/<id>/eligibility` and `/api/v2/strict-audit`, the Python rule evaluator and profile store. [Core API](ymcore/api.py) |
 | Readiness Analysis | Review one scheme against the applicant's profile, documents and previous clarifications to see what is ready or missing. | Flask `/api/schemes/<id>/readiness-ai`, NVIDIA/Gemini integrations and a deterministic fallback in [`app.py`](app.py). |
-| AI chat and contextual help | Ask questions about schemes and applications. Signed-in users can receive guidance based on their saved profile. | Browser chat and contextual-help scripts, Flask chat/context routes, NVIDIA and the app's AI clients. [Chat interface](static/js/chatbot.js) |
+| AI chat and contextual help | Ask questions about schemes and applications. Signed-in users can receive guidance based on their saved profile. | Browser chat and contextual-help scripts, Flask chat/context routes, NVIDIA and the app's AI clients. [Chat interface](../ym_ui/js/chatbot.js) |
 | Lifecycle planning | See potential scheme opportunities as personal circumstances change. | Flask `/api/predictive/lifecycle` and Python profile and catalogue logic in [`app.py`](app.py). |
-| My Vault and document checks | Upload images or PDFs, review extracted fields, correct them and choose what to sync to a profile. | Browser uploads, Flask, SQLAlchemy binary storage, Pillow, PyMuPDF and AI vision. The app limits request bodies to 15 MB. [Vault](static/vault.html) · [Document processing](ymcore/sheets.py) |
+| My Vault and document checks | Upload images or PDFs, review extracted fields, correct them and choose what to sync to a profile. | Browser uploads, Flask, SQLAlchemy binary storage, Pillow, PyMuPDF and AI vision. The app limits request bodies to 15 MB. [Vault](../ym_ui/vault.html) · [Document processing](ymcore/sheets.py) |
 | Printable questionnaires | Print questions, mark them by hand and scan completed sheets for review. | Flask sheet API, Pillow for rendering, OpenCV/NumPy for reading marks, PyMuPDF for PDF pages, and AI vision for supported text readings. [Sheet processing](ymcore/sheets.py) · [Mark reader](ymcore/omr.py) |
-| Cyber Center | Approved operators can assist applicants, scan profile forms, manage printable and bulk-scanned questionnaires, and check scheme matches. | Static operator console, Flask `/api/v2/center`, SQLAlchemy access and activity records, document scanning and the shared eligibility engine. [Cyber Center](static/local_admin.html) |
-| Administration and access controls | Manage users and schemes, review pending schemes and center access requests, monitor scraping and extraction, and view feedback and match accuracy reports. Center access decisions use time-based one-time codes. | Static admin console, Flask route guards and role checks, Python TOTP, SQLAlchemy and the background scheduler. [Admin console](static/admin.html) · [Server](app.py) |
+| Cyber Center | Approved operators can assist applicants, scan profile forms, manage printable and bulk-scanned questionnaires, and check scheme matches. | Static operator console, Flask `/api/v2/center`, SQLAlchemy access and activity records, document scanning and the shared eligibility engine. [Cyber Center](../ym_ui/local_admin.html) |
+| Administration and access controls | Manage users and schemes, review pending schemes and center access requests, monitor scraping and extraction, and view feedback and match accuracy reports. Center access decisions use time-based one-time codes. | Static admin console, Flask route guards and role checks, Python TOTP, SQLAlchemy and the background scheduler. [Admin console](../ym_ui/admin.html) · [Server](app.py) |
 | Notifications and feedback | Send scheme alerts and follow-up messages when delivery is configured. Collect feedback and application outcomes for admin review. | Flask, SQLAlchemy, SendGrid email, Twilio or a configured SMS gateway. [Server](app.py) |
-| Portal Helper | Open an optional desktop companion while using an external scheme portal. | Electron, Node.js and a local HTTP bridge. The helper runs on the user's computer. [Desktop app](desktop_app/main.js) |
+| Portal Helper | Open an optional desktop companion while using an external scheme portal. | Electron, Node.js and a local HTTP bridge. The helper runs on the user's computer. [Desktop app](../ym_ui/desktop_app/main.js) |
 
 ## How the pipelines work
 

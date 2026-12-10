@@ -180,39 +180,32 @@ def test_dev_access_gate_blocks_until_valid_admin_totp(flask_app):
         client = flask_app.test_client()
         client.environ_base["REMOTE_ADDR"] = "10.0.0.99"
 
-        # Blocked before entering code
-        r_home = client.get("/")
-        assert r_home.status_code == 302
-        assert "/dev-access" in r_home.headers["Location"]
-        assert client.get("/auth.html").status_code == 302
-        assert client.get("/api/schemes").status_code == 403
+        # The backend only serves the API; every gated API call is a JSON 403 that the
+        # ym_ui frontend turns into a dev-access.html interstitial.
+        blocked = client.get("/api/schemes")
+        assert blocked.status_code == 403
+        assert blocked.get_json()["error"] == "dev_access_required"
 
-        # Gate, admin portal, and health remain reachable
-        assert client.get("/dev-access").status_code == 200
-        assert client.get("/admin.html").status_code == 200
+        # Health check stays public.
         assert client.get("/api/health").status_code == 200
 
         # Invalid TOTP is rejected
         assert client.post("/api/dev-access/verify", json={"code": "000000"}).status_code == 403
 
-        # Valid TOTP unlocks the session for 15 minutes across pages and refreshes
+        # Valid TOTP unlocks the session for 15 minutes
         code = _totp(secret)
         ok = client.post("/api/dev-access/verify", json={"code": code, "next": "/auth.html"})
         assert ok.status_code == 200
         assert ok.get_json()["redirect"] == "/auth.html"
         assert ok.get_json()["expires_in"] == 900
-        assert client.get("/").status_code == 200
-        assert client.get("/").status_code == 200
+        assert client.get("/api/schemes").status_code == 200
 
         login_resp = client.post("/api/login", json={"email": "gate_user@example.com", "password": "Password123!"})
         assert login_resp.status_code == 200
-        assert client.get("/dashboard").status_code == 200
-        assert client.get("/dashboard").status_code == 200
 
-        # Once the 15-minute limit expires, the session ends and access is gated again
+        # Once the 15-minute limit expires, the session ends and API access is gated again
         with client.session_transaction() as sess:
             sess["dev_access_expires_at"] = time.time() - 1
-        assert client.get("/dashboard").status_code == 302
         assert client.get("/api/schemes").status_code == 403
         with client.session_transaction() as sess:
             assert "user_id" not in sess

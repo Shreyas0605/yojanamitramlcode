@@ -46,24 +46,6 @@ instance/
 *.pdf
 *.mp4
 
-# Media (Aggressive)
-*.mp4
-*.pdf
-static/ymad.mp4
-static/frames/
-# Unignore scrolly videos for animation
-!static/scrolly.mp4
-!static/scrolly_c.mp4
-# Homepage overview videos are served directly from the static directory.
-!static/videos/*.mp4
-# Track these UI images for frontend display
-!static/img/scene*.png
-!static/img/fire.png
-!static/img/hero.png
-!static/img/login.png
-!static/img/register.png
-!static/img/auth-background.png
-
 # Standalone deterministic extractor source, benchmarks, tests and JSON outputs
 !deterministic_extractor/
 !deterministic_extractor/*.json
@@ -75,9 +57,8 @@ static/frames/
 # Keep the per-scheme working/checkpoint tree local; publish the verified archive instead.
 deterministic_extractor/output/
 
-# Static/Uploads (Private user documents)
-static/uploads/
-static/uploads/documents/
+# Uploads (Private user documents, stored under instance/)
+instance/uploads/
 
 # Temp/Cache
 .gemini/
