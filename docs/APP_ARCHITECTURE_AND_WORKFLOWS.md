@@ -40,7 +40,8 @@ flowchart TD
     Scraper[scheme_scraper.py + scheduler.py] --> Pending[Pending scheme review]
     Pending --> DB
     Admin[Admin review and controls] --> Pending
-    Flask --> Static[static/ assets, pages, videos, images]
+    UI[ym_ui static host: pages, images, videos] -->|JSON /api requests| Flask
+    Flask --> Static[ym_ui static host]
     Flask --> Services[Email, SMS, Google sign-in, media providers]
 ```
 
@@ -53,8 +54,8 @@ At a high level, the browser calls Flask routes. Flask serves the static interfa
 | Backend | Python, Flask, Flask-CORS, Flask-SQLAlchemy, SQLAlchemy |
 | Current eligibility core | Internal `ymcore` Python package: attribute registry, normalization, profile store, rule evaluator, questionnaire builder, extraction/inference, API |
 | Compatibility engine | Internal `app/engine/` modules: older eligibility, ranking, contextual reasoning, question generation, and AI routing |
-| Frontend | Static HTML, CSS, and browser JavaScript under `static/`; Flask serves the desktop/mobile pages. A React 18/CRA project also exists under `static/yojanamitra-react/`, but the primary served pages are plain static pages. |
-| Desktop helper | Electron in `desktop_app/` |
+| Frontend | Static HTML, CSS, and browser JavaScript in the sibling `ym_ui/` project, served by a static host and calling this API cross-origin (`UI_ORIGINS`, `PUBLIC_API_URL`). A React 18/CRA project also exists under `ym_ui/assets/yojanamitra-react/`, but the primary pages are plain static pages. |
+| Desktop helper | Electron in `ym_ui/desktop_app/` |
 | Database | SQLite by default for local development; PostgreSQL via `DATABASE_URL` for hosted deployments |
 | Database access/migrations | Flask-SQLAlchemy / SQLAlchemy; `db.create_all()` plus additive `ymcore` schema/data migrations |
 | AI clients | NVIDIA NIM/OpenAI-compatible client, Google Gemini, optional Anthropic; `ymcore/llm.py` also contains alternative provider support including FreeLLMAPI/DeepSeek-related implementations |
@@ -71,7 +72,7 @@ The listed packages indicate integrations available in the codebase; a provider 
 1. `app.py` loads environment configuration, configures Flask, CORS, SQLAlchemy, and optional AI credentials, then declares the Flask routes and legacy database models.
 2. During application initialization, `ymcore` model classes are defined against the same SQLAlchemy `db` object and the `ymcore` API blueprint is registered.
 3. Database initialization calls SQLAlchemy `create_all` and the `ymcore` migration runner. The core migrations create new `ym_*` tables and import safe legacy profile values without dropping old tables.
-4. Flask serves the web pages and static files from `static/`, and dispatches `/api/...` requests to the registered route handlers.
+4. Flask serves only JSON: it answers `/api/...` requests from the registered route handlers, and cross-origin access is limited by CORS to `UI_ORIGINS`. The web pages are static files in `ym_ui/`.
 5. For modern eligibility requests, authenticated routes call `ymcore.api` and `ymcore.pipeline`. The pipeline reads canonical stored facts, evaluates scheme requirements, optionally queues AI-backed work, and returns a JSON response.
 6. For other features, Flask may call the older engine, scraper, notification, document, or admin handlers directly.
 
@@ -224,7 +225,7 @@ Exact column names can change, but these model families are declared in `app.py`
 - **User facts and eligibility history:** primarily relational database rows, especially `ym_user_attribute` and its history table for the current core.
 - **Uploaded vault files:** database BLOB field is present in `UserDocument`; hosted deployments should use the configured persistent database because local instance storage may not survive restarts.
 - **Scheme catalogue and extracted requirements:** database tables (`scheme`, `conditions`, `ym_scheme_requirements`), with hashes/versioning for requirements.
-- **Static media and UI:** project files under `static/` are served as assets. Files placed in a folder such as `static/video/` are not automatically added to a database catalogue; front-end code must enumerate/reference them or consume a listing endpoint/manifest. This is relevant when adding videos dynamically.
+- **Static media and UI:** pages and media live in the `ym_ui/` project and are served by the static host. Files placed in a folder such as `ym_ui/videos/` are not automatically added to a database catalogue; front-end code must enumerate/reference them or consume a listing endpoint/manifest. This is relevant when adding videos dynamically.
 - **Provider keys and deployment configuration:** environment variables / local ignored env files, not database records. Never place secrets in this guide or frontend code.
 - **Exports/review artifacts:** repository `data/` or scripts may contain supplemental exports; the database is the runtime source of truth for user/profile and current scheme extraction state unless a specific feature explicitly reads an external file.
 
