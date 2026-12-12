@@ -15,6 +15,7 @@ so there is exactly one source of truth for user information and eligibility.
 from __future__ import annotations
 
 import difflib
+import html
 import hashlib
 import json
 import logging
@@ -22,7 +23,8 @@ import os
 import re
 import threading
 import time
-from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from typing import Any, Iterable, Optional
 
@@ -86,9 +88,33 @@ class SchemeIndex:
 
     def _recompute_content_sig(self):
         h = hashlib.sha256()
+        h.update(b'ymcore-effective-rules-v2;')
+        referenced_attributes = set()
+
+        def remember(req):
+            if not isinstance(req, dict):
+                return
+            if req.get('attribute'):
+                referenced_attributes.add(req['attribute'])
+            remember(req.get('applies_when'))
+            for component in ((req.get('profile_components') or []) +
+                              (req.get('sufficient_profile_conditions') or []) + (req.get('fallback_met_if') or [])):
+                remember(component)
+
         for sid in sorted(self._entries):
             e = self._entries[sid]
             h.update(f"{sid}:{e.text_hash}:{e.effective.get('set_id')}:{int(e.review_failed)};".encode())
+            effective = {key: e.effective.get(key) for key in
+                         ('requirements', 'logic', 'structured_logic', 'complete', 'reviewed', 'notes')}
+            effective['archive_review'] = {key: (e.aiset or {}).get(key) for key in
+                                         ('review_only', 'review_required_ka', 'scope')}
+            h.update(json.dumps(effective, sort_keys=True, default=str).encode())
+            for req in e.effective.get('requirements', {}).values():
+                remember(req)
+        for aid in sorted(referenced_attributes):
+            definition = REGISTRY.get(aid)
+            if definition is not None:
+                h.update(json.dumps(asdict(definition), sort_keys=True, default=str).encode())
         h.update(json.dumps(sorted(REGISTRY._alias_of.items())).encode())
         self._content_sig = h.hexdigest()[:32]
 
@@ -145,6 +171,7 @@ class SchemeIndex:
 
     def _entry(self, s, conds, rows) -> Entry:
         """`rows`: this scheme's requirement-set rows (oldest first)."""
+        norm_name = lambda v: re.sub(r"[^a-z0-9]+", " ", v.lower()).strip()
         structured = build_structured(s.id, conds)
         th = extraction.text_hash(s, conds)
         current = [r for r in (rows or []) if r.text_hash == th]
@@ -152,6 +179,14 @@ class SchemeIndex:
         # text. Otherwise keep the established DB rule-set selection unchanged.
         ok = None
         aiset = deepseek_archive.complete_for(s.id, th)
+        # Test fixtures, imports, and manually-created schemes can reuse an ID
+        # that exists in an offline package.  Never apply a package row to a
+        # different live scheme merely because the numeric IDs collide.
+        if aiset is not None:
+            archived_name = str(aiset.get("scheme_name") or "").strip()
+            live_name = str(s.name or "").strip()
+            if archived_name and live_name and norm_name(archived_name) != norm_name(live_name):
+                aiset = None
         if aiset is None:
             # the latest complete analysis wins; otherwise the latest incomplete one (shown, never decisive)
             ok = next((r for r in reversed(current) if r.status == "ok"), None) or \
@@ -160,6 +195,54 @@ class SchemeIndex:
         # analysis has failed repeatedly: labelled as such (summary data can reject, never confirm)
         failed = aiset is None and ok is None and sum(1 for r in current if r.status == "failed") >= 2
         eff = extraction.combine(structured, aiset)
+        # Apply the same semantic/profile normalization to structured DB
+        # requirements that do not have a corrected archive payload. This
+        # prevents older batches from reintroducing duplicate profile prompts
+        # or generic benefit/process statements.
+        for rid, rq in list(eff.get("requirements", {}).items()):
+            if isinstance(rq, dict):
+                rq['_question_scheme_id'] = s.id
+                rq.setdefault("description", rq.get("condition_text") or rq.get("evidence") or str(rid))
+                eff["requirements"][rid] = deepseek_archive._normalize_profile_requirement(rq)
+        _park_reviewed_expanded_headers(eff)
+        if s.id == 975 and norm_name(s.name or '') == norm_name('AICTE-Margdarshan scheme'):
+            reqs = eff.get('requirements', {})
+            mentor = A.condition_text(reqs.get('R1', {}).get('description', '')).casefold()
+            mentee = A.condition_text(reqs.get('R5', {}).get('description', '')).casefold()
+            if (mentor == 'mi institution must be approved by aicte unless it is a central funded institution' and
+                    mentee == 'mbi must be an aicte approved institute'):
+                rid = '__reviewed_institution_applicant__'
+                reqs[rid] = dict(extraction.ORG_REQUIREMENT, id=rid,
+                                 description='Applicant must be a mentor or mentee institution',
+                                 source='reviewed_applicant_context', evidence='R1: Mentor Institute; R5: Mentee Beneficiary Institute')
+                eff['logic'] = {'op': 'all', 'items': [rid, eff['logic']]}
+        _set_required_organization_context(eff)
+        # Older/ML-produced packages sometimes placed document checklists and
+        # application steps in the eligibility array.  Keep those records for
+        # display, but never let them participate in deterministic eligibility
+        # or become Yes/No questionnaire questions.
+        parked = set()
+        docs = list(eff.get("documents") or [])
+        process = list(eff.get("application_process") or [])
+        for rid, rq in eff.get("requirements", {}).items():
+            kind = rq.get("non_eligibility_kind") if isinstance(rq, dict) else None
+            if kind == "document":
+                parked.add(rid)
+                if not any(isinstance(d, dict) and d.get("id") == rid for d in docs):
+                    docs.append({"id": rid, "name": rq.get("description", rid),
+                                 "mandatory": bool(rq.get("mandatory_original", True))})
+            elif kind == "process":
+                parked.add(rid)
+                process.append(rq.get("description", rid))
+            elif kind in {"benefit", "information"}:
+                parked.add(rid)
+        if parked:
+            keep = set(eff["requirements"]) - parked
+            eff["logic"] = extraction.prune_tree(eff.get("logic"), keep) or {"op": "all", "items": []}
+            if eff.get("structured_logic"):
+                eff["structured_logic"] = extraction.prune_tree(eff["structured_logic"], keep)
+            eff["documents"] = docs
+            eff["application_process"] = process
         states = set()
         for rq in structured["requirements"].values():
             if rq["attribute"] == "state" and rq["operator"] in ("eq", "in") and rq.get("mandatory"):
@@ -233,62 +316,10 @@ def _fact_brief(snap: store.Snapshot, attr_id: str) -> Optional[dict]:
 
 def _blocking_reason(req: dict, outcome: ReqOutcome, snap: store.Snapshot, description: str,
                      *, answered_condition: bool = False) -> str:
-    condition = f'“{description.rstrip(".")}”'
-    if outcome.blocking_attr == "num_children" and req.get("subject") == "child":
-        return "This requirement applies to a child, and you have no children listed in your profile."
-    if answered_condition:
-        if req.get("exclusion_form"):
-            return f"You indicated that this exclusion applies to you: {condition}."
-        return f"You indicated that you don’t meet this requirement: {condition}."
-
-    attr = REGISTRY.get(req.get("attribute"))
-    if attr is None:
-        return f"You don’t meet this requirement: {condition}."
-    value, usable = snap.lookup(attr.id)
-    op = req.get("operator", "eq")
-    target = req.get("value")
-    if value is NOT_APPLICABLE:
-        return f"Your current circumstances don’t satisfy this requirement: {condition}."
-    if attr.id == "state" and op in ("eq", "in", "neq", "not_in") and usable:
-        if (op in ("neq", "not_in")) != bool(req.get("negate")):
-            return f"The scheme excludes residents of {attr.option_label(value)}."
-        states = [attr.option_label(item) for item in (target if isinstance(target, list) else [target])]
-        if len(states) == 1:
-            return f"You don’t live in {states[0]}."
-        if states:
-            return f"You live in {attr.option_label(value)}. The scheme is open to residents of {', '.join(states)}."
-
-    if attr.id == "documents_available" and not req.get("negate") and op in ("contains_any", "contains_all", "eq", "in"):
-        targets = target if isinstance(target, list) else [target]
-        names = ", ".join(attr.option_label(item) for item in targets)
-        if len(targets) == 1:
-            return f"You don’t have the required document: {names}."
-        if op == "contains_all":
-            return f"You’re missing at least one of the required documents: {names}."
-        return f"You don’t have any of the accepted documents: {names}."
-
-    if usable and isinstance(value, bool) and attr.label.startswith("Has "):
-        verb = "have" if value else "don’t have"
-        return f"You {verb} {attr.label[4:]}. The scheme’s rule is {condition}."
-    if usable and value is not None and attr.id in outcome.attrs:
-        fact = _fact_brief(snap, attr.id)
-        if fact and fact["display"]:
-            verbs = {"gt": "more than", "gte": "at least", "lt": "less than", "lte": "at most"}
-            if attr.type in (A.INT, A.FLOAT) and not req.get("negate"):
-                if op in verbs and type(target) in (int, float):
-                    condition = f'{verbs[op]} {store.display_value(attr, target)}'
-                elif op == "between" and isinstance(target, (list, tuple)) and len(target) == 2 and all(
-                        type(bound) in (int, float) for bound in target):
-                    low, high = (store.display_value(attr, bound) for bound in target)
-                    condition = f"between {low} and {high}"
-                if not condition.startswith("“"):
-                    if attr.id == "age":
-                        return f'You’re {fact["display"]} old. Applicants must be {condition} old.'
-                    return f'Your {attr.label.lower()} is {fact["display"]}. The scheme requires {condition}.'
-            if attr.id == "age" and isinstance(value, int):
-                return f'You’re {fact["display"]} old. The scheme’s age rule is {condition}.'
-            return f'Your profile lists “{fact["display"]}” for {attr.label.lower()}. The scheme’s rule is {condition}.'
-    return f"You don’t meet this requirement: {condition}."
+    # Keep every rejection explanation consistent and avoid exposing/echoing a
+    # particular saved profile value. The requirement text remains the evidence.
+    condition = description.rstrip(".").strip()
+    return f"Your saved profile does not meet this eligibility requirement: “{condition}”."
 
 
 def is_verbatim_condition(rq: dict) -> bool:
@@ -299,12 +330,131 @@ def is_verbatim_condition(rq: dict) -> bool:
 
 def condition_key(rq: dict) -> str:
     text = rq.get("condition_text") or rq.get("description") or ""
+    if (rq.get('_question_scheme_id') and
+            (re.search(r'\b(?:this|the) scheme\b|\bsame purpose\b|\b(?:this|the same) course\b', text, re.I) or
+             str(rq.get('applies_when_text') or '').strip().casefold() == 'claim')):
+        text += '\n[scheme context: ' + str(rq['_question_scheme_id']) + ']'
+    if rq.get('condition_answer_semantics'):
+        text += '\n[answer contract: ' + rq['condition_answer_semantics'] + ']'
     return A.condition_attr_id(text, bool(rq.get("exclusion_form")))
+
+
+def _set_required_organization_context(effective: dict):
+    """Ask the shared role gateway before details of an organisation-only scheme.
+
+    An identity nested in OR is not sufficient: an individual may qualify
+    through another route. Only an unconditional identity required by AND
+    establishes this context for the rest of the scheme's questions.
+    """
+    reqs = effective.get('requirements', {})
+
+    def requires_organization(node):
+        if isinstance(node, str) or (isinstance(node, dict) and 'req' in node):
+            rid = node if isinstance(node, str) else node['req']
+            req = reqs.get(rid, {})
+            context = str(req.get('applies_when_text') or '').strip().casefold()
+            return bool(req.get('mandatory', True) and not req.get('applies_when') and context in {'', 'any'} and
+                        (req.get('requires_organization_applicant') or
+                         (req.get('attribute') == 'applies_as_organisation' and req.get('operator') == 'is_true'
+                          and not req.get('negate'))))
+        if isinstance(node, dict) and node.get('op') == 'all':
+            return any(requires_organization(child) for child in node.get('items') or [])
+        return False
+
+    if requires_organization(effective.get('logic')) or requires_organization(effective.get('structured_logic')):
+        for req in reqs.values():
+            if req.get('attribute') != 'applies_as_organisation':
+                req['question_audience'] = 'organization'
+
+
+def _park_reviewed_expanded_headers(effective: dict):
+    """Keep the reviewed four-way entrepreneurship gate, not its repeated heading.
+
+    This is an explicit source reconciliation, not a general permission to
+    discard criteria headings whenever an unrelated OR happens to exist.
+    """
+    reqs = effective.get('requirements', {})
+    expected = {
+        'R2': 'training_or_experience_or_experts',
+        'R3': 'sanctioned_loan_with_bank_guarantee_and_appraisal',
+        'R4': 'land_ownership_or_lease',
+        'R5': 'kyc_documents',
+    }
+    if not all(reqs.get(rid, {}).get('attribute') == aid for rid, aid in expected.items()):
+        return
+
+    def expanded(node):
+        if not isinstance(node, dict):
+            return False
+        items = node.get('items') or []
+        leaves = [item if isinstance(item, str) else item.get('req') if isinstance(item, dict) else None
+                  for item in items]
+        return (node.get('op') == 'any' and len(items) == 4 and set(leaves) == set(expected)) or any(
+            expanded(item) for item in items)
+
+    if not expanded(effective.get('logic')):
+        return
+    descriptions = {
+        'Applicant must meet at least one of the four eligibility criteria',
+        'Applicant must meet at least one of the specified eligibility criteria',
+    }
+    headings = [req for req in reqs.values()
+                if req.get('attribute') == 'eligibility_criteria_met'
+                and req.get('description', '').rstrip('.') in descriptions
+                and not req.get('negate')]
+    if not headings:
+        return
+    # In this package mandatory=False meant that each alternative is not
+    # required individually. In the evaluator it means "ignore this leaf".
+    # Each leaf must participate in the existing OR; this does NOT AND them.
+    for rid in expected:
+        req = reqs[rid]
+        req.setdefault('mandatory_original', req.get('mandatory', True))
+        req.update(mandatory=True, source_normalization='explicit_four_way_eligibility_alternative')
+    for req in headings:
+        req.setdefault('mandatory_original', req.get('mandatory', True))
+        req.update(mandatory=False,
+                   askable=False, user_answerable=False, questionable=False,
+                   non_eligibility_kind='information',
+                   source_normalization='four_explicit_alternatives_replace_criteria_heading')
 
 
 def _needs_condition_question(rq: dict, o, snap: store.Snapshot) -> bool:
     """An UNKNOWN requirement that no profile question can settle: ask about the condition itself."""
     if o.status != UNKNOWN:
+        return False
+    if o.awaiting_scope:
+        return False
+    if rq.get('profile_components') or rq.get('age_reference_date'):
+        return False
+    if rq.get("questionable") is False:
+        return False
+    # The organization gateway itself is the question that determines whether
+    # organization-only requirements should become visible. It must remain
+    # askable while unknown; only downstream organization requirements are
+    # suppressed until the gateway is answered Yes.
+    if REGISTRY.resolve(rq.get("attribute", "")) == "applies_as_organisation":
+        return True
+    if rq.get("question_audience") == "organization":
+        applies = snap.get("applies_as_organisation")
+        # Do not present organization-level reporting/registration questions
+        # to an individual profile. They remain unresolved and therefore
+        # conservative, but are not misleading personal questions.
+        if applies is None or not applies.usable or applies.value is not True:
+            return False
+    if rq.get("question_options_incomplete"):
+        # The remaining alternatives cannot all be represented by the offered
+        # dropdown. Ask the full source condition while it is unresolved.
+        # A known fact that already proves a branch remains authoritative.
+        return True
+    mapped = REGISTRY.get(rq.get("attribute", ""))
+    if (rq.get("nature") == "subjective" and rq.get("user_answerable", True) and
+            not rq.get("needs_review") and mapped is not None and mapped.type == A.BOOL and
+            rq.get("question") and rq["question"] == mapped.question and
+            rq.get("operator") in {"is_true", "is_false"}):
+        # A source-mapped, registered Yes/No question already asks this fact.
+        # Keep its natural wording and reusable answer instead of manufacturing
+        # a second condition attribute just because the source is subjective.
         return False
     if is_verbatim_condition(rq):
         return True
@@ -329,12 +479,16 @@ def _undecided_reason(entry: Entry) -> str:
 
 def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) -> dict:
     full = entry.effective
-    # Only a COMPLETE analysis of the full guidelines can decide a scheme. Pending, failed and
-    # incomplete analyses are evaluated on the summary (structured) conditions alone: they can
-    # show a clear rejection, but can never make the applicant eligible.
+    # Only a COMPLETE analysis of the full guidelines can decide a scheme. A
+    # corrected package marked for human review may still be evaluated for
+    # known failures and unresolved questions, but can never make the
+    # applicant eligible until that review is closed.
     decidable = bool(full.get("complete"))
-    eff = full if decidable else {"requirements": entry.structured["requirements"],
-                                  "logic": entry.structured["logic"], "structured_logic": None}
+    review_only = bool(full.get("reviewed") and not decidable and
+                       not full.get("notes", {}).get("invalid_logic"))
+    use_full_rules = decidable or review_only
+    eff = full if use_full_rules else {"requirements": entry.structured["requirements"],
+                                       "logic": entry.structured["logic"], "structured_logic": None}
     statuses, outcomes, cond_attr = {}, {}, {}
     # A dynamic attribute may be accidentally reused by extraction for distinct
     # conditions. Treating one saved answer as proof of both can prematurely
@@ -350,6 +504,8 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     for req in eff["requirements"].values():
         if not req.get("mandatory", True):
             continue
+        if req.get('_verified_shared_measurement'):
+            continue
         attr_id = REGISTRY.resolve(req.get("attribute", ""))
         if attr_id.startswith("x_"):
             text = A._key(req.get("condition_text") or req.get("description") or "")
@@ -361,12 +517,29 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
                                if len(texts) > 1 and len(dynamic_variants.get(attr, ())) < len(texts)}
     children, children_known = snap.lookup("num_children")
     for rid, req in eff["requirements"].items():
-        if req.get("subject", "applicant") == "child" and children_known and children == 0:
+        if (not req.get('mandatory', True) and
+                req.get('non_eligibility_kind') in {'document', 'process', 'benefit', 'information'}):
+            # These source records are retained for display/readiness, not
+            # eligibility. Evaluating all their text/amount predicates wastes
+            # work and misleadingly presents them as unresolved conditions.
+            outcomes[rid] = ReqOutcome(NA, [])
+            statuses[rid] = NA
+            continue
+        o = evaluate_requirement(req, snap.lookup)
+        org_value, org_known = snap.lookup('applies_as_organisation')
+        scoped = o.status != NA and not o.awaiting_scope
+        organisation_failure = bool(scoped and req.get('requires_organization_applicant') and org_known and org_value is False)
+        if organisation_failure:
+            o = ReqOutcome(NOT_MET, ['applies_as_organisation'], blocking_attr='applies_as_organisation')
+        elif scoped and req.get('requires_organization_applicant') and not org_known:
+            o = ReqOutcome(UNKNOWN, ['applies_as_organisation'], blocking_attr='applies_as_organisation', awaiting_scope=True)
+        elif scoped and req.get("subject", "applicant") == "child" and children_known and children == 0:
             o = ReqOutcome(NOT_MET, ["num_children"], blocking_attr="num_children")
-        else:
-            o = evaluate_requirement(req, snap.lookup)
-        forced_condition = decidable and req.get("mandatory", True) and \
-            REGISTRY.resolve(req.get("attribute", "")) in ambiguous_dynamic_attrs
+        forced_condition = (use_full_rules and req.get("mandatory", True) and o.status != NA and not o.awaiting_scope and not organisation_failure and not req.get('requires_source_clarification') and not req.get('profile_components') and not req.get('age_reference_date') and
+                            not (req.get('sufficient_profile_conditions') and o.status == MET) and
+                            not (req.get('fallback_met_if') and o.status == MET) and
+                            (req.get("mapping_requires_condition_confirmation") or
+                             REGISTRY.resolve(req.get("attribute", "")) in ambiguous_dynamic_attrs))
         if forced_condition:
             cid = condition_key(req)
             cond_attr[rid] = cid
@@ -376,8 +549,15 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
                 o = ReqOutcome(MET if met else NOT_MET, [cid])
             else:
                 o = ReqOutcome(UNKNOWN, [cid], blocking_attr=cid)
-        elif decidable and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
-            cid = condition_key(req)
+        elif use_full_rules and req.get("mandatory", True) and _needs_condition_question(req, o, snap):
+            # The organisation gateway is already a registered profile fact.
+            # Do not replace it with a generated x_cond_* key: doing so makes
+            # the questionnaire ask an unregistered synthetic question and
+            # drops the shared gateway from the UI.  Scheme-specific unknown
+            # conditions still receive their stable condition key.
+            cid = ("applies_as_organisation"
+                   if REGISTRY.resolve(req.get("attribute", "")) == "applies_as_organisation"
+                   else condition_key(req))
             cond_attr[rid] = cid
             v, usable = snap.lookup(cid)
             if usable and isinstance(v, bool):        # the user told us whether they meet it
@@ -406,16 +586,43 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     def _unres(rid):
         rq = eff["requirements"][rid]
         cond = rid in cond_attr
+        is_org_gateway = (REGISTRY.resolve(rq.get("attribute", "")) == "applies_as_organisation" or
+                          (outcomes[rid].awaiting_scope and outcomes[rid].blocking_attr == 'applies_as_organisation'))
+        askable = (rq.get("questionable") is not False and
+                   (cond or (bool(rq.get("askable", True)) and bool(rq.get("user_answerable", True)))))
+        audience_deferred = False
+        if is_org_gateway:
+            # This registered gateway is the exception to the normal
+            # organisation-audience suppression: it is how an individual
+            # profile declares that the application is for an organisation.
+            askable = rq.get("questionable") is not False
+        elif rq.get("question_audience") == "organization":
+            audience_deferred = askable and not snap.lookup('applies_as_organisation')[1]
+            askable = askable and snap.lookup("applies_as_organisation") == (True, True)
         return {"id": rid, "description": (A.condition_text(rq.get("condition_text") or rq["description"])
                                            if cond else A.condition_text(rq["description"])),
                 "attribute": outcomes[rid].blocking_attr or rq["attribute"],
                 "subject": rq.get("subject", "applicant"),
-                "askable": cond or (bool(rq.get("askable", True)) and bool(rq.get("user_answerable", True))),
+                "question_audience": rq.get("question_audience"),
+                "audience_deferred": audience_deferred,
+                "condition_question_override": rq.get('condition_question_override') if cond else None,
+                "askable": askable,
                 "needs_review": (not cond) and bool(rq.get("needs_review")),
                 "condition": cond, "exclusion_form": cond and bool(rq.get("exclusion_form"))}
 
     blocking, unresolved = [], []
-    if root == NOT_MET:
+    # An incomplete extraction may have lost an alternative branch.  A known
+    # failure in the surviving branch must not become a false ineligible result
+    # while the missing branch is unresolved; keep the conservative review
+    # status until the extraction is completed.
+    incomplete_branch = review_only and any(
+        "condition units" in str(x).lower() or "alternative" in str(x).lower()
+        for x in (full.get("notes", {}).get("incomplete_reasons") or full.get("unresolved") or [])
+    )
+    if incomplete_branch:
+        status, reason_code = POSSIBLE, "review_required"
+        unresolved = [_unres(rid) for rid in relevant_unknowns(tree, statuses)]
+    elif root == NOT_MET:
         status, reason_code = INELIGIBLE, "requirement_not_met"
         blocking = [_block(rid) for rid in dict.fromkeys(failing_requirements(tree, statuses))]
     elif decidable and root == UNKNOWN:
@@ -432,9 +639,14 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
 
     basis = "guidelines" if decidable else ("incomplete" if full["reviewed"] else
                                             ("summary" if entry.review_failed else "pending"))
+    review_tag = "review_required_ka" if (review_only and
+                                           (entry.aiset or {}).get("review_required_ka")) else None
     out = {"id": entry.id, "name": entry.name, "category": entry.category, "status": status,
            "reason_code": reason_code, "reviewed": decidable, "basis": basis, "blocking": blocking,
            "unresolved": unresolved, "state_specific": bool(entry.states)}
+    if review_tag:
+        out["review_tag"] = review_tag
+        out["review_scope"] = (entry.aiset or {}).get("scope") or "central_or_karnataka"
     if detail:
         reqs = []
         for rid, rq in eff["requirements"].items():
@@ -461,7 +673,19 @@ _DOC_ATTR = STATIC["documents_available"]
 def document_readiness(docs: list, snap: store.Snapshot) -> list:
     out = []
     for d in docs:
-        name = d.get("name", "")
+        # Older/third-party condition packages may contain a bare document
+        # name or requirement id instead of the normalized document object.
+        # Keep the detail endpoint resilient even when such a package is
+        # encountered outside the corrected archive adapter.
+        if isinstance(d, str):
+            name = d
+            mandatory = True
+        elif isinstance(d, dict):
+            name = d.get("name", "")
+            mandatory = d.get("mandatory", True)
+        else:
+            name = str(d or "")
+            mandatory = True
         k = A._key(name)
         flag = None
         for o in _DOC_ATTR.options:
@@ -476,7 +700,7 @@ def document_readiness(docs: list, snap: store.Snapshot) -> list:
                 status = "available"
             elif usable and v is False:
                 status = "missing"
-        out.append({"name": name, "mandatory": d.get("mandatory", True), "status": status})
+        out.append({"name": name, "mandatory": mandatory, "status": status})
     return out
 
 
@@ -545,6 +769,9 @@ def _unresolved_items(results: dict) -> list:
         for u in r["unresolved"]:
             items.append({"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
                           "requirement": {"description": u["description"], "askable": u["askable"],
+                                          "question_audience": u.get("question_audience"),
+                                          "audience_deferred": u.get('audience_deferred', False),
+                                          "condition_question_override": u.get('condition_question_override'),
                                           "user_answerable": True, "exclusion_form": u.get("exclusion_form", False),
                                           "subject": u.get("subject", "applicant")}})
     return items
@@ -559,6 +786,48 @@ def _public_result(r: dict, entries: dict) -> dict:
         out["application_link"] = e.link
         out["summary"] = A.condition_text(e.effective.get("summary", ""))[:300]
     return out
+
+
+class _ProcessLinkParser(HTMLParser):
+    """Collect safe link text from the stored application-process markup."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self._href = None
+        self._text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a" and self._href is None:
+            href = dict(attrs).get("href", "").strip()
+            if re.match(r"^https?://", href, re.IGNORECASE) or (href.startswith("/") and not href.startswith("//")):
+                self._href, self._text = href, []
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag.lower() == "a" and self._href is not None:
+            label = re.sub(r"\s+", " ", " ".join(self._text)).strip()
+            if label:
+                self.links.append({"href": self._href, "label": label})
+            self._href, self._text = None, []
+
+
+def _application_process_links(raw: str) -> list:
+    # Some legacy rows contain entity-escaped markup rather than literal tags.
+    text = raw or ""
+    for _ in range(3):
+        decoded = html.unescape(text)
+        if decoded == text:
+            break
+        text = decoded
+    parser = _ProcessLinkParser()
+    try:
+        parser.feed(text)
+    except Exception:
+        return []
+    return parser.links
 
 
 def run_matches(user, *, sync_budget_s: float = 20.0, exclude: Iterable[str] = (), allow_llm: bool = True,
@@ -696,6 +965,26 @@ def submit_answers(user, answers, *, source: str = "questionnaire", context: Opt
     values = {k: v for k, v in values.items() if v is not None}  # questionnaires never clear values
     if not values:
         return {"changed": [], "cleared": [], "confirmed": [], "invalidated": []}
+    # The deduplicated Batch 1/Batch 2 mappings identify aliases that are
+    # semantically equivalent (same fact, operator, subject, and logic-safe
+    # presentation). Persist the answer under every registered member so a
+    # canonical answer resolves all linked scheme rules on the next pass.
+    # Unknown/unregistered aliases are ignored; they cannot affect evaluation.
+    try:
+        fanout = deepseek_archive.answer_fanout()
+        expanded = dict(values)
+        groups = [(canonical, [canonical, *aliases])
+                  for canonical, aliases in fanout.items()]
+        for canonical, members in groups:
+            supplied = next((values[m] for m in members if m in values), None)
+            if supplied is None:
+                continue
+            for member in members:
+                if A.REGISTRY.get(member) is not None:
+                    expanded.setdefault(member, supplied)
+        values = expanded
+    except Exception as exc:
+        log.warning("Question answer fanout skipped: %s", exc)
     return store.set_attributes(user, values, source=source, context=context)
 
 
@@ -743,13 +1032,18 @@ def scheme_detail(user, scheme_id: int, *, analyse: bool = False, wait_s: float 
             log.warning("inference failed: %s", e)
     items = [{"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
               "requirement": {"description": u["description"], "askable": u["askable"], "user_answerable": True,
+                              "question_audience": u.get("question_audience"),
+                              "audience_deferred": u.get('audience_deferred', False),
+                              "condition_question_override": u.get('condition_question_override'),
                               "subject": u.get("subject", "applicant"),
                               "exclusion_form": u.get("exclusion_form", False)}}
              for u in r["unresolved"]]
     r["questionnaire"] = questionnaire.build(items, snap, limit=question_limit) if r["status"] == POSSIBLE else {"questions": [], "total": 0}
     r["analysis"] = analysis
     r["eligibility_text"] = segment.html_to_text(getattr(scheme, "eligibility", None) or "")
-    r["application_process"] = segment.html_to_text(getattr(scheme, "application_process", None) or "")
+    raw_process = getattr(scheme, "application_process", None) or ""
+    r["application_process"] = segment.html_to_text(raw_process)
+    r["application_process_links"] = _application_process_links(raw_process)
     r["documents_required"] = segment.html_to_text(getattr(scheme, "documents_required", None) or "")
     r["conflicts"] = [c.public() for c in snap.conflicts if any(
         a in {u["attribute"] for u in r["unresolved"]} for a in c.attrs)]

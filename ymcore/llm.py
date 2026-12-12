@@ -38,6 +38,7 @@ import re
 import ssl
 import threading
 import time
+import uuid
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional, Type
 
@@ -56,17 +57,88 @@ def _nvidia_api_key() -> str | None:
     return os.getenv("NVIDIA_INTEGRATED_API_KEY") or os.getenv("NVIDIA_API_KEY")
 
 
-def _wait_provider_interval(provider_name: str) -> None:
-    """Serialize request starts per provider when a batch sets a minimum interval."""
+def _wait_provider_interval(provider_name: str) -> str | None:
+    """Serialize request starts per provider, optionally across worker processes.
+
+    Batch runners may set ``YM_LLM_SHARED_RATE_DB`` so separate worker processes
+    reserve globally spaced request slots in SQLite. Without it, retain the
+    original in-process limiter.
+    """
+    shared_db = os.getenv("YM_LLM_SHARED_RATE_DB")
+    if shared_db:
+        import sqlite3
+        from pathlib import Path
+
+        # nvidia_alt uses the same NVIDIA endpoint/quota family as nvidia.
+        rate_key = "nvidia" if provider_name in ("nvidia", "nvidia_alt") else provider_name
+        interval = max(0.0, float(os.getenv("YM_LLM_MIN_INTERVAL", "0")))
+        max_inflight = max(1, int(os.getenv("YM_LLM_MAX_INFLIGHT", "1")))
+        lease_seconds = max(120.0, float(os.getenv("YM_LLM_SHARED_LEASE_SECONDS", "300")))
+        path = Path(shared_db)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        token = uuid.uuid4().hex
+        try:
+            while True:
+                with sqlite3.connect(path, timeout=120) as conn:
+                    conn.execute("PRAGMA busy_timeout=120000")
+                    conn.execute("CREATE TABLE IF NOT EXISTS provider_rate_state "
+                                 "(provider TEXT PRIMARY KEY, next_start REAL NOT NULL)")
+                    conn.execute("CREATE TABLE IF NOT EXISTS provider_rate_leases "
+                                 "(provider TEXT NOT NULL, token TEXT NOT NULL, expires_at REAL NOT NULL, "
+                                 "PRIMARY KEY(provider, token))")
+                    conn.execute("BEGIN IMMEDIATE")
+                    now = time.time()
+                    conn.execute("DELETE FROM provider_rate_leases WHERE expires_at<=?", (now,))
+                    row = conn.execute("SELECT next_start FROM provider_rate_state WHERE provider=?",
+                                       (rate_key,)).fetchone()
+                    active = conn.execute("SELECT count(*) FROM provider_rate_leases WHERE provider=?",
+                                          (rate_key,)).fetchone()[0]
+                    start_at = max(now, float(row[0]) if row else now)
+                    if active < max_inflight and start_at <= now:
+                        conn.execute("INSERT INTO provider_rate_leases(provider,token,expires_at) "
+                                     "VALUES(?,?,?)", (rate_key, token, now + lease_seconds))
+                        conn.execute(
+                            "INSERT INTO provider_rate_state(provider,next_start) VALUES(?,?) "
+                            "ON CONFLICT(provider) DO UPDATE SET next_start=excluded.next_start",
+                            (rate_key, now + interval),
+                        )
+                        conn.commit()
+                        return token
+                    conn.commit()
+                    # Recheck at most once per second so a released in-flight slot
+                    # is picked up promptly without coordinating OS events.
+                    delay = max(0.05, start_at - now) if active < max_inflight else 1.0
+                time.sleep(min(delay, 1.0))
+        except sqlite3.Error as exc:
+            # Fail closed: a broken shared limiter must not turn into unthrottled
+            # cross-process provider traffic.
+            raise RuntimeError(f"shared LLM rate limiter unavailable: {type(exc).__name__}") from exc
     interval = max(0.0, float(os.getenv("YM_LLM_MIN_INTERVAL", "0")))
     if interval <= 0:
-        return
+        return None
     with _rate_lock:
         now = time.monotonic()
         wait = max(0.0, _provider_next_call.get(provider_name, 0.0) - now)
         if wait:
             time.sleep(wait)
         _provider_next_call[provider_name] = time.monotonic() + interval
+    return None
+
+
+def _release_provider_slot(provider_name: str, token: str | None) -> None:
+    """Release a cross-process in-flight lease after a provider call finishes."""
+    shared_db = os.getenv("YM_LLM_SHARED_RATE_DB")
+    if not shared_db or not token:
+        return
+    import sqlite3
+    rate_key = "nvidia" if provider_name in ("nvidia", "nvidia_alt") else provider_name
+    try:
+        with sqlite3.connect(shared_db, timeout=120) as conn:
+            conn.execute("PRAGMA busy_timeout=120000")
+            conn.execute("DELETE FROM provider_rate_leases WHERE provider=? AND token=?",
+                         (rate_key, token))
+    except sqlite3.Error as exc:
+        raise RuntimeError(f"shared LLM rate limiter release failed: {type(exc).__name__}") from exc
 
 
 def _refresh_key_file_and_circuits() -> None:
@@ -736,9 +808,12 @@ def generate_json(
         while attempt < max_attempts:
             attempt += 1
             try:
-                _wait_provider_interval(pname)
-                raw = provider.complete(system, current_prompt, temperature=temperature,
-                                        max_tokens=tokens, timeout=timeout, images=images)
+                slot_token = _wait_provider_interval(pname)
+                try:
+                    raw = provider.complete(system, current_prompt, temperature=temperature,
+                                            max_tokens=tokens, timeout=timeout, images=images)
+                finally:
+                    _release_provider_slot(pname, slot_token)
             except _AuthError as e:
                 provider.circuit.record_failure(str(e), auth=True)
                 errors.append(f"{pname}: auth_error")

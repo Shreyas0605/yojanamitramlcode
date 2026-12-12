@@ -709,13 +709,27 @@ def _same_fact(a_label: str, b_label: str) -> bool:
     return G.salient(a_label) == G.salient(b_label) and G.numbers_mentioned(a_label) == G.numbers_mentioned(b_label)
 
 
+def _same_attribute_definition(attr: A.Attr, new: NewAttribute) -> bool:
+    """Automatic reuse requires matching question polarity, units and options.
+
+    Shared labels such as 'Institution type' alone do not establish that two
+    fields collect the same fact. Broader semantic merging has its own review.
+    """
+    options = {(A._key(o.get('value')), A._key(o.get('label') or o.get('value')))
+               for o in new.options if o.get('value') is not None}
+    existing_options = {(A._key(o.value), A._key(o.label)) for o in attr.options}
+    return (attr.type == new.data_type and attr.unit == new.unit and
+            _same_fact(attr.label, new.label) and A._key(attr.question) == A._key(new.question) and
+            options == existing_options)
+
+
 def register_dynamic_attribute(proposed_id: str, new: NewAttribute, scheme_id: Optional[int]) -> str:
     """Create (or reuse an identical) dynamic attribute definition; returns the id to use."""
     AD = M.AttributeDefinition
     aid = proposed_id if _X_ID.match(proposed_id or "") else "x_" + slugify(new.label, 80)
     existing = AD.query.get(aid)
     if existing is not None:
-        if existing.data_type == new.data_type and _same_fact(existing.label, new.label):
+        if _same_attribute_definition(A.attr_from_definition(existing.as_row()), new):
             return existing.merged_into or existing.id
         # same id, different meaning: never overwrite — make the id unique
         base = aid[:80]
@@ -724,7 +738,24 @@ def register_dynamic_attribute(proposed_id: str, new: NewAttribute, scheme_id: O
             n += 1
         aid = f"{base}_{n}"
     for a in REGISTRY.dynamic():
-        if a.type == new.data_type and not a.id.startswith(A.COND_PREFIX) and _same_fact(a.label, new.label):
+        if not a.id.startswith(A.COND_PREFIX) and _same_attribute_definition(a, new):
+            # Reusing an offline mapping attribute must keep the proposed ID
+            # usable too. Otherwise new extraction references/previous callers
+            # lose their field when the registry is refreshed from the DB.
+            # Persist the canonical definition before creating a durable alias.
+            opts = [{"value": o.value, "label": o.label, "synonyms": list(o.synonyms)} for o in a.options]
+            if AD.query.get(a.id) is None:
+                M.db.session.add(AD(id=a.id, label=a.label, data_type=a.type, question=a.question,
+                    category=a.category, options_json=json.dumps(opts), unit=a.unit,
+                    min_value=a.min, max_value=a.max, ttl_days=a.ttl_days, help=a.help,
+                    created_from_scheme_id=scheme_id))
+            if aid != a.id:
+                alias = AD(id=aid, label=new.label[:300], data_type=a.type,
+                    question=new.question.strip(), category=a.category, options_json=json.dumps(opts),
+                    unit=a.unit, merged_into=a.id, created_from_scheme_id=scheme_id)
+                M.db.session.add(alias)
+                M.db.session.flush()
+                REGISTRY.set_alias(aid, a.id)
             return a.id
     opts = []
     for o in new.options:
@@ -1869,7 +1900,13 @@ def _demote_heading_fragments(reqs: dict, notes: dict) -> int:
 
 
 def _flag_unresolved_target_audience(scheme, notes: dict) -> int:
-    """Audience categories not stated in eligibility prose cannot be silently mapped to branches."""
+    """Record catalogue audience tags without making them eligibility conditions.
+
+    ``target_audience`` is catalogue taxonomy, not official eligibility prose. A tag
+    absent from that prose is not evidence of a missing source condition and must
+    not make an otherwise fully verified extraction incomplete. Applicant-type
+    gates in source text remain covered by source-unit accounting and reconciliation.
+    """
     raw = getattr(scheme, "target_audience", None)
     if not raw:
         return 0
@@ -1881,7 +1918,7 @@ def _flag_unresolved_target_audience(scheme, notes: dict) -> int:
               for r in rows if isinstance(r, dict)]
     prose = " ".join(str(getattr(scheme, k, "") or "") for k in
                      ("eligibility", "exclusions", "description")).lower()
-    flagged = 0
+    unmentioned = []
     generic = {"individual", "individuals", "all", "any", "general", "applicant", "applicants",
                "beneficiary", "beneficiaries", "student", "students", "citizen", "citizens"}
     for label in labels:
@@ -1890,14 +1927,28 @@ def _flag_unresolved_target_audience(scheme, notes: dict) -> int:
             continue
         tokens = [t for t in re.findall(r"[a-z]{3,}", low) if t not in ("the", "and")]
         if tokens and not any(t in prose for t in tokens):
-            reason = (f"target audience category '{label}' is not stated in eligibility prose; "
-                      "branch mapping requires review")
-            notes.setdefault("incomplete_reasons", [])
-            if reason not in notes["incomplete_reasons"]:
-                notes["incomplete_reasons"].append(reason)
-            notes["complete"] = False
-            flagged += 1
-    return flagged
+            unmentioned.append(label)
+    if unmentioned:
+        reviews = notes.setdefault("audience_metadata_review", [])
+        entry = {
+            "labels_not_verbatim_in_eligibility_prose": list(dict.fromkeys(unmentioned)),
+            "classification": "non_blocking_catalogue_metadata",
+            "finding": (
+                "Catalogue audience labels are metadata and are not independent eligibility "
+                "conditions. Source-text unit accounting and verification determine completeness."
+            ),
+        }
+        if entry not in reviews:
+            reviews.append(entry)
+        # An audience tag that cannot be reconciled to the source is a
+        # completeness question, not an eligibility fact.  Keep the
+        # extraction conservative so it cannot be treated as a complete set.
+        notes["complete"] = False
+        reasons = notes.setdefault("incomplete_reasons", [])
+        reason = "catalogue target-audience labels require source reconciliation"
+        if reason not in reasons:
+            reasons.append(reason)
+    return len(unmentioned)
 
 
 def _req_dict_text(rq: dict) -> str:

@@ -359,7 +359,12 @@ def _login_rate_limited(ip, email):
             _LOGIN_FAILS.pop(key, None)
     ip_hits = _LOGIN_FAILS.get(('ip', ip), [])
     email_hits = _LOGIN_FAILS.get(('email', email), [])
-    return len(ip_hits) >= _LOGIN_MAX_PER_IP or len(email_hits) >= _LOGIN_MAX_PER_EMAIL
+    # The per-IP counter is a secondary signal, not a blanket lockout for
+    # every account behind a shared NAT (cyber-centres commonly share one IP).
+    # Keep the account-specific threshold authoritative; an IP is blocked only
+    # when it is also repeatedly targeting the same email.
+    return (len(email_hits) >= _LOGIN_MAX_PER_EMAIL or
+            (len(ip_hits) >= _LOGIN_MAX_PER_IP and bool(email_hits)))
 
 
 def _login_note_failure(ip, email):
@@ -2072,6 +2077,9 @@ def login():
                 session['dev_access_expires_at'] = _dev_exp
             session['user_id'] = user.id
             session['user_type'] = 'user'
+            access = LocalAdminAccess.query.filter_by(user_id=user.id, status='approved').first()
+            if access:
+                session['local_admin_id'] = access.id
             safe_print(f"DEBUG: User login successful for {email}")
             return jsonify({'message': 'Login successful', 'user': user.to_dict()}), 200
         else:
@@ -2123,7 +2131,8 @@ def _ym_legacy_shape(res):
                 'description': r.get('description', ''), 'display_label': label.replace('_', ' ').title(),
                 'missing_fields': [u['attribute'] for u in r.get('unresolved', [])],
                 'blocking_reason': '; '.join(b['description'] for b in r.get('blocking', [])) or None,
-                'reason_code': r.get('reason_code'), 'reviewed': r.get('reviewed')}
+                'reason_code': r.get('reason_code'), 'reviewed': r.get('reviewed'),
+                'review_tag': r.get('review_tag'), 'review_scope': r.get('review_scope')}
     qs = []
     for q in (res.get('questionnaire') or {}).get('questions', []):
         qs.append({'question_id': q['id'], 'field': q['attribute'], 'text': q['text'], 'type': q['input'],
@@ -2141,12 +2150,16 @@ def _ym_save_legacy_answers(user, items):
     from ymcore.models import M as _M
     from ymcore import pipeline as _P
     col_to_attr = {a.column: a.id for a in _S.values() if a.column}
+    account_fields = {'email', 'password', 'password_hash', 'user_id', 'id',
+                      'user_type', 'role', 'is_admin', 'profile_version'}
     values, unmapped = {}, []
     for it in items:
         field, value = (it.get('field') or '').strip(), it.get('value')
         if not field or value is None or value == '' or value == 'null':
             continue
-        attr = _R.get(col_to_attr.get(field, field))
+        attr = None if field.casefold() in account_fields else _R.get(col_to_attr.get(field, field))
+        if attr is not None and attr.id.casefold() in account_fields:
+            attr = None
         if attr is None:
             unmapped.append((field, value, it.get('question', '')))
             continue
@@ -5537,7 +5550,7 @@ def local_admin_me():
         return jsonify({'is_local_admin': False, 'error': 'access_blocked',
                         'message': 'Cyber Center access is blocked. Contact administrator.'}), 403
     if session.get('user_type') != 'user' or not session.get('local_admin_id'):
-        return jsonify({'is_local_admin': False}), 401
+        return jsonify({'is_local_admin': False}), 200
     access = db.session.get(LocalAdminAccess, session.get('local_admin_id'))
     if access and access.status == 'blocked' and access.user_id == session.get('user_id'):
         session.pop('local_admin_id', None)

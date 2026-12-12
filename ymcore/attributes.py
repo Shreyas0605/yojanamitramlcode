@@ -628,11 +628,20 @@ class Registry:
             if r.get("merged_into"):
                 alias[a.id] = r["merged_into"]
         self._dynamic, self._alias_of = dyn, alias
+        self._load_generation = getattr(self, "_load_generation", 0) + 1
 
     # copy-on-write: background extraction threads add definitions while requests iterate
     def add_dynamic(self, a: Attr):
         d = dict(self._dynamic)
         d[a.id] = a
+        self._dynamic = d
+
+    def add_dynamic_many(self, attrs: Iterable[Attr]):
+        """Atomically add derived attribute definitions without replacing DB definitions."""
+        d = dict(self._dynamic)
+        for a in attrs:
+            if isinstance(a, Attr):
+                d[a.id] = a
         self._dynamic = d
 
     def set_alias(self, attr_id: str, target: str):
@@ -722,8 +731,13 @@ def attr_from_definition(row: dict) -> Attr:
     opts = row.get("options") or []
     if isinstance(opts, str):
         opts = json.loads(opts or "[]")
+    # External mapping exports use primitive option lists, whereas DB records
+    # use {value, label, synonyms}. Both describe real choices; dropping the
+    # primitives silently turned thousands of choice questions into free text.
+    option_rows = [o if isinstance(o, dict) else {"value": o, "label": str(o)}
+                   for o in opts if isinstance(o, (dict, str, int, float, bool))]
     options = tuple(Option(str(o["value"]), str(o.get("label") or o["value"]), tuple(o.get("synonyms") or ()))
-                    for o in opts if isinstance(o, dict) and o.get("value") is not None)
+                    for o in option_rows if o.get("value") is not None)
     t = row.get("data_type") or BOOL
     if t not in TYPES:
         raise ValueError(f"bad data type {t}")

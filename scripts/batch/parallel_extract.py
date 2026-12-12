@@ -33,6 +33,23 @@ sys.path.insert(0, str(ROOT / "scripts" / "scope250"))
 # --------------------------------------------------------------------------- #
 def load_keys(needed: int) -> list[str]:
     keys: list[str] = []
+    # The dedicated extraction key file is authoritative for this batch. It has
+    # one NVIDIA key, so cap the run at one worker rather than silently falling
+    # back to older keys or reusing the same credential across parallel workers.
+    extraction_env = ROOT / "nvidia_extraction.env"
+    if extraction_env.exists():
+        from dotenv import dotenv_values
+        val = dotenv_values(extraction_env).get("NVIDIA_INTEGRATED_API_KEY")
+        if isinstance(val, str) and val.strip():
+            return [val.strip()]
+    # Without the dedicated extraction file, one-worker runs prefer the
+    # integrated key; multi-worker runs use distinct legacy keys as before.
+    if needed == 1:
+        from dotenv import dotenv_values
+        for env_path in (ROOT / ".env", ROOT / "api_keys.env"):
+            val = dotenv_values(env_path).get("NVIDIA_INTEGRATED_API_KEY") if env_path.exists() else None
+            if isinstance(val, str) and val.strip():
+                return [val.strip()]
     for i in range(1, needed + 3):
         v = os.getenv(f"NVIDIA_API_KEY_{i}")
         if v:
@@ -232,6 +249,10 @@ def run_worker(args):
         os.environ["YM_LLM_ORDER"] = "deepseek"
         os.environ["YM_VERIFY_ORDER"] = "deepseek"
         os.environ.pop("YM_LLM_DISABLED", None)
+    elif getattr(args, "provider", "nvidia") == "nvidia":
+        # extract_missing sets its default chain while importing; pin this run to
+        # NVIDIA after import so a 429 cannot trigger a second NVIDIA model call.
+        os.environ["YM_LLM_ORDER"] = "nvidia"
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -327,6 +348,12 @@ def run_worker(args):
             else:
                 finish(db, sid, "done_failed", latency, result, err)
                 print(f"[w{args.worker}] {sid} {result} final", flush=True)
+        elif result == "error" and attempt < args.max_attempts and any(
+                marker in str(ent.get("error") or "").lower()
+                for marker in ("429", "rate limit", "too many requests", "connection", "timeout",
+                               "502", "503", "504", "overloaded")):
+            wait = retry_later(db, sid, latency, result, str(ent.get("error") or "provider error"), attempt)
+            print(f"[w{args.worker}] {sid} transient provider error; retry in {wait:.0f}s", flush=True)
         else:
             finish(db, sid, "done_failed", latency, result, err)
             print(f"[w{args.worker}] {sid} {result} final", flush=True)
@@ -364,8 +391,14 @@ def run_parent(args):
         env_base["YM_LLM_ORDER"] = "deepseek"
         env_base["YM_VERIFY_ORDER"] = "deepseek"
     else:
-        env_base["YM_LLM_ORDER"] = "nvidia,nvidia_alt"
-        env_base["YM_LLM_MIN_INTERVAL"] = "5"
+        env_base["YM_LLM_ORDER"] = "nvidia"
+        # Each child has a separate Python process; use one shared SQLite slot
+        # queue so workers cannot burst requests together and trigger account-level
+        # rate limits despite their per-process interval setting.
+        env_base["YM_LLM_MIN_INTERVAL"] = str(args.min_interval)
+        env_base["YM_LLM_SHARED_RATE_DB"] = str((out / "_provider_rate_limit.sqlite").resolve())
+        env_base["YM_LLM_MAX_INFLIGHT"] = str(args.max_inflight)
+        env_base["YM_LLM_TRANSIENT_RETRIES"] = str(args.transient_retries)
         # Each worker must keep the key assigned below; prefer neither the new integrated
         # key nor the shared api_keys.env value for this explicitly key-sharded run.
         env_base["YM_NVIDIA_WORKER_KEY_OVERRIDE"] = "1"
@@ -456,6 +489,10 @@ def main():
     ap.add_argument("--key-index", type=int, default=0)
     ap.add_argument("--max-attempts", type=int, default=3)
     ap.add_argument("--min-interval", type=float, default=2.0)
+    ap.add_argument("--max-inflight", type=int, default=2,
+                    help="maximum concurrent provider requests across worker processes")
+    ap.add_argument("--transient-retries", type=int, default=1,
+                    help="same-provider transient retries per stage before job backoff")
     ap.add_argument("--recovery-dir", default=None)
     a = ap.parse_args()
     if a.role == "summarize":
@@ -463,6 +500,8 @@ def main():
         return 0
     if a.start is None or a.end is None:
         raise SystemExit("--start and --end are required for parent/worker")
+    if a.max_inflight < 1 or a.min_interval < 0 or a.transient_retries < 0:
+        raise SystemExit("max-inflight must be positive; intervals/retries cannot be negative")
     if a.role == "worker":
         run_worker(a)
         return 0
