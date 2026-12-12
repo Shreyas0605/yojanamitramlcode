@@ -37,6 +37,9 @@ instance/
 !mcp.json
 !concept_registry.json
 !data/deepseek_extractions.json
+# The final corrected eligibility package is an application runtime input,
+# not a disposable export.  Keep it available to deployed instances.
+!conditions_final_corrected.json
 *.txt
 !runtime.txt
 *.log

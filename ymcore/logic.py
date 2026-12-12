@@ -11,6 +11,7 @@ propagates as UNKNOWN; it is never coerced into a pass or a fail.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Any, Callable, Optional
 
 from .attributes import (BOOL, DATE, ENUM, FLOAT, INT, MULTI, TEXT, CATEGORY_AMBIGUOUS_FOR, CATEGORY_SATISFIES,
@@ -205,6 +206,18 @@ def _compare_known(attr: Attr, uv: Any, op: str, target: Any) -> Optional[bool]:
 
     # ---------------------------------------------------------------- dates
     if t == DATE:
+        if op == 'between':
+            bounds = [target.get('min'), target.get('max')] if isinstance(target, dict) else _as_list(target)
+            if len(bounds) != 2:
+                raise UnrecognisedTarget('date range requires two bounds')
+            lo, hi = [_norm_target(attr, bound) for bound in bounds]
+            if str(lo) > str(hi):
+                raise UnrecognisedTarget('date range bounds are reversed')
+            return str(lo) <= str(uv) <= str(hi)
+        if op in ('in', 'not_in'):
+            values = {_norm_target(attr, value) for value in _as_list(target)}
+            found = uv in values
+            return found if op == 'in' else not found
         tv = _norm_target(attr, target)
         a, b = str(uv), str(tv)
         if op == "eq":
@@ -302,6 +315,7 @@ class ReqOutcome:
     status: str
     attrs: list = field(default_factory=list)     # attributes this outcome depends on
     blocking_attr: Optional[str] = None           # the attribute that would resolve it (unknown)
+    awaiting_scope: bool = False                 # ask applies_when before the dependent fact
 
 
 Lookup = Callable[[str], tuple]   # attr_id -> (value_or_None, usable: bool)
@@ -338,7 +352,45 @@ def evaluate_requirement(req: dict, lookup: Lookup) -> ReqOutcome:
         if c is False:
             return ReqOutcome(NA, [aw_attr_id])
         if c is None:
-            return ReqOutcome(UNKNOWN, [aw_attr_id], blocking_attr=aw_attr_id)
+            return ReqOutcome(UNKNOWN, [aw_attr_id], blocking_attr=aw_attr_id, awaiting_scope=True)
+
+    if req.get('requires_source_clarification'):
+        attr_id = REGISTRY.resolve(req.get('attribute'))
+        return ReqOutcome(UNKNOWN, [attr_id], blocking_attr=attr_id)
+
+    for sufficient in req.get('sufficient_profile_conditions') or []:
+        proof = evaluate_requirement(sufficient, lookup)
+        if proof.status == MET:
+            return proof
+
+    components = req.get('profile_components')
+    if components:
+        results = [evaluate_requirement(part, lookup) for part in components]
+        attrs = list(dict.fromkeys(a for result in results for a in result.attrs))
+        if any(result.status == NOT_MET for result in results):
+            return ReqOutcome(NOT_MET, attrs)
+        unknown = next((result for result in results if result.status == UNKNOWN), None)
+        if unknown:
+            return ReqOutcome(UNKNOWN, attrs, blocking_attr=unknown.blocking_attr)
+        return ReqOutcome(MET, attrs)
+
+    if req.get('age_reference_date'):
+        dob, usable = lookup('date_of_birth')
+        if not usable or not dob:
+            return ReqOutcome(UNKNOWN, ['date_of_birth'], blocking_attr='date_of_birth')
+        try:
+            born = date.fromisoformat(str(dob))
+            reference = date.fromisoformat(req['age_reference_date'])
+        except (TypeError, ValueError):
+            return ReqOutcome(UNKNOWN, ['date_of_birth'], blocking_attr='date_of_birth')
+        if born > reference:
+            return ReqOutcome(NOT_MET, ['date_of_birth'])
+        years = reference.year - born.year - ((reference.month, reference.day) < (born.month, born.day))
+        matched = compare(REGISTRY.get('age'), years, req.get('operator', 'eq'), req.get('value'))
+        if matched is None:
+            return ReqOutcome(UNKNOWN, ['date_of_birth'], blocking_attr='date_of_birth')
+        passed = not matched if req.get('negate') else matched
+        return ReqOutcome(MET if passed else NOT_MET, ['date_of_birth'])
 
     attr_id = REGISTRY.resolve(req.get("attribute"))
     if attr_id == "documents_available" and req.get("operator") in ("contains_any", "contains_all", "in", "eq"):
@@ -351,6 +403,10 @@ def evaluate_requirement(req: dict, lookup: Lookup) -> ReqOutcome:
     else:
         c = compare(attr, v if usable else None, op, req.get("value"))
     if c is None:
+        for condition in req.get('fallback_met_if') or []:
+            proof = evaluate_requirement(condition, lookup)
+            if proof.status == MET:
+                return proof
         return ReqOutcome(UNKNOWN, [attr_id], blocking_attr=attr_id)
     # `negate` (rule "must_not"): the applicant must NOT be in the described state.
     # `kind` (inclusion/exclusion) is only a display label.

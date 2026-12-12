@@ -140,6 +140,11 @@ def page_image(row, user, page: int) -> bytes:
     pages = max((it.get("page", 0) for it in items), default=0) + 1
     if not 0 <= page < pages:
         raise SheetError("no such page")
+    # The current binary page marker allocates four bits to the page number.
+    # Refuse unsupported pages as a normal sheet error instead of allowing
+    # omr.encode_bits() to raise ValueError and turn the image route into 500.
+    if page >= 16:
+        raise SheetError("OMR page number exceeds the 16-page marker limit; export the questionnaire as JSON")
     return omr.page_png(items, page, pages, row.code, user.name or "", row.created_at.strftime("%d %b %Y"),
                         member_id=member_id(user))
 

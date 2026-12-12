@@ -126,7 +126,20 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
     by_attr: dict[str, dict] = {}
     for u in unresolved:
         req = u["requirement"]
-        if not req.get("askable", True) or not req.get("user_answerable", True):
+        if req.get('audience_deferred'):
+            for parent, kind, note in _target_for('applies_as_organisation', snap):
+                if parent.id in exclude:
+                    continue
+                slot = by_attr.setdefault(parent.id, {
+                    'attr': parent, 'kind': kind, 'note': note,
+                    'schemes': {}, 'reasons': []})
+                slot['schemes'][u['scheme_id']] = u['scheme_name']
+            continue
+        if (req.get("questionable") is False or
+                (req.get("question_audience") == "organization" and
+                 REGISTRY.resolve(u.get("attribute", "")) != "applies_as_organisation" and
+                 snap.lookup("applies_as_organisation") != (True, True)) or
+                not req.get("askable", True) or not req.get("user_answerable", True)):
             continue
         for attr, kind, note in _target_for(u["attribute"], snap):
             if attr.id in exclude:
@@ -139,6 +152,8 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
             slot["schemes"][u["scheme_id"]] = u["scheme_name"]
             if req.get("exclusion_form"):
                 slot["exclusion"] = True
+            if req.get('condition_question_override'):
+                slot.setdefault('condition_question_overrides', set()).add(req['condition_question_override'])
             if u.get("requirement", {}).get("subject") == "child":
                 slot["child_requirement"] = True
             desc = req.get("description")
@@ -206,10 +221,10 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
         sif = slot.get("show_if")
         if sif and sif["attribute"] not in chosen_ids:
             parent = by_attr.get(sif["attribute"])
-            if parent is not None and parent not in chosen:
+            if parent is not None and parent['attr'].id not in chosen_ids:
                 chosen.append(parent)
                 chosen_ids.add(parent["attr"].id)
-        if slot not in chosen:
+        if slot['attr'].id not in chosen_ids:
             chosen.append(slot)
             chosen_ids.add(slot["attr"].id)
 
@@ -231,6 +246,10 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
                 q["text"] = f"Do you meet this requirement? “{quote}”"
                 q["help"] = ("Answer Yes only if this is true for you. Your answer is saved and re-used for every "
                              "scheme with the same condition.")
+            overrides = slot.get('condition_question_overrides') or set()
+            if len(overrides) == 1:
+                q['text'] = next(iter(overrides))
+            q['source_condition_text'] = quote
         q["show_if"] = slot.get("show_if")
         q["schemes"] = [{"id": sid, "name": name} for sid, name in list(slot["schemes"].items())[:8]]
         q["scheme_count"] = len(slot["schemes"])

@@ -72,4 +72,6 @@ def refresh_api_keys() -> set[str]:
 def key_status() -> dict[str, bool]:
     """Return only whether each supported key is configured; never return secrets."""
     refresh_api_keys()
-    return {name: bool(os.getenv(name)) for name in _KEY_NAMES}
+    # NVIDIA_INTEGRATED_API_KEY and FREELLMAPI_API_KEY are accepted aliases for
+    # routing, but the public status contract reports the two provider families.
+    return {name: bool(os.getenv(name)) for name in ("NVIDIA_API_KEY", "GEMINI_API_KEY")}
