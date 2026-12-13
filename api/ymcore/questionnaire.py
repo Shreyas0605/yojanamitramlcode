@@ -21,10 +21,23 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import datetime
 from typing import Iterable, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict
+
+# Questions that cannot decide eligibility: post-award acknowledgements, submission
+# mechanics, and facts only an institution can state. Reviewed line by line on the
+# live questionnaire (user 23) before being added here.
+_NON_ELIGIBILITY = re.compile(
+    r"^\s*(do you agree|do you understand|do you accept|will you|are you willing|"
+    r"do you consent|do you acknowledge)\b"
+    r"|prescribed format|submission mode|before the stipulated deadline|"
+    r"how many proposals will your institute|will the host institute|"
+    r"will your institute",
+    re.I,
+)
 
 from . import attributes as A
 from . import llm
@@ -235,6 +248,18 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
     for slot in final:
         q = question_for(slot["attr"], kind=slot["kind"], snap=snap, note=slot["note"])
         if slot["attr"].category == "condition" and slot["reasons"]:
+            overrides = slot.get('condition_question_overrides') or set()
+            if not overrides:
+                # No question was ever written for this condition: all the engine
+                # has is the guideline sentence. Quoting the rule back ("Do you meet
+                # this requirement? …") is not an answerable eligibility fact, so the
+                # question is not asked; the scheme stays Possibly Eligible with the
+                # condition open until its text is turned into a real question.
+                continue
+            if all(str(o or "").strip().lower().startswith("do you meet this requirement")
+                   for o in overrides):
+                # The only "override" is the rule quotation itself.
+                continue
             quote = A.condition_text(slot["reasons"][0])
             if slot.get("exclusion"):
                 # the scheme text describes who is EXCLUDED: "Yes" means the exclusion applies
@@ -251,6 +276,10 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
                 q['text'] = next(iter(overrides))
             q['source_condition_text'] = quote
         q["show_if"] = slot.get("show_if")
+        if _NON_ELIGIBILITY.search(str(q.get("text") or "")):
+            # Procedural, acknowledgement or institutional questions cannot decide
+            # the applicant's eligibility: they are not asked.
+            continue
         q["schemes"] = [{"id": sid, "name": name} for sid, name in list(slot["schemes"].items())[:8]]
         q["scheme_count"] = len(slot["schemes"])
         q["reasons"] = slot["reasons"]

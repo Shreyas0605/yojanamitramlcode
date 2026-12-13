@@ -39,6 +39,10 @@ from .structured import build_structured
 
 log = logging.getLogger("ymcore.pipeline")
 
+# Unparsed rules surface as "Do you meet this requirement? “<guideline text>”".
+# That is the rule quoted back, not an answerable fact about the applicant.
+_UNPARSED_RULE = re.compile(r"^\s*do you meet this requirement\?", re.I)
+
 ELIGIBLE, POSSIBLE, INELIGIBLE = "eligible", "possible", "ineligible"
 NOISY_FIELDS = {"occupation", "social_category", "education_level", "residence_area", "marital_status",
                 "is_student", "state", "gender"}
@@ -775,6 +779,11 @@ def _unresolved_items(results: dict) -> list:
         for u in r["unresolved"]:
             if u.get("decisive") is False:
                 # Answering it cannot change this scheme's verdict: not a question.
+                continue
+            if _UNPARSED_RULE.match(u["description"] or ""):
+                # The rule was never parsed into a fact question; its text is a
+                # quotation of the guideline. Asking it would hand the rule back
+                # to the applicant, so it is not asked at all.
                 continue
             items.append({"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
                           "requirement": {"description": u["description"], "askable": u["askable"],
