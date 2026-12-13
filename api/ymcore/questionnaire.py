@@ -58,6 +58,40 @@ def _is_label_only(text: str) -> bool:
     return len(words) <= 9 and not _AUX_LEAD.match(t.strip())
 
 
+_POST_AWARD = re.compile(
+    r"(?i)\b(refrain|adhere|relinquish|conversion of the account|"
+    r"free without charging|invitation cards|maintain|submit a certified copy|"
+    r"comply with|undertake to|will you opt|will you take the project|"
+    r"ensure the commitment|jointly prepared|complete your visits|intimate)\b")
+_READINESS = re.compile(r"(?i)\b(upload|uploading|documentation|e-?kyc)\b")
+
+
+def _strip_label_tail(text: str) -> str:
+    """Drop a trailing "— Attribute Label" only when the tail is a label, not prose."""
+    t = str(text or "")
+    if "—" not in t:
+        return t
+    head, _, tail = t.rpartition("—")
+    if "?" in tail or len(tail.strip()) < 2:
+        return t
+    return head.rstrip()
+
+
+def _answer_role(text: str) -> str:
+    """What a Yes/No answer to this question means for the scheme.
+
+    eligibility        — a present fact about the applicant that gates the scheme
+    readiness          — something the applicant must already hold to apply (document, registration)
+    post_award         — an obligation the applicant accepts if selected
+    """
+    t = str(text or "")
+    if _POST_AWARD.search(t):
+        return "post_award"
+    if _READINESS.search(t):
+        return "readiness"
+    return "eligibility"
+
+
 def _repaired_condition_question(quote: str) -> Optional[str]:
     global _CONDITION_QUESTIONS
     if _CONDITION_QUESTIONS is None:
@@ -183,7 +217,8 @@ def _target_for(attr_id: str, snap: Snapshot) -> list:
     return [(attr, "ask", "")]
 
 
-def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] = (), limit: Optional[int] = None) -> dict:
+def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] = (), limit: Optional[int] = None,
+          include_non_eligibility: bool = False) -> dict:
     """
     `unresolved`: dicts {scheme_id, scheme_name, requirement, attribute} for relevant unknowns.
     Returns {"questions": [...], "total_candidates": n, "deferred": n}.
@@ -298,6 +333,8 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
     final = chosen
 
     questions = []
+    seen_texts = {}
+    suppressed_non_eligibility = 0
     for slot in final:
         q = question_for(slot["attr"], kind=slot["kind"], snap=snap, note=slot["note"])
         if slot["attr"].category == "condition" and slot["reasons"] and not slot.get("exclusion"):
@@ -309,17 +346,8 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
                     slot["condition_question_overrides"] = {repaired}
         if slot["attr"].category == "condition" and slot["reasons"]:
             overrides = slot.get('condition_question_overrides') or set()
-            if not overrides:
-                # No question was ever written for this condition: all the engine
-                # has is the guideline sentence. Quoting the rule back ("Do you meet
-                # this requirement? …") is not an answerable eligibility fact, so the
-                # question is not asked; the scheme stays Possibly Eligible with the
-                # condition open until its text is turned into a real question.
-                continue
-            if all(str(o or "").strip().lower().startswith("do you meet this requirement")
-                   for o in overrides):
-                # The only "override" is the rule quotation itself.
-                continue
+            # No written question exists for this condition: it is asked in the
+            # scheme's own words below, so every scheme can resolve.
             quote = A.condition_text(slot["reasons"][0])
             if slot.get("exclusion"):
                 # the scheme text describes who is EXCLUDED: "Yes" means the exclusion applies
@@ -336,7 +364,7 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
                 q['text'] = next(iter(overrides))
             q['source_condition_text'] = quote
         q["show_if"] = slot.get("show_if")
-        q["text"] = re.sub(r"\s+—\s+[^—]{2,90}$", "", str(q.get("text") or ""))
+        q["text"] = _strip_label_tail(q.get("text"))
         reviewed = _reviewed_question(q.get("text"))
         if reviewed == "":
             continue
@@ -344,15 +372,39 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
             q["text"] = reviewed
         if _is_label_only(q.get("text")):
             continue
+        q["answer_role"] = _answer_role(q.get("text"))
+        if not include_non_eligibility and q["answer_role"] != "eligibility":
+            # Only questions that can change a scheme's eligibility are asked by
+            # default. Readiness / post-award items stay reachable with
+            # include_non_eligibility=True and are counted, not silently dropped.
+            suppressed_non_eligibility += 1
+            continue
         if _NON_ELIGIBILITY.search(str(q.get("text") or "")):
             # Procedural, acknowledgement or institutional questions cannot decide
             # the applicant's eligibility: they are not asked.
+            continue
+        text_key = " ".join(str(q.get("text") or "").lower().split())
+        if text_key and text_key in seen_texts:
+            # The same question is already asked: fold this slot's schemes into it
+            # instead of asking the applicant the identical question twice.
+            kept, ids = seen_texts[text_key]
+            for sid, name in slot["schemes"].items():
+                if sid in ids:
+                    continue
+                ids.add(sid)
+                if len(kept["schemes"]) < 8:
+                    kept["schemes"].append({"id": sid, "name": name})
+            kept["scheme_count"] = len(ids)
             continue
         q["schemes"] = [{"id": sid, "name": name} for sid, name in list(slot["schemes"].items())[:8]]
         q["scheme_count"] = len(slot["schemes"])
         q["reasons"] = slot["reasons"]
         questions.append(q)
-    return {"questions": questions, "total_candidates": len(by_attr), "deferred": max(0, len(by_attr) - len(final))}
+        if text_key:
+            seen_texts[text_key] = (q, set(slot["schemes"]))
+    return {"questions": questions, "total_candidates": len(by_attr),
+            "deferred": max(0, len(by_attr) - len(final)),
+            "suppressed_non_eligibility": suppressed_non_eligibility}
 
 
 # --------------------------------------------------------------------------- #

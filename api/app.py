@@ -80,14 +80,8 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(line_buffering=True, encoding='utf-8', errors='replace')
     sys.stderr.reconfigure(line_buffering=True, encoding='utf-8', errors='replace')
     
-# Initialize Flask app. The UI lives in the separate ym_ui frontend and is served by its
-# own static host; this process only answers /api/* (plus /api/health and /unsubscribe).
-app = Flask(__name__)
-
-# Public origin of the ym_ui frontend. Used for post-login redirects and CORS.
-UI_URL = os.getenv('UI_URL', 'http://localhost:8080').rstrip('/')
-# Extra cross-origin frontends allowed to call the API with cookies (comma-separated).
-UI_ORIGINS = [u.strip().rstrip('/') for u in os.getenv('UI_ORIGINS', UI_URL).split(',') if u.strip()]
+# Initialize Flask app
+app = Flask(__name__, static_folder='static')
 
 
 @app.before_request
@@ -104,6 +98,10 @@ _configured_secret = os.getenv('SECRET_KEY')
 if _production and not _configured_secret:
     raise RuntimeError('Set SECRET_KEY in the deployment environment before starting YojanaMitra.')
 app.config['SECRET_KEY'] = _configured_secret or os.urandom(32)
+
+# Cloudinary CDN helper for Jinja templates
+from config import cdn_url
+app.jinja_env.globals["cdn"] = cdn_url
 
 db_url = os.getenv('DATABASE_URL', 'sqlite:///yojanamitra.db')
 if _production and db_url.startswith('sqlite:'):
@@ -124,12 +122,13 @@ app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
     'pool_pre_ping': True,
     'pool_recycle': 1800,
 }
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable static file caching for development
 
 
 db = SQLAlchemy(app)
-CORS(app, resources={r'/api/*': {'origins': UI_ORIGINS}}, supports_credentials=True)
+CORS(app, supports_credentials=True)
 
-# File Upload Config (uploads stay in instance/ and are never served statically)
+# File Upload Config (stored outside static/ so uploads are never served unauthenticated)
 UPLOAD_FOLDER = os.path.join('instance', 'uploads', 'documents')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf', 'webp'}
 # Only create upload folder in writable environments (not on Vercel serverless)
@@ -230,14 +229,6 @@ if os.getenv('RENDER') or os.getenv('VERCEL') or os.getenv('FLASK_ENV') == 'prod
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     print("🔒 Applied Secure Session Config for Production")
 
-# The ym_ui frontend runs on its own origin and calls this API with credentials.
-# Browsers only attach/send the session cookie on cross-site XHR with SameSite=None,
-# which in turn requires Secure. Locally both origins share http://localhost (different
-# ports are same-site), so Lax is sufficient there.
-if app.config.get('SESSION_COOKIE_SECURE'):
-    app.config['SESSION_COOKIE_SAMESITE'] = 'None'
-    app.config['SESSION_COOKIE_PARTITIONED'] = False
-
 @app.after_request
 def add_security_headers(response):
     """Add headers required for Google GSI and cross-origin security"""
@@ -250,29 +241,36 @@ def add_security_headers(response):
     response.headers.setdefault('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
     if (response.mimetype or '').startswith('text/html'):
         response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
-    # A strict Content-Security-Policy is intentionally not set: the ym_ui pages rely on
-    # inline scripts/handlers, so a policy would need a nonce/hash migration first.
+    # A strict Content-Security-Policy is intentionally not set: the pages rely on inline
+    # scripts/handlers, so a policy would need a nonce/hash migration first.
     return response
 
 
 # ----------------- Under-Development Access Gate -----------------
-# The UI is served by ym_ui; the backend only gates API access.
 _DEV_GATE_PUBLIC_PATHS = {
+    '/dev-access',
     '/api/dev-access/verify',
     '/api/health',
+    '/admin.html',
+    '/favicon.ico',
 }
 _DEV_GATE_PUBLIC_PREFIXES = (
     '/api/admin/',
+    '/css/',
+    '/js/',
+    '/img/',
+    '/static/css/',
+    '/static/js/',
+    '/static/img/',
 )
 
 
 def _safe_dev_redirect(target):
-    """Sanitize the post-verification redirect path returned to ym_ui (same-origin UI path)."""
     raw = str(target or '').strip()
     if not raw or not raw.startswith('/') or raw.startswith('//') or raw.startswith('/\\'):
-        return '/desktop_home.html'
+        return '/'
     if raw.startswith('/dev-access'):
-        return '/desktop_home.html'
+        return '/'
     return raw
 
 
@@ -303,12 +301,27 @@ def enforce_dev_access_gate():
             pass
         # 15-minute access window expired — end the session
         session.clear()
-    # The API no longer serves the UI, so gated API calls are always JSON. The ym_ui
-    # frontend watches for this error and sends the visitor to dev-access.html itself.
-    return jsonify({
-        'error': 'dev_access_required',
-        'message': 'This app is under development, please get access from admin.'
-    }), 403
+    if path.startswith('/api/'):
+        return jsonify({
+            'error': 'dev_access_required',
+            'message': 'This app is under development, please get access from admin.'
+        }), 403
+    from urllib.parse import quote
+    next_path = request.full_path.rstrip('?') if request.query_string else path
+    return redirect('/dev-access?next=' + quote(_safe_dev_redirect(next_path), safe=''))
+
+
+@app.route('/dev-access', methods=['GET'])
+def dev_access_gate():
+    if _main_admin_session():
+        return redirect(_safe_dev_redirect(request.args.get('next')))
+    expires_at = session.get('dev_access_expires_at')
+    try:
+        if expires_at is not None and time.time() < float(expires_at):
+            return redirect(_safe_dev_redirect(request.args.get('next')))
+    except (TypeError, ValueError):
+        pass
+    return send_from_directory('static', 'dev_access.html')
 
 
 @app.route('/api/dev-access/verify', methods=['POST'])
@@ -584,19 +597,12 @@ def send_sms_notification(phone_number, message):
         traceback.print_exc()
         return False
 
-def _public_api_base():
-    """Public origin of this API, used by ym_ui to target it when hosted separately."""
-    return (os.getenv('PUBLIC_API_URL') or os.getenv('RENDER_EXTERNAL_URL', '')).rstrip('/')
-
 @app.route('/api/config')
 def get_config():
     """Serve public configuration to the frontend"""
     return jsonify({
         'google_client_id': os.getenv('GOOGLE_CLIENT_ID', "886008127383-v80l90m0uukpgov20n0223n748ivcc5d.apps.googleusercontent.com"),
-        'public_app_url': os.getenv('PUBLIC_APP_URL') or os.getenv('RENDER_EXTERNAL_URL', ''),
-        # Origin of this API, so the ym_ui frontend can reach it when hosted separately.
-        'api_base': _public_api_base(),
-        'ui_url': UI_URL
+        'public_app_url': os.getenv('PUBLIC_APP_URL') or os.getenv('RENDER_EXTERNAL_URL', '')
     })
 
 def _session_user_id():
@@ -737,7 +743,7 @@ def view_document(doc_id):
         print(f"🚫 Forbidden: doc owner={doc.user_id}, session={user_id}")
         return jsonify({'error': 'Forbidden'}), 403
         
-    # Serve the stored document (single-document API, not a static mount)
+    # Serve the file from the uploads directory
     if doc.file_data:
         import mimetypes
         return send_file(io.BytesIO(doc.file_data),
@@ -1861,8 +1867,52 @@ def _scheme_get_conditions(self):
 
 
 # ----------------- Routes -----------------
-# Page routes and static-file serving moved to the ym_ui frontend; only API
-# routes (and /unsubscribe + /api/health) remain here.
+BUILD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'build')
+
+@app.route('/')
+def index():
+    # The scene-driven desktop landing page includes a mobile layout and animations.
+    return send_from_directory('static', 'desktop_home.html')
+
+@app.route('/mobile_home.html')
+def mobile_home_alias():
+    """Keep legacy mobile links on the responsive shared landing experience."""
+    return send_from_directory('static', 'desktop_home.html')
+
+@app.route('/index.html')
+def legacy_index_redirect():
+    """Send old bookmarks and Home links to the current landing page."""
+    return redirect('/')
+
+@app.route('/static/build/')
+@app.route('/static/build/index.html')
+def legacy_react_landing_redirect():
+    """The retired React landing shell must never become a Home destination."""
+    return redirect('/')
+
+@app.route('/static/js/<path:filename>')
+def serve_react_js(filename):
+    """Serve React bundle JS assets"""
+    return send_from_directory(os.path.join(BUILD_DIR, 'static', 'js'), filename)
+
+@app.route('/static/css/<path:filename>')
+def serve_react_css(filename):
+    """Serve React bundle CSS assets"""
+    return send_from_directory(os.path.join(BUILD_DIR, 'static', 'css'), filename)
+
+@app.route('/vault.html')
+def serve_vault():
+    return send_from_directory('static', 'vault.html')
+
+@app.route('/all-schemes')
+def all_schemes():
+    return send_from_directory('static', 'all_schemes.html')
+
+@app.route('/dashboard')
+def dashboard():
+    if session.get('user_type') != 'user':
+        return redirect('/auth.html')
+    return send_from_directory('static', 'dashboard.html')
 
 @app.route('/api/toggle-ai', methods=['POST'])
 def toggle_ai_provider():
@@ -1903,6 +1953,55 @@ def ai_status():
 def unsubscribe():
     # Placeholder for unsubscribe logic
     return "Unsubscribed successfully. You will no longer receive emails.", 200
+
+@app.route('/admin.html')
+def serve_admin():
+    import os
+    admin_path = os.path.join('static', 'admin.html')
+    if not os.path.exists(admin_path):
+        return send_from_directory('static', 'admin.html')
+    with open(admin_path, 'r', encoding='utf-8', errors='replace') as f:
+        html = f.read()
+    patch = (
+        '<script>\n'
+        '/* Admin Patch: remove 50-scheme fetch limit */\n'
+        '(function(){\n'
+        '  const _fetch = window.fetch;\n'
+        '  window.fetch = function(url, opts) {\n'
+        '    if (typeof url === "string"\n'
+        '        && url.includes("/api/admin/pending-schemes")\n'
+        '        && !url.includes("/approve")\n'
+        '        && !url.includes("/reject")\n'
+        '        && !url.includes("/translate")) {\n'
+        '      url = url\n'
+        '        .replace(/[?&]per_page=[0-9]+/, "")\n'
+        '        .replace(/[?&]page=[0-9]+/, "")\n'
+        '        .replace(/[?&]$/, "");\n'
+        '    }\n'
+        '    return _fetch.apply(this, [url, opts]);\n'
+        '  };\n'
+        '})();\n'
+        '</script>\n'
+    )
+    body_close = html.lower().rfind('</body>')
+    if body_close >= 0:
+        html = html[:body_close] + patch + html[body_close:]
+    else:
+        html += patch
+    from flask import Response
+    return Response(html, mimetype='text/html')
+
+
+@app.route('/scrolly.mp4')
+def serve_scrolly_video():
+    return send_from_directory('static', 'scrolly.mp4', conditional=True)
+
+@app.route('/<path:filename>')
+def serve_static(filename):
+    normalized = filename.replace('\\', '/').lstrip('/')
+    if normalized == 'uploads' or normalized.startswith('uploads/'):
+        return jsonify({'error': 'Forbidden'}), 403
+    return send_from_directory('static', filename)
 
 # ----------------- User Auth Routes -----------------
 @app.route('/api/register', methods=['POST'])
@@ -1993,9 +2092,9 @@ def login():
 
 @app.route('/logout')
 def logout_redirect():
-    """Legacy: clear the session, then hand the browser back to the ym_ui auth page."""
+    """Redirect /logout to API logout then auth page"""
     session.clear()
-    return redirect(UI_URL + '/auth.html', code=302)
+    return redirect('/auth.html')
 
 @app.route('/api/logout', methods=['GET', 'POST'])
 def logout():
@@ -2037,7 +2136,9 @@ def _ym_legacy_shape(res):
     qs = []
     for q in (res.get('questionnaire') or {}).get('questions', []):
         qs.append({'question_id': q['id'], 'field': q['attribute'], 'text': q['text'], 'type': q['input'],
-                   'options': q.get('options'), 'scheme_count': q.get('scheme_count'), 'kind': q.get('kind')})
+                   'options': q.get('options'), 'scheme_count': q.get('scheme_count'), 'kind': q.get('kind'),
+                   'answer_role': q.get('answer_role'),
+                   'source_condition_text': q.get('source_condition_text')})
     return {'recommendations': [item(r, 'eligible') for r in res.get('eligible', [])],
             'possibly_eligible': [item(r, 'possible') for r in res.get('possible', [])],
             'questions': qs,
@@ -8479,10 +8580,12 @@ def api_start_portal_helper():
     return jsonify({'started': ok}), (200 if ok else 500)
 
 
-# ── JSON 404 for this API-only service ──
+# ── Custom 404 page for web routes ──
 @app.errorhandler(404)
 def not_found_error(error):
-    return jsonify({'error': 'not_found'}), 404
+    if request.path.startswith('/api/'):
+        return jsonify({'error': 'not_found'}), 404
+    return send_from_directory(app.static_folder, '404.html'), 404
 
 # ── Initialize DB (runs on import — needed for gunicorn/Render) ──
 init_db()
@@ -8516,8 +8619,8 @@ if __name__ == '__main__':
     print("### YOJANAMITRA BACKEND IS NOW STARTING - LOGGING IS ARMED ###", flush=True)
     print("#"*70 + "\n", flush=True)
     
-    print(f"API: http://localhost:5000", flush=True)
-    print(f"UI (separate frontend): {UI_URL}", flush=True)
+    print(f"Backend: http://localhost:5000", flush=True)
+    print(f"Admin Panel: http://localhost:5000/admin.html", flush=True)
     print(f"Gemini AI: {'Configured' if GEMINI_API_KEY else 'NOT CONFIGURED'}", flush=True)
     print("Automated Scheme Detection: ENABLED", flush=True)
     print("Terminal Monitoring: ACTIVE (Logs will appear below)", flush=True)

@@ -2136,7 +2136,9 @@ def _ym_legacy_shape(res):
     qs = []
     for q in (res.get('questionnaire') or {}).get('questions', []):
         qs.append({'question_id': q['id'], 'field': q['attribute'], 'text': q['text'], 'type': q['input'],
-                   'options': q.get('options'), 'scheme_count': q.get('scheme_count'), 'kind': q.get('kind')})
+                   'options': q.get('options'), 'scheme_count': q.get('scheme_count'), 'kind': q.get('kind'),
+                   'answer_role': q.get('answer_role'),
+                   'source_condition_text': q.get('source_condition_text')})
     return {'recommendations': [item(r, 'eligible') for r in res.get('eligible', [])],
             'possibly_eligible': [item(r, 'possible') for r in res.get('possible', [])],
             'questions': qs,
