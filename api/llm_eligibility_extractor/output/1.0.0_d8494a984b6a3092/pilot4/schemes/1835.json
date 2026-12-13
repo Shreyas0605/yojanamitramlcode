@@ -1,0 +1,247 @@
+{
+ "scheme_id": 1835,
+ "scheme_name": "Soil Resource Management and Inputs Quality Control",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "citizen of Puducherry",
+   "source_start": 28,
+   "source_end": 49,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant should be a citizen of Puducherry.",
+   "attribute_key": "new:citizen_of_puducherry",
+   "attribute_status": "proposed",
+   "attribute_reason": "The scheme requires citizenship of Puducherry, which is not exactly the same as Indian citizenship or domicile of a state; no standard attribute matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a Farmer.",
+   "source_start": 53,
+   "source_end": 86,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant should be a Farmer.",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute is_farmer exactly matches the requirement that the applicant be a farmer.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:citizen_of_puducherry",
+   "display_name": "Citizen of Puducherry",
+   "definition": "Whether the applicant is a citizen of Puducherry as required by the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "citizen of Puducherry"
+   ],
+   "related_but_distinct": [
+    "is_citizen",
+    "is_domicile_of_state",
+    "has_domicile_certificate"
+   ],
+   "verification": "Proof of citizenship/residence in Puducherry such as domicile certificate or other government-issued document.",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1835
+   ],
+   "source_evidence": [
+    "citizen of Puducherry"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "The farmers from the Puducherry region can give their soil and water samples to the soil testing lab attached to this office for analysis and recommendation."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "The farmers of the Puducherry region are provided with soil health cards for their cultivable lands within a month."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "This office is also involved in analyzing the quality of the three most important inputs used by the farmers namely (i) Seeds (ii) fertilizers and (iii) Pesticides by trained analysis."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Samples taken by the notified quality inspectors are analysed and the quality of the inputs is determined."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "If Farmers have doubts about the quality of important inputs like seeds, fertilizers and pesticides they may contact the agricultural officer (U.U.) concerned to assess the quality of these inputs by submitting the sample."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "The phrase \"citizen of Puducherry\" is not a standard legal category; it is unclear whether it means domicile, residence, or another status."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C1: value encoded in attribute name 'new:citizen_of_puducherry' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 2,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 7,
+   "eligibility_condition": 2,
+   "benefit": 5,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1835,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:31:59",
+    "ok": true,
+    "input_tokens": 6044,
+    "output_tokens": 1298,
+    "latency_s": 22.68,
+    "attempts": 1,
+    "raw": "1835_extraction_1796202142570.json"
+   },
+   {
+    "scheme_id": 1835,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:32:22",
+    "ok": true,
+    "input_tokens": 1116,
+    "output_tokens": 69,
+    "latency_s": 2.85,
+    "attempts": 1,
+    "raw": "1835_blind_review_1796202145425.json"
+   }
+  ],
+  "input_tokens": 7160,
+  "output_tokens": 1367,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 941,
+  "target_audience": 48,
+  "eligibility": 86,
+  "benefits": 799,
+  "application_process": 1976
+ }
+}

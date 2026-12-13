@@ -1,0 +1,35 @@
+{"scheme_id": 1309, "annotator": "annotator-D",
+ "statements": {
+  "S1": "description", "S2": "description", "S3": "irrelevant", "S4": "description",
+  "S5": "eligibility_condition", "S6": "eligibility_condition", "S7": "eligibility_condition",
+  "S8": "benefit", "S9": "irrelevant",
+  "S10": "irrelevant", "S11": "application_instruction", "S12": "application_instruction", "S13": "application_instruction", "S14": "application_instruction",
+  "S15": "irrelevant", "S16": "application_instruction", "S17": "irrelevant", "S18": "application_instruction",
+  "S19": "irrelevant", "S20": "application_instruction", "S21": "irrelevant", "S22": "application_instruction",
+  "S23": "irrelevant", "S24": "application_instruction", "S25": "irrelevant", "S26": "application_instruction", "S27": "application_instruction",
+  "S28": "application_instruction", "S29": "application_instruction", "S30": "application_instruction", "S31": "application_instruction",
+  "S32": "application_instruction", "S33": "application_instruction", "S34": "application_instruction", "S35": "application_instruction",
+  "S36": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "between 18 and 60 years of age at the time of enrolment",
+   "concept": "applicant's age at the time of enrolment in the scheme is between 18 and 60 years", "attribute_key": "custom:age_at_enrolment", "operator": "between", "value": [18, 60],
+   "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S6"], "evidence_quote": "must be an unorganized worker",
+   "concept": "applicant works in the unorganised sector", "attribute_key": "work_sector", "operator": "equals", "value": "unorganised",
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S6"], "evidence_quote": "employed in the operation of commercial vehicles",
+   "concept": "applicant is employed in operating commercial vehicles (cars, taxis, auto-rickshaws, lorries, buses, etc.)", "attribute_key": "custom:employed_in_commercial_vehicle_operation", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S7"], "evidence_quote": "must be used for commercial purposes and not solely for personal or family use",
+   "concept": "the vehicle the applicant works on is used for commercial purposes, not solely personal/family use", "attribute_key": "custom:vehicle_used_commercially", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": ["G1", "G2", "G3", "G4"]},
+ "custom_attributes": [
+  {"key": "custom:age_at_enrolment", "definition": "Applicant's age on the date of enrolment in the West Bengal Transport Workers' Social Security Scheme", "data_type": "integer", "unit": "years", "values": null},
+  {"key": "custom:employed_in_commercial_vehicle_operation", "definition": "Applicant is employed in the operation of commercial vehicles, e.g. cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks or buses (list is illustrative)", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:vehicle_used_commercially", "definition": "The vehicle the applicant operates is used for commercial purposes and not solely for personal or family use", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Age is anchored to the time of enrolment, so a custom key is used instead of current age. The vehicle types in S6 are introduced by 'such as' (illustrative), so they are kept in the attribute definition rather than as a closed list. Children-count cap (maximum two) and education-level amounts are benefit rules, not encoded; no explicit residence or child-in-education requirement is stated in the eligibility text."
+}

@@ -1,0 +1,7 @@
+# deliverables the project root would otherwise ignore
+!manual_review.csv
+!export/manifest.json
+# working data stays local
+work.db
+logs/
+report.json

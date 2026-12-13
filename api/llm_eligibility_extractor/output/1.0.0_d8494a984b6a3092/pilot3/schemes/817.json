@@ -1,0 +1,563 @@
+{
+ "scheme_id": 817,
+ "scheme_name": "West Bengal Textile Incentive Scheme: Waiver of Electricity Duty",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Industries in the manufacturing and processing of textiles, apparel and technical textiles products.",
+   "source_start": 2,
+   "source_end": 102,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The unit is in manufacturing and processing of textiles, apparel and technical textiles products.",
+   "attribute_key": "new:textile_manufacturing_processing_unit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers manufacturing and processing of textiles, apparel and technical textiles products as a unit type.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "started production on or after 1st April 2022",
+   "source_start": 128,
+   "source_end": 173,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Production started on or after 1 April 2022.",
+   "attribute_key": "new:production_start_date",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers the date production started.",
+   "operator": "greater_than_or_equal",
+   "value": "2022-04-01",
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "private sector, co-operative sector, joint sector as also companies/undertakings owned or managed by the State Government",
+   "source_start": 203,
+   "source_end": 324,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The unit is in the private sector, co-operative sector, joint sector, or companies/undertakings owned or managed by the State Government.",
+   "attribute_key": "new:unit_sector_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers private, co-operative, joint sector or State Government owned/managed units.",
+   "operator": "in",
+   "value": [
+    "private",
+    "co-operative",
+    "joint",
+    "state_government_owned_or_managed"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "approved and sanctioned by a Central Financial Institution or Commercial Banks or State Financial Institutions",
+   "source_start": 424,
+   "source_end": 534,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The project is approved and sanctioned by a Central Financial Institution or Commercial Banks or State Financial Institutions.",
+   "attribute_key": "new:project_approved_by_financial_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match with existing custom attribute x_project_approved_by_financial_institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Shall not be applicable to the industrial units/enterprises.",
+   "source_start": 330,
+   "source_end": 390,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The unit is an industrial unit/enterprise.",
+   "attribute_key": "new:is_industrial_unit_or_enterprise",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers industrial units/enterprises as a disqualifying category.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.8,
+   "ambiguity": "Unclear whether this excludes all industrial units/enterprises or only those not in textile manufacturing/processing; S11 already restricts to textile manufacturing/processing units.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "registered and for which eligibility certificates have been issued /incentives have been sanctioned and disbursed under the respective Incentive Scheme of the State",
+   "source_start": 96,
+   "source_end": 260,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The unit is registered and has eligibility certificates issued / incentives sanctioned and disbursed under the respective State Incentive Scheme.",
+   "attribute_key": "new:received_state_incentive_scheme_benefit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers earlier receipt of incentives under a State Incentive Scheme.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "registered and for which eligibility certificates have been issued in terms of the respective Incentive Scheme of the State but no claim and sanction of incentive has been made",
+   "source_start": 280,
+   "source_end": 456,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The unit is registered and has eligibility certificates issued under the respective State Incentive Scheme but no claim and sanction of incentive has been made.",
+   "attribute_key": "new:state_incentive_certificate_issued_no_claim",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers holding a State Incentive Scheme eligibility certificate without claim/sanction.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N2_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:textile_manufacturing_processing_unit",
+   "display_name": "Textile manufacturing/processing unit",
+   "definition": "The unit is engaged in manufacturing and processing of textiles, apparel and technical textiles products.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "is_textile_unit",
+    "occupation"
+   ],
+   "verification": "Industrial licence, Udyam registration, or Directorate of Textiles certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Industries in the manufacturing and processing of textiles, apparel and technical textiles products."
+   ]
+  },
+  {
+   "key": "new:production_start_date",
+   "display_name": "Production start date",
+   "definition": "The date on which the unit started production.",
+   "data_type": "date",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "date of commencement of production"
+   ],
+   "related_but_distinct": [
+    "date_of_birth",
+    "venture_set_up_on_or_after_notification"
+   ],
+   "verification": "Date of Commencement Certificate issued by the Director of Textiles",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "started production on or after 1st April 2022"
+   ]
+  },
+  {
+   "key": "new:unit_sector_type",
+   "display_name": "Unit sector type",
+   "definition": "The sector in which the unit operates: private, co-operative, joint, or State Government owned/managed.",
+   "data_type": "enum",
+   "values": [
+    "private",
+    "co-operative",
+    "joint",
+    "state_government_owned_or_managed"
+   ],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "x_unit_sector_private_coop_joint_state_govt"
+   ],
+   "verification": "Registration certificate or incorporation documents",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "private sector, co-operative sector, joint sector as also companies/undertakings owned or managed by the State Government"
+   ]
+  },
+  {
+   "key": "new:project_approved_by_financial_institution",
+   "display_name": "Project approved by financial institution",
+   "definition": "The project has been approved and sanctioned by a Central Financial Institution, Commercial Bank, or State Financial Institution.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "loan_sanctioned_before_commercial_production",
+    "loan_sanctioned_after_one_year_from_docr"
+   ],
+   "verification": "Sanction letter from the financial institution",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "approved and sanctioned by a Central Financial Institution or Commercial Banks or State Financial Institutions"
+   ]
+  },
+  {
+   "key": "new:is_industrial_unit_or_enterprise",
+   "display_name": "Is industrial unit or enterprise",
+   "definition": "The applicant is an industrial unit or enterprise (as distinct from a textile manufacturing/processing unit eligible under this scheme).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "is_self_employed",
+    "business_owner"
+   ],
+   "verification": "Registration documents or Udyam registration",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Shall not be applicable to the industrial units/enterprises."
+   ]
+  },
+  {
+   "key": "new:received_state_incentive_scheme_benefit",
+   "display_name": "Received State Incentive Scheme benefit",
+   "definition": "The unit is registered and has eligibility certificates issued / incentives sanctioned and disbursed under the respective State Incentive Scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "x_registered_under_state_incentive_scheme",
+    "received_similar_incentive_other_central_scheme"
+   ],
+   "verification": "Eligibility certificate or sanction order from the State Incentive Scheme",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "registered and for which eligibility certificates have been issued /incentives have been sanctioned and disbursed under the respective Incentive Scheme of the State"
+   ]
+  },
+  {
+   "key": "new:state_incentive_certificate_issued_no_claim",
+   "display_name": "State Incentive Scheme certificate issued, no claim made",
+   "definition": "The unit is registered and has eligibility certificates issued under the respective State Incentive Scheme but no claim and sanction of incentive has been made.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "received_state_incentive_scheme_benefit"
+   ],
+   "verification": "Eligibility certificate from the State Incentive Scheme",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "registered and for which eligibility certificates have been issued in terms of the respective Incentive Scheme of the State but no claim and sanction of incentive has been made"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C5",
+  "C6",
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Registration Certificate, Date of Commencement Certificate and Eligibility Certificate issued by the Director of Textiles on satisfaction of arrangement."
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Through this incentive, an eligible textile sector enterprise will be entitled to waiver of electricity duty on the electricity consumed in its approved project."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "100% waiver of electricity duty for 5 years from the date of commencement of production subject to a maximum of ₹1,00,00,000/- per year."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "benefit",
+  "S10": "description",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "exclusion",
+  "S15": "eligibility_condition",
+  "S16": "document",
+  "S17": "exclusion",
+  "S18": "exclusion",
+  "S19": "benefit",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "S14 excludes 'industrial units/enterprises' but S11 limits eligibility to textile manufacturing/processing units; it is unclear whether S14 excludes all industrial units/enterprises or only non-textile industrial units/enterprises."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 9,
+   "benefit": 2,
+   "eligibility_condition": 4,
+   "exclusion": 3,
+   "document": 1,
+   "application_instruction": 47
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 66,
+  "classified": 66,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 817,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:15:28",
+    "ok": true,
+    "input_tokens": 6651,
+    "output_tokens": 3554,
+    "latency_s": 51.64,
+    "attempts": 4,
+    "raw": "817_extraction_1796201198109.json"
+   },
+   {
+    "scheme_id": 817,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:16:38",
+    "ok": true,
+    "input_tokens": 2508,
+    "output_tokens": 13,
+    "latency_s": 0.65,
+    "attempts": 1,
+    "raw": "817_independent_review_1796201199859.json"
+   }
+  ],
+  "input_tokens": 9159,
+  "output_tokens": 3567,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1090,
+  "target_audience": 291,
+  "eligibility": 717,
+  "exclusions": 459,
+  "benefits": 143,
+  "application_process": 1611
+ }
+}

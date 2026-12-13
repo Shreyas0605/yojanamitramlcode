@@ -1,0 +1,591 @@
+{
+ "scheme_id": 6,
+ "scheme_name": "Stand Up India Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "SC/ST individual",
+   "source_start": 23,
+   "source_end": 39,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "Applicant is an SC/ST individual",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute social_category exactly matches SC/ST social category with enum values sc and st.",
+   "operator": "in",
+   "value": [
+    "sc",
+    "st"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Woman entrepreneur",
+   "source_start": 45,
+   "source_end": 63,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "Applicant is a woman entrepreneur",
+   "attribute_key": "is_woman_entrepreneur",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute is_woman_entrepreneur exactly matches the concept of being a woman entrepreneur.",
+   "operator": "equals",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "18 years of age or above",
+   "source_start": 85,
+   "source_end": 109,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "Applicant age is 18 years or above",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute age matches exactly with unit years.",
+   "operator": "greater_than_or_equal",
+   "value": 18,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "greenfield projects",
+   "source_start": 144,
+   "source_end": 163,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The project is a greenfield (first-time venture) project",
+   "attribute_key": "x_is_greenfield_project",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute x_is_greenfield_project exactly matches greenfield first-time venture concept.",
+   "operator": "equals",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Manufacturing, Trading, or Services sector",
+   "source_start": 269,
+   "source_end": 311,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Enterprise sector is manufacturing, trading, or services",
+   "attribute_key": "x_enterprise_sector",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute x_enterprise_sector matches enterprise sector concept as text.",
+   "operator": "in",
+   "value": [
+    "manufacturing",
+    "trading",
+    "services"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "51% of the shareholding and controlling stake must be held by either SC/ST and/or Woman entrepreneur",
+   "source_start": 388,
+   "source_end": 488,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "For non-individual enterprises, at least 51% shareholding and controlling stake is held by SC/ST and/or woman entrepreneur",
+   "attribute_key": "x_non_individual_enterprise_sc_st_woman_stake_51_percent",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches non-individual enterprise 51% SC/ST/woman stake concept.",
+   "operator": "equals",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "should not be a defaulter to any bank or financial institution",
+   "source_start": 505,
+   "source_end": 567,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Borrower has defaulted on a loan to a bank or financial institution",
+   "attribute_key": "loan_default_history",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute loan_default_history matches the disqualifying concept of having defaulted on a loan.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Projects intended for refinancing existing loans or restructuring previous debts",
+   "source_start": 2,
+   "source_end": 82,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Project is intended for refinancing existing loans or restructuring previous debts",
+   "attribute_key": "x_project_is_for_refinancing_or_restructuring_debt",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches project refinancing or restructuring debt concept.",
+   "operator": "equals",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Individuals who have defaulted on existing loans with any bank or financial institution",
+   "source_start": 86,
+   "source_end": 173,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Individual has defaulted on existing loans with a bank or financial institution",
+   "attribute_key": "loan_default_history",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute loan_default_history matches the disqualifying concept of loan default.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Projects related to 'Brownfield' investments (expansion or modernization of an existing unit)",
+   "source_start": 177,
+   "source_end": 270,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Project is a brownfield investment (expansion or modernization of an existing unit)",
+   "attribute_key": "x_project_is_brownfield_investment",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches brownfield investment concept.",
+   "operator": "equals",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Loans solely for personal consumption, education, or other non-business related purposes",
+   "source_start": 323,
+   "source_end": 411,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Loan is solely for personal consumption, education, or other non-business related purposes",
+   "attribute_key": "x_loan_is_solely_for_personal_consumption_education_or_non_business_purposes",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches loan for personal consumption/education/non-business purposes concept.",
+   "operator": "equals",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C6"
+     }
+    ]
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N4",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C7"
+       },
+       {
+        "condition_id": "C8"
+       },
+       {
+        "condition_id": "C9"
+       },
+       {
+        "condition_id": "C10"
+       },
+       {
+        "condition_id": "C11"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C11"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Identity Proof: PAN Card, Aadhar Card, Voter ID."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "Address Proof: Utility bills or official address documents."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Business Registration Proof: MOA/AOA, Partnership Deed, Certificate of Incorporation, Udyam Registration Certificate."
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "Status Proof: Valid SC/ST certificate (if applicable) or documentation confirming the woman entrepreneur status/stake."
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Project Details: Detailed Project Report (DPR) covering technical, economic, and financial viability."
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Financial Statements: Net worth statements and existing bank account statements (if applicable)."
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Loan Security: Documentation related to primary security (asset created from the loan) and any collateral offered (if required by the bank)."
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "KYC Documents: Passport-size photographs of the applicant(s)."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Registration: Applicant registers on the official Stand Up India portal or approaches the nearest bank branch (PSBs, RRBs) or the Lead District Manager (LDM)."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Preliminary Assessment: The application is assessed for initial eligibility and the need for handholding support (e.g., DPR preparation, registration)."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Application Submission: A formal loan application, along with a detailed project report (DPR) and all necessary KYC documents, is submitted to the selected bank branch."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "Appraisal and Sanction: The bank appraises the viability of the project, verifies eligibility, determines the collateral requirement, and processes the application."
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "Guarantee Coverage: If collateral is insufficient, the bank applies for guarantee coverage under the CGSSI."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "Disbursement: Upon sanction, the bank disburses the loan amount in installments according to the project requirements."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Loan Amount: Facilitation of composite loans (term loan + working capital) between ₹10 lakh and ₹1 Crore."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Purpose: Loans are exclusively for setting up a greenfield enterprise (first-time venture) in the manufacturing, services, or trading sectors."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "Interest Rate: The lowest applicable rate of the bank for that category, provided the rate does not exceed (MCLR + 3% + Tenor Premium)."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Security: The loan may be secured by collateral security or guarantee cover through the Credit Guarantee Fund Scheme for Stand Up India (CGSSI)."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "Repayment Period: Repayment is allowed within 7 years, with a maximum moratorium period of up to 18 months."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "eligibility_condition",
+  "S3": "eligibility_condition",
+  "S4": "eligibility_condition",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "exclusion",
+  "S10": "exclusion",
+  "S11": "exclusion",
+  "S12": "exclusion",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "benefit",
+  "S17": "benefit",
+  "S18": "document",
+  "S19": "document",
+  "S20": "document",
+  "S21": "document",
+  "S22": "document",
+  "S23": "document",
+  "S24": "document",
+  "S25": "document",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 2,
+   "eligibility_condition": 6,
+   "exclusion": 4,
+   "benefit": 5,
+   "document": 8,
+   "application_instruction": 6
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 10,
+  "condition_statements_cited": 10,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 6,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:46:57",
+    "ok": true,
+    "input_tokens": 5934,
+    "output_tokens": 14772,
+    "latency_s": 111.49,
+    "attempts": 2,
+    "raw": "6_extraction_1796195931759.json"
+   },
+   {
+    "scheme_id": 6,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:48:51",
+    "ok": true,
+    "input_tokens": 2288,
+    "output_tokens": 11283,
+    "latency_s": 135.04,
+    "attempts": 2,
+    "raw": "6_independent_review_1796196069603.json"
+   }
+  ],
+  "input_tokens": 8222,
+  "output_tokens": 26055,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 106,
+  "eligibility": 568,
+  "exclusions": 412,
+  "benefits": 647,
+  "documents_required": 763,
+  "application_process": 889
+ }
+}

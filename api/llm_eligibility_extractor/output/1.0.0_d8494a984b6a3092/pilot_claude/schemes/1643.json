@@ -1,0 +1,572 @@
+{
+ "scheme_id": 1643,
+ "scheme_name": "Post Metric Scholarship (Denotified, Nomadic and Semi-Nomadic)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "students from class 11th to college level",
+   "source_start": 191,
+   "source_end": 232,
+   "statement_ids": [
+    "S1"
+   ],
+   "condition_text": "The applicant must be studying at the post-matric stage, i.e. from class 11 up to college level (including medical, engineering, science, ayurveda, unani, homeopathy, agriculture, commerce and other courses).",
+   "attribute_key": "new:current_education_stage",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard key captures the stage currently being studied (education_level is the highest level completed; current_course is free text). A general enum of the current study stage with value post_matric expresses 'class 11th to college level'.",
+   "operator": "equals",
+   "value": "post_matric",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "Stated in the scheme description rather than the eligibility list; the upper bound 'college level' is not defined further.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Denotified, Nomadic, or Semi-Nomadic Community",
+   "source_start": 33,
+   "source_end": 79,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must belong to a Denotified, Nomadic or Semi-Nomadic community.",
+   "attribute_key": "x_belongs_to_dnt_community",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key x_belongs_to_dnt_community is exactly membership of De-Notified, Nomadic and Semi-Nomadic communities.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "annual income of less than or equal to ₹2,50,000/-",
+   "source_start": 129,
+   "source_end": 179,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant's annual family income must be at most Rs 2,50,000.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard annual_family_income is the annual income of the applicant's family in rupees per year.",
+   "operator": "less_than_or_equal",
+   "value": 250000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "should be a Student",
+   "source_start": 197,
+   "source_end": 216,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant must be a student.",
+   "attribute_key": "is_student",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard is_student is exactly 'currently a student'.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "enrolled in a government institution",
+   "source_start": 244,
+   "source_end": 280,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant must be enrolled in a government institution.",
+   "attribute_key": "institution_type",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard institution_type enum has the value government for the type of institution of study.",
+   "operator": "equals",
+   "value": "government",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "where the mandatory fees, including prescribed tuition and examination fees, are paid",
+   "source_start": 281,
+   "source_end": 366,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The mandatory fees of the institution, including the prescribed tuition and examination fees, must be paid by the applicant.",
+   "attribute_key": "new:pays_mandatory_institution_fees",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key covers payment of the institution's mandatory (tuition and examination) fees; x_has_paid_ip_fees concerns IP fees.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.6,
+   "ambiguity": "The clause may describe the institution (one that charges mandatory tuition and examination fees) rather than requiring the applicant to have paid them.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "should not have failed in any academic year",
+   "source_start": 384,
+   "source_end": 427,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "An applicant who has failed in any academic year is not eligible.",
+   "attribute_key": "new:has_failed_academic_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry keys x_has_failed_in_exam (only the claimed academic year), x_is_not_failed_student (only the last examination) and x_failed_previous_year_exam (only the previous year) are narrower; the text covers failure in any academic year.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C7"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:current_education_stage",
+   "display_name": "Current stage of education",
+   "definition": "The stage of education the person is currently studying in: pre-matric (up to class 10) or post-matric (class 11 onwards, including college, professional and higher education courses).",
+   "data_type": "enum",
+   "values": [
+    "pre_matric",
+    "post_matric"
+   ],
+   "unit": null,
+   "synonyms": [
+    "study stage",
+    "pre-matric / post-matric",
+    "current class level"
+   ],
+   "related_but_distinct": [
+    "education_level (highest level completed)",
+    "current_course",
+    "year_of_study"
+   ],
+   "verification": "Bonafide / enrolment certificate from the school or college",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1643
+   ],
+   "source_evidence": [
+    "students from class 11th to college level"
+   ]
+  },
+  {
+   "key": "new:pays_mandatory_institution_fees",
+   "display_name": "Pays mandatory institution fees",
+   "definition": "The student pays the mandatory fees prescribed by the institution of enrolment, including tuition and examination fees.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "fee-paying student",
+    "paid tuition and examination fees"
+   ],
+   "related_but_distinct": [
+    "institution_type",
+    "fee waiver / free-ship status"
+   ],
+   "verification": "Fee receipts issued by the institution",
+   "confidence": 0.6,
+   "source_scheme_ids": [
+    1643
+   ],
+   "source_evidence": [
+    "where the mandatory fees, including prescribed tuition and examination fees, are paid"
+   ]
+  },
+  {
+   "key": "new:has_failed_academic_year",
+   "display_name": "Has failed in an academic year",
+   "definition": "The student has been declared failed (not promoted) in any academic year of study so far.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "failed student",
+    "repeated a year",
+    "year back"
+   ],
+   "related_but_distinct": [
+    "x_has_failed_in_exam (claimed academic year only)",
+    "x_failed_previous_year_exam (previous year only)",
+    "exam_percentage"
+   ],
+   "verification": "Mark sheets / academic record from the institution",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1643
+   ],
+   "source_evidence": [
+    "should not have failed in any academic year"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S51",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57"
+   ],
+   "text": "Register on the Samarth Portal (https://samarth.mp.gov.in): click 'Registration', fill the mandatory (*) details, verify mobile number/email by OTP if required, and click 'Register'."
+  },
+  {
+   "statement_ids": [
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S32",
+    "S34",
+    "S35",
+    "S37",
+    "S38",
+    "S40",
+    "S41",
+    "S43",
+    "S44",
+    "S45",
+    "S47",
+    "S48",
+    "S50",
+    "S58",
+    "S59",
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S64",
+    "S65",
+    "S66"
+   ],
+   "text": "Apply online: log in to the Samarth Portal with the registration credentials, open the scheme's application form, fill all mandatory fields, upload mandatory documents in the specified format and size, review and correct the information, accept the terms, declaration and privacy policy, and click 'Submit'."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S10"
+   ],
+   "text": "Fee reimbursement for class 11: up to Rs 210."
+  },
+  {
+   "statement_ids": [
+    "S2",
+    "S11"
+   ],
+   "text": "Fee reimbursement for class 12: up to Rs 1,110 (Rs 210 Department of Education fee + Rs 900 Board of Secondary Education examination fee)."
+  },
+  {
+   "statement_ids": [
+    "S3",
+    "S12"
+   ],
+   "text": "Full or half fee reimbursement is determined faculty-wise by the sanctioning authority as per eligibility, within the prescribed maximum limits."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "eligibility_condition",
+  "S2": "benefit",
+  "S3": "benefit",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "exclusion",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "irrelevant",
+  "S32": "application_instruction",
+  "S33": "irrelevant",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "irrelevant",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "irrelevant",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "irrelevant",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "irrelevant",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "irrelevant",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "The scheme is implemented by the Government of Madhya Pradesh, but no residence or domicile requirement is stated, so none was extracted."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "'where the mandatory fees ... are paid' may describe the institution rather than a requirement that the applicant has paid the fees; extracted as a low-confidence condition."
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S33",
+    "S36",
+    "S39",
+    "S42",
+    "S46",
+    "S49"
+   ],
+   "reason": "Statements consist only of the word 'True' (scraping artefact) and carry no meaning."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 7,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "eligibility_condition": 5,
+   "benefit": 5,
+   "description": 1,
+   "exclusion": 1,
+   "application_instruction": 47,
+   "irrelevant": 7
+  }
+ },
+ "coverage": {
+  "statements": 66,
+  "classified": 66,
+  "condition_statements": 6,
+  "condition_statements_cited": 6,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1643,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:17:54",
+    "ok": true,
+    "input_tokens": 6621,
+    "output_tokens": 3089,
+    "latency_s": 0.25,
+    "attempts": 1,
+    "raw": "1643_extraction_1796212074924.json"
+   },
+   {
+    "scheme_id": 1643,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:17:54",
+    "ok": true,
+    "input_tokens": 1539,
+    "output_tokens": 264,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1643_blind_review_1796212074970.json"
+   },
+   {
+    "scheme_id": 1643,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:17:54",
+    "ok": true,
+    "input_tokens": 1859,
+    "output_tokens": 44,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1643_logic_reconstruction_1796212074999.json"
+   }
+  ],
+  "input_tokens": 10019,
+  "output_tokens": 3397,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 691,
+  "target_audience": 48,
+  "eligibility": 428,
+  "benefits": 236,
+  "application_process": 2127
+ }
+}

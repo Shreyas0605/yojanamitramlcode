@@ -1,0 +1,792 @@
+{
+ "scheme_id": 3234,
+ "scheme_name": "Agnipath Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be a citizen of India",
+   "source_start": 17,
+   "source_end": 43,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The applicant must be a citizen of India.",
+   "attribute_key": "is_citizen",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard is_citizen is exactly Indian citizenship.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.97,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "For the 2022 intake",
+   "source_start": 51,
+   "source_end": 70,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "The applicant is applying for the 2022 intake.",
+   "attribute_key": "new:recruitment_intake_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "The age limit depends on the recruitment intake (2022 vs subsequent); no standard or registry key represents the intake/batch year being applied for.",
+   "operator": "equals",
+   "value": 2022,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 17.5 to 23 years",
+   "source_start": 107,
+   "source_end": 131,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "For the 2022 intake, the applicant's age must be between 17.5 and 23 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age in years.",
+   "operator": "between",
+   "value": [
+    17.5,
+    23
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": "The date on which age is reckoned is not stated.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "For the subsequent intakes",
+   "source_start": 133,
+   "source_end": 159,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "The applicant is applying for an intake after 2022.",
+   "attribute_key": "new:recruitment_intake_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same intake-year attribute as C2; subsequent intakes are those after 2022.",
+   "operator": "greater_than",
+   "value": 2022,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 17.5 to 21 years",
+   "source_start": 196,
+   "source_end": 220,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "For subsequent intakes, the applicant's age must be between 17.5 and 21 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age in years.",
+   "operator": "between",
+   "value": [
+    17.5,
+    21
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.9,
+   "ambiguity": "The date on which age is reckoned is not stated.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "fulfill the educational qualifications",
+   "source_start": 247,
+   "source_end": 285,
+   "statement_ids": [
+    "S21",
+    "S28"
+   ],
+   "condition_text": "The applicant must meet the educational qualification set by the Indian Army / Indian Navy / Indian Air Force for the respective category (as in vogue).",
+   "attribute_key": "education_level",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard education_level is the qualification attained; the required level is not stated in the text, so the value is left null.",
+   "operator": "greater_than_or_equal",
+   "value": null,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.7,
+   "ambiguity": "The minimum qualification is left to the norms of each Service and category ('as in vogue'); not specified in the text.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "physical and medical standards",
+   "source_start": 290,
+   "source_end": 320,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "The applicant must meet the physical standards set by the Indian Army / Indian Navy / Indian Air Force.",
+   "attribute_key": "new:meets_physical_standards",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key represents meeting prescribed physical standards (height, chest, fitness) for recruitment.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "The actual physical standards are set by each Service and are not given in the text.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "will meet the medical eligibility conditions laid down for enrolment in the armed forces",
+   "source_start": 1234,
+   "source_end": 1322,
+   "statement_ids": [
+    "S21",
+    "S27"
+   ],
+   "condition_text": "The applicant must meet the medical standards laid down for enrolment in the armed forces for the respective category/trade.",
+   "attribute_key": "new:meets_medical_standards",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key represents medical fitness per prescribed recruitment standards; x_declared_unfit_for_physical_work is a different concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "The medical standards are set by each Service and trade and are not given in the text.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "not the officer level",
+   "source_start": 59,
+   "source_end": 80,
+   "statement_ids": [
+    "S29"
+   ],
+   "condition_text": "Entry at officer level is not covered; the scheme applies only to recruitment at the soldier (jawan) level.",
+   "attribute_key": "new:recruitment_entry_level",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key represents the rank level at which recruitment is sought (soldier/jawan vs officer).",
+   "operator": "equals",
+   "value": "officer",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.65,
+   "ambiguity": "The statement describes the scope of the scheme (soldier level, not officer level) rather than a property of the applicant.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C2"
+       },
+       {
+        "condition_id": "C3"
+       }
+      ]
+     },
+     {
+      "node_id": "N4",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C5"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "node_id": "N5",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C9"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:recruitment_intake_year",
+   "display_name": "Recruitment intake year",
+   "definition": "The calendar year of the recruitment intake/batch for which the person is applying.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "years",
+   "synonyms": [
+    "intake",
+    "batch year",
+    "recruitment cycle"
+   ],
+   "related_but_distinct": [
+    "date_of_birth",
+    "application date"
+   ],
+   "verification": "Recruitment notification / application record",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "For the 2022 intake",
+    "For the subsequent intakes"
+   ]
+  },
+  {
+   "key": "new:meets_physical_standards",
+   "display_name": "Meets prescribed physical standards",
+   "definition": "The person meets the physical standards (e.g. height, weight, chest, physical fitness test) prescribed by the recruiting authority for the post/category applied for.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "physically fit",
+    "physical standards test qualified"
+   ],
+   "related_but_distinct": [
+    "new:meets_medical_standards",
+    "is_disabled"
+   ],
+   "verification": "Physical measurement and fitness test by the recruiting authority",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "physical and medical standards"
+   ]
+  },
+  {
+   "key": "new:meets_medical_standards",
+   "display_name": "Meets prescribed medical standards",
+   "definition": "The person is medically fit according to the medical standards prescribed by the recruiting authority for the category/trade applied for.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "medically fit",
+    "medical eligibility"
+   ],
+   "related_but_distinct": [
+    "new:meets_physical_standards",
+    "has_critical_illness",
+    "x_declared_unfit_for_physical_work"
+   ],
+   "verification": "Medical examination by the recruiting authority's medical board",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "will meet the medical eligibility conditions laid down for enrolment in the armed forces"
+   ]
+  },
+  {
+   "key": "new:recruitment_entry_level",
+   "display_name": "Recruitment entry level",
+   "definition": "The rank level at which the person seeks entry into the armed forces: soldier/jawan (other ranks) or officer.",
+   "data_type": "enum",
+   "values": [
+    "soldier",
+    "officer"
+   ],
+   "unit": null,
+   "synonyms": [
+    "entry level",
+    "jawan vs officer entry",
+    "rank category"
+   ],
+   "related_but_distinct": [
+    "occupation",
+    "x_is_armed_forces_member"
+   ],
+   "verification": "Recruitment notification / post applied for",
+   "confidence": 0.6,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "not the officer level"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C9"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Each Agniveer must formally accept all terms and conditions of the AGNIPATH Scheme as part of the enrolment process."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "For candidates below 18 years of age, the enrolment form must be signed by the parents/guardians."
+  },
+  {
+   "statement_ids": [
+    "S7",
+    "S35",
+    "S44"
+   ],
+   "text": "Enrolment is through an online centralized system for all three Services, with specialized rallies and campus interviews at recognized technical institutes (ITIs, NSQF, etc.)."
+  },
+  {
+   "statement_ids": [
+    "S36",
+    "S45",
+    "S37",
+    "S46"
+   ],
+   "text": "Enrolment is on an 'All India All Class' basis and candidates are recruited as per the existing pattern of selection into the Armed Forces."
+  },
+  {
+   "statement_ids": [
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S47",
+    "S48",
+    "S49"
+   ],
+   "text": "Apply through the official websites: Indian Army (joinindianarmy.nic.in), Indian Navy (joinindiannavy.gov.in), Indian Air Force (indianairforce.nic.in/agniveer)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S30",
+    "S32"
+   ],
+   "text": "Customized monthly package (Rs 30,000 in year 1 rising to Rs 40,000 in year 4; 70% in hand, 30% to the Agniveer Corpus Fund) plus Risk and Hardship allowances as applicable."
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S32"
+   ],
+   "text": "One-time 'Seva Nidhi' package on completion of four years (about Rs 11.71 lakh including matching Government contribution and interest), exempt from income tax."
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "No entitlement to gratuity and pensionary benefits."
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "Non-contributory life insurance cover of Rs 48 lakh for the engagement period."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Skills gained are captured in a certificate."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "description",
+  "S11": "description",
+  "S12": "benefit",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "description",
+  "S17": "description",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "description",
+  "S23": "description",
+  "S24": "description",
+  "S25": "description",
+  "S26": "description",
+  "S27": "eligibility_condition",
+  "S28": "eligibility_condition",
+  "S29": "exclusion",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S27",
+    "S28"
+   ],
+   "reason": "Educational, physical and medical standards are delegated to the respective Services and categories/trades; no concrete thresholds are given."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "reason": "Describes the scope of the scheme (soldier/jawan level, not officer level) rather than an explicit applicant property; extracted as an exclusion with moderate confidence."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S20"
+   ],
+   "reason": "The date for reckoning age is not stated."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S8",
+     "S9",
+     "S11",
+     "S13",
+     "S16",
+     "S24",
+     "S25",
+     "S26"
+    ],
+    "findings": [
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Formal acceptance of the scheme's terms and conditions is a step in the enrolment process, not a property that decides who may apply."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "Procedural requirement that parents/guardians sign the enrolment form of candidates under 18; it does not restrict eligibility (age limits are already covered by C3 and C5)."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the opportunity offered after exit to apply for the regular IAF cadre; this is a post-engagement outcome, not eligibility to join the scheme."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Describes selection of up to 25% of a batch into the regular cadre after the four-year engagement; it concerns what happens after selection, not who may apply."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "not_a_condition",
+      "explanation": "Restricts entry to the regular IAF airmen cadre (other than Medical tradesmen) to those who completed the Agniveer engagement; it governs regular-cadre recruitment, not eligibility to apply under AGNIPATH."
+     },
+     {
+      "statement_id": "S24",
+      "verdict": "not_a_condition",
+      "explanation": "Note on the opportunity to apply for permanent enrolment after four years of service; post-engagement outcome, not an eligibility condition."
+     },
+     {
+      "statement_id": "S25",
+      "verdict": "not_a_condition",
+      "explanation": "Describes how permanent-enrolment applications are assessed (performance, up to 25% of a batch); this is a post-engagement selection rule, not an eligibility condition for joining."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "not_a_condition",
+      "explanation": "States that selection is the exclusive jurisdiction of the Armed Forces; descriptive, imposes no applicant requirement."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 12,
+   "omitted": [
+    "S8",
+    "S9",
+    "S11",
+    "S13",
+    "S16",
+    "S24",
+    "S25",
+    "S26"
+   ],
+   "omitted_after_gap": [
+    "S8",
+    "S9",
+    "S11",
+    "S13",
+    "S16",
+    "S24",
+    "S25",
+    "S26"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 19,
+   "application_instruction": 17,
+   "benefit": 6,
+   "eligibility_condition": 6,
+   "exclusion": 1
+  }
+ },
+ "coverage": {
+  "statements": 49,
+  "classified": 49,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 11
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3234,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:14",
+    "ok": true,
+    "input_tokens": 7214,
+    "output_tokens": 3216,
+    "latency_s": 0.02,
+    "attempts": 1,
+    "raw": "3234_extraction_1796212154258.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:19:14",
+    "ok": true,
+    "input_tokens": 2083,
+    "output_tokens": 565,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3234_blind_review_1796212154287.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:14",
+    "ok": true,
+    "input_tokens": 7935,
+    "output_tokens": 481,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3234_gap_review_1796212154296.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:14",
+    "ok": true,
+    "input_tokens": 2477,
+    "output_tokens": 86,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3234_logic_reconstruction_1796212154308.json"
+   }
+  ],
+  "input_tokens": 19709,
+  "output_tokens": 4348,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 2385,
+  "target_audience": 48,
+  "eligibility": 1488,
+  "exclusions": 82,
+  "benefits": 1419,
+  "application_process": 1239
+ }
+}

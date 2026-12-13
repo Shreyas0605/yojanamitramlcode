@@ -1,0 +1,1 @@
+{"prompt_chars": 23927, "response": "{\"findings\": [{\"statement_id\": \"S14\", \"verdict\": \"already_covered\", \"explanation\": \"S14 is an introductory header ('ANY ONE of the following') whose substantive alternatives are already covered by C1-C4.\"}], \"new_conditions\": [], \"new_custom_attribute_proposals\": []}"}

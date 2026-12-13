@@ -1,0 +1,585 @@
+{
+ "scheme_id": 1926,
+ "scheme_name": "Internship Scheme Of Employees’ Provident Fund Organisation (EPFO)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pursuing law",
+   "source_start": 77,
+   "source_end": 89,
+   "statement_ids": [
+    "S15",
+    "S4"
+   ],
+   "condition_text": "Alternative (a), first part: the applicant is currently pursuing a law degree course.",
+   "attribute_key": "current_course",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'Current course' (text) captures the course the applicant is presently pursuing; here a law degree course.",
+   "operator": "equals",
+   "value": "law_degree",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "in the last two years of degree course",
+   "source_start": 91,
+   "source_end": 129,
+   "statement_ids": [
+    "S15",
+    "S4"
+   ],
+   "condition_text": "Alternative (a), first part: the law student must be in the last two years of the degree course (at most 2 academic years of the course remaining, counting the current year).",
+   "attribute_key": "new:years_remaining_in_course",
+   "attribute_status": "proposed",
+   "attribute_reason": "The requirement is relative to course length (3-year or 5-year law degree), so standard year_of_study cannot express it; a numeric 'years remaining in course' attribute expresses it with operator and value.",
+   "operator": "less_than_or_equal",
+   "value": 2,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Law Graduates",
+   "source_start": 134,
+   "source_end": 147,
+   "statement_ids": [
+    "S15",
+    "S4"
+   ],
+   "condition_text": "Alternative (a), second part: the applicant is a law graduate (holds a completed degree in law).",
+   "attribute_key": "new:graduate_degree_discipline",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard education_level records only the level (graduate), not the discipline; being a law graduate needs the discipline of the completed degree.",
+   "operator": "equals",
+   "value": "law",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pursuing Post Graduation in Law",
+   "source_start": 162,
+   "source_end": 193,
+   "statement_ids": [
+    "S16",
+    "S4"
+   ],
+   "condition_text": "Alternative (b), first part: the applicant is pursuing post-graduation in law (e.g. LLM).",
+   "attribute_key": "current_course",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'Current course' captures the course being pursued; here post-graduation in law.",
+   "operator": "equals",
+   "value": "post_graduation_in_law",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Research Scholars in Law",
+   "source_start": 197,
+   "source_end": 221,
+   "statement_ids": [
+    "S16",
+    "S4"
+   ],
+   "condition_text": "Alternative (b), second part: the applicant is a research scholar in law (pursuing research such as a PhD in law).",
+   "attribute_key": "current_course",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'Current course' captures the programme currently pursued; here research (scholar) in law.",
+   "operator": "equals",
+   "value": "research_in_law",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pursuing post-graduation courses like MBA/MSW/ MSC/MA/M.Com./MCA",
+   "source_start": 236,
+   "source_end": 300,
+   "statement_ids": [
+    "S17",
+    "S4"
+   ],
+   "condition_text": "Alternative (c): the applicant is pursuing a post-graduation course such as MBA, MSW, MSc, MA, M.Com. or MCA.",
+   "attribute_key": "current_course",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'Current course' captures the post-graduation course currently pursued; the listed courses are the values.",
+   "operator": "in",
+   "value": [
+    "MBA",
+    "MSW",
+    "MSc",
+    "MA",
+    "M.Com",
+    "MCA"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.75,
+   "ambiguity": "The word 'like' suggests the list of post-graduation courses is illustrative; other post-graduation courses may also qualify. S4 lists only MBA/MSW/MSc/MA.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "enrolled in recognized University/Institution within India or abroad",
+   "source_start": 330,
+   "source_end": 398,
+   "statement_ids": [
+    "S18",
+    "S4"
+   ],
+   "condition_text": "The applicant must be enrolled in a recognized university/institution in India or abroad.",
+   "attribute_key": "x_enrolled_in_recognized_institution_india_or_abroad",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Enrolled in a recognized University/Institution within India or abroad' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "Stated as a requirement for all applicants, although law graduates (alternative a) may no longer be enrolled anywhere.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C1"
+       },
+       {
+        "condition_id": "C2"
+       }
+      ]
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     }
+    ]
+   },
+   {
+    "condition_id": "C7"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:years_remaining_in_course",
+   "display_name": "Years remaining in current course",
+   "definition": "Number of academic years of the applicant's current degree course still to be completed, counting the year currently being studied (1 = final year, 2 = second-last year).",
+   "data_type": "integer",
+   "values": [],
+   "unit": "years",
+   "synonyms": [
+    "remaining years of study",
+    "years left in degree course"
+   ],
+   "related_but_distinct": [
+    "year_of_study",
+    "course duration"
+   ],
+   "verification": "Bonafide/enrolment certificate from the university or institution stating the current year and the course duration",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    1926
+   ],
+   "source_evidence": [
+    "in the last two years of degree course"
+   ]
+  },
+  {
+   "key": "new:graduate_degree_discipline",
+   "display_name": "Discipline of completed graduate degree",
+   "definition": "Subject/discipline of a bachelor's-level or higher degree the person has completed (e.g. law, engineering, commerce); a person holding degrees in several disciplines matches each of them.",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "degree subject",
+    "graduated in",
+    "field of graduation"
+   ],
+   "related_but_distinct": [
+    "education_level",
+    "current_course"
+   ],
+   "verification": "Degree certificate / provisional certificate from the university",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    1926
+   ],
+   "source_evidence": [
+    "Law Graduates"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S27",
+    "S30"
+   ],
+   "text": "Required self-attested documents to be sent along with the application in the prescribed format."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S27",
+    "S30"
+   ],
+   "text": "Submit the application in the prescribed format along with the required self-attested documents by email only to rc.hrm@epfindia.gov.in."
+  },
+  {
+   "statement_ids": [
+    "S28",
+    "S29",
+    "S31"
+   ],
+   "text": "Soft copies of mark sheets/certificates and other documentary proof of qualifications need not be sent with the application."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Applications are invited for an internship period of a minimum of 2 months and a maximum of 6 months."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S19",
+    "S20"
+   ],
+   "text": "Stipend of Rs 8,000 per month for the internship period, on certification from the officer to whom the intern is attached."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22"
+   ],
+   "text": "Logistic support: working space, computer with internet facility and other necessities as deemed fit by the Divisional Head."
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S24"
+   ],
+   "text": "Certificate of internship on satisfactory completion and on submission and evaluation of the Report/Paper."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Interns must satisfactorily complete the internship and submit a Report/Paper, evaluated by the Head of the Division, to receive the certificate."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "application_instruction",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18",
+    "S15"
+   ],
+   "reason": "S18 requires enrolment in a recognized university/institution for every applicant, while S15 admits law graduates, who may no longer be enrolled; kept as a requirement for all as written."
+  },
+  {
+   "statement_ids": [
+    "S17",
+    "S4"
+   ],
+   "reason": "'post-graduation courses like MBA/MSW/MSC/MA/M.Com./MCA' may be an illustrative list; S4 lists fewer courses. Whether other post-graduation courses qualify is unclear."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S14",
+      "verdict": "already_covered",
+      "explanation": "S14 only introduces the list (a)-(c) and says the applicant must qualify under any one of them. It states no checkable fact of its own; its meaning is the OR structure over the alternatives in S15-S17 (C1+C2, C3, C4, C5, C6), which the logic already encodes. Adding a condition for it would be a forbidden meta-condition."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1",
+     "S8",
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "already_covered",
+      "explanation": "S1 says applications are invited from students. Student status is already expressed more precisely by the alternatives C1-C6 (pursuing law, LLM, research in law or a post-graduation course; or law graduate) and by C7 (enrolment in a recognized university/institution). A separate 'is student' condition would contradict the law-graduate alternative."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "The 2-6 month range is the duration of the internship applied for (a scheme/application parameter), not a property of the applicant; it is recorded as an application requirement."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "already_covered",
+      "explanation": "S14 only introduces the list (a)-(c) with 'ANY ONE of the following'; this is the OR over C1+C2, C3, C4, C5 and C6 in the logic. It has no checkable fact of its own, and a condition for it would be a meta-condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 3,
+   "omitted": [
+    "S1",
+    "S8",
+    "S14"
+   ],
+   "omitted_after_gap": [
+    "S1",
+    "S8",
+    "S14"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 11,
+   "eligibility_condition": 6,
+   "application_instruction": 8,
+   "benefit": 6
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 6,
+  "condition_statements_cited": 5,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1926,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:24",
+    "ok": true,
+    "input_tokens": 6506,
+    "output_tokens": 2418,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1926_extraction_1796212224619.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:24",
+    "ok": true,
+    "input_tokens": 6799,
+    "output_tokens": 117,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1926_gap_review_1796212224635.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:20:24",
+    "ok": true,
+    "input_tokens": 1205,
+    "output_tokens": 176,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1926_blind_review_1796212224638.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:24",
+    "ok": true,
+    "input_tokens": 6873,
+    "output_tokens": 259,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1926_gap_review_1796212224642.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:24",
+    "ok": true,
+    "input_tokens": 1578,
+    "output_tokens": 57,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1926_logic_reconstruction_1796212224646.json"
+   }
+  ],
+  "input_tokens": 22961,
+  "output_tokens": 3027,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 1853,
+  "target_audience": 48,
+  "eligibility": 399,
+  "benefits": 645,
+  "application_process": 679
+ }
+}

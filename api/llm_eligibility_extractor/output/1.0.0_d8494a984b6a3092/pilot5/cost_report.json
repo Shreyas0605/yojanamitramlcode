@@ -1,0 +1,66 @@
+{
+ "by_provider_model_purpose": [
+  {
+   "calls": 40,
+   "failed_calls": 1,
+   "input_tokens": 67930,
+   "output_tokens": 17645,
+   "latency_s": 439.9699999999999,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "purpose": "blind_review",
+   "usd": 0.0
+  },
+  {
+   "calls": 40,
+   "failed_calls": 0,
+   "input_tokens": 282312,
+   "output_tokens": 113447,
+   "latency_s": 898.9799999999998,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "extraction",
+   "usd": 0.0
+  },
+  {
+   "calls": 45,
+   "failed_calls": 2,
+   "input_tokens": 326328,
+   "output_tokens": 33156,
+   "latency_s": 283.19000000000005,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "gap_review",
+   "usd": 0.0
+  },
+  {
+   "calls": 39,
+   "failed_calls": 2,
+   "input_tokens": 80841,
+   "output_tokens": 3652,
+   "latency_s": 49.86,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "logic_reconstruction",
+   "usd": 0.0
+  }
+ ],
+ "total_usd": 0.0,
+ "per_scheme": {
+  "input_tokens": 18935.275,
+  "output_tokens": 4197.5,
+  "calls": 4.1,
+  "usd": 0.0,
+  "latency_s": 41.8
+ },
+ "prices_usd_per_mtok": {
+  "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": [
+   0.0,
+   0.0
+  ],
+  "nvidia/nvidia/nemotron-3-ultra-550b-a55b": [
+   0.0,
+   0.0
+  ]
+ }
+}

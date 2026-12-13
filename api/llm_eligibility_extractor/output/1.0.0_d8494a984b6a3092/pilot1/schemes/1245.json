@@ -1,0 +1,78 @@
+{
+ "scheme_id": 1245,
+ "scheme_name": "Deen Dayal Upadhyaya Antyodaya Parivar Suraksha Yojana (DAYALU)",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 68,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1245,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:16:45",
+    "ok": true,
+    "input_tokens": 6905,
+    "output_tokens": 16000,
+    "latency_s": 171.53,
+    "attempts": 6,
+    "raw": "1245_extraction_1796197841241.json"
+   },
+   {
+    "scheme_id": 1245,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:20:41",
+    "ok": true,
+    "input_tokens": 6948,
+    "output_tokens": 16000,
+    "latency_s": 159.26,
+    "attempts": 1,
+    "raw": "1245_extraction_repair_1796198000497.json"
+   }
+  ],
+  "input_tokens": 13853,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 973,
+  "target_audience": 88,
+  "eligibility": 2601,
+  "benefits": 1172,
+  "application_process": 1503
+ }
+}

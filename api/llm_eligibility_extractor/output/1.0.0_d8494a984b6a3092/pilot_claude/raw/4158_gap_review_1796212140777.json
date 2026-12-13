@@ -1,0 +1,1 @@
+{"prompt_chars": 30839, "response": "{\"findings\": [{\"statement_id\": \"S14\", \"verdict\": \"not_a_condition\", \"explanation\": \"States a legal protection of the benefit (the assistance cannot be attached by any court); it says nothing about who may apply.\"}], \"new_conditions\": [], \"new_custom_attribute_proposals\": []}"}

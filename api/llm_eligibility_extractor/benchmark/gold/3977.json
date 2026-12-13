@@ -1,0 +1,115 @@
+{
+  "scheme_id": 3977,
+  "annotator": "annotator-A",
+  "statements": {
+    "S1": "description",
+    "S2": "eligibility_condition",
+    "S3": "description",
+    "S4": "eligibility_condition",
+    "S5": "eligibility_condition",
+    "S6": "benefit",
+    "S7": "benefit",
+    "S8": "application_instruction",
+    "S9": "application_instruction",
+    "S10": "application_instruction",
+    "S11": "application_instruction",
+    "S12": "application_instruction",
+    "S13": "eligibility_condition",
+    "S14": "application_instruction",
+    "S15": "application_instruction",
+    "S16": "application_instruction",
+    "S17": "application_instruction",
+    "S18": "application_instruction",
+    "S19": "eligibility_condition"
+  },
+  "conditions": [
+    {
+      "id": "G1",
+      "type": "inclusion",
+      "statement_ids": ["S4"],
+      "evidence_quote": "The applicant must be a resident of Uttarakhand",
+      "concept": "applicant resides in Uttarakhand",
+      "attribute_key": "state",
+      "operator": "equals",
+      "value": "uttarakhand",
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G2",
+      "type": "inclusion",
+      "statement_ids": ["S5", "S2"],
+      "evidence_quote": "The applicant must be a disaster-affected artisan",
+      "concept": "applicant is an artisan (craftsperson)",
+      "attribute_key": "is_artisan",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G3",
+      "type": "inclusion",
+      "statement_ids": ["S5", "S2"],
+      "evidence_quote": "disaster-affected artisan",
+      "concept": "applicant has been affected by a disaster",
+      "attribute_key": "is_disaster_affected",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G4",
+      "type": "inclusion",
+      "statement_ids": ["S2"],
+      "evidence_quote": "disaster-affected handloom artisans",
+      "concept": "the artisan works in the handloom sector (handloom artisan)",
+      "attribute_key": "custom:is_handloom_artisan",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": "stated only in the scheme aim (S2) and title; the eligibility list (S5) says just 'artisan'"
+    },
+    {
+      "id": "G5",
+      "type": "inclusion",
+      "statement_ids": ["S13", "S19"],
+      "evidence_quote": "It is necessary to have the damage and its replacement duly verified by the competent authority appointed by the State Government",
+      "concept": "the disaster damage (to tools, equipment, raw materials or products) and its replacement have been verified by the competent authority appointed by the State Government",
+      "attribute_key": "custom:damage_verified_by_competent_authority",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    }
+  ],
+  "logic": {"op": "AND", "items": ["G1", "G2", "G3", "G4", "G5"]},
+  "custom_attributes": [
+    {
+      "key": "custom:is_handloom_artisan",
+      "definition": "The person is an artisan working in the handloom sector",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    },
+    {
+      "key": "custom:damage_verified_by_competent_authority",
+      "definition": "The disaster damage suffered by the applicant, and its replacement, have been duly verified by the competent authority appointed by the State Government",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    }
+  ],
+  "notes": "S2 (scheme aim) narrows the target group to handloom artisans; kept as a separate, flagged condition because the eligibility list says only 'artisan'. S13/S19 state verification of the damage as necessary, so it is encoded as a requirement; the Patwari/Tehsildar/SDM/DM steps (S8-S12) are process only."
+}

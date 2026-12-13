@@ -1,0 +1,26 @@
+{
+ "extraction_version": "1.0.0",
+ "catalogue_path": "..\\..\\inputs\\catalogue.json.gz",
+ "catalogue_sha256": "d8494a984b6a30922e0ce9381be2a627900905449e691cc266ed5cf2baafe2b5",
+ "built_at": "2026-12-02T13:36:41",
+ "providers": [
+  "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+ ],
+ "schemes": 60,
+ "status": {
+  "completed": 19,
+  "failed": 35,
+  "needs_review": 6
+ },
+ "output_sha256": {
+  "scheme_extractions.json": "a6a4affff3cd6e396c145d9cd0ec2704d287b0d776d69015aecae2cf7deb9416",
+  "conditions.json": "55d2d14f6a3ee113891e4b08686b546a86de506a8642a4d0f0962db6719b1dbf",
+  "attribute_registry.json": "819ac2dcf8848ef107d42be8e9f64364d43535fc91eee247ceaa46d85e77190b",
+  "custom_attribute_proposals.json": "32ef2f2f6c0dc620b19a5984afb9cd9c61e9905e4e4e78a185f966e3acff27fb",
+  "logic_trees.json": "3d09a35d51d0c0246df8171b77394d99216a3378dd2527be009c67911bfd1958",
+  "unresolved_items.json": "c48f9ec64795b717bb088c10f8f6d4d6d1f4dc49c73459f62a6d3075f25ab5de",
+  "quality_report.json": "d71210951a3227f4db052c16735bc67487af9e3dca8422f7755ec60d84b18e88",
+  "cost_report.json": "d89c8ffeaba0f0d7fe035de3bb2d13b8998046174654cefbb5cfee040ace4582",
+  "failed_schemes.json": "d3ae0a8fba42e5d9e7a81ab5314bf806bb672905c9fc07c747a43d4a1c7b3f10"
+ }
+}

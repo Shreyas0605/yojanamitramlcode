@@ -1,0 +1,79 @@
+{
+ "scheme_id": 1624,
+ "scheme_name": "Reimbursement of Tuition Fee and Transport Facility to Scheduled Castes Students Studying in Technical Institutions in Haryana",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 10013 (char 10012)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting ',' delimiter: line 1 column 10013 (char 10012)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 73,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1624,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:27:28",
+    "ok": true,
+    "input_tokens": 6840,
+    "output_tokens": 16000,
+    "latency_s": 134.82,
+    "attempts": 2,
+    "raw": "1624_extraction_1796198385818.json"
+   },
+   {
+    "scheme_id": 1624,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:29:45",
+    "ok": true,
+    "input_tokens": 6884,
+    "output_tokens": 16000,
+    "latency_s": 145.37,
+    "attempts": 1,
+    "raw": "1624_extraction_repair_1796198531191.json"
+   }
+  ],
+  "input_tokens": 13724,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 771,
+  "target_audience": 48,
+  "eligibility": 792,
+  "exclusions": 206,
+  "benefits": 312,
+  "application_process": 3311
+ }
+}

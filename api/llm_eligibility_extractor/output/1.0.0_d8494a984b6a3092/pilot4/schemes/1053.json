@@ -1,0 +1,386 @@
+{
+ "scheme_id": 1053,
+ "scheme_name": "Supply of Tool Kits to their Trained Workers",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "source_start": 28,
+   "source_end": 137,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "attribute_key": "new:registered_with_apbocwwb",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_registered_with_apbocwwb is for Arunachal Pradesh Board, not Andhra Pradesh; new general attribute proposed for AP Board registration.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "construction workers who have undergone skill upgradation training",
+   "source_start": 156,
+   "source_end": 222,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "Applicant is a construction worker who has undergone skill upgradation training",
+   "attribute_key": "new:has_undergone_skill_upgradation_training",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers completion of skill upgradation training; this is a distinct eligibility requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "trades such as masonry, electrical, and plumbing",
+   "source_start": 226,
+   "source_end": 274,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "Applicant's skill upgradation training trade is masonry, electrical, or plumbing",
+   "attribute_key": "new:skill_upgradation_trade",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers specific skill upgradation trade; the statement lists example trades rather than an exhaustive enum.",
+   "operator": "in",
+   "value": [
+    "masonry",
+    "electrical",
+    "plumbing"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "The phrase \"such as\" indicates the listed trades may be examples rather than an exhaustive list.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:registered_with_apbocwwb",
+   "display_name": "Registered with AP BOCWWB",
+   "definition": "Whether the applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board"
+   ],
+   "related_but_distinct": [
+    "x_registered_with_apbocwwb (Arunachal Pradesh Board)",
+    "is_registered_construction_worker_active"
+   ],
+   "verification": "Registration certificate or membership record from Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board"
+   ]
+  },
+  {
+   "key": "new:has_undergone_skill_upgradation_training",
+   "display_name": "Has undergone skill upgradation training",
+   "definition": "Whether the applicant has completed skill upgradation training as required by the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "trained worker",
+    "undergone skill upgradation training"
+   ],
+   "related_but_distinct": [
+    "is_construction_worker",
+    "is_bocw_registered"
+   ],
+   "verification": "Training certificate or skill upgradation record from the relevant board or institute.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "construction workers who have undergone skill upgradation training"
+   ]
+  },
+  {
+   "key": "new:skill_upgradation_trade",
+   "display_name": "Skill upgradation trade",
+   "definition": "The trade in which the applicant underwent skill upgradation training.",
+   "data_type": "enum",
+   "values": [
+    "masonry",
+    "electrical",
+    "plumbing",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "trade",
+    "masonry, electrical, and plumbing"
+   ],
+   "related_but_distinct": [
+    "occupation",
+    "current_course"
+   ],
+   "verification": "Training certificate specifying the trade.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "trades such as masonry, electrical, and plumbing"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S11",
+    "S20"
+   ],
+   "text": "Visit (during office hours) the A.P. Building & Other Construction Workers Welfare Board and request a hard copy of the prescribed format of the application form from the staff exclusively entrusted to issue and collect filled-in applications."
+  },
+  {
+   "statement_ids": [
+    "S13",
+    "S21"
+   ],
+   "text": "In the application form, fill in all the mandatory fields, and attach copies of all the mandatory documents (self-attest, if required)."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S22"
+   ],
+   "text": "Submit the duly filled and signed application form along with the documents to the Assistant Labour Officer/Assistant Commissioner of Labour."
+  },
+  {
+   "statement_ids": [
+    "S17",
+    "S23"
+   ],
+   "text": "Request a receipt or acknowledgement from the Assistant Labour Officer/Assistant Commissioner of Labour to whom the application has been submitted."
+  },
+  {
+   "statement_ids": [
+    "S18",
+    "S24"
+   ],
+   "text": "Ensure that the receipt contains essential details such as the date and time of submission, and a unique identification number (if applicable)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "text": "Each worker receives a toolkit valued at ₹2,000."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Free toolkits are provided to trained workers."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1",
+    "S2",
+    "S9",
+    "S10",
+    "S12",
+    "S14",
+    "S16",
+    "S19"
+   ],
+   "reason": "Statement text is truncated or incomplete; eligibility meaning cannot be determined safely."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C2: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S2"
+    ],
+    "findings": [
+     {
+      "statement_id": "S2",
+      "verdict": "missing_condition",
+      "explanation": "The statement restricts eligibility to construction workers who have undergone skill upgradation training in specified trades, which is not covered by C1 (registration only). C1 also cites Andhra Pradesh while S2 concerns Karnataka, so it does not cover this condition."
+     },
+     {
+      "statement_id": "S2",
+      "verdict": "missing_condition",
+      "explanation": "The statement limits eligibility to workers trained in trades such as masonry, electrical, and plumbing, which is not covered by C1."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 2,
+   "omitted": [
+    "S2"
+   ],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 5,
+   "benefit": 2,
+   "eligibility_condition": 1,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 24,
+  "classified": 24,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1053,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:33:13",
+    "ok": true,
+    "input_tokens": 5809,
+    "output_tokens": 1167,
+    "latency_s": 9.76,
+    "attempts": 2,
+    "raw": "1053_extraction_1796202206576.json"
+   },
+   {
+    "scheme_id": 1053,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:33:26",
+    "ok": true,
+    "input_tokens": 816,
+    "output_tokens": 91,
+    "latency_s": 4.9,
+    "attempts": 1,
+    "raw": "1053_blind_review_1796202211477.json"
+   },
+   {
+    "scheme_id": 1053,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:33:31",
+    "ok": true,
+    "input_tokens": 5934,
+    "output_tokens": 748,
+    "latency_s": 6.96,
+    "attempts": 1,
+    "raw": "1053_gap_review_1796202218436.json"
+   }
+  ],
+  "input_tokens": 12559,
+  "output_tokens": 2006,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 515,
+  "target_audience": 48,
+  "eligibility": 138,
+  "benefits": 55,
+  "application_process": 1775
+ }
+}

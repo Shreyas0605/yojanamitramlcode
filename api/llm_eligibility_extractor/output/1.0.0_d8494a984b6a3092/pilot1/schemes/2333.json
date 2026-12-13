@@ -1,0 +1,209 @@
+{
+ "scheme_id": 2333,
+ "scheme_name": "Fatal Accident Relief - Telangana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be the nominee/dependant / legal heir of the deceased registered worker.",
+   "source_start": 3,
+   "source_end": 96,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is the nominee, dependant, or legal heir of the deceased registered worker.",
+   "attribute_key": "x_is_nominee_or_dependent_or_legal_heir",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the registered custom attribute 'Nominee, dependent, or legal heir of deceased construction worker'; it concerns the applicant.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The deceased must have been a registered building or construction worker with the Telangana Building and Other Construction Workers Welfare Board.",
+   "source_start": 101,
+   "source_end": 247,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The deceased worker was registered with the Telangana Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "x_registered_with_telangana_bocwwb",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the registered custom attribute 'Registered with Telangana Building and Other Construction Workers Welfare Board'; it concerns the deceased worker.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The construction worker should have died on the spot or due to the injuries caused by an accident that occurred either in the work place or anywhere else.",
+   "source_start": 251,
+   "source_end": 405,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The deceased construction worker died due to an accident, either on the spot or from accident injuries, at the workplace or elsewhere.",
+   "attribute_key": "x_deceased_worker_died_due_to_accident",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Matches the registered custom attribute 'Deceased worker died due to accident injuries'; S7's 'on the spot or due to injuries' is the same accidental-death concept concerning the deceased worker.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "A relief amount of ₹6,00,000/- is provided to the nominee, dependents, or legal heirs of the deceased registered worker."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 3,
+   "benefit": 1,
+   "application_instruction": 21
+  }
+ },
+ "coverage": {
+  "statements": 29,
+  "classified": 29,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2333,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:55:09",
+    "ok": true,
+    "input_tokens": 5583,
+    "output_tokens": 16000,
+    "latency_s": 124.57,
+    "attempts": 1,
+    "raw": "2333_extraction_1796196434146.json"
+   },
+   {
+    "scheme_id": 2333,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:57:14",
+    "ok": true,
+    "input_tokens": 5627,
+    "output_tokens": 9506,
+    "latency_s": 78.75,
+    "attempts": 6,
+    "raw": "2333_extraction_repair_1796196591642.json"
+   }
+  ],
+  "input_tokens": 11210,
+  "output_tokens": 25506,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 495,
+  "target_audience": 48,
+  "eligibility": 405,
+  "benefits": 129,
+  "application_process": 1595
+ }
+}

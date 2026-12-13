@@ -1,0 +1,1934 @@
+{
+ "scheme_id": 4338,
+ "scheme_name": "Research Grant For In-Service Faculty Members",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Universities (including constituent and affiliated colleges/institutions) are included under Section 2(f) of the UGC Act, 1956, and have valid accreditation from NAAC",
+   "source_start": 129,
+   "source_end": 295,
+   "statement_ids": [
+    "S4",
+    "S5"
+   ],
+   "condition_text": "Applicant is a faculty member regularly appointed and working in a university (including constituent and affiliated colleges/institutions) included under Section 2(f) of the UGC Act, 1956 with valid NAAC accreditation",
+   "attribute_key": "new:institution_eligible_category_a",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers institution eligibility under UGC Act Section 2(f) with NAAC accreditation; this is a distinct institution category concept",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Deemed to be Universities under Section 3 of the UGC Act 1956 and having valid accreditation from NAAC",
+   "source_start": 303,
+   "source_end": 405,
+   "statement_ids": [
+    "S4",
+    "S6"
+   ],
+   "condition_text": "Applicant is a faculty member regularly appointed and working in a deemed university under Section 3 of the UGC Act 1956 with valid NAAC accreditation",
+   "attribute_key": "new:institution_eligible_category_b",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers deemed university eligibility under UGC Act Section 3 with NAAC accreditation; this is a distinct institution category concept",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Institutions fully funded by Central or State Governments and empowered to award Degrees",
+   "source_start": 413,
+   "source_end": 501,
+   "statement_ids": [
+    "S4",
+    "S7"
+   ],
+   "condition_text": "Applicant is a faculty member regularly appointed and working in an institution fully funded by Central or State Governments and empowered to award degrees",
+   "attribute_key": "new:institution_eligible_category_c",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers fully funded government institutions empowered to award degrees; this is a distinct institution category concept",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Institutions of National Importance",
+   "source_start": 509,
+   "source_end": 544,
+   "statement_ids": [
+    "S4",
+    "S8"
+   ],
+   "condition_text": "Applicant is a faculty member regularly appointed and working in an institution of national importance",
+   "attribute_key": "new:institution_eligible_category_d",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers institutions of national importance; this is a distinct institution category concept",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The age of the applicant should not be greater than 50 years",
+   "source_start": 551,
+   "source_end": 611,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant age is less than or equal to 50 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches the concept, unit (years), and data type",
+   "operator": "less_than_or_equal",
+   "value": 50,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Faculty above 50 years of age is not eligible to apply",
+   "source_start": 614,
+   "source_end": 668,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Applicant age is greater than 50 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches the concept, unit (years), and data type",
+   "operator": "greater_than",
+   "value": 50,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates",
+   "source_start": 818,
+   "source_end": 912,
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "condition_text": "Applicant has successfully supervised Ph.D. dissertations of at least 5 full-time candidates",
+   "attribute_key": "new:phd_candidates_supervised_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers Ph.D. candidate supervision count; this is a distinct count concept",
+   "operator": "greater_than_or_equal",
+   "value": 5,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must have successfully completed at least 2 sponsored research projects funded by national/international government or private agencies",
+   "source_start": 917,
+   "source_end": 1066,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant has successfully completed at least 2 sponsored research projects funded by national/international government or private agencies",
+   "attribute_key": "new:sponsored_projects_completed_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers sponsored research project completion count; this is a distinct count concept",
+   "operator": "greater_than_or_equal",
+   "value": 2,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should have a minimum of 10 years of service left in the University from the date of submission of his / her application",
+   "source_start": 677,
+   "source_end": 811,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Applicant has at least 10 years of service left in the university from the date of application submission",
+   "attribute_key": "new:years_service_left",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers years of service left in a university; this is a distinct duration concept",
+   "operator": "greater_than_or_equal",
+   "value": 10,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "from the date of submission of application",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Misconduct.",
+   "source_start": 88,
+   "source_end": 99,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The awardee is guilty of misconduct.",
+   "attribute_key": "new:misconduct",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers misconduct as a disqualifying ground for award termination.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C10",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "The awardee is found ineligible later.",
+   "source_start": 106,
+   "source_end": 144,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The awardee is found ineligible at a later stage.",
+   "attribute_key": "x_found_ineligible_later",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom attribute exists in the registry for this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C11",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Any false/misleading information furnished by the awardee or any fraudulent activity by the Awardees shall lead to Penal action against him/her.",
+   "source_start": 151,
+   "source_end": 295,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The awardee has furnished false or misleading information or committed fraudulent activity.",
+   "attribute_key": "new:false_information_or_fraud",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers false information or fraudulent activity as a combined disqualifying ground.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C12",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Plagiarism or unethical practices.",
+   "source_start": 302,
+   "source_end": 336,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "The awardee is involved in plagiarism or unethical practices.",
+   "attribute_key": "new:plagiarism_or_unethical_practices",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers plagiarism or unethical practices as a disqualifying ground.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C13",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Any corrupt practices by the awardee.",
+   "source_start": 343,
+   "source_end": 380,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "The awardee is involved in corrupt practices.",
+   "attribute_key": "new:corrupt_practices",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers corrupt practices as a disqualifying ground.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C14",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Violation of terms and conditions of the fellowship.",
+   "source_start": 387,
+   "source_end": 439,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "The awardee has violated the terms and conditions of the fellowship.",
+   "attribute_key": "new:violation_of_terms_and_conditions",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers violation of fellowship terms and conditions as a disqualifying ground.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C15",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     }
+    ]
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "condition_id": "C9"
+   },
+   {
+    "node_id": "N_gap_C10",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C10"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C11",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C11"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C12",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C12"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C13",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C13"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C14",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C14"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C15",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C15"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:institution_eligible_category_a",
+   "display_name": "Institution eligible category A",
+   "definition": "Applicant works in a university (including constituent and affiliated colleges/institutions) included under Section 2(f) of the UGC Act, 1956 with valid NAAC accreditation",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "university under section 2(f) with NAAC accreditation"
+   ],
+   "related_but_distinct": [
+    "institution_eligible_category_b",
+    "institution_eligible_category_c",
+    "institution_eligible_category_d"
+   ],
+   "verification": "Institution recognition certificate under UGC Act Section 2(f) and NAAC accreditation certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Universities (including constituent and affiliated colleges/institutions) are included under Section 2(f) of the UGC Act, 1956, and have valid accreditation from NAAC"
+   ]
+  },
+  {
+   "key": "new:institution_eligible_category_b",
+   "display_name": "Institution eligible category B",
+   "definition": "Applicant works in a deemed university under Section 3 of the UGC Act 1956 with valid NAAC accreditation",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "deemed university under section 3 with NAAC accreditation"
+   ],
+   "related_but_distinct": [
+    "institution_eligible_category_a",
+    "institution_eligible_category_c",
+    "institution_eligible_category_d"
+   ],
+   "verification": "Deemed university status certificate under UGC Act Section 3 and NAAC accreditation certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Deemed to be Universities under Section 3 of the UGC Act 1956 and having valid accreditation from NAAC"
+   ]
+  },
+  {
+   "key": "new:institution_eligible_category_c",
+   "display_name": "Institution eligible category C",
+   "definition": "Applicant works in an institution fully funded by Central or State Governments and empowered to award degrees",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "fully funded government institution empowered to award degrees"
+   ],
+   "related_but_distinct": [
+    "institution_eligible_category_a",
+    "institution_eligible_category_b",
+    "institution_eligible_category_d"
+   ],
+   "verification": "Government funding certificate and degree-awarding empowerment certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Institutions fully funded by Central or State Governments and empowered to award Degrees"
+   ]
+  },
+  {
+   "key": "new:institution_eligible_category_d",
+   "display_name": "Institution eligible category D",
+   "definition": "Applicant works in an institution of national importance",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "institution of national importance"
+   ],
+   "related_but_distinct": [
+    "institution_eligible_category_a",
+    "institution_eligible_category_b",
+    "institution_eligible_category_c"
+   ],
+   "verification": "Institution of National Importance designation certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Institutions of National Importance"
+   ]
+  },
+  {
+   "key": "new:phd_candidates_supervised_count",
+   "display_name": "Ph.D. candidates supervised count",
+   "definition": "Number of full-time Ph.D. candidates whose dissertations the applicant has successfully supervised",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "phd_dissertations_supervised",
+    "full_time_phd_candidates_supervised"
+   ],
+   "related_but_distinct": [
+    "x_phd_supervised_count"
+   ],
+   "verification": "Ph.D. supervision certificates or degree award letters of candidates",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates"
+   ]
+  },
+  {
+   "key": "new:sponsored_projects_completed_count",
+   "display_name": "Sponsored research projects completed count",
+   "definition": "Number of sponsored research projects successfully completed by the applicant, funded by national or international government or private agencies",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "sponsored_projects_completed"
+   ],
+   "related_but_distinct": [
+    "x_sponsored_projects_completed"
+   ],
+   "verification": "Project completion certificates and funding agency sanction letters",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The applicant must have successfully completed at least 2 sponsored research projects funded by national/international government or private agencies"
+   ]
+  },
+  {
+   "key": "new:years_service_left",
+   "display_name": "Years of service left in university",
+   "definition": "Minimum number of years of service the applicant has left in the university from the date of application submission",
+   "data_type": "integer",
+   "values": [],
+   "unit": "years",
+   "synonyms": [
+    "years_service_left",
+    "service_left_years"
+   ],
+   "related_but_distinct": [
+    "x_years_service_left",
+    "x_scientist_mentor_years_service_left"
+   ],
+   "verification": "Service record or certificate from the university registrar/HR department",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The applicant should have a minimum of 10 years of service left in the University from the date of submission of his / her application"
+   ]
+  },
+  {
+   "key": "new:misconduct",
+   "display_name": "Misconduct",
+   "definition": "Whether the awardee has committed misconduct leading to termination of the grant.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "corrupt practices",
+    "fraudulent activity"
+   ],
+   "verification": "Inquiry report or disciplinary proceedings record",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Misconduct."
+   ]
+  },
+  {
+   "key": "new:false_information_or_fraud",
+   "display_name": "False information or fraudulent activity",
+   "definition": "Whether the awardee has furnished false or misleading information or committed fraudulent activity.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "furnished false information",
+    "fraudulent activity"
+   ],
+   "verification": "Application documents and investigation findings",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Any false/misleading information furnished by the awardee or any fraudulent activity by the Awardees shall lead to Penal action against him/her."
+   ]
+  },
+  {
+   "key": "new:plagiarism_or_unethical_practices",
+   "display_name": "Plagiarism or unethical practices",
+   "definition": "Whether the awardee has engaged in plagiarism or unethical research practices.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "misconduct",
+    "corrupt practices"
+   ],
+   "verification": "Plagiarism report or institutional inquiry",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Plagiarism or unethical practices."
+   ]
+  },
+  {
+   "key": "new:corrupt_practices",
+   "display_name": "Corrupt practices",
+   "definition": "Whether the awardee has engaged in corrupt practices.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "misconduct",
+    "fraudulent activity"
+   ],
+   "verification": "Vigilance or inquiry report",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Any corrupt practices by the awardee."
+   ]
+  },
+  {
+   "key": "new:violation_of_terms_and_conditions",
+   "display_name": "Violation of terms and conditions",
+   "definition": "Whether the awardee has violated the terms and conditions of the fellowship.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "misconduct",
+    "corrupt practices"
+   ],
+   "verification": "Grant agreement and compliance records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Violation of terms and conditions of the fellowship."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S51"
+   ],
+   "text": "scanned copy of your passport-size photograph and signature (size upto 1MB, format: jpg)"
+  },
+  {
+   "statement_ids": [
+    "S73"
+   ],
+   "text": "Proof of being a single girl child has to be submitted from the parents on an affidavit of ₹ 100/- stamp paper duly attested by SDM/First Class Magistrate/Tahsildar as per the prescribed proforma"
+  },
+  {
+   "statement_ids": [
+    "S74"
+   ],
+   "text": "In case, the parents are not alive, the affidavit can be submitted by the guardian of the Candidate"
+  },
+  {
+   "statement_ids": [
+    "S75"
+   ],
+   "text": "Size: less than 1 MB"
+  },
+  {
+   "statement_ids": [
+    "S128"
+   ],
+   "text": "Proof of being a single girl child has to be submitted from the parents on an affidavit of ₹ 100/- stamp paper duly attested by SDM/First Class Magistrate/Tahsildar as per the prescribed proforma"
+  },
+  {
+   "statement_ids": [
+    "S129"
+   ],
+   "text": "In case, the parents are not alive, the affidavit can be submitted by the guardian of the Candidate"
+  },
+  {
+   "statement_ids": [
+    "S130"
+   ],
+   "text": "Size: less than 1 MB"
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Tenure: 2 years"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Slots: 200 or as may be decided by the Commission"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "The quantum of support under the scheme is ₹ 10,00,000"
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "The grant can be utilized for purchasing items like minor equipment, consumables, contingencies, fieldwork, travel, etc."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "The grant cannot be used for international travel, purchasing furniture items, or for appointing a project assistant or research fellow"
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "The quantum of funds under these heads can be decided by the recipient depending on his / her needs"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "The items/equipment purchased from this grant shall be the property of the University"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "The grant will be released in 3 installments to the university"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "Initially, 50% of the grant will be released on receipt of the joining report"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "The next installment of 25% of the research grant shall be paid on submission of the utilization certificate of the first installment"
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "The final installment of 25% of the research grant shall be released on a reimbursement basis on submitting the claims and utilization certificate of the second installment"
+  },
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "text": "The tenure to utilize the whole grant shall be 2 years from the release of the first installment of the research grant"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Misconduct"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "The awardee is found ineligible later"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Any false/misleading information furnished by the awardee or any fraudulent activity by the Awardees shall lead to Penal action against him/her"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "Plagiarism or unethical practices"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Any corrupt practices by the awardee"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "Violation of terms and conditions of the fellowship"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Before terminating/canceling the Grant, the faculty member shall be given a reasonable opportunity to defend himself/herself"
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "exclusion",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "description",
+  "S15": "description",
+  "S16": "post_approval_obligation",
+  "S17": "post_approval_obligation",
+  "S18": "post_approval_obligation",
+  "S19": "post_approval_obligation",
+  "S20": "post_approval_obligation",
+  "S21": "post_approval_obligation",
+  "S22": "post_approval_obligation",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "benefit",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "document",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "document",
+  "S74": "document",
+  "S75": "document",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "document",
+  "S129": "document",
+  "S130": "document",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction",
+  "S143": "application_instruction",
+  "S144": "application_instruction",
+  "S145": "application_instruction",
+  "S146": "application_instruction",
+  "S147": "application_instruction",
+  "S148": "application_instruction",
+  "S149": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "reason": "Statement S12 appears truncated: \"The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates\" lacks a clear completion criterion (e.g., \"successfully completed\" or \"awarded\") and does not specify a timeframe, making the exact eligibility requirement ambiguous."
+  },
+  {
+   "statement_ids": [
+    "S14",
+    "S15"
+   ],
+   "reason": "Statements S14 and S15 are section headers introducing termination conditions but do not themselves state an eligibility condition; they are labeled as description rather than exclusion because they describe post-approval consequences, not applicant disqualification at application time."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C7: evidence found in S12, not in the cited ['S11'] (corrected)",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C14: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C15: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C6 (exclusion) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S3",
+     "S14",
+     "S15",
+     "S16",
+     "S17",
+     "S18",
+     "S19",
+     "S20",
+     "S21"
+    ],
+    "findings": [
+     {
+      "statement_id": "S3",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the target audience as an individual applicant; not an eligibility condition."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for termination of award; not itself a condition."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "Introductory sentence listing grounds for termination; not itself a condition."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "missing_condition",
+      "explanation": "States a disqualifying ground (misconduct) not covered by existing extracted conditions."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "missing_condition",
+      "explanation": "States a disqualifying ground (awardee found ineligible later) not covered by existing extracted conditions."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "missing_condition",
+      "explanation": "States a disqualifying ground (false/misleading information or fraudulent activity) not covered by existing extracted conditions."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "missing_condition",
+      "explanation": "States a disqualifying ground (plagiarism or unethical practices) not covered by existing extracted conditions."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "missing_condition",
+      "explanation": "States a disqualifying ground (corrupt practices) not covered by existing extracted conditions."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "missing_condition",
+      "explanation": "States a disqualifying ground (violation of terms and conditions) not covered by existing extracted conditions."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "not_a_condition",
+      "explanation": "Describes a procedural safeguard before termination; not an eligibility condition."
+     },
+     {
+      "statement_id": "S23",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (tenure); not an eligibility condition."
+     },
+     {
+      "statement_id": "S24",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (number of slots); not an eligibility condition."
+     },
+     {
+      "statement_id": "S25",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for financial assistance; not an eligibility condition."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (grant amount); not an eligibility condition."
+     },
+     {
+      "statement_id": "S27",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (permissible uses of grant); not an eligibility condition."
+     },
+     {
+      "statement_id": "S28",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (prohibited uses of grant); not an eligibility condition."
+     },
+     {
+      "statement_id": "S29",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (allocation of funds); not an eligibility condition."
+     },
+     {
+      "statement_id": "S30",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (ownership of purchased items); not an eligibility condition."
+     },
+     {
+      "statement_id": "S31",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading for release of grants; not an eligibility condition."
+     },
+     {
+      "statement_id": "S32",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (installment release); not an eligibility condition."
+     },
+     {
+      "statement_id": "S33",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (first installment condition); not an eligibility condition."
+     },
+     {
+      "statement_id": "S34",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (second installment condition); not an eligibility condition."
+     },
+     {
+      "statement_id": "S35",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (final installment condition); not an eligibility condition."
+     },
+     {
+      "statement_id": "S36",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit detail (tenure to utilize grant); not an eligibility condition."
+     },
+     {
+      "statement_id": "S37",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S38",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S39",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S40",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S41",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S42",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S43",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S44",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S45",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S46",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S47",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S48",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S49",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S50",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S51",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S52",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S53",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S54",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S55",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S56",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S57",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S58",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S59",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S60",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S61",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S62",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S63",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S64",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S65",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S66",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S67",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S68",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S69",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S70",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S71",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S72",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S73",
+      "verdict": "not_a_condition",
+      "explanation": "Document submission instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S74",
+      "verdict": "not_a_condition",
+      "explanation": "Document submission instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S75",
+      "verdict": "not_a_condition",
+      "explanation": "Document submission instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S76",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S77",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S78",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S79",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S80",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S81",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S82",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S83",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S84",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S85",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S86",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S87",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S88",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S89",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S90",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S91",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S92",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S93",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S94",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S95",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S96",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S97",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S98",
+      "verdict": "not_a_condition",
+      "explanation": "Application process note; not an eligibility condition."
+     },
+     {
+      "statement_id": "S99",
+      "verdict": "not_a_condition",
+      "explanation": "Application process note; not an eligibility condition."
+     },
+     {
+      "statement_id": "S100",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S101",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S102",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S103",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S104",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S105",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S106",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S107",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S108",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S109",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S110",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S111",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S112",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S113",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S114",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S115",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S116",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S117",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S118",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S119",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S120",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S121",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S122",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S123",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S124",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S125",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S126",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S127",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S128",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S129",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S130",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S131",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S132",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S133",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S134",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S135",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S136",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S137",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S138",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S139",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S140",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S141",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S142",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S143",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S144",
+      "verdict": "not_a_condition",
+      "explanation": "Application process step; not an eligibility condition."
+     },
+     {
+      "statement_id": "S145",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S146",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S147",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S148",
+      "verdict": "not_a_condition",
+      "explanation": "Application process instruction; not an eligibility condition."
+     },
+     {
+      "statement_id": "S149",
+      "verdict": "not_a_condition",
+      "explanation": "Application process note; not an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 15,
+   "omitted": [
+    "S3",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21"
+   ],
+   "omitted_after_gap": [
+    "S3",
+    "S14",
+    "S15"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 9,
+   "exclusion": 1,
+   "post_approval_obligation": 7,
+   "benefit": 14,
+   "application_instruction": 106,
+   "document": 7
+  }
+ },
+ "coverage": {
+  "statements": 149,
+  "classified": 149,
+  "condition_statements": 10,
+  "condition_statements_cited": 10,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4338,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:33:49",
+    "ok": true,
+    "input_tokens": 8912,
+    "output_tokens": 6314,
+    "latency_s": 58.91,
+    "attempts": 1,
+    "raw": "4338_extraction_1796202288893.json"
+   },
+   {
+    "scheme_id": 4338,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:34:48",
+    "ok": true,
+    "input_tokens": 3759,
+    "output_tokens": 777,
+    "latency_s": 14.3,
+    "attempts": 1,
+    "raw": "4338_blind_review_1796202303224.json"
+   },
+   {
+    "scheme_id": 4338,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:35:03",
+    "ok": true,
+    "input_tokens": 9439,
+    "output_tokens": 6166,
+    "latency_s": 51.42,
+    "attempts": 1,
+    "raw": "4338_gap_review_1796202354650.json"
+   }
+  ],
+  "input_tokens": 22110,
+  "output_tokens": 13257,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 381,
+  "target_audience": 48,
+  "eligibility": 1067,
+  "exclusions": 567,
+  "benefits": 1438,
+  "application_process": 6267
+ }
+}

@@ -1,0 +1,4639 @@
+[
+ {
+  "key": "new:annual_event_capacity_count",
+  "display_name": "Annual event/programme capacity count",
+  "definition": "Number of events or programmes the organization has capacity to conduct in a year.",
+  "data_type": "integer",
+  "unit": "count",
+  "values": [],
+  "synonyms": [
+   "events per year capacity",
+   "programmes per year capacity"
+  ],
+  "related_but_distinct": [
+   "x_events_assisted_in_financial_year",
+   "x_msme_unit_events_in_financial_year"
+  ],
+  "verification": "Organizational activity plan, past event records, or self-declaration certified by the organization.",
+  "source_scheme_ids": [
+   605
+  ],
+  "source_evidence": [
+   "capacity to do at least 20 events/programmes in a year"
+  ],
+  "definitions_seen": [
+   "Number of events or programmes the organization has capacity to conduct in a year."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_events_assisted_in_financial_year",
+   "x_event_in_ministry_approved_list_for_financial_year",
+   "x_continuous_participation_years_in_particular_event"
+  ]
+ },
+ {
+  "key": "new:applicable_at_officer_level",
+  "display_name": "Applicable at officer level",
+  "definition": "Whether the scheme is applicable at the officer level (as opposed to soldier/jawan level).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "officer level applicability"
+  ],
+  "related_but_distinct": [
+   "is_government_employee",
+   "occupation"
+  ],
+  "verification": "Scheme applicability scope",
+  "source_scheme_ids": [
+   3234
+  ],
+  "source_evidence": [
+   "not the officer level"
+  ],
+  "definitions_seen": [
+   "Whether the scheme is applicable at the officer level (as opposed to soldier/jawan level)."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_dependent_of_martyr",
+   "x_meets_cumulative_new_domestic_investment_condition",
+   "x_is_new_applicant"
+  ]
+ },
+ {
+  "key": "new:applicant_category_stand_up_india",
+  "display_name": "Applicant category for Stand Up India",
+  "definition": "Applicant is an SC/ST individual or a woman entrepreneur.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "SC/ST borrower",
+   "woman borrower"
+  ],
+  "related_but_distinct": [
+   "gender",
+   "is_woman_entrepreneur",
+   "social_category"
+  ],
+  "verification": "SC/ST certificate or documentation confirming woman entrepreneur status/stake.",
+  "source_scheme_ids": [
+   6
+  ],
+  "source_evidence": [
+   "Applicant must be an SC/ST individual or a Woman entrepreneur."
+  ],
+  "definitions_seen": [
+   "Applicant is an SC/ST individual or a woman entrepreneur."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_unemployed_sc_st_woman_or_general_category_person",
+   "x_is_sc_st_woman_or_disabled",
+   "x_sole_proprietorship_or_individual_sc_entrepreneur"
+  ]
+ },
+ {
+  "key": "new:applicant_is_investor_or_entrepreneur",
+  "display_name": "Applicant is investor or entrepreneur",
+  "definition": "Whether the applicant is an investor or entrepreneur establishing a Way Side Amenity project.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "entrepreneur",
+   "investor"
+  ],
+  "related_but_distinct": [
+   "is_business_owner",
+   "is_self_employed",
+   "is_woman_entrepreneur"
+  ],
+  "verification": "Entity registration documents or self-declaration",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "investor or entrepreneur"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is an investor or entrepreneur establishing a Way Side Amenity project."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_new_non_automotive_investor",
+   "x_new_non_automotive_investor_global_net_worth",
+   "x_is_startup_new_industry_or_innovation_project"
+  ]
+ },
+ {
+  "key": "new:applicant_type_individual_weaver",
+  "display_name": "Applicant is an Individual Weaver",
+  "definition": "Whether the applicant is an individual weaver who has directly availed loans for weaving purposes.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Individual Weaver who has directly availed loans for weaving purposes"
+  ],
+  "related_but_distinct": [
+   "is_self_employed",
+   "is_weaver",
+   "x_applicant_type_self_help_groups"
+  ],
+  "verification": "Weaver identity certificate or bank loan application in individual name",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "Individual Weavers who have directly availed loans for weaving purposes"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is an individual weaver who has directly availed loans for weaving purposes."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:applicant_type_weaver_group"
+  ],
+  "similar_existing_custom": [
+   "x_availed_loan_for_weaving_purposes",
+   "x_is_handloom_weaver_involved_in_weaving_activity",
+   "x_applicant_type_individual"
+  ]
+ },
+ {
+  "key": "new:applicant_type_weaver_group",
+  "display_name": "Applicant is a Weaver Group",
+  "definition": "Whether the applicant is a Weaver Group that has availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Weaver Group having availed loans for weaving purposes on a pro-rata basis"
+  ],
+  "related_but_distinct": [
+   "applies_as_organisation",
+   "x_applicant_type_self_help_groups",
+   "x_is_self_help_group"
+  ],
+  "verification": "Group registration or SHG/weaver group records showing pro-rata loan drawal",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "Weaver Groups having availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member, the aggregate amount subject to the overall ceiling"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a Weaver Group that has availed loans for weaving purposes on a pro-rata basis as per the amount drawn by each member."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:applicant_type_individual_weaver"
+  ],
+  "similar_existing_custom": [
+   "x_availed_loan_for_weaving_purposes",
+   "x_application_signed_by_each_member",
+   "x_is_handloom_weaver_involved_in_weaving_activity"
+  ]
+ },
+ {
+  "key": "new:application_within_one_year_from_child_birth",
+  "display_name": "Application within one year from child birth",
+  "definition": "Whether the application is submitted within one year from the date of birth of the child.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "applied within 1 year of child's birth"
+  ],
+  "related_but_distinct": [
+   "x_apply_within_one_year_from_death",
+   "x_apply_within_one_year_from_docp"
+  ],
+  "verification": "Child's birth certificate and application date",
+  "source_scheme_ids": [
+   1328
+  ],
+  "source_evidence": [
+   "within 1 year from the date of birth of the child"
+  ],
+  "definitions_seen": [
+   "Whether the application is submitted within one year from the date of birth of the child."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_apply_within_one_year_from_docp",
+   "x_apply_within_one_year_from_death",
+   "x_apply_within_one_year_from_marriage"
+  ]
+ },
+ {
+  "key": "new:application_within_one_year_from_commencement",
+  "display_name": "Application within one year from commencement of operation",
+  "definition": "The number of months from the date of commencement of operation within which the capital subsidy application is submitted.",
+  "data_type": "integer",
+  "unit": "months",
+  "values": [],
+  "synonyms": [
+   "application window from commencement"
+  ],
+  "related_but_distinct": [
+   "x_apply_within_one_year_from_death",
+   "x_apply_within_one_year_of_operation"
+  ],
+  "verification": "Application submission date and commencement of operation date",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "within one year from the date of commencement of operation"
+  ],
+  "definitions_seen": [
+   "The number of months from the date of commencement of operation within which the capital subsidy application is submitted."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_apply_within_one_year_of_operation",
+   "x_apply_within_one_year_from_docp",
+   "x_apply_within_one_year_from_death"
+  ]
+ },
+ {
+  "key": "new:attack_by_excluded_creature",
+  "display_name": "Attack by excluded creature",
+  "definition": "Whether the attack was by a snake, monitor lizard, or other poisonous creature (excluded from scheme coverage).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "monitor lizard attack",
+   "poisonous creature attack",
+   "snake attack"
+  ],
+  "related_but_distinct": [
+   "has_proof_of_wild_animal_attack",
+   "is_wild_animal_attack_victim"
+  ],
+  "verification": "Medical report or forest department investigation report",
+  "source_scheme_ids": [
+   2747
+  ],
+  "source_evidence": [
+   "excluding snakes, monitor lizards, and other poisonous creatures"
+  ],
+  "definitions_seen": [
+   "Whether the attack was by a snake, monitor lizard, or other poisonous creature (excluded from scheme coverage)."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_attack_by_excluded_creature",
+   "x_is_new_applicant",
+   "x_is_excluded_manufacturing_activity"
+  ]
+ },
+ {
+  "key": "new:auditor_recognized_iso_certified",
+  "display_name": "Auditor Recognized ISO Certified",
+  "definition": "Whether the safety audit is conducted by auditors from a recognized ISO-certified agency.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "ISO-certified auditor",
+   "recognized ISO-certified agency"
+  ],
+  "related_but_distinct": [],
+  "verification": "Audit report from ISO-certified agency",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The safety audit must be conducted by auditors from a recognized ISO-certified agency"
+  ],
+  "definitions_seen": [
+   "Whether the safety audit is conducted by auditors from a recognized ISO-certified agency."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_audit_by_recognized_institution_or_consultant",
+   "x_tool_is_certified",
+   "x_has_energy_water_audit_certificate"
+  ]
+ },
+ {
+  "key": "new:autism",
+  "display_name": "Autism",
+  "definition": "Whether the applicant has autism.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "autism spectrum disorder",
+   "autistic disorder"
+  ],
+  "related_but_distinct": [
+   "disability_type",
+   "is_disabled"
+  ],
+  "verification": "Medical certificate from Civil Surgeon.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "Persons with Autism."
+  ],
+  "definitions_seen": [
+   "Whether the applicant has autism."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_autism",
+   "x_child_is_autistic",
+   "x_is_new_applicant"
+  ]
+ },
+ {
+  "key": "new:availed_fee_waiver_admission_2023_24_btech_integrated_law",
+  "display_name": "Availed fee waiver during admission 2023-24 for B.Tech/Five-Year Integrated Law Programs",
+  "definition": "Whether the student has previously availed a fee waiver during admission in 2023-24 for B.Tech or Five-Year Integrated Law Programs.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "availed fee waiver during admission 2023-24"
+  ],
+  "related_but_distinct": [
+   "earlier application",
+   "earlier receipt of a loan"
+  ],
+  "verification": "Fee waiver records from admission 2023-24",
+  "source_scheme_ids": [
+   1757
+  ],
+  "source_evidence": [
+   "Students who have availed fee waiver during admission 2023-24 (B.Tech/Five-Year Integrated Law Programs) will not be eligible for this scheme."
+  ],
+  "definitions_seen": [
+   "Whether the student has previously availed a fee waiver during admission in 2023-24 for B.Tech or Five-Year Integrated Law Programs."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_pursuing_eligible_law_degree",
+   "x_admitted_to_eligible_pg_course_with_gate_gpat",
+   "x_is_final_year_dual_degree_student"
+  ]
+ },
+ {
+  "key": "new:availed_scheme_once_during_employment_period",
+  "display_name": "Availed scheme once during employment period",
+  "definition": "Whether the applicant has availed this scheme only once during their employment period.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "scheme availed only once during the employment period"
+  ],
+  "related_but_distinct": [
+   "x_one_application_per_financial_year",
+   "x_one_application_per_person"
+  ],
+  "verification": "Scheme records or self-declaration of prior availing.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "This scheme can be availed only once during the employment period"
+  ],
+  "definitions_seen": [
+   "Whether the applicant has availed this scheme only once during their employment period."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_benefits_availed_only_once_for_one_course_type",
+   "x_availed_employment_generation_scheme",
+   "x_enrolled_registered_phd_during_scheme_period"
+  ]
+ },
+ {
+  "key": "new:availing_50_percent_power_subsidy_scheme",
+  "display_name": "Availing 50% Power subsidy scheme",
+  "definition": "Whether the applicant is availing the existing 50% Power subsidy scheme for power loom units.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "availing of the existing 50% Power subsidy scheme"
+  ],
+  "related_but_distinct": [
+   "x_availing_similar_benefits_under_any_government_scheme",
+   "x_availing_similar_benefits_under_central_government_scheme"
+  ],
+  "verification": "Power subsidy scheme enrolment certificate or electricity bill showing subsidy",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "who are availing of the existing 50% Power subsidy scheme"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is availing the existing 50% Power subsidy scheme for power loom units."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_weaver_or_distressed_worker_handloom_powerloom",
+   "x_is_existing_or_new_unit",
+   "x_is_original_tenant_or_poa_holder_or_existing_occupant"
+  ]
+ },
+ {
+  "key": "new:awardee_found_ineligible_later",
+  "display_name": "Awardee found ineligible later",
+  "definition": "Whether the awardee is found ineligible at a later stage.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "found ineligible later"
+  ],
+  "related_but_distinct": [
+   "x_found_ineligible_later"
+  ],
+  "verification": "Eligibility review or audit report",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "The awardee is found ineligible later"
+  ],
+  "definitions_seen": [
+   "Whether the awardee is found ineligible at a later stage."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_found_ineligible_later",
+   "x_one_time_awardee_ineligible_for_four_years",
+   "x_applies_in_second_year_or_later"
+  ]
+ },
+ {
+  "key": "new:awardee_has_committed_corrupt_practices",
+  "display_name": "Awardee has committed corrupt practices",
+  "definition": "Whether the awardee has committed corrupt practices.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "corrupt practices by awardee"
+  ],
+  "related_but_distinct": [],
+  "verification": "Vigilance or anti-corruption inquiry report",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Any corrupt practices by the awardee"
+  ],
+  "definitions_seen": [
+   "Whether the awardee has committed corrupt practices."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_free_from_corrupt_practices",
+   "x_is_national_or_state_awardee",
+   "x_one_time_awardee_ineligible_for_four_years"
+  ]
+ },
+ {
+  "key": "new:awardee_has_committed_misconduct",
+  "display_name": "Awardee has committed misconduct",
+  "definition": "Whether the awardee has committed misconduct leading to termination of the grant.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "misconduct by awardee"
+  ],
+  "related_but_distinct": [],
+  "verification": "Inquiry report or disciplinary action record",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Misconduct"
+  ],
+  "definitions_seen": [
+   "Whether the awardee has committed misconduct leading to termination of the grant."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_misconduct_reported",
+   "x_unemployment_due_to_misconduct_superannuation_or_voluntary_retirement",
+   "x_is_national_or_state_awardee"
+  ]
+ },
+ {
+  "key": "new:awardee_has_committed_plagiarism_or_unethical_practices",
+  "display_name": "Awardee has committed plagiarism or unethical practices",
+  "definition": "Whether the awardee has committed plagiarism or unethical practices.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "plagiarism or unethical practices by awardee"
+  ],
+  "related_but_distinct": [],
+  "verification": "Plagiarism report or ethics committee finding",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Plagiarism or unethical practices"
+  ],
+  "definitions_seen": [
+   "Whether the awardee has committed plagiarism or unethical practices."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_national_or_state_awardee",
+   "x_free_from_corrupt_practices",
+   "x_one_time_awardee_ineligible_for_four_years"
+  ]
+ },
+ {
+  "key": "new:awardee_has_false_information_or_fraudulent_activity",
+  "display_name": "Awardee has furnished false information or committed fraudulent activity",
+  "definition": "Whether the awardee has furnished false/misleading information or committed fraudulent activity.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "false information or fraudulent activity by awardee"
+  ],
+  "related_but_distinct": [
+   "x_false_information_furnished",
+   "x_furnished_false_information_or_fraudulent_activity"
+  ],
+  "verification": "Investigation report or documentary evidence",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Any false/misleading information furnished by the awardee or any fraudulent activity by the Awardees"
+  ],
+  "definitions_seen": [
+   "Whether the awardee has furnished false/misleading information or committed fraudulent activity."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_furnished_false_information_or_fraudulent_activity",
+   "x_false_information_furnished",
+   "x_provided_false_information"
+  ]
+ },
+ {
+  "key": "new:awardee_has_violated_terms_and_conditions",
+  "display_name": "Awardee has violated terms and conditions of the fellowship",
+  "definition": "Whether the awardee has violated the terms and conditions of the fellowship/grant.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "violation of terms and conditions by awardee"
+  ],
+  "related_but_distinct": [],
+  "verification": "Terms and conditions compliance report",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Violation of terms and conditions of the fellowship"
+  ],
+  "definitions_seen": [
+   "Whether the awardee has violated the terms and conditions of the fellowship/grant."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_signs_terms_and_conditions_before_grant_release",
+   "x_has_violated_permit_conditions",
+   "x_accepts_all_tender_terms_and_conditions"
+  ]
+ },
+ {
+  "key": "new:belongs_to_dnt_community",
+  "display_name": "Belongs to Denotified, Nomadic, or Semi-Nomadic Community",
+  "definition": "Applicant belongs to a Denotified, Nomadic, or Semi-Nomadic (DNT) community as recognised by the Government of Madhya Pradesh.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "DNT community",
+   "Denotified community",
+   "Nomadic community",
+   "Semi-Nomadic community"
+  ],
+  "related_but_distinct": [
+   "caste_certificate",
+   "is_tribal",
+   "social_category"
+  ],
+  "verification": "Caste/community certificate issued by competent authority of Madhya Pradesh",
+  "source_scheme_ids": [
+   1643
+  ],
+  "source_evidence": [
+   "The applicant should be from a Denotified, Nomadic, or Semi-Nomadic Community."
+  ],
+  "definitions_seen": [
+   "Applicant belongs to a Denotified, Nomadic, or Semi-Nomadic (DNT) community as recognised by the Government of Madhya Pradesh."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_belongs_to_dnt_community",
+   "x_belongs_to_obc_ebc_or_dnt",
+   "x_is_nomadic_or_denotified_caste"
+  ]
+ },
+ {
+  "key": "new:bill_has_beneficiary_name",
+  "display_name": "Bill has beneficiary name",
+  "definition": "Whether the purchase bill includes the name of the beneficiary.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "name of the beneficiary on bill"
+  ],
+  "related_but_distinct": [
+   "documents_available",
+   "has_aadhaar"
+  ],
+  "verification": "The purchase bill document itself.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "Bill should have the name of the beneficiary"
+  ],
+  "definitions_seen": [
+   "Whether the purchase bill includes the name of the beneficiary."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_certified_bill_of_purchase",
+   "x_pays_electricity_bill_regularly_in_own_name",
+   "x_has_gst_paid_bill_for_fishing_nets"
+  ]
+ },
+ {
+  "key": "new:bill_has_cycle_chassis_number",
+  "display_name": "Bill has cycle chassis number",
+  "definition": "Whether the purchase bill includes the cycle chassis number.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "cycle chassis number on bill"
+  ],
+  "related_but_distinct": [
+   "documents_available"
+  ],
+  "verification": "The purchase bill document itself.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "cycle chassis number"
+  ],
+  "definitions_seen": [
+   "Whether the purchase bill includes the cycle chassis number."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_certified_bill_of_purchase",
+   "x_has_gst_paid_bill_for_fishing_nets",
+   "x_application_within_six_months_of_bill"
+  ]
+ },
+ {
+  "key": "new:bill_has_incomplete_details",
+  "display_name": "Bill has incomplete details",
+  "definition": "Whether the purchase bill has incomplete details, which disqualifies assistance.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "bill with incomplete details"
+  ],
+  "related_but_distinct": [
+   "documents_available"
+  ],
+  "verification": "Inspection of the purchase bill for missing required fields.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "bill with incomplete details"
+  ],
+  "definitions_seen": [
+   "Whether the purchase bill has incomplete details, which disqualifies assistance."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_certified_bill_of_purchase",
+   "x_has_gst_paid_bill_for_fishing_nets",
+   "x_application_within_six_months_of_bill"
+  ]
+ },
+ {
+  "key": "new:bill_has_shopkeeper_gst_number",
+  "display_name": "Bill has shopkeeper GST number",
+  "definition": "Whether the purchase bill includes the shopkeeper's GST number.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "shopkeeper's GST number on bill"
+  ],
+  "related_but_distinct": [
+   "has_gst_paid_bill_for_fishing_nets"
+  ],
+  "verification": "The purchase bill document itself.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "the shopkeeper&amp;#39;s GST number"
+  ],
+  "definitions_seen": [
+   "Whether the purchase bill includes the shopkeeper's GST number."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_gst_paid_bill_for_fishing_nets",
+   "x_has_certified_bill_of_purchase",
+   "x_application_within_six_months_of_bill"
+  ]
+ },
+ {
+  "key": "new:canvassing_engaged_in",
+  "display_name": "Canvassing engaged in",
+  "definition": "Whether the applicant organization has engaged in canvassing in any form.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "canvassing",
+   "solicitation for assistance"
+  ],
+  "related_but_distinct": [],
+  "verification": "Application scrutiny or report from the recommending authority.",
+  "source_scheme_ids": [
+   605
+  ],
+  "source_evidence": [
+   "Canvassing by the applicant organizations in any form will be a disqualification for financial assistance"
+  ],
+  "definitions_seen": [
+   "Whether the applicant organization has engaged in canvassing in any form."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_canvassed",
+   "x_is_registered_vo_ngo_engaged_in_st_welfare",
+   "x_is_other_legal_form"
+  ]
+ },
+ {
+  "key": "new:capital_expenditure_inr",
+  "display_name": "Capital expenditure in INR",
+  "definition": "The amount of capital expenditure incurred by the applicant as approved by the department.",
+  "data_type": "integer",
+  "unit": "INR",
+  "values": [],
+  "synonyms": [
+   "fixed capital investment",
+   "minimum capital expenditure"
+  ],
+  "related_but_distinct": [
+   "annual_family_income",
+   "annual_income",
+   "project_cost"
+  ],
+  "verification": "Department approval or audited expenditure documents",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "minimum capital expenditure of ₹25,00,000/-"
+  ],
+  "definitions_seen": [
+   "The amount of capital expenditure incurred by the applicant as approved by the department."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_minimum_capital_expenditure_met",
+   "x_is_capital_expenditure",
+   "x_expenditure_for_renewal"
+  ]
+ },
+ {
+  "key": "new:civil_surgeon_disability_certificate",
+  "display_name": "Civil Surgeon disability certificate",
+  "definition": "Whether the applicant holds a medical certificate issued by the Civil Surgeon certifying a specified disability.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Civil Surgeon medical certificate",
+   "disability certificate from Civil Surgeon"
+  ],
+  "related_but_distinct": [
+   "has_disability_certificate",
+   "x_disability_certificate_from_district_medical_board",
+   "x_has_valid_udid_card_issued_by_competent_authority"
+  ],
+  "verification": "Certificate issued by the Civil Surgeon.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "Medical Certificate issued by the Civil Surgeon having the following disabilities:-"
+  ],
+  "definitions_seen": [
+   "Whether the applicant holds a medical certificate issued by the Civil Surgeon certifying a specified disability."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_eunuch",
+   "x_disability_certificate_from_district_medical_board",
+   "x_treatment_verified_by_civil_surgeon"
+  ]
+ },
+ {
+  "key": "new:co_coordinator_teaching_research_experience_years",
+  "display_name": "Co-coordinator Teaching and Research Experience in Years",
+  "definition": "The number of years of experience in teaching and research for the co-coordinator.",
+  "data_type": "integer",
+  "unit": "years",
+  "values": [],
+  "synonyms": [
+   "co-coordinator experience",
+   "coordinator research experience"
+  ],
+  "related_but_distinct": [
+   "new:teaching_research_experience_years",
+   "x_has_five_years_full_time_teaching_experience"
+  ],
+  "verification": "Service certificate or appointment letters from previous institutions.",
+  "source_scheme_ids": [
+   581
+  ],
+  "source_evidence": [
+   "at least 7 year of experience in teaching and research"
+  ],
+  "definitions_seen": [
+   "The number of years of experience in teaching and research for the co-coordinator."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:teaching_research_experience_years"
+  ],
+  "similar_existing_custom": [
+   "x_has_publication_and_research_experience",
+   "x_has_two_years_teaching_experience_or_mphil",
+   "x_has_three_years_graduate_teaching_experience"
+  ]
+ },
+ {
+  "key": "new:commercial_vehicle_type",
+  "display_name": "Commercial vehicle type",
+  "definition": "Type of commercial vehicle operated by the applicant.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "auto-rickshaws",
+   "buses",
+   "cars",
+   "light commercial vehicles",
+   "lorries",
+   "luxury taxis",
+   "taxis",
+   "tempos",
+   "trucks",
+   "vans"
+  ],
+  "synonyms": [
+   "type of commercial vehicle",
+   "vehicle category"
+  ],
+  "related_but_distinct": [
+   "x_owns_four_wheeler_vehicle",
+   "x_vehicle_used_for_fishery_transport"
+  ],
+  "verification": "Vehicle registration certificate or transport department records.",
+  "source_scheme_ids": [
+   1309
+  ],
+  "source_evidence": [
+   "cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses"
+  ],
+  "definitions_seen": [
+   "Type of commercial vehicle operated by the applicant."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_commercial_vehicle_driver_license",
+   "x_owns_lithium_ion_battery_vehicle",
+   "x_vehicle_used_for_commercial_purposes"
+  ]
+ },
+ {
+  "key": "new:complies_with_way_side_amenities_policy_2016",
+  "display_name": "Complies with Way Side Amenities Policy 2016",
+  "definition": "Whether the unit is established and operated in accordance with the definitions and standards laid out in the Department's Way Side Amenities Policy 2016.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Way Side Amenities Policy 2016 compliance"
+  ],
+  "related_but_distinct": [
+   "x_project_operational_during_policy_tenure"
+  ],
+  "verification": "Compliance certificate or departmental verification",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "established and operated in accordance with the definitions and standards laid out in the Department&#39;s &quot;Way Side Amenities Policy 2016&quot;"
+  ],
+  "definitions_seen": [
+   "Whether the unit is established and operated in accordance with the definitions and standards laid out in the Department's Way Side Amenities Policy 2016."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_long_term_rd_policy_displayed",
+   "x_foreign_investment_complies_fdi_policy",
+   "x_is_existing_or_new_unit"
+  ]
+ },
+ {
+  "key": "new:contribution_period_till_age_60",
+  "display_name": "Contribution period till age 60",
+  "definition": "Whether the subscriber contributes the prescribed contribution amount from the age of joining APY till the age of 60 years.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "contribution period",
+   "contribution till age 60"
+  ],
+  "related_but_distinct": [],
+  "verification": "Contribution records from joining age to age 60",
+  "source_scheme_ids": [
+   3893
+  ],
+  "source_evidence": [
+   "The subscribers are required to contribute the prescribed contribution amount from the age of joining APY till the age of  60 years."
+  ],
+  "definitions_seen": [
+   "Whether the subscriber contributes the prescribed contribution amount from the age of joining APY till the age of 60 years."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_repayment_period_by_loan_amount",
+   "x_apply_within_two_years_of_joining",
+   "x_application_within_two_years_of_joining_institution"
+  ]
+ },
+ {
+  "key": "new:contribution_via_auto_debit",
+  "display_name": "Contribution via auto-debit",
+  "definition": "Whether the subscriber's contribution to APY is made through auto-debit facility from the savings bank account.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "auto debit of premium",
+   "auto-debit contribution"
+  ],
+  "related_but_distinct": [
+   "x_consent_for_auto_debit",
+   "x_consent_to_auto_debit_premium"
+  ],
+  "verification": "Bank mandate or auto-debit authorization",
+  "source_scheme_ids": [
+   3893
+  ],
+  "source_evidence": [
+   "Subscriber contribution to APY shall be made through the facility of ‘auto-debit’ of the prescribed contribution amount from the savings bank account of the subscriber on monthly, quarterly or half-yearly basis."
+  ],
+  "definitions_seen": [
+   "Whether the subscriber's contribution to APY is made through auto-debit facility from the savings bank account."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_consent_to_auto_debit_premium",
+   "x_bank_account_is_savings_account",
+   "x_bank_account_linked_for_premium_debit_closed"
+  ]
+ },
+ {
+  "key": "new:cultural_activity_expenditure_inr",
+  "display_name": "Cultural activity expenditure in INR",
+  "definition": "Amount spent by the organization on cultural activities in Indian rupees.",
+  "data_type": "integer",
+  "unit": "INR",
+  "values": [],
+  "synonyms": [
+   "cultural activity spending",
+   "expenditure on cultural activities"
+  ],
+  "related_but_distinct": [
+   "annual_family_income",
+   "annual_income"
+  ],
+  "verification": "Audited statement of accounts or utilization certificate showing cultural activity expenditure.",
+  "source_scheme_ids": [
+   605
+  ],
+  "source_evidence": [
+   "spent ₹1 crore or more during 3 of the last 5 years on cultural activities"
+  ],
+  "definitions_seen": [
+   "Amount spent by the organization on cultural activities in Indian rupees."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_max_financial_assistance_inr",
+   "x_minimum_deposit_amount",
+   "x_has_principal_certificate_for_school_activities"
+  ]
+ },
+ {
+  "key": "new:cumulative_marks_till_application",
+  "display_name": "Cumulative marks till application",
+  "definition": "The cumulative percentage or equivalent marks secured across all years/semesters of graduation/post-graduation up to the date of application.",
+  "data_type": "number",
+  "unit": "percent",
+  "values": [],
+  "synonyms": [
+   "aggregate marks",
+   "cumulative percentage"
+  ],
+  "related_but_distinct": [
+   "exam_percentage"
+  ],
+  "verification": "Transcript or marksheet covering all years/semesters till the application date.",
+  "source_scheme_ids": [
+   3144
+  ],
+  "source_evidence": [
+   "They have secured 60 % or more cumulative marks in all the years/semesters of their graduation/ post-graduation till the date of application."
+  ],
+  "definitions_seen": [
+   "The cumulative percentage or equivalent marks secured across all years/semesters of graduation/post-graduation up to the date of application."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_meq_percentage_new_applicant",
+   "x_ug_marks_percentage",
+   "x_contributions_paid_up_to_date"
+  ]
+ },
+ {
+  "key": "new:cycle_chassis_size_inches",
+  "display_name": "Cycle chassis size in inches",
+  "definition": "The size of the cycle chassis in inches as stated on the bill.",
+  "data_type": "integer",
+  "unit": "other",
+  "values": [],
+  "synonyms": [
+   "chassis size in inches"
+  ],
+  "related_but_distinct": [
+   "land_size_acres"
+  ],
+  "verification": "The purchase bill or cycle specification.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "chassis should not be less than 22 inches"
+  ],
+  "definitions_seen": [
+   "The size of the cycle chassis in inches as stated on the bill."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_newly_purchased_cycle",
+   "x_has_certified_bill_of_purchase",
+   "x_has_gst_paid_bill_for_fishing_nets"
+  ]
+ },
+ {
+  "key": "new:death_cause",
+  "display_name": "Cause of death of registered worker",
+  "definition": "The cause of death of the registered unorganized worker, used to determine whether the death is excluded from assistance.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "drug_or_substance_abuse",
+   "fighting_with_intent_to_commit_crime",
+   "other",
+   "suicide"
+  ],
+  "synonyms": [
+   "cause of death",
+   "death due to"
+  ],
+  "related_but_distinct": [
+   "x_death_due_to_accident",
+   "x_death_due_to_natural_cause_or_suicide",
+   "x_death_due_to_suicide"
+  ],
+  "verification": "Death certificate or medical/legal report",
+  "source_scheme_ids": [
+   3114
+  ],
+  "source_evidence": [
+   "death due to suicide, drug or substance abuse",
+   "death due to fighting with each other with the intent to commit a crime"
+  ],
+  "definitions_seen": [
+   "The cause of death of the registered unorganized worker, used to determine whether the death is excluded from assistance."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_death_excluded_cause",
+   "x_registered_worker_organized_or_unorganized_sector",
+   "x_parent_is_registered_unorganized_worker"
+  ]
+ },
+ {
+  "key": "new:death_excluded_cause",
+  "display_name": "Death excluded cause",
+  "definition": "Indicates whether the death was caused by an excluded cause such as natural or suicidal death under the scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "excluded cause of death",
+   "non-accidental death"
+  ],
+  "related_but_distinct": [
+   "x_death_accidental_or_natural",
+   "x_death_due_to_accident",
+   "x_death_or_disability_due_to_accident"
+  ],
+  "verification": "Death certificate, post-mortem report, or official accident report.",
+  "source_scheme_ids": [
+   1108
+  ],
+  "source_evidence": [
+   "The scheme does not cover natural or suicidal deaths."
+  ],
+  "definitions_seen": [
+   "Indicates whether the death was caused by an excluded cause such as natural or suicidal death under the scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_death_excluded_cause",
+   "x_death_due_to_natural_cause_or_suicide",
+   "x_cause_of_death_was_suicide"
+  ]
+ },
+ {
+  "key": "new:deceased_died_due_to_accident_injuries",
+  "display_name": "Deceased died due to accident injuries",
+  "definition": "Whether the construction worker died on the spot or due to injuries caused by an accident at the workplace or anywhere else.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "died on the spot or due to injuries caused by an accident"
+  ],
+  "related_but_distinct": [
+   "x_deceased_died_in_harness_accident",
+   "x_deceased_worker_died_due_to_accident"
+  ],
+  "verification": "Death certificate, accident report, or medical report indicating accidental death.",
+  "source_scheme_ids": [
+   2333
+  ],
+  "source_evidence": [
+   "The construction worker should have died on the spot or due to the injuries caused by an accident that occurred either in the work place or anywhere else."
+  ],
+  "definitions_seen": [
+   "Whether the construction worker died on the spot or due to injuries caused by an accident at the workplace or anywhere else."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_deceased_worker_died_due_to_accident",
+   "x_deceased_died_in_harness_accident",
+   "x_hospitalization_due_to_accident_or_disease"
+  ]
+ },
+ {
+  "key": "new:deceased_registered_with_tbocwwb",
+  "display_name": "Deceased registered with TB&OCWWB",
+  "definition": "Whether the deceased building or construction worker was registered with the Telangana Building and Other Construction Workers Welfare Board.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "deceased registered building or construction worker with TB&OCWWB"
+  ],
+  "related_but_distinct": [
+   "x_deceased_registered_with_mbocwwb",
+   "x_deceased_registered_with_ukbocwwb",
+   "x_registered_with_board"
+  ],
+  "verification": "Registration certificate or record from Telangana Building and Other Construction Workers Welfare Board.",
+  "source_scheme_ids": [
+   2333
+  ],
+  "source_evidence": [
+   "The deceased must have been a registered building or construction worker with the Telangana Building and Other Construction Workers Welfare Board."
+  ],
+  "definitions_seen": [
+   "Whether the deceased building or construction worker was registered with the Telangana Building and Other Construction Workers Welfare Board."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_with_anbocwwb",
+   "x_deceased_registered_with_ukbocwwb",
+   "x_deceased_worker_registered_with_mbocwwb"
+  ]
+ },
+ {
+  "key": "new:delivery_within_child_limit",
+  "display_name": "Delivery within child limit",
+  "definition": "Whether the delivery is of up to two children (three girls or two boys) as specified by the scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "maternity benefit child limit"
+  ],
+  "related_but_distinct": [
+   "x_child_within_benefit_limit",
+   "x_children_within_assistance_limit",
+   "x_up_to_two_girl_children_covered"
+  ],
+  "verification": "Birth certificate or hospital records",
+  "source_scheme_ids": [
+   1328
+  ],
+  "source_evidence": [
+   "delivery of up to two children (three girls or two boys)"
+  ],
+  "definitions_seen": [
+   "Whether the delivery is of up to two children (three girls or two boys) as specified by the scheme."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_children_within_assistance_limit",
+   "x_child_within_benefit_limit",
+   "x_beneficiary_within_limit"
+  ]
+ },
+ {
+  "key": "new:drawing_other_pension_or_assistance",
+  "display_name": "Drawing other pension or assistance",
+  "definition": "Whether the applicant is already drawing any other pension, financial assistance, or annuity from any Government or Autonomous body.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "receiving other financial assistance",
+   "receiving other government pension"
+  ],
+  "related_but_distinct": [
+   "is_pensioner",
+   "receives_other_social_security_pension"
+  ],
+  "verification": "Pension or assistance disbursement records",
+  "source_scheme_ids": [
+   4158
+  ],
+  "source_evidence": [
+   "already drawing any other pension/financial assistance/annuity from any Government/ Autonomous body"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is already drawing any other pension, financial assistance, or annuity from any Government or Autonomous body."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_receives_kala_samman_or_other_govt_pension",
+   "x_parent_or_guardian_employed_by_government_or_pensioner",
+   "x_already_availing_financial_support_other_government_schemes"
+  ]
+ },
+ {
+  "key": "new:dswo_hardship_exception_absence_up_to_one_year",
+  "display_name": "DSWO hardship exception for absence up to one year",
+  "definition": "Whether the District Social Welfare Officer may permit payment of Financial Assistance for absence up to one year in case of real hardship where shifting of residence was absolutely essential.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "DSWO hardship exception",
+   "hardship exception for absence"
+  ],
+  "related_but_distinct": [
+   "x_case_referred_to_rrc"
+  ],
+  "verification": "District Social Welfare Officer order or permission letter citing real hardship and essential shifting of residence.",
+  "source_scheme_ids": [
+   4158
+  ],
+  "source_evidence": [
+   "However, in a case involving real hardship, the District Social Welfare Officer may permit payment of Financial Assistance to such a person for a period of absence up to one year, if he is satisfied that the shifting of residence was absolutely essential for the beneficiary."
+  ],
+  "definitions_seen": [
+   "Whether the District Social Welfare Officer may permit payment of Financial Assistance for absence up to one year in case of real hardship where shifting of residence was absolutely essential."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_no_assistance_certificate",
+   "x_udid_card_verified_by_dsw",
+   "x_receives_social_welfare_financial_assistance"
+  ]
+ },
+ {
+  "key": "new:educational_qualification_as_in_vogue",
+  "display_name": "Educational qualification as in vogue",
+  "definition": "Whether the applicant holds the educational qualification as in vogue for enrollment in various categories of the armed forces.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "educational qualification as in vogue for enrollment"
+  ],
+  "related_but_distinct": [
+   "current_course",
+   "education_level",
+   "education_status"
+  ],
+  "verification": "Educational certificates as per armed forces enrollment norms",
+  "source_scheme_ids": [
+   3234
+  ],
+  "source_evidence": [
+   "The educational qualification for Agniveers will remain as in vogue for enrollment in various categories."
+  ],
+  "definitions_seen": [
+   "Whether the applicant holds the educational qualification as in vogue for enrollment in various categories of the armed forces."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_armed_forces_member",
+   "x_is_armed_forces_service",
+   "x_ward_of_armed_forces_or_paramilitary_martyred_in_action"
+  ]
+ },
+ {
+  "key": "new:eligible_for_helper",
+  "display_name": "Eligible for helper",
+  "definition": "Whether the applicant is a single pilgrim above 65 years of age or a disabled citizen with 60% disability, making them eligible to take a helper (caretaker).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "eligible to take a helper",
+   "take a caretaker"
+  ],
+  "related_but_distinct": [
+   "age",
+   "is_disabled",
+   "is_senior_citizen"
+  ],
+  "verification": "Age proof and disability certificate",
+  "source_scheme_ids": [
+   3152
+  ],
+  "source_evidence": [
+   "Single pilgrims above 65 years of age and 60% of disabled citizens are eligible to take a helper (Caretaker)"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a single pilgrim above 65 years of age or a disabled citizen with 60% disability, making them eligible to take a helper (caretaker)."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_spouse_is_disabled_legal_marriage_age",
+   "x_is_close_relative_caretaker",
+   "x_is_wwii_veteran_or_nonpensioner_esm_bpl_or_widow"
+  ]
+ },
+ {
+  "key": "new:employed_in_industrial_or_commercial_establishment_in_haryana",
+  "display_name": "Employed in industrial or commercial establishment in Haryana",
+  "definition": "Whether the applicant is employed in an industrial or commercial establishment located in the state of Haryana.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "works in industrial or commercial establishment in Haryana"
+  ],
+  "related_but_distinct": [
+   "is_fisherman",
+   "is_government_employee",
+   "occupation"
+  ],
+  "verification": "Employment certificate or establishment registration proof",
+  "source_scheme_ids": [
+   1328
+  ],
+  "source_evidence": [
+   "employed in an industrial or commercial establishment in Haryana"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is employed in an industrial or commercial establishment located in the state of Haryana."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_commercial_or_industrial_establishment",
+   "x_is_worker_in_registered_factory_establishment_shop",
+   "x_deceased_worker_employed_covered_establishment_one_year"
+  ]
+ },
+ {
+  "key": "new:employment_duration_in_gujarat_factory_institute",
+  "display_name": "Employment duration in Gujarat factory/institute",
+  "definition": "Number of years the labourer has been employed in a factory or institute in the state of Gujarat.",
+  "data_type": "integer",
+  "unit": "years",
+  "values": [],
+  "synonyms": [
+   "employed for the last one year in a factory/institute in Gujarat"
+  ],
+  "related_but_distinct": [
+   "is_employed",
+   "years_in_state"
+  ],
+  "verification": "Employment certificate or service record from the factory/institute in Gujarat.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "employed for the last one year in a factory/institute in the state of Gujarat"
+  ],
+  "definitions_seen": [
+   "Number of years the labourer has been employed in a factory or institute in the state of Gujarat."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_increase_in_new_artisans_last_three_years",
+   "x_employed_in_factory_or_construction_site",
+   "x_deceased_worker_employed_in_factory_or_construction_site"
+  ]
+ },
+ {
+  "key": "new:enrolled_in_government_institution_with_mandatory_fees_paid",
+  "display_name": "Enrolled in government institution with mandatory fees paid",
+  "definition": "Applicant is enrolled in a government institution where mandatory fees, including prescribed tuition and examination fees, are paid.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "government institution enrolment with fees paid"
+  ],
+  "related_but_distinct": [
+   "institution_type",
+   "is_student"
+  ],
+  "verification": "Enrolment certificate or fee receipt from the government institution",
+  "source_scheme_ids": [
+   1643
+  ],
+  "source_evidence": [
+   "enrolled in a government institution where the mandatory fees, including prescribed tuition and examination fees, are paid"
+  ],
+  "definitions_seen": [
+   "Applicant is enrolled in a government institution where mandatory fees, including prescribed tuition and examination fees, are paid."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_paid_ip_fees",
+   "x_application_sponsored_by_institution",
+   "x_has_paid_soil_testing_fee"
+  ]
+ },
+ {
+  "key": "new:enterprise_registered",
+  "display_name": "Enterprise Registered",
+  "definition": "Whether the enterprise is registered with the appropriate authority such as Udyog Aadhaar or EM Part-II.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Udyog Aadhaar registration",
+   "registered with appropriate authority"
+  ],
+  "related_but_distinct": [
+   "x_is_msme_registered_micro_or_small_enterprise",
+   "x_is_registered_micro_small_or_medium_enterprise"
+  ],
+  "verification": "Udyog Aadhaar / EM Part-II certificate",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The enterprise must be registered with the appropriate authority (e.g., Udyog Aadhaar / EM Part-II)"
+  ],
+  "definitions_seen": [
+   "Whether the enterprise is registered with the appropriate authority such as Udyog Aadhaar or EM Part-II."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_migration_certificate",
+   "x_has_valid_udyam_or_uam_registration",
+   "x_is_mp_mla_cem_em_or_ex"
+  ]
+ },
+ {
+  "key": "new:enterprise_status",
+  "display_name": "Enterprise Status",
+  "definition": "Whether the enterprise is newly established or existing.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "existing",
+   "newly_established"
+  ],
+  "synonyms": [
+   "enterprise age category",
+   "establishment status"
+  ],
+  "related_but_distinct": [
+   "x_is_new_micro_or_small_enterprise",
+   "x_is_new_micro_small_or_medium_enterprise"
+  ],
+  "verification": "Enterprise registration documents",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "either newly established or existing"
+  ],
+  "definitions_seen": [
+   "Whether the enterprise is newly established or existing."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_newly_established_sugar_cooperative_factory",
+   "x_is_existing_or_new_unit",
+   "x_is_new_micro_manufacturing_enterprise"
+  ]
+ },
+ {
+  "key": "new:enterprise_type",
+  "display_name": "Enterprise Type",
+  "definition": "Classification of the enterprise as Micro, Small, or Medium under the MSME definition.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "medium",
+   "micro",
+   "small"
+  ],
+  "synonyms": [
+   "MSME category",
+   "enterprise size"
+  ],
+  "related_but_distinct": [
+   "x_is_micro_or_small_enterprise",
+   "x_is_msme"
+  ],
+  "verification": "Udyog Aadhaar / EM Part-II registration certificate",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The applicant must be a Micro, Small, or Medium Enterprise (MSME)"
+  ],
+  "definitions_seen": [
+   "Classification of the enterprise as Micro, Small, or Medium under the MSME definition."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_new_micro_small_or_medium_enterprise",
+   "x_is_msme_registered_micro_or_small_enterprise",
+   "x_is_msme"
+  ]
+ },
+ {
+  "key": "new:family_or_applicant_income_vs_minimum_wage",
+  "display_name": "Family or applicant income vs Minimum Wages",
+  "definition": "Whether the income of parents, close relatives, or the applicant's own income from all sources is less than the income prescribed under the Minimum Wages.",
+  "data_type": "number",
+  "unit": "INR_per_year",
+  "values": [],
+  "synonyms": [
+   "income below Minimum Wages prescription",
+   "parental or own income less than minimum wage income"
+  ],
+  "related_but_distinct": [
+   "annual_family_income",
+   "annual_income",
+   "is_bpl"
+  ],
+  "verification": "Proof of income verified by the competent authority.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "the income of his/her parents, close relatives or his/her own income from all sources is less than the income as prescribed under the Minimum Wages."
+  ],
+  "definitions_seen": [
+   "Whether the income of parents, close relatives, or the applicant's own income from all sources is less than the income prescribed under the Minimum Wages."
+  ],
+  "confidence": 0.7,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_annual_income_parents_and_applicant",
+   "x_combined_income_of_both_parents_included_when_both_working",
+   "x_income_computed_as_gross_income_from_all_sources_not_taxable_income"
+  ]
+ },
+ {
+  "key": "new:future_ineligible_any_state_social_security_scheme",
+  "display_name": "Future ineligibility for any State Social Security Scheme",
+  "definition": "Whether the applicant would become ineligible to receive benefits under any Social Security Scheme of the State in future.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "ineligible for state social security schemes in future"
+  ],
+  "related_but_distinct": [
+   "x_family_member_receives_social_security_pension",
+   "x_receives_other_social_security_pension"
+  ],
+  "verification": "Scheme records or declaration indicating future ineligibility under any State Social Security Scheme.",
+  "source_scheme_ids": [
+   4158
+  ],
+  "source_evidence": [
+   "He/she would become ineligible to receive benefits under any Social Security Scheme of the State in future."
+  ],
+  "definitions_seen": [
+   "Whether the applicant would become ineligible to receive benefits under any Social Security Scheme of the State in future."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_covered_under_other_social_security_scheme",
+   "x_receives_other_social_security_pension",
+   "x_has_other_social_security_cover"
+  ]
+ },
+ {
+  "key": "new:graduate_student_in_eligible_pg_or_research_status",
+  "display_name": "Graduate student in eligible PG or research status",
+  "definition": "Indicates whether the applicant is a graduate student who has completed or appeared in term-end exams of the 1st year/2nd semester of a post-graduate programme, or is pursuing research/PhD.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "eligible PG status",
+   "pursuing research or PhD"
+  ],
+  "related_but_distinct": [
+   "current_course",
+   "education_level",
+   "education_status"
+  ],
+  "verification": "Enrollment certificate, term-end exam admit card, or research/PhD registration proof.",
+  "source_scheme_ids": [
+   3144
+  ],
+  "source_evidence": [
+   "graduate student having completed/ appeared in the term-end exams of the 1st year/2nd semester of their post-graduate programme or pursuing research/ PhD"
+  ],
+  "definitions_seen": [
+   "Indicates whether the applicant is a graduate student who has completed or appeared in term-end exams of the 1st year/2nd semester of a post-graduate programme, or is pursuing research/PhD."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_appeared_final_exam_or_completed_grad_pg",
+   "x_phd_student_science_engineering_india_completed_one_year",
+   "x_completed_or_pursuing_eligible_postgraduate_degree"
+  ]
+ },
+ {
+  "key": "new:grant_utilization_honorarium_miscellaneous_percent",
+  "display_name": "Grant utilization percentage for honorarium and miscellaneous expenses",
+  "definition": "Maximum percentage of the total Government grant that may be utilized for payment of honorarium and other miscellaneous expenses on showcasing/production of events important to preservation or promotion of cultural heritage and arts including research projects on promotion of art and culture.",
+  "data_type": "integer",
+  "unit": "percent",
+  "values": [],
+  "synonyms": [
+   "grant share for honorarium and miscellaneous expenses",
+   "honorarium and miscellaneous expense utilization cap"
+  ],
+  "related_but_distinct": [
+   "new:grant_utilization_maintenance_construction_percent",
+   "x_events_assisted_in_financial_year"
+  ],
+  "verification": "Audited statement of accounts and utilization certificate showing expenditure on honorarium and miscellaneous event expenses.",
+  "source_scheme_ids": [
+   605
+  ],
+  "source_evidence": [
+   "Normally up to 75% of the total Govt. grant should in any case be utilized for Payment of Honorarium and other miscellaneous expenses on showcasing/production of events important to the preservation or promotion of cultural heritage and arts including Research Projects on promotion of Art & Culture"
+  ],
+  "definitions_seen": [
+   "Maximum percentage of the total Government grant that may be utilized for payment of honorarium and other miscellaneous expenses on showcasing/production of events important to preservation or promotion of cultural heritage and arts including research projects on promotion of art and culture."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_organisation_charter_devoted_to_indian_arts_and_culture",
+   "x_organisation_cultural_profile",
+   "x_availing_other_government_fellowship_or_grant"
+  ]
+ },
+ {
+  "key": "new:grant_utilization_maintenance_construction_percent",
+  "display_name": "Grant utilization percentage for maintenance and construction",
+  "definition": "Maximum percentage of the total Government grant that may be utilized for maintenance (salary of staff, office expenses, miscellaneous expenses) and construction/repairs/extension/restoration/renovation of the building focused on promotion of art and culture.",
+  "data_type": "integer",
+  "unit": "percent",
+  "values": [],
+  "synonyms": [
+   "grant share for maintenance and construction",
+   "maintenance and construction grant utilization cap"
+  ],
+  "related_but_distinct": [
+   "new:grant_utilization_honorarium_miscellaneous_percent",
+   "x_events_assisted_in_financial_year"
+  ],
+  "verification": "Audited statement of accounts and utilization certificate showing expenditure on maintenance and construction/repairs/extension/restoration/renovation.",
+  "source_scheme_ids": [
+   605
+  ],
+  "source_evidence": [
+   "Normally up to 25% of total Govt. grant may be utilized for Maintenance (Salary of staff, Office Expenses, Miscellaneous Expenses) and Construction/Repairs/Extension/Restoration/Renovation of the Building of the Institute/Organization/Culture focused on promotion of Art & Culture"
+  ],
+  "definitions_seen": [
+   "Maximum percentage of the total Government grant that may be utilized for maintenance (salary of staff, office expenses, miscellaneous expenses) and construction/repairs/extension/restoration/renovation of the building focused on promotion of art and culture."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_government_school_building_needing_urgent_minor_repairs",
+   "x_land_and_staff_quarters_costs_qualify_for_grant",
+   "x_funds_for_salaries_office_expenses"
+  ]
+ },
+ {
+  "key": "new:group_size",
+  "display_name": "Group size",
+  "definition": "The number of persons in a pilgrimage group formed by the applicant.",
+  "data_type": "integer",
+  "unit": "count",
+  "values": [],
+  "synonyms": [
+   "group will not exceed 25 persons",
+   "number of persons in group"
+  ],
+  "related_but_distinct": [
+   "num_children",
+   "total_family_members"
+  ],
+  "verification": "Group application form listing all members",
+  "source_scheme_ids": [
+   3152
+  ],
+  "source_evidence": [
+   "such group will not exceed 25 persons"
+  ],
+  "definitions_seen": [
+   "The number of persons in a pilgrimage group formed by the applicant."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_max_group_size_five",
+   "x_is_group_of_lessees_of_committee_in_man_chaur_lake",
+   "x_batch_size"
+  ]
+ },
+ {
+  "key": "new:has_infectious_disease",
+  "display_name": "Has infectious disease",
+  "definition": "Whether the applicant is suffering from any infectious disease such as TB, congestive cardiac disease, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, or infectious leprosy.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "infectious disease like TB",
+   "suffering from infectious disease"
+  ],
+  "related_but_distinct": [
+   "disability_type",
+   "has_critical_illness",
+   "is_disabled"
+  ],
+  "verification": "Medical certificate from a registered medical practitioner",
+  "source_scheme_ids": [
+   3152
+  ],
+  "source_evidence": [
+   "should not be suffering from any infectious disease like TB, congestive cardiac, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, infectious leprosy, etc."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is suffering from any infectious disease such as TB, congestive cardiac disease, obstructive respiratory disease, coronary insufficiency, coronary thrombosis, mental illness, or infectious leprosy."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_suffering_from_illness_or_surgery",
+   "x_suffering_from_serious_disease",
+   "x_child_of_parent_with_leprosy"
+  ]
+ },
+ {
+  "key": "new:has_more_than_one_pfms_bank_account",
+  "display_name": "Has more than one PFMS bank account",
+  "definition": "Whether the applicant holds more than one bank account under the Public Finance Management System (PFMS).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "multiple PFMS bank accounts"
+  ],
+  "related_but_distinct": [
+   "has_bank_account"
+  ],
+  "verification": "PFMS bank account records",
+  "source_scheme_ids": [
+   4158
+  ],
+  "source_evidence": [
+   "having more than one bank account under the PFMS"
+  ],
+  "definitions_seen": [
+   "Whether the applicant holds more than one bank account under the Public Finance Management System (PFMS)."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_registered_with_public_finance_management_system",
+   "x_graduation_degree_in_specified_fields",
+   "x_has_savings_bank_account_with_participating_bank"
+  ]
+ },
+ {
+  "key": "new:has_noc_from_second_authors_if_co_authored",
+  "display_name": "NOC from second authors if co-authored",
+  "definition": "A No Objection Certificate from the second author(s) is held when the paper is co-authored.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "NOC from co-authors"
+  ],
+  "related_but_distinct": [
+   "has_noc_from_proposed_research_place"
+  ],
+  "verification": "No Objection Certificate document",
+  "source_scheme_ids": [
+   2829
+  ],
+  "source_evidence": [
+   "But a No Objection Certificate (s) from the second author(s) is must."
+  ],
+  "definitions_seen": [
+   "A No Objection Certificate from the second author(s) is held when the paper is co-authored."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_noc_from_second_authors_if_co_authored",
+   "x_has_noc_from_employer",
+   "x_has_noc_from_parent_institution"
+  ]
+ },
+ {
+  "key": "new:has_proof_of_wild_animal_attack",
+  "display_name": "Has proof of wild animal attack",
+  "definition": "Whether the applicant has submitted proof that the injury or death was caused by a wild animal.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "evidence of wild animal attack",
+   "proof of wild animal attack"
+  ],
+  "related_but_distinct": [
+   "has_caste_certificate",
+   "has_disability_certificate"
+  ],
+  "verification": "Certificate or report from Forest Department or medical authority",
+  "source_scheme_ids": [
+   2747
+  ],
+  "source_evidence": [
+   "submit proof that the injury or death was caused by a wild animal"
+  ],
+  "definitions_seen": [
+   "Whether the applicant has submitted proof that the injury or death was caused by a wild animal."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:is_wild_animal_attack_victim"
+  ],
+  "similar_existing_custom": [
+   "x_has_proof_of_wild_animal_attack",
+   "x_is_wild_animal_attack_victim",
+   "x_loss_caused_by_listed_wild_animal"
+  ]
+ },
+ {
+  "key": "new:has_publications",
+  "display_name": "Has Publications",
+  "definition": "Whether the faculty member has publications to their credit.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "published research",
+   "research publications"
+  ],
+  "related_but_distinct": [
+   "x_has_publication_and_research_experience"
+  ],
+  "verification": "List of publications or citation index from the faculty member.",
+  "source_scheme_ids": [
+   581
+  ],
+  "source_evidence": [
+   "with publications to his/her credit"
+  ],
+  "definitions_seen": [
+   "Whether the faculty member has publications to their credit."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_regular_faculty_member",
+   "x_member_of_ap_brahmin_welfare_cooperative_credit_society",
+   "x_is_faculty_member_or_student_of_central_university"
+  ]
+ },
+ {
+  "key": "new:has_weaver_credit_card",
+  "display_name": "Holder of Weaver Credit Card",
+  "definition": "Whether the applicant holds a Weaver Credit Card to whom credit has been extended.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "holders of Weaver Credit Cards"
+  ],
+  "related_but_distinct": [
+   "has_credit_card",
+   "has_kisan_credit_card"
+  ],
+  "verification": "Weaver Credit Card issued by the bank",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "Credit extended to holders of Weaver Credit Cards"
+  ],
+  "definitions_seen": [
+   "Whether the applicant holds a Weaver Credit Card to whom credit has been extended."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_kisan_credit_card",
+   "x_has_weavers_identity_card",
+   "x_is_oci_card_holder"
+  ]
+ },
+ {
+  "key": "new:has_wifi_with_static_ip",
+  "display_name": "Has Wi-Fi with Static IP",
+  "definition": "Whether the institute has Wi-Fi connectivity with one or more static IP addresses.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Wi-Fi static IP",
+   "static IP Wi-Fi"
+  ],
+  "related_but_distinct": [
+   "digital library network",
+   "internet bandwidth"
+  ],
+  "verification": "Network configuration document or IT department certification from the institute.",
+  "source_scheme_ids": [
+   581
+  ],
+  "source_evidence": [
+   "Wi-Fi connectivity with one or more static IP address"
+  ],
+  "definitions_seen": [
+   "Whether the institute has Wi-Fi connectivity with one or more static IP addresses."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_setting_up_a_new_edi",
+   "x_fellowship_in_new_area_different_from_phd_institute",
+   "x_has_filed_or_granted_ip"
+  ]
+ },
+ {
+  "key": "new:industrial_unit_complies_with_additional_conditions",
+  "display_name": "Industrial unit complies with additional conditions",
+  "definition": "Whether the industrial unit complies with the additional conditions introduced in statement S13.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "industrial unit additional compliance",
+   "unit complies with following conditions"
+  ],
+  "related_but_distinct": [
+   "x_has_noc_or_clu_if_applicable",
+   "x_in_commercial_production_at_disbursement",
+   "x_in_regular_production_at_disbursement",
+   "x_is_closed_unit"
+  ],
+  "verification": "Compliance certificate or declaration from the industrial unit",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "The industrial units must also comply with the following conditions:"
+  ],
+  "definitions_seen": [
+   "Whether the industrial unit complies with the additional conditions introduced in statement S13."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_new_or_expansion_unit",
+   "x_is_industrial_unit",
+   "x_group_may_have_additional_co_pis_from_any_institution_or_industrial_sector"
+  ]
+ },
+ {
+  "key": "new:institution_is_deemed_university_under_section_3_with_naac_accreditation",
+  "display_name": "Institution is a deemed university under Section 3 with NAAC accreditation",
+  "definition": "Whether the institution is a deemed university under Section 3 of the UGC Act 1956 and has valid accreditation from NAAC.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "deemed university under section 3 UGC Act with NAAC accreditation"
+  ],
+  "related_but_distinct": [
+   "institution_is_fully_funded_government_degree_awarding",
+   "institution_is_institution_of_national_importance",
+   "institution_is_university_under_section_2f_with_naac_accreditation"
+  ],
+  "verification": "UGC Act Section 3 deemed university status and NAAC accreditation certificate",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Deemed to be Universities under Section 3 of the UGC Act 1956 and having valid accreditation from NAAC"
+  ],
+  "definitions_seen": [
+   "Whether the institution is a deemed university under Section 3 of the UGC Act 1956 and has valid accreditation from NAAC."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:institution_is_university_under_section_2f_with_naac_accreditation"
+  ],
+  "similar_existing_custom": [
+   "x_regularly_appointed_faculty_in_deemed_university_naac",
+   "x_deemed_university_ugc_grants_in_aid",
+   "x_institution_is_recognized_under_ugc_or_government"
+  ]
+ },
+ {
+  "key": "new:institution_is_fully_funded_government_degree_awarding",
+  "display_name": "Institution is fully funded by government and empowered to award degrees",
+  "definition": "Whether the institution is fully funded by Central or State Governments and empowered to award degrees.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "fully funded government institution empowered to award degrees"
+  ],
+  "related_but_distinct": [
+   "institution_is_deemed_university_under_section_3_with_naac_accreditation",
+   "institution_is_institution_of_national_importance",
+   "institution_is_university_under_section_2f_with_naac_accreditation"
+  ],
+  "verification": "Government funding order and degree-granting empowerment notification",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Institutions fully funded by Central or State Governments and empowered to award Degrees"
+  ],
+  "definitions_seen": [
+   "Whether the institution is fully funded by Central or State Governments and empowered to award degrees."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_fully_funded_government_institution_empowered_to_award_degrees",
+   "x_research_center_is_fully_funded_central_state_degree_awarding",
+   "x_regularly_appointed_faculty_in_govt_funded_degree_institution"
+  ]
+ },
+ {
+  "key": "new:institution_is_institution_of_national_importance",
+  "display_name": "Institution is an Institution of National Importance",
+  "definition": "Whether the institution is an Institution of National Importance.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "institution of national importance"
+  ],
+  "related_but_distinct": [
+   "institution_is_deemed_university_under_section_3_with_naac_accreditation",
+   "institution_is_fully_funded_government_degree_awarding",
+   "institution_is_university_under_section_2f_with_naac_accreditation"
+  ],
+  "verification": "Act of Parliament declaring institution of national importance",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Institutions of National Importance"
+  ],
+  "definitions_seen": [
+   "Whether the institution is an Institution of National Importance."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_permanent_teacher_of_institution_of_national_importance",
+   "x_research_center_is_institution_of_national_importance",
+   "x_institute_of_national_importance"
+  ]
+ },
+ {
+  "key": "new:institution_is_university_under_section_2f_with_naac_accreditation",
+  "display_name": "Institution is a university under Section 2(f) with NAAC accreditation",
+  "definition": "Whether the institution is a university (including constituent and affiliated colleges/institutions) included under Section 2(f) of the UGC Act, 1956 and has valid accreditation from NAAC.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "university under section 2(f) UGC Act with NAAC accreditation"
+  ],
+  "related_but_distinct": [
+   "institution_is_deemed_university_under_section_3_with_naac_accreditation",
+   "institution_is_fully_funded_government_degree_awarding",
+   "institution_is_institution_of_national_importance"
+  ],
+  "verification": "UGC Act Section 2(f) inclusion status and NAAC accreditation certificate",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Universities (including constituent and affiliated colleges/institutions) are included under Section 2(f) of the UGC Act, 1956, and have valid accreditation from NAAC"
+  ],
+  "definitions_seen": [
+   "Whether the institution is a university (including constituent and affiliated colleges/institutions) included under Section 2(f) of the UGC Act, 1956 and has valid accreditation from NAAC."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:institution_is_deemed_university_under_section_3_with_naac_accreditation"
+  ],
+  "similar_existing_custom": [
+   "x_regularly_appointed_faculty_in_deemed_university_naac",
+   "x_institution_covered_under_ugc_act",
+   "x_institution_is_recognized_under_ugc_or_government"
+  ]
+ },
+ {
+  "key": "new:internet_bandwidth_mbps",
+  "display_name": "Internet Bandwidth in Mbps",
+  "definition": "The internet bandwidth of the institute's digital library network in megabits per second.",
+  "data_type": "integer",
+  "unit": "kilometres",
+  "values": [],
+  "synonyms": [
+   "bandwidth",
+   "internet speed"
+  ],
+  "related_but_distinct": [
+   "Wi-Fi connectivity",
+   "static IP address"
+  ],
+  "verification": "Network infrastructure report or ISP certificate from the institute.",
+  "source_scheme_ids": [
+   581
+  ],
+  "source_evidence": [
+   "digital library network having internet bandwidth (32 Mbps)"
+  ],
+  "definitions_seen": [
+   "The internet bandwidth of the institute's digital library network in megabits per second."
+  ],
+  "confidence": 0.7,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_proposals_per_institute_per_year",
+   "x_has_telecom_data_network",
+   "x_has_data_card_or_internet"
+  ]
+ },
+ {
+  "key": "new:investment_focused_on_safety",
+  "display_name": "Investment Focused on Safety",
+  "definition": "Whether the investment is in new plant, machinery and equipment focused towards enhancing safety.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "safety equipment investment",
+   "safety-focused investment"
+  ],
+  "related_but_distinct": [
+   "x_assistance_for_plant_machinery_equipment",
+   "x_investment_in_building_plant_machinery_directly_involved_in_production"
+  ],
+  "verification": "Purchase invoices for plant, machinery and equipment",
+  "source_scheme_ids": [
+   2195
+  ],
+  "source_evidence": [
+   "Investments in new plant, machinery and equipments focussed towards enhancing safety shall only be eligible for subsidy under this scheme"
+  ],
+  "definitions_seen": [
+   "Whether the investment is in new plant, machinery and equipment focused towards enhancing safety."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_minimum_investment_plant_machinery",
+   "x_assistance_for_plant_machinery_equipment",
+   "x_prior_incentives_on_plant_machinery_equipment"
+  ]
+ },
+ {
+  "key": "new:invitation_from_preferred_source",
+  "display_name": "Invitation from preferred source",
+  "definition": "Whether the applicant received an invitation from a global subject association, reputed international organisation, or university that is given preference under the scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "invitation from global subject association or reputed international organisation or university",
+   "preferred invitation source"
+  ],
+  "related_but_distinct": [
+   "x_has_paper_acceptance_evidence",
+   "x_is_invited_for_ineligible_purpose"
+  ],
+  "verification": "Invitation letter from the global subject association, reputed international organisation, or university.",
+  "source_scheme_ids": [
+   2829
+  ],
+  "source_evidence": [
+   "Invitation received from global subject associations/reputed international organisations/universities are given preference."
+  ],
+  "definitions_seen": [
+   "Whether the applicant received an invitation from a global subject association, reputed international organisation, or university that is given preference under the scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_studying_at_reputed_institution",
+   "x_script_new_or_reputed",
+   "x_is_professional_at_reputed_place"
+  ]
+ },
+ {
+  "key": "new:is_affiliated_with_eligible_institution",
+  "display_name": "Affiliated with eligible institution",
+  "definition": "The applicant is affiliated with public funded Universities / Deemed-to-be-Universities/Colleges, Institutes of National Importance as defined by MoE / UGC, and ICSSR Research Institutes/Recognized Institutes.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "affiliated with eligible university or institute"
+  ],
+  "related_but_distinct": [
+   "x_studying_at_eligible_indian_institution",
+   "x_works_in_eligible_institution"
+  ],
+  "verification": "Affiliation letter or identity card from the institution",
+  "source_scheme_ids": [
+   2829
+  ],
+  "source_evidence": [
+   "Must be affiliated public funded Universities / Deemed-to-be-Universities/Colleges, Institutes of National Importance as defined by MoE / UGC, and ICSSR Research Institutes/Recognized Institutes"
+  ],
+  "definitions_seen": [
+   "The applicant is affiliated with public funded Universities / Deemed-to-be-Universities/Colleges, Institutes of National Importance as defined by MoE / UGC, and ICSSR Research Institutes/Recognized Institutes."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_affiliated_with_eligible_institution",
+   "x_affiliated_with_ugc_or_icssr_institute",
+   "x_institution_is_recognized_under_ugc_or_government"
+  ]
+ },
+ {
+  "key": "new:is_bonafide_student",
+  "display_name": "Is bonafide student",
+  "definition": "Whether the applicant is a bonafide student of the institution.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "bonafide student"
+  ],
+  "related_but_distinct": [
+   "is_student"
+  ],
+  "verification": "Bonafide certificate from the institution",
+  "source_scheme_ids": [
+   1757
+  ],
+  "source_evidence": [
+   "Should be a bonafide student."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a bonafide student of the institution."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_bonafide_student_of_recognized_institution_india_abroad",
+   "x_bonafide_student_college_university_recognized_by_ugc_india",
+   "x_bonafide_student_secondary_higher_secondary_school_state_or_central_board"
+  ]
+ },
+ {
+  "key": "new:is_coordinator_faculty",
+  "display_name": "Is Coordinator Faculty",
+  "definition": "Whether the co-coordinator is a faculty member.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "co-coordinator is faculty",
+   "coordinator faculty status"
+  ],
+  "related_but_distinct": [
+   "is_faculty",
+   "x_is_full_time_regular_permanent_faculty"
+  ],
+  "verification": "Appointment letter or HR certification from the institute.",
+  "source_scheme_ids": [
+   581
+  ],
+  "source_evidence": [
+   "co-coordinator who must be a faculty"
+  ],
+  "definitions_seen": [
+   "Whether the co-coordinator is a faculty member."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_center_has_dedicated_principal_coordinator_and_support_staff",
+   "x_is_regular_faculty_member",
+   "x_is_faculty_member_or_student_of_central_university"
+  ]
+ },
+ {
+  "key": "new:is_director_or_producer_of_award_winning_tiatr",
+  "display_name": "Director or producer of an award-winning tiatr",
+  "definition": "Whether the applicant is the director or producer of a tiatr that has won 1st, 2nd or 3rd place in specified competitions.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "director/producer of award winning tiatr"
+  ],
+  "related_but_distinct": [
+   "x_is_commercial_tiatr_troupe_director_producer",
+   "x_is_director_or_producer_of_award_winning_tiatr"
+  ],
+  "verification": "Certificate or award document from Tiatr Academy of Goa or Kala Academy showing 1st, 2nd or 3rd place",
+  "source_scheme_ids": [
+   2159
+  ],
+  "source_evidence": [
+   "The applicant must be the director/producer of a tiatr that has won 1st, 2nd or 3rd place in specified competitions"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is the director or producer of a tiatr that has won 1st, 2nd or 3rd place in specified competitions."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_director_or_producer_of_award_winning_tiatr",
+   "x_previous_competition_winner",
+   "x_is_commercial_tiatr_troupe_director_producer"
+  ]
+ },
+ {
+  "key": "new:is_disaster_affected_artisan",
+  "display_name": "Disaster-affected artisan",
+  "definition": "An artisan who has been affected by a disaster, qualifying for assistance under this scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "disaster-affected handloom artisan"
+  ],
+  "related_but_distinct": [
+   "is_artisan",
+   "x_is_disaster_affected",
+   "x_is_disaster_affected_artisan"
+  ],
+  "verification": "Verification report from Patwari, Tehsildar, Sub-Divisional Magistrate, or District Magistrate confirming disaster impact on artisan tools, equipment, raw materials, or products.",
+  "source_scheme_ids": [
+   3977
+  ],
+  "source_evidence": [
+   "The applicant must be a disaster-affected artisan."
+  ],
+  "definitions_seen": [
+   "An artisan who has been affected by a disaster, qualifying for assistance under this scheme."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_disaster_affected_artisan",
+   "x_house_affected_by_natural_disaster",
+   "x_disaster_affected_or_relief_worker"
+  ]
+ },
+ {
+  "key": "new:is_faculty_with_regular_service",
+  "display_name": "Faculty with regular service",
+  "definition": "The applicant holds a regular service position as a faculty member.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "regular faculty",
+   "regular service faculty"
+  ],
+  "related_but_distinct": [
+   "is_government_employee",
+   "is_self_employed"
+  ],
+  "verification": "Service certificate or appointment order from the institution",
+  "source_scheme_ids": [
+   2829
+  ],
+  "source_evidence": [
+   "Faculties with regular service having a PhD degree are eligible to apply."
+  ],
+  "definitions_seen": [
+   "The applicant holds a regular service position as a faculty member."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_holds_regular_position",
+   "x_is_regular_faculty_member",
+   "x_holds_regular_position_at_institution"
+  ]
+ },
+ {
+  "key": "new:is_family_pensioner",
+  "display_name": "Is family pensioner",
+  "definition": "Applicant receives a family pension as a dependent of a deceased pensioner.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "family pensioner"
+  ],
+  "related_but_distinct": [
+   "is_pensioner"
+  ],
+  "verification": "Pension payment order or family pension certificate.",
+  "source_scheme_ids": [
+   2593
+  ],
+  "source_evidence": [
+   "Family pensioners"
+  ],
+  "definitions_seen": [
+   "Applicant receives a family pension as a dependent of a deceased pensioner."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_pensioner",
+   "x_is_govt_employee_pensioner_or_dependent",
+   "x_is_family_member_or_dependent_of_deceased"
+  ]
+ },
+ {
+  "key": "new:is_first_author_of_co_authored_paper",
+  "display_name": "Is first author of co-authored paper",
+  "definition": "Whether the applicant is the first author of a co-authored paper, which confers priority under the scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "co-authored paper first author",
+   "first author priority"
+  ],
+  "related_but_distinct": [
+   "x_has_noc_from_second_authors_if_co_authored"
+  ],
+  "verification": "Author list on the accepted paper or conference programme.",
+  "source_scheme_ids": [
+   2829
+  ],
+  "source_evidence": [
+   "If the paper is co-authored, priority will be given to the first author."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is the first author of a co-authored paper, which confers priority under the scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_noc_from_second_authors_if_co_authored",
+   "x_is_new_applicant",
+   "x_registered_with_krishak_bandhu_new"
+  ]
+ },
+ {
+  "key": "new:is_independent_child",
+  "display_name": "Is independent child",
+  "definition": "Applicant is a child who is financially independent and not a dependent family member.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "independent children"
+  ],
+  "related_but_distinct": [
+   "has_girl_child",
+   "num_children"
+  ],
+  "verification": "Declaration or proof of financial independence.",
+  "source_scheme_ids": [
+   2593
+  ],
+  "source_evidence": [
+   "All independent children; and"
+  ],
+  "definitions_seen": [
+   "Applicant is a child who is financially independent and not a dependent family member."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_family_member_or_dependent_of_deceased",
+   "x_child_is_independent",
+   "x_journalist_or_dependent_family_member"
+  ]
+ },
+ {
+  "key": "new:is_industrial_unit_or_enterprise",
+  "display_name": "Is industrial unit or enterprise",
+  "definition": "The applicant is an industrial unit or enterprise (as distinct from a textile manufacturing/processing unit eligible under this scheme).",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [],
+  "related_but_distinct": [
+   "business_owner",
+   "is_self_employed"
+  ],
+  "verification": "Registration documents or Udyam registration",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "Shall not be applicable to the industrial units/enterprises."
+  ],
+  "definitions_seen": [
+   "The applicant is an industrial unit or enterprise (as distinct from a textile manufacturing/processing unit eligible under this scheme)."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_new_micro_manufacturing_enterprise",
+   "x_is_new_or_expansion_unit",
+   "x_is_industrial_unit"
+  ]
+ },
+ {
+  "key": "new:is_invited_for_ineligible_purpose",
+  "display_name": "Invited for ineligible purpose",
+  "definition": "The applicant has been invited for poster presentation, chairing a session, as convener/rapporteur, or to attend a workshop/training/refresher/summer/winter course.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "ineligible invitation category"
+  ],
+  "related_but_distinct": [
+   "is_invited_to_present_paper"
+  ],
+  "verification": "Invitation letter stating the purpose",
+  "source_scheme_ids": [
+   2829
+  ],
+  "source_evidence": [
+   "Scholars, who have been invited for poster presentation or chair a session or chosen as    conveners/rapporteurs or invited to attend a workshop/training/refresher/summer/winter course are not eligible."
+  ],
+  "definitions_seen": [
+   "The applicant has been invited for poster presentation, chairing a session, as convener/rapporteur, or to attend a workshop/training/refresher/summer/winter course."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_invited_for_ineligible_purpose",
+   "x_applied_before_academic_session",
+   "x_attends_discussion_session"
+  ]
+ },
+ {
+  "key": "new:is_legal_heir_or_relative_of_deceased",
+  "display_name": "Legal heir or relative of deceased",
+  "definition": "Whether the applicant is a legal heir, family member, or relative of the deceased person in case of death due to wild animal attack.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "family member of deceased",
+   "legal heir of deceased",
+   "relative of deceased"
+  ],
+  "related_but_distinct": [
+   "is_family_member_of_deceased_artist",
+   "is_family_member_of_deceased_farmer"
+  ],
+  "verification": "Death certificate and relationship proof (ration card, family register, legal heir certificate)",
+  "source_scheme_ids": [
+   2747
+  ],
+  "source_evidence": [
+   "applicant must be a legal heir, family member, or relative of the deceased person"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a legal heir, family member, or relative of the deceased person in case of death due to wild animal attack."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_legal_heir_or_relative_of_deceased",
+   "x_is_wild_animal_attack_victim",
+   "x_has_proof_of_wild_animal_attack"
+  ]
+ },
+ {
+  "key": "new:is_nominee_dependant_or_legal_heir_of_deceased_registered_worker",
+  "display_name": "Is nominee, dependant, or legal heir of deceased registered worker",
+  "definition": "Whether the applicant is the nominee, dependant, or legal heir of a deceased registered building or construction worker.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "nominee/dependant/legal heir of deceased registered worker"
+  ],
+  "related_but_distinct": [
+   "is_legal_heir",
+   "is_nominee_of_deceased",
+   "is_widow_widower_or_nominee_of_deceased_worker"
+  ],
+  "verification": "Legal heir certificate, nominee declaration, or dependant certificate issued by competent authority.",
+  "source_scheme_ids": [
+   2333
+  ],
+  "source_evidence": [
+   "The applicant should be the nominee/dependant / legal heir of the deceased registered worker."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is the nominee, dependant, or legal heir of a deceased registered building or construction worker."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_nominee_or_dependent_or_legal_heir",
+   "x_is_nominee_of_deceased_registered_construction_worker_kbocwwb",
+   "x_is_legal_heir"
+  ]
+ },
+ {
+  "key": "new:is_pursuing_ug_pg_research_recognized_reputed_institution",
+  "display_name": "Pursuing under graduation/post-graduation/research from recognized reputed institution",
+  "definition": "Whether the applicant is currently pursuing under graduation, post-graduation or research in any discipline from a recognized, reputed institution.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "pursuing under graduation/ post-graduation / research in any discipline from recognized, reputed institutions"
+  ],
+  "related_but_distinct": [
+   "current_course",
+   "education_status",
+   "institution_type",
+   "year_of_study"
+  ],
+  "verification": "Enrollment certificate or bonafide certificate from the recognized, reputed institution.",
+  "source_scheme_ids": [
+   3143
+  ],
+  "source_evidence": [
+   "Candidates pursuing under graduation/ post-graduation / research in any discipline from recognized, reputed institutions, with stellar academic record are eligible to apply."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is currently pursuing under graduation, post-graduation or research in any discipline from a recognized, reputed institution."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_pursuing_graduation_postgraduation_or_research_work_recognized_institution_india_abroad",
+   "x_pursuing_pg_law_or_research_scholar_law",
+   "x_pursuing_graduation_or_postgraduation"
+  ]
+ },
+ {
+  "key": "new:is_recognized_sports_association_club_or_committee_in_uttarakhand",
+  "display_name": "Recognized Sports Association/Club/Committee in Uttarakhand",
+  "definition": "Whether the applicant is a sports association, club, or sports committee recognized in the state of Uttarakhand.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "recognized sports association",
+   "recognized sports club",
+   "recognized sports committee"
+  ],
+  "related_but_distinct": [
+   "x_is_recognized_sports_association_club_or_committee"
+  ],
+  "verification": "Recognition certificate or registration document from the Department of Sports, Government of Uttarakhand",
+  "source_scheme_ids": [
+   758
+  ],
+  "source_evidence": [
+   "The recognized Sports Associations, Clubs, and Sports Committees in Uttarakhand are eligible to receive financial assistance or grants under this scheme."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a sports association, club, or sports committee recognized in the state of Uttarakhand."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_recognized_sports_association_club_or_committee",
+   "x_excellence_recognized_by_sports_department",
+   "x_collaborates_with_recognized_sports_body"
+  ]
+ },
+ {
+  "key": "new:is_regularly_appointed_faculty_in_eligible_institution",
+  "display_name": "Applicant is a regularly appointed faculty member in an eligible institution",
+  "definition": "Whether the applicant is a faculty member regularly appointed and working in an eligible institution under the scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "regularly appointed faculty working in eligible institution"
+  ],
+  "related_but_distinct": [
+   "is_regularly_appointed_faculty_in_deemed_university_naac",
+   "is_regularly_appointed_faculty_in_govt_funded_degree_institution"
+  ],
+  "verification": "Appointment order and service records from the institution",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "Faculty members regularly appointed and working in the following institutions are eligible to apply under the schemes"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a faculty member regularly appointed and working in an eligible institution under the scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_regularly_appointed_faculty_in_govt_funded_degree_institution",
+   "x_regularly_appointed_faculty_in_deemed_university_naac",
+   "x_works_in_eligible_institution"
+  ]
+ },
+ {
+  "key": "new:is_shramyogi_labourer",
+  "display_name": "Is Shramyogi labourer",
+  "definition": "Whether the applicant is a labourer (Shramyogi) as defined under the scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Labourers (Shramyogi)"
+  ],
+  "related_but_distinct": [
+   "is_daily_wage_worker",
+   "is_labourer"
+  ],
+  "verification": "Employment record or employer certification identifying the person as a labourer.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "Labourers (Shramyogi)"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a labourer (Shramyogi) as defined under the scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_new_applicant",
+   "x_in_distress_situation",
+   "x_registered_with_krishak_bandhu_new"
+  ]
+ },
+ {
+  "key": "new:is_unorganized_worker_operating_commercial_vehicles",
+  "display_name": "Unorganized worker operating commercial vehicles",
+  "definition": "Applicant is an unorganized worker employed in the operation of commercial vehicles such as cars, taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "commercial vehicle operator",
+   "unorganized transport worker"
+  ],
+  "related_but_distinct": [
+   "is_unorganized_worker",
+   "x_is_unorganized_worker"
+  ],
+  "verification": "Employment record or registration as unorganized worker with vehicle operation details.",
+  "source_scheme_ids": [
+   1309
+  ],
+  "source_evidence": [
+   "unorganized worker employed in the operation of commercial vehicles"
+  ],
+  "definitions_seen": [
+   "Applicant is an unorganized worker employed in the operation of commercial vehicles such as cars, taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_receiving_vkry_vehicle_assistance",
+   "x_existing_cmry_vehicle_beneficiary",
+   "x_owns_four_wheeler_vehicle"
+  ]
+ },
+ {
+  "key": "new:is_wild_animal_attack_victim",
+  "display_name": "Victim of wild animal attack",
+  "definition": "Whether the applicant is a victim of a wild animal attack resulting in injury or death.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "deceased due to wild animal attack",
+   "injured by wild animal",
+   "wild animal attack victim"
+  ],
+  "related_but_distinct": [
+   "is_agricultural_labourer",
+   "is_fisherman"
+  ],
+  "verification": "Medical certificate or forest department report confirming wild animal attack",
+  "source_scheme_ids": [
+   2747
+  ],
+  "source_evidence": [
+   "victim of a wild animal attack, resulting in injury or death"
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a victim of a wild animal attack resulting in injury or death."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:has_proof_of_wild_animal_attack"
+  ],
+  "similar_existing_custom": [
+   "x_is_wild_animal_attack_victim",
+   "x_has_proof_of_wild_animal_attack",
+   "x_loss_caused_by_listed_wild_animal"
+  ]
+ },
+ {
+  "key": "new:it_ict_and_communication_skills",
+  "display_name": "IT/ICT skills with communication and interpersonal skills",
+  "definition": "Applicant possesses skills in Information Technology (IT) and Information Communication Technology (ICT) along with good communication and interpersonal skills.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "ICT skills",
+   "IT skills",
+   "communication skills",
+   "interpersonal skills"
+  ],
+  "related_but_distinct": [
+   "x_has_it_skills",
+   "x_is_entrepreneur_with_good_communication_skills"
+  ],
+  "verification": "Self-declaration in application form; may be assessed during interview or selection process.",
+  "source_scheme_ids": [
+   3143
+  ],
+  "source_evidence": [
+   "skills in Information Technology (IT) &amp; Information Communication Technology (ICT) with good communication and interpersonal skills"
+  ],
+  "definitions_seen": [
+   "Applicant possesses skills in Information Technology (IT) and Information Communication Technology (ICT) along with good communication and interpersonal skills."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_it_skills",
+   "x_is_entrepreneur_with_good_communication_skills",
+   "x_has_dedicated_ict_lab"
+  ]
+ },
+ {
+  "key": "new:loan_outstanding_on_31_03_2014",
+  "display_name": "Loan outstanding on 31.03.2014",
+  "definition": "Whether the loan was disbursed for weaving purposes and remained outstanding on 31.03.2014.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "loan outstanding on 31.03.2014"
+  ],
+  "related_but_distinct": [
+   "has_availed_loan_or_subsidy_from_other_source_for_intended_purpose",
+   "loan_default_history"
+  ],
+  "verification": "Bank loan records or statement as on 31.03.2014",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "loans disbursed to Individual Weavers and Weaver Groups for weaving purposes that were outstanding on 31.03.2014"
+  ],
+  "definitions_seen": [
+   "Whether the loan was disbursed for weaving purposes and remained outstanding on 31.03.2014."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_availed_loan_for_weaving_purposes",
+   "x_loan_for_professional_purpose",
+   "x_subsidy_within_term_loan_limit"
+  ]
+ },
+ {
+  "key": "new:medical_certificate_fitness",
+  "display_name": "Medical certificate of fitness",
+  "definition": "Whether the applicant provides a medical certificate stating physical and mental fitness and absence of infectious disease for the journey.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "fitness certificate for journey",
+   "medical certificate that he is physically and mentally fit"
+  ],
+  "related_but_distinct": [
+   "documents_available",
+   "has_disability_certificate",
+   "has_medical_certificate"
+  ],
+  "verification": "Medical certificate issued by a competent authority",
+  "source_scheme_ids": [
+   3152
+  ],
+  "source_evidence": [
+   "provide a medical certificate that he is physically and mentally fit and not suffering from any infectious disease"
+  ],
+  "definitions_seen": [
+   "Whether the applicant provides a medical certificate stating physical and mental fitness and absence of infectious disease for the journey."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_undergone_medical_fitness_assessment",
+   "x_declared_unfit_for_physical_work",
+   "x_has_builder_or_inspector_certificate"
+  ]
+ },
+ {
+  "key": "new:meets_any_alternative_eligibility_pathway",
+  "display_name": "Meets any alternative eligibility pathway",
+  "definition": "Boolean flag indicating that the applicant satisfies at least one of the alternative eligibility conditions grouped under an 'any one of the following' clause.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "meets alternative criteria",
+   "satisfies any one condition"
+  ],
+  "related_but_distinct": [
+   "education_level",
+   "is_student",
+   "year_of_study"
+  ],
+  "verification": "Documentary proof of enrolment, marksheets, or admission/waiting status as applicable to the chosen pathway.",
+  "source_scheme_ids": [
+   3144
+  ],
+  "source_evidence": [
+   "The applicant should fulfil ANY ONE of the following conditions:"
+  ],
+  "definitions_seen": [
+   "Boolean flag indicating that the applicant satisfies at least one of the alternative eligibility conditions grouped under an 'any one of the following' clause."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_meets_basic_eligibility_criteria",
+   "x_meets_exam_eligibility_criteria",
+   "x_meets_au_specific_eligibility"
+  ]
+ },
+ {
+  "key": "new:meets_medical_eligibility_conditions",
+  "display_name": "Meets medical eligibility conditions",
+  "definition": "Whether the applicant meets the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "meets medical eligibility conditions for enrolment"
+  ],
+  "related_but_distinct": [
+   "disability_percentage",
+   "has_critical_illness",
+   "is_disabled"
+  ],
+  "verification": "Medical examination by armed forces authorities",
+  "source_scheme_ids": [
+   3234
+  ],
+  "source_evidence": [
+   "Agniveers will meet the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades."
+  ],
+  "definitions_seen": [
+   "Whether the applicant meets the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_meets_au_specific_eligibility",
+   "x_is_armed_forces_member",
+   "x_is_armed_forces_service"
+  ]
+ },
+ {
+  "key": "new:meets_service_standards",
+  "display_name": "Meets service standards",
+  "definition": "Whether the applicant fulfills the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "fulfills educational qualifications and physical and medical standards"
+  ],
+  "related_but_distinct": [
+   "disability_percentage",
+   "education_level",
+   "is_disabled"
+  ],
+  "verification": "Selection process by Indian Army / Indian Navy / Indian Air Force",
+  "source_scheme_ids": [
+   3234
+  ],
+  "source_evidence": [
+   "The applicant must fulfill the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force."
+  ],
+  "definitions_seen": [
+   "Whether the applicant fulfills the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_covered_under_similar_army_navy_air_force_scheme",
+   "x_rank_havildar_or_below_navy_af_army",
+   "x_husband_served_in_defence_forces"
+  ]
+ },
+ {
+  "key": "new:mental_retardation_iq_or_disability_percentage",
+  "display_name": "Mental retardation IQ or disability percentage",
+  "definition": "Whether the applicant has mental retardation with IQ not exceeding 50, or certified disability percentage of 70% or above.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "disability_percentage_70_or_above",
+   "iq_not_exceeding_50"
+  ],
+  "synonyms": [
+   "IQ not exceeding 50",
+   "disability percentage 70% and above"
+  ],
+  "related_but_distinct": [
+   "disability_percentage",
+   "education_level"
+  ],
+  "verification": "Medical certificate from Civil Surgeon stating IQ or disability percentage.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "Mental Retardation with I.Q. not exceeding 50 or a percentage of disability is 70% and above."
+  ],
+  "definitions_seen": [
+   "Whether the applicant has mental retardation with IQ not exceeding 50, or certified disability percentage of 70% or above."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_child_disability_percentage",
+   "x_meq_percentage_new_applicant",
+   "x_disability_certified_by_competent_medical_authority"
+  ]
+ },
+ {
+  "key": "new:monthly_salary_inr",
+  "display_name": "Monthly salary in INR",
+  "definition": "The monthly salary of the applicant in Indian Rupees.",
+  "data_type": "integer",
+  "unit": "INR_per_month",
+  "values": [],
+  "synonyms": [
+   "monthly pay",
+   "monthly wages"
+  ],
+  "related_but_distinct": [
+   "annual_family_income",
+   "annual_income"
+  ],
+  "verification": "Salary slip or employer certificate",
+  "source_scheme_ids": [
+   1328
+  ],
+  "source_evidence": [
+   "should not exceed ₹25,000/-"
+  ],
+  "definitions_seen": [
+   "The monthly salary of the applicant in Indian Rupees."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_parent_monthly_salary_da",
+   "x_max_financial_assistance_inr",
+   "x_parent_guardian_monthly_income"
+  ]
+ },
+ {
+  "key": "new:months_outside_haryana",
+  "display_name": "Months outside Haryana",
+  "definition": "The number of months the applicant stays outside Haryana State.",
+  "data_type": "integer",
+  "unit": "months",
+  "values": [],
+  "synonyms": [
+   "period of absence outside Haryana"
+  ],
+  "related_but_distinct": [
+   "is_migrant_worker"
+  ],
+  "verification": "Beneficiary declaration or District Social Welfare Officer assessment",
+  "source_scheme_ids": [
+   4158
+  ],
+  "source_evidence": [
+   "shifting to a place outside Haryana State for a period exceeding three months"
+  ],
+  "definitions_seen": [
+   "The number of months the applicant stays outside Haryana State."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_stays_with_relatives_outside_camp",
+   "x_purchase_animals_outside_state",
+   "x_university_outside_domicile_state"
+  ]
+ },
+ {
+  "key": "new:multiple_disabilities_percentage",
+  "display_name": "Multiple disabilities percentage",
+  "definition": "Certified total permanent disability percentage for a person with multiple disabilities.",
+  "data_type": "integer",
+  "unit": "percent",
+  "values": [],
+  "synonyms": [
+   "combined disability percentage",
+   "total permanent disability percentage"
+  ],
+  "related_but_distinct": [
+   "disability_percentage",
+   "is_disabled"
+  ],
+  "verification": "Medical certificate from Civil Surgeon.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "Multiple disabilities with a total permanent disability of 70% or more"
+  ],
+  "definitions_seen": [
+   "Certified total permanent disability percentage for a person with multiple disabilities."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_child_disability_percentage",
+   "x_disability_marriage_condition",
+   "x_registered_member_accident_disability"
+  ]
+ },
+ {
+  "key": "new:non_individual_enterprise_sc_st_woman_stake_percent",
+  "display_name": "SC/ST and/or woman stake in non-individual enterprise",
+  "definition": "Percentage of shareholding and controlling stake held by SC/ST and/or woman entrepreneur in a non-individual enterprise.",
+  "data_type": "integer",
+  "unit": "percent",
+  "values": [],
+  "synonyms": [
+   "controlling stake by SC/ST or woman entrepreneur",
+   "shareholding by SC/ST or woman entrepreneur"
+  ],
+  "related_but_distinct": [
+   "x_company_partnership_sc_shareholding_management",
+   "x_entity_type_sc_shareholding_management",
+   "x_society_sc_membership_management"
+  ],
+  "verification": "MOA/AOA, Partnership Deed, Certificate of Incorporation, or Udyam Registration Certificate showing shareholding.",
+  "source_scheme_ids": [
+   6
+  ],
+  "source_evidence": [
+   "In case of non-individual enterprises (e.g., Company, Partnership Firm), 51% of the shareholding and controlling stake must be held by either SC/ST and/or Woman entrepreneur."
+  ],
+  "definitions_seen": [
+   "Percentage of shareholding and controlling stake held by SC/ST and/or woman entrepreneur in a non-individual enterprise."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_sc_st_entrepreneur_contribution_percent",
+   "x_has_non_sc_st_ownership",
+   "x_indian_promoter_shareholding_percent"
+  ]
+ },
+ {
+  "key": "new:orthopedic_disability_percentage",
+  "display_name": "Orthopedic disability percentage",
+  "definition": "Certified permanent disability percentage for orthopedic disability (myopathy, paraplegia, quadriplegia).",
+  "data_type": "integer",
+  "unit": "percent",
+  "values": [],
+  "synonyms": [
+   "orthopedic permanent disability percentage"
+  ],
+  "related_but_distinct": [
+   "disability_percentage",
+   "is_disabled"
+  ],
+  "verification": "Medical certificate from Civil Surgeon.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "Case of orthopedic disability with permanent disability of 100%"
+  ],
+  "definitions_seen": [
+   "Certified permanent disability percentage for orthopedic disability (myopathy, paraplegia, quadriplegia)."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_child_disability_percentage",
+   "x_meq_percentage_new_applicant",
+   "x_death_or_disability_due_to_accident"
+  ]
+ },
+ {
+  "key": "new:phd_full_time_candidates_supervised_count",
+  "display_name": "Number of full-time Ph.D. candidates successfully supervised",
+  "definition": "The count of full-time Ph.D. candidates whose dissertations the applicant has successfully supervised.",
+  "data_type": "integer",
+  "unit": "count",
+  "values": [],
+  "synonyms": [
+   "full-time phd dissertations supervised",
+   "phd candidates supervised"
+  ],
+  "related_but_distinct": [
+   "x_has_supervised_phd_dissertations",
+   "x_phd_supervised_count"
+  ],
+  "verification": "Ph.D. degree certificates of candidates and supervision records",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates"
+  ],
+  "definitions_seen": [
+   "The count of full-time Ph.D. candidates whose dissertations the applicant has successfully supervised."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_phd_supervised_count",
+   "x_has_supervised_phd_dissertations",
+   "x_registered_regular_fulltime_phd"
+  ]
+ },
+ {
+  "key": "new:power_loom_unit_hp_capacity",
+  "display_name": "Power Loom Unit HP capacity",
+  "definition": "Power capacity of the power loom unit in horsepower (HP).",
+  "data_type": "integer",
+  "unit": "other",
+  "values": [],
+  "synonyms": [
+   "Power loom Units below 5 HP capacity"
+  ],
+  "related_but_distinct": [
+   "capital_investment",
+   "land_size_acres"
+  ],
+  "verification": "Electricity connection certificate or machinery specification showing HP rating",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "Weavers having Power Loom Units below 5 HP capacity and who are availing of the existing 50% Power subsidy scheme"
+  ],
+  "definitions_seen": [
+   "Power capacity of the power loom unit in horsepower (HP)."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_pump_capacity_hp",
+   "x_weaver_or_distressed_worker_handloom_powerloom",
+   "x_is_existing_or_new_unit"
+  ]
+ },
+ {
+  "key": "new:previous_grant_or_uc_pending",
+  "display_name": "Previous grant or Utilization Certificate pending",
+  "definition": "Whether a previous grant or Utilization Certificate is pending against the organization.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "pending Utilization Certificate",
+   "pending previous grant"
+  ],
+  "related_but_distinct": [
+   "loan_default_history"
+  ],
+  "verification": "Ministry of Culture records or organization declaration.",
+  "source_scheme_ids": [
+   605
+  ],
+  "source_evidence": [
+   "Applications against which a previous grant/Utilization Certificate is pending will not be considered"
+  ],
+  "definitions_seen": [
+   "Whether a previous grant or Utilization Certificate is pending against the organization."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_has_pending_grant_or_uc",
+   "x_previous_grant_or_utilisation_certificate_pending",
+   "x_refunds_grant_with_interest_if_uc_not_submitted"
+  ]
+ },
+ {
+  "key": "new:previously_availed_teerth_darshan_benefit",
+  "display_name": "Previously availed Teerth Darshan benefit",
+  "definition": "Whether the applicant has already taken the benefit of the Teerth Darshan Yojana earlier.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "availed scheme benefit before",
+   "taken benefit of Teerth Darshan Yojna earlier"
+  ],
+  "related_but_distinct": [
+   "earlier application",
+   "earlier receipt of a loan",
+   "x_times_benefit_taken_under_scheme"
+  ],
+  "verification": "Scheme benefit records or self-declaration in application",
+  "source_scheme_ids": [
+   3152
+  ],
+  "source_evidence": [
+   "should not have taken the benefit of Teerth Darshan Yojna earlier"
+  ],
+  "definitions_seen": [
+   "Whether the applicant has already taken the benefit of the Teerth Darshan Yojana earlier."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_availed_it_department_benefit",
+   "x_has_availed_benefit_earlier_for_same_purpose",
+   "x_previously_received_sindhu_darshan_assistance"
+  ]
+ },
+ {
+  "key": "new:production_start_date",
+  "display_name": "Production start date",
+  "definition": "The date on which the unit started production.",
+  "data_type": "date",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "date of commencement of production"
+  ],
+  "related_but_distinct": [
+   "date_of_birth",
+   "venture_set_up_on_or_after_notification"
+  ],
+  "verification": "Date of Commencement Certificate issued by the Director of Textiles",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "started production on or after 1st April 2022"
+  ],
+  "definitions_seen": [
+   "The date on which the unit started production."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_commercial_production_after_scheme_publication",
+   "x_commercial_production_started",
+   "x_is_existing_or_new_unit"
+  ]
+ },
+ {
+  "key": "new:project_approved_by_financial_institution",
+  "display_name": "Project approved by financial institution",
+  "definition": "The project has been approved and sanctioned by a Central Financial Institution, Commercial Bank, or State Financial Institution.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [],
+  "related_but_distinct": [
+   "loan_sanctioned_after_one_year_from_docr",
+   "loan_sanctioned_before_commercial_production"
+  ],
+  "verification": "Sanction letter from the financial institution",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "approved and sanctioned by a Central Financial Institution or Commercial Banks or State Financial Institutions"
+  ],
+  "definitions_seen": [
+   "The project has been approved and sanctioned by a Central Financial Institution, Commercial Bank, or State Financial Institution."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_project_approved_by_financial_institution",
+   "x_loan_sanctioned_by_recognized_bank",
+   "x_loan_from_scheduled_bank_or_pfi"
+  ]
+ },
+ {
+  "key": "new:received_state_incentive_scheme_benefit",
+  "display_name": "Received State Incentive Scheme benefit",
+  "definition": "The unit is registered and has eligibility certificates issued / incentives sanctioned and disbursed under the respective State Incentive Scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [],
+  "related_but_distinct": [
+   "received_similar_incentive_other_central_scheme",
+   "x_registered_under_state_incentive_scheme"
+  ],
+  "verification": "Eligibility certificate or sanction order from the State Incentive Scheme",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "registered and for which eligibility certificates have been issued /incentives have been sanctioned and disbursed under the respective Incentive Scheme of the State"
+  ],
+  "definitions_seen": [
+   "The unit is registered and has eligibility certificates issued / incentives sanctioned and disbursed under the respective State Incentive Scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_under_state_incentive_scheme",
+   "x_has_received_housing_benefit_under_other_scheme",
+   "x_previously_received_benefit_under_this_scheme"
+  ]
+ },
+ {
+  "key": "new:receiving_scholarship_unemployment_allowance_or_handicapped_pension",
+  "display_name": "Receiving Scholarship, Unemployment Allowance, or Handicapped Pension",
+  "definition": "Whether the child is already receiving assistance under the Scholarship, Unemployment Allowance, or Handicapped Pension Schemes implemented by the Social Justice & Empowerment Department, Haryana.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "already availing scholarship/unemployment allowance/handicapped pension",
+   "receiving other Social Justice & Empowerment Department assistance"
+  ],
+  "related_but_distinct": [
+   "is_pensioner",
+   "x_already_availing_financial_support_other_government_schemes"
+  ],
+  "verification": "Records from Social Justice & Empowerment Department, Haryana; self-declaration in application.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "The assistance would not be given to such children who are already receiving assistance under the Scholarship, Unemployment Allowance, and Handicapped Pension Schemes being implemented by the Social Justice & Empowerment Department, Haryana."
+  ],
+  "definitions_seen": [
+   "Whether the child is already receiving assistance under the Scholarship, Unemployment Allowance, or Handicapped Pension Schemes implemented by the Social Justice & Empowerment Department, Haryana."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_receiving_nsap_or_state_pension",
+   "x_receives_prisoner_child_educational_assistance",
+   "x_has_no_assistance_certificate"
+  ]
+ },
+ {
+  "key": "new:registered_under_section_10_3_of_the_act",
+  "display_name": "Registered under Section 10(3) of the Act",
+  "definition": "Whether the unorganized worker is registered as a beneficiary under Section 10(3) of the relevant Act.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "registered as beneficiary under Section 10 (3) of the Act"
+  ],
+  "related_but_distinct": [
+   "has_aadhaar",
+   "is_registered_unorganized_worker"
+  ],
+  "verification": "Registration certificate or record from Chhattisgarh Unorganized Workers State Social Security Board",
+  "source_scheme_ids": [
+   3114
+  ],
+  "source_evidence": [
+   "registered as beneficiaries under Section 10 (3) of the Act"
+  ],
+  "definitions_seen": [
+   "Whether the unorganized worker is registered as a beneficiary under Section 10(3) of the relevant Act."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_under_relevant_act_for_msme_promotion",
+   "x_registered_worker_organized_or_unorganized_sector",
+   "x_registered_under_societies_act_or_relevant_state_ut_act"
+  ]
+ },
+ {
+  "key": "new:registered_with_apbocwwb",
+  "display_name": "Registered with APBOCWWB",
+  "definition": "Whether the applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board"
+  ],
+  "related_but_distinct": [
+   "is_registered_construction_worker",
+   "registered_with_other_welfare_board"
+  ],
+  "verification": "Registration certificate or membership card from the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+  "source_scheme_ids": [
+   1053
+  ],
+  "source_evidence": [
+   "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+  ],
+  "definitions_seen": [
+   "Whether the applicant is a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_with_apbocwwb",
+   "x_deceased_worker_registered_with_hpbocwwb",
+   "x_deceased_registered_with_hpbocwwb"
+  ]
+ },
+ {
+  "key": "new:relatives_parents_unable_to_support",
+  "display_name": "Relatives and parents unable to support",
+  "definition": "Whether the applicant's close relatives and parents are not in a financial position to support the applicant.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "parents not financially able to support",
+   "relatives not in financial position to support"
+  ],
+  "related_but_distinct": [
+   "annual_family_income",
+   "is_bpl"
+  ],
+  "verification": "Income proof verified by competent authority; assessment by sanctioning authority.",
+  "source_scheme_ids": [
+   79
+  ],
+  "source_evidence": [
+   "The applicant's close relatives and parents are not in a financial position to support him/her"
+  ],
+  "definitions_seen": [
+   "Whether the applicant's close relatives and parents are not in a financial position to support the applicant."
+  ],
+  "confidence": 0.8,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_sound_financial_position",
+   "x_has_financial_support_from_family_members",
+   "x_parents_not_alive_or_traceable"
+  ]
+ },
+ {
+  "key": "new:site_identified_or_approved",
+  "display_name": "Site identified or approved",
+  "definition": "Whether the project is located at a site identified by the department or explicitly approved by the Managing Director, M.P. Tourism Board.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "approved site",
+   "identified site"
+  ],
+  "related_but_distinct": [
+   "block_taluk",
+   "district"
+  ],
+  "verification": "Site identification or approval letter from the department or Managing Director",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "site identified by the department or at a site explicitly approved by the Managing Director, M.P."
+  ],
+  "definitions_seen": [
+   "Whether the project is located at a site identified by the department or explicitly approved by the Managing Director, M.P. Tourism Board."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_project_certified_heritage_hotel",
+   "x_project_in_lesser_developed_taluka",
+   "x_project_in_backward_district_identified_by_planning_commission"
+  ]
+ },
+ {
+  "key": "new:sponsored_research_projects_completed_count",
+  "display_name": "Number of sponsored research projects completed",
+  "definition": "The count of sponsored research projects successfully completed by the applicant, funded by national/international government or private agencies.",
+  "data_type": "integer",
+  "unit": "count",
+  "values": [],
+  "synonyms": [
+   "research projects completed",
+   "sponsored projects completed"
+  ],
+  "related_but_distinct": [
+   "x_sponsored_projects_completed"
+  ],
+  "verification": "Project completion certificates and funding agency documents",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "The applicant must have successfully completed at least 2 sponsored research projects funded by national/international government or private agencies"
+  ],
+  "definitions_seen": [
+   "The count of sponsored research projects successfully completed by the applicant, funded by national/international government or private agencies."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_sponsored_projects_completed",
+   "x_phd_supervised_count",
+   "x_working_in_government_aided_private_projects_cbo_consolidated_daily_contract"
+  ]
+ },
+ {
+  "key": "new:spouse_accompaniment_allowed",
+  "display_name": "Spouse accompaniment allowed",
+  "definition": "Whether the life partner of an eligible applicant may accompany the journey even if below the standard age limit, when one spouse is eligible.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "life partner can also go",
+   "spouse can travel with eligible spouse"
+  ],
+  "related_but_distinct": [
+   "age",
+   "is_married",
+   "marital_status"
+  ],
+  "verification": "Application form indicating spouse details and proof of one spouse's eligibility",
+  "source_scheme_ids": [
+   3152
+  ],
+  "source_evidence": [
+   "if one of the spouses is eligible, the life partner can also go on the journey, even if his age is less than 60 years"
+  ],
+  "definitions_seen": [
+   "Whether the life partner of an eligible applicant may accompany the journey even if below the standard age limit, when one spouse is eligible."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_parent_or_guardian_accompanies_child",
+   "x_educated_unemployed_youth_over_age_limit",
+   "x_neither_partner_has_living_spouse"
+  ]
+ },
+ {
+  "key": "new:state_incentive_certificate_issued_no_claim",
+  "display_name": "State Incentive Scheme certificate issued, no claim made",
+  "definition": "The unit is registered and has eligibility certificates issued under the respective State Incentive Scheme but no claim and sanction of incentive has been made.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [],
+  "related_but_distinct": [
+   "received_state_incentive_scheme_benefit"
+  ],
+  "verification": "Eligibility certificate from the State Incentive Scheme",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "registered and for which eligibility certificates have been issued in terms of the respective Incentive Scheme of the State but no claim and sanction of incentive has been made"
+  ],
+  "definitions_seen": [
+   "The unit is registered and has eligibility certificates issued under the respective State Incentive Scheme but no claim and sanction of incentive has been made."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_registered_under_state_incentive_scheme",
+   "x_identified_in_survey_but_not_issued_ulb_vendor_documentation",
+   "x_claims_same_incentive_on_same_component_under_state_and_central_scheme"
+  ]
+ },
+ {
+  "key": "new:students_per_family_availed_benefit",
+  "display_name": "Students per family availed benefit",
+  "definition": "Number of students from the same family who have already taken benefit of this scheme.",
+  "data_type": "integer",
+  "unit": "count",
+  "values": [],
+  "synonyms": [
+   "family beneficiaries count",
+   "students per family"
+  ],
+  "related_but_distinct": [
+   "is_one_applicant_per_family",
+   "total_family_members"
+  ],
+  "verification": "Family declaration or scheme records showing prior beneficiaries from the same family.",
+  "source_scheme_ids": [
+   2596
+  ],
+  "source_evidence": [
+   "Only 2 students per family are allowed to take benefit of this scheme."
+  ],
+  "definitions_seen": [
+   "Number of students from the same family who have already taken benefit of this scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_benefit_availed_for_same_tiatr_under_other_scheme",
+   "x_times_benefit_taken_under_scheme",
+   "x_availed_it_department_benefit"
+  ]
+ },
+ {
+  "key": "new:studying_in_ug_pg_degree_at_du_department_institution_centre",
+  "display_name": "Studying in UG/PG degree at University of Delhi department/institution/centre",
+  "definition": "Whether the student is enrolled in any UG or PG degree program at a Department, Institution, or Centre of the University of Delhi.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "studying in UG/PG Degree program at DU Department/Institution/Centre"
+  ],
+  "related_but_distinct": [
+   "is_student",
+   "x_pursuing_eligible_degree"
+  ],
+  "verification": "Enrollment records or bonafide certificate from University of Delhi",
+  "source_scheme_ids": [
+   1757
+  ],
+  "source_evidence": [
+   "The student should be studying in any UG/ PG Degree program at a Department/ Institution/Centre of University of Delhi."
+  ],
+  "definitions_seen": [
+   "Whether the student is enrolled in any UG or PG degree program at a Department, Institution, or Centre of the University of Delhi."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_course_is_recognized_diploma_degree_from_govt_institution_or_du_constituent_college",
+   "x_research_centre_is_rd_or_university_department",
+   "x_is_university_department_or_centre_dedicated_to_performing_arts"
+  ]
+ },
+ {
+  "key": "new:teaching_research_experience_years",
+  "display_name": "Teaching and Research Experience in Years",
+  "definition": "The number of years of experience in teaching and research combined.",
+  "data_type": "integer",
+  "unit": "years",
+  "values": [],
+  "synonyms": [
+   "research experience",
+   "teaching experience"
+  ],
+  "related_but_distinct": [
+   "x_has_five_years_full_time_teaching_experience",
+   "x_has_one_year_experience_or_training"
+  ],
+  "verification": "Service certificate or appointment letters from previous institutions.",
+  "source_scheme_ids": [
+   581
+  ],
+  "source_evidence": [
+   "at least 10 year of experience in teaching and research"
+  ],
+  "definitions_seen": [
+   "The number of years of experience in teaching and research combined."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:co_coordinator_teaching_research_experience_years"
+  ],
+  "similar_existing_custom": [
+   "x_has_publication_and_research_experience",
+   "x_has_two_years_teaching_experience_or_mphil",
+   "x_has_three_years_graduate_teaching_experience"
+  ]
+ },
+ {
+  "key": "new:textile_manufacturing_processing_unit",
+  "display_name": "Textile manufacturing/processing unit",
+  "definition": "The unit is engaged in manufacturing and processing of textiles, apparel and technical textiles products.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [],
+  "related_but_distinct": [
+   "is_textile_unit",
+   "occupation"
+  ],
+  "verification": "Industrial licence, Udyam registration, or Directorate of Textiles certificate",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "Industries in the manufacturing and processing of textiles, apparel and technical textiles products."
+  ],
+  "definitions_seen": [
+   "The unit is engaged in manufacturing and processing of textiles, apparel and technical textiles products."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_textile_unit",
+   "x_eligible_textile_activity",
+   "x_is_undergraduate_student_or_personnel_in_technical_textiles"
+  ]
+ },
+ {
+  "key": "new:total_loan_amount_all_banks",
+  "display_name": "Total loan amount from all banks",
+  "definition": "Aggregate amount of loan for all eligible purposes taken from all banks together.",
+  "data_type": "integer",
+  "unit": "INR",
+  "values": [],
+  "synonyms": [
+   "total amount of loan for all eligible purposes from all banks taken together"
+  ],
+  "related_but_distinct": [
+   "x_aggregate_loan_not_exceeding_maximum_limit",
+   "x_total_loan_within_fixed_ceiling"
+  ],
+  "verification": "Bank loan statements or sanction letters from all lending banks",
+  "source_scheme_ids": [
+   733
+  ],
+  "source_evidence": [
+   "total amount of loan for all eligible purposes from all banks taken together shall not exceed the ceiling fixed for individuals"
+  ],
+  "definitions_seen": [
+   "Aggregate amount of loan for all eligible purposes taken from all banks together."
+  ],
+  "confidence": 0.85,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_total_loan_within_fixed_ceiling",
+   "x_loan_quantum_for_project_construction",
+   "x_loan_amount_minimum"
+  ]
+ },
+ {
+  "key": "new:unit_operational_during_tourism_policy_2025_tenure",
+  "display_name": "Unit operational during Tourism Policy 2025 tenure",
+  "definition": "Whether the unit is established and operationalized during the operative tenure of the Tourism Policy 2025.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "Tourism Policy 2025 operative tenure"
+  ],
+  "related_but_distinct": [
+   "x_project_operational_during_policy_tenure"
+  ],
+  "verification": "Establishment and operationalization dates within policy tenure",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "established and operationalized during the operative tenure of the Tourism Policy 2025"
+  ],
+  "definitions_seen": [
+   "Whether the unit is established and operationalized during the operative tenure of the Tourism Policy 2025."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_project_operational_during_policy_tenure",
+   "x_is_fpo_shg_cooperative_existing_entrepreneur_or_new_odop_unit",
+   "x_is_newly_established_sugar_cooperative_factory"
+  ]
+ },
+ {
+  "key": "new:unit_sector_type",
+  "display_name": "Unit sector type",
+  "definition": "The sector in which the unit operates: private, co-operative, joint, or State Government owned/managed.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "co-operative",
+   "joint",
+   "private",
+   "state_government_owned_or_managed"
+  ],
+  "synonyms": [],
+  "related_but_distinct": [
+   "x_unit_sector_private_coop_joint_state_govt"
+  ],
+  "verification": "Registration certificate or incorporation documents",
+  "source_scheme_ids": [
+   817
+  ],
+  "source_evidence": [
+   "private sector, co-operative sector, joint sector as also companies/undertakings owned or managed by the State Government"
+  ],
+  "definitions_seen": [
+   "The sector in which the unit operates: private, co-operative, joint, or State Government owned/managed."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_unit_sector_private_coop_joint_state_govt",
+   "x_is_eligible_ownership_type",
+   "x_is_eligible_sector"
+  ]
+ },
+ {
+  "key": "new:valid_bicycle_purchase_bill",
+  "display_name": "Valid bicycle purchase bill",
+  "definition": "Whether the bicycle has a valid bill of purchase.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "valid bill of purchase"
+  ],
+  "related_but_distinct": [
+   "documents_available",
+   "has_pan_card"
+  ],
+  "verification": "Original purchase bill for the bicycle.",
+  "source_scheme_ids": [
+   3018
+  ],
+  "source_evidence": [
+   "The bicycle should have a valid bill of purchase"
+  ],
+  "definitions_seen": [
+   "Whether the bicycle has a valid bill of purchase."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_application_within_six_months_of_bill",
+   "x_has_certified_bill_of_purchase",
+   "x_has_gst_paid_bill_for_fishing_nets"
+  ]
+ },
+ {
+  "key": "new:way_side_amenity_model",
+  "display_name": "Way Side Amenity model",
+  "definition": "The model under which the Way Side Amenity unit is established: Green Field or Franchise.",
+  "data_type": "enum",
+  "unit": null,
+  "values": [
+   "franchise",
+   "green_field"
+  ],
+  "synonyms": [
+   "Franchise Model",
+   "Green Field Model"
+  ],
+  "related_but_distinct": [
+   "x_is_tourism_project_unit_or_expansion"
+  ],
+  "verification": "Project proposal or site approval documents",
+  "source_scheme_ids": [
+   2059
+  ],
+  "source_evidence": [
+   "Green Field Model or a Franchise Model"
+  ],
+  "definitions_seen": [
+   "The model under which the Way Side Amenity unit is established: Green Field or Franchise."
+  ],
+  "confidence": 0.95,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_is_green_or_specified_orange_category",
+   "x_in_white_or_green_pollution_category",
+   "x_is_existing_or_new_unit"
+  ]
+ },
+ {
+  "key": "new:won_kala_academy_group_a_tiatr_competition",
+  "display_name": "Won Kala Academy Group 'A' tiatr Competition",
+  "definition": "Whether the tiatr won 1st, 2nd or 3rd prize in Kala Academy Group 'A' tiatr Competition.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "won 1st, 2nd or 3rd prize in Kala Academy Group 'A' tiatr Competition"
+  ],
+  "related_but_distinct": [
+   "x_participates_in_kala_academy_tiatr_competition",
+   "x_previous_competition_winner"
+  ],
+  "verification": "Prize certificate or result sheet from Kala Academy Group 'A' tiatr Competition",
+  "source_scheme_ids": [
+   2159
+  ],
+  "source_evidence": [
+   "won 1st, 2nd or 3rd prize in Kala Academy Group &#39;A&#39; tiatr Competition"
+  ],
+  "definitions_seen": [
+   "Whether the tiatr won 1st, 2nd or 3rd prize in Kala Academy Group 'A' tiatr Competition."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:won_kala_academy_group_b_tiatr_competition"
+  ],
+  "similar_existing_custom": [
+   "x_previous_competition_winner",
+   "x_participates_in_kala_academy_tiatr_competition",
+   "x_is_director_or_producer_of_award_winning_tiatr"
+  ]
+ },
+ {
+  "key": "new:won_kala_academy_group_b_tiatr_competition",
+  "display_name": "Won Kala Academy Group 'B' tiatr Competition",
+  "definition": "Whether the tiatr won 1st, 2nd or 3rd prize in Kala Academy Group 'B' tiatr Competition.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "won 1st, 2nd or 3rd prize in Kala Academy Group 'B' tiatr Competition"
+  ],
+  "related_but_distinct": [
+   "x_participates_in_kala_academy_tiatr_competition",
+   "x_previous_competition_winner"
+  ],
+  "verification": "Prize certificate or result sheet from Kala Academy Group 'B' tiatr Competition",
+  "source_scheme_ids": [
+   2159
+  ],
+  "source_evidence": [
+   "won 1st, 2nd or 3rd prize in Kala Academy Group &#39;B&#39; tiatr Competition"
+  ],
+  "definitions_seen": [
+   "Whether the tiatr won 1st, 2nd or 3rd prize in Kala Academy Group 'B' tiatr Competition."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:won_kala_academy_group_a_tiatr_competition"
+  ],
+  "similar_existing_custom": [
+   "x_previous_competition_winner",
+   "x_participates_in_kala_academy_tiatr_competition",
+   "x_is_director_or_producer_of_award_winning_tiatr"
+  ]
+ },
+ {
+  "key": "new:won_tiatr_academy_childrens_tiatr_competition",
+  "display_name": "Won Tiatr Academy of Goa Children's Tiatr Competition",
+  "definition": "Whether the tiatr won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Children's Tiatr Competition.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Children's Tiatr Competition"
+  ],
+  "related_but_distinct": [
+   "x_participates_in_kala_academy_tiatr_competition",
+   "x_previous_competition_winner"
+  ],
+  "verification": "Prize certificate or result sheet from Tiatr Academy of Goa Children's Tiatr Competition",
+  "source_scheme_ids": [
+   2159
+  ],
+  "source_evidence": [
+   "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Children&#39;s Tiatr Competition"
+  ],
+  "definitions_seen": [
+   "Whether the tiatr won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Children's Tiatr Competition."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:won_tiatr_academy_popular_tiatr_competition"
+  ],
+  "similar_existing_custom": [
+   "x_previous_competition_winner",
+   "x_is_director_or_producer_of_award_winning_tiatr",
+   "x_participates_in_kala_academy_tiatr_competition"
+  ]
+ },
+ {
+  "key": "new:won_tiatr_academy_popular_tiatr_competition",
+  "display_name": "Won Tiatr Academy of Goa Popular Tiatr Competition",
+  "definition": "Whether the tiatr won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition"
+  ],
+  "related_but_distinct": [
+   "x_participates_in_kala_academy_tiatr_competition",
+   "x_previous_competition_winner"
+  ],
+  "verification": "Prize certificate or result sheet from Tiatr Academy of Goa Popular Tiatr Competition",
+  "source_scheme_ids": [
+   2159
+  ],
+  "source_evidence": [
+   "won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition"
+  ],
+  "definitions_seen": [
+   "Whether the tiatr won 1st, 2nd or 3rd prize in Tiatr Academy of Goa Popular Tiatr Competition."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [
+   "new:won_tiatr_academy_childrens_tiatr_competition"
+  ],
+  "similar_existing_custom": [
+   "x_previous_competition_winner",
+   "x_is_director_or_producer_of_award_winning_tiatr",
+   "x_participates_in_kala_academy_tiatr_competition"
+  ]
+ },
+ {
+  "key": "new:x_family_member_govt_or_semi_govt_employed",
+  "display_name": "Family member employed in government or semi-government organization",
+  "definition": "Whether any family member of the applicant is employed in a government or semi-government organization.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "family member govt or semi-govt employed",
+   "government employee in family"
+  ],
+  "related_but_distinct": [
+   "govt_employee_in_family",
+   "is_government_employee"
+  ],
+  "verification": "Employment certificate or declaration",
+  "source_scheme_ids": [
+   3579
+  ],
+  "source_evidence": [
+   "family members should not be employed in government or semi-government organizations"
+  ],
+  "definitions_seen": [
+   "Whether any family member of the applicant is employed in a government or semi-government organization."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_family_member_govt_or_semi_govt_employed",
+   "x_is_semi_government_employee",
+   "x_employed_in_autonomous_or_semi_government"
+  ]
+ },
+ {
+  "key": "new:x_fishcopfed_fisherman_insurance_component_only",
+  "display_name": "FISHCOPFED fisherman limited to insurance component only",
+  "definition": "Whether a fisherman under FISHCOPFED is restricted to availing funds under the insurance component only",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "FISHCOPFED insurance only",
+   "insurance component only for FISHCOPFED"
+  ],
+  "related_but_distinct": [
+   "is_fisherman",
+   "x_is_marine_fisherman_operating_under_state_ut_and_fishcopfed"
+  ],
+  "verification": "FISHCOPFED membership records or scheme documentation",
+  "source_scheme_ids": [
+   3883
+  ],
+  "source_evidence": [
+   "fishermen under FISHCOPFED can avail of funds available under the insurance component only"
+  ],
+  "definitions_seen": [
+   "Whether a fisherman under FISHCOPFED is restricted to availing funds under the insurance component only"
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_fishcopfed_fisherman_insurance_component_only",
+   "x_is_marine_fisherman_operating_under_state_ut_and_fishcopfed",
+   "x_utilize_funds_as_agreed"
+  ]
+ },
+ {
+  "key": "new:x_qualifies_as_any_eligible_category",
+  "display_name": "Qualifies as any eligible category",
+  "definition": "Applicant qualifies as any one of the listed eligible categories under the internship scheme.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "meets any eligible criterion",
+   "qualifies as any one of the following"
+  ],
+  "related_but_distinct": [
+   "x_enrolled_in_recognized_institution_india_or_abroad",
+   "x_pursuing_eligible_pg_course",
+   "x_pursuing_law_or_law_graduate",
+   "x_pursuing_pg_law_or_research_scholar_law"
+  ],
+  "verification": "Documentary proof of enrollment or degree in an eligible course/category.",
+  "source_scheme_ids": [
+   1926
+  ],
+  "source_evidence": [
+   "The applicant should qualify as ANY ONE of the following -"
+  ],
+  "definitions_seen": [
+   "Applicant qualifies as any one of the listed eligible categories under the internship scheme."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_belongs_to_underprivileged_family_category",
+   "x_qualifies_for_mbpy_category",
+   "x_qualifies_under_talent_category"
+  ]
+ },
+ {
+  "key": "new:x_received_other_scheme_benefits_except_training",
+  "display_name": "Received benefits from other schemes except training",
+  "definition": "Whether the applicant or their family members have received benefits from other government schemes, excluding training programs.",
+  "data_type": "boolean",
+  "unit": null,
+  "values": [],
+  "synonyms": [
+   "other scheme benefit receipt",
+   "received other scheme benefits"
+  ],
+  "related_but_distinct": [
+   "has_received_benefits_from_another_government_scheme_for_the_same_purpose",
+   "x_received_similar_benefit_from_other_department"
+  ],
+  "verification": "Declaration or scheme benefit records",
+  "source_scheme_ids": [
+   3579
+  ],
+  "source_evidence": [
+   "must not have received benefits from other schemes, except training programs"
+  ],
+  "definitions_seen": [
+   "Whether the applicant or their family members have received benefits from other government schemes, excluding training programs."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_received_other_scheme_benefits_except_training",
+   "x_has_received_benefits_from_another_government_scheme_for_the_same_purpose",
+   "x_receives_other_aicte_or_govt_benefits"
+  ]
+ },
+ {
+  "key": "new:year_of_study_in_eligible_bachelors_course",
+  "display_name": "Year of study in eligible bachelor's course",
+  "definition": "The current year of study of the applicant within an eligible B.Tech/BE course.",
+  "data_type": "integer",
+  "unit": "years",
+  "values": [],
+  "synonyms": [
+   "current year of B.Tech/BE",
+   "pre-final/final year"
+  ],
+  "related_but_distinct": [
+   "current_course",
+   "education_status",
+   "year_of_study"
+  ],
+  "verification": "Bonafide student certificate or enrolment record from the recognized university/institution.",
+  "source_scheme_ids": [
+   3144
+  ],
+  "source_evidence": [
+   "studying in the 3rd / 4th year (Final or pre-final) in B.Tech / BE course of any discipline"
+  ],
+  "definitions_seen": [
+   "The current year of study of the applicant within an eligible B.Tech/BE course."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_completed_bachelors_or_studying_final_year",
+   "x_studying_eligible_bachelors_final_year",
+   "x_completed_eligible_bachelors_degree"
+  ]
+ },
+ {
+  "key": "new:years_service_left_in_university",
+  "display_name": "Years of service left in the university",
+  "definition": "The number of years of service the applicant has left in the university from the date of application submission.",
+  "data_type": "integer",
+  "unit": "years",
+  "values": [],
+  "synonyms": [
+   "service left in university",
+   "years of service remaining"
+  ],
+  "related_but_distinct": [
+   "x_scientist_mentor_years_service_left",
+   "x_years_service_left"
+  ],
+  "verification": "Service records or certificate from the university",
+  "source_scheme_ids": [
+   4338
+  ],
+  "source_evidence": [
+   "The applicant should have a minimum of 10 years of service left in the University from the date of submission of his / her application"
+  ],
+  "definitions_seen": [
+   "The number of years of service the applicant has left in the university from the date of application submission."
+  ],
+  "confidence": 0.9,
+  "review_status": "pending_review",
+  "possible_duplicates": [],
+  "similar_existing_custom": [
+   "x_years_service_left",
+   "x_service_left_years",
+   "x_scientist_mentor_years_service_left"
+  ]
+ }
+]

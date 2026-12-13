@@ -1,0 +1,70 @@
+{"scheme_id": 3144, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "description", "S3": "description", "S4": "irrelevant", "S5": "description",
+  "S6": "description", "S7": "description", "S8": "description", "S9": "irrelevant", "S10": "description",
+  "S11": "post_approval_obligation", "S12": "irrelevant", "S13": "description", "S14": "description", "S15": "irrelevant",
+  "S16": "eligibility_condition", "S17": "eligibility_condition", "S18": "eligibility_condition", "S19": "eligibility_condition", "S20": "eligibility_condition",
+  "S21": "eligibility_condition", "S22": "eligibility_condition", "S23": "eligibility_condition", "S24": "irrelevant", "S25": "eligibility_condition",
+  "S26": "ambiguous", "S27": "irrelevant", "S28": "irrelevant", "S29": "irrelevant", "S30": "irrelevant",
+  "S31": "benefit", "S32": "benefit", "S33": "irrelevant", "S34": "benefit", "S35": "benefit",
+  "S36": "benefit", "S37": "benefit", "S38": "benefit", "S39": "benefit", "S40": "benefit",
+  "S41": "benefit", "S42": "irrelevant", "S43": "irrelevant", "S44": "irrelevant", "S45": "benefit",
+  "S46": "benefit", "S47": "irrelevant", "S48": "benefit", "S49": "benefit", "S50": "benefit",
+  "S51": "benefit", "S52": "benefit", "S53": "benefit", "S54": "benefit", "S55": "benefit",
+  "S56": "irrelevant", "S57": "irrelevant", "S58": "irrelevant", "S59": "benefit", "S60": "benefit",
+  "S61": "irrelevant", "S62": "benefit", "S63": "benefit", "S64": "benefit", "S65": "benefit",
+  "S66": "benefit", "S67": "benefit", "S68": "benefit", "S69": "benefit", "S70": "benefit",
+  "S71": "benefit", "S72": "irrelevant", "S73": "benefit", "S74": "benefit", "S75": "post_approval_obligation",
+  "S76": "post_approval_obligation", "S77": "benefit", "S78": "post_approval_obligation", "S79": "irrelevant", "S80": "benefit",
+  "S81": "application_instruction", "S82": "irrelevant", "S83": "application_instruction", "S84": "irrelevant", "S85": "eligibility_condition",
+  "S86": "application_instruction", "S87": "eligibility_condition", "S88": "application_instruction", "S89": "irrelevant", "S90": "irrelevant",
+  "S91": "irrelevant", "S92": "irrelevant", "S93": "irrelevant", "S94": "eligibility_condition", "S95": "application_instruction",
+  "S96": "eligibility_condition"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S16"], "evidence_quote": "should be a citizen of India", "concept": "applicant is an Indian citizen", "attribute_key": "is_citizen", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S17"], "evidence_quote": "should be a bonafide student", "concept": "applicant is a bonafide student", "attribute_key": "is_student", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S17"], "evidence_quote": "of any recognized University/ Institution within India or abroad", "concept": "student's university/institution (in India or abroad) is recognised", "attribute_key": "custom:enrolled_at_recognised_university_or_institution", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S19"], "evidence_quote": "B.Tech / BE course of any discipline", "concept": "current course is B.Tech or BE (any discipline)", "attribute_key": "current_course", "operator": "in", "value": ["B.Tech", "BE"], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S19"], "evidence_quote": "studying in the 3rd / 4th year (Final or pre-final)", "concept": "current year of study is 3rd or 4th (pre-final or final)", "attribute_key": "year_of_study", "operator": "in", "value": [3, 4], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S19"], "evidence_quote": "secured a minimum of 60% marks (GPA avg of 6.0) in all prior semester examinations", "concept": "marks secured in all prior semester examinations (60% or GPA average 6.0)", "attribute_key": "custom:prior_semester_marks_percentage", "operator": "greater_than_or_equal", "value": 60, "unit": "percent", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G7", "type": "inclusion", "statement_ids": ["S20"], "evidence_quote": "having completed/ appeared in the term-end exams of the 1st year/2nd semester of their post-graduate programme", "concept": "post-graduate student who has completed or appeared in the 1st-year / 2nd-semester term-end exams", "attribute_key": "custom:completed_or_appeared_pg_first_year_exams", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G8", "type": "inclusion", "statement_ids": ["S20"], "evidence_quote": "pursuing research/ PhD", "concept": "applicant is pursuing research or a PhD", "attribute_key": "custom:pursuing_research_or_phd", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G9", "type": "inclusion", "statement_ids": ["S20"], "evidence_quote": "secured not less than 60% or equivalent marks in Graduation", "concept": "marks secured in graduation (60% or equivalent)", "attribute_key": "custom:graduation_marks_percentage", "operator": "greater_than_or_equal", "value": 60, "unit": "percent", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G10", "type": "inclusion", "statement_ids": ["S21"], "evidence_quote": "appeared in the final exam", "concept": "applicant has appeared in the final exam of graduation/PG", "attribute_key": "custom:appeared_in_final_exam_graduation_or_pg", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G11", "type": "inclusion", "statement_ids": ["S21"], "evidence_quote": "just completed Graduation/PG", "concept": "applicant has just completed graduation or post-graduation", "attribute_key": "custom:recently_completed_graduation_or_pg", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G12", "type": "inclusion", "statement_ids": ["S21"], "evidence_quote": "waiting for admission to higher studies or job", "concept": "applicant is waiting for admission to higher studies or for a job", "attribute_key": "custom:awaiting_higher_studies_admission_or_job", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G13", "type": "inclusion", "statement_ids": ["S22"], "evidence_quote": "secured 60 % or more cumulative marks in all the years/semesters of their graduation/ post-graduation till the date of application", "concept": "cumulative marks across all years/semesters of graduation/post-graduation up to the application date", "attribute_key": "custom:cumulative_marks_percentage_graduation_or_pg", "operator": "greater_than_or_equal", "value": 60, "unit": "percent", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G14", "type": "inclusion", "statement_ids": ["S23"], "evidence_quote": "The period between the month of declaration of the result of the final exam and the desired month of the internship should not exceed six months", "concept": "months between declaration of the final-exam result and the desired internship month", "attribute_key": "custom:months_between_final_result_and_internship_start", "operator": "less_than_or_equal", "value": 6, "unit": "months", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G15", "type": "inclusion", "statement_ids": ["S25"], "evidence_quote": "must be registered for a PhD at an Indian institution", "concept": "applicant (fellowship) is registered for a PhD at an Indian institution", "attribute_key": "custom:registered_for_phd_at_indian_institution", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G16", "type": "inclusion", "statement_ids": ["S85", "S87", "S94", "S96"], "evidence_quote": "Candidates applying for a 1-year Internship", "concept": "applicant is applying for a 1-year internship", "attribute_key": "custom:applying_for_one_year_internship", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G17", "type": "inclusion", "statement_ids": ["S85", "S87", "S94", "S96"], "evidence_quote": "should apply within 6 months from the completion of the final exam", "concept": "months elapsed between completion of the final exam and the application", "attribute_key": "custom:months_since_final_exam_completion", "operator": "less_than_or_equal", "value": 6, "unit": "months", "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "OR", "items": [
+   {"op": "AND", "items": [
+     "G1", "G2", "G3",
+     {"op": "OR", "items": [
+       {"op": "AND", "items": ["G4", "G5", "G6"]},
+       {"op": "AND", "items": [{"op": "OR", "items": ["G7", "G8"]}, "G9"]},
+       {"op": "AND", "items": [{"op": "OR", "items": ["G10", "G11"]}, "G12", "G13", "G14"]}
+     ]},
+     {"op": "OR", "items": [{"op": "NOT", "items": ["G16"]}, "G17"]}
+   ]},
+   "G15"
+ ]},
+ "custom_attributes": [
+  {"key": "custom:enrolled_at_recognised_university_or_institution", "definition": "Applicant is a student of a recognised university or institution (in India or abroad)", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:prior_semester_marks_percentage", "definition": "Marks secured in all prior semester examinations of the current degree, as a percentage (GPA 6.0 treated as 60%)", "data_type": "number", "unit": "percent", "values": null},
+  {"key": "custom:completed_or_appeared_pg_first_year_exams", "definition": "Applicant has completed or appeared in the term-end exams of the 1st year / 2nd semester of a post-graduate programme", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:pursuing_research_or_phd", "definition": "Applicant is currently pursuing research or a PhD", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:graduation_marks_percentage", "definition": "Marks (or equivalent) secured in graduation, as a percentage", "data_type": "number", "unit": "percent", "values": null},
+  {"key": "custom:appeared_in_final_exam_graduation_or_pg", "definition": "Applicant has appeared in the final exam of graduation or post-graduation", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:recently_completed_graduation_or_pg", "definition": "Applicant has just completed graduation or post-graduation", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:awaiting_higher_studies_admission_or_job", "definition": "Applicant is waiting for admission to higher studies or for a job", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:cumulative_marks_percentage_graduation_or_pg", "definition": "Cumulative marks across all years/semesters of graduation or post-graduation up to the application date, as a percentage", "data_type": "number", "unit": "percent", "values": null},
+  {"key": "custom:months_between_final_result_and_internship_start", "definition": "Number of months from the month the final-exam result was declared to the desired month of internship", "data_type": "integer", "unit": "months", "values": null},
+  {"key": "custom:registered_for_phd_at_indian_institution", "definition": "Applicant is registered for a PhD at an Indian institution", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:applying_for_one_year_internship", "definition": "Applicant is applying for an internship of one year duration", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:months_since_final_exam_completion", "definition": "Months elapsed between completion of the final exam and the date of application", "data_type": "integer", "unit": "months", "values": null}
+ ],
+ "notes": "Two tracks: Internship (citizen AND bonafide student of a recognised institution AND any one of A/B/C, S18) OR Fellowship (PhD registration at an Indian institution, S25). Option C (S21-S23) is kept literally under the bonafide-student requirement, as the text still calls these candidates 'students'. The 1-year-internship application window (S85 and duplicates) is encoded as a conditional on the internship track. S26 lists fellowship duration and subject areas; whether the applicant's PhD field must match is unclear, so it is labelled ambiguous and not encoded."}

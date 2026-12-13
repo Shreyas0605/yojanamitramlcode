@@ -1,0 +1,1 @@
+{"logic_nodes": [{"node_id": "N1", "op": "AND", "children": ["C1", "C2", "C3", "C4", "N2", "N3"]}, {"node_id": "N2", "op": "NOT", "children": ["C5"]}, {"node_id": "N3", "op": "NOT", "children": ["N4"]}, {"node_id": "N4", "op": "AND", "children": ["C6", "C7"]}], "logic_root": "N1"}

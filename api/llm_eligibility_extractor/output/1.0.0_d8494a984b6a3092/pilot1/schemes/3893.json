@@ -1,0 +1,79 @@
+{
+ "scheme_id": 3893,
+ "scheme_name": "Atal Pension Yojana",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 8324 (char 8323)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting ',' delimiter: line 1 column 8324 (char 8323)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 87,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3893,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:04:12",
+    "ok": true,
+    "input_tokens": 7638,
+    "output_tokens": 16000,
+    "latency_s": 168.4,
+    "attempts": 2,
+    "raw": "3893_extraction_1796197023944.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:07:03",
+    "ok": true,
+    "input_tokens": 7681,
+    "output_tokens": 16000,
+    "latency_s": 127.32,
+    "attempts": 1,
+    "raw": "3893_extraction_repair_1796197151268.json"
+   }
+  ],
+  "input_tokens": 15319,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1496,
+  "target_audience": 48,
+  "eligibility": 519,
+  "exclusions": 126,
+  "benefits": 2220,
+  "application_process": 3726
+ }
+}

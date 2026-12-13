@@ -1,0 +1,59 @@
+{
+  "audit_package": "v0.5.0 independent deterministic extractor accuracy audit",
+  "test_run": {
+    "command": "py -3 -X utf8 -m unittest discover -s deterministic_extractor/tests -v",
+    "result": "passed",
+    "tests_run": 14,
+    "failures": 0,
+    "errors": 0
+  },
+  "benchmark_run": {
+    "command": "py -3 -X utf8 -m deterministic_extractor.benchmark",
+    "real_scheme_cases": 50,
+    "synthetic_cases": 50,
+    "logic_cases": 18,
+    "reported_fixed_case_scores": {
+      "real_scheme_classification_accuracy": 1.0,
+      "real_scheme_attribute_recall": 1.0,
+      "condition_precision": 1.0,
+      "condition_recall": 1.0,
+      "operator_value_negation_exact": 1.0,
+      "synthetic_attribute_recall": 1.0,
+      "custom_attribute_mapping_accuracy": 1.0,
+      "custom_attribute_dedup_accuracy": 1.0,
+      "negation_accuracy": 1.0,
+      "logic_accuracy": 1.0,
+      "condition_kind_accuracy": 1.0
+    },
+    "errors": [],
+    "interpretation": "Curated regression fixture only; not held out, not a full-document benchmark, not general catalogue accuracy."
+  },
+  "full_v0_5_run": {
+    "complete": true,
+    "schemes_expected": 4411,
+    "schemes_processed": 4411,
+    "failed_schemes": 0,
+    "condition_records": 109343,
+    "unresolved_atoms": 85647,
+    "legacy_rows": 21521,
+    "legacy_attached_to_catalogue": 21470,
+    "legacy_rows_for_absent_scheme_ids": 51,
+    "processing_errors": 0,
+    "output_hashes_valid": true,
+    "duration_seconds": 160.566
+  },
+  "audit_checks": {
+    "source_classification_mismatches": 34557,
+    "source_classification_mismatch_denominator": 109343,
+    "source_classification_mismatch_rate": 0.31604217919757094,
+    "kind_label_mismatches": 887,
+    "sampled_schemes": 200,
+    "sample_selection": "fixed-seed stratified: 20 schemes in each of 10 topical strata",
+    "source_statements_compared_on_sample": 12217,
+    "source_text_or_span_mismatches": 0,
+    "fully_manually_annotated_schemes": 0,
+    "condition_precision_recall_f1": "not measured against independent manual gold",
+    "attribute_accuracy": "not measured against independent manual gold"
+  },
+  "scope": "No production code/database/catalogue changes. No v0.5.0 outputs regenerated or overwritten. No v0.6.0 changes. The 200-scheme source sample was selected and mechanically checked for text/span preservation; full manual condition-by-condition gold annotation remains incomplete."
+}

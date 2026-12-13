@@ -1,0 +1,917 @@
+{
+ "scheme_id": 3143,
+ "scheme_name": "Student Internship Programme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should not be more than 25 years of age.",
+   "source_start": 36,
+   "source_end": 90,
+   "statement_ids": [
+    "S24"
+   ],
+   "condition_text": "Applicant age is at most 25 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute age exactly matches the concept, unit (years) and data type (integer).",
+   "operator": "less_than_or_equal",
+   "value": 25,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "Candidates pursuing under graduation/ post-graduation / research in any discipline from recognized, reputed institutions, with stellar academic record are eligible to apply.",
+   "source_start": 378,
+   "source_end": 551,
+   "statement_ids": [
+    "S4",
+    "S25"
+   ],
+   "condition_text": "Applicant is pursuing under graduation, post-graduation or research in any discipline from a recognized, reputed institution.",
+   "attribute_key": "new:pursuing_ug_pg_research_recognized_reputed_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers pursuing under graduation/post-graduation/research from recognized reputed institutions; this is a distinct reusable concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "with stellar academic record",
+   "source_start": 500,
+   "source_end": 528,
+   "statement_ids": [
+    "S4",
+    "S25"
+   ],
+   "condition_text": "Applicant has a stellar academic record.",
+   "attribute_key": "x_good_academic_record",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom attribute x_good_academic_record exactly matches the concept 'good academic record throughout' as boolean.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": null,
+   "source_text": "The internship will not constitute a regular job or appointment of any nature in the office of CAG of India or the Indian Audit & Accounts Department, nor is it in the nature of a relationship of employer and employee between the CAG of India and the SI.",
+   "source_start": null,
+   "source_end": null,
+   "statement_ids": [
+    "S34",
+    "S35"
+   ],
+   "condition_text": "The internship constitutes a regular job or appointment, or an employer-employee relationship with CAG.",
+   "attribute_key": "new:internship_is_regular_job_or_employment_relationship",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers whether an internship is a regular job or employer-employee relationship; this is a distinct reusable boolean concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "not_found",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "priority",
+   "source_section": "description",
+   "source_text": "skills in Information Technology (IT)",
+   "source_start": 581,
+   "source_end": 618,
+   "statement_ids": [
+    "S5",
+    "S27"
+   ],
+   "condition_text": "Applicant possesses skills in Information Technology (IT).",
+   "attribute_key": "new:x_has_it_skills",
+   "attribute_status": "unresolved",
+   "attribute_reason": "Matches custom attribute x_has_it_skills exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "priority",
+   "source_section": "eligibility",
+   "source_text": "Information Communication Technology (ICT) with good communication and interpersonal skills.",
+   "source_start": 363,
+   "source_end": 455,
+   "statement_ids": [
+    "S7",
+    "S28"
+   ],
+   "condition_text": "Applicant possesses skills in Information Communication Technology (ICT) with good communication and interpersonal skills.",
+   "attribute_key": "new:x_has_ict_and_communication_skills",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or existing custom attribute covers combined ICT plus communication/interpersonal skills.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "will sign a Secrecy and Non-Disclosure Agreement before reporting for the internship",
+   "source_start": 805,
+   "source_end": 889,
+   "statement_ids": [
+    "S8",
+    "S30"
+   ],
+   "condition_text": "The intern must sign a Secrecy and Non-Disclosure Agreement before reporting for the internship.",
+   "attribute_key": "new:signs_secrecy_and_non_disclosure_agreement",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers signing a Secrecy and Non-Disclosure Agreement; the closest custom key x_agrees_to_sign_nda is about an NDA generally, but this statement specifically requires a Secrecy and Non-Disclosure Agreement before reporting, so a new general boolean attribute is proposed.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The working hours of the SI shall be same as regular timing of this office",
+   "source_start": 665,
+   "source_end": 739,
+   "statement_ids": [
+    "S31"
+   ],
+   "condition_text": "The intern's working hours shall be the same as the regular timing of the office.",
+   "attribute_key": "new:working_hours_same_as_regular_office_timing",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute covers working hours matching regular office timing; this is a distinct boolean eligibility requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "The SI shall not be entitled to any kind of leave",
+   "source_start": 741,
+   "source_end": 790,
+   "statement_ids": [
+    "S32"
+   ],
+   "condition_text": "The intern is not entitled to any kind of leave.",
+   "attribute_key": "new:entitled_to_any_kind_of_leave",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute covers leave entitlement; this is a distinct boolean exclusion condition.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C9",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "No extra remuneration shall be allowed for working beyond office hours or on Saturdays/Sundays/Gazetted Holidays",
+   "source_start": 798,
+   "source_end": 910,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "No extra remuneration shall be allowed for working beyond office hours or on Saturdays, Sundays, or Gazetted Holidays.",
+   "attribute_key": "new:extra_remuneration_for_beyond_hours_or_holidays",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute covers extra remuneration for work beyond office hours or on holidays; this is a distinct boolean exclusion condition.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_gap_C10",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C4"
+     }
+    ]
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "node_id": "N_gap_C9",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C9"
+     }
+    ]
+   },
+   {
+    "node_id": "N_gap_C10",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C10"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:pursuing_ug_pg_research_recognized_reputed_institution",
+   "display_name": "Pursuing under graduation/post-graduation/research from recognized reputed institution",
+   "definition": "Whether the applicant is currently pursuing under graduation, post-graduation or research in any discipline from a recognized, reputed institution.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "pursuing under graduation/ post-graduation / research in any discipline from recognized, reputed institutions"
+   ],
+   "related_but_distinct": [
+    "education_status",
+    "is_student",
+    "institution_type",
+    "current_course"
+   ],
+   "verification": "Enrollment certificate or bonafide certificate from the recognized, reputed institution.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "Candidates pursuing under graduation/ post-graduation / research in any discipline from recognized, reputed institutions, with stellar academic record are eligible to apply."
+   ]
+  },
+  {
+   "key": "new:internship_is_regular_job_or_employment_relationship",
+   "display_name": "Internship is a regular job or employment relationship",
+   "definition": "Whether the internship constitutes a regular job or appointment of any nature, or an employer-employee relationship with the CAG of India.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "regular job or appointment",
+    "relationship of employer and employee"
+   ],
+   "related_but_distinct": [
+    "employment_status",
+    "work_sector",
+    "is_government_employee"
+   ],
+   "verification": "Internship terms and appointment letter; absence of regular employment contract.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "The internship will not constitute a regular job or appointment of any nature in the office of CAG of India or the Indian Audit & Accounts Department, nor is it in the nature of a relationship of employer and employee between the CAG of India and the SI."
+   ]
+  },
+  {
+   "key": "new:x_has_ict_and_communication_skills",
+   "display_name": "Has ICT and communication/interpersonal skills",
+   "definition": "Applicant possesses skills in Information Communication Technology (ICT) together with good communication and interpersonal skills.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "ICT skills with good communication and interpersonal skills"
+   ],
+   "related_but_distinct": [
+    "new:x_has_it_skills",
+    "x_has_it_skills"
+   ],
+   "verification": "Self-declaration or supporting certificates in the application form.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "Information Communication Technology (ICT) with good communication and interpersonal skills."
+   ]
+  },
+  {
+   "key": "new:signs_secrecy_and_non_disclosure_agreement",
+   "display_name": "Signs Secrecy and Non-Disclosure Agreement",
+   "definition": "Whether the applicant agrees to sign a Secrecy and Non-Disclosure Agreement before reporting for the internship.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "signs NDA",
+    "signs secrecy agreement"
+   ],
+   "related_but_distinct": [
+    "x_agrees_to_sign_nda",
+    "x_furnish_declaration_of_secrecy_before_internship"
+   ],
+   "verification": "Signed Secrecy and Non-Disclosure Agreement",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "will sign a Secrecy and Non-Disclosure Agreement before reporting for the internship"
+   ]
+  },
+  {
+   "key": "new:working_hours_same_as_regular_office_timing",
+   "display_name": "Working Hours Same as Regular Office Timing",
+   "definition": "Whether the intern's working hours are the same as the regular timing of the office.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "works regular office hours"
+   ],
+   "related_but_distinct": [],
+   "verification": "Internship terms or office timing policy",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "The working hours of the SI shall be same as regular timing of this office"
+   ]
+  },
+  {
+   "key": "new:entitled_to_any_kind_of_leave",
+   "display_name": "Entitled to Any Kind of Leave",
+   "definition": "Whether the intern is entitled to any kind of leave during the internship.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "leave entitlement"
+   ],
+   "related_but_distinct": [],
+   "verification": "Internship terms or leave policy",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "The SI shall not be entitled to any kind of leave"
+   ]
+  },
+  {
+   "key": "new:extra_remuneration_for_beyond_hours_or_holidays",
+   "display_name": "Extra Remuneration for Beyond Hours or Holidays",
+   "definition": "Whether extra remuneration is allowed for working beyond office hours or on Saturdays, Sundays, or Gazetted Holidays.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "overtime pay",
+    "holiday pay"
+   ],
+   "related_but_distinct": [],
+   "verification": "Internship terms or remuneration policy",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "No extra remuneration shall be allowed for working beyond office hours or on Saturdays/Sundays/Gazetted Holidays"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C4",
+  "C9",
+  "C10"
+ ],
+ "exceptions": [],
+ "priorities": [
+  "C5",
+  "C6"
+ ],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S42",
+    "S43",
+    "S44",
+    "S49"
+   ],
+   "text": "Visit the link https://docs.google.com/forms/d/e/1FAIpQLSc2YalGsTbVe-QcpxPotewRiqrVi-GZQKWg40DWhP_Q-mDqBQ/viewform to apply for this programme."
+  },
+  {
+   "statement_ids": [
+    "S45",
+    "S50"
+   ],
+   "text": "Fill in all the details of the form and submit."
+  },
+  {
+   "statement_ids": [
+    "S46",
+    "S47",
+    "S48",
+    "S51"
+   ],
+   "text": "Visit the official website of CAG for obtaining latest updates regarding this programme."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S11",
+    "S41"
+   ],
+   "text": "At the end of the internship, an Experience Certificate / Recommendatory letter shall be given."
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "text": "Token remuneration is ₹12,000/- (all inclusive) per month, per intern which will be paid on satisfactory completion of their internship and on submission of their Report/Paper."
+  },
+  {
+   "statement_ids": [
+    "S38",
+    "S39"
+   ],
+   "text": "Interns will be provided with the necessary logistics support, i.e. office space and computer with internet facility."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S8",
+    "S30"
+   ],
+   "text": "The Student Intern (SI) shall be subject to the laws of secrecy of the country and will sign a Secrecy and Non-Disclosure Agreement before reporting for the internship."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Interns will have to present to the concerned Head of the Functional Wing/Head of the Field office a Report/Paper on the assigned subject at the end of the internship."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "The working hours of the SI shall be same as regular timing of this office."
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "The SI shall not be entitled to any kind of leave."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "priority",
+  "S6": "priority",
+  "S7": "priority",
+  "S8": "post_approval_obligation",
+  "S9": "post_approval_obligation",
+  "S10": "description",
+  "S11": "benefit",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "description",
+  "S17": "description",
+  "S18": "description",
+  "S19": "description",
+  "S20": "description",
+  "S21": "description",
+  "S22": "description",
+  "S23": "description",
+  "S24": "eligibility_condition",
+  "S25": "eligibility_condition",
+  "S26": "priority",
+  "S27": "priority",
+  "S28": "priority",
+  "S29": "description",
+  "S30": "post_approval_obligation",
+  "S31": "post_approval_obligation",
+  "S32": "post_approval_obligation",
+  "S33": "description",
+  "S34": "exclusion",
+  "S35": "exclusion",
+  "S36": "description",
+  "S37": "benefit",
+  "S38": "benefit",
+  "S39": "benefit",
+  "S40": "description",
+  "S41": "benefit",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S5",
+    "S6",
+    "S7",
+    "S26",
+    "S27",
+    "S28"
+   ],
+   "reason": "Preferred attributes (IT & ICT skills, good communication and interpersonal skills) are stated as preferences, not mandatory eligibility conditions; no threshold or verification is specified."
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "reason": "Statement about no extra remuneration for working beyond office hours or on Saturdays/Sundays/Gazetted Holidays does not define an eligibility condition."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C5: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C6: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "independent reviewer sees no requirement in ['S5', 'S7'] (cited by the extraction)",
+   "C5: new attribute new:x_has_it_skills has no proposal",
+   "C4: evidence not_found"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S5",
+     "S6",
+     "S7",
+     "S26",
+     "S27",
+     "S28",
+     "S33"
+    ],
+    "findings": [
+     {
+      "statement_id": "S5",
+      "verdict": "missing_condition",
+      "explanation": "States a preferred attribute (IT skills) that is not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "Fragment of the sentence split across S5–S7; not an independent condition."
+     },
+     {
+      "statement_id": "S7",
+      "verdict": "missing_condition",
+      "explanation": "States a preferred attribute (ICT skills with good communication and interpersonal skills) that is not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "not_a_condition",
+      "explanation": "Section header only; contains no condition."
+     },
+     {
+      "statement_id": "S27",
+      "verdict": "missing_condition",
+      "explanation": "Duplicate of S5; states a preferred attribute (IT skills) that is not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S28",
+      "verdict": "missing_condition",
+      "explanation": "Duplicate of S7; states a preferred attribute (ICT skills with good communication and interpersonal skills) that is not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S33",
+      "verdict": "not_a_condition",
+      "explanation": "Describes remuneration rules (no extra pay for overtime/weekends/holidays), not an eligibility, exclusion, exception, or priority condition."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S8",
+     "S9",
+     "S19",
+     "S20",
+     "S21",
+     "S30",
+     "S31",
+     "S32",
+     "S33",
+     "S37"
+    ],
+    "findings": [
+     {
+      "statement_id": "S8",
+      "verdict": "missing_condition",
+      "explanation": "S8 requires signing a Secrecy and Non-Disclosure Agreement before reporting, which is an eligibility condition not covered by any extracted condition. S30 duplicates S8 but is also not cited by any extracted condition. C1-C6 cover age, education, academic record, IT/ICT skills, and the non-employment nature of the internship, but not the NDA/secrecy requirement."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "S9 is a post-approval obligation (submitting a Report/Paper at the end of the internship), not an eligibility condition."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "not_a_condition",
+      "explanation": "S19 states that no TA/DA will be paid for attending interviews; this is a benefit/allowance exclusion, not an eligibility condition."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "S20 lists perks and facilities that are not admissible; this is a benefit exclusion, not an eligibility condition."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "not_a_condition",
+      "explanation": "S21 states that no compensation is payable in case of death, injury or illness during the internship; this is a benefit/exclusion clause, not an eligibility condition."
+     },
+     {
+      "statement_id": "S30",
+      "verdict": "missing_condition",
+      "explanation": "S30 is a duplicate of S8 and requires signing a Secrecy and Non-Disclosure Agreement before reporting; this eligibility condition is not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S31",
+      "verdict": "missing_condition",
+      "explanation": "S31 requires the intern's working hours to be the same as regular office timing; this is an eligibility condition not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S32",
+      "verdict": "missing_condition",
+      "explanation": "S32 states the intern shall not be entitled to any kind of leave; this is an eligibility condition not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S33",
+      "verdict": "missing_condition",
+      "explanation": "S33 states no extra remuneration shall be allowed for working beyond office hours or on weekends/holidays; this is an eligibility condition not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S37",
+      "verdict": "not_a_condition",
+      "explanation": "S37 states the token remuneration amount and payment conditions; this is a benefit, not an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 17,
+   "omitted": [
+    "S8",
+    "S9",
+    "S19",
+    "S20",
+    "S21",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S37"
+   ],
+   "omitted_after_gap": [
+    "S9",
+    "S19",
+    "S20",
+    "S21",
+    "S37"
+   ],
+   "unsupported": [
+    "S5",
+    "S7"
+   ]
+  },
+  "label_counts": {
+   "description": 20,
+   "eligibility_condition": 3,
+   "priority": 6,
+   "post_approval_obligation": 5,
+   "benefit": 5,
+   "exclusion": 2,
+   "application_instruction": 10
+  }
+ },
+ "coverage": {
+  "statements": 51,
+  "classified": 51,
+  "condition_statements": 11,
+  "condition_statements_cited": 9,
+  "unresolved_items": 7
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3143,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:35:29",
+    "ok": true,
+    "input_tokens": 6785,
+    "output_tokens": 2568,
+    "latency_s": 67.17,
+    "attempts": 4,
+    "raw": "3143_extraction_1796202414535.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:36:54",
+    "ok": true,
+    "input_tokens": 7076,
+    "output_tokens": 770,
+    "latency_s": 6.99,
+    "attempts": 3,
+    "raw": "3143_gap_review_1796202434219.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:37:14",
+    "ok": true,
+    "input_tokens": 1637,
+    "output_tokens": 756,
+    "latency_s": 27.58,
+    "attempts": 2,
+    "raw": "3143_blind_review_1796202464814.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:37:44",
+    "ok": true,
+    "input_tokens": 7383,
+    "output_tokens": 1881,
+    "latency_s": 16.18,
+    "attempts": 1,
+    "raw": "3143_gap_review_1796202481001.json"
+   }
+  ],
+  "input_tokens": 22881,
+  "output_tokens": 5975,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 2175,
+  "target_audience": 48,
+  "eligibility": 911,
+  "exclusions": 271,
+  "benefits": 464,
+  "application_process": 956
+ }
+}

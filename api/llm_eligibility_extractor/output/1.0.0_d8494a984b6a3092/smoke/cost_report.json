@@ -1,0 +1,29 @@
+{
+ "by_provider_model_purpose": [
+  {
+   "calls": 1,
+   "failed_calls": 0,
+   "input_tokens": 5916,
+   "output_tokens": 13322,
+   "latency_s": 118.85,
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "purpose": "extraction",
+   "usd": 0.0
+  }
+ ],
+ "total_usd": 0.0,
+ "per_scheme": {
+  "input_tokens": 5916.0,
+  "output_tokens": 13322.0,
+  "calls": 1.0,
+  "usd": 0.0,
+  "latency_s": 118.85
+ },
+ "prices_usd_per_mtok": {
+  "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": [
+   0.0,
+   0.0
+  ]
+ }
+}

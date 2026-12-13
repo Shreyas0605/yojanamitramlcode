@@ -1,0 +1,577 @@
+{
+ "scheme_id": 3018,
+ "scheme_name": "Shramyogi Cycle Subsidy Scheme- Gujarat Labour Welfare Board",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Labourers (Shramyogi) should be employed for the last one year in a factory/institute in the state of Gujarat.",
+   "source_start": 3,
+   "source_end": 113,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Labourer is employed for the last one year in a factory/institute in Gujarat",
+   "attribute_key": "new:employed_in_factory_institute_gujarat_one_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers employment in a factory/institute in Gujarat for one year.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Labourers who have been regularly contributing to the Labour Welfare Fund will be eligible for this scheme.",
+   "source_start": 120,
+   "source_end": 227,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Labourer has been regularly contributing to the Labour Welfare Fund",
+   "attribute_key": "x_lwf_contributions_regularly_received",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry match for regular Labour Welfare Fund contributions.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Assistance will be given only on the newly purchased cycle.",
+   "source_start": 234,
+   "source_end": 293,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Cycle is newly purchased",
+   "attribute_key": "x_newly_purchased_cycle",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry match for newly purchased cycle.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Application has to be made within 6 (six) months from the date mentioned in the bicycle purchase bill.",
+   "source_start": 300,
+   "source_end": 402,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Application made within six months from bicycle purchase bill date",
+   "attribute_key": "x_application_within_six_months_of_bill",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry match for application within six months of bicycle purchase bill date.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "This scheme can be availed only once during the employment period.",
+   "source_start": 409,
+   "source_end": 475,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Scheme availed only once during employment period",
+   "attribute_key": "new:availed_scheme_once_during_employment_period",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers availing a scheme once during employment period.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The bicycle should have a valid bill of purchase.",
+   "source_start": 490,
+   "source_end": 539,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Bicycle has a valid bill of purchase",
+   "attribute_key": "new:bicycle_has_valid_purchase_bill",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers a valid bicycle purchase bill.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Bill should have the name of the beneficiary, the shopkeeper&amp;#39;s GST number, cycle chassis number, chassis should not be less than 22 inches.",
+   "source_start": 540,
+   "source_end": 687,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Bill has beneficiary name, shopkeeper GST number, cycle chassis number, and chassis not less than 22 inches",
+   "attribute_key": "new:bill_has_required_details_and_chassis_at_least_22_inches",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers bill details and chassis size.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "chassis unit not specified; assumed inches",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "In case of a bill with incomplete details, assistance amount will not be given.",
+   "source_start": 688,
+   "source_end": 767,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Bill has incomplete details",
+   "attribute_key": "new:bill_has_incomplete_details",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers bill completeness.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C8"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:employed_in_factory_institute_gujarat_one_year",
+   "display_name": "Employed in factory/institute in Gujarat for one year",
+   "definition": "Applicant is a labourer employed for the last one year in a factory or institute in the state of Gujarat.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "is_government_employee",
+    "is_farmer"
+   ],
+   "verification": "Employment certificate or factory/institute records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3018
+   ],
+   "source_evidence": [
+    "Labourers (Shramyogi) should be employed for the last one year in a factory/institute in the state of Gujarat."
+   ]
+  },
+  {
+   "key": "new:availed_scheme_once_during_employment_period",
+   "display_name": "Availed scheme once during employment period",
+   "definition": "Applicant has not previously availed this scheme during their employment period.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "x_one_application_per_person",
+    "x_one_application_per_financial_year"
+   ],
+   "verification": "Scheme records or self-declaration",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3018
+   ],
+   "source_evidence": [
+    "This scheme can be availed only once during the employment period."
+   ]
+  },
+  {
+   "key": "new:bicycle_has_valid_purchase_bill",
+   "display_name": "Bicycle has valid purchase bill",
+   "definition": "The bicycle possesses a valid bill of purchase.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "documents_available"
+   ],
+   "verification": "Valid bill of purchase",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3018
+   ],
+   "source_evidence": [
+    "The bicycle should have a valid bill of purchase."
+   ]
+  },
+  {
+   "key": "new:bill_has_required_details_and_chassis_at_least_22_inches",
+   "display_name": "Bill has required details and chassis at least 22 inches",
+   "definition": "Purchase bill includes beneficiary name, shopkeeper GST number, cycle chassis number, and chassis size not less than 22 inches.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "documents_available"
+   ],
+   "verification": "Purchase bill inspection",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3018
+   ],
+   "source_evidence": [
+    "Bill should have the name of the beneficiary, the shopkeeper&amp;#39;s GST number, cycle chassis number, chassis should not be less than 22 inches."
+   ]
+  },
+  {
+   "key": "new:bill_has_incomplete_details",
+   "display_name": "Bill has incomplete details",
+   "definition": "Purchase bill lacks required details such as beneficiary name, GST number, or chassis number.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "new:bill_has_required_details_and_chassis_at_least_22_inches"
+   ],
+   "verification": "Purchase bill inspection",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3018
+   ],
+   "source_evidence": [
+    "In case of a bill with incomplete details, assistance amount will not be given."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C8"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Aadhaar Card Number"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Labour Welfare Fund Account Number"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "all the relevant documents"
+  },
+  {
+   "statement_ids": [
+    "S46"
+   ],
+   "text": "all the relevant documents"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "Visit the Sanman Portal: https://sanman.gujarat.gov.in/"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "On the home page, under the tab ‘Citizen Login’, click on ‘Please Register Here’"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Enter Aadhaar Card Number, select user type, and enter Labour Welfare Fund Account Number"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Click on ‘Fetch’ & verify the details"
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Enter user details and Password"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "Login through User ID and Password after successful registration"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "Select the scheme and read the instructions carefully"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "Fill out the application form and upload all the relevant documents"
+  },
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "text": "Agree with the Rules & Regulations and submit the application form"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Assistance of ₹1,500/- as a subsidy towards the purchase of a bicycle"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "exclusion",
+  "S13": "description",
+  "S14": "benefit",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "Final decision authority with Welfare Commissioner does not define a checkable eligibility condition."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 7,
+   "exclusion": 1,
+   "benefit": 1,
+   "application_instruction": 35
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 49,
+  "classified": 49,
+  "condition_statements": 8,
+  "condition_statements_cited": 8,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3018,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:50:32",
+    "ok": true,
+    "input_tokens": 5894,
+    "output_tokens": 3153,
+    "latency_s": 28.76,
+    "attempts": 4,
+    "raw": "3018_extraction_1796199688592.json"
+   },
+   {
+    "scheme_id": 3018,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:51:28",
+    "ok": true,
+    "input_tokens": 2135,
+    "output_tokens": 13,
+    "latency_s": 0.84,
+    "attempts": 1,
+    "raw": "3018_independent_review_1796199689882.json"
+   }
+  ],
+  "input_tokens": 8029,
+  "output_tokens": 3166,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 361,
+  "target_audience": 48,
+  "eligibility": 903,
+  "benefits": 119,
+  "application_process": 1871
+ }
+}

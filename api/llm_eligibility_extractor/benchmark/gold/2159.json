@@ -1,0 +1,29 @@
+{"scheme_id": 2159, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "description", "S3": "benefit", "S4": "eligibility_condition", "S5": "description",
+  "S6": "application_instruction", "S7": "description", "S8": "eligibility_condition", "S9": "eligibility_condition", "S10": "eligibility_condition",
+  "S11": "eligibility_condition", "S12": "eligibility_condition", "S13": "irrelevant", "S14": "post_approval_obligation", "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation", "S17": "post_approval_obligation", "S18": "irrelevant", "S19": "benefit", "S20": "benefit",
+  "S21": "benefit", "S22": "benefit", "S23": "irrelevant", "S24": "benefit", "S25": "irrelevant",
+  "S26": "benefit", "S27": "benefit", "S28": "irrelevant", "S29": "application_instruction", "S30": "irrelevant",
+  "S31": "irrelevant", "S32": "irrelevant", "S33": "application_instruction", "S34": "application_instruction", "S35": "irrelevant",
+  "S36": "application_instruction", "S37": "application_instruction", "S38": "application_instruction", "S39": "application_instruction", "S40": "application_instruction",
+  "S41": "application_instruction", "S42": "application_instruction", "S43": "application_instruction", "S44": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S8", "S4", "S9", "S10", "S11", "S12"], "evidence_quote": "must be the director/producer of a tiatr", "concept": "applicant is the director or producer of the tiatr", "attribute_key": "custom:role_in_award_winning_tiatr", "operator": "in", "value": ["director", "producer"], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S8", "S4"], "evidence_quote": "that has won 1st, 2nd or 3rd place", "concept": "position won by the tiatr in the competition", "attribute_key": "custom:tiatr_competition_position", "operator": "in", "value": [1, 2, 3], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S9"], "evidence_quote": "Tiatr Academy of Goa Popular Tiatr Competition", "concept": "the prize was won in the Tiatr Academy of Goa Popular Tiatr Competition", "attribute_key": "custom:tiatr_award_competition", "operator": "equals", "value": "tiatr_academy_of_goa_popular_tiatr_competition", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S10"], "evidence_quote": "Kala Academy Group 'A' tiatr Competition", "concept": "the prize was won in the Kala Academy Group 'A' Tiatr Competition", "attribute_key": "custom:tiatr_award_competition", "operator": "equals", "value": "kala_academy_group_a_tiatr_competition", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S11"], "evidence_quote": "Kala Academy Group 'B' tiatr Competition", "concept": "the prize was won in the Kala Academy Group 'B' Tiatr Competition", "attribute_key": "custom:tiatr_award_competition", "operator": "equals", "value": "kala_academy_group_b_tiatr_competition", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S12"], "evidence_quote": "Tiatr Academy of Goa Children's Tiatr Competition", "concept": "the prize was won in the Tiatr Academy of Goa Children's Tiatr Competition", "attribute_key": "custom:tiatr_award_competition", "operator": "equals", "value": "tiatr_academy_of_goa_childrens_tiatr_competition", "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G7", "type": "inclusion", "statement_ids": ["S4"], "evidence_quote": "must submit self-attested copies of Aadhaar", "concept": "applicant has an Aadhaar (self-attested copy mandatory with the application)", "attribute_key": "has_aadhaar", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G8", "type": "inclusion", "statement_ids": ["S4"], "evidence_quote": "Permanent Account Number Card", "concept": "applicant has a PAN card (self-attested copy mandatory with the application)", "attribute_key": "has_pan_card", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": ["G1", "G2", {"op": "OR", "items": ["G3", "G4", "G5", "G6"]}, "G7", "G8"]},
+ "custom_attributes": [
+  {"key": "custom:role_in_award_winning_tiatr", "definition": "Applicant's role in the award-winning tiatr", "data_type": "enum", "unit": null, "values": ["director", "producer", "other"]},
+  {"key": "custom:tiatr_competition_position", "definition": "Place (1st, 2nd, 3rd, ...) won by the applicant's tiatr in the competition", "data_type": "integer", "unit": null, "values": null},
+  {"key": "custom:tiatr_award_competition", "definition": "Competition in which the applicant's tiatr won its place", "data_type": "enum", "unit": null, "values": ["tiatr_academy_of_goa_popular_tiatr_competition", "kala_academy_group_a_tiatr_competition", "kala_academy_group_b_tiatr_competition", "tiatr_academy_of_goa_childrens_tiatr_competition", "other"]}
+ ],
+ "notes": "Applicant must be director/producer of a tiatr placed 1st/2nd/3rd in one of four named competitions (S8-S12). No time window for the competition win (e.g. latest edition) is stated. Aadhaar and PAN are encoded as conditions because S4 states the applicant 'must submit' self-attested copies of both. S14-S17 are post-selection performance conditions (obligations), not eligibility."}

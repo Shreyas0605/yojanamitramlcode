@@ -1,0 +1,71 @@
+{
+  "scheme_id": 1053,
+  "annotator": "annotator-B",
+  "statements": {
+    "S1": "irrelevant",
+    "S2": "eligibility_condition",
+    "S3": "description",
+    "S4": "description",
+    "S5": "benefit",
+    "S6": "description",
+    "S7": "eligibility_condition",
+    "S8": "benefit",
+    "S9": "irrelevant",
+    "S10": "application_instruction",
+    "S11": "application_instruction",
+    "S12": "irrelevant",
+    "S13": "application_instruction",
+    "S14": "irrelevant",
+    "S15": "application_instruction",
+    "S16": "irrelevant",
+    "S17": "application_instruction",
+    "S18": "application_instruction",
+    "S19": "application_instruction",
+    "S20": "application_instruction",
+    "S21": "application_instruction",
+    "S22": "application_instruction",
+    "S23": "application_instruction",
+    "S24": "application_instruction"
+  },
+  "conditions": [
+    {
+      "id": "G1",
+      "type": "inclusion",
+      "statement_ids": ["S7"],
+      "evidence_quote": "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+      "concept": "applicant is a construction worker registered with the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+      "attribute_key": "is_bocw_registered",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G2",
+      "type": "inclusion",
+      "statement_ids": ["S2"],
+      "evidence_quote": "construction workers who have undergone skill upgradation training",
+      "concept": "applicant has undergone the Board's skill upgradation training in a construction trade (e.g. masonry, electrical, plumbing)",
+      "attribute_key": "custom:completed_skill_upgradation_training",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    }
+  ],
+  "logic": {"op": "AND", "items": ["G1", "G2"]},
+  "custom_attributes": [
+    {
+      "key": "custom:completed_skill_upgradation_training",
+      "definition": "Applicant has completed skill upgradation training in a construction trade such as masonry, electrical work or plumbing",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    }
+  ],
+  "notes": "The training requirement appears in the description (S2), the title ('to their Trained Workers') and the benefit line S8 ('provided to trained workers'); the eligibility list only states BOCW registration. Trades listed are examples ('such as'), so no trade restriction is encoded. S1 'The A.P.' is a sentence fragment."
+}

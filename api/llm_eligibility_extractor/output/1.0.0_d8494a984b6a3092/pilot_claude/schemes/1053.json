@@ -1,0 +1,377 @@
+{
+ "scheme_id": 1053,
+ "scheme_name": "Supply of Tool Kits to their Trained Workers",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "source_start": 28,
+   "source_end": 137,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant must be a construction worker registered with the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "new:bocw_welfare_board",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard 'is_bocw_registered' does not identify the specific State board, and the registry key x_registered_with_apbocwwb is the Arunachal Pradesh board (and has a value in its name). Proposed general enum naming the State BOCW Welfare Board of registration.",
+   "operator": "equals",
+   "value": "andhra_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "who have undergone skill upgradation training",
+   "source_start": 177,
+   "source_end": 222,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "The worker must have undergone skill upgradation training (in trades such as masonry, electrical work or plumbing).",
+   "attribute_key": "new:completed_skill_upgradation_training",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry attribute records completion of a skill upgradation training; proposed a boolean for this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "Stated only in the scheme description and title ('trained workers'); the trades listed (masonry, electrical, plumbing) are examples, and the text does not say who must have conducted the training.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:bocw_welfare_board",
+   "display_name": "BOCW Welfare Board of registration",
+   "definition": "The State or Union Territory Building and Other Construction Workers Welfare Board with which the person is registered as a construction worker beneficiary; 'none' if not registered with any board.",
+   "data_type": "enum",
+   "values": [
+    "andhra_pradesh",
+    "arunachal_pradesh",
+    "assam",
+    "bihar",
+    "chhattisgarh",
+    "goa",
+    "gujarat",
+    "haryana",
+    "himachal_pradesh",
+    "jharkhand",
+    "karnataka",
+    "kerala",
+    "madhya_pradesh",
+    "maharashtra",
+    "manipur",
+    "meghalaya",
+    "mizoram",
+    "nagaland",
+    "odisha",
+    "punjab",
+    "rajasthan",
+    "sikkim",
+    "tamil_nadu",
+    "telangana",
+    "tripura",
+    "uttar_pradesh",
+    "uttarakhand",
+    "west_bengal",
+    "andaman_and_nicobar_islands",
+    "chandigarh",
+    "dadra_and_nagar_haveli_and_daman_and_diu",
+    "delhi",
+    "jammu_and_kashmir",
+    "ladakh",
+    "lakshadweep",
+    "puducherry",
+    "none"
+   ],
+   "unit": null,
+   "synonyms": [
+    "BOCWWB registration",
+    "construction workers welfare board registration",
+    "labour card board"
+   ],
+   "related_but_distinct": [
+    "is_bocw_registered",
+    "is_construction_worker",
+    "state"
+   ],
+   "verification": "BOCW Welfare Board registration / identity card (labour card) issued by the State board",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board"
+   ]
+  },
+  {
+   "key": "new:completed_skill_upgradation_training",
+   "display_name": "Completed skill upgradation training",
+   "definition": "The worker has undergone a skill upgradation training programme in a construction trade (e.g. masonry, electrical, plumbing).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "trained worker",
+    "skill upgradation training completed",
+    "skill training certificate holder"
+   ],
+   "related_but_distinct": [
+    "education_level",
+    "is_construction_worker"
+   ],
+   "verification": "Training completion certificate issued by the Welfare Board or the training provider",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "who have undergone skill upgradation training"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S9",
+    "S10",
+    "S11",
+    "S19",
+    "S20"
+   ],
+   "text": "Visit the A.P. Building & Other Construction Workers Welfare Board office during office hours and request a hard copy of the prescribed application form from the designated staff."
+  },
+  {
+   "statement_ids": [
+    "S12",
+    "S13",
+    "S21"
+   ],
+   "text": "Fill in all mandatory fields of the application form and attach copies of all mandatory documents (self-attested if required)."
+  },
+  {
+   "statement_ids": [
+    "S14",
+    "S15",
+    "S22"
+   ],
+   "text": "Submit the duly filled and signed application form with documents to the Assistant Labour Officer / Assistant Commissioner of Labour."
+  },
+  {
+   "statement_ids": [
+    "S16",
+    "S17",
+    "S18",
+    "S23",
+    "S24"
+   ],
+   "text": "Obtain a receipt or acknowledgement showing the date and time of submission and a unique identification number (if applicable)."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5",
+    "S8"
+   ],
+   "text": "A free toolkit valued at Rs 2,000 is provided to each trained worker."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "eligibility_condition",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S6",
+     "S8"
+    ],
+    "findings": [
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "Portal metadata saying the scheme targets individuals; it adds no checkable restriction beyond the applicant being an individual registered worker (C1)."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "already_covered",
+      "explanation": "States the benefit (free toolkits) and that recipients are trained workers; the 'trained' requirement is already captured by C2 (completed skill upgradation training)."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 3,
+   "omitted": [
+    "S6",
+    "S8"
+   ],
+   "omitted_after_gap": [
+    "S6",
+    "S8"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 2,
+   "benefit": 2,
+   "application_instruction": 16
+  }
+ },
+ "coverage": {
+  "statements": 24,
+  "classified": 24,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1053,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:12",
+    "ok": true,
+    "input_tokens": 6067,
+    "output_tokens": 1512,
+    "latency_s": 0.06,
+    "attempts": 1,
+    "raw": "1053_extraction_1796212092926.json"
+   },
+   {
+    "scheme_id": 1053,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:18:13",
+    "ok": true,
+    "input_tokens": 940,
+    "output_tokens": 132,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1053_blind_review_1796212093214.json"
+   },
+   {
+    "scheme_id": 1053,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:13",
+    "ok": true,
+    "input_tokens": 6231,
+    "output_tokens": 134,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1053_gap_review_1796212093239.json"
+   },
+   {
+    "scheme_id": 1053,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:13",
+    "ok": true,
+    "input_tokens": 1092,
+    "output_tokens": 23,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1053_logic_reconstruction_1796212093276.json"
+   }
+  ],
+  "input_tokens": 14330,
+  "output_tokens": 1801,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 515,
+  "target_audience": 48,
+  "eligibility": 138,
+  "benefits": 55,
+  "application_process": 1775
+ }
+}

@@ -1,0 +1,787 @@
+{
+ "scheme_id": 3234,
+ "scheme_name": "Agnipath Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a citizen of India.",
+   "source_start": 3,
+   "source_end": 44,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The applicant must be a citizen of India.",
+   "attribute_key": "is_citizen",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for Indian citizenship.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 1.0,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 17.5 to 23 years",
+   "source_start": 107,
+   "source_end": 131,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "For the 2022 intake, the age of the applicant should be between 17.5 and 23 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for age in years.",
+   "operator": "between",
+   "value": [
+    17.5,
+    23
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "For the 2022 intake",
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 17.5 to 21 years",
+   "source_start": 196,
+   "source_end": 220,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "For subsequent intakes, the age of the applicant should be between 17.5 and 21 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for age in years.",
+   "operator": "between",
+   "value": [
+    17.5,
+    21
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "For subsequent intakes",
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must fulfill the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force.",
+   "source_start": 228,
+   "source_end": 377,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "The applicant must fulfill the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force.",
+   "attribute_key": "new:fulfills_service_standards",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers combined educational, physical and medical standards set by the armed forces.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Agniveers will meet the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades.",
+   "source_start": 1224,
+   "source_end": 1369,
+   "statement_ids": [
+    "S27"
+   ],
+   "condition_text": "The applicant must meet the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades.",
+   "attribute_key": "new:meets_medical_eligibility_conditions",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers medical eligibility conditions for armed forces enrolment by category/trade.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The educational qualification for Agniveers will remain as in vogue for enrollment in various categories.",
+   "source_start": 1383,
+   "source_end": 1488,
+   "statement_ids": [
+    "S28"
+   ],
+   "condition_text": "The applicant must meet the educational qualification in vogue for enrollment in various categories.",
+   "attribute_key": "new:meets_educational_qualification_in_vogue",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers educational qualification as in vogue for enrollment in various categories.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "not the officer level",
+   "source_start": 59,
+   "source_end": 80,
+   "statement_ids": [
+    "S29"
+   ],
+   "condition_text": "The scheme is not applicable at the officer level.",
+   "attribute_key": "new:applies_at_officer_level",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers whether the scheme applies at the officer level.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     }
+    ]
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C7"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:fulfills_service_standards",
+   "display_name": "Fulfills service standards",
+   "definition": "Whether the applicant fulfills the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "education_level",
+    "is_disabled",
+    "disability_percentage"
+   ],
+   "verification": "Certificates and medical examination records from the respective armed forces.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "The applicant must fulfill the educational qualifications and physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force."
+   ]
+  },
+  {
+   "key": "new:meets_medical_eligibility_conditions",
+   "display_name": "Meets medical eligibility conditions",
+   "definition": "Whether the applicant meets the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "is_disabled",
+    "disability_percentage",
+    "has_critical_illness"
+   ],
+   "verification": "Medical fitness certificate from armed forces medical authorities.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "Agniveers will meet the medical eligibility conditions laid down for enrolment in the armed forces as applicable to respective categories/trades."
+   ]
+  },
+  {
+   "key": "new:meets_educational_qualification_in_vogue",
+   "display_name": "Meets educational qualification in vogue",
+   "definition": "Whether the applicant meets the educational qualification as in vogue for enrollment in various categories of the armed forces.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "education_level",
+    "education_status",
+    "current_course"
+   ],
+   "verification": "Educational certificates as prescribed by the respective armed forces.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "The educational qualification for Agniveers will remain as in vogue for enrollment in various categories."
+   ]
+  },
+  {
+   "key": "new:applies_at_officer_level",
+   "display_name": "Applies at officer level",
+   "definition": "Whether the applicant is applying at the officer level (as opposed to soldier/jawan level).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "occupation",
+    "is_government_employee"
+   ],
+   "verification": "Application category or rank applied for.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3234
+   ],
+   "source_evidence": [
+    "not the officer level"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Each ‘Agniveer’ will be required to formally accept all terms and conditions of the AGNIPATH Scheme."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "For personnel below the age of 18 years, the enrolment form will need to be signed by the parents/guardians, in accordance with extant provisions."
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "Enrolment will be undertaken through an online centralized system for all three services with specialized rallies and campus interviews from recognized technical institutes such as Industrial Training Institutes and National Skills Qualifications Framework, among others."
+  },
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "text": "Enrolment will be based on an ‘All India All Class’ basis."
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "text": "The candidates will be recruited as per the existing pattern of selection into the Armed Forces."
+  },
+  {
+   "statement_ids": [
+    "S47"
+   ],
+   "text": "Indian Army: https://joinindianarmy.nic.in/BRAVOUserLogin.htm"
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "text": "Indian Navy: https://www.joinindiannavy.gov.in/en/page/agniveer-ways-to-join.html"
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "text": "Indian Air Force: https://indianairforce.nic.in/agniveer/"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "Agniveers will be given an attractive customized monthly package along with Risk and Hardship allowances as applicable in the three services."
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S32"
+   ],
+   "text": "On completion of the engagement period of four years, Agniveers will be paid a one-time ‘SevaNidhi’ package which shall comprise their contribution including accrued interest thereon and a matching contribution from the Government equal to the accumulated amount of their contribution including interest. Year-wise: 1st Year package ₹30,000 (in-hand ₹21,000, corpus contribution ₹9,000, GoI contribution ₹9,000); 2nd Year ₹33,000 (in-hand ₹23,100, corpus ₹9,900, GoI ₹9,900); 3rd Year ₹36,500 (in-hand ₹25,580, corpus ₹10,950, GoI ₹10,950); 4th Year ₹40,000 (in-hand ₹28,000, corpus ₹12,000, GoI ₹12,000). Total contribution in Agniveer Corpus Fund after four years ₹5.02 Lakh (applicant) and ₹5.02 Lakh (GoI). Exit After 4 Year: ₹11.71 Lakh as SevaNidhi Package (including interest accumulated as per applicable interest rates). The ‘Seva Nidhi’ will be exempt from Income Tax."
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "There shall be no entitlement to gratuity and pensionary benefits."
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "Agniveers will be provided non-contributory Life Insurance Cover of ₹48 lakh for the duration of their engagement period in the Indian Armed Forces."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "description",
+  "S17": "description",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "description",
+  "S23": "description",
+  "S24": "description",
+  "S25": "description",
+  "S26": "description",
+  "S27": "eligibility_condition",
+  "S28": "eligibility_condition",
+  "S29": "exclusion",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S27",
+    "S28"
+   ],
+   "reason": "Educational, physical, medical standards and educational qualification are referenced to armed forces norms 'as in vogue' / 'set by' the services; specific thresholds are not stated in the scheme text."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S8",
+     "S9",
+     "S11",
+     "S12",
+     "S13",
+     "S14",
+     "S15",
+     "S16",
+     "S22",
+     "S24",
+     "S25",
+     "S26",
+     "S33",
+     "S36",
+     "S37"
+    ],
+    "findings": [
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Accepting terms and conditions is an enrolment step or obligation, not an eligibility requirement."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "Parental signature for minors is an application instruction/document requirement, not an eligibility condition."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Describes an opportunity to apply after exit; it does not state a requirement for initial eligibility."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "not_a_condition",
+      "explanation": "Describes a benefit (certificate of skills), not an eligibility condition."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Describes post-service selection for permanent enrolment, not initial eligibility."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "States no right to selection; it is a disclaimer about post-service selection, not an eligibility condition."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "States jurisdiction of selection; not an eligibility condition."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "not_a_condition",
+      "explanation": "Describes availability of regular cadre enrolment after engagement period; not an initial eligibility condition."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "already_covered",
+      "explanation": "Four-year enrolment period is already captured by existing conditions C1-C7."
+     },
+     {
+      "statement_id": "S24",
+      "verdict": "already_covered",
+      "explanation": "Opportunity to apply for permanent enrolment after four years is already covered."
+     },
+     {
+      "statement_id": "S25",
+      "verdict": "already_covered",
+      "explanation": "Centralized consideration and 25% batch limit for permanent enrolment are already covered."
+     },
+     {
+      "statement_id": "S26",
+      "verdict": "already_covered",
+      "explanation": "Exclusive jurisdiction of selection is already covered."
+     },
+     {
+      "statement_id": "S33",
+      "verdict": "not_a_condition",
+      "explanation": "No gratuity and pensionary benefits is a benefit exclusion, not an eligibility condition."
+     },
+     {
+      "statement_id": "S36",
+      "verdict": "not_a_condition",
+      "explanation": "'All India All Class' basis describes the enrolment scope, not an eligibility condition."
+     },
+     {
+      "statement_id": "S37",
+      "verdict": "not_a_condition",
+      "explanation": "Recruitment pattern describes the selection process, not an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 26,
+   "omitted": [
+    "S8",
+    "S9",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S22",
+    "S24",
+    "S25",
+    "S26",
+    "S33",
+    "S36",
+    "S37"
+   ],
+   "omitted_after_gap": [
+    "S8",
+    "S9",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S22",
+    "S24",
+    "S25",
+    "S26",
+    "S33",
+    "S36",
+    "S37"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 20,
+   "application_instruction": 17,
+   "eligibility_condition": 6,
+   "exclusion": 1,
+   "benefit": 5
+  }
+ },
+ "coverage": {
+  "statements": 49,
+  "classified": 49,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 16
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3234,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:52:50",
+    "ok": true,
+    "input_tokens": 7420,
+    "output_tokens": 3348,
+    "latency_s": 20.43,
+    "attempts": 3,
+    "raw": "3234_extraction_1796206999294.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:53:19",
+    "ok": true,
+    "input_tokens": 2030,
+    "output_tokens": 1147,
+    "latency_s": 14.02,
+    "attempts": 1,
+    "raw": "3234_blind_review_1796207013331.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:53:33",
+    "ok": true,
+    "input_tokens": 8209,
+    "output_tokens": 625,
+    "latency_s": 5.16,
+    "attempts": 2,
+    "raw": "3234_gap_review_1796207021506.json"
+   },
+   {
+    "scheme_id": 3234,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:53:41",
+    "ok": true,
+    "input_tokens": 2409,
+    "output_tokens": 105,
+    "latency_s": 1.59,
+    "attempts": 3,
+    "raw": "3234_logic_reconstruction_1796207029098.json"
+   }
+  ],
+  "input_tokens": 20068,
+  "output_tokens": 5225,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 2385,
+  "target_audience": 48,
+  "eligibility": 1488,
+  "exclusions": 82,
+  "benefits": 1419,
+  "application_process": 1239
+ }
+}

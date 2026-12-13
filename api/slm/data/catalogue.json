@@ -1,0 +1,2116 @@
+[
+ {
+  "id": "age",
+  "label": "Age",
+  "type": "int",
+  "unit": "years",
+  "options": []
+ },
+ {
+  "id": "gender",
+  "label": "Gender",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "male",
+    "label": "Male",
+    "synonyms": [
+     "m",
+     "man",
+     "men",
+     "boy",
+     "boys"
+    ]
+   },
+   {
+    "value": "female",
+    "label": "Female",
+    "synonyms": [
+     "f",
+     "woman",
+     "women",
+     "girl",
+     "girls",
+     "lady",
+     "ladies"
+    ]
+   },
+   {
+    "value": "transgender",
+    "label": "Transgender",
+    "synonyms": [
+     "tg",
+     "third gender",
+     "trans",
+     "transgender person"
+    ]
+   },
+   {
+    "value": "other",
+    "label": "Other",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "marital_status",
+  "label": "Marital status",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "never_married",
+    "label": "Single (unmarried)",
+    "synonyms": [
+     "unmarried",
+     "never married",
+     "single",
+     "not married",
+     "bachelor",
+     "spinster"
+    ]
+   },
+   {
+    "value": "married",
+    "label": "Married",
+    "synonyms": [
+     "remarried"
+    ]
+   },
+   {
+    "value": "married_single_parent",
+    "label": "Married, single parent",
+    "synonyms": [
+     "married but single",
+     "married single parent",
+     "married, single parent"
+    ]
+   },
+   {
+    "value": "widowed",
+    "label": "Widowed",
+    "synonyms": [
+     "widow",
+     "widower"
+    ]
+   },
+   {
+    "value": "divorced",
+    "label": "Divorced",
+    "synonyms": [
+     "divorcee"
+    ]
+   },
+   {
+    "value": "separated",
+    "label": "Separated",
+    "synonyms": [
+     "judicially separated"
+    ]
+   },
+   {
+    "value": "abandoned",
+    "label": "Abandoned / Deserted",
+    "synonyms": [
+     "deserted",
+     "abandoned",
+     "destitute woman"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "is_widow",
+  "label": "Widow / widower",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_single_woman",
+  "label": "Widow / single woman",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_transgender",
+  "label": "Transgender",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_senior_citizen",
+  "label": "Senior citizen (60+)",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_minor",
+  "label": "Below 18 years",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_citizen",
+  "label": "Indian citizen",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_orphan",
+  "label": "Orphan",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "social_category",
+  "label": "Social category",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "general",
+    "label": "General",
+    "synonyms": [
+     "gen",
+     "open",
+     "unreserved",
+     "general category",
+     "oc",
+     "ur"
+    ]
+   },
+   {
+    "value": "obc",
+    "label": "OBC",
+    "synonyms": [
+     "other backward class",
+     "other backward classes",
+     "bc",
+     "backward class",
+     "backward classes",
+     "obc-i",
+     "obc i",
+     "sebc"
+    ]
+   },
+   {
+    "value": "obc_ii",
+    "label": "OBC-II",
+    "synonyms": [
+     "obc ii",
+     "obc-2",
+     "obc 2"
+    ]
+   },
+   {
+    "value": "sc",
+    "label": "SC",
+    "synonyms": [
+     "scheduled caste",
+     "scheduled castes",
+     "dalit"
+    ]
+   },
+   {
+    "value": "st",
+    "label": "ST",
+    "synonyms": [
+     "scheduled tribe",
+     "scheduled tribes",
+     "adivasi"
+    ]
+   },
+   {
+    "value": "nt",
+    "label": "NT (Nomadic Tribe)",
+    "synonyms": [
+     "nomadic tribe",
+     "nomadic tribes",
+     "nt nomadic tribe"
+    ]
+   },
+   {
+    "value": "vjnt",
+    "label": "VJNT",
+    "synonyms": [
+     "vimukta jati",
+     "vjnt"
+    ]
+   },
+   {
+    "value": "dnc",
+    "label": "DNC",
+    "synonyms": [
+     "denotified",
+     "denotified tribe",
+     "dnt"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "is_ews",
+  "label": "Economically Weaker Section (EWS)",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_tribal",
+  "label": "Tribal community",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "religion",
+  "label": "Religion",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "hindu",
+    "label": "Hindu",
+    "synonyms": [
+     "hinduism"
+    ]
+   },
+   {
+    "value": "muslim",
+    "label": "Muslim",
+    "synonyms": [
+     "islam",
+     "muslims"
+    ]
+   },
+   {
+    "value": "christian",
+    "label": "Christian",
+    "synonyms": [
+     "christianity",
+     "christians"
+    ]
+   },
+   {
+    "value": "sikh",
+    "label": "Sikh",
+    "synonyms": [
+     "sikhism",
+     "sikhs"
+    ]
+   },
+   {
+    "value": "buddhist",
+    "label": "Buddhist",
+    "synonyms": [
+     "buddhism",
+     "neo-buddhist",
+     "neo buddhist",
+     "buddhists"
+    ]
+   },
+   {
+    "value": "jain",
+    "label": "Jain",
+    "synonyms": [
+     "jainism",
+     "jains"
+    ]
+   },
+   {
+    "value": "parsi",
+    "label": "Parsi",
+    "synonyms": [
+     "zoroastrian",
+     "parsis"
+    ]
+   },
+   {
+    "value": "other",
+    "label": "Other",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "is_minority",
+  "label": "Religious minority",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "state",
+  "label": "State of residence",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "andhra_pradesh",
+    "label": "Andhra Pradesh",
+    "synonyms": [
+     "ap",
+     "andhra"
+    ]
+   },
+   {
+    "value": "arunachal_pradesh",
+    "label": "Arunachal Pradesh",
+    "synonyms": [
+     "ar",
+     "arunachal"
+    ]
+   },
+   {
+    "value": "assam",
+    "label": "Assam",
+    "synonyms": [
+     "as"
+    ]
+   },
+   {
+    "value": "bihar",
+    "label": "Bihar",
+    "synonyms": [
+     "br"
+    ]
+   },
+   {
+    "value": "chhattisgarh",
+    "label": "Chhattisgarh",
+    "synonyms": [
+     "cg",
+     "ct",
+     "chattisgarh"
+    ]
+   },
+   {
+    "value": "goa",
+    "label": "Goa",
+    "synonyms": [
+     "ga"
+    ]
+   },
+   {
+    "value": "gujarat",
+    "label": "Gujarat",
+    "synonyms": [
+     "gj"
+    ]
+   },
+   {
+    "value": "haryana",
+    "label": "Haryana",
+    "synonyms": [
+     "hr"
+    ]
+   },
+   {
+    "value": "himachal_pradesh",
+    "label": "Himachal Pradesh",
+    "synonyms": [
+     "hp",
+     "himachal"
+    ]
+   },
+   {
+    "value": "jharkhand",
+    "label": "Jharkhand",
+    "synonyms": [
+     "jh"
+    ]
+   },
+   {
+    "value": "karnataka",
+    "label": "Karnataka",
+    "synonyms": [
+     "ka"
+    ]
+   },
+   {
+    "value": "kerala",
+    "label": "Kerala",
+    "synonyms": [
+     "kl"
+    ]
+   },
+   {
+    "value": "madhya_pradesh",
+    "label": "Madhya Pradesh",
+    "synonyms": [
+     "mp"
+    ]
+   },
+   {
+    "value": "maharashtra",
+    "label": "Maharashtra",
+    "synonyms": [
+     "mh"
+    ]
+   },
+   {
+    "value": "manipur",
+    "label": "Manipur",
+    "synonyms": [
+     "mn"
+    ]
+   },
+   {
+    "value": "meghalaya",
+    "label": "Meghalaya",
+    "synonyms": [
+     "ml"
+    ]
+   },
+   {
+    "value": "mizoram",
+    "label": "Mizoram",
+    "synonyms": [
+     "mz"
+    ]
+   },
+   {
+    "value": "nagaland",
+    "label": "Nagaland",
+    "synonyms": [
+     "nl"
+    ]
+   },
+   {
+    "value": "odisha",
+    "label": "Odisha",
+    "synonyms": [
+     "od",
+     "or",
+     "orissa"
+    ]
+   },
+   {
+    "value": "punjab",
+    "label": "Punjab",
+    "synonyms": [
+     "pb"
+    ]
+   },
+   {
+    "value": "rajasthan",
+    "label": "Rajasthan",
+    "synonyms": [
+     "rj"
+    ]
+   },
+   {
+    "value": "sikkim",
+    "label": "Sikkim",
+    "synonyms": [
+     "sk"
+    ]
+   },
+   {
+    "value": "tamil_nadu",
+    "label": "Tamil Nadu",
+    "synonyms": [
+     "tn",
+     "tamilnadu"
+    ]
+   },
+   {
+    "value": "telangana",
+    "label": "Telangana",
+    "synonyms": [
+     "ts",
+     "tg"
+    ]
+   },
+   {
+    "value": "tripura",
+    "label": "Tripura",
+    "synonyms": [
+     "tr"
+    ]
+   },
+   {
+    "value": "uttar_pradesh",
+    "label": "Uttar Pradesh",
+    "synonyms": [
+     "up"
+    ]
+   },
+   {
+    "value": "uttarakhand",
+    "label": "Uttarakhand",
+    "synonyms": [
+     "uk",
+     "ut",
+     "uttaranchal"
+    ]
+   },
+   {
+    "value": "west_bengal",
+    "label": "West Bengal",
+    "synonyms": [
+     "wb",
+     "bengal"
+    ]
+   },
+   {
+    "value": "andaman_nicobar",
+    "label": "Andaman & Nicobar Islands",
+    "synonyms": [
+     "an",
+     "andaman and nicobar islands",
+     "andaman and nicobar",
+     "andaman & nicobar"
+    ]
+   },
+   {
+    "value": "chandigarh",
+    "label": "Chandigarh",
+    "synonyms": [
+     "ch"
+    ]
+   },
+   {
+    "value": "dnh_dd",
+    "label": "Dadra & Nagar Haveli and Daman & Diu",
+    "synonyms": [
+     "dn",
+     "dd",
+     "dadra and nagar haveli",
+     "daman and diu",
+     "dadra and nagar haveli and daman and diu",
+     "daman & diu",
+     "dadra & nagar haveli"
+    ]
+   },
+   {
+    "value": "delhi",
+    "label": "Delhi",
+    "synonyms": [
+     "dl",
+     "nct of delhi",
+     "new delhi",
+     "national capital territory of delhi"
+    ]
+   },
+   {
+    "value": "jammu_kashmir",
+    "label": "Jammu & Kashmir",
+    "synonyms": [
+     "jk",
+     "j&k",
+     "jammu and kashmir"
+    ]
+   },
+   {
+    "value": "ladakh",
+    "label": "Ladakh",
+    "synonyms": [
+     "la"
+    ]
+   },
+   {
+    "value": "lakshadweep",
+    "label": "Lakshadweep",
+    "synonyms": [
+     "ld"
+    ]
+   },
+   {
+    "value": "puducherry",
+    "label": "Puducherry",
+    "synonyms": [
+     "py",
+     "pondicherry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "residence_area",
+  "label": "Area type",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "urban",
+    "label": "Urban",
+    "synonyms": [
+     "city",
+     "town",
+     "urban area"
+    ]
+   },
+   {
+    "value": "rural",
+    "label": "Rural",
+    "synonyms": [
+     "village",
+     "rural area"
+    ]
+   },
+   {
+    "value": "semi_urban",
+    "label": "Semi-Urban",
+    "synonyms": [
+     "semi urban",
+     "semi-urban",
+     "peri-urban"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "is_rural",
+  "label": "Lives in a rural area",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_urban",
+  "label": "Lives in an urban area",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_domicile_of_state",
+  "label": "Permanent resident (domicile) of state",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_domicile_certificate",
+  "label": "Domicile certificate",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "years_in_state",
+  "label": "Years lived in current state",
+  "type": "int",
+  "unit": "years",
+  "options": []
+ },
+ {
+  "id": "annual_income",
+  "label": "Personal annual income",
+  "type": "int",
+  "unit": "₹ per year",
+  "options": []
+ },
+ {
+  "id": "annual_family_income",
+  "label": "Annual family income",
+  "type": "int",
+  "unit": "₹ per year",
+  "options": []
+ },
+ {
+  "id": "income_slab",
+  "label": "Family income range",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "below_1l",
+    "label": "Below ₹1 Lakh",
+    "synonyms": [
+     "below 1 lakh",
+     "below rs 1 lakh",
+     "below 1l"
+    ]
+   },
+   {
+    "value": "1l_2_5l",
+    "label": "₹1L–2.5L",
+    "synonyms": [
+     "1-2.5 lakhs",
+     "1-2.5 lakh",
+     "1l-2.5l"
+    ]
+   },
+   {
+    "value": "1l_3l",
+    "label": "₹1L–3L",
+    "synonyms": [
+     "1l-3l",
+     "1-3 lakh",
+     "1-3 lakhs"
+    ]
+   },
+   {
+    "value": "3l_5l",
+    "label": "₹3L–5L",
+    "synonyms": [
+     "3l-5l",
+     "3-5 lakh",
+     "3-5 lakhs"
+    ]
+   },
+   {
+    "value": "5l_8l",
+    "label": "₹5L–8L",
+    "synonyms": [
+     "5l-8l",
+     "5-8 lakh",
+     "5-8 lakhs"
+    ]
+   },
+   {
+    "value": "above_8l",
+    "label": "Above ₹8 Lakh",
+    "synonyms": [
+     "above 8 lakh",
+     "above rs 8 lakh",
+     "above 8l"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "is_bpl",
+  "label": "Below Poverty Line (BPL)",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_ration_card",
+  "label": "Has a ration card",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "ration_card_type",
+  "label": "Ration card type",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "apl",
+    "label": "APL",
+    "synonyms": [
+     "above poverty line"
+    ]
+   },
+   {
+    "value": "bpl",
+    "label": "BPL",
+    "synonyms": [
+     "below poverty line"
+    ]
+   },
+   {
+    "value": "aay",
+    "label": "Antyodaya (AAY)",
+    "synonyms": [
+     "antyodaya",
+     "aay",
+     "antyodaya anna yojana"
+    ]
+   },
+   {
+    "value": "phh",
+    "label": "Priority Household",
+    "synonyms": [
+     "priority household",
+     "phh",
+     "nfsa"
+    ]
+   },
+   {
+    "value": "none",
+    "label": "No ration card",
+    "synonyms": [
+     "none",
+     "no card"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "has_bank_account",
+  "label": "Has a bank account",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "aadhaar_bank_linked",
+  "label": "Bank account linked (seeded) with Aadhaar",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_aadhaar",
+  "label": "Has Aadhaar",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_income_certificate",
+  "label": "Has an income certificate",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_income_tax_payer",
+  "label": "Pays income tax",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "family_member_income_tax_payer",
+  "label": "Family member pays income tax",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "loan_default_history",
+  "label": "Has defaulted on a loan",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_pucca_house",
+  "label": "Owns a pucca house",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "house_type",
+  "label": "House type",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "kutcha",
+    "label": "Kutcha (temporary/thatched)",
+    "synonyms": [
+     "kutcha",
+     "kachha",
+     "temporary",
+     "thatched"
+    ]
+   },
+   {
+    "value": "semi_permanent",
+    "label": "Semi-permanent",
+    "synonyms": [
+     "semi-permanent",
+     "semi pucca",
+     "semi-pucca"
+    ]
+   },
+   {
+    "value": "pucca",
+    "label": "Pucca (permanent)",
+    "synonyms": [
+     "pucca",
+     "permanent",
+     "pakka"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "owns_agricultural_land",
+  "label": "Owns agricultural land",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "land_size_acres",
+  "label": "Agricultural land size",
+  "type": "float",
+  "unit": "acres",
+  "options": []
+ },
+ {
+  "id": "is_landless",
+  "label": "Landless",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_tractor",
+  "label": "Owns a tractor",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "occupation",
+  "label": "Occupation",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "farmer",
+    "label": "Farmer",
+    "synonyms": [
+     "farmers",
+     "agriculturist",
+     "cultivator",
+     "kisan"
+    ]
+   },
+   {
+    "value": "agricultural_labourer",
+    "label": "Agricultural Labourer",
+    "synonyms": [
+     "farm labourer",
+     "agricultural labour",
+     "agricultural labor",
+     "agricultural worker",
+     "farm worker"
+    ]
+   },
+   {
+    "value": "self_employed",
+    "label": "Self-Employed",
+    "synonyms": [
+     "self employed"
+    ]
+   },
+   {
+    "value": "private_employee",
+    "label": "Private Employee",
+    "synonyms": [
+     "private job",
+     "salaried",
+     "private sector employee"
+    ]
+   },
+   {
+    "value": "government_employee",
+    "label": "Government Employee",
+    "synonyms": [
+     "govt employee",
+     "government servant",
+     "government_employee",
+     "public servant",
+     "govt servant",
+     "state government employee",
+     "central government employee"
+    ]
+   },
+   {
+    "value": "business_owner",
+    "label": "Business Owner",
+    "synonyms": [
+     "entrepreneur",
+     "business",
+     "businessman",
+     "trader"
+    ]
+   },
+   {
+    "value": "daily_wage_worker",
+    "label": "Daily Wage Worker",
+    "synonyms": [
+     "daily wage",
+     "daily wager",
+     "labourer",
+     "casual labourer",
+     "unorganised worker",
+     "unorganized worker"
+    ]
+   },
+   {
+    "value": "construction_worker",
+    "label": "Construction Worker",
+    "synonyms": [
+     "construction_worker",
+     "building worker",
+     "building and construction worker"
+    ]
+   },
+   {
+    "value": "student",
+    "label": "Student",
+    "synonyms": [
+     "students"
+    ]
+   },
+   {
+    "value": "homemaker",
+    "label": "Homemaker",
+    "synonyms": [
+     "housewife",
+     "home maker"
+    ]
+   },
+   {
+    "value": "unemployed",
+    "label": "Unemployed",
+    "synonyms": [
+     "jobless",
+     "job seeker"
+    ]
+   },
+   {
+    "value": "retired",
+    "label": "Retired",
+    "synonyms": [
+     "pensioner"
+    ]
+   },
+   {
+    "value": "artisan",
+    "label": "Artisan / Craftsperson",
+    "synonyms": [
+     "craftsperson",
+     "craftsman",
+     "artisans",
+     "handicraft artisan"
+    ]
+   },
+   {
+    "value": "fisherman",
+    "label": "Fisherman",
+    "synonyms": [
+     "fisher",
+     "fisherfolk",
+     "fishermen",
+     "fisher folk",
+     "fish farmer"
+    ]
+   },
+   {
+    "value": "weaver",
+    "label": "Weaver",
+    "synonyms": [
+     "handloom weaver",
+     "weavers"
+    ]
+   },
+   {
+    "value": "street_vendor",
+    "label": "Street Vendor",
+    "synonyms": [
+     "vendor",
+     "hawker",
+     "street vendors"
+    ]
+   },
+   {
+    "value": "domestic_worker",
+    "label": "Domestic Worker",
+    "synonyms": [
+     "domestic help",
+     "maid"
+    ]
+   },
+   {
+    "value": "driver",
+    "label": "Driver",
+    "synonyms": [
+     "auto driver",
+     "taxi driver",
+     "drivers"
+    ]
+   },
+   {
+    "value": "other",
+    "label": "Other",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "employment_status",
+  "label": "Employment status",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "full_time",
+    "label": "Full-Time Employed",
+    "synonyms": [
+     "full-time employed",
+     "full time",
+     "employed",
+     "full-time"
+    ]
+   },
+   {
+    "value": "part_time",
+    "label": "Part-Time Employed",
+    "synonyms": [
+     "part-time employed",
+     "part time",
+     "part-time"
+    ]
+   },
+   {
+    "value": "self_employed",
+    "label": "Self-Employed",
+    "synonyms": [
+     "self employed"
+    ]
+   },
+   {
+    "value": "unemployed",
+    "label": "Unemployed",
+    "synonyms": []
+   },
+   {
+    "value": "student",
+    "label": "Student",
+    "synonyms": []
+   },
+   {
+    "value": "retired",
+    "label": "Retired",
+    "synonyms": []
+   },
+   {
+    "value": "homemaker",
+    "label": "Homemaker",
+    "synonyms": [
+     "housewife"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "is_student",
+  "label": "Currently a student",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_farmer",
+  "label": "Farmer",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_tenant_farmer",
+  "label": "Tenant farmer / sharecropper",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_agricultural_labourer",
+  "label": "Agricultural labourer",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_government_employee",
+  "label": "Government employee",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "govt_employee_in_family",
+  "label": "Government employee in family",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_self_employed",
+  "label": "Self-employed",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_unemployed",
+  "label": "Unemployed",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_construction_worker",
+  "label": "Construction worker",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_bocw_registered",
+  "label": "Registered construction worker (BOCW)",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_industrial_worker",
+  "label": "Industrial / factory worker",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_fisherman",
+  "label": "Fisher",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_artisan",
+  "label": "Artisan / craftsperson",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_weaver",
+  "label": "Weaver",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_artist",
+  "label": "Artist / performer",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_street_vendor",
+  "label": "Street vendor",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_vending_certificate",
+  "label": "Street vending certificate",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_daily_wage_worker",
+  "label": "Daily wage / unorganised worker",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_migrant_worker",
+  "label": "Migrant worker",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_shg_member",
+  "label": "Self-help group member",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_woman_entrepreneur",
+  "label": "Woman entrepreneur",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_pensioner",
+  "label": "Receives a pension",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "applies_as_organisation",
+  "label": "Applying for an organisation",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_ex_serviceman_or_dependent",
+  "label": "Ex-serviceman or dependant",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_freedom_fighter_or_dependent",
+  "label": "Freedom fighter or dependant",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "father_occupation",
+  "label": "Father's occupation",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "farmer",
+    "label": "Farmer",
+    "synonyms": []
+   },
+   {
+    "value": "agricultural_labourer",
+    "label": "Agricultural Labourer",
+    "synonyms": []
+   },
+   {
+    "value": "government_employee",
+    "label": "Government Employee",
+    "synonyms": [
+     "govt employee"
+    ]
+   },
+   {
+    "value": "private_employee",
+    "label": "Private Employee",
+    "synonyms": []
+   },
+   {
+    "value": "self_employed",
+    "label": "Self-Employed",
+    "synonyms": []
+   },
+   {
+    "value": "daily_wage_worker",
+    "label": "Daily Wage Worker",
+    "synonyms": []
+   },
+   {
+    "value": "homemaker",
+    "label": "Homemaker",
+    "synonyms": []
+   },
+   {
+    "value": "deceased_na",
+    "label": "Deceased / Not Applicable",
+    "synonyms": [
+     "deceased",
+     "not applicable",
+     "na"
+    ]
+   },
+   {
+    "value": "other",
+    "label": "Other",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "mother_occupation",
+  "label": "Mother's occupation",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "farmer",
+    "label": "Farmer",
+    "synonyms": []
+   },
+   {
+    "value": "agricultural_labourer",
+    "label": "Agricultural Labourer",
+    "synonyms": []
+   },
+   {
+    "value": "government_employee",
+    "label": "Government Employee",
+    "synonyms": [
+     "govt employee"
+    ]
+   },
+   {
+    "value": "private_employee",
+    "label": "Private Employee",
+    "synonyms": []
+   },
+   {
+    "value": "self_employed",
+    "label": "Self-Employed",
+    "synonyms": []
+   },
+   {
+    "value": "daily_wage_worker",
+    "label": "Daily Wage Worker",
+    "synonyms": []
+   },
+   {
+    "value": "homemaker",
+    "label": "Homemaker",
+    "synonyms": []
+   },
+   {
+    "value": "deceased_na",
+    "label": "Deceased / Not Applicable",
+    "synonyms": [
+     "deceased",
+     "not applicable",
+     "na"
+    ]
+   },
+   {
+    "value": "other",
+    "label": "Other",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "education_level",
+  "label": "Education level",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "none",
+    "label": "No Formal Education",
+    "synonyms": [
+     "no formal education",
+     "illiterate",
+     "no education",
+     "nil"
+    ]
+   },
+   {
+    "value": "primary",
+    "label": "Primary (1st-5th)",
+    "synonyms": [
+     "primary",
+     "5th",
+     "class 5",
+     "5th pass",
+     "primary school"
+    ]
+   },
+   {
+    "value": "upper_primary",
+    "label": "Upper Primary (6th-8th)",
+    "synonyms": [
+     "upper primary",
+     "middle school",
+     "8th",
+     "class 8",
+     "8th pass",
+     "6th-8th"
+    ]
+   },
+   {
+    "value": "secondary",
+    "label": "Secondary (10th Pass)",
+    "synonyms": [
+     "10th",
+     "10th pass",
+     "class 10",
+     "sslc",
+     "matric",
+     "matriculation",
+     "secondary",
+     "high school",
+     "x"
+    ]
+   },
+   {
+    "value": "higher_secondary",
+    "label": "Higher Secondary (12th Pass)",
+    "synonyms": [
+     "12th",
+     "12th pass",
+     "class 12",
+     "puc",
+     "hsc",
+     "intermediate",
+     "higher secondary",
+     "senior secondary",
+     "xii",
+     "plus two",
+     "+2"
+    ]
+   },
+   {
+    "value": "diploma",
+    "label": "Diploma / ITI",
+    "synonyms": [
+     "diploma",
+     "iti",
+     "polytechnic",
+     "diploma iti"
+    ]
+   },
+   {
+    "value": "graduate",
+    "label": "Graduation (UG)",
+    "synonyms": [
+     "graduate",
+     "graduation",
+     "ug",
+     "undergraduate",
+     "under graduate",
+     "bachelor",
+     "bachelors",
+     "degree",
+     "bachelor's degree",
+     "graduation ug"
+    ]
+   },
+   {
+    "value": "postgraduate",
+    "label": "Post Graduation (PG)",
+    "synonyms": [
+     "postgraduate",
+     "post graduate",
+     "post graduation",
+     "pg",
+     "masters",
+     "master's degree",
+     "master",
+     "post graduation pg"
+    ]
+   },
+   {
+    "value": "doctorate",
+    "label": "PhD / Doctorate",
+    "synonyms": [
+     "phd",
+     "ph.d",
+     "doctorate",
+     "phd doctorate",
+     "doctoral"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "education_status",
+  "label": "Education status",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "pursuing",
+    "label": "Currently Studying",
+    "synonyms": [
+     "currently studying",
+     "studying",
+     "enrolled",
+     "pursuing",
+     "student"
+    ]
+   },
+   {
+    "value": "completed",
+    "label": "Passed Out",
+    "synonyms": [
+     "passed out",
+     "passed",
+     "completed",
+     "graduated"
+    ]
+   },
+   {
+    "value": "dropped_out",
+    "label": "Dropped Out",
+    "synonyms": [
+     "dropped out",
+     "dropout",
+     "discontinued"
+    ]
+   },
+   {
+    "value": "never_enrolled",
+    "label": "Never Enrolled",
+    "synonyms": [
+     "never enrolled",
+     "never attended"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "institution_type",
+  "label": "Institution type",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "government",
+    "label": "Government",
+    "synonyms": [
+     "govt",
+     "government institution",
+     "public"
+    ]
+   },
+   {
+    "value": "private_aided",
+    "label": "Private (Aided)",
+    "synonyms": [
+     "aided",
+     "private aided"
+    ]
+   },
+   {
+    "value": "private_unaided",
+    "label": "Private (Unaided)",
+    "synonyms": [
+     "unaided",
+     "private unaided",
+     "private"
+    ]
+   },
+   {
+    "value": "open_distance",
+    "label": "Open / Distance",
+    "synonyms": [
+     "distance",
+     "open",
+     "correspondence",
+     "open university"
+    ]
+   },
+   {
+    "value": "not_applicable",
+    "label": "Not Applicable",
+    "synonyms": [
+     "na",
+     "n/a"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "year_of_study",
+  "label": "Year of study",
+  "type": "int",
+  "unit": "year",
+  "options": []
+ },
+ {
+  "id": "exam_percentage",
+  "label": "Marks in last qualifying exam",
+  "type": "float",
+  "unit": "%",
+  "options": []
+ },
+ {
+  "id": "is_first_gen_student",
+  "label": "First-generation learner",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_school_dropout",
+  "label": "School dropout",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_disabled",
+  "label": "Person with disability",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "disability_type",
+  "label": "Type of disability",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "visual",
+    "label": "Visual Impairment",
+    "synonyms": [
+     "blind",
+     "blindness",
+     "low vision",
+     "visual"
+    ]
+   },
+   {
+    "value": "hearing",
+    "label": "Hearing Impairment",
+    "synonyms": [
+     "deaf",
+     "hearing"
+    ]
+   },
+   {
+    "value": "locomotor",
+    "label": "Locomotor Disability",
+    "synonyms": [
+     "locomotor",
+     "orthopedic",
+     "orthopaedic"
+    ]
+   },
+   {
+    "value": "intellectual",
+    "label": "Intellectual Disability",
+    "synonyms": [
+     "intellectual",
+     "mental retardation"
+    ]
+   },
+   {
+    "value": "mental_illness",
+    "label": "Mental Illness",
+    "synonyms": [
+     "mental illness"
+    ]
+   },
+   {
+    "value": "multiple",
+    "label": "Multiple Disabilities",
+    "synonyms": [
+     "multiple"
+    ]
+   },
+   {
+    "value": "other",
+    "label": "Other",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "disability_percentage",
+  "label": "Certified disability percentage",
+  "type": "int",
+  "unit": "%",
+  "options": []
+ },
+ {
+  "id": "has_critical_illness",
+  "label": "Critical illness",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_pregnant",
+  "label": "Pregnant",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_lactating_mother",
+  "label": "Lactating mother",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_acid_attack_survivor",
+  "label": "Acid attack survivor",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_disaster_affected",
+  "label": "Affected by a disaster",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "is_destitute",
+  "label": "Destitute",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "family_type",
+  "label": "Family type",
+  "type": "enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "nuclear",
+    "label": "Nuclear",
+    "synonyms": []
+   },
+   {
+    "value": "joint",
+    "label": "Joint",
+    "synonyms": []
+   },
+   {
+    "value": "single_parent",
+    "label": "Single Parent",
+    "synonyms": [
+     "single parent"
+    ]
+   },
+   {
+    "value": "orphan",
+    "label": "Orphan",
+    "synonyms": []
+   }
+  ]
+ },
+ {
+  "id": "total_family_members",
+  "label": "Family size",
+  "type": "int",
+  "unit": "members",
+  "options": []
+ },
+ {
+  "id": "is_head_of_family",
+  "label": "Head of family",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "num_children",
+  "label": "Number of children",
+  "type": "int",
+  "unit": "children",
+  "options": []
+ },
+ {
+  "id": "num_daughters",
+  "label": "Number of daughters",
+  "type": "int",
+  "unit": "daughters",
+  "options": []
+ },
+ {
+  "id": "num_sons",
+  "label": "Number of sons",
+  "type": "int",
+  "unit": "sons",
+  "options": []
+ },
+ {
+  "id": "has_girl_child",
+  "label": "Has a daughter",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "documents_available",
+  "label": "Documents in possession",
+  "type": "multi_enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "aadhaar",
+    "label": "Aadhaar Card",
+    "synonyms": [
+     "aadhaar",
+     "aadhar",
+     "aadhar card",
+     "uid"
+    ]
+   },
+   {
+    "value": "pan",
+    "label": "PAN Card",
+    "synonyms": [
+     "pan"
+    ]
+   },
+   {
+    "value": "ration_card",
+    "label": "Ration Card",
+    "synonyms": [
+     "ration"
+    ]
+   },
+   {
+    "value": "income_certificate",
+    "label": "Income Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "caste_certificate",
+    "label": "Caste Certificate",
+    "synonyms": [
+     "community certificate"
+    ]
+   },
+   {
+    "value": "bank_passbook",
+    "label": "Bank Passbook",
+    "synonyms": [
+     "bank account",
+     "passbook",
+     "bank account details"
+    ]
+   },
+   {
+    "value": "land_records",
+    "label": "Land Records",
+    "synonyms": [
+     "land record",
+     "rtc",
+     "pahani",
+     "khatauni",
+     "7/12 extract"
+    ]
+   },
+   {
+    "value": "disability_certificate",
+    "label": "Disability Certificate",
+    "synonyms": [
+     "udid",
+     "udid card",
+     "disability card"
+    ]
+   },
+   {
+    "value": "domicile_certificate",
+    "label": "Domicile Certificate",
+    "synonyms": [
+     "residence certificate",
+     "domicile",
+     "nativity certificate"
+    ]
+   },
+   {
+    "value": "voter_id",
+    "label": "Voter ID",
+    "synonyms": [
+     "epic",
+     "voter card",
+     "election card"
+    ]
+   },
+   {
+    "value": "marks_card",
+    "label": "Marks Card / Degree",
+    "synonyms": [
+     "marks card",
+     "marksheet",
+     "degree certificate",
+     "mark sheet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "has_caste_certificate",
+  "label": "Caste certificate",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_disability_certificate",
+  "label": "Disability certificate (UDID)",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_land_records",
+  "label": "Land records",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_voter_id",
+  "label": "Voter ID",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "has_pan_card",
+  "label": "PAN card",
+  "type": "bool",
+  "unit": null,
+  "options": []
+ },
+ {
+  "id": "achievement_certificates",
+  "label": "Achievement certificates",
+  "type": "multi_enum",
+  "unit": null,
+  "options": [
+   {
+    "value": "sports_certificate",
+    "label": "Sports Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "arts_certificate",
+    "label": "Arts / Cultural Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "ncc_certificate",
+    "label": "NCC Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "nss_certificate",
+    "label": "NSS Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "merit_certificate",
+    "label": "Merit / Scholarship Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "participation_certificate",
+    "label": "Participation Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "ex_serviceman_certificate",
+    "label": "Ex-Serviceman Certificate",
+    "synonyms": []
+   },
+   {
+    "value": "freedom_fighter_certificate",
+    "label": "Freedom Fighter Certificate",
+    "synonyms": []
+   }
+  ]
+ }
+]

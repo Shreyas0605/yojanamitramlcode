@@ -1,0 +1,1 @@
+{"prompt_chars": 28345, "response": "{\"findings\": [{\"statement_id\": \"S13\", \"verdict\": \"not_a_condition\", \"explanation\": \"S13 is an introductory heading that refers to subsequent conditions; it does not itself state an independent eligibility, exclusion, exception, or priority condition.\"}], \"new_conditions\": [], \"new_custom_attribute_proposals\": []}"}

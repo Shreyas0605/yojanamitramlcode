@@ -1,0 +1,859 @@
+{
+ "scheme_id": 3883,
+ "scheme_name": "National Scheme Of Welfare Of Fishermen",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Fishermen living in coastal areas and with whom the respective States and Union Territories have officially licensed are eligible for this scheme.",
+   "source_start": 56,
+   "source_end": 202,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Applicant is an inland fisherman living in a coastal area officially licensed by State or Union Territory",
+   "attribute_key": "x_is_licensed_inland_fisherman_in_coastal_area",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry custom attribute for inland fishermen in coastal areas officially licensed by State or UT.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "below 60 years old",
+   "source_start": 235,
+   "source_end": 253,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Age is less than 60 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute with unit years; boundary kept exactly as stated (below 60).",
+   "operator": "less_than",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to the BPL (Below Poverty Line) category",
+   "source_start": 283,
+   "source_end": 330,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant belongs to BPL category",
+   "attribute_key": "is_bpl",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean attribute for Below Poverty Line status.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "engaged in full-time activities inland",
+   "source_start": 348,
+   "source_end": 386,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "Applicant is engaged in full-time inland fishing activities",
+   "attribute_key": "x_engaged_in_full_time_inland_fishing",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry custom attribute for full-time inland fishing activities.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All marine fishermen who operate under State, Union Territories, and FISHCOPFED are eligible for this government scheme for fishermen.",
+   "source_start": 447,
+   "source_end": 581,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant is a marine fisherman operating under State, Union Territory, and FISHCOPFED",
+   "attribute_key": "x_is_marine_fisherman_operating_under_state_ut_and_fishcopfed",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry custom attribute for marine fishermen operating under State, UT, and FISHCOPFED.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Their respective States and Union Territories must officially license marine fishermen.",
+   "source_start": 687,
+   "source_end": 774,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "Applicant is officially licensed as a marine fisherman by State or Union Territory",
+   "attribute_key": "x_is_officially_licensed_marine_fisherman",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry custom attribute for officially licensed marine fisherman by State or UT.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "involve themselves in full-time activities at sea",
+   "source_start": 788,
+   "source_end": 837,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Applicant is engaged in full-time activities at sea",
+   "attribute_key": "x_engaged_in_full_time_sea_fishing",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry custom attribute for full-time activities at sea.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "member of the Welfare Society or Federation or Cooperative Society",
+   "source_start": 857,
+   "source_end": 923,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Applicant is a member of a Welfare Society, Federation, or Cooperative Society",
+   "attribute_key": "x_is_member_of_welfare_society_federation_or_cooperative_society",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry custom attribute for membership in Welfare Society, Federation, or Cooperative Society.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exception",
+   "source_section": "eligibility",
+   "source_text": "fishermen under FISHCOPFED can avail of funds available under the insurance component only",
+   "source_start": 949,
+   "source_end": 1039,
+   "statement_ids": [
+    "S22"
+   ],
+   "condition_text": "FISHCOPFED fishermen are limited to the insurance component only",
+   "attribute_key": "new:x_fishcopfed_fisherman_insurance_component_only",
+   "attribute_status": "proposed",
+   "attribute_reason": "Captures the restriction that FISHCOPFED fishermen can only access the insurance component, distinct from general marine fisherman eligibility.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "the affected fishermen will have to pay an annual premium worth ₹15 (per head)",
+   "source_start": 1611,
+   "source_end": 1689,
+   "statement_ids": [
+    "S42"
+   ],
+   "condition_text": "Affected fishermen must pay an annual premium of ₹15 per head",
+   "attribute_key": "new:annual_premium_inr_per_head",
+   "attribute_status": "proposed",
+   "attribute_reason": "Annual premium amount per head is a specific scheme requirement not covered by any standard attribute; it is a numeric monetary condition with unit INR per head per year.",
+   "operator": "equals",
+   "value": 15,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_root",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "collects ₹75 from marine fishermen for 8 months in a year",
+   "source_start": 2285,
+   "source_end": 2342,
+   "statement_ids": [
+    "S48"
+   ],
+   "condition_text": "Marine fishermen must contribute ₹75 for 8 months in a year under the savings cum relief component",
+   "attribute_key": "new:marine_fisherman_contribution_inr",
+   "attribute_status": "proposed",
+   "attribute_reason": "Contribution amount from marine fishermen is a specific scheme requirement not covered by any standard attribute; it is a numeric monetary condition with unit INR.",
+   "operator": "equals",
+   "value": 75,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_root",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "for 8 months in a year",
+   "source_start": 2320,
+   "source_end": 2342,
+   "statement_ids": [
+    "S48"
+   ],
+   "condition_text": "Marine fishermen must contribute for 8 months in a year",
+   "attribute_key": "new:contribution_duration_months_per_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "Contribution duration in months per year is a specific scheme requirement not covered by any standard attribute; it is a numeric duration condition with unit months.",
+   "operator": "equals",
+   "value": 8,
+   "unit": "months",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_root",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Total ₹600 needs to be collected",
+   "source_start": 2344,
+   "source_end": 2376,
+   "statement_ids": [
+    "S49"
+   ],
+   "condition_text": "Total ₹600 needs to be collected to match equal government contribution on a 50:50 basis",
+   "attribute_key": "new:total_collection_inr",
+   "attribute_status": "proposed",
+   "attribute_reason": "Total collection amount is a specific scheme requirement not covered by any standard attribute; it is a numeric monetary condition with unit INR.",
+   "operator": "equals",
+   "value": 600,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N_root",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N_root",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N1",
+    "op": "OR",
+    "children": [
+     {
+      "node_id": "N2",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C1"
+       },
+       {
+        "condition_id": "C2"
+       },
+       {
+        "condition_id": "C3"
+       },
+       {
+        "condition_id": "C4"
+       }
+      ]
+     },
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       },
+       {
+        "condition_id": "C8"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "condition_id": "C11"
+   },
+   {
+    "condition_id": "C12"
+   },
+   {
+    "condition_id": "C13"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:x_fishcopfed_fisherman_insurance_component_only",
+   "display_name": "FISHCOPFED fisherman limited to insurance component only",
+   "definition": "Whether a fisherman registered under FISHCOPFED is restricted to availing funds only under the insurance component of the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "FISHCOPFED insurance only",
+    "FISHCOPFED restricted to insurance component"
+   ],
+   "related_but_distinct": [
+    "x_is_marine_fisherman_operating_under_state_ut_and_fishcopfed",
+    "x_is_officially_licensed_marine_fisherman"
+   ],
+   "verification": "FISHCOPFED registration records or scheme component access records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3883
+   ],
+   "source_evidence": [
+    "fishermen under FISHCOPFED can avail of funds available under the insurance component only"
+   ]
+  },
+  {
+   "key": "new:annual_premium_inr_per_head",
+   "display_name": "Annual premium per head",
+   "definition": "The annual premium amount in Indian Rupees that an affected fisherman must pay per head under the scheme.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR_per_year",
+   "synonyms": [
+    "annual premium",
+    "premium per head"
+   ],
+   "related_but_distinct": [
+    "contribution amount",
+    "subsidy amount",
+    "insurance premium"
+   ],
+   "verification": "Payment receipt or premium collection record from FISHCOPFED or implementing authority",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3883
+   ],
+   "source_evidence": [
+    "the affected fishermen will have to pay an annual premium worth ₹15 (per head)"
+   ]
+  },
+  {
+   "key": "new:marine_fisherman_contribution_inr",
+   "display_name": "Marine fisherman contribution amount",
+   "definition": "The contribution amount in Indian Rupees collected from marine fishermen under the savings cum relief scheme component.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "contribution from marine fishermen",
+    "fisherman contribution"
+   ],
+   "related_but_distinct": [
+    "annual premium",
+    "total collection",
+    "government matching contribution"
+   ],
+   "verification": "Contribution collection record or bank deposit proof from FISHCOPFED",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3883
+   ],
+   "source_evidence": [
+    "collects ₹75 from marine fishermen for 8 months in a year"
+   ]
+  },
+  {
+   "key": "new:contribution_duration_months_per_year",
+   "display_name": "Contribution duration in months per year",
+   "definition": "The number of months in a year during which contributions must be made under the savings cum relief scheme component.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "months",
+   "synonyms": [
+    "contribution period",
+    "collection months"
+   ],
+   "related_but_distinct": [
+    "insurance cover duration",
+    "scheme maturity period"
+   ],
+   "verification": "Scheme contribution schedule or FISHCOPFED records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3883
+   ],
+   "source_evidence": [
+    "for 8 months in a year"
+   ]
+  },
+  {
+   "key": "new:total_collection_inr",
+   "display_name": "Total collection amount",
+   "definition": "The total amount in Indian Rupees that needs to be collected from fishermen to match the equal government contribution on a 50:50 basis.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "total collection",
+    "total amount to be collected"
+   ],
+   "related_but_distinct": [
+    "individual contribution",
+    "government matching amount",
+    "premium amount"
+   ],
+   "verification": "Collection records or scheme documentation showing total collected amount",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3883
+   ],
+   "source_evidence": [
+    "Total ₹600 needs to be collected"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C9"
+ ],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S56"
+   ],
+   "text": "Eligible fishermen have to visit their nearest FISHCOPFED office to apply for this Government scheme for fisheries."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "The National Scheme of Welfare of Fishermen offers fishermen facilities for constructing houses."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "house construction with a base area within 35 sq. mt."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "cost must not exceed ₹75,000."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "building a community hall in some instances if there are more than 75 houses in a village."
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "community hall (with two toilets and a tube well) with a base area measuring 200 sq. mt. and within ₹2 lakh."
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "tube well for every 20 houses."
+  },
+  {
+   "statement_ids": [
+    "S39"
+   ],
+   "text": "₹50,000 in case of death or permanent total disability."
+  },
+  {
+   "statement_ids": [
+    "S40"
+   ],
+   "text": "₹25,000 for partial permanent disability."
+  },
+  {
+   "statement_ids": [
+    "S42"
+   ],
+   "text": "affected fishermen will have to pay an annual premium worth ₹15 (per head)."
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "text": "collects ₹75 from marine fishermen for 8 months in a year."
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "text": "Total ₹600 needs to be collected to match an equal amount worth ₹600 provided by the State and Central Government to segregate on a 50:50 basis."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "description",
+  "S18": "description",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "exception",
+  "S23": "description",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "benefit",
+  "S37": "benefit",
+  "S38": "benefit",
+  "S39": "benefit",
+  "S40": "benefit",
+  "S41": "benefit",
+  "S42": "benefit",
+  "S43": "benefit",
+  "S44": "benefit",
+  "S45": "benefit",
+  "S46": "benefit",
+  "S47": "benefit",
+  "S48": "benefit",
+  "S49": "benefit",
+  "S50": "benefit",
+  "S51": "benefit",
+  "S52": "description",
+  "S53": "application_instruction",
+  "S54": "description",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "gap review (labelled as a condition but uncited): ambiguous: S17 states that there are other eligibility parameters marine fishermen must fulfill, but does not specify what those parameters are. It is a meta-statement pointing to unspecified conditions, so it c"
+  },
+  {
+   "statement_ids": [
+    "S56"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "reason": "Wording 'can avail of funds available under the insurance component only' is unclear whether it restricts benefit access or imposes an eligibility limitation."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C9: added by the gap review (labelled as a condition but uncited); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C12: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C13: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9 (exception) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S22",
+     "S17"
+    ],
+    "findings": [
+     {
+      "statement_id": "S22",
+      "verdict": "missing_condition",
+      "explanation": "S22 states a restriction for FISHCOPFED fishermen: they can avail funds under the insurance component only. This is an eligibility/exception condition not captured by any existing condition (C1-C8). C5 only states that marine fishermen operating under FISHCOPFED are eligible, but does not capture the component restriction. New condition: FISHCOPFED fishermen are limited to the insurance component only."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "ambiguous",
+      "explanation": "S17 states that there are other eligibility parameters marine fishermen must fulfill, but does not specify what those parameters are. It is a meta-statement pointing to unspecified conditions, so it cannot be converted into an atomic, checkable condition."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S42",
+     "S48",
+     "S49",
+     "S56"
+    ],
+    "findings": [
+     {
+      "statement_id": "S42",
+      "verdict": "missing_condition",
+      "explanation": "States an annual premium obligation of ₹15 per head for affected fishermen, which is an eligibility/participation condition not covered by existing conditions C1-C9. No existing condition addresses premium payment requirements for fishermen under this scheme."
+     },
+     {
+      "statement_id": "S48",
+      "verdict": "missing_condition",
+      "explanation": "States a contribution requirement of ₹75 from marine fishermen for 8 months in a year under the savings cum relief component, which is an eligibility/participation condition not covered by existing conditions C1-C9. No existing condition addresses contribution obligations for marine fishermen."
+     },
+     {
+      "statement_id": "S49",
+      "verdict": "missing_condition",
+      "explanation": "States a total collection requirement of ₹600 to match equal government contribution on a 50:50 basis, which is an eligibility/participation condition not covered by existing conditions C1-C9. No existing condition addresses the matching fund requirement."
+     },
+     {
+      "statement_id": "S56",
+      "verdict": "not_a_condition",
+      "explanation": "Describes an application step (visiting FISHCOPFED office to apply), which is an application instruction rather than an eligibility, exclusion, exception, or priority condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 13,
+   "omitted": [
+    "S42",
+    "S48",
+    "S49",
+    "S56"
+   ],
+   "omitted_after_gap": [
+    "S56"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 16,
+   "eligibility_condition": 8,
+   "exception": 1,
+   "benefit": 28,
+   "application_instruction": 9
+  }
+ },
+ "coverage": {
+  "statements": 62,
+  "classified": 62,
+  "condition_statements": 9,
+  "condition_statements_cited": 9,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3883,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:36:11",
+    "ok": true,
+    "input_tokens": 6749,
+    "output_tokens": 2852,
+    "latency_s": 21.02,
+    "attempts": 6,
+    "raw": "3883_extraction_1796202445253.json"
+   },
+   {
+    "scheme_id": 3883,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:37:25",
+    "ok": true,
+    "input_tokens": 7018,
+    "output_tokens": 557,
+    "latency_s": 37.96,
+    "attempts": 3,
+    "raw": "3883_gap_review_1796202492262.json"
+   },
+   {
+    "scheme_id": 3883,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:38:12",
+    "ok": true,
+    "input_tokens": 1732,
+    "output_tokens": 502,
+    "latency_s": 11.57,
+    "attempts": 1,
+    "raw": "3883_blind_review_1796202503837.json"
+   },
+   {
+    "scheme_id": 3883,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:38:23",
+    "ok": true,
+    "input_tokens": 7124,
+    "output_tokens": 1544,
+    "latency_s": 18.22,
+    "attempts": 7,
+    "raw": "3883_gap_review_1796202640866.json"
+   }
+  ],
+  "input_tokens": 22623,
+  "output_tokens": 5455,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 690,
+  "target_audience": 48,
+  "eligibility": 1040,
+  "benefits": 2897,
+  "application_process": 695
+ }
+}

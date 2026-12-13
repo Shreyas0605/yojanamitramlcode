@@ -1,0 +1,386 @@
+{
+ "scheme_id": 2747,
+ "scheme_name": "Compensation for Human Death or Injury Caused by Wild Animals",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a resident of Madhya Pradesh.",
+   "source_start": 3,
+   "source_end": 54,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is a resident of Madhya Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for residence in a named state.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a victim of a wild animal attack, resulting in injury or death.",
+   "source_start": 58,
+   "source_end": 145,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant is a victim of a wild animal attack resulting in injury or death.",
+   "attribute_key": "new:is_wild_animal_attack_victim",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry custom attribute x_is_wild_animal_attack_victim matches exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should submit proof that the injury or death was caused by a wild animal (excluding snakes, monitor lizards, and other poisonous creatures).",
+   "source_start": 149,
+   "source_end": 303,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant has proof that the injury or death was caused by a wild animal, excluding snakes, monitor lizards, and other poisonous creatures.",
+   "attribute_key": "new:has_proof_of_wild_animal_attack",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry custom attribute x_has_proof_of_wild_animal_attack matches exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "In the case of death, the applicant must be a legal heir, family member, or relative of the deceased person.",
+   "source_start": 307,
+   "source_end": 415,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "In case of death, the applicant is a legal heir, family member, or relative of the deceased person.",
+   "attribute_key": "new:is_legal_heir_or_relative_of_deceased",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry custom attribute x_is_legal_heir_or_relative_of_deceased matches exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C4"
+     },
+     {
+      "node_id": "N3",
+      "op": "NOT",
+      "children": [
+       {
+        "condition_id": "C2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_wild_animal_attack_victim",
+   "display_name": "Victim of wild animal attack",
+   "definition": "Whether the applicant is a victim of a wild animal attack resulting in injury or death.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "wild animal attack victim"
+   ],
+   "related_but_distinct": [
+    "x_attack_by_excluded_creature",
+    "x_loss_caused_by_listed_wild_animal"
+   ],
+   "verification": "Medical report or Forest Department record confirming wild animal attack.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2747
+   ],
+   "source_evidence": [
+    "The applicant should be a victim of a wild animal attack, resulting in injury or death."
+   ]
+  },
+  {
+   "key": "new:has_proof_of_wild_animal_attack",
+   "display_name": "Proof of wild animal attack",
+   "definition": "Whether the applicant has proof that the injury or death was caused by a wild animal, excluding snakes, monitor lizards, and other poisonous creatures.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "proof of wild animal attack"
+   ],
+   "related_but_distinct": [
+    "x_attack_by_excluded_creature"
+   ],
+   "verification": "Certificate or report from Forest Department or medical authority.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2747
+   ],
+   "source_evidence": [
+    "The applicant should submit proof that the injury or death was caused by a wild animal (excluding snakes, monitor lizards, and other poisonous creatures)."
+   ]
+  },
+  {
+   "key": "new:is_legal_heir_or_relative_of_deceased",
+   "display_name": "Legal heir or relative of deceased",
+   "definition": "Whether the applicant is a legal heir, family member, or relative of the deceased person.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "legal heir of deceased",
+    "relative of deceased"
+   ],
+   "related_but_distinct": [
+    "x_is_legal_heir",
+    "x_is_family_member_of_deceased_farmer"
+   ],
+   "verification": "Legal heir certificate or relationship proof.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2747
+   ],
+   "source_evidence": [
+    "In the case of death, the applicant must be a legal heir, family member, or relative of the deceased person."
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "proof that the injury or death was caused by a wild animal (excluding snakes, monitor lizards, and other poisonous creatures)"
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "In case of death: ₹4,00,000 is paid to the deceased’s legal heir or family member after deducting any temporary assistance already given and the actual cost of medical treatment before death. In case of injury: Actual medical expenses are reimbursed, along with ₹500 per day (maximum ₹50,000) if hospitalized, after deducting any temporary assistance already provided."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Within 3 working days in case of death."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Within 7 working days in case of injury."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "The payment is made directly to the beneficiary’s bank account via e-payment."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 4,
+   "benefit": 7,
+   "application_instruction": 48
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 63,
+  "classified": 63,
+  "condition_statements": 4,
+  "condition_statements_cited": 4,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2747,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:53:03",
+    "ok": true,
+    "input_tokens": 6409,
+    "output_tokens": 2499,
+    "latency_s": 18.93,
+    "attempts": 6,
+    "raw": "2747_extraction_1796199881924.json"
+   },
+   {
+    "scheme_id": 2747,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:54:41",
+    "ok": true,
+    "input_tokens": 2293,
+    "output_tokens": 13,
+    "latency_s": 0.63,
+    "attempts": 7,
+    "raw": "2747_independent_review_1796200039179.json"
+   }
+  ],
+  "input_tokens": 8702,
+  "output_tokens": 2512,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 386,
+  "target_audience": 88,
+  "eligibility": 421,
+  "benefits": 642,
+  "application_process": 3576
+ }
+}

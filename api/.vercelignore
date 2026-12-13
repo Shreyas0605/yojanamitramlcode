@@ -1,0 +1,11 @@
+.env
+.env.*
+*.env
+instance/
+*.db
+*.sqlite
+*.sqlite3
+node_modules/
+.pytest_cache/
+tests/
+stress_test/

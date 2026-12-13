@@ -1,0 +1,724 @@
+{
+ "scheme_id": 1757,
+ "scheme_name": "Financial Support Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Should be a bonafide student.",
+   "source_start": 2,
+   "source_end": 31,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Applicant must be a bonafide student.",
+   "attribute_key": "new:is_bonafide_student",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for bonafide student status; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "studying in any UG/ PG Degree program at a Department/ Institution/Centre of University of Delhi",
+   "source_start": 58,
+   "source_end": 154,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant must be studying in any UG/PG Degree program at a Department/Institution/Centre of University of Delhi.",
+   "attribute_key": "new:studying_in_eligible_delhi_university_program",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers studying in a UG/PG degree program at a specific university's departments/institutes/centres.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Family income of the student’s should be less than ₹ 8,00,000/-.",
+   "source_start": 160,
+   "source_end": 224,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Family income must be less than ₹ 8,00,000 per annum.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches family annual income with unit INR per year.",
+   "operator": "less_than",
+   "value": 800000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Students with Essential Repeat papers are not eligible for the fee waiver.",
+   "source_start": 5,
+   "source_end": 79,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant must not have Essential Repeat papers.",
+   "attribute_key": "x_has_essential_repeat_papers",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches the concept of having Essential Repeat papers.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Students who have availed fee waiver during admission 2023-24 (B.Tech/Five-Year Integrated Law Programs) will not be eligible for this scheme.",
+   "source_start": 84,
+   "source_end": 226,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant must not have availed fee waiver during admission 2023-24 for B.Tech/Five-Year Integrated Law Programs.",
+   "attribute_key": "new:has_availed_fee_waiver_2023_24_btech_integrated_law",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for having availed a fee waiver in a specific admission year and program; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "during admission 2023-24",
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Less than or equal to ₹ 4,00,000/",
+   "source_start": 98,
+   "source_end": 131,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Family income must be less than or equal to ₹4,00,000 per annum for Category 1 fee waiver.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for annual family income in INR per year.",
+   "operator": "less_than_or_equal",
+   "value": 400000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Between ₹ 4,00,000/- and ₹ 8,00,000/-",
+   "source_start": 194,
+   "source_end": 231,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Family income must be between ₹4,00,000 and ₹8,00,000 per annum for Category 2 fee waiver.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for annual family income in INR per year.",
+   "operator": "between",
+   "value": [
+    400000,
+    800000
+   ],
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Up to 100%",
+   "source_start": 131,
+   "source_end": 141,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Fee waiver percentage for Category 1 is up to 100%.",
+   "attribute_key": "new:fee_waiver_percentage",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for fee waiver percentage; this is a benefit eligibility criterion specific to the scheme.",
+   "operator": "less_than_or_equal",
+   "value": 100,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Up to 50%",
+   "source_start": 231,
+   "source_end": 240,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Fee waiver percentage for Category 2 is up to 50%.",
+   "attribute_key": "new:fee_waiver_percentage",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for fee waiver percentage; this is a benefit eligibility criterion specific to the scheme.",
+   "operator": "less_than_or_equal",
+   "value": 50,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Actual fee or up to a maximum of ₹ 10,000/-",
+   "source_start": 141,
+   "source_end": 184,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Maximum fee waiver amount for Category 1 is ₹10,000.",
+   "attribute_key": "new:max_fee_waiver_amount",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for maximum fee waiver amount; this is a benefit cap specific to the scheme.",
+   "operator": "less_than_or_equal",
+   "value": 10000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "Actual fee or up to a maximum of ₹ 8,000/-",
+   "source_start": 240,
+   "source_end": 282,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Maximum fee waiver amount for Category 2 is ₹8,000.",
+   "attribute_key": "new:max_fee_waiver_amount",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for maximum fee waiver amount; this is a benefit cap specific to the scheme.",
+   "operator": "less_than_or_equal",
+   "value": 8000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C4"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C5"
+     }
+    ]
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "condition_id": "C9"
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "condition_id": "C11"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_bonafide_student",
+   "display_name": "Bonafide student",
+   "definition": "Whether the applicant is a bonafide student of the institution.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "bonafide student"
+   ],
+   "related_but_distinct": [
+    "is_student",
+    "x_bonafide_student_college_university_recognized_by_ugc_india"
+   ],
+   "verification": "Bonafide certificate from University of Delhi department/institution/centre",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1757
+   ],
+   "source_evidence": [
+    "Should be a bonafide student."
+   ]
+  },
+  {
+   "key": "new:studying_in_eligible_delhi_university_program",
+   "display_name": "Studying in eligible UG/PG degree program at University of Delhi",
+   "definition": "Whether the applicant is currently studying in any UG or PG degree program at a Department/Institution/Centre of University of Delhi.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "studying in UG/PG degree program at DU department/institution/centre"
+   ],
+   "related_but_distinct": [
+    "is_student",
+    "x_pursuing_eligible_degree",
+    "x_admitted_to_eligible_institution"
+   ],
+   "verification": "Enrollment/registration record from University of Delhi department/institution/centre",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1757
+   ],
+   "source_evidence": [
+    "studying in any UG/ PG Degree program at a Department/ Institution/Centre of University of Delhi"
+   ]
+  },
+  {
+   "key": "new:has_availed_fee_waiver_2023_24_btech_integrated_law",
+   "display_name": "Availed fee waiver during admission 2023-24 for B.Tech/Five-Year Integrated Law Programs",
+   "definition": "Whether the applicant has previously availed a fee waiver during admission 2023-24 in B.Tech or Five-Year Integrated Law Programs.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "availed fee waiver during admission 2023-24"
+   ],
+   "related_but_distinct": [
+    "earlier receipt of a loan",
+    "earlier application vs earlier receipt of a benefit"
+   ],
+   "verification": "Fee waiver availed record from University of Delhi admission 2023-24",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1757
+   ],
+   "source_evidence": [
+    "Students who have availed fee waiver during admission 2023-24 (B.Tech/Five-Year Integrated Law Programs) will not be eligible for this scheme."
+   ]
+  },
+  {
+   "key": "new:fee_waiver_percentage",
+   "display_name": "Fee Waiver Percentage",
+   "definition": "The percentage of fee waiver granted to the applicant based on family income category.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "waiver percentage",
+    "fee concession percentage"
+   ],
+   "related_but_distinct": [
+    "max_fee_waiver_amount",
+    "annual_family_income"
+   ],
+   "verification": "Income certificate and fee structure document",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1757
+   ],
+   "source_evidence": [
+    "Up to 100%",
+    "Up to 50%"
+   ]
+  },
+  {
+   "key": "new:max_fee_waiver_amount",
+   "display_name": "Maximum Fee Waiver Amount",
+   "definition": "The maximum monetary cap on the fee waiver amount in Indian Rupees.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "waiver cap",
+    "maximum fee concession"
+   ],
+   "related_but_distinct": [
+    "fee_waiver_percentage",
+    "annual_family_income"
+   ],
+   "verification": "Scheme benefit table and fee receipt",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1757
+   ],
+   "source_evidence": [
+    "Actual fee or up to a maximum of ₹ 10,000/-",
+    "Actual fee or up to a maximum of ₹ 8,000/-"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C4",
+  "C5"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S16",
+    "S30"
+   ],
+   "text": "copy of their Application Form and all documents after due attestation and recommendation from the Head/ Director of the concerned Department/ Centre/ Institute"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S29"
+   ],
+   "text": "Eligible students can fill in the online Application Form available on the website of the Dean Students’ Welfare Office."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S30",
+    "S31"
+   ],
+   "text": "Submit a copy of the Application Form and all documents after due attestation and recommendation from the Head/Director of the concerned Department/Centre/Institute at DSW office; schedule for submission of hard/printed copy will be declared on the DSW website."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S32",
+    "S33"
+   ],
+   "text": "For queries contact: fss@dsw.du.ac.in"
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39"
+   ],
+   "text": "Office Address: Dean Students’ Welfare, Conference Centre (Gate No. 4), Opposite Botany Department, University of Delhi, Delhi – 110007"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "fee waiver of all components of fee paid by students (except examination fee & hostel fee)"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Category 1: Family income less than or equal to ₹ 4,00,000 per annum — Up to 100% fee waiver, actual fee or up to a maximum of ₹ 10,000/-; Category 2: Family income between ₹ 4,00,000/- and ₹ 8,00,000/- — Up to 50% fee waiver, actual fee or up to a maximum of ₹ 8,000/-"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "exclusion",
+  "S8": "exclusion",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "Statement text is garbled/incomplete (**S.**) and no clear eligibility meaning can be determined."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C6: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C7: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C8: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C9: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C10: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C11: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically",
+   "C2: value encoded in attribute name 'new:studying_in_eligible_delhi_university_program' (use a general attribute + value)",
+   "C5: value encoded in attribute name 'new:has_availed_fee_waiver_2023_24_btech_integrated_law' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S10"
+    ],
+    "findings": [
+     {
+      "statement_id": "S10",
+      "verdict": "missing_condition",
+      "explanation": "S10 defines two income-based fee waiver categories with specific income slabs and waiver percentages. These are eligibility-linked benefit criteria that are not captured by the existing conditions, which only state a general income limit of less than ₹8,00,000 per annum (C3). The specific slabs and corresponding waiver percentages are missing conditions."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "missing_condition",
+      "explanation": "S10 specifies a maximum fee waiver cap of ₹10,000 for Category 1 and ₹8,000 for Category 2. These are conditions on the benefit amount that are not captured in the existing extraction."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "missing_condition",
+      "explanation": "S10 specifies that Category 1 family income is less than or equal to ₹4,00,000 per annum. This is a specific eligibility condition for the highest fee waiver tier that is not captured by the general income limit in C3."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "missing_condition",
+      "explanation": "S10 specifies that Category 2 family income is between ₹4,00,000 and ₹8,00,000 per annum. This is a specific eligibility condition for the second fee waiver tier that is not captured by the general income limit in C3."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 7,
+   "omitted": [
+    "S10"
+   ],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 3,
+   "exclusion": 2,
+   "benefit": 2,
+   "application_instruction": 29
+  }
+ },
+ "coverage": {
+  "statements": 39,
+  "classified": 39,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1757,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:39:33",
+    "ok": true,
+    "input_tokens": 6258,
+    "output_tokens": 2730,
+    "latency_s": 21.34,
+    "attempts": 4,
+    "raw": "1757_extraction_1796202610938.json"
+   },
+   {
+    "scheme_id": 1757,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:40:10",
+    "ok": true,
+    "input_tokens": 1129,
+    "output_tokens": 379,
+    "latency_s": 8.7,
+    "attempts": 1,
+    "raw": "1757_blind_review_1796202619642.json"
+   },
+   {
+    "scheme_id": 1757,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:40:19",
+    "ok": true,
+    "input_tokens": 6567,
+    "output_tokens": 1644,
+    "latency_s": 13.65,
+    "attempts": 2,
+    "raw": "1757_gap_review_1796202639308.json"
+   }
+  ],
+  "input_tokens": 13954,
+  "output_tokens": 4753,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 338,
+  "target_audience": 48,
+  "eligibility": 230,
+  "exclusions": 234,
+  "benefits": 288,
+  "application_process": 1421
+ }
+}

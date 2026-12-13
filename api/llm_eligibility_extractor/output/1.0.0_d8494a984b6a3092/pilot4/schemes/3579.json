@@ -1,0 +1,484 @@
+{
+ "scheme_id": 3579,
+ "scheme_name": "Skill Development Training Karnataka",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "leather artisans",
+   "source_start": 27,
+   "source_end": 43,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant is a leather artisan.",
+   "attribute_key": "occupation",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute occupation with value fisherman covers fisher; leather artisan is not listed, so use occupation equals leather_artisan.",
+   "operator": "equals",
+   "value": "leather_artisan",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "sub-castes Arundathiyar, Chammadiya, Chamar, Chambar, Chamagar, Madar, Madig, Madiga, Mini Madig, Jambavalu, Haralayya, Machigar, Mochigar, Mochi, muchi, Telugu Mochi, kamaati mocha, Rohidas, Dhor, kakkayya, Kankayya, Samagara, Samagar, Aadhi Anddra, Aadhi Dravida, Aadhi Karnataka among schedule castes",
+   "source_start": 80,
+   "source_end": 383,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant belongs to one of the listed sub-castes among Scheduled Castes.",
+   "attribute_key": "sub_caste",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute sub_caste is text; the listed sub-castes are specific caste names.",
+   "operator": "in",
+   "value": [
+    "Arundathiyar",
+    "Chammadiya",
+    "Chamar",
+    "Chambar",
+    "Chamagar",
+    "Madar",
+    "Madig",
+    "Madiga",
+    "Mini Madig",
+    "Jambavalu",
+    "Haralayya",
+    "Machigar",
+    "Mochigar",
+    "Mochi",
+    "muchi",
+    "Telugu Mochi",
+    "kamaati mocha",
+    "Rohidas",
+    "Dhor",
+    "kakkayya",
+    "Kankayya",
+    "Samagara",
+    "Samagar",
+    "Aadhi Anddra",
+    "Aadhi Dravida",
+    "Aadhi Karnataka"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "18 years",
+   "source_start": 423,
+   "source_end": 431,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Applicant age is 18 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute age with unit years.",
+   "operator": "equals",
+   "value": 18,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "₹30,000/- in rural areas",
+   "source_start": 495,
+   "source_end": 519,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Annual family income does not exceed ₹30,000 in rural areas.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute annual_family_income with unit INR per year.",
+   "operator": "less_than_or_equal",
+   "value": 30000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "₹25,000/- in urban areas",
+   "source_start": 524,
+   "source_end": 548,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Annual family income does not exceed ₹25,000 in urban areas.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute annual_family_income with unit INR per year.",
+   "operator": "less_than_or_equal",
+   "value": 25000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "must not have received benefits from other schemes, except training programs",
+   "source_start": 591,
+   "source_end": 667,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Applicant or family members have received benefits from other schemes other than training programs.",
+   "attribute_key": "new:x_received_other_scheme_benefits_except_training",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom registry attribute exactly matches this exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "family members should not be employed in government or semi-government organizations",
+   "source_start": 692,
+   "source_end": 776,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant's family members are employed in government or semi-government organizations.",
+   "attribute_key": "new:x_family_member_govt_or_semi_govt_employed",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom registry attribute exactly matches this exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N3_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:x_received_other_scheme_benefits_except_training",
+   "display_name": "Received benefits from other schemes except training",
+   "definition": "Whether the applicant or their family members have received benefits from other government schemes, excluding training programs.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "received other scheme benefits",
+    "other scheme benefit receipt"
+   ],
+   "related_but_distinct": [
+    "x_received_similar_benefit_from_other_department",
+    "x_receiving_similar_training_assistance"
+   ],
+   "verification": "Declaration or certificate from concerned department",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3579
+   ],
+   "source_evidence": [
+    "must not have received benefits from other schemes, except training programs"
+   ]
+  },
+  {
+   "key": "new:x_family_member_govt_or_semi_govt_employed",
+   "display_name": "Family member employed in government or semi-government organization",
+   "definition": "Whether any family member of the applicant is employed in a government or semi-government organization.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "family member govt or semi govt employed",
+    "government employee in family"
+   ],
+   "related_but_distinct": [
+    "govt_employee_in_family",
+    "x_parent_guardian_central_state_govt_employee_with_income_above_limit"
+   ],
+   "verification": "Employment certificate or declaration",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    3579
+   ],
+   "source_evidence": [
+    "family members should not be employed in government or semi-government organizations"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6",
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "Provide leather stitching machines and toolkits"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Stipend of ₹6,000/-"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "exclusion",
+  "S13": "exclusion",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "benefit",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "Wording 'should be 18 years' is ambiguous: it may mean exactly 18 or at least 18; treated as equals 18 per literal wording."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C1: value(s) ['leather_artisan'] not allowed for occupation"
+  ],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 7,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 7,
+   "eligibility_condition": 4,
+   "exclusion": 2,
+   "benefit": 3,
+   "application_instruction": 51
+  }
+ },
+ "coverage": {
+  "statements": 67,
+  "classified": 67,
+  "condition_statements": 6,
+  "condition_statements_cited": 6,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3579,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:42:57",
+    "ok": true,
+    "input_tokens": 6774,
+    "output_tokens": 2962,
+    "latency_s": 22.33,
+    "attempts": 1,
+    "raw": "3579_extraction_1796202800105.json"
+   },
+   {
+    "scheme_id": 3579,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:43:20",
+    "ok": true,
+    "input_tokens": 1692,
+    "output_tokens": 385,
+    "latency_s": 5.29,
+    "attempts": 1,
+    "raw": "3579_blind_review_1796202805400.json"
+   }
+  ],
+  "input_tokens": 8466,
+  "output_tokens": 3347,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 419,
+  "target_audience": 48,
+  "eligibility": 789,
+  "benefits": 104,
+  "application_process": 2610
+ }
+}

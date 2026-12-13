@@ -1,0 +1,78 @@
+{
+ "scheme_id": 3018,
+ "scheme_name": "Shramyogi Cycle Subsidy Scheme- Gujarat Labour Welfare Board",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting ',' delimiter: line 1 column 3988 (char 3987)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting ',' delimiter: line 1 column 3988 (char 3987)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 49,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3018,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:46:34",
+    "ok": true,
+    "input_tokens": 5894,
+    "output_tokens": 16000,
+    "latency_s": 139.13,
+    "attempts": 2,
+    "raw": "3018_extraction_1796195937090.json"
+   },
+   {
+    "scheme_id": 3018,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:48:57",
+    "ok": true,
+    "input_tokens": 5946,
+    "output_tokens": 16000,
+    "latency_s": 135.85,
+    "attempts": 5,
+    "raw": "3018_extraction_repair_1796196109555.json"
+   }
+  ],
+  "input_tokens": 11840,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 361,
+  "target_audience": 48,
+  "eligibility": 903,
+  "benefits": 119,
+  "application_process": 1871
+ }
+}

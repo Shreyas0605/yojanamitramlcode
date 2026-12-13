@@ -1,0 +1,20 @@
+{"scheme_id": 2333, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "description", "S3": "description", "S4": "description", "S5": "eligibility_condition",
+  "S6": "eligibility_condition", "S7": "eligibility_condition", "S8": "benefit", "S9": "irrelevant", "S10": "application_instruction",
+  "S11": "irrelevant", "S12": "application_instruction", "S13": "irrelevant", "S14": "application_instruction", "S15": "irrelevant",
+  "S16": "application_instruction", "S17": "irrelevant", "S18": "application_instruction", "S19": "irrelevant", "S20": "application_instruction",
+  "S21": "irrelevant", "S22": "application_instruction", "S23": "application_instruction", "S24": "application_instruction", "S25": "application_instruction",
+  "S26": "application_instruction", "S27": "application_instruction", "S28": "application_instruction", "S29": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "nominee/dependant / legal heir of the deceased registered worker", "concept": "applicant's relationship to the deceased registered worker (nominee, dependant or legal heir)", "attribute_key": "custom:relationship_to_deceased_registered_worker", "operator": "in", "value": ["nominee", "dependant", "legal_heir"], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S6"], "evidence_quote": "registered building or construction worker with the Telangana Building and Other Construction Workers Welfare Board", "concept": "the deceased was a building/construction worker registered with the Telangana BOCW Welfare Board", "attribute_key": "is_bocw_registered", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S7"], "evidence_quote": "died on the spot or due to the injuries caused by an accident", "concept": "the worker died on the spot or from injuries caused by an accident (at the workplace or anywhere else)", "attribute_key": "custom:worker_death_due_to_accident", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "other_person", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": ["G1", "G2", "G3"]},
+ "custom_attributes": [
+  {"key": "custom:relationship_to_deceased_registered_worker", "definition": "Applicant's relationship to the deceased registered construction worker", "data_type": "enum", "unit": null, "values": ["nominee", "dependant", "legal_heir", "other"]},
+  {"key": "custom:worker_death_due_to_accident", "definition": "The registered worker died on the spot or from injuries caused by an accident, at the workplace or elsewhere", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Conditions G2 and G3 apply to the deceased worker (other_person). The accident may have occurred at the workplace or anywhere else, so no location restriction."}

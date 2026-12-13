@@ -1,0 +1,79 @@
+{
+ "scheme_id": 2059,
+ "scheme_name": "Capital Investment Subsidy for Establishment of Way Side Amenities Under Green Field or Franchise Model",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 67,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2059,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:51:49",
+    "ok": true,
+    "input_tokens": 6711,
+    "output_tokens": 16000,
+    "latency_s": 136.11,
+    "attempts": 1,
+    "raw": "2059_extraction_1796196245728.json"
+   },
+   {
+    "scheme_id": 2059,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:54:05",
+    "ok": true,
+    "input_tokens": 6754,
+    "output_tokens": 16000,
+    "latency_s": 162.92,
+    "attempts": 1,
+    "raw": "2059_extraction_repair_1796196408646.json"
+   }
+  ],
+  "input_tokens": 13465,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 911,
+  "target_audience": 58,
+  "eligibility": 786,
+  "exclusions": 6,
+  "benefits": 851,
+  "application_process": 4109
+ }
+}

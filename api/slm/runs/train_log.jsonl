@@ -1,0 +1,40 @@
+{"event": "start", "params": 9503744, "vocab": 8000, "ext_examples": 160000, "den_units": 159984, "device": "cpu", "minutes": 85.0, "prep_s": 14.9, "config": {"vocab": 8000, "d": 256, "heads": 4, "enc_layers": 4, "dec_layers": 4, "ff": 1024, "dropout": 0.1, "max_src": 192, "max_tgt": 128, "pad_id": 0}, "args": {"minutes": 85.0, "device": "cpu", "bs": 64, "lr": 0.0007, "den_frac": 0.25, "ckpt_minutes": 15, "resume": "", "seed": 42}}
+{"event": "step", "step": 100, "min": 3.27, "lr": 0.000174, "loss_ext": 6.7554, "loss_den": 8.6225}
+{"event": "step", "step": 200, "min": 6.6, "lr": 0.000345, "loss_ext": 3.5025, "loss_den": 7.5472}
+{"event": "step", "step": 300, "min": 9.59, "lr": 0.00051, "loss_ext": 1.8555, "loss_den": 6.7209}
+{"event": "step", "step": 400, "min": 12.82, "lr": 0.000665, "loss_ext": 1.2029, "loss_den": 6.0346}
+{"event": "note", "text": "run 2 crashed at its first checkpoint (checkpoints/ folder deleted by an interrupted git rebase); run 3 restarts from scratch"}
+{"event": "start", "params": 9503744, "vocab": 8000, "ext_examples": 160000, "den_units": 159984, "device": "cpu", "minutes": 75.0, "prep_s": 11.1, "config": {"vocab": 8000, "d": 256, "heads": 4, "enc_layers": 4, "dec_layers": 4, "ff": 1024, "dropout": 0.1, "max_src": 192, "max_tgt": 128, "pad_id": 0}, "args": {"minutes": 75.0, "device": "cpu", "bs": 64, "lr": 0.0007, "den_frac": 0.25, "ckpt_minutes": 15, "resume": "", "seed": 42, "train_file": "synth_train.jsonl", "warmup": 400}}
+{"event": "step", "step": 100, "min": 3.08, "lr": 0.000174, "loss_ext": 6.7556, "loss_den": 8.6225}
+{"event": "step", "step": 200, "min": 6.3, "lr": 0.000345, "loss_ext": 3.5011, "loss_den": 7.5474}
+{"event": "step", "step": 300, "min": 9.47, "lr": 0.000507, "loss_ext": 1.8598, "loss_den": 6.6789}
+{"event": "step", "step": 400, "min": 13.37, "lr": 0.000652, "loss_ext": 1.1628, "loss_den": 5.9526}
+{"event": "checkpoint", "step": 444, "min": 17.0, "path": "ckpt_step444.pt", "val_loss_ext": 0.7718, "val_loss_den": 5.1974, "val_exact": 0.4}
+{"event": "step", "step": 500, "min": 19.34, "lr": 0.000602, "loss_ext": 0.6725, "loss_den": 5.805}
+{"event": "step", "step": 600, "min": 23.97, "lr": 0.000554, "loss_ext": 0.4859, "loss_den": 5.5266}
+{"event": "step", "step": 700, "min": 27.56, "lr": 0.000512, "loss_ext": 0.3458, "loss_den": 5.3278}
+{"event": "step", "step": 800, "min": 30.34, "lr": 0.000478, "loss_ext": 0.3437, "loss_den": 5.0913}
+{"event": "checkpoint", "step": 861, "min": 32.7, "path": "ckpt_step861.pt", "val_loss_ext": 0.3377, "val_loss_den": 5.137, "val_exact": 0.66}
+{"event": "step", "step": 900, "min": 34.36, "lr": 0.000426, "loss_ext": 0.24, "loss_den": 5.0176}
+{"event": "step", "step": 1000, "min": 37.91, "lr": 0.00038, "loss_ext": 0.2271, "loss_den": 4.8752}
+{"event": "step", "step": 1100, "min": 41.37, "lr": 0.000334, "loss_ext": 0.2002, "loss_den": 4.784}
+{"event": "step", "step": 1200, "min": 44.8, "lr": 0.00029, "loss_ext": 0.1652, "loss_den": 4.6514}
+{"event": "checkpoint", "step": 1283, "min": 48.5, "path": "ckpt_step1283.pt", "val_loss_ext": 0.1877, "val_loss_den": 4.6592, "val_exact": 0.7733}
+{"event": "step", "step": 1300, "min": 49.02, "lr": 0.000239, "loss_ext": 0.1321, "loss_den": 4.6265}
+{"event": "note", "text": "round 1 (run 3) stopped at 35 min to save time; ckpt_step861 is the round-1 model. Round 2 (run 4) resumes it with synth_train_v2"}
+{"event": "start", "params": 9503744, "vocab": 8000, "ext_examples": 220000, "den_units": 159984, "device": "cpu", "minutes": 40.0, "prep_s": 17.0, "config": {"vocab": 8000, "d": 256, "heads": 4, "enc_layers": 4, "dec_layers": 4, "ff": 1024, "dropout": 0.1, "max_src": 192, "max_tgt": 128, "pad_id": 0}, "args": {"minutes": 40.0, "device": "cpu", "bs": 64, "lr": 0.0005, "den_frac": 0.25, "ckpt_minutes": 10.0, "resume": "checkpoints/iter1_last.pt", "seed": 42, "train_file": "synth_train_v2.jsonl", "warmup": 50}}
+{"event": "step", "step": 900, "min": 34.12, "lr": 0.000389, "loss_ext": 0.7094, "loss_den": 5.2906}
+{"event": "step", "step": 1000, "min": 37.48, "lr": 0.000484, "loss_ext": 0.3607, "loss_den": 5.0605}
+{"event": "step", "step": 1100, "min": 40.87, "lr": 0.000455, "loss_ext": 0.259, "loss_den": 4.9137}
+{"event": "checkpoint", "step": 1152, "min": 43.4, "path": "ckpt_step1152.pt", "val_loss_ext": 0.2357, "val_loss_den": 4.7427, "val_exact": 0.6933}
+{"event": "step", "step": 1200, "min": 45.09, "lr": 0.000402, "loss_ext": 0.2069, "loss_den": 4.7782}
+{"event": "step", "step": 1300, "min": 48.41, "lr": 0.000349, "loss_ext": 0.1722, "loss_den": 4.6864}
+{"event": "step", "step": 1400, "min": 51.55, "lr": 0.000295, "loss_ext": 0.1522, "loss_den": 4.6187}
+{"event": "checkpoint", "step": 1453, "min": 54.2, "path": "ckpt_step1453.pt", "val_loss_ext": 0.1396, "val_loss_den": 4.674, "val_exact": 0.8}
+{"event": "step", "step": 1500, "min": 56.56, "lr": 0.000208, "loss_ext": 0.1214, "loss_den": 4.5531}
+{"event": "step", "step": 1600, "min": 60.66, "lr": 0.000143, "loss_ext": 0.1063, "loss_den": 4.5148}
+{"event": "checkpoint", "step": 1699, "min": 65.0, "path": "ckpt_step1699.pt", "val_loss_ext": 0.1058, "val_loss_den": 4.4177, "val_exact": 0.8567}
+{"event": "step", "step": 1700, "min": 65.05, "lr": 8.9e-05, "loss_ext": 0.0886, "loss_den": 4.4678}
+{"event": "step", "step": 1800, "min": 68.76, "lr": 6.1e-05, "loss_ext": 0.0772, "loss_den": 4.4525}
+{"event": "step", "step": 1900, "min": 72.59, "lr": 5e-05, "loss_ext": 0.0673, "loss_den": 4.4079}
+{"event": "checkpoint", "step": 1903, "min": 73.5, "path": "ckpt_step1903.pt", "val_loss_ext": 0.0845, "val_loss_den": 4.3865, "val_exact": 0.8733}

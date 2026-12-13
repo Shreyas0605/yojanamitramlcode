@@ -1,0 +1,1117 @@
+{
+ "scheme_id": 1328,
+ "scheme_name": "Financial Assistance for Working Women Workers or Wives of Male Workers for Maternity- Haryana Labour Welfare Board",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "employed in an industrial or commercial establishment",
+   "source_start": 26,
+   "source_end": 79,
+   "statement_ids": [
+    "S5",
+    "S2"
+   ],
+   "condition_text": "The applicant (worker) must be employed in an industrial or commercial establishment.",
+   "attribute_key": "new:employment_establishment_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "The type of establishment the worker is employed in; x_is_commercial_or_industrial_establishment describes an organisation itself and x_is_worker_in_registered_factory_establishment_shop adds a registration requirement, so neither is the same concept.",
+   "operator": "in",
+   "value": [
+    "industrial",
+    "commercial"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "establishment in Haryana",
+   "source_start": 66,
+   "source_end": 90,
+   "statement_ids": [
+    "S5",
+    "S2"
+   ],
+   "condition_text": "The establishment where the applicant (worker) is employed must be in Haryana.",
+   "attribute_key": "new:work_state",
+   "attribute_status": "proposed",
+   "attribute_reason": "The requirement is about the state where the person works, not the state of residence (standard 'state'), so a separate work-location attribute is proposed.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered with the Haryana Labour Welfare Board",
+   "source_start": 118,
+   "source_end": 166,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant (worker) must be registered with the Haryana Labour Welfare Board.",
+   "attribute_key": "new:labour_welfare_board_registration",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registration with a named labour welfare board; the registry key x_registered_with_hlwb has the state/board value in its name, so the general concept is proposed with the board as the value.",
+   "operator": "equals",
+   "value": "haryana_labour_welfare_board",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "monthly salary of the applicant should not exceed ₹25,000/-",
+   "source_start": 174,
+   "source_end": 233,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant's (worker's) monthly salary must not exceed Rs 25,000.",
+   "attribute_key": "new:monthly_salary",
+   "attribute_status": "proposed",
+   "attribute_reason": "A monthly wage/salary amount; the standard annual_income is per year and covers all income, so it is not the same concept or unit.",
+   "operator": "less_than_or_equal",
+   "value": 25000,
+   "unit": "INR_per_month",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.92,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "service period of the workers is fixed for one year",
+   "source_start": 241,
+   "source_end": 292,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The worker's service period is fixed at one year (read as: the worker must have at least one year of service).",
+   "attribute_key": "new:months_of_service",
+   "attribute_status": "proposed",
+   "attribute_reason": "A length of service is a numeric duration; the registry key x_service_period_one_year has the threshold in its name, so the general duration attribute is proposed.",
+   "operator": "greater_than_or_equal",
+   "value": 12,
+   "unit": "months",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.5,
+   "ambiguity": "'The service period of the workers is fixed for one year' does not clearly say whether at least one year of service is required, or something else (e.g. a one-year registration/contribution period).",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "within 1 year from the date of birth of the child",
+   "source_start": 323,
+   "source_end": 372,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The application must be made within 1 year from the date of birth of the child.",
+   "attribute_key": "new:months_since_child_birth",
+   "attribute_status": "proposed",
+   "attribute_reason": "Elapsed time since the child's birth is a numeric duration; no standard or registry key captures it without a value in its name.",
+   "operator": "less_than_or_equal",
+   "value": 12,
+   "unit": "months",
+   "negated": false,
+   "applies_to": "child",
+   "time_reference": "on the date of application",
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "women workers",
+   "source_start": 403,
+   "source_end": 416,
+   "statement_ids": [
+    "S10",
+    "S1",
+    "S2"
+   ],
+   "condition_text": "Pathway 1: the applicant is a woman worker (the assistance is for her own delivery).",
+   "attribute_key": "gender",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard gender attribute; a woman worker is gender female.",
+   "operator": "equals",
+   "value": "female",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "wives of male workers",
+   "source_start": 421,
+   "source_end": 442,
+   "statement_ids": [
+    "S10",
+    "S1",
+    "S2"
+   ],
+   "condition_text": "Pathway 2: the applicant is a male worker (the assistance is for his wife's delivery).",
+   "attribute_key": "gender",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard gender attribute; the worker in this pathway is male.",
+   "operator": "equals",
+   "value": "male",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.8,
+   "ambiguity": "The text does not state whether the male worker or his wife files the application; the worker conditions (employment, registration, salary) are taken to apply to the worker.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "wives of male workers",
+   "source_start": 421,
+   "source_end": 442,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Pathway 2: the male worker must be married (the delivery is of his wife).",
+   "attribute_key": "marital_status",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard marital status attribute; being the wife of the worker means the worker is married.",
+   "operator": "equals",
+   "value": "married",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.75,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "delivery of up to two children",
+   "source_start": 451,
+   "source_end": 481,
+   "statement_ids": [
+    "S10",
+    "S2",
+    "S11"
+   ],
+   "condition_text": "The assistance covers the delivery of up to two children: the number of children, including the newborn, must be at most 2.",
+   "attribute_key": "num_children",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard number-of-children attribute; the limit is a count of children.",
+   "operator": "less_than_or_equal",
+   "value": 2,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "including the child for whose delivery assistance is claimed",
+   "logic_group_id": "N4",
+   "confidence": 0.7,
+   "ambiguity": "The text 'up to two children (three girls or two boys)' does not say exactly how mixed boy/girl families are counted.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exception",
+   "source_section": "eligibility",
+   "source_text": "three girls",
+   "source_start": 483,
+   "source_end": 494,
+   "statement_ids": [
+    "S10",
+    "S3"
+   ],
+   "condition_text": "Relaxation for girls: the child for whose delivery assistance is claimed is a girl.",
+   "attribute_key": "gender",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard gender attribute applied to the newborn child.",
+   "operator": "equals",
+   "value": "female",
+   "unit": null,
+   "negated": false,
+   "applies_to": "child",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.7,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exception",
+   "source_section": "description",
+   "source_text": "up to three girls",
+   "source_start": 481,
+   "source_end": 498,
+   "statement_ids": [
+    "S3",
+    "S10"
+   ],
+   "condition_text": "Relaxation for girls (from 23.02.2015): the benefit is given for the delivery of up to three girls, i.e. the number of daughters, including the newborn, must be at most 3.",
+   "attribute_key": "num_daughters",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard number-of-daughters attribute; the relaxed limit is a count of girls.",
+   "operator": "less_than_or_equal",
+   "value": 3,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "from 23.02.2015; including the child for whose delivery assistance is claimed",
+   "logic_group_id": "N5",
+   "confidence": 0.7,
+   "ambiguity": "It is unclear whether the three-girl limit applies regardless of any sons already born.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C7"
+     },
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C8"
+       },
+       {
+        "condition_id": "C9"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "node_id": "N4",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C10"
+     },
+     {
+      "node_id": "N5",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C11"
+       },
+       {
+        "condition_id": "C12"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:employment_establishment_type",
+   "display_name": "Type of establishment of employment",
+   "definition": "The category of establishment in which the person is employed, e.g. industrial (factory) or commercial (shop/commercial establishment).",
+   "data_type": "enum",
+   "values": [
+    "industrial",
+    "commercial",
+    "government",
+    "agricultural",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "employer type",
+    "establishment category"
+   ],
+   "related_but_distinct": [
+    "x_is_commercial_or_industrial_establishment",
+    "x_is_worker_in_registered_factory_establishment_shop",
+    "work_sector",
+    "is_industrial_worker"
+   ],
+   "verification": "Employer certificate / salary slip showing the establishment and its registration under labour laws",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1328
+   ],
+   "source_evidence": [
+    "employed in an industrial or commercial establishment"
+   ]
+  },
+  {
+   "key": "new:work_state",
+   "display_name": "State of employment",
+   "definition": "The Indian state or union territory in which the person's place of employment is located (snake_case state name).",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "place of work state",
+    "employment location"
+   ],
+   "related_but_distinct": [
+    "state (state of residence)",
+    "is_domicile_of_state"
+   ],
+   "verification": "Employer certificate or establishment registration showing its address",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1328
+   ],
+   "source_evidence": [
+    "establishment in Haryana"
+   ]
+  },
+  {
+   "key": "new:labour_welfare_board_registration",
+   "display_name": "Labour welfare board registration",
+   "definition": "The labour welfare board with which the worker is registered as a beneficiary/member (e.g. haryana_labour_welfare_board).",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered with labour welfare board",
+    "welfare board membership"
+   ],
+   "related_but_distinct": [
+    "is_bocw_registered",
+    "registration with a building and other construction workers welfare board",
+    "months_of_service"
+   ],
+   "verification": "Registration certificate / beneficiary ID issued by the labour welfare board",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1328
+   ],
+   "source_evidence": [
+    "registered with the Haryana Labour Welfare Board"
+   ]
+  },
+  {
+   "key": "new:monthly_salary",
+   "display_name": "Monthly salary",
+   "definition": "The person's gross monthly wage or salary from employment, in rupees per month.",
+   "data_type": "number",
+   "values": [],
+   "unit": "INR_per_month",
+   "synonyms": [
+    "monthly wages",
+    "monthly pay"
+   ],
+   "related_but_distinct": [
+    "annual_income",
+    "annual_family_income"
+   ],
+   "verification": "Salary slip or employer salary certificate",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1328
+   ],
+   "source_evidence": [
+    "monthly salary of the applicant should not exceed ₹25,000/-"
+   ]
+  },
+  {
+   "key": "new:months_of_service",
+   "display_name": "Length of service",
+   "definition": "Number of months the worker has been in service/employment with the covered establishment(s).",
+   "data_type": "integer",
+   "values": [],
+   "unit": "months",
+   "synonyms": [
+    "service period",
+    "length of employment"
+   ],
+   "related_but_distinct": [
+    "registration duration with a welfare board",
+    "age"
+   ],
+   "verification": "Employer service certificate or welfare fund contribution records",
+   "confidence": 0.6,
+   "source_scheme_ids": [
+    1328
+   ],
+   "source_evidence": [
+    "service period of the workers is fixed for one year"
+   ]
+  },
+  {
+   "key": "new:months_since_child_birth",
+   "display_name": "Months since child's birth",
+   "definition": "Number of months elapsed between the child's date of birth and the date of application.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "months",
+   "synonyms": [
+    "time since delivery",
+    "child age in months"
+   ],
+   "related_but_distinct": [
+    "x_child_age",
+    "num_children"
+   ],
+   "verification": "Birth certificate of the child compared with the application date",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    1328
+   ],
+   "source_evidence": [
+    "within 1 year from the date of birth of the child"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [
+  "C11",
+  "C12"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S98",
+    "S151"
+   ],
+   "text": "All mandatory documents (not itemised in the text) must be uploaded with the application on the Antyodaya-SARAL portal."
+  },
+  {
+   "statement_ids": [
+    "S42",
+    "S119"
+   ],
+   "text": "Photograph of the applicant (uploaded during HLWB registration)."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S29",
+    "S48",
+    "S106",
+    "S122"
+   ],
+   "text": "Parivar Pehchan Patra (PPP) Family ID, or Aadhaar number if the applicant has no Family ID, for registration."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S101",
+    "S102",
+    "S103",
+    "S104"
+   ],
+   "text": "Register as a worker with the Haryana Labour Welfare Board: visit the Labour Department Haryana website, click 'Welfare Board Beneficiary Login' and then 'Click Here' to register."
+  },
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S105"
+   ],
+   "text": "Read the instructions, tick the acknowledgment and click 'Submit'."
+  },
+  {
+   "statement_ids": [
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S106",
+    "S107",
+    "S108",
+    "S109",
+    "S110",
+    "S111",
+    "S112",
+    "S113",
+    "S114",
+    "S115"
+   ],
+   "text": "Verify using the Parivar Pehchan Patra Family ID (obtain it from the PPP portal if missing): enter the Family ID, fetch family details, select the family member, enter the OTP and click 'Click to Verify'."
+  },
+  {
+   "statement_ids": [
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S116",
+    "S117",
+    "S118",
+    "S119"
+   ],
+   "text": "Verify pre-filled details, fill all mandatory fields, upload a photo and submit the registration."
+  },
+  {
+   "statement_ids": [
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S120",
+    "S121"
+   ],
+   "text": "After successful registration (SMS/email confirmation), log in with username and password."
+  },
+  {
+   "statement_ids": [
+    "S47",
+    "S48",
+    "S122"
+   ],
+   "text": "Registration can also be done with an Aadhaar number if the applicant has no Family ID."
+  },
+  {
+   "statement_ids": [
+    "S49",
+    "S50",
+    "S51",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S59",
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S123",
+    "S124",
+    "S125",
+    "S126",
+    "S127",
+    "S128",
+    "S129"
+   ],
+   "text": "Apply on the Labour Department Haryana website: log in via 'Welfare Board Beneficiary Login', open 'Schemes', select the scheme, fill in the online application form and submit."
+  },
+  {
+   "statement_ids": [
+    "S64",
+    "S65",
+    "S66",
+    "S67",
+    "S68",
+    "S130",
+    "S131",
+    "S132"
+   ],
+   "text": "Track the application status on the Labour Department Haryana website; updates are sent to the registered mobile number."
+  },
+  {
+   "statement_ids": [
+    "S69",
+    "S70",
+    "S71",
+    "S72",
+    "S73",
+    "S74",
+    "S75",
+    "S76",
+    "S77",
+    "S78",
+    "S79",
+    "S80",
+    "S134",
+    "S135",
+    "S136",
+    "S137",
+    "S138",
+    "S139",
+    "S140",
+    "S141"
+   ],
+   "text": "Alternatively register on the Antyodaya-SARAL portal (saralharyana.gov.in) via 'New User' with full name, email, mobile number, password and state, and verify mobile and email by OTP."
+  },
+  {
+   "statement_ids": [
+    "S81",
+    "S82",
+    "S83",
+    "S84",
+    "S85",
+    "S86",
+    "S87",
+    "S88",
+    "S89",
+    "S90",
+    "S91",
+    "S92",
+    "S93",
+    "S94",
+    "S95",
+    "S96",
+    "S97",
+    "S98",
+    "S99",
+    "S100",
+    "S142",
+    "S143",
+    "S144",
+    "S145",
+    "S146",
+    "S147",
+    "S148",
+    "S149",
+    "S150",
+    "S151",
+    "S152"
+   ],
+   "text": "Log in to Antyodaya-SARAL, choose 'Apply for Services' > 'View all Available Services', select the scheme, fetch family data with the PPP Family ID, verify the beneficiary by OTP, fill in mandatory details, upload mandatory documents, preview and submit."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S11"
+   ],
+   "text": "Financial assistance of Rs 10,000 for maternity (delivery) to women workers and wives of male workers, for up to two children (three girls or two boys)."
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "From 23.02.2015, the maternity benefit is provided for up to three girls."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "eligibility_condition",
+  "S2": "eligibility_condition",
+  "S3": "eligibility_condition",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "benefit",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "document",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "application_instruction",
+  "S129": "application_instruction",
+  "S130": "application_instruction",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "irrelevant",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction",
+  "S143": "application_instruction",
+  "S144": "application_instruction",
+  "S145": "application_instruction",
+  "S146": "application_instruction",
+  "S147": "application_instruction",
+  "S148": "application_instruction",
+  "S149": "application_instruction",
+  "S150": "application_instruction",
+  "S151": "document",
+  "S152": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S122"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "'The service period of the workers is fixed for one year' is unclear; encoded as at least 12 months of service with low confidence."
+  },
+  {
+   "statement_ids": [
+    "S10",
+    "S3"
+   ],
+   "reason": "The child limit 'up to two children (three girls or two boys)' and the 2015 extension to 'up to three girls' do not specify how families with both sons and daughters are counted; encoded as total children <= 2, or (newborn is a girl and daughters <= 3)."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "independent reviewer sees no requirement in ['S1'] (cited by the extraction)"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S29",
+     "S48",
+     "S122"
+    ],
+    "findings": [
+     {
+      "statement_id": "S29",
+      "verdict": "not_a_condition",
+      "explanation": "A step in the online worker-registration procedure (proceeding with a Parivar Pehchan Patra Family ID); S48/S122 allow registration with an Aadhaar number instead, so it is an identity/document step, not a restriction on who is eligible."
+     },
+     {
+      "statement_id": "S48",
+      "verdict": "not_a_condition",
+      "explanation": "Procedural note that registration can be done with an Aadhaar number when there is no Family ID; it describes how to register, not who qualifies."
+     },
+     {
+      "statement_id": "S122",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S48: procedural registration note (Aadhaar instead of Family ID), not an eligibility requirement."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 9,
+   "omitted": [
+    "S29",
+    "S48",
+    "S122"
+   ],
+   "omitted_after_gap": [
+    "S29",
+    "S48",
+    "S122"
+   ],
+   "unsupported": [
+    "S1"
+   ]
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "eligibility_condition": 9,
+   "description": 1,
+   "benefit": 1,
+   "application_instruction": 138,
+   "document": 2,
+   "irrelevant": 1
+  }
+ },
+ "coverage": {
+  "statements": 152,
+  "classified": 152,
+  "condition_statements": 9,
+  "condition_statements_cited": 9,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1328,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 9128,
+    "output_tokens": 6210,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1328_extraction_1796212239734.json"
+   },
+   {
+    "scheme_id": 1328,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 3984,
+    "output_tokens": 424,
+    "latency_s": 0.01,
+    "attempts": 1,
+    "raw": "1328_blind_review_1796212239797.json"
+   },
+   {
+    "scheme_id": 1328,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 9601,
+    "output_tokens": 197,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1328_gap_review_1796212239807.json"
+   },
+   {
+    "scheme_id": 1328,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 4504,
+    "output_tokens": 91,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "1328_logic_reconstruction_1796212239816.json"
+   }
+  ],
+  "input_tokens": 27217,
+  "output_tokens": 6922,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 580,
+  "target_audience": 88,
+  "eligibility": 508,
+  "benefits": 243,
+  "application_process": 9012
+ }
+}

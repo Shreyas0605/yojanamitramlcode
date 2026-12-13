@@ -1,0 +1,73 @@
+{
+  "scheme_id": 1445,
+  "annotator": "annotator-B",
+  "statements": {
+    "S1": "description",
+    "S2": "eligibility_condition",
+    "S3": "description",
+    "S4": "eligibility_condition",
+    "S5": "eligibility_condition",
+    "S6": "benefit",
+    "S7": "application_instruction",
+    "S8": "exclusion",
+    "S9": "application_instruction",
+    "S10": "application_instruction",
+    "S11": "exclusion",
+    "S12": "application_instruction"
+  },
+  "conditions": [
+    {
+      "id": "G1",
+      "type": "inclusion",
+      "statement_ids": ["S4", "S2"],
+      "evidence_quote": "registered construction worker with the Uttarakhand Building and Other Construction Workers Welfare Board",
+      "concept": "applicant is a construction worker registered with the Uttarakhand Building and Other Construction Workers Welfare Board",
+      "attribute_key": "is_bocw_registered",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G2",
+      "type": "inclusion",
+      "statement_ids": ["S5", "S2"],
+      "evidence_quote": "must have attained the age of 65 years",
+      "concept": "applicant's age is at least 65 years",
+      "attribute_key": "age",
+      "operator": "greater_than_or_equal",
+      "value": 65,
+      "unit": "years",
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": null
+    },
+    {
+      "id": "G3",
+      "type": "exclusion",
+      "statement_ids": ["S8", "S11"],
+      "evidence_quote": "not availing benefits under any other scheme",
+      "concept": "applicant is currently availing benefits under any other scheme (must affirm by affidavit that they are not)",
+      "attribute_key": "custom:availing_benefits_under_other_scheme",
+      "operator": "is_true",
+      "value": null,
+      "unit": null,
+      "negated": false,
+      "applies_to": "applicant",
+      "ambiguous": "derived from a mandatory affidavit; the scope of 'any other scheme' (any welfare scheme vs. other pension schemes) is not specified"
+    }
+  ],
+  "logic": {"op": "AND", "items": ["G1", "G2", {"op": "NOT", "items": ["G3"]}]},
+  "custom_attributes": [
+    {
+      "key": "custom:availing_benefits_under_other_scheme",
+      "definition": "Applicant is currently receiving benefits under any other (government/welfare) scheme",
+      "data_type": "boolean",
+      "unit": null,
+      "values": null
+    }
+  ],
+  "notes": "S2 (aim) restates the two core conditions and is cited with S4/S5. S8/S11 are document lists, but the required affidavit makes 'not availing benefits under any other scheme' a requirement, so they are labelled exclusion. Other attachments (previous Shramik Card, pension certificate, self-declaration) are documents, not conditions."
+}
