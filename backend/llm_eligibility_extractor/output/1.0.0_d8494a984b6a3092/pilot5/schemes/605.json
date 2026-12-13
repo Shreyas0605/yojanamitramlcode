@@ -1,0 +1,1137 @@
+{
+ "scheme_id": 605,
+ "scheme_name": "Financial Assistance To Cultural Organizations With National Presence",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution",
+   "source_start": 69,
+   "source_end": 262,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "The applicant organization has a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution.",
+   "attribute_key": "x_has_constitution_with_managing_body",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registered custom attribute for a properly constituted managing body with a written constitution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have facilities, resources, personnel and experience to take up the project for which grant is required",
+   "source_start": 280,
+   "source_end": 383,
+   "statement_ids": [
+    "S34"
+   ],
+   "condition_text": "The organization has facilities, resources, personnel and experience to take up the project for which grant is required.",
+   "attribute_key": "x_has_facilities_resources_personnel_experience",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registered custom attribute for facilities, resources, personnel, and experience for the event or project.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered in India having an all India Character with national presence and should have operational presence at national/international level",
+   "source_start": 428,
+   "source_end": 569,
+   "statement_ids": [
+    "S35"
+   ],
+   "condition_text": "The organization is registered in India having an all India character with national presence and has operational presence at national/international level.",
+   "attribute_key": "x_registered_in_india_with_all_india_national_presence_and_operational_presence",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registered custom attribute combining registration in India, all India national presence, and operational presence at national/international level.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "primarily or significantly cultural",
+   "source_start": 622,
+   "source_end": 657,
+   "statement_ids": [
+    "S36"
+   ],
+   "condition_text": "The activities of the organization are primarily or significantly cultural.",
+   "attribute_key": "x_is_cultural_organisation",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registered custom attribute for activities primarily or significantly cultural.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "capacity to do at least 20 events/programmes in a year",
+   "source_start": 694,
+   "source_end": 748,
+   "statement_ids": [
+    "S37"
+   ],
+   "condition_text": "The organization has capacity to do at least 20 events/programmes in a year.",
+   "attribute_key": "new:annual_event_capacity_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or listed custom attribute exists for annual event/programme capacity count; this is a general numeric concept not tied to a value in its name.",
+   "operator": "greater_than_or_equal",
+   "value": 20,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "adequate working strength artistes/staff/volunteers",
+   "source_start": 785,
+   "source_end": 836,
+   "statement_ids": [
+    "S38"
+   ],
+   "condition_text": "The organization has adequate working strength of artistes, staff or volunteers.",
+   "attribute_key": "x_has_adequate_working_strength",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registered custom attribute for adequate working strength of artistes, staff or volunteers.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "spent ₹1 crore or more during 3 of the last 5 years on cultural activities",
+   "source_start": 873,
+   "source_end": 947,
+   "statement_ids": [
+    "S39"
+   ],
+   "condition_text": "The organization has spent ₹1 crore or more during 3 of the last 5 years on cultural activities.",
+   "attribute_key": "new:cultural_activity_expenditure_inr",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or listed custom attribute exists for expenditure on cultural activities; this is a general monetary amount with operator and unit.",
+   "operator": "greater_than_or_equal",
+   "value": 10000000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": "during 3 of the last 5 years",
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "description",
+   "source_text": "Applications against which a previous grant/Utilization Certificate is pending will not be considered",
+   "source_start": 2931,
+   "source_end": 3032,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The organization has a previous grant or Utilization Certificate pending.",
+   "attribute_key": "new:previous_grant_or_uc_pending",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or listed custom attribute exists for pending previous grant or Utilization Certificate; this is a general boolean concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "application_process",
+   "source_text": "Canvassing by the applicant organizations in any form will be a disqualification for financial assistance",
+   "source_start": 1656,
+   "source_end": 1761,
+   "statement_ids": [
+    "S71",
+    "S82"
+   ],
+   "condition_text": "The applicant organization engages in canvassing in any form.",
+   "attribute_key": "new:canvassing_engaged_in",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or listed custom attribute exists for canvassing; this is a general boolean concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "The Organizations should mandatorily organize at least 02 activities (function, lecture, seminar, workshop, exhibition, etc.) in any of the schools in their vicinity.",
+   "source_start": 3040,
+   "source_end": 3206,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The organization must mandatorily organize at least 2 activities in any of the schools in its vicinity.",
+   "attribute_key": "new:min_school_activities_required",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for mandatory school activities count; this is a distinct eligibility requirement.",
+   "operator": "greater_than_or_equal",
+   "value": 2,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "application_process",
+   "source_text": "The applications duly filed in prescribed Pro forma should be recommended by the Cultural Department/Wing of the concerned Central Government/State Government/UT Administration or any of the Zonal Cultural Centers of the Ministry of Culture/National Academies including National School of Drama(NSD), Sangeet Natak Academy(SNA), Lalit Kala Akademy(LKA), CCRT, Indira Gandhi National Centre for Arts(IGCNA) and bodies of similar stature and should be routed through these Organizations only.",
+   "source_start": 1060,
+   "source_end": 1550,
+   "statement_ids": [
+    "S68",
+    "S80"
+   ],
+   "condition_text": "The application must be recommended by a specified cultural department/wing, Zonal Cultural Center, National Academy, or body of similar stature and routed through that organization.",
+   "attribute_key": "new:application_recommended_and_routed_through_specified_body",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers recommendation and routing through specified cultural bodies; this is a distinct eligibility requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exception",
+   "source_section": "application_process",
+   "source_text": "However, the Ministry of Culture will have the discretion to entertain an application directly.",
+   "source_start": 1551,
+   "source_end": 1646,
+   "statement_ids": [
+    "S69",
+    "S81"
+   ],
+   "condition_text": "The Ministry of Culture may entertain an application directly, exempting the recommendation and routing requirement.",
+   "attribute_key": "new:ministry_direct_application_exception",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for ministry discretion to accept direct applications; this is a distinct exception.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C11"
+     },
+     {
+      "condition_id": "C12"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:annual_event_capacity_count",
+   "display_name": "Annual event/programme capacity count",
+   "definition": "Number of events or programmes the organization has capacity to conduct in a year.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "events per year",
+    "programmes per year"
+   ],
+   "related_but_distinct": [
+    "x_events_assisted_in_financial_year",
+    "x_msme_unit_events_in_financial_year"
+   ],
+   "verification": "Organizational activity plan, past event records, or self-declaration certified by authorized signatory.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "capacity to do at least 20 events/programmes in a year"
+   ]
+  },
+  {
+   "key": "new:cultural_activity_expenditure_inr",
+   "display_name": "Cultural activity expenditure in INR",
+   "definition": "Amount spent by the organization on cultural activities in Indian rupees.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "expenditure on cultural activities",
+    "cultural spending"
+   ],
+   "related_but_distinct": [
+    "annual_family_income",
+    "annual_income"
+   ],
+   "verification": "Audited statement of accounts or financial records certified by a Chartered Accountant.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "spent ₹1 crore or more during 3 of the last 5 years on cultural activities"
+   ]
+  },
+  {
+   "key": "new:previous_grant_or_uc_pending",
+   "display_name": "Previous grant or Utilization Certificate pending",
+   "definition": "Whether a previous grant or Utilization Certificate is pending against the organization.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "pending grant",
+    "pending utilization certificate"
+   ],
+   "related_but_distinct": [
+    "loan_default_history"
+   ],
+   "verification": "Ministry of Culture records or self-declaration in application.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "Applications against which a previous grant/Utilization Certificate is pending will not be considered"
+   ]
+  },
+  {
+   "key": "new:canvassing_engaged_in",
+   "display_name": "Canvassing engaged in",
+   "definition": "Whether the applicant organization has engaged in canvassing in any form.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "canvassing",
+    "solicitation"
+   ],
+   "related_but_distinct": [],
+   "verification": "Application scrutiny, reports, or complaints received by the Ministry.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "Canvassing by the applicant organizations in any form will be a disqualification for financial assistance"
+   ]
+  },
+  {
+   "key": "new:min_school_activities_required",
+   "display_name": "Minimum school activities required",
+   "definition": "Minimum number of activities (function, lecture, seminar, workshop, exhibition, etc.) the organization must organize in schools in its vicinity.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "school activities",
+    "activities in schools"
+   ],
+   "related_but_distinct": [
+    "x_has_experience_organizing_cultural_events",
+    "x_events_assisted_in_financial_year"
+   ],
+   "verification": "Certificate from the Principal of the school",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "The Organizations should mandatorily organize at least 02 activities (function, lecture, seminar, workshop, exhibition, etc.) in any of the schools in their vicinity."
+   ]
+  },
+  {
+   "key": "new:application_recommended_and_routed_through_specified_body",
+   "display_name": "Application recommended and routed through specified body",
+   "definition": "Whether the application is recommended by a Cultural Department/Wing, Zonal Cultural Center, National Academy, or body of similar stature and routed through that organization.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "recommended application",
+    "routed application"
+   ],
+   "related_but_distinct": [
+    "x_is_organization_type_eligible",
+    "applies_as_organisation"
+   ],
+   "verification": "Recommendation and routing through the specified cultural bodies",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "The applications duly filed in prescribed Pro forma should be recommended by the Cultural Department/Wing of the concerned Central Government/State Government/UT Administration or any of the Zonal Cultural Centers of the Ministry of Culture/National Academies including National School of Drama(NSD), Sangeet Natak Academy(SNA), Lalit Kala Akademy(LKA), CCRT, Indira Gandhi National Centre for Arts(IGCNA) and bodies of similar stature and should be routed through these Organizations only."
+   ]
+  },
+  {
+   "key": "new:ministry_direct_application_exception",
+   "display_name": "Ministry direct application exception",
+   "definition": "Whether the Ministry of Culture exercises discretion to entertain an application directly, bypassing the recommendation and routing requirement.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "direct application",
+    "ministry discretion"
+   ],
+   "related_but_distinct": [
+    "new:application_recommended_and_routed_through_specified_body"
+   ],
+   "verification": "Ministry of Culture decision",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "However, the Ministry of Culture will have the discretion to entertain an application directly."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C8",
+  "C9"
+ ],
+ "exceptions": [
+  "C12"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "Utilization Certificate in the proper format [as per GFR-19(e), duly audited statement of accounts showing the utilization of the entire amount of grant plus the share of the grantee and other documents certified by a Chartered Accountant"
+  },
+  {
+   "statement_ids": [
+    "S60",
+    "S76"
+   ],
+   "text": "Each and every page of the application and enclosures must be signed by the authorized signatory & stamped with the seal of the organization"
+  },
+  {
+   "statement_ids": [
+    "S62",
+    "S77"
+   ],
+   "text": "Two copies of applications/proposals in two separate file covers"
+  },
+  {
+   "statement_ids": [
+    "S64",
+    "S78"
+   ],
+   "text": "All papers of the applications/proposals must be page numbered (on the top right-hand corner) in a back-to-back fashion"
+  },
+  {
+   "statement_ids": [
+    "S66",
+    "S79"
+   ],
+   "text": "An Index on top of the application/proposal clearly showing the page number at which various required documents, etc. are placed"
+  },
+  {
+   "statement_ids": [
+    "S68",
+    "S80"
+   ],
+   "text": "Recommendation by the Cultural Department/Wing of the concerned Central Government/State Government/UT Administration or any of the Zonal Cultural Centers of the Ministry of Culture/National Academies including National School of Drama(NSD), Sangeet Natak Academy(SNA), Lalit Kala Akademy(LKA), CCRT, Indira Gandhi National Centre for Arts(IGCNA) and bodies of similar stature"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "A certificate to this effect from the Principal of the school (for organizing at least 02 activities in schools in their vicinity)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S54",
+    "S55",
+    "S73"
+   ],
+   "text": "Submit two copies of the applications, complete in all respect at the address mentioned below: Section Officer (P. Arts. I), Room No.205, 2nd Floor, 'D' – Block, Puratatva Bhawan, GPO Complex, INA, New Delhi-110023"
+  },
+  {
+   "statement_ids": [
+    "S68",
+    "S80"
+   ],
+   "text": "Applications duly filed in prescribed Pro forma should be recommended by the Cultural Department/Wing of the concerned Central Government/State Government/UT Administration or any of the Zonal Cultural Centers of the Ministry of Culture/National Academies including National School of Drama(NSD), Sangeet Natak Academy(SNA), Lalit Kala Akademy(LKA), CCRT, Indira Gandhi National Centre for Arts(IGCNA) and bodies of similar stature and should be routed through these Organizations only"
+  },
+  {
+   "statement_ids": [
+    "S69",
+    "S81"
+   ],
+   "text": "Ministry of Culture will have the discretion to entertain an application directly"
+  },
+  {
+   "statement_ids": [
+    "S51",
+    "S72"
+   ],
+   "text": "Advertisement to call applications from eligible organizations will be uploaded on the official website of the Ministry of Culture: https://indiaculture.gov.in"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5",
+    "S6"
+   ],
+   "text": "The grant will be paid in two installments (i.e. 75% & 25%), the first being released at the time of approval of the project."
+  },
+  {
+   "statement_ids": [
+    "S45"
+   ],
+   "text": "An Organization would normally be given financial assistance amounting to ₹1.00 crore."
+  },
+  {
+   "statement_ids": [
+    "S46"
+   ],
+   "text": "The financial assistance by the Ministry would be limited to ₹2.00 crores only."
+  },
+  {
+   "statement_ids": [
+    "S47"
+   ],
+   "text": "The amount may be enhanced up to ₹5.00 crores in exceptional/deserving cases, with the approval of HCM."
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "text": "Assistance under the scheme to an Organization will be restricted to a maximum of 67% of the approved cost, subject to the ceilings given above."
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "text": "The balance 33% of the approved cost is to be incurred by the Organization as its ‘matching share’ (other than the contribution by State/UT Government/Union Ministries/PSUs/Universities etc.)"
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44"
+   ],
+   "text": "Financial assistance will be given for all or any of the items listed below: Normally up to 25% of total Govt. grant may be utilized for Maintenance (Salary of staff, Office Expenses, Miscellaneous Expenses) and Construction/Repairs/Extension/Restoration/Renovation of the Building of the Institute/Organization/Culture focused on promotion of Art & Culture. Normally up to 75% of the total Govt. grant should in any case be utilized for Payment of Honorarium and other miscellaneous expenses on showcasing/production of events important to the preservation or promotion of cultural heritage and arts including Research Projects on promotion of Art & Culture."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "The second installment will be released on receipt of the Utilization Certificate in the proper format [as per GFR-19(e), duly audited statement of accounts showing the utilization of the entire amount of grant plus the share of the grantee and other documents certified by a Chartered Accountant."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "The release of the balance of the grant will be decided on the basis of the actual expenditure incurred on the project subject to the maximum limit of the grant sanctioned."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "An Organization in receipt of financial assistance under the Scheme shall be open to inspection by an officer/representative authorized by the Ministry of Culture, Government of India, or the State Government concerned."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "The accounts of the project shall be maintained properly and separately and submitted to the Government of India as and when required and will be subject to check by an officer of the Central Government or the State Government or by the Comptroller and Auditor General of India at his discretion."
+  },
+  {
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "text": "The Organization shall submit a detailed break-up of expenditures utilized for Maintenance (Salary of staff, Office Expenses, Miscellaneous Expensed) and Construction/ Repairs/ Extension/ Restoration/ Renovation of the Building of the Institute/ Organisation/ Culture focused on the promotion of Art & Culture."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "The Organization shall maintain a record of all assets acquired wholly or substantially out of the Central Government grant and shall not dispose of or encumber or utilize for purposes other than those for which the grant was given without prior written approval of the Government of India."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "If at any time, the Government of India has reason to believe that the sanctioned money is not being utilized for approved purposes, the payment of the grant may be stopped and the earlier grants recovered."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "The Organization must exercise reasonable economy in the working of the approved project."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "The grantee Organization shall furnish to the Ministry of Culture a quarterly progress report of the project indicating in detail both the physical achievements and the expenditure incurred on each of the approved items separately."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "The Organizations should mandatorily organize at least 02 activities (function, lecture, seminar, workshop, exhibition, etc.) in any of the schools in their vicinity."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "A certificate to this effect from the Principal of the school would be a mandatory requirement for the release of 2nd installment."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25"
+   ],
+   "text": "The grantee shall maintain: Subsidiary accounts of the grant-in-aid received from the Government; Cash book Register in hand-written bound book duly machine numbered; Grant-in-aid Register for the grant received from the Government and other agencies; Separate ledgers for each item of expenditure like construction of hostel building, etc. Separate accounts shall be maintained in regard to the grants released by the Central Government."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "The Accounts of the grantee organization shall be open to audit at any time by the Comptroller and Auditor General of India or his nominee at his discretion."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "The grantee Organization shall submit to the Government of India, a Statement of Accounts audited by a Chartered Accountant stating the expenditure incurred on the approved project and indicating the Utilization of the Government grant in the preceding years."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "If the Utilization Certificate is not submitted within the prescribed period, the grantee shall arrange to refund immediately the whole amount of the grant received together with interest thereon at the prevailing borrowing rate of the Government of India unless specially exempted by the Government."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "The grantee Organization will be open to a review by the Government of India, Ministry of Culture by appointing a committee or in any other manner decided by the Government as and when deemed necessary by the Government."
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "The grantee Organization shall not invite foreign delegations (being invited in connection with the events financially supported by the scheme of the Ministry of Culture) without obtaining permission from the Ministry of External Affairs, the application for which shall be routed through the Ministry of Culture."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "It will be subjected to such other conditions as may be imposed by the Government from time to time."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "post_approval_obligation",
+  "S8": "post_approval_obligation",
+  "S9": "post_approval_obligation",
+  "S10": "post_approval_obligation",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "post_approval_obligation",
+  "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation",
+  "S17": "exclusion",
+  "S18": "post_approval_obligation",
+  "S19": "post_approval_obligation",
+  "S20": "post_approval_obligation",
+  "S21": "post_approval_obligation",
+  "S22": "post_approval_obligation",
+  "S23": "post_approval_obligation",
+  "S24": "post_approval_obligation",
+  "S25": "post_approval_obligation",
+  "S26": "post_approval_obligation",
+  "S27": "post_approval_obligation",
+  "S28": "post_approval_obligation",
+  "S29": "post_approval_obligation",
+  "S30": "post_approval_obligation",
+  "S31": "post_approval_obligation",
+  "S32": "description",
+  "S33": "eligibility_condition",
+  "S34": "eligibility_condition",
+  "S35": "eligibility_condition",
+  "S36": "eligibility_condition",
+  "S37": "eligibility_condition",
+  "S38": "eligibility_condition",
+  "S39": "eligibility_condition",
+  "S40": "benefit",
+  "S41": "benefit",
+  "S42": "benefit",
+  "S43": "benefit",
+  "S44": "benefit",
+  "S45": "benefit",
+  "S46": "benefit",
+  "S47": "benefit",
+  "S48": "benefit",
+  "S49": "benefit",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "exclusion",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "exclusion"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S43"
+   ],
+   "reason": "labelled as a condition but uncited; gap review could not run"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S41"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S42"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S43"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S44"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "gap review (labelled as a condition but uncited) failed: nvidia failed after 1 attempts: Truncated: output cut off at max_tokens=16000 (raise LLM_MAX_OUTPUT_TOKENS)",
+   "C10: added by the gap review (independent reviewer found a requirement)",
+   "C11: added by the gap review (independent reviewer found a requirement)",
+   "C12: added by the gap review (independent reviewer found a requirement)",
+   "C8 (exclusion) is not placed in the logic tree",
+   "C9 (exclusion) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S18",
+     "S19",
+     "S32",
+     "S41",
+     "S42",
+     "S43",
+     "S44",
+     "S48",
+     "S49",
+     "S68",
+     "S69",
+     "S80",
+     "S81"
+    ],
+    "findings": [
+     {
+      "statement_id": "S18",
+      "verdict": "missing_condition",
+      "explanation": "Mandatory requirement to organize at least 2 activities in schools in vicinity; not covered by existing conditions."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "not_a_condition",
+      "explanation": "Documentary requirement (certificate from Principal) linked to release of second installment; not an eligibility condition."
+     },
+     {
+      "statement_id": "S32",
+      "verdict": "not_a_condition",
+      "explanation": "Target audience list describing eligible organization types; not an atomic condition itself."
+     },
+     {
+      "statement_id": "S41",
+      "verdict": "not_a_condition",
+      "explanation": "Utilization norm for grant expenditure; not an eligibility condition."
+     },
+     {
+      "statement_id": "S42",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate fragment of S41; not a condition."
+     },
+     {
+      "statement_id": "S43",
+      "verdict": "not_a_condition",
+      "explanation": "Utilization norm for grant expenditure; not an eligibility condition."
+     },
+     {
+      "statement_id": "S44",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate fragment of S43; not a condition."
+     },
+     {
+      "statement_id": "S48",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit ceiling (67% of approved cost); not an eligibility condition."
+     },
+     {
+      "statement_id": "S49",
+      "verdict": "not_a_condition",
+      "explanation": "Matching share requirement (33% by organization); benefit/funding rule, not eligibility."
+     },
+     {
+      "statement_id": "S68",
+      "verdict": "missing_condition",
+      "explanation": "Application must be recommended and routed through specified cultural bodies; not covered by existing conditions."
+     },
+     {
+      "statement_id": "S69",
+      "verdict": "missing_condition",
+      "explanation": "Exception allowing Ministry of Culture to entertain an application directly; not covered by existing conditions."
+     },
+     {
+      "statement_id": "S80",
+      "verdict": "missing_condition",
+      "explanation": "Duplicate of S68; recommendation/routing requirement not covered by existing conditions."
+     },
+     {
+      "statement_id": "S81",
+      "verdict": "missing_condition",
+      "explanation": "Duplicate of S69; direct application exception not covered by existing conditions."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 15,
+   "omitted": [
+    "S18",
+    "S19",
+    "S32",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S48",
+    "S49",
+    "S68",
+    "S69",
+    "S80",
+    "S81"
+   ],
+   "omitted_after_gap": [
+    "S19",
+    "S32",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S48",
+    "S49"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 5,
+   "benefit": 12,
+   "post_approval_obligation": 24,
+   "exclusion": 3,
+   "eligibility_condition": 7,
+   "application_instruction": 31
+  }
+ },
+ "coverage": {
+  "statements": 82,
+  "classified": 82,
+  "condition_statements": 10,
+  "condition_statements_cited": 10,
+  "unresolved_items": 9
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 605,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:48:20",
+    "ok": true,
+    "input_tokens": 8495,
+    "output_tokens": 5817,
+    "latency_s": 41.91,
+    "attempts": 3,
+    "raw": "605_extraction_1796206759390.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:51:18",
+    "ok": true,
+    "input_tokens": 3108,
+    "output_tokens": 913,
+    "latency_s": 15.25,
+    "attempts": 1,
+    "raw": "605_blind_review_1796206893728.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:51:33",
+    "ok": true,
+    "input_tokens": 9477,
+    "output_tokens": 1570,
+    "latency_s": 13.47,
+    "attempts": 5,
+    "raw": "605_gap_review_1796206947757.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:52:27",
+    "ok": true,
+    "input_tokens": 3766,
+    "output_tokens": 124,
+    "latency_s": 1.31,
+    "attempts": 5,
+    "raw": "605_logic_reconstruction_1796206986197.json"
+   }
+  ],
+  "input_tokens": 24846,
+  "output_tokens": 8424,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 5213,
+  "target_audience": 264,
+  "eligibility": 1640,
+  "benefits": 637,
+  "application_process": 3679
+ }
+}

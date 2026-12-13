@@ -1,0 +1,1 @@
+{"scheme_id": 3707, "purpose": "extraction", "provider": "nvidia", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b", "started": "2026-12-02T12:20:48", "ok": true, "input_tokens": 5916, "output_tokens": 13322, "latency_s": 118.85, "attempts": 5, "raw": "3707_extraction_1796194408448.json"}

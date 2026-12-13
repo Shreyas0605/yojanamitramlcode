@@ -1,0 +1,606 @@
+{
+ "scheme_id": 2195,
+ "scheme_name": "Safety Audit",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a Micro, Small, or Medium Enterprise (MSME), either newly established or existing.",
+   "source_start": 3,
+   "source_end": 107,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The applicant must be a Micro, Small, or Medium Enterprise (MSME), either newly established or existing.",
+   "attribute_key": "new:is_msme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard registry has no exact key for MSME status; custom key x_is_msme exists but is a boolean without values field, while this condition requires distinguishing newly established vs existing.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The enterprise must be registered with the appropriate authority (e.g., Udyog Aadhaar / EM Part-II).",
+   "source_start": 111,
+   "source_end": 211,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The enterprise must be registered with the appropriate authority (e.g., Udyog Aadhaar / EM Part-II).",
+   "attribute_key": "new:enterprise_registered_with_appropriate_authority",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute matches enterprise registration with appropriate authority.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The safety audit must be conducted by auditors from a recognized ISO-certified agency.",
+   "source_start": 215,
+   "source_end": 301,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "The safety audit must be conducted by auditors from a recognized ISO-certified agency.",
+   "attribute_key": "new:safety_audit_conducted_by_recognized_iso_certified_agency",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute matches safety audit auditor qualification.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "The item of manufacture should not fall in the restrictive list as notified by the State Government from time to time.",
+   "source_start": 379,
+   "source_end": 497,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The item of manufacture falls in the restrictive list as notified by the State Government.",
+   "attribute_key": "x_on_restrictive_list",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: unit is on the State Government restrictive list.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Investments in new plant, machinery and equipments focussed towards enhancing safety shall only be eligible for subsidy under this scheme.",
+   "source_start": 502,
+   "source_end": 640,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Investments in new plant, machinery and equipments are focussed towards enhancing safety.",
+   "attribute_key": "new:investment_focused_towards_enhancing_safety",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute matches investment focus on safety enhancement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The units should have obtained NOC/CLU from competent authority, if applicable.",
+   "source_start": 645,
+   "source_end": 724,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The units have obtained NOC/CLU from competent authority, if applicable.",
+   "attribute_key": "x_has_noc_or_clu_if_applicable",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: Has NOC/CLU from competent authority if applicable.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The units should be in commercial production.",
+   "source_start": 729,
+   "source_end": 774,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The units are in commercial production.",
+   "attribute_key": "x_in_commercial_production_at_disbursement",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: In commercial production at time of disbursement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The units should be in regular production at the time of disbursement and the assistance shall not be released to the closed unit.",
+   "source_start": 779,
+   "source_end": 909,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The units are in regular production at the time of disbursement.",
+   "attribute_key": "x_in_regular_production_at_disbursement",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: In regular production at the time of disbursement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "the assistance shall not be released to the closed unit.",
+   "source_start": 853,
+   "source_end": 909,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The unit is a closed unit.",
+   "attribute_key": "x_is_closed_unit",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: Enterprise is a closed unit.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N3",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N1",
+    "op": "AND",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     },
+     {
+      "condition_id": "C7"
+     },
+     {
+      "condition_id": "C8"
+     }
+    ]
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N2_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C9"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_msme",
+   "display_name": "Is MSME",
+   "definition": "Whether the applicant enterprise is classified as a Micro, Small, or Medium Enterprise.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "MSME status"
+   ],
+   "related_but_distinct": [
+    "x_is_msme_unit",
+    "x_is_micro_or_small_enterprise"
+   ],
+   "verification": "Udyog Aadhaar / EM Part-II registration certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The applicant must be a Micro, Small, or Medium Enterprise (MSME), either newly established or existing."
+   ]
+  },
+  {
+   "key": "new:enterprise_registered_with_appropriate_authority",
+   "display_name": "Enterprise Registered with Appropriate Authority",
+   "definition": "Whether the enterprise is registered with the appropriate authority such as Udyog Aadhaar or EM Part-II.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "enterprise registration",
+    "Udyog Aadhaar registration",
+    "EM Part-II registration"
+   ],
+   "related_but_distinct": [
+    "has_aadhaar",
+    "has_pan_card"
+   ],
+   "verification": "Udyog Aadhaar / EM Part-II certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The enterprise must be registered with the appropriate authority (e.g., Udyog Aadhaar / EM Part-II)."
+   ]
+  },
+  {
+   "key": "new:safety_audit_conducted_by_recognized_iso_certified_agency",
+   "display_name": "Safety Audit Conducted by Recognized ISO-Certified Agency",
+   "definition": "Whether the safety audit is conducted by auditors from a recognized ISO-certified agency.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "ISO-certified safety auditor",
+    "recognized safety audit agency"
+   ],
+   "related_but_distinct": [],
+   "verification": "Safety audit report from ISO-certified agency",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The safety audit must be conducted by auditors from a recognized ISO-certified agency."
+   ]
+  },
+  {
+   "key": "new:investment_focused_towards_enhancing_safety",
+   "display_name": "Investment Focused Towards Enhancing Safety",
+   "definition": "Whether investments in new plant, machinery and equipment are focussed towards enhancing safety.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "safety-focused investment",
+    "safety equipment investment"
+   ],
+   "related_but_distinct": [
+    "x_assistance_for_plant_machinery_equipment",
+    "x_investment_in_building_plant_machinery_directly_involved_in_production"
+   ],
+   "verification": "Investment details and invoices for plant, machinery and equipment",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "Investments in new plant, machinery and equipments focussed towards enhancing safety shall only be eligible for subsidy under this scheme."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C4",
+  "C9"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "75% reimbursement of expenses incurred for conducting safety audits, up to ₹1,00,000/-."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "50% subsidy on cost of capital equipment required for safety measures, up to ₹5,00,000/-."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "description",
+  "S14": "exclusion",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S13"
+    ],
+    "findings": [
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "S13 is an introductory heading that refers to subsequent conditions; it does not itself state an independent eligibility, exclusion, exception, or priority condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 8,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 10,
+   "eligibility_condition": 7,
+   "exclusion": 1,
+   "benefit": 2,
+   "application_instruction": 75
+  }
+ },
+ "coverage": {
+  "statements": 95,
+  "classified": 95,
+  "condition_statements": 8,
+  "condition_statements_cited": 8,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2195,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:48:24",
+    "ok": true,
+    "input_tokens": 7209,
+    "output_tokens": 3840,
+    "latency_s": 28.8,
+    "attempts": 1,
+    "raw": "2195_extraction_1796203134008.json"
+   },
+   {
+    "scheme_id": 2195,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:48:54",
+    "ok": true,
+    "input_tokens": 7499,
+    "output_tokens": 77,
+    "latency_s": 1.49,
+    "attempts": 3,
+    "raw": "2195_gap_review_1796203142600.json"
+   },
+   {
+    "scheme_id": 2195,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:49:02",
+    "ok": true,
+    "input_tokens": 2286,
+    "output_tokens": 345,
+    "latency_s": 5.44,
+    "attempts": 1,
+    "raw": "2195_blind_review_1796203148039.json"
+   }
+  ],
+  "input_tokens": 16994,
+  "output_tokens": 4262,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1020,
+  "target_audience": 58,
+  "eligibility": 916,
+  "benefits": 192,
+  "application_process": 3272
+ }
+}

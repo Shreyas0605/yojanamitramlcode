@@ -1,0 +1,1 @@
+{"findings": [{"statement_id": "S1", "verdict": "already_covered", "explanation": "The SC/ST or woman borrower restriction is already captured by C1 and C2 (OR). The Rs 10 lakh to Rs 1 crore range is the loan size (a benefit), and 'at least one per bank branch' is a lending target, not a requirement on the applicant."}], "new_conditions": [], "new_custom_attribute_proposals": []}

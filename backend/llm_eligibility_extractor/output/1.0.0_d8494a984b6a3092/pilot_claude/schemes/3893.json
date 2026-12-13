@@ -1,0 +1,671 @@
+{
+ "scheme_id": 3893,
+ "scheme_name": "Atal Pension Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "a   savings account holder",
+   "source_start": 67,
+   "source_end": 93,
+   "statement_ids": [
+    "S1"
+   ],
+   "condition_text": "The applicant must hold a savings account (with a bank or post office).",
+   "attribute_key": "x_has_valid_savings_bank_account_or_post_office_savings_account",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "The scheme is for a savings account holder, and the account may be in a bank branch or post office (S86); registry key x_has_valid_savings_bank_account_or_post_office_savings_account is exactly that concept. Standard has_bank_account does not require a savings account.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The minimum age of joining APY is 18 years and maximum is 40 years",
+   "source_start": 48,
+   "source_end": 114,
+   "statement_ids": [
+    "S16",
+    "S1"
+   ],
+   "condition_text": "The applicant's age at joining must be between 18 and 40 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age in years.",
+   "operator": "between",
+   "value": [
+    18,
+    40
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "at the time of joining APY",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "who is or has been an income tax payer",
+   "source_start": 38,
+   "source_end": 76,
+   "statement_ids": [
+    "S20",
+    "S1"
+   ],
+   "condition_text": "A citizen who is or has ever been an income tax payer is not eligible to join APY (from 1 October 2022).",
+   "attribute_key": "x_is_or_has_been_income_tax_payer",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key x_is_or_has_been_income_tax_payer is exactly 'is or has been an income-tax payer'; standard is_income_tax_payer covers only current tax payment.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "applies to joining from 1st October, 2022",
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C3"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [
+  "C3"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S63",
+    "S64",
+    "S65",
+    "S66",
+    "S67"
+   ],
+   "text": "Process 1: open an APY account online through net banking - log in, search for APY, fill basic and nominee details, give consent for auto-debit of the contribution from the account, and submit."
+  },
+  {
+   "statement_ids": [
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49",
+    "S50",
+    "S51",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S59",
+    "S60",
+    "S61",
+    "S68",
+    "S69",
+    "S70",
+    "S71",
+    "S72",
+    "S73",
+    "S74",
+    "S75",
+    "S76",
+    "S77",
+    "S78",
+    "S79",
+    "S80",
+    "S81",
+    "S82",
+    "S84"
+   ],
+   "text": "Process 2: on https://enps.nsdl.com/eNPS/NationalPensionSystem.html select Atal Pension Yojana > APY Registration, fill basic details, complete KYC (offline Aadhaar XML, Aadhaar OTP or Virtual ID), fill personal details, choose pension amount and contribution frequency, fill nominee details, and e-Sign with Aadhaar OTP."
+  },
+  {
+   "statement_ids": [
+    "S58",
+    "S83"
+   ],
+   "text": "One can also join digitally through the e-APY portal or the web portal of banks providing the facility."
+  },
+  {
+   "statement_ids": [
+    "S86",
+    "S87"
+   ],
+   "text": "Offline: submit the APY registration form at the bank branch or post office where the applicant holds a savings bank account."
+  },
+  {
+   "statement_ids": [
+    "S62",
+    "S85"
+   ],
+   "text": "Toll-free APY helpline: 1800-110-069."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S17",
+    "S22",
+    "S23",
+    "S24"
+   ],
+   "text": "Guaranteed minimum pension of Rs 1,000, 2,000, 3,000, 4,000 or 5,000 per month from age 60 until death."
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "After the subscriber's death, the spouse receives the same pension until death."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "After the death of both subscriber and spouse, the nominee receives the pension wealth accumulated till the subscriber's age 60."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Contributions are eligible for tax benefits under section 80CCD(1), similar to NPS."
+  },
+  {
+   "statement_ids": [
+    "S28",
+    "S29",
+    "S30"
+   ],
+   "text": "On voluntary exit before 60, only the subscriber's own contributions with net accrued income are refunded (less maintenance charges); Government co-contribution received by pre-31 March 2016 joiners is not refunded."
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S32",
+    "S33",
+    "S34"
+   ],
+   "text": "On death before 60, the spouse may continue contributions in the subscriber's account till the subscriber would have turned 60 and then receive the same pension, in addition to any own APY pension."
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "Alternatively on death before 60, the entire accumulated corpus is returned to the spouse/nominee."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Contributions are made by auto-debit of the prescribed amount from the subscriber's savings bank account on a monthly, quarterly or half-yearly basis."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "The subscriber must contribute the prescribed amount from the age of joining till age 60."
+  },
+  {
+   "statement_ids": [
+    "S8",
+    "S9"
+   ],
+   "text": "Charges, fees and overdue interest for non-payment or delayed payment of contributions are levied on subscribers, as prescribed by PFRDA."
+  }
+ ],
+ "statement_labels": {
+  "S1": "eligibility_condition",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "post_approval_obligation",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "benefit",
+  "S18": "post_approval_obligation",
+  "S19": "post_approval_obligation",
+  "S20": "exclusion",
+  "S21": "irrelevant",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S40"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S86"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S2",
+    "S4"
+   ],
+   "reason": "The scheme is 'mainly targeted' at the poor, under-privileged and unorganised-sector workers; this is a focus statement, not a stated requirement, so no condition was extracted."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "The text refers to 'any citizen', implying the scheme is for Indian citizens, but citizenship is not stated as an explicit requirement; not extracted."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S15",
+     "S17"
+    ],
+    "findings": [
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "Section heading ('Age of joining and contribution period') with no requirement of its own; the joining-age requirement it introduces is already extracted as C2 from S16."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "not_a_condition",
+      "explanation": "States the age of exit and start of pension (60 years), a feature of the benefit, not a requirement for who may join APY."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S2",
+     "S4",
+     "S14",
+     "S17",
+     "S18",
+     "S19",
+     "S23",
+     "S32",
+     "S33",
+     "S40",
+     "S86"
+    ],
+    "findings": [
+     {
+      "statement_id": "S2",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the purpose of the scheme (addressing longevity risk, encouraging voluntary retirement saving); it does not restrict who may join."
+     },
+     {
+      "statement_id": "S4",
+      "verdict": "not_a_condition",
+      "explanation": "'Mainly targeted at' the poor, under-privileged and unorganised-sector workers states the scheme's focus, not a requirement; the stated joining criteria (savings account, age 18-40, not an income tax payer) are already extracted."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "Target-audience tag 'Individual' only classifies the scheme; it adds no checkable restriction."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "not_a_condition",
+      "explanation": "Age of exit and start of pension (60 years) is a feature of the benefit, not a joining requirement."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "already_covered",
+      "explanation": "Contributions are auto-debited from the subscriber's savings bank account; the underlying requirement to hold a savings account is C1, and the auto-debit itself is a contribution mechanism after joining."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "not_a_condition",
+      "explanation": "Duty to keep contributing from joining until age 60 is a post-enrolment obligation, not an eligibility condition."
+     },
+     {
+      "statement_id": "S23",
+      "verdict": "not_a_condition",
+      "explanation": "Introduces the benefits received at age 60."
+     },
+     {
+      "statement_id": "S32",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit option for the spouse on the subscriber's death before 60."
+     },
+     {
+      "statement_id": "S33",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit: the spouse receives the same pension amount."
+     },
+     {
+      "statement_id": "S40",
+      "verdict": "not_a_condition",
+      "explanation": "Giving consent for auto-debit and submitting the form is an application step, not a property that decides eligibility."
+     },
+     {
+      "statement_id": "S86",
+      "verdict": "already_covered",
+      "explanation": "Application at the bank branch or post office where the applicant holds a savings account; the savings-account requirement is already C1."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 10,
+   "omitted": [
+    "S2",
+    "S4",
+    "S14",
+    "S17",
+    "S18",
+    "S19",
+    "S23",
+    "S32",
+    "S33",
+    "S40",
+    "S86"
+   ],
+   "omitted_after_gap": [
+    "S2",
+    "S4",
+    "S14",
+    "S17",
+    "S18",
+    "S19",
+    "S23",
+    "S32",
+    "S33",
+    "S40",
+    "S86"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "eligibility_condition": 2,
+   "description": 13,
+   "post_approval_obligation": 3,
+   "benefit": 15,
+   "exclusion": 1,
+   "irrelevant": 1,
+   "application_instruction": 52
+  }
+ },
+ "coverage": {
+  "statements": 87,
+  "classified": 87,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 13
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3893,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:55",
+    "ok": true,
+    "input_tokens": 7867,
+    "output_tokens": 2650,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3893_extraction_1796212195011.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:55",
+    "ok": true,
+    "input_tokens": 8039,
+    "output_tokens": 128,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3893_gap_review_1796212195026.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:19:55",
+    "ok": true,
+    "input_tokens": 2789,
+    "output_tokens": 427,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3893_blind_review_1796212195030.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:55",
+    "ok": true,
+    "input_tokens": 8443,
+    "output_tokens": 545,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3893_gap_review_1796212195035.json"
+   },
+   {
+    "scheme_id": 3893,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:55",
+    "ok": true,
+    "input_tokens": 2964,
+    "output_tokens": 38,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3893_logic_reconstruction_1796212195039.json"
+   }
+  ],
+  "input_tokens": 30102,
+  "output_tokens": 3788,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 1496,
+  "target_audience": 48,
+  "eligibility": 519,
+  "exclusions": 126,
+  "benefits": 2220,
+  "application_process": 3726
+ }
+}

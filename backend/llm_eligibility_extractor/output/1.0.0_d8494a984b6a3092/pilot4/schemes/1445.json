@@ -1,0 +1,264 @@
+{
+ "scheme_id": 1445,
+ "scheme_name": "Old Age Pension Scheme- On Completion Of 65 Years (UKBOCWWB)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered construction worker with the Uttarakhand Building and Other Construction Workers Welfare Board",
+   "source_start": 27,
+   "source_end": 132,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a registered construction worker with the Uttarakhand Building and Other Construction Workers Welfare Board.",
+   "attribute_key": "x_registered_with_ukbocwwb",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: registered with Uttarakhand Building and Other Construction Workers Welfare Board.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "attained the age of 65 years",
+   "source_start": 164,
+   "source_end": 192,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant has attained the age of 65 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute; text states completed 65 years.",
+   "operator": "greater_than_or_equal",
+   "value": 65,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S8",
+    "S11"
+   ],
+   "text": "previous Shramik Card, pension certificate issued by the Board, self-declaration certificate, and an affidavit confirming that they are not availing benefits under any other scheme"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S7",
+    "S10"
+   ],
+   "text": "Online applications can be submitted through Shramik Suvidha Kendras."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "Pension Amount: ₹1,500/- Per Month"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S9",
+    "S12"
+   ],
+   "text": "Upon successful verification during the departmental investigation, the pension will be sanctioned and disbursed."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "application_instruction",
+  "S8": "document",
+  "S9": "post_approval_obligation",
+  "S10": "application_instruction",
+  "S11": "document",
+  "S12": "post_approval_obligation"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S3",
+     "S8",
+     "S11"
+    ],
+    "findings": [
+     {
+      "statement_id": "S3",
+      "verdict": "not_a_condition",
+      "explanation": "Target audience label 'Individual' describes who may apply in general terms but does not state a specific eligibility requirement."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Lists documents to attach and an affidavit; these are application instructions/documents, not eligibility conditions."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S8; lists documents to attach and an affidavit; these are application instructions/documents, not eligibility conditions."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 4,
+   "omitted": [
+    "S3",
+    "S8",
+    "S11"
+   ],
+   "omitted_after_gap": [
+    "S3",
+    "S8",
+    "S11"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 2,
+   "benefit": 1,
+   "application_instruction": 2,
+   "document": 2,
+   "post_approval_obligation": 2
+  }
+ },
+ "coverage": {
+  "statements": 12,
+  "classified": 12,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1445,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:31:59",
+    "ok": true,
+    "input_tokens": 5526,
+    "output_tokens": 746,
+    "latency_s": 6.55,
+    "attempts": 1,
+    "raw": "1445_extraction_1796202129437.json"
+   },
+   {
+    "scheme_id": 1445,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:32:09",
+    "ok": true,
+    "input_tokens": 559,
+    "output_tokens": 154,
+    "latency_s": 3.53,
+    "attempts": 1,
+    "raw": "1445_blind_review_1796202132971.json"
+   },
+   {
+    "scheme_id": 1445,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:32:12",
+    "ok": true,
+    "input_tokens": 5732,
+    "output_tokens": 160,
+    "latency_s": 2.36,
+    "attempts": 2,
+    "raw": "1445_gap_review_1796202138340.json"
+   }
+  ],
+  "input_tokens": 11817,
+  "output_tokens": 1060,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 311,
+  "target_audience": 48,
+  "eligibility": 199,
+  "exclusions": 6,
+  "benefits": 52,
+  "application_process": 868
+ }
+}

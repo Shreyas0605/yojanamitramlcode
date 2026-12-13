@@ -1,0 +1,27 @@
+{"scheme_id": 1757, "annotator": "annotator-C",
+ "statements": {
+  "S1": "description", "S2": "benefit", "S3": "description", "S4": "eligibility_condition", "S5": "eligibility_condition",
+  "S6": "eligibility_condition", "S7": "exclusion", "S8": "exclusion", "S9": "irrelevant", "S10": "benefit",
+  "S11": "irrelevant", "S12": "application_instruction", "S13": "irrelevant", "S14": "application_instruction", "S15": "irrelevant",
+  "S16": "application_instruction", "S17": "irrelevant", "S18": "application_instruction", "S19": "irrelevant", "S20": "irrelevant",
+  "S21": "irrelevant", "S22": "application_instruction", "S23": "irrelevant", "S24": "application_instruction", "S25": "application_instruction",
+  "S26": "application_instruction", "S27": "application_instruction", "S28": "application_instruction", "S29": "application_instruction", "S30": "application_instruction",
+  "S31": "application_instruction", "S32": "irrelevant", "S33": "application_instruction", "S34": "irrelevant", "S35": "application_instruction",
+  "S36": "application_instruction", "S37": "application_instruction", "S38": "application_instruction", "S39": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S4"], "evidence_quote": "Should be a bonafide student", "concept": "applicant is a bonafide (currently enrolled) student", "attribute_key": "is_student", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "studying in any UG/ PG Degree program", "concept": "level of the degree programme the student is enrolled in (UG or PG degree)", "attribute_key": "custom:enrolled_degree_programme_level", "operator": "in", "value": ["ug_degree", "pg_degree"], "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S5"], "evidence_quote": "at a Department/ Institution/Centre of University of Delhi", "concept": "student is studying at a Department, Institution or Centre of the University of Delhi", "attribute_key": "custom:studying_at_university_of_delhi", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S6"], "evidence_quote": "Family income of the student’s should be less than ₹ 8,00,000/-", "concept": "annual family income of the student", "attribute_key": "annual_family_income", "operator": "less_than", "value": 800000, "unit": "INR_per_year", "negated": false, "applies_to": "household", "ambiguous": null},
+  {"id": "G5", "type": "exclusion", "statement_ids": ["S7"], "evidence_quote": "Students with Essential Repeat papers are not eligible", "concept": "student has Essential Repeat papers", "attribute_key": "custom:has_essential_repeat_papers", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G6", "type": "exclusion", "statement_ids": ["S8"], "evidence_quote": "Students who have availed fee waiver during admission 2023-24 (B.Tech/Five-Year Integrated Law Programs) will not be eligible", "concept": "student already availed a fee waiver at admission 2023-24 (B.Tech / Five-Year Integrated Law programmes)", "attribute_key": "custom:availed_fee_waiver_at_admission_2023_24", "operator": "is_true", "value": null, "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": ["G1", "G2", "G3", "G4", {"op": "NOT", "items": ["G5"]}, {"op": "NOT", "items": ["G6"]}]},
+ "custom_attributes": [
+  {"key": "custom:enrolled_degree_programme_level", "definition": "Level of the degree programme the student is currently enrolled in", "data_type": "enum", "unit": null, "values": ["ug_degree", "pg_degree", "other"]},
+  {"key": "custom:studying_at_university_of_delhi", "definition": "Student is enrolled at a Department, Institution or Centre of the University of Delhi", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:has_essential_repeat_papers", "definition": "Student currently has Essential Repeat papers", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:availed_fee_waiver_at_admission_2023_24", "definition": "Student availed a fee waiver at the time of admission 2023-24 (B.Tech / Five-Year Integrated Law programmes)", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Income limit is strictly less than Rs 8 lakh per annum (S6; per-annum basis from the S10 table). The S10 income categories (<=4 lakh: up to 100%; between 4 and 8 lakh: up to 50%) only set the benefit tier, not eligibility."}

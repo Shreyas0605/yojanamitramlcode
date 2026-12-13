@@ -1,0 +1,17 @@
+{
+  "seed": 20261202,
+  "sampling": "stratified category/name sampling with fixed-seed fill; selected without reference to extractor success",
+  "scheme_count": 200,
+  "strata_counts": {
+    "agriculture": 20,
+    "artisan_vocational": 20,
+    "business": 20,
+    "education": 20,
+    "employment_livelihood": 20,
+    "financial_assistance": 20,
+    "healthcare_disability": 20,
+    "housing": 20,
+    "pension": 20,
+    "social_welfare": 20
+  }
+}

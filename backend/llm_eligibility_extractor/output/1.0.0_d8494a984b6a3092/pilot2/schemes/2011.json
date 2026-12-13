@@ -1,0 +1,220 @@
+{
+ "scheme_id": 2011,
+ "scheme_name": "Pravasi Bharatiya Bima Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be an Overseas Indian (cleared emigration)",
+   "source_start": 3,
+   "source_end": 64,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant must be an Overseas Indian (cleared emigration)",
+   "attribute_key": "new:is_overseas_indian_cleared_emigration",
+   "attribute_status": "proposed",
+   "attribute_reason": "The standard attribute x_is_overseas_indian covers Overseas Indian status generally, but the scheme specifically requires cleared emigration, which is a distinct concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between 18 - 65 Years",
+   "source_start": 101,
+   "source_end": 122,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Age of the applicant is between 18 and 65 years inclusive",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute matches exactly.",
+   "operator": "between",
+   "value": [
+    18,
+    65
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_overseas_indian_cleared_emigration",
+   "display_name": "Overseas Indian with cleared emigration",
+   "definition": "Applicant is an Overseas Indian who has obtained emigration clearance.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "Overseas Indian (cleared emigration)"
+   ],
+   "related_but_distinct": [
+    "x_is_overseas_indian"
+   ],
+   "verification": "Emigration clearance document",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2011
+   ],
+   "source_evidence": [
+    "The applicant must be an Overseas Indian (cleared emigration)"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "exclusion",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "benefit",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "Exclusion marked NA; no exclusion criteria provided."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S7"
+   ],
+   "findings": [
+    {
+     "statement_id": "S7",
+     "verdict": "not_a_condition",
+     "explanation": "S7 is explicitly marked as 'NA' under exclusions, meaning there are no exclusion conditions to extract."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 2,
+   "exclusion": 1,
+   "benefit": 9,
+   "application_instruction": 14
+  }
+ },
+ "coverage": {
+  "statements": 30,
+  "classified": 30,
+  "condition_statements": 3,
+  "condition_statements_cited": 2,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2011,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:01:47",
+    "ok": true,
+    "input_tokens": 5707,
+    "output_tokens": 1032,
+    "latency_s": 9.41,
+    "attempts": 1,
+    "raw": "2011_extraction_1796200319310.json"
+   },
+   {
+    "scheme_id": 2011,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:01:59",
+    "ok": true,
+    "input_tokens": 5804,
+    "output_tokens": 68,
+    "latency_s": 1.26,
+    "attempts": 1,
+    "raw": "2011_gap_review_1796200323976.json"
+   }
+  ],
+  "input_tokens": 11511,
+  "output_tokens": 1100,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 547,
+  "target_audience": 48,
+  "eligibility": 178,
+  "exclusions": 2,
+  "benefits": 1176,
+  "application_process": 1138
+ }
+}

@@ -1,0 +1,693 @@
+{
+ "scheme_id": 3114,
+ "scheme_name": "Asangathit Karmakaar Mrtyu Evan Divyaang Sahaayata Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Unorganized workers",
+   "source_start": 3,
+   "source_end": 22,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The worker must be an unorganized (unorganised-sector) worker.",
+   "attribute_key": "work_sector",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard enum work_sector has the value 'unorganised', exactly the concept of working in the unorganised sector.",
+   "operator": "equals",
+   "value": "unorganised",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between the ages of 18 and 60",
+   "source_start": 31,
+   "source_end": 60,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The unorganized worker must be between 18 and 60 years of age.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard numeric age attribute in years.",
+   "operator": "between",
+   "value": [
+    18,
+    60
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "The text does not say at what point age is measured (at registration, at application, or at the time of death/disability).",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be registered as beneficiaries under Section 10 (3) of the Act",
+   "source_start": 98,
+   "source_end": 165,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The unorganized worker must be registered as a beneficiary under Section 10(3) of the Act, i.e. registered with the State Unorganized Workers Social Security Board.",
+   "attribute_key": "x_registered_with_state_social_security_board",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key for being a registered unorganized worker of the State Social Security Board; registration under Section 10(3) of the Unorganised Workers' Social Security Act is that registration (the application process registers workers with the Chhattisgarh Unorganized Workers State Social Security Board).",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "'the Act' is not named in the text; presumably the Unorganised Workers' Social Security Act, 2008.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Benefits will be given only on the death of the registered worker",
+   "source_start": 343,
+   "source_end": 408,
+   "statement_ids": [
+    "S7",
+    "S2",
+    "S9"
+   ],
+   "condition_text": "The claim must arise from the death (or, per the benefits table, permanent disability) of the registered unorganized worker himself/herself.",
+   "attribute_key": "new:claim_event",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry attribute describes the event (and the person it happened to) on which a death/disability assistance claim is based.",
+   "operator": "in",
+   "value": [
+    "death_of_registered_worker",
+    "permanent_disability_of_registered_worker"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.7,
+   "ambiguity": "S7 says benefits are given 'only on the death of the registered worker', but S2, the scheme name and the benefits table (S9) also provide assistance for permanent disability of the worker.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death due to suicide",
+   "source_start": 217,
+   "source_end": 237,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "No assistance if the worker's death was due to suicide.",
+   "attribute_key": "x_death_due_to_suicide",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Death was due to suicide' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "drug or substance abuse",
+   "source_start": 239,
+   "source_end": 262,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "No assistance if the worker's death was due to drug or substance abuse.",
+   "attribute_key": "new:death_due_to_substance_abuse",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_death_due_to_suicide_or_drugs merges two causes; a separate atomic attribute for death caused by drug/substance abuse is needed.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death due to fighting with each other with the intent to commit a crime",
+   "source_start": 267,
+   "source_end": 338,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "No assistance if the worker's death was due to fighting with each other with the intent to commit a crime.",
+   "attribute_key": "new:death_due_to_fighting_with_criminal_intent",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_death_or_injury_due_to_fighting_in_crime also covers injury, while this text excludes only death from such fighting; a death-only attribute is needed.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "not on the death or accident of a family member",
+   "source_start": 413,
+   "source_end": 460,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "No benefit when the claim is for the death or accident of a family member (rather than the registered worker).",
+   "attribute_key": "new:claim_event",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same claim-event attribute as C4; registry key x_claim_for_death_of_family_member covers only death, while the text also excludes accidents of family members.",
+   "operator": "in",
+   "value": [
+    "death_of_family_member",
+    "accident_of_family_member"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "have benefited from the Financial Assistance and Rehabilitation Assistance Scheme for unorganized workers suffering from silicosis",
+   "source_start": 483,
+   "source_end": 613,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Beneficiaries who have already benefited from the Board's Financial Assistance and Rehabilitation Assistance Scheme for unorganized workers suffering from silicosis are not eligible.",
+   "attribute_key": "x_benefited_under_silicosis_scheme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Benefited under Financial Assistance and Rehabilitation Assistance Scheme for silicosis' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "node_id": "N4",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C8"
+     }
+    ]
+   },
+   {
+    "node_id": "N5",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C9"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:claim_event",
+   "display_name": "Event on which the claim is based",
+   "definition": "The event (and the person it happened to) for which death/disability assistance is claimed, e.g. death or permanent disability of the registered worker, or death or accident of a family member.",
+   "data_type": "enum",
+   "values": [
+    "death_of_registered_worker",
+    "permanent_disability_of_registered_worker",
+    "death_of_family_member",
+    "accident_of_family_member",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "claim type",
+    "qualifying event",
+    "contingency"
+   ],
+   "related_but_distinct": [
+    "x_claim_for_death_of_family_member",
+    "is_disabled",
+    "x_death_due_to_accident"
+   ],
+   "verification": "Death certificate or disability certificate of the registered worker, with Board registration record",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "Benefits will be given only on the death of the registered worker",
+    "not on the death or accident of a family member"
+   ]
+  },
+  {
+   "key": "new:death_due_to_substance_abuse",
+   "display_name": "Death due to drug or substance abuse",
+   "definition": "The person's death was caused by consumption or abuse of drugs, alcohol or other intoxicating substances.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "death due to drug abuse",
+    "death due to intoxication"
+   ],
+   "related_but_distinct": [
+    "x_death_due_to_suicide",
+    "x_death_due_to_suicide_or_drugs"
+   ],
+   "verification": "Post-mortem report, death certificate stating cause of death, or police report",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "drug or substance abuse"
+   ]
+  },
+  {
+   "key": "new:death_due_to_fighting_with_criminal_intent",
+   "display_name": "Death due to fighting with intent to commit a crime",
+   "definition": "The person died as a result of a fight in which he/she was engaged with the intent to commit a crime.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "death in criminal fight",
+    "death while committing a crime"
+   ],
+   "related_but_distinct": [
+    "x_death_or_injury_due_to_fighting_in_crime",
+    "x_death_due_to_accident"
+   ],
+   "verification": "Police FIR / investigation report and post-mortem report",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "death due to fighting with each other with the intent to commit a crime"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49",
+    "S50",
+    "S51"
+   ],
+   "text": "Unregistered applicants: visit the Chhattisgarh Labour Department website (cglabour.nic.in), click 'Apply' under 'Chhattisgarh Unorganized Workers State Social Security Board', select Group Name 'Asangathit Marmakaar Mandal', Service 'Asangathit Shramik Panjikaran', action 'Aavedan', click next, check the registration eligibility criteria, fill the online registration form and submit."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S59",
+    "S60",
+    "S61",
+    "S62",
+    "S63"
+   ],
+   "text": "Already registered applicants: on the same website choose Group Name 'Asangathit Marmakaar Mandal', Service 'Yojana', action 'Aavedan', select district and give the old/new registration number, select the scheme name, fill in the required details online and submit."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Financial help of Rs 1,00,000 on death of the registered worker."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Financial help of Rs 50,000 on permanent disability of the registered worker."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "exclusion",
+  "S7": "eligibility_condition",
+  "S8": "exclusion",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7",
+    "S9"
+   ],
+   "reason": "S7 limits benefits to the death of the registered worker, while S9 and S2 also give assistance for permanent disability; the disability pathway was kept in C4 with an ambiguity note."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1",
+     "S3"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "already_covered",
+      "explanation": "States the scheme is for unorganized workers; covered by C1 (unorganised-sector worker) and C3 (registered unorganized worker)."
+     },
+     {
+      "statement_id": "S3",
+      "verdict": "not_a_condition",
+      "explanation": "Target-audience tag 'Family' only indicates that the family of the registered worker receives the benefit after death/disability; the qualifying event is already captured by C4 and no further restriction is stated."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 8,
+   "omitted": [
+    "S1",
+    "S3"
+   ],
+   "omitted_after_gap": [
+    "S1",
+    "S3"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 3,
+   "exclusion": 2,
+   "benefit": 1,
+   "application_instruction": 54
+  }
+ },
+ "coverage": {
+  "statements": 63,
+  "classified": 63,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3114,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:04",
+    "ok": true,
+    "input_tokens": 6620,
+    "output_tokens": 3487,
+    "latency_s": 0.19,
+    "attempts": 1,
+    "raw": "3114_extraction_1796212204446.json"
+   },
+   {
+    "scheme_id": 3114,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:20:04",
+    "ok": true,
+    "input_tokens": 1587,
+    "output_tokens": 361,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3114_blind_review_1796212204528.json"
+   },
+   {
+    "scheme_id": 3114,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:04",
+    "ok": true,
+    "input_tokens": 7002,
+    "output_tokens": 140,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3114_gap_review_1796212204535.json"
+   },
+   {
+    "scheme_id": 3114,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:04",
+    "ok": true,
+    "input_tokens": 2048,
+    "output_tokens": 86,
+    "latency_s": 0.01,
+    "attempts": 1,
+    "raw": "3114_logic_reconstruction_1796212204600.json"
+   }
+  ],
+  "input_tokens": 17257,
+  "output_tokens": 4074,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 288,
+  "target_audience": 40,
+  "eligibility": 652,
+  "benefits": 87,
+  "application_process": 2564
+ }
+}

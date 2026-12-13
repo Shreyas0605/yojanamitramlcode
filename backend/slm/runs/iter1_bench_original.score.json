@@ -1,0 +1,6646 @@
+{
+ "metrics": {
+  "conditions": 169,
+  "label_counts": {
+   "correct": 63,
+   "fallback_ok": 4,
+   "partial": 9,
+   "not_discriminating": 15,
+   "boundary": 21,
+   "inverted": 9,
+   "inappropriate": 8,
+   "unscorable": 1,
+   "missed": 39
+  },
+  "mandatory_recall": {
+   "numerator": 67,
+   "denominator": 168,
+   "rate": 0.3988
+  },
+  "semantic_correctness_of_extracted": {
+   "numerator": 67,
+   "denominator": 130,
+   "rate": 0.5154
+  },
+  "per_scheme_complete_coverage": {
+   "numerator": 2,
+   "denominator": 30,
+   "rate": 0.0667
+  },
+  "logic_correctness": {
+   "numerator": 1,
+   "denominator": 30,
+   "rate": 0.0333
+  },
+  "logic_structural_correctness": {
+   "numerator": 28,
+   "denominator": 30,
+   "rate": 0.9333
+  },
+  "negative_conditions": {
+   "numerator": 9,
+   "denominator": 27,
+   "rate": 0.3333
+  },
+  "custom_attributes": {
+   "numerator": 46,
+   "denominator": 68,
+   "rate": 0.6765
+  },
+  "subjective_handling": {
+   "numerator": 2,
+   "denominator": 11,
+   "rate": 0.1818
+  },
+  "question_coverage_or_unresolved": {
+   "numerator": 168,
+   "denominator": 168,
+   "rate": 1.0
+  },
+  "evidence_traceability": {
+   "numerator": 536,
+   "denominator": 536,
+   "rate": 1.0
+  },
+  "requirement_precision": {
+   "numerator": 64,
+   "denominator": 536,
+   "rate": 0.1194
+  },
+  "incomplete_marked_complete": [],
+  "total_extracted_requirements": 536
+ },
+ "conditions": {
+  "ST01-C01": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_bpl",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "permanent resident (domicile) of Karnataka"
+  },
+  "ST01-C02": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 35,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 18 and 35 years of age"
+  },
+  "ST01-C03": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 1000000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 3,00,000"
+  },
+  "ST01-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST01",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must currently be unemployed"
+  },
+  "ST02-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a woman"
+  },
+  "ST02-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "obc",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met', 'met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "belong to SC, ST, or OBC category"
+  },
+  "ST02-C03": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met']",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 350000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must be below Rs. 2,50,000"
+  },
+  "ST02-C04": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 21,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST02",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least 21 years old"
+  },
+  "ST03-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_citizen",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "citizen of India"
+  },
+  "ST03-C02": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 60,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "60 years of age or above"
+  },
+  "ST03-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "residence_area",
+     "operator": "eq",
+     "value": "rural",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "reside in a rural area"
+  },
+  "ST03-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_bpl",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST03",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "hold a BPL ration card"
+  },
+  "ST04-C01": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "currently enrolled in a Postgraduate course"
+  },
+  "ST04-C02": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met', 'not_met']",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "resident of Maharashtra"
+  },
+  "ST04-C03": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 1000000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 8,00,000"
+  },
+  "ST04-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "never_married",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST04",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be unmarried"
+  },
+  "ST05-C01": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met', 'not_met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "resident of Karnataka"
+  },
+  "ST05-C02": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 500000,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must be below Rs. 3,00,000"
+  },
+  "ST05-C03": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "gt",
+     "value": 40,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least two years of prior agricultural experience"
+  },
+  "ST05-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid agricultural training certificate"
+  },
+  "ST05-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST05",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "hands-on experience operating agricultural machinery"
+  },
+  "ST06-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST06",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a certified skill development programme"
+  },
+  "ST06-C02": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 10,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on land_size_acres captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST06",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a recognised apprenticeship of at least 6 months"
+  },
+  "ST06-C03": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 40,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST06",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 18 and 40 years of age"
+  },
+  "ST07-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "applies_as_organisation",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST07",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "registered as a member with a recognised cooperative society"
+  },
+  "ST07-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_fisherman",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST07",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "own at least 3 milch cattle"
+  },
+  "ST07-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "higher_secondary",
+      "diploma",
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on education_level captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST07",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "supplied milk to the cooperative for at least 12 consecutive months"
+  },
+  "ST08-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "govt_employee_in_family",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST08",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "participated in a government-sponsored entrepreneurship programme"
+  },
+  "ST08-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST08",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "possess a valid professional licence or trade registration"
+  },
+  "ST08-C03": {
+   "label": "not_discriminating",
+   "detail": "recency qualifier lost (24 month)",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "applies_as_organisation",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "recency qualifier lost (24 month)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST08",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "enterprise must be registered within the last 24 months"
+  },
+  "ST09-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST09",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "hold a valid marine fishing licence"
+  },
+  "ST09-C02": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST09",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 3 years of active sea-fishing experience"
+  },
+  "ST09-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST09",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "boat length must not exceed 12 metres"
+  },
+  "ST10-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST10",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "functional borewell or open well on their farm"
+  },
+  "ST10-C02": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST10",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not already have a grid-connected agricultural electricity connection"
+  },
+  "ST10-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "has_pucca_house",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R7",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST10",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must use micro-irrigation (drip or sprinkler)"
+  },
+  "ST11-C01": {
+   "label": "not_discriminating",
+   "detail": "recency qualifier lost (6 month)",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "recency qualifier lost (6 month)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid income certificate issued within the last six months"
+  },
+  "ST11-C02": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 1000000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 2,00,000"
+  },
+  "ST11-C03": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST11",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "caste certificate issued by a competent authority"
+  },
+  "ST11-C04": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met']",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "st",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "st",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST11",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "belong to SC or ST category"
+  },
+  "ST12-C01": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "disability_percentage",
+     "operator": "gte",
+     "value": 80,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST12",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "disability percentage of 40% or more"
+  },
+  "ST12-C02": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST12",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid UDID or disability certificate"
+  },
+  "ST12-C03": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "has_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST12",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "bank account linked to Aadhaar"
+  },
+  "ST13-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST13",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a farmer"
+  },
+  "ST13-C02": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST13",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid land ownership document"
+  },
+  "ST13-C03": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST13",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "possess an Aadhaar card"
+  },
+  "ST14-C01": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST14",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid PAN card"
+  },
+  "ST14-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_bpl",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST14",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid GST registration certificate OR Udyam registration"
+  },
+  "ST14-C03": {
+   "label": "not_discriminating",
+   "detail": "account_type qualifier lost (current)",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "account_type qualifier lost (current)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST14",
+   "category": "C",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "active current bank account"
+  },
+  "ST15-C01": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met', 'not_met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met']; fail worlds -> ['not_met', 'not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "resident of Karnataka"
+  },
+  "ST15-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "in",
+     "value": [
+      "sc",
+      "st",
+      "obc"
+     ],
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "belong to SC, ST, or OBC category"
+  },
+  "ST15-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 350000,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "either unemployed"
+  },
+  "ST15-C04": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 350000,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "earning less than Rs. 1,50,000 annually"
+  },
+  "ST15-C05": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "possess a Diploma"
+  },
+  "ST15-C06": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "recognised skill certificate"
+  },
+  "ST15-C07": {
+   "label": "correct",
+   "detail": "",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST15",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least one year of relevant work experience"
+  },
+  "ST16-C01": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "applies_as_organisation",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.0
+    },
+    {
+     "req": "R3",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "married",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.0
+    },
+    {
+     "req": "R4",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 0.0
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "applicant"
+  },
+  "ST16-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "applies_as_organisation",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "married",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on marital_status captures a different fact",
+     "overlap": 0.67
+    },
+    {
+     "req": "R4",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "applicant's spouse must be a registered farmer"
+  },
+  "ST16-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 5,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Total family agricultural landholding must not exceed 5 acres"
+  },
+  "ST16-C04": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim as a condition question",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "married",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on marital_status captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim as a condition question",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST16",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "If the applicant is married, the spouse's Aadhaar must also be linked"
+  },
+  "ST17-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "full-time college student"
+  },
+  "ST17-C02": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "general",
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 350000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "For General category applicants, annual family income must not exceed Rs. 2,50,000"
+  },
+  "ST17-C03": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "general",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 350000,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "SC/ST/OBC applicants qualify up to an annual family income of Rs. 6,00,000"
+  },
+  "ST17-C04": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "exam_percentage",
+     "operator": "gte",
+     "value": 90,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST17",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 60% marks in the previous qualifying examination"
+  },
+  "ST18-C01": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met', 'not_met']",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "divorced",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST18",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "widow OR a divorced/separated single woman"
+  },
+  "ST18-C02": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 18,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST18",
+   "category": "D",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least one dependent child aged below 18"
+  },
+  "ST18-C03": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_income_tax_payer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST18",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must NOT be an income tax payer"
+  },
+  "ST19-C01": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "has_pucca_house",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "own a residential house"
+  },
+  "ST19-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "B",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "active domestic electricity connection"
+  },
+  "ST19-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_bpl",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not have received the same solar subsidy previously"
+  },
+  "ST19-C04": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_unemployed",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "is_farmer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must not be employed in any central or state government organisation"
+  },
+  "ST19-C05": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "land_size_acres",
+     "operator": "gt",
+     "value": 10,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on land_size_acres captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST19",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "already received assistance under PM Surya Ghar Yojana are excluded"
+  },
+  "ST20-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "is_fisherman",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "is_pensioner",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a farmer"
+  },
+  "ST20-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "is_fisherman",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not own agricultural land exceeding 2 hectares"
+  },
+  "ST20-C03": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must not have any history of bank loan default"
+  },
+  "ST20-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_pensioner",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST20",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not be receiving any other state agricultural interest subsidy"
+  },
+  "ST21-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "unorganised sector worker"
+  },
+  "ST21-C02": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged 18 to 40"
+  },
+  "ST21-C03": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Monthly income must be Rs. 15,000 or less"
+  },
+  "ST21-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "is_student",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must NOT be covered under EPFO, ESIC, or NPS"
+  },
+  "ST21-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R8",
+   "candidates": [
+    {
+     "req": "R7",
+     "attribute": "is_income_tax_payer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R8",
+     "attribute": "family_member_income_tax_payer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST21",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "No family member should be an income tax payer"
+  },
+  "ST22-C01": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 41,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "adult woman"
+  },
+  "ST22-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 41,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged 18 years or above"
+  },
+  "ST22-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_farmer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "Household must NOT already have an LPG connection"
+  },
+  "ST22-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_farmer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST22",
+   "category": "E",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not own a four-wheeler motorised vehicle"
+  },
+  "ST23-C01": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 21,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 41,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a graduate"
+  },
+  "ST23-C02": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 21,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 41,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged 21 to 32"
+  },
+  "ST23-C03": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to owns_agricultural_land",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to owns_agricultural_land",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_farmer",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "demonstrate a genuine commitment to rural development"
+  },
+  "ST23-C04": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to is_farmer",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_farmer",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "sufficient practical knowledge of agricultural activities"
+  },
+  "ST23-C05": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to is_farmer",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_farmer",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST23",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "actively involved in community development"
+  },
+  "ST24-C01": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to marital_status",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "married",
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to marital_status",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST24",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "demonstrate financial capacity to contribute their 25% promoter share"
+  },
+  "ST24-C02": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to is_student",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_student",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST24",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "satisfactory project proposal approved by the district committee"
+  },
+  "ST24-C03": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST24",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "fulfil such additional conditions as may be prescribed by the competent authority"
+  },
+  "ST25-C01": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gt",
+     "value": 55,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST25",
+   "category": "A",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least 55 years old"
+  },
+  "ST25-C02": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to owns_agricultural_land",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST25",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "significant and recognised contribution to traditional folk arts"
+  },
+  "ST25-C03": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to owns_agricultural_land",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to owns_agricultural_land",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "has_pucca_house",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to has_pucca_house",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST25",
+   "category": "F",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "indigent circumstances requiring financial support"
+  },
+  "ST26-C01": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "age",
+     "operator": "gt",
+     "value": 40,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "minimum of 2 years of farming experience"
+  },
+  "ST26-C02": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "annual_family_income",
+     "operator": "lt",
+     "value": 500000,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must be strictly below Rs. 3,00,000"
+  },
+  "ST26-C03": {
+   "label": "correct",
+   "detail": "",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "agricultural landholding must not exceed 2 hectares"
+  },
+  "ST26-C04": {
+   "label": "correct",
+   "detail": "",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST26",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 75% attendance in the training programme"
+  },
+  "ST27-C01": {
+   "label": "not_discriminating",
+   "detail": "validity qualifier lost (90 day)",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "validity qualifier lost (90 day)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST27",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "skill certificate must remain valid for at least 90 days"
+  },
+  "ST27-C02": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 38,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST27",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed the training within the previous 3 years"
+  },
+  "ST27-C03": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R5",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 45,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST27",
+   "category": "G",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged between 18 and 45 years inclusive"
+  },
+  "ST28-C01": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "citizens of India"
+  },
+  "ST28-C02": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "residing in rural areas"
+  },
+  "ST28-C03": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Karnataka"
+  },
+  "ST28-C04": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R39",
+   "candidates": [
+    {
+     "req": "R39",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 0.8
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "savings bank account linked with Aadhaar"
+  },
+  "ST28-C05": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 21,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 45,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 21 and 45 years of age"
+  },
+  "ST28-C06": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R4",
+   "candidates": [
+    {
+     "req": "R4",
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 1000000,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 4,00,000"
+  },
+  "ST28-C07": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R6",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "at least Class 10 (secondary) education"
+  },
+  "ST28-C08": {
+   "label": "correct",
+   "detail": "",
+   "best": "R28",
+   "candidates": [
+    {
+     "req": "R7",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 40,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R8",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 40,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    },
+    {
+     "req": "R28",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 0.6
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 2 years of prior agricultural experience"
+  },
+  "ST28-C09": {
+   "label": "correct",
+   "detail": "",
+   "best": "R9",
+   "candidates": [
+    {
+     "req": "R9",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R10",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid agricultural training certificate"
+  },
+  "ST28-C10": {
+   "label": "correct",
+   "detail": "",
+   "best": "R11",
+   "candidates": [
+    {
+     "req": "R11",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R12",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on gender captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R13",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "widowed",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on marital_status captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "registered member of a Farmer Producer Organisation (FPO) or cooperative society"
+  },
+  "ST28-C11": {
+   "label": "correct",
+   "detail": "",
+   "best": "R14",
+   "candidates": [
+    {
+     "req": "R14",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R15",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid soil health card"
+  },
+  "ST28-C12": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['met', 'not_met']",
+   "best": "R18",
+   "candidates": [
+    {
+     "req": "R16",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R17",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R18",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 5,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['met', 'not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R19",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "own or lease agricultural land between 0.5 and 5 acres"
+  },
+  "ST28-C13": {
+   "label": "correct",
+   "detail": "",
+   "best": "R20",
+   "candidates": [
+    {
+     "req": "R20",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R21",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a certified business management workshop"
+  },
+  "ST28-C14": {
+   "label": "correct",
+   "detail": "",
+   "best": "R22",
+   "candidates": [
+    {
+     "req": "R22",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R23",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 80% attendance during the pre-sanction orientation"
+  },
+  "ST28-C15": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to is_farmer",
+   "best": "R24",
+   "candidates": [
+    {
+     "req": "R24",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_farmer",
+     "overlap": 1.0
+    },
+    {
+     "req": "R25",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "secondary",
+      "higher_secondary",
+      "diploma",
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to education_level",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "commit to adopting organic or zero-budget natural farming practices"
+  },
+  "ST28-C16": {
+   "label": "correct",
+   "detail": "",
+   "best": "R26",
+   "candidates": [
+    {
+     "req": "R26",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R27",
+     "attribute": "land_size_acres",
+     "operator": "lte",
+     "value": 10,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on land_size_acres captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "assured irrigation source"
+  },
+  "ST28-C17": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": false,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Preference is given to women applicants"
+  },
+  "ST28-C18": {
+   "label": "correct",
+   "detail": "",
+   "best": "R28",
+   "candidates": [
+    {
+     "req": "R28",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R29",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "FPO membership must be active for at least 6 months"
+  },
+  "ST28-C19": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R34",
+   "candidates": [
+    {
+     "req": "R34",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    },
+    {
+     "req": "R35",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "not have been convicted of any financial fraud"
+  },
+  "ST28-C20": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R36",
+     "attribute": "is_farmer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R37",
+     "attribute": "land_size_acres",
+     "operator": "gt",
+     "value": 10,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Government employees (central, state, or PSU) are strictly excluded"
+  },
+  "ST28-C21": {
+   "label": "correct",
+   "detail": "",
+   "best": "R38",
+   "candidates": [
+    {
+     "req": "R38",
+     "attribute": "is_income_tax_payer",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Income tax payers are not eligible"
+  },
+  "ST28-C22": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R39",
+     "attribute": "aadhaar_bank_linked",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "previously defaulted on any agricultural bank loan are excluded"
+  },
+  "ST28-C23": {
+   "label": "not_discriminating",
+   "detail": "recency qualifier lost (5 year)",
+   "best": "R40",
+   "candidates": [
+    {
+     "req": "R40",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "recency qualifier lost (5 year)",
+     "overlap": 1.0
+    },
+    {
+     "req": "R41",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 5,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "already availed capital subsidy under RKVY in the last 5 years are excluded"
+  },
+  "ST28-C24": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R14",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    },
+    {
+     "req": "R15",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST28",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Valid PAN card"
+  },
+  "ST29-C01": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Indian citizens"
+  },
+  "ST29-C02": {
+   "label": "missed",
+   "detail": "no requirement covers the source text",
+   "candidates": [],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Tamil Nadu, Karnataka, or Maharashtra"
+  },
+  "ST29-C03": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R293",
+   "candidates": [
+    {
+     "req": "R293",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R294",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 40,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "aged between 18 and 30 years"
+  },
+  "ST29-C04": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R295",
+   "candidates": [
+    {
+     "req": "R295",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 1000000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 6,00,000"
+  },
+  "ST29-C05": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met', 'not_met']",
+   "best": "R297",
+   "candidates": [
+    {
+     "req": "R296",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R297",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'met']; fail worlds -> ['not_met', 'not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "hold an ITI, Diploma, or Engineering degree"
+  },
+  "ST29-C06": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R298",
+   "candidates": [
+    {
+     "req": "R298",
+     "attribute": "exam_percentage",
+     "operator": "gte",
+     "value": 80,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "at least 60% aggregate marks"
+  },
+  "ST29-C07": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R299",
+   "candidates": [
+    {
+     "req": "R299",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must NOT currently be enrolled in a full-time regular degree course"
+  },
+  "ST29-C08": {
+   "label": "correct",
+   "detail": "",
+   "best": "R300",
+   "candidates": [
+    {
+     "req": "R300",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R301",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a foundational safety orientation module"
+  },
+  "ST29-C09": {
+   "label": "correct",
+   "detail": "",
+   "best": "R302",
+   "candidates": [
+    {
+     "req": "R302",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R303",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "willing to relocate to an approved industrial cluster"
+  },
+  "ST29-C10": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R304",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R305",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    },
+    {
+     "req": "R306",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid Aadhaar card"
+  },
+  "ST29-C11": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R304",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    },
+    {
+     "req": "R305",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R306",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid PAN card"
+  },
+  "ST29-C12": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R307",
+   "candidates": [
+    {
+     "req": "R307",
+     "attribute": "has_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "bank account linked with Aadhaar"
+  },
+  "ST29-C13": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R308",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "st",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on social_category captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "registered on the National Apprenticeship Portal"
+  },
+  "ST29-C14": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R309",
+   "candidates": [
+    {
+     "req": "R309",
+     "attribute": "has_pucca_house",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    },
+    {
+     "req": "R310",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not have undergone an apprenticeship under the Apprentices Act earlier"
+  },
+  "ST29-C15": {
+   "label": "unscorable",
+   "detail": "no worlds for custom condition",
+   "best": "R311",
+   "candidates": [
+    {
+     "req": "R311",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "secondary",
+      "higher_secondary",
+      "diploma",
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "unscorable",
+     "detail": "no worlds for custom condition",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "must not have prior formal full-time work experience exceeding 12 months"
+  },
+  "ST29-C16": {
+   "label": "correct",
+   "detail": "",
+   "best": "R312",
+   "candidates": [
+    {
+     "req": "R312",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R313",
+     "attribute": "marital_status",
+     "operator": "eq",
+     "value": "never_married",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on marital_status captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "pass the medical fitness test"
+  },
+  "ST29-C17": {
+   "label": "correct",
+   "detail": "",
+   "best": "R314",
+   "candidates": [
+    {
+     "req": "R314",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R315",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "maintain 85% monthly attendance"
+  },
+  "ST29-C18": {
+   "label": "correct",
+   "detail": "",
+   "best": "R316",
+   "candidates": [
+    {
+     "req": "R316",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R317",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid police verification certificate"
+  },
+  "ST29-C19": {
+   "label": "inverted",
+   "detail": "passes exactly the applicants it should reject",
+   "best": "R322",
+   "candidates": [
+    {
+     "req": "R322",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    },
+    {
+     "req": "R323",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on state captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "not be a family member of a director in the host establishment"
+  },
+  "ST29-C20": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R316",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    },
+    {
+     "req": "R317",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    },
+    {
+     "req": "R324",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid domicile certificate"
+  },
+  "ST29-C21": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R325",
+     "attribute": "is_student",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R326",
+     "attribute": "is_fisherman",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST29",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Employees of central or state government departments are excluded"
+  },
+  "ST30-C01": {
+   "label": "correct",
+   "detail": "",
+   "best": "R1",
+   "candidates": [
+    {
+     "req": "R1",
+     "attribute": "gender",
+     "operator": "eq",
+     "value": "female",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "must be a woman"
+  },
+  "ST30-C02": {
+   "label": "correct",
+   "detail": "",
+   "best": "R2",
+   "candidates": [
+    {
+     "req": "R2",
+     "attribute": "social_category",
+     "operator": "eq",
+     "value": "st",
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Scheduled Tribe (ST) category"
+  },
+  "ST30-C03": {
+   "label": "partial",
+   "detail": "rejects only some failing values: ['not_met', 'met']",
+   "best": "R3",
+   "candidates": [
+    {
+     "req": "R3",
+     "attribute": "age",
+     "operator": "gte",
+     "value": 18,
+     "negate": false,
+     "label": "partial",
+     "detail": "rejects only some failing values: ['not_met', 'met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R4",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 40,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['met', 'not_met', 'met']; fail worlds -> ['met', 'not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R30",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 18,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met', 'not_met']; fail worlds -> ['met', 'not_met']",
+     "overlap": 0.6
+    },
+    {
+     "req": "R33",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 18,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met', 'not_met']; fail worlds -> ['met', 'not_met']",
+     "overlap": 0.6
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "between 18 and 50 years of age"
+  },
+  "ST30-C04": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R5",
+   "candidates": [
+    {
+     "req": "R5",
+     "attribute": "annual_family_income",
+     "operator": "gt",
+     "value": 1000000,
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['not_met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Annual family income must not exceed Rs. 3,00,000"
+  },
+  "ST30-C05": {
+   "label": "correct",
+   "detail": "",
+   "best": "R6",
+   "candidates": [
+    {
+     "req": "R6",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R7",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "active member of a registered Self-Help Group (SHG) for at least 1 year"
+  },
+  "ST30-C06": {
+   "label": "correct",
+   "detail": "",
+   "best": "R8",
+   "candidates": [
+    {
+     "req": "R8",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R9",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "completed a recognised craft or enterprise training course"
+  },
+  "ST30-C07": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R10",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "secondary",
+      "higher_secondary",
+      "diploma",
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on education_level captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid Artisan Identity Card"
+  },
+  "ST30-C08": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R11",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R12",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R13",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 0.67
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "valid Caste Certificate"
+  },
+  "ST30-C09": {
+   "label": "not_discriminating",
+   "detail": "recency qualifier lost (6 month)",
+   "best": "R13",
+   "candidates": [
+    {
+     "req": "R13",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "recency qualifier lost (6 month)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid Income Certificate issued within the last 6 months"
+  },
+  "ST30-C10": {
+   "label": "not_discriminating",
+   "detail": "does not reject a failing applicant (lost specificity)",
+   "best": "R14",
+   "candidates": [
+    {
+     "req": "R14",
+     "attribute": "has_bank_account",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "does not reject a failing applicant (lost specificity)",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "Aadhaar-linked savings bank account"
+  },
+  "ST30-C11": {
+   "label": "fallback_ok",
+   "detail": "asked verbatim / flagged",
+   "best": "R16",
+   "candidates": [
+    {
+     "req": "R15",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_student",
+     "overlap": 1.0
+    },
+    {
+     "req": "R16",
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "fallback_ok",
+     "detail": "asked verbatim / flagged",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "viable business plan approved by the Block Development Officer"
+  },
+  "ST30-C12": {
+   "label": "boundary",
+   "detail": "pass worlds -> ['met', 'not_met']; fail worlds -> ['not_met']",
+   "best": "R17",
+   "candidates": [
+    {
+     "req": "R17",
+     "attribute": "residence_area",
+     "operator": "eq",
+     "value": "rural",
+     "negate": false,
+     "label": "boundary",
+     "detail": "pass worlds -> ['met', 'not_met']; fail worlds -> ['not_met']",
+     "overlap": 1.0
+    },
+    {
+     "req": "R18",
+     "attribute": "education_level",
+     "operator": "in",
+     "value": [
+      "secondary",
+      "higher_secondary",
+      "diploma",
+      "graduate",
+      "postgraduate",
+      "doctorate"
+     ],
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "rural or semi-urban area"
+  },
+  "ST30-C13": {
+   "label": "inappropriate",
+   "detail": "subjective condition mapped to is_farmer",
+   "best": "R19",
+   "candidates": [
+    {
+     "req": "R19",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_farmer",
+     "overlap": 1.0
+    },
+    {
+     "req": "R20",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inappropriate",
+     "detail": "subjective condition mapped to is_farmer",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": false,
+   "fallback": true,
+   "source_text": "commit to employing at least 2 local women artisans"
+  },
+  "ST30-C14": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R21",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 14,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "not be an income tax payer"
+  },
+  "ST30-C15": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R22",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R23",
+     "attribute": "is_shg_member",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "not have defaulted on any SHG or bank micro-loan"
+  },
+  "ST30-C16": {
+   "label": "correct",
+   "detail": "",
+   "best": "R24",
+   "candidates": [
+    {
+     "req": "R24",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R25",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "attend the 7-day financial literacy bootcamp"
+  },
+  "ST30-C17": {
+   "label": "correct",
+   "detail": "",
+   "best": "R26",
+   "candidates": [
+    {
+     "req": "R26",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R27",
+     "attribute": "state",
+     "operator": "eq",
+     "value": "tripura",
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on state captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "valid Udyam Registration"
+  },
+  "ST30-C18": {
+   "label": "missed",
+   "detail": "covering requirements are about other facts",
+   "candidates": [
+    {
+     "req": "R28",
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    },
+    {
+     "req": "R29",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "requirement does not depend on the condition's facts",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": false,
+   "fallback": false,
+   "source_text": "not be employed in any government or PSU job"
+  },
+  "ST30-C19": {
+   "label": "not_discriminating",
+   "detail": "recency qualifier lost (3 year)",
+   "best": "R32",
+   "candidates": [
+    {
+     "req": "R30",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 18,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R31",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 38,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R32",
+     "attribute": "owns_agricultural_land",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "not_discriminating",
+     "detail": "recency qualifier lost (3 year)",
+     "overlap": 1.0
+    },
+    {
+     "req": "R33",
+     "attribute": "age",
+     "operator": "lt",
+     "value": 18,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R34",
+     "attribute": "age",
+     "operator": "lte",
+     "value": 38,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on age captures a different fact",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "not have received a central craft toolkit grant in the last 3 years"
+  },
+  "ST30-C20": {
+   "label": "correct",
+   "detail": "",
+   "best": "R36",
+   "candidates": [
+    {
+     "req": "R35",
+     "attribute": "disability_percentage",
+     "operator": "gte",
+     "value": 10,
+     "negate": false,
+     "label": "unrelated",
+     "detail": "custom yes/no condition; requirement on disability_percentage captures a different fact",
+     "overlap": 1.0
+    },
+    {
+     "req": "R36",
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "positive",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "panchayat recommendation"
+  },
+  "ST30-C21": {
+   "label": "correct",
+   "detail": "",
+   "best": "R37",
+   "candidates": [
+    {
+     "req": "R37",
+     "attribute": "is_citizen",
+     "operator": "is_false",
+     "value": null,
+     "negate": false,
+     "label": "correct",
+     "detail": "",
+     "overlap": 1.0
+    },
+    {
+     "req": "R38",
+     "attribute": "is_student",
+     "operator": "is_true",
+     "value": null,
+     "negate": false,
+     "label": "inverted",
+     "detail": "passes exactly the applicants it should reject",
+     "overlap": 1.0
+    }
+   ],
+   "scheme": "ST30",
+   "category": "H",
+   "mandatory": true,
+   "polarity": "negative",
+   "dynamic": true,
+   "fallback": false,
+   "source_text": "beneficiaries of Stand-Up India loan > Rs. 10 lakh are excluded"
+  }
+ },
+ "schemes": {
+  "ST01": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST01-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST01-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST01-C01": false,
+       "ST01-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST02": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST02-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST02-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST02-C03": false,
+       "ST02-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST03": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST03-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST04": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST04-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST04-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST04-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST04-C02": false,
+       "ST04-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST04-C01": false,
+       "ST04-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 2
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST05": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST05-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST05-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST05-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST05-C02": false,
+       "ST05-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST05-C01": false,
+       "ST05-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 6,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST06": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST06-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST07": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST08": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST08-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST09": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST09-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 3,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST10": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST10-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 7,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST11": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST11-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST11-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST11-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST11-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST11-C03": false,
+       "ST11-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 1
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST12": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST12-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST12-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST12-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST12-C02": false,
+       "ST12-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST12-C01": false,
+       "ST12-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 1
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST13": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST13-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST13-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST13-C02": false,
+       "ST13-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 2
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST14": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST14-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST14-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST14-C01": false,
+       "ST14-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 2
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST15": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST15-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST15-C03": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST15-C06": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST15-C01": false,
+       "ST15-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST15-C03": false,
+       "ST15-C06": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 57
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 22
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 6,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST16": {
+   "complete_coverage": true,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 24
+   },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C01": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     },
+     {
+      "persona": "{\"a\": \"marital_status\", \"o\": \"eq\", \"v\": \"married\"}",
+      "scenario": {
+       "ST16-C02": false
+      },
+      "expected": true,
+      "actual": "not_met"
+     }
+    ],
+    "n_scenarios": 24
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST17": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST17-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": "{\"a\": \"social_category\", \"o\": \"eq\", \"v\": \"general\"}",
+      "scenario": {
+       "ST17-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": "{\"a\": \"social_category\", \"o\": \"eq\", \"v\": \"general\"}",
+      "scenario": {
+       "ST17-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": "{\"a\": \"social_category\", \"o\": \"eq\", \"v\": \"general\"}",
+      "scenario": {
+       "ST17-C02": false,
+       "ST17-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": "{\"a\": \"social_category\", \"o\": \"in\", \"v\": [\"sc\", \"st\", \"obc\", \"obc_ii\"]}",
+      "scenario": {
+       "ST17-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 20
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 6
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 6,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST18": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST18-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST18-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST18-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST18-C02": false,
+       "ST18-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST18-C01": false,
+       "ST18-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 1
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST19": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST19-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST19-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST19-C05": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST19-C04": false,
+       "ST19-C05": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST19-C01": false,
+       "ST19-C05": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 6,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST20": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST20-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST21": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C02": false,
+       "ST21-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C01": false,
+       "ST21-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST21-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 8,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST22": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST22-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 8
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 4,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST23": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST23-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST23-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST23-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST23-C05": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST23-C04": false,
+       "ST23-C05": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 32
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 2
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 6,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST24": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST24-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST24-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST24-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST24-C02": false,
+       "ST24-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST24-C01": false,
+       "ST24-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 1
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 2,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST25": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST25-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST25-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST25-C01": false,
+       "ST25-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 2
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST26": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST26-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST26-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST26-C01": false,
+       "ST26-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 16
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 4
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST27": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST27-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST27-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST27-C01": false,
+       "ST27-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 8
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 2
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 5,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST28": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST28-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST28-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST28-C03": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST28-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST28-C06": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 120
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 97
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 41,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST29": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST29-C01": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST29-C02": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST29-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST29-C05": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST29-C06": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 118
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 64
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 327,
+   "questions": 0,
+   "q_reasons": []
+  },
+  "ST30": {
+   "complete_coverage": false,
+   "logic": {
+    "correct": false,
+    "mismatches": [
+     {
+      "persona": null,
+      "scenario": {
+       "ST30-C04": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST30-C07": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST30-C08": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST30-C09": false
+      },
+      "expected": false,
+      "actual": "met"
+     },
+     {
+      "persona": null,
+      "scenario": {
+       "ST30-C10": false
+      },
+      "expected": false,
+      "actual": "met"
+     }
+    ],
+    "n_scenarios": 118
+   },
+   "logic_structural": {
+    "correct": true,
+    "mismatches": [],
+    "n_scenarios": 96
+   },
+   "status": "incomplete",
+   "notes_complete": false,
+   "marked_complete": false,
+   "requirements": 38,
+   "questions": 0,
+   "q_reasons": []
+  }
+ },
+ "legacy_semantics": false,
+ "extraction_version": "ym-slm-v1"
+}

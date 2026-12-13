@@ -1,0 +1,707 @@
+{
+ "scheme_id": 3143,
+ "scheme_name": "Student Internship Programme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "should not be more than 25 years of age",
+   "source_start": 50,
+   "source_end": 89,
+   "statement_ids": [
+    "S24"
+   ],
+   "condition_text": "The applicant must be not more than 25 years of age.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute in years; exact concept.",
+   "operator": "less_than_or_equal",
+   "value": 25,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Candidates pursuing",
+   "source_start": 97,
+   "source_end": 116,
+   "statement_ids": [
+    "S25",
+    "S4"
+   ],
+   "condition_text": "The candidate must be currently pursuing studies.",
+   "attribute_key": "education_status",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard education_status enum value 'pursuing' expresses currently studying.",
+   "operator": "equals",
+   "value": "pursuing",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "under graduation/ post-graduation / research",
+   "source_start": 117,
+   "source_end": 161,
+   "statement_ids": [
+    "S25",
+    "S4"
+   ],
+   "condition_text": "The course being pursued must be under-graduation, post-graduation or research, in any discipline.",
+   "attribute_key": "new:current_course_level",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard education_level records the highest level attained, not the level of the course currently being pursued; current_course is free text.",
+   "operator": "in",
+   "value": [
+    "undergraduate",
+    "postgraduate",
+    "research"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "from recognized, reputed institutions",
+   "source_start": 180,
+   "source_end": 217,
+   "statement_ids": [
+    "S25",
+    "S4"
+   ],
+   "condition_text": "The course must be pursued at a recognized, reputed institution.",
+   "attribute_key": "new:institution_is_recognized",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard institution_type records ownership/funding, not recognition; no registry key captures institution recognition alone.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "'reputed' is not defined and cannot be objectively checked; only recognition is verifiable.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "with stellar academic record",
+   "source_start": 219,
+   "source_end": 247,
+   "statement_ids": [
+    "S25",
+    "S4"
+   ],
+   "condition_text": "The candidate must have a stellar (outstanding) academic record.",
+   "attribute_key": "new:has_outstanding_academic_record",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_good_academic_record describes a 'good' record, a lower standard than 'stellar'; exam_percentage is a single exam score.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.75,
+   "ambiguity": "'stellar academic record' has no defined marks or grade threshold.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "priority",
+   "source_section": "eligibility",
+   "source_text": "skills in Information Technology (IT)",
+   "source_start": 315,
+   "source_end": 352,
+   "statement_ids": [
+    "S27",
+    "S28",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "condition_text": "Preferred: skills in Information Technology (IT) and Information Communication Technology (ICT).",
+   "attribute_key": "x_has_it_skills",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry custom key for possessing Information Technology skills; same concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "priority",
+   "source_section": "eligibility",
+   "source_text": "good communication",
+   "source_start": 411,
+   "source_end": 429,
+   "statement_ids": [
+    "S28",
+    "S7"
+   ],
+   "condition_text": "Preferred: good communication skills.",
+   "attribute_key": "new:has_good_communication_skills",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_is_entrepreneur_with_good_communication_skills also requires being an entrepreneur; no exact key exists.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "priority",
+   "source_section": "eligibility",
+   "source_text": "interpersonal skills",
+   "source_start": 434,
+   "source_end": 454,
+   "statement_ids": [
+    "S28",
+    "S7"
+   ],
+   "condition_text": "Preferred: good interpersonal skills.",
+   "attribute_key": "new:has_good_interpersonal_skills",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or registry key for interpersonal skills.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:current_course_level",
+   "display_name": "Level of current course",
+   "definition": "The academic level of the course the person is currently enrolled in and pursuing.",
+   "data_type": "enum",
+   "values": [
+    "school",
+    "diploma",
+    "undergraduate",
+    "postgraduate",
+    "research"
+   ],
+   "unit": null,
+   "synonyms": [
+    "current programme level",
+    "level of study"
+   ],
+   "related_but_distinct": [
+    "education_level",
+    "education_status",
+    "current_course",
+    "year_of_study"
+   ],
+   "verification": "Bonafide/enrolment certificate from the institution",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "under graduation/ post-graduation / research"
+   ]
+  },
+  {
+   "key": "new:institution_is_recognized",
+   "display_name": "Studies at a recognized institution",
+   "definition": "The institution where the person is studying is recognized by the competent authority (e.g. UGC/AICTE/statutory body).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "recognized university",
+    "recognized institution"
+   ],
+   "related_but_distinct": [
+    "institution_type"
+   ],
+   "verification": "Institution recognition status (UGC/AICTE/statutory listing) and bonafide certificate",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "from recognized, reputed institutions"
+   ]
+  },
+  {
+   "key": "new:has_outstanding_academic_record",
+   "display_name": "Outstanding academic record",
+   "definition": "The person has an outstanding (stellar/excellent) academic record.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "stellar academic record",
+    "excellent academic record"
+   ],
+   "related_but_distinct": [
+    "x_good_academic_record",
+    "exam_percentage"
+   ],
+   "verification": "Mark sheets / transcripts",
+   "confidence": 0.65,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "with stellar academic record"
+   ]
+  },
+  {
+   "key": "new:has_good_communication_skills",
+   "display_name": "Good communication skills",
+   "definition": "The person has good oral and written communication skills.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "communication skills"
+   ],
+   "related_but_distinct": [
+    "x_is_entrepreneur_with_good_communication_skills",
+    "new:has_good_interpersonal_skills"
+   ],
+   "verification": "Interview / assessment",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "good communication"
+   ]
+  },
+  {
+   "key": "new:has_good_interpersonal_skills",
+   "display_name": "Good interpersonal skills",
+   "definition": "The person has good interpersonal skills for working with others.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "people skills",
+    "soft skills"
+   ],
+   "related_but_distinct": [
+    "new:has_good_communication_skills"
+   ],
+   "verification": "Interview / assessment",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    3143
+   ],
+   "source_evidence": [
+    "interpersonal skills"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [
+  "C6",
+  "C7",
+  "C8"
+ ],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S42",
+    "S43",
+    "S44",
+    "S49"
+   ],
+   "text": "After reading the instructions, visit the Google Form link (https://docs.google.com/forms/d/e/1FAIpQLSc2YalGsTbVe-QcpxPotewRiqrVi-GZQKWg40DWhP_Q-mDqBQ/viewform) to apply."
+  },
+  {
+   "statement_ids": [
+    "S45",
+    "S50"
+   ],
+   "text": "Fill in all the details of the form and submit."
+  },
+  {
+   "statement_ids": [
+    "S46",
+    "S47",
+    "S48",
+    "S51"
+   ],
+   "text": "Visit the official CAG website for the latest updates on the programme."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "text": "Token remuneration of Rs 12,000 (all inclusive) per month per intern, paid on satisfactory completion of the internship and submission of the Report/Paper."
+  },
+  {
+   "statement_ids": [
+    "S39"
+   ],
+   "text": "Logistics support: office space and computer with internet facility."
+  },
+  {
+   "statement_ids": [
+    "S11",
+    "S41"
+   ],
+   "text": "Experience Certificate / Recommendatory letter at the end of the internship."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S8",
+    "S30"
+   ],
+   "text": "The Student Intern is subject to the laws of secrecy and must sign a Secrecy and Non-Disclosure Agreement before reporting for the internship."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "The intern must present a Report/Paper on the assigned subject to the Head of the Functional Wing/Field office at the end of the internship."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "The intern's working hours are the same as the regular timing of the office."
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "The intern is not entitled to any kind of leave."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "priority",
+  "S6": "priority",
+  "S7": "priority",
+  "S8": "post_approval_obligation",
+  "S9": "post_approval_obligation",
+  "S10": "description",
+  "S11": "benefit",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "description",
+  "S16": "description",
+  "S17": "description",
+  "S18": "description",
+  "S19": "description",
+  "S20": "description",
+  "S21": "description",
+  "S22": "description",
+  "S23": "description",
+  "S24": "eligibility_condition",
+  "S25": "eligibility_condition",
+  "S26": "description",
+  "S27": "priority",
+  "S28": "priority",
+  "S29": "description",
+  "S30": "post_approval_obligation",
+  "S31": "post_approval_obligation",
+  "S32": "post_approval_obligation",
+  "S33": "description",
+  "S34": "description",
+  "S35": "description",
+  "S36": "description",
+  "S37": "benefit",
+  "S38": "description",
+  "S39": "benefit",
+  "S40": "description",
+  "S41": "benefit",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S4",
+    "S25"
+   ],
+   "reason": "'reputed' institution and 'stellar academic record' have no objective definition or threshold."
+  },
+  {
+   "statement_ids": [
+    "S34",
+    "S35"
+   ],
+   "reason": "Placed under exclusions but only states that the internship is not regular employment; it does not exclude any applicant."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S33"
+    ],
+    "findings": [
+     {
+      "statement_id": "S33",
+      "verdict": "not_a_condition",
+      "explanation": "S33 says no extra remuneration is paid for work beyond office hours or on Saturdays/Sundays/Gazetted Holidays. It is a term of the internship (remuneration rule after selection), not a requirement on who may apply."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S8",
+     "S22",
+     "S30"
+    ],
+    "findings": [
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Being subject to secrecy laws and signing a Secrecy and Non-Disclosure Agreement 'before reporting for the internship' happens after selection; it is a post-approval obligation of the selected intern, not a requirement on who may apply."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "not_a_condition",
+      "explanation": "Target audience 'Individual' only states the beneficiary type and adds no checkable restriction."
+     },
+     {
+      "statement_id": "S30",
+      "verdict": "not_a_condition",
+      "explanation": "Duplicate of S8: signing the Secrecy and Non-Disclosure Agreement before reporting is a post-selection obligation, not an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 8,
+   "omitted": [
+    "S8",
+    "S22",
+    "S30"
+   ],
+   "omitted_after_gap": [
+    "S8",
+    "S22",
+    "S30"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 24,
+   "eligibility_condition": 3,
+   "priority": 5,
+   "post_approval_obligation": 5,
+   "benefit": 4,
+   "application_instruction": 10
+  }
+ },
+ "coverage": {
+  "statements": 51,
+  "classified": 51,
+  "condition_statements": 8,
+  "condition_statements_cited": 8,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3143,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:31",
+    "ok": true,
+    "input_tokens": 6915,
+    "output_tokens": 2878,
+    "latency_s": 0.04,
+    "attempts": 1,
+    "raw": "3143_extraction_1796212411532.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:31",
+    "ok": true,
+    "input_tokens": 7172,
+    "output_tokens": 90,
+    "latency_s": 0.05,
+    "attempts": 1,
+    "raw": "3143_gap_review_1796212411623.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:23:31",
+    "ok": true,
+    "input_tokens": 1614,
+    "output_tokens": 300,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3143_blind_review_1796212411627.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:31",
+    "ok": true,
+    "input_tokens": 7250,
+    "output_tokens": 192,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3143_gap_review_1796212411635.json"
+   },
+   {
+    "scheme_id": 3143,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:31",
+    "ok": true,
+    "input_tokens": 1844,
+    "output_tokens": 28,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3143_logic_reconstruction_1796212411649.json"
+   }
+  ],
+  "input_tokens": 24795,
+  "output_tokens": 3488,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 2175,
+  "target_audience": 48,
+  "eligibility": 911,
+  "exclusions": 271,
+  "benefits": 464,
+  "application_process": 956
+ }
+}

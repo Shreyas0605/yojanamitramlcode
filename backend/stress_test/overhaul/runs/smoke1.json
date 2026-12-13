@@ -1,0 +1,1229 @@
+{
+ "meta": {
+  "extraction_version": "ym-req-v3",
+  "total_schemes": 3,
+  "ok_count": 1,
+  "incomplete_count": 2,
+  "failed_count": 0,
+  "deferred_count": 0,
+  "db_path": "C:/Users/<user>/AppData/Local/Temp/ym_bench_kahtwwv9/bench.db",
+  "elapsed_s": 37.6,
+  "llm_stats": {
+   "calls": 15,
+   "ok": 14,
+   "invalid_output": 8,
+   "failures": 1,
+   "by_purpose": {
+    "requirement_extraction": {
+     "calls": 3,
+     "ok": 3
+    },
+    "requirement_correction": {
+     "calls": 1,
+     "invalid_output": 1,
+     "ok": 1
+    },
+    "requirement_verification": {
+     "calls": 7,
+     "ok": 6,
+     "invalid_output": 6,
+     "failures": 1
+    },
+    "requirement_repair": {
+     "calls": 4,
+     "ok": 4,
+     "invalid_output": 1
+    }
+   },
+   "providers": {
+    "nvidia": {
+     "configured": true,
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "circuit_open": false,
+     "last_error": ""
+    },
+    "gemini": {
+     "configured": true,
+     "model": "gemini-flash-latest",
+     "circuit_open": true,
+     "last_error": "400 API key not valid. Please pass a valid API key. [reason: \"API_KEY_INVALID\"\ndomain: \"googleapis.com\"\nmetadata {\n  key: \"service\"\n  value: \"generativelanguage.googleapis.com\"\n}\n, locale: \"en-US\"\nmessage: \"API key not valid. Please pass a valid API key.\"\n]"
+    },
+    "anthropic": {
+     "configured": false,
+     "model": "claude-opus-5-5",
+     "circuit_open": false,
+     "last_error": ""
+    },
+    "nvidia_alt": {
+     "configured": true,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "circuit_open": false,
+     "last_error": ""
+    }
+   },
+   "enabled": true
+  },
+  "provider_order": "nvidia,gemini,anthropic,nvidia_alt",
+  "chunk_chars": 20000,
+  "verify_rounds": 2,
+  "field_limits": null
+ },
+ "results": [
+  {
+   "scheme_code": "ST01",
+   "scheme_id": 1,
+   "name": "Karnataka Yuva Nidhi Stipend Scheme",
+   "elapsed_s": 37.6,
+   "status": "incomplete",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "67688e6123ecf93ad814be38e5f1e7fe603d5769317489f392014f86c21c0851",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [],
+    "beneficiary_type": "individual",
+    "complete": false,
+    "overrides_rejected": [],
+    "incomplete_reasons": [
+     "verification disputes the logic: Logic requires ALL of [R1, R2, R3, R4, R5], but R1 and R2 are alternative representations of the same domicile condition; requiring both is not stated in the text."
+    ],
+    "units_total": 9,
+    "units_candidate": 6,
+    "chunks": 1,
+    "unit_status": {
+     "S3": "not_a_condition",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S6": "requirement",
+     "S7": "requirement",
+     "S9": "requirement"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 3,
+      "initial_wrong": [
+       {
+        "id": "R2",
+        "problem": "text requires permanent resident (domicile) of Karnataka specifically; rule only checks permanent resident of any state, so a resident of another state could qualify"
+       }
+      ],
+      "final_wrong": [
+       {
+        "id": "R1",
+        "problem": "text requires permanent resident (domicile) of Karnataka; rule only asks which state the applicant lives in, so a non-domicile living in Karnataka could pass"
+       },
+       {
+        "id": "R2",
+        "problem": "text requires permanent resident (domicile) of Karnataka; rule only asks whether the applicant is a permanent resident of the state they live in, without requiring that state to be Karnataka"
+       }
+      ],
+      "missing_added": [
+       {
+        "id": "V1",
+        "quote": "Aadhaar Card, Domicile Certificate, Income Certificate",
+        "relation": "and",
+        "with": ""
+       }
+      ],
+      "converted": [
+       {
+        "id": "R1",
+        "reason": "text requires permanent resident (domicile) of Karnataka; rule only asks which state the applicant lives in, so a non-domicile living in Karnataka could pass"
+       },
+       {
+        "id": "R2",
+        "reason": "text requires permanent resident (domicile) of Karnataka; rule only asks whether the applicant is a permanent resident of the state they live in, without requiring that state to be Karnataka"
+       }
+      ],
+      "logic_problem": "Logic requires ALL of [R1, R2, R3, R4, R5], but R1 and R2 are alternative representations of the same domicile condition; requiring both is not stated in the text.",
+      "verified": false,
+      "chunk": 1
+     }
+    ],
+    "source_chars": 426,
+    "truncated": false,
+    "unit_chars": 410,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 8.16,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 1.79,
+      "errors": []
+     },
+     {
+      "stage": "repair",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 7.39,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 12.13,
+      "errors": []
+     },
+     {
+      "stage": "repair",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 6.02,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 2.09,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must be a permanent resident (domicile) of Karnataka",
+     "condition_text": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "category": "residence",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "text requires permanent resident (domicile) of Karnataka; rule only asks which state the applicant lives in, so a non-domicile living in Karnataka could pass",
+     "converted_from": "state"
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Applicant must be a permanent resident (domicile) of Karnataka",
+     "condition_text": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "category": "residence",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "The applicant must be a permanent resident (domicile) of Karnataka.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "text requires permanent resident (domicile) of Karnataka; rule only asks whether the applicant is a permanent resident of the state they live in, without requiring that state to be Karnataka",
+     "converted_from": "is_domicile_of_state"
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant age between 18 and 35 years",
+     "condition_text": "The applicant must be between 18 and 35 years of age.",
+     "category": "age",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "age",
+     "operator": "between",
+     "value": [
+      18.0,
+      35.0
+     ],
+     "applies_when": null,
+     "evidence": "The applicant must be between 18 and 35 years of age.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R4": {
+     "id": "R4",
+     "description": "Annual family income at most Rs 300000",
+     "condition_text": "Annual family income must not exceed Rs. 3,00,000.",
+     "category": "income",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "household",
+     "mandatory": true,
+     "attribute": "annual_family_income",
+     "operator": "lte",
+     "value": 300000.0,
+     "applies_when": null,
+     "evidence": "Annual family income must not exceed Rs. 3,00,000.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R5": {
+     "id": "R5",
+     "description": "Applicant must currently be unemployed",
+     "condition_text": "The applicant must currently be unemployed.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "is_unemployed",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "The applicant must currently be unemployed.",
+     "units": [
+      "S7"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "V1": {
+     "id": "V1",
+     "description": "Aadhaar Card, Domicile Certificate, Income Certificate",
+     "condition_text": "Aadhaar Card, Domicile Certificate, Income Certificate",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Aadhaar Card, Domicile Certificate, Income Certificate",
+     "units": [
+      "S9"
+     ],
+     "section": "documents_required",
+     "nature": "objective",
+     "source": "verifier",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "condition found missing by verification"
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     {
+      "op": "all",
+      "items": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ]
+     },
+     "V1"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Aadhaar Card",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Domicile Certificate",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Income Certificate",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Monthly unemployment allowance for educated youth aged 18-35 who are permanent residents of Karnataka, currently unemployed, with annual family income not exceeding Rs 300000.",
+   "combined_reviewed": true,
+   "combined_complete": false,
+   "dynamic_attributes_created": [],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "review_required",
+   "unresolved_count": 0,
+   "questions_generated": []
+  },
+  {
+   "scheme_code": "ST20",
+   "scheme_id": 2,
+   "name": "Small Farmer Micro-Credit Interest Subvention",
+   "elapsed_s": 36.82,
+   "status": "ok",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "b9d5d2c2d2a3ed2fed7fbe2022abf51c97d3b900e41e28a028bb70b296d2804f",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [
+     "Interest subvention for small/marginal non-defaulting farmers."
+    ],
+    "beneficiary_type": "individual",
+    "complete": true,
+    "overrides_rejected": [],
+    "incomplete_reasons": [],
+    "units_total": 10,
+    "units_candidate": 8,
+    "chunks": 1,
+    "unit_status": {
+     "S2": "background",
+     "S3": "not_a_condition",
+     "S4": "requirement",
+     "S5": "not_a_condition",
+     "S6": "requirement",
+     "S7": "requirement",
+     "S8": "requirement",
+     "S10": "document"
+    },
+    "unaccounted_units": [],
+    "verification": [
+     {
+      "rounds": 3,
+      "initial_wrong": [
+       {
+        "id": "R2",
+        "problem": "text says at most 2 hectares; rule passes up to 4.94 acres (approx 2 hectares) but uses a different unit and threshold without conversion, which could classify an applicant differently"
+       }
+      ],
+      "final_wrong": [
+       {
+        "id": "R2",
+        "problem": "text says at most 2 hectares; rule passes up to 4.94 acres (~2 hectares) but uses acres instead of hectares, changing the unit and potentially the threshold"
+       }
+      ],
+      "missing_added": [
+       {
+        "id": "V1",
+        "quote": "Applicant must not own agricultural land exceeding 2 hectares.",
+        "relation": "and",
+        "with": ""
+       },
+       {
+        "id": "V2",
+        "quote": "Applicant must not have any history of bank loan default.",
+        "relation": "and",
+        "with": ""
+       },
+       {
+        "id": "V3",
+        "quote": "Applicant must not be receiving any other state agricultural interest subsidy.",
+        "relation": "and",
+        "with": ""
+       }
+      ],
+      "converted": [
+       {
+        "id": "R2",
+        "reason": "text says at most 2 hectares; rule passes up to 4.94 acres (~2 hectares) but uses acres instead of hectares, changing the unit and potentially the threshold"
+       }
+      ],
+      "logic_problem": "",
+      "verified": false,
+      "chunk": 1
+     }
+    ],
+    "source_chars": 434,
+    "truncated": false,
+    "unit_chars": 415,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 8.3,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 1.59,
+      "errors": []
+     },
+     {
+      "stage": "repair",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 10.69,
+      "errors": []
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 1.58,
+      "errors": []
+     },
+     {
+      "stage": "repair",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 2,
+      "latency_s": 12.56,
+      "errors": [
+       "nvidia: invalid_output (R2: unknown attribute 'land_size_hectares' \u2014 use a catalogue id, an id starting with x_ together with new_attribute, or )"
+      ]
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 2.07,
+      "errors": []
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must be a farmer",
+     "condition_text": "Applicant must be a farmer.",
+     "category": "occupation",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "is_farmer",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must be a farmer.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Agricultural land must be at most 2 hectares (4.94 acres)",
+     "condition_text": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "category": "land_property",
+     "kind": "exclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "units": [
+      "S6"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "text says at most 2 hectares; rule passes up to 4.94 acres (~2 hectares) but uses acres instead of hectares, changing the unit and potentially the threshold",
+     "converted_from": "land_size_acres"
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must not have any history of bank loan default",
+     "condition_text": "Applicant must not have any history of bank loan default.",
+     "category": "other",
+     "kind": "exclusion",
+     "negate": true,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "loan_default_history",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not have any history of bank loan default.",
+     "units": [
+      "S7"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "R4": {
+     "id": "R4",
+     "description": "Applicant must not be receiving any other state agricultural interest subsidy",
+     "condition_text": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "category": "other",
+     "kind": "exclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "x_not_receiving_other_state_agricultural_interest_subsidy",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "units": [
+      "S8"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true
+    },
+    "V1": {
+     "id": "V1",
+     "description": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "condition_text": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not own agricultural land exceeding 2 hectares.",
+     "units": [
+      "S6"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "verifier",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "condition found missing by verification"
+    },
+    "V2": {
+     "id": "V2",
+     "description": "Applicant must not have any history of bank loan default.",
+     "condition_text": "Applicant must not have any history of bank loan default.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not have any history of bank loan default.",
+     "units": [
+      "S7"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "verifier",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "condition found missing by verification"
+    },
+    "V3": {
+     "id": "V3",
+     "description": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "condition_text": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must not be receiving any other state agricultural interest subsidy.",
+     "units": [
+      "S8"
+     ],
+     "section": "exclusions",
+     "nature": "objective",
+     "source": "verifier",
+     "structured_ids": [],
+     "user_answerable": true,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false,
+     "conversion_reason": "condition found missing by verification"
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     {
+      "op": "all",
+      "items": [
+       {
+        "op": "all",
+        "items": [
+         {
+          "op": "all",
+          "items": [
+           "R1",
+           "R2",
+           "R3",
+           "R4"
+          ]
+         },
+         "V1"
+        ]
+       },
+       "V2"
+      ]
+     },
+     "V3"
+    ]
+   },
+   "documents": [
+    {
+     "name": "Land record",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Bank no-dues certificate",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "Small/marginal non-defaulting farmers owning at most 2 hectares of land, with no bank loan default history and no other state agricultural interest subsidy.",
+   "combined_reviewed": true,
+   "combined_complete": true,
+   "dynamic_attributes_created": [
+    {
+     "id": "x_not_receiving_other_state_agricultural_interest_subsidy",
+     "label": "Not receiving any other state agricultural interest subsidy",
+     "data_type": "bool",
+     "question": "Is the applicant not receiving any other state agricultural interest subsidy?",
+     "category": "other",
+     "options": [],
+     "unit": null,
+     "min_value": null,
+     "max_value": null,
+     "ttl_days": 730,
+     "help": null,
+     "merged_into": null
+    }
+   ],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "information_needed",
+   "unresolved_count": 7,
+   "questions_generated": [
+    {
+     "id": "q_is_farmer",
+     "attribute": "is_farmer",
+     "kind": "ask",
+     "text": "Are you a farmer (do you cultivate land)?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must be a farmer"
+     ]
+    },
+    {
+     "id": "q_x_cond_e975ea94cd35",
+     "attribute": "x_cond_e975ea94cd35",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must not own agricultural land exceeding 2 hectares\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not own agricultural land exceeding 2 hectares"
+     ]
+    },
+    {
+     "id": "q_loan_default_history",
+     "attribute": "loan_default_history",
+     "kind": "ask",
+     "text": "Have you ever been declared a defaulter on a bank loan?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not have any history of bank loan default"
+     ]
+    },
+    {
+     "id": "q_x_not_receiving_other_state_agricultural_interest_subsidy",
+     "attribute": "x_not_receiving_other_state_agricultural_interest_subsidy",
+     "kind": "ask",
+     "text": "Is the applicant not receiving any other state agricultural interest subsidy?",
+     "input": "yesno",
+     "help": "",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not be receiving any other state agricultural interest subsidy"
+     ]
+    },
+    {
+     "id": "q_x_cond_43ec694ec70a",
+     "attribute": "x_cond_43ec694ec70a",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must not have any history of bank loan default\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not have any history of bank loan default"
+     ]
+    },
+    {
+     "id": "q_x_cond_cab1ab35bdef",
+     "attribute": "x_cond_cab1ab35bdef",
+     "kind": "ask",
+     "text": "Do you meet this requirement? \u201cApplicant must not be receiving any other state agricultural interest subsidy\u201d",
+     "input": "yesno",
+     "help": "Answer Yes only if this is true for you. Your answer is saved and re-used for every scheme with the same condition.",
+     "note": "",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "show_if": null,
+     "options": [
+      {
+       "value": true,
+       "label": "Yes"
+      },
+      {
+       "value": false,
+       "label": "No"
+      }
+     ],
+     "allow_skip": true,
+     "schemes": [
+      {
+       "id": 2,
+       "name": "Small Farmer Micro-Credit Interest Subvention"
+      }
+     ],
+     "scheme_count": 1,
+     "reasons": [
+      "Applicant must not be receiving any other state agricultural interest subsidy"
+     ]
+    }
+   ]
+  },
+  {
+   "scheme_code": "ST24",
+   "scheme_id": 3,
+   "name": "Agri-Enterprise Viability Fund",
+   "elapsed_s": 34.39,
+   "status": "incomplete",
+   "provider": "nvidia",
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "error": null,
+   "text_hash": "60cebc0f935f6a64867a6e06d22ba495cd817d7d46f9e90cbfce60e3f574af00",
+   "notes": {
+    "version": "ym-req-v3",
+    "dropped": [],
+    "admin": [
+     "Co-financed enterprise grant based on project quality.",
+     "Up to Rs. 10,00,000 matching grant."
+    ],
+    "beneficiary_type": "individual",
+    "complete": false,
+    "overrides_rejected": [],
+    "incomplete_reasons": [
+     "independent verification could not be completed",
+     "some condition units are not represented by a requirement"
+    ],
+    "units_total": 8,
+    "units_candidate": 5,
+    "chunks": 1,
+    "unit_status": {
+     "S3": "requirement",
+     "S4": "requirement",
+     "S5": "requirement",
+     "S6": "requirement",
+     "S7": "benefit"
+    },
+    "unaccounted_units": [
+     "S3"
+    ],
+    "verification": [
+     {
+      "rounds": 0,
+      "initial_wrong": [],
+      "final_wrong": [],
+      "missing_added": [],
+      "converted": [],
+      "logic_problem": "",
+      "verified": false,
+      "unverified_reason": "verification unavailable",
+      "chunk": 1
+     }
+    ],
+    "source_chars": 456,
+    "truncated": false,
+    "unit_chars": 441,
+    "provenance": [
+     {
+      "stage": "extract",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 1,
+      "latency_s": 6.08,
+      "errors": []
+     },
+     {
+      "stage": "correct",
+      "chunk": 1,
+      "ok": true,
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "attempts": 2,
+      "latency_s": 17.84,
+      "errors": [
+       "nvidia: invalid_output (- requirements.0.evidence: String should have at least 3 characters)"
+      ]
+     },
+     {
+      "stage": "verify",
+      "chunk": 1,
+      "ok": false,
+      "provider": null,
+      "model": null,
+      "attempts": null,
+      "latency_s": 0.0,
+      "errors": [
+       "produced invalid output: nvidia: invalid_output (- missing.0.quote: String should have at least 3 characters); nvidia: invalid_output (- missing.0.quote: String should have at least 3 characters); nvidia: invalid_output (- missing.0.quote: String should have at least 3 characters); gemini: auth_erro"
+      ]
+     }
+    ]
+   },
+   "requirements": {
+    "R1": {
+     "id": "R1",
+     "description": "Applicant must demonstrate financial capacity to contribute their 25% promoter share.",
+     "condition_text": "Applicant must demonstrate financial capacity to contribute their 25% promoter share.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must demonstrate financial capacity to contribute their 25% promoter share.",
+     "units": [
+      "S4"
+     ],
+     "section": "eligibility",
+     "nature": "subjective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R2": {
+     "id": "R2",
+     "description": "Project proposal must be satisfactory and approved by the district committee.",
+     "condition_text": "Applicant should have a satisfactory project proposal approved by the district committee.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant should have a satisfactory project proposal approved by the district committee.",
+     "units": [
+      "S5"
+     ],
+     "section": "eligibility",
+     "nature": "subjective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    },
+    "R3": {
+     "id": "R3",
+     "description": "Applicant must fulfil additional conditions prescribed by the competent authority.",
+     "condition_text": "Applicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time.",
+     "category": "other",
+     "kind": "inclusion",
+     "negate": false,
+     "subject": "applicant",
+     "mandatory": true,
+     "attribute": "__condition__",
+     "operator": "is_true",
+     "value": null,
+     "applies_when": null,
+     "evidence": "Applicant must fulfil such additional conditions as may be prescribed by the competent authority from time to time.",
+     "units": [
+      "S6"
+     ],
+     "section": "eligibility",
+     "nature": "subjective",
+     "source": "ai",
+     "structured_ids": [],
+     "user_answerable": false,
+     "acquirable": false,
+     "askable": true,
+     "condition": true,
+     "exclusion_form": false
+    }
+   },
+   "logic": {
+    "op": "all",
+    "items": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   },
+   "documents": [
+    {
+     "name": "DPR",
+     "mandatory": true,
+     "evidence": ""
+    },
+    {
+     "name": "Bank solvency letter",
+     "mandatory": true,
+     "evidence": ""
+    }
+   ],
+   "summary": "The Agri-Enterprise Viability Fund provides a matching grant to individuals who demonstrate financial capacity for a 25% promoter share and have a district committee-approved project proposal.",
+   "combined_reviewed": true,
+   "combined_complete": false,
+   "dynamic_attributes_created": [],
+   "eval_status_empty_profile": "possible",
+   "eval_reason_empty_profile": "review_required",
+   "unresolved_count": 0,
+   "questions_generated": []
+  }
+ ]
+}

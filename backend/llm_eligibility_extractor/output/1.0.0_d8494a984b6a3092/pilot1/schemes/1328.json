@@ -1,0 +1,78 @@
+{
+ "scheme_id": 1328,
+ "scheme_name": "Financial Assistance for Working Women Workers or Wives of Male Workers for Maternity- Haryana Labour Welfare Board",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 152,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1328,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:51:52",
+    "ok": true,
+    "input_tokens": 8704,
+    "output_tokens": 16000,
+    "latency_s": 111.57,
+    "attempts": 6,
+    "raw": "1328_extraction_1796196296067.json"
+   },
+   {
+    "scheme_id": 1328,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:54:56",
+    "ok": true,
+    "input_tokens": 8747,
+    "output_tokens": 16000,
+    "latency_s": 127.01,
+    "attempts": 1,
+    "raw": "1328_extraction_repair_1796196423085.json"
+   }
+  ],
+  "input_tokens": 17451,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 580,
+  "target_audience": 88,
+  "eligibility": 508,
+  "benefits": 243,
+  "application_process": 9012
+ }
+}

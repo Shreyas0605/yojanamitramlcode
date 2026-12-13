@@ -1,0 +1,509 @@
+[
+ {
+  "id": "B001",
+  "text": "The applicant must be aged between 18 and 40 years.",
+  "kind": "inclusion",
+  "attribute": "age",
+  "operator": "between_inclusive_unspecified",
+  "value": [
+   18,
+   40
+  ],
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B002",
+  "text": "Applicants below 35 years of age may apply.",
+  "kind": "inclusion",
+  "attribute": "age",
+  "operator": "lt",
+  "value": 35,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B003",
+  "text": "The applicant must be at least 18 years old.",
+  "kind": "inclusion",
+  "attribute": "age",
+  "operator": "gte",
+  "value": 18,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B004",
+  "text": "Applicants above 60 years of age are eligible.",
+  "kind": "inclusion",
+  "attribute": "age",
+  "operator": "gt",
+  "value": 60,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B005",
+  "text": "The maximum age limit is 45 years.",
+  "kind": "inclusion",
+  "attribute": "age",
+  "operator": "lte",
+  "value": 45,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B006",
+  "text": "Annual family income must not exceed ₹2,50,000.",
+  "kind": "inclusion",
+  "attribute": "annual_family_income",
+  "operator": "lte",
+  "value": 250000,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B007",
+  "text": "The applicant's annual income should be below Rs. 3 lakh.",
+  "kind": "inclusion",
+  "attribute": "annual_income",
+  "operator": "lt",
+  "value": 300000,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B008",
+  "text": "Monthly income of the household must be less than ₹15,000.",
+  "kind": "inclusion",
+  "attribute": "x_monthly_family_income",
+  "operator": "lt",
+  "value": 15000,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B009",
+  "text": "Family income shall be at most INR 8 lakhs per annum.",
+  "kind": "inclusion",
+  "attribute": "annual_family_income",
+  "operator": "lte",
+  "value": 800000,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B010",
+  "text": "The applicant must have income greater than ₹1 lakh.",
+  "kind": "inclusion",
+  "attribute": "annual_income",
+  "operator": "gt",
+  "value": 100000,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B011",
+  "text": "The applicant must belong to Scheduled Caste.",
+  "kind": "inclusion",
+  "attribute": "social_category",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B012",
+  "text": "Only Scheduled Tribe applicants are eligible.",
+  "kind": "inclusion",
+  "attribute": "social_category",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B013",
+  "text": "The applicant must belong to OBC category.",
+  "kind": "inclusion",
+  "attribute": "social_category",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B014",
+  "text": "Applicants from the Economically Weaker Section may apply.",
+  "kind": "inclusion",
+  "attribute": "social_category",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B015",
+  "text": "The candidate must be a resident of Karnataka.",
+  "kind": "inclusion",
+  "attribute": "state",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B016",
+  "text": "Applicant must be a native of Tamil Nadu and reside there.",
+  "kind": "inclusion",
+  "attribute": "state",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "AND"
+ },
+ {
+  "id": "B017",
+  "text": "The scheme is available to women applicants.",
+  "kind": "inclusion",
+  "attribute": "gender",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B018",
+  "text": "The applicant must be a farmer owning cultivable land.",
+  "kind": "inclusion",
+  "attribute": "is_farmer",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B019",
+  "text": "The applicant should be a registered construction worker.",
+  "kind": "inclusion",
+  "attribute": "occupation",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B020",
+  "text": "The applicant must be a self-employed artisan.",
+  "kind": "inclusion",
+  "attribute": "occupation",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B021",
+  "text": "The candidate must have completed a bachelor's degree.",
+  "kind": "inclusion",
+  "attribute": "education_level",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B022",
+  "text": "Applicants enrolled in a full-time postgraduate programme are eligible.",
+  "kind": "inclusion",
+  "attribute": "education_level",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B023",
+  "text": "A valid ITI certificate is required.",
+  "kind": "inclusion",
+  "attribute": "x_iti_certificate",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B024",
+  "text": "The applicant must have at least 60% marks in the qualifying examination.",
+  "kind": "inclusion",
+  "attribute": "education_level",
+  "operator": "gte",
+  "value": 60,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B025",
+  "text": "The applicant must hold a valid caste certificate.",
+  "kind": "inclusion",
+  "attribute": "has_caste_certificate",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B026",
+  "text": "The applicant must possess a valid driving licence.",
+  "kind": "inclusion",
+  "attribute": "valid_driving_licence",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B027",
+  "text": "The applicant must have a savings bank account.",
+  "kind": "inclusion",
+  "attribute": "has_bank_account",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B028",
+  "text": "Applicant must not have previously received benefits under this scheme.",
+  "kind": "exclusion",
+  "attribute": "previous_benefit_received",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "not"
+ },
+ {
+  "id": "B029",
+  "text": "Applicants who are income-tax payers are not eligible.",
+  "kind": "exclusion",
+  "attribute": "is_income_tax_payer",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "not"
+ },
+ {
+  "id": "B030",
+  "text": "No member of the applicant's family should be a government employee.",
+  "kind": "exclusion",
+  "attribute": "govt_employee_in_family",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "not"
+ },
+ {
+  "id": "B031",
+  "text": "The applicant must not own more than 2.5 acres of irrigated land.",
+  "kind": "exclusion",
+  "attribute": "owns_agricultural_land",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "not"
+ },
+ {
+  "id": "B032",
+  "text": "The candidate must not have availed a similar government loan in the past five years.",
+  "kind": "exclusion",
+  "attribute": "prior_similar_scheme_loan",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "not"
+ },
+ {
+  "id": "B033",
+  "text": "One member per family may receive the benefit.",
+  "kind": "inclusion",
+  "attribute": "family_relationship_requirement",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B034",
+  "text": "Applicant must have at least 3 years of professional experience.",
+  "kind": "inclusion",
+  "attribute": "professional_experience_years",
+  "operator": "gte",
+  "value": 3,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B035",
+  "text": "The applicant must be a member of the Fishermen Cooperative Society.",
+  "kind": "inclusion",
+  "attribute": "membership_status",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B036",
+  "text": "Either the applicant or the spouse must be the landholder.",
+  "kind": "inclusion",
+  "attribute": "family_relationship_requirement",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "either_or"
+ },
+ {
+  "id": "B037",
+  "text": "Applicants must be farmers and residents of the state.",
+  "kind": "inclusion",
+  "attribute": "is_farmer",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "AND"
+ },
+ {
+  "id": "B038",
+  "text": "Applicants may be SC or ST.",
+  "kind": "inclusion",
+  "attribute": "social_category",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "either_or"
+ },
+ {
+  "id": "B039",
+  "text": "The applicant is eligible unless they have already received this benefit.",
+  "kind": "exception",
+  "attribute": "previous_benefit_received",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "unless"
+ },
+ {
+  "id": "B040",
+  "text": "Women applicants may apply up to age 45, except the general age limit is 40.",
+  "kind": "exception",
+  "attribute": "age",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "exception",
+  "numeric_review_required": true
+ },
+ {
+  "id": "B041",
+  "text": "Applicants must be aged 18 to 40 and have a savings bank account.",
+  "kind": "inclusion",
+  "attribute": "age",
+  "operator": "between_inclusive_unspecified",
+  "value": [
+   18,
+   40
+  ],
+  "negated": false,
+  "logic": "AND"
+ },
+ {
+  "id": "B042",
+  "text": "The applicant may be a farmer, artisan, or fisher.",
+  "kind": "inclusion",
+  "attribute": "is_farmer",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "either_or"
+ },
+ {
+  "id": "B043",
+  "text": "Applicants with disability of at least 40 percent are eligible.",
+  "kind": "inclusion",
+  "attribute": "is_disabled",
+  "operator": "gte",
+  "value": 40,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B044",
+  "text": "The household must own at least 5 acres of unirrigated land.",
+  "kind": "inclusion",
+  "attribute": "owns_agricultural_land",
+  "operator": "gte",
+  "value": 5,
+  "negated": false,
+  "logic": "atom"
+ },
+ {
+  "id": "B045",
+  "text": "A registered non-agricultural enterprise is not allowed.",
+  "kind": "exclusion",
+  "attribute": "business_registration_status",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "not"
+ },
+ {
+  "id": "B046",
+  "text": "The applicant must be a widow or a single woman.",
+  "kind": "inclusion",
+  "attribute": "marital_status",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "either_or"
+ },
+ {
+  "id": "B047",
+  "text": "The applicant must not be a government employee, unless employed as MTS or Group D.",
+  "kind": "exception",
+  "attribute": "occupation",
+  "operator": "is_false",
+  "value": null,
+  "negated": true,
+  "logic": "mixed_connectors"
+ },
+ {
+  "id": "B048",
+  "text": "If the applicant has a learner licence, a full licence must be obtained before claiming the subsidy.",
+  "kind": "inclusion",
+  "attribute": "valid_driving_licence",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "conditional"
+ },
+ {
+  "id": "B049",
+  "text": "Priority will be given to applicants from remote and hilly areas.",
+  "kind": "priority",
+  "attribute": "residence_area",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "AND"
+ },
+ {
+  "id": "B050",
+  "text": "The applicant must provide an income certificate with the application.",
+  "kind": "supporting_document",
+  "attribute": "has_income_certificate",
+  "operator": null,
+  "value": null,
+  "negated": false,
+  "logic": "atom"
+ }
+]

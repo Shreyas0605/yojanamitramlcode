@@ -1,0 +1,1078 @@
+{
+ "scheme_id": 1245,
+ "scheme_name": "Deen Dayal Upadhyaya Antyodaya Parivar Suraksha Yojana (DAYALU)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be a resident of Haryana.",
+   "source_start": 3,
+   "source_end": 47,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The applicant must be a resident of Haryana.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for residence in a named state.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The family income of the beneficiary must be less than ₹1.80 lakh per annum",
+   "source_start": 237,
+   "source_end": 312,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The family income of the beneficiary must be less than ₹1.80 lakh per annum.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for annual family income.",
+   "operator": "less_than",
+   "value": 180000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The beneficiary must possess a Family ID/Parivar Pehchaan Patra (PPP) number.",
+   "source_start": 388,
+   "source_end": 465,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The beneficiary must possess a Family ID/Parivar Pehchaan Patra (PPP) number.",
+   "attribute_key": "x_has_ppp_number",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom attribute exactly matching possession of a PPP number.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "above 6 years and up to 60 years of age",
+   "source_start": 493,
+   "source_end": 532,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The beneficiary must be above 6 years and up to 60 years of age.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for age in years.",
+   "operator": "between",
+   "value": [
+    6,
+    60
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "Text says 'above 6' (exclusive) but 'up to 60' (inclusive); between operator treats both as inclusive, which may slightly overstate the lower bound.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Claims for deaths or disabilities occurring before this date will not be entertained by the Trust.",
+   "source_start": 582,
+   "source_end": 680,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The death or disability must occur on or after 1st April 2023.",
+   "attribute_key": "new:event_date",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for the date of death or disability event.",
+   "operator": "greater_than_or_equal",
+   "value": "2023-04-01",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "as on 1st April 2023",
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": null,
+   "source_text": "Death (natural or accidental), or Permanent disability (caused by an accident).",
+   "source_start": null,
+   "source_end": null,
+   "statement_ids": [
+    "S20",
+    "S21"
+   ],
+   "condition_text": "The event must be death (natural or accidental) or permanent disability caused by an accident.",
+   "attribute_key": "new:event_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for the type of covered event.",
+   "operator": "in",
+   "value": [
+    "death_natural",
+    "death_accidental",
+    "permanent_disability_accident"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "not_found",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Permanent disability is defined as 70% or more disability resulting from an accident, as certified by the Medical Authority.",
+   "source_start": 827,
+   "source_end": 951,
+   "statement_ids": [
+    "S22"
+   ],
+   "condition_text": "If the event is permanent disability, the disability must be 70% or more resulting from an accident and certified by the Medical Authority.",
+   "attribute_key": "disability_percentage",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for certified disability percentage.",
+   "operator": "greater_than_or_equal",
+   "value": 70,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "In case no family member is alive after the death in the family then no assistance will be paid.",
+   "source_start": 1902,
+   "source_end": 1998,
+   "statement_ids": [
+    "S31"
+   ],
+   "condition_text": "No family member is alive after the death in the family.",
+   "attribute_key": "new:no_family_member_alive",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for whether any family member is alive after the death.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exception",
+   "source_section": "eligibility",
+   "source_text": "in case the Labour department rejects the particular claim then the compensation will be given under DAYALU scheme as per their eligibility",
+   "source_start": 1361,
+   "source_end": 1500,
+   "statement_ids": [
+    "S25"
+   ],
+   "condition_text": "If the Labour department rejects the claim of a registered worker, compensation is given under DAYALU scheme as per their eligibility",
+   "attribute_key": "new:labour_department_claim_rejected",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom attribute for the alternative pathway where the Labour department rejects a claim and DAYALU compensation applies",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All registered Construction workers, Industrial Labours, Other labours, Private Sector Employee, Private contractual workers, Unorganised workers etc. registered under Haryana Labour Welfare Board (HLWB) and Haryana Building and Other Construction Workers Welfare Board (HBOCW) having annual family income below Rs. 1.80 lakh",
+   "source_start": 990,
+   "source_end": 1315,
+   "statement_ids": [
+    "S25"
+   ],
+   "condition_text": "Registered construction workers, industrial labours, other labours, private sector employees, private contractual workers, unorganised workers etc. registered under HLWB and HBOCW with annual family income below Rs. 1.80 lakh",
+   "attribute_key": "new:registered_hlwb_hbocw_worker",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom attribute for registration under HLWB and HBOCW as specified in S25",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "having annual family income below Rs. 1.80 lakh",
+   "source_start": 1268,
+   "source_end": 1315,
+   "statement_ids": [
+    "S25"
+   ],
+   "condition_text": "Annual family income below Rs. 1.80 lakh",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Exact standard attribute for annual family income",
+   "operator": "less_than",
+   "value": 180000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "In case the alive family members are below the age of 18 years then the assistance will be paid only at the time of any member attaining the age above 18 years",
+   "source_start": 2002,
+   "source_end": 2161,
+   "statement_ids": [
+    "S32"
+   ],
+   "condition_text": "If alive family members are below 18 years, assistance is paid only when any member attains age above 18 years",
+   "attribute_key": "new:alive_family_members_below_18",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom attribute for the condition where alive family members are below 18 years, affecting disbursement timing",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "the assistance will be paid only at the time of any member attaining the age above 18 years",
+   "source_start": 2070,
+   "source_end": 2161,
+   "statement_ids": [
+    "S32"
+   ],
+   "condition_text": "Assistance is paid only at the time any member attains age above 18 years",
+   "attribute_key": "new:member_attains_age_above_18",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom attribute for the disbursement trigger when a family member attains age above 18",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "applications for compensation received after 1st January, 2024 where the age of the beneficiary is above 25 years and upto 45 years and there is a minor girl child in the family",
+   "source_start": 2203,
+   "source_end": 2380,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "Application received after 1st January 2024, beneficiary age above 25 and up to 45 years, and there is a minor girl child in the family",
+   "attribute_key": "new:minor_girl_child_in_family",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom attribute for the presence of a minor girl child in the family affecting compensation allocation",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": "after 1st January 2024",
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "the age of the beneficiary is above 25 years and upto 45 years",
+   "source_start": 2272,
+   "source_end": 2334,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "Beneficiary age is above 25 years and up to 45 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute with exact boundaries from S33",
+   "operator": "between",
+   "value": [
+    25,
+    45
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": "Text says 'above 25' (exclusive) and 'upto 45' (inclusive); modeled as between [25,45] inclusive per instruction to keep text boundary exactly, but 'above 25' may imply exclusive lower bound.",
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C16",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "₹2.5 lakh will be given to the minor girl child in her bank account linked with her Aadhaar number",
+   "source_start": 2422,
+   "source_end": 2520,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "₹2.5 lakh is given to the minor girl child in her bank account linked with her Aadhaar number",
+   "attribute_key": "new:minor_girl_child_compensation",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom attribute for the ₹2.5 lakh compensation allocated to minor girl child's Aadhaar-linked bank account",
+   "operator": "equals",
+   "value": 250000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "child",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C8"
+     }
+    ]
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "condition_id": "C11"
+   },
+   {
+    "condition_id": "C12"
+   },
+   {
+    "condition_id": "C13"
+   },
+   {
+    "condition_id": "C14"
+   },
+   {
+    "condition_id": "C15"
+   },
+   {
+    "condition_id": "C16"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:event_date",
+   "display_name": "Date of death or disability event",
+   "definition": "The date on which the death or permanent disability occurred.",
+   "data_type": "date",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "date of death",
+    "date of disability"
+   ],
+   "related_but_distinct": [
+    "date_of_birth"
+   ],
+   "verification": "Death certificate or disability certificate issued by Medical Authority",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "Claims for deaths or disabilities occurring before this date will not be entertained by the Trust."
+   ]
+  },
+  {
+   "key": "new:event_type",
+   "display_name": "Type of covered event",
+   "definition": "Whether the claim is for natural death, accidental death, or permanent disability caused by an accident.",
+   "data_type": "enum",
+   "values": [
+    "death_natural",
+    "death_accidental",
+    "permanent_disability_accident"
+   ],
+   "unit": null,
+   "synonyms": [
+    "cause of claim",
+    "event category"
+   ],
+   "related_but_distinct": [
+    "disability_type",
+    "disability_percentage"
+   ],
+   "verification": "Death certificate or disability certificate from Medical Authority",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "Death (natural or accidental), or Permanent disability (caused by an accident)."
+   ]
+  },
+  {
+   "key": "new:no_family_member_alive",
+   "display_name": "No family member alive after death",
+   "definition": "Whether no family member is alive after the death in the family, which disqualifies the claim.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "no surviving family member"
+   ],
+   "related_but_distinct": [
+    "is_orphan",
+    "family_type"
+   ],
+   "verification": "Family records or declaration from Head of Family",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "In case no family member is alive after the death in the family then no assistance will be paid."
+   ]
+  },
+  {
+   "key": "new:labour_department_claim_rejected",
+   "display_name": "Labour department claim rejected",
+   "definition": "Indicates whether the Labour department has rejected the particular claim of a registered worker, triggering DAYALU compensation as per eligibility",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "claim rejected by Labour department"
+   ],
+   "related_but_distinct": [
+    "is_rejected",
+    "claim_status"
+   ],
+   "verification": "Rejection order or communication from the Labour department",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "in case the Labour department rejects the particular claim then the compensation will be given under DAYALU scheme as per their eligibility"
+   ]
+  },
+  {
+   "key": "new:registered_hlwb_hbocw_worker",
+   "display_name": "Registered HLWB/HBOCW worker",
+   "definition": "Indicates whether the applicant is a registered construction worker, industrial labour, other labour, private sector employee, private contractual worker, unorganised worker etc. under Haryana Labour Welfare Board (HLWB) and Haryana Building and Other Construction Workers Welfare Board (HBOCW)",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "HLWB registered",
+    "HBOCW registered"
+   ],
+   "related_but_distinct": [
+    "is_bocw_registered",
+    "is_construction_worker",
+    "is_industrial_worker"
+   ],
+   "verification": "Registration certificate from HLWB or HBOCW",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "All registered Construction workers, Industrial Labours, Other labours, Private Sector Employee, Private contractual workers, Unorganised workers etc. registered under Haryana Labour Welfare Board (HLWB) and Haryana Building and Other Construction Workers Welfare Board (HBOCW) having annual family income below Rs. 1.80 lakh"
+   ]
+  },
+  {
+   "key": "new:alive_family_members_below_18",
+   "display_name": "Alive family members below 18",
+   "definition": "Indicates whether all alive family members are below the age of 18 years, affecting disbursement timing",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "all family members minors",
+    "no adult family member"
+   ],
+   "related_but_distinct": [
+    "is_minor",
+    "num_children"
+   ],
+   "verification": "Family records or PPP database showing ages of all alive family members",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "In case the alive family members are below the age of 18 years then the assistance will be paid only at the time of any member attaining the age above 18 years"
+   ]
+  },
+  {
+   "key": "new:member_attains_age_above_18",
+   "display_name": "Member attains age above 18",
+   "definition": "Indicates whether any family member has attained the age above 18 years, triggering disbursement",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "member turned 18",
+    "member above 18"
+   ],
+   "related_but_distinct": [
+    "age",
+    "is_minor"
+   ],
+   "verification": "Age proof or PPP database update",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "the assistance will be paid only at the time of any member attaining the age above 18 years"
+   ]
+  },
+  {
+   "key": "new:minor_girl_child_in_family",
+   "display_name": "Minor girl child in family",
+   "definition": "Indicates whether there is a minor girl child in the family, affecting compensation allocation under S33",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "minor daughter",
+    "girl child below 18"
+   ],
+   "related_but_distinct": [
+    "has_girl_child",
+    "num_daughters",
+    "is_minor"
+   ],
+   "verification": "Family records, PPP database, or birth certificate",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "applications for compensation received after 1st January, 2024 where the age of the beneficiary is above 25 years and upto 45 years and there is a minor girl child in the family"
+   ]
+  },
+  {
+   "key": "new:minor_girl_child_compensation",
+   "display_name": "Minor girl child compensation amount",
+   "definition": "The compensation amount in INR allocated to the minor girl child's Aadhaar-linked bank account under S33",
+   "data_type": "integer",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "girl child compensation",
+    "minor daughter compensation"
+   ],
+   "related_but_distinct": [
+    "annual_family_income",
+    "compensation_amount"
+   ],
+   "verification": "Bank account linked with Aadhaar number of the minor girl child",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    1245
+   ],
+   "source_evidence": [
+    "₹2.5 lakh will be given to the minor girl child in her bank account linked with her Aadhaar number"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C8"
+ ],
+ "exceptions": [
+  "C9"
+ ],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S57",
+    "S66"
+   ],
+   "text": "Attach the relevant death or disability certificate."
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Disability certificate certified by the Medical Authority."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S52",
+    "S63"
+   ],
+   "text": "Enter your Parivar Pehchan Patra (PPP) number on the registration page."
+  },
+  {
+   "statement_ids": [
+    "S53",
+    "S64"
+   ],
+   "text": "Register using the OTP sent to your registered mobile number."
+  },
+  {
+   "statement_ids": [
+    "S55",
+    "S65"
+   ],
+   "text": "Select the family member who has passed away or is permanently disabled."
+  },
+  {
+   "statement_ids": [
+    "S57",
+    "S66"
+   ],
+   "text": "Fill in Date of Death (if applicable), Registration Number, and Issuing Authority."
+  },
+  {
+   "statement_ids": [
+    "S44",
+    "S60",
+    "S68"
+   ],
+   "text": "Submit the claim within three months of the death or permanent disability."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "text": "Above 6 years and up to 12 years: ₹ 1 lakh; Above 12 years and up to 18 years: ₹ 2 lakh; Above 18 years and up to 25 years: ₹ 3 lakh; Above 25 years and up to 45 years: ₹ 5 lakh; Above 45 years and up to 60 years: ₹ 3 lakh."
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "text": "Assistance paid under DAYALU will be adjusted considering compensation received from PMJJBY or PMSBY."
+  },
+  {
+   "statement_ids": [
+    "S39",
+    "S40"
+   ],
+   "text": "Assistance amount paid directly into the bank account registered in the PPP database or linked to the Aadhaar number of the Head of the family (death) or the beneficiary (permanent disability)."
+  },
+  {
+   "statement_ids": [
+    "S42"
+   ],
+   "text": "One-time financial assistance."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "exclusion",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "eligibility_condition",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "eligibility_condition",
+  "S23": "ambiguous",
+  "S24": "ambiguous",
+  "S25": "exception",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "exclusion",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "benefit",
+  "S37": "benefit",
+  "S38": "benefit",
+  "S39": "benefit",
+  "S40": "benefit",
+  "S41": "benefit",
+  "S42": "benefit",
+  "S43": "benefit",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S24"
+   ],
+   "reason": "Heading 'Other Terms & Conditions' is present but no substantive terms follow; eligibility meaning cannot be determined."
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "reason": "Describes an alternative compensation pathway through HLWB/HBOCW with DAYALU as fallback if the Labour department rejects the claim; exact eligibility interaction is unclear."
+  },
+  {
+   "statement_ids": [
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S32",
+    "S33"
+   ],
+   "reason": "Describes payment hierarchy and minor beneficiary rules rather than eligibility to claim; not all elements map cleanly to conditions."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C9: added by the gap review; its place in the logic tree was set automatically",
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "C11: added by the gap review; its place in the logic tree was set automatically",
+   "C12: added by the gap review; its place in the logic tree was set automatically",
+   "C13: added by the gap review; its place in the logic tree was set automatically",
+   "C14: added by the gap review; its place in the logic tree was set automatically",
+   "C15: added by the gap review; its place in the logic tree was set automatically",
+   "C16: added by the gap review; its place in the logic tree was set automatically",
+   "C9 (exception) is not placed in the logic tree",
+   "C6: evidence not_found"
+  ],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S5",
+    "S11",
+    "S12",
+    "S13",
+    "S17",
+    "S19",
+    "S25",
+    "S26",
+    "S29",
+    "S30",
+    "S32",
+    "S33"
+   ],
+   "findings": [
+    {
+     "statement_id": "S5",
+     "verdict": "already_covered",
+     "explanation": "Already covered by C6 (death natural or accidental or permanent disability caused by accident) and C7 (permanent disability 70% or more from accident)."
+    },
+    {
+     "statement_id": "S11",
+     "verdict": "not_a_condition",
+     "explanation": "Introductory clause defining who the applicant refers to; not an independent eligibility requirement."
+    },
+    {
+     "statement_id": "S12",
+     "verdict": "not_a_condition",
+     "explanation": "Defines applicant as beneficiary in case of permanent disability; not an independent eligibility condition."
+    },
+    {
+     "statement_id": "S13",
+     "verdict": "not_a_condition",
+     "explanation": "Defines applicant as eligible relative in case of death; not an independent eligibility condition."
+    },
+    {
+     "statement_id": "S17",
+     "verdict": "already_covered",
+     "explanation": "Already covered by C5 (effective from 1st April 2023)."
+    },
+    {
+     "statement_id": "S19",
+     "verdict": "not_a_condition",
+     "explanation": "Introductory clause listing cases for financial assistance; conditions are in S20/S21."
+    },
+    {
+     "statement_id": "S25",
+     "verdict": "missing_condition",
+     "explanation": "States an alternative eligibility pathway: workers registered under HLWB/HBOCW with family income below Rs. 1.80 lakh are compensated by those boards, and if the Labour department rejects the claim, compensation is given under DAYALU as per their eligibility. This is an exception/alternative pathway not captured by existing conditions."
+    },
+    {
+     "statement_id": "S26",
+     "verdict": "not_a_condition",
+     "explanation": "Introductory clause for payment of assistance amount in case of death; not an eligibility condition."
+    },
+    {
+     "statement_id": "S29",
+     "verdict": "not_a_condition",
+     "explanation": "Describes disbursement priority (eldest family member below 60); not an eligibility condition."
+    },
+    {
+     "statement_id": "S30",
+     "verdict": "not_a_condition",
+     "explanation": "Describes disbursement priority (family member immediate above 60 if no elder below 60); not an eligibility condition."
+    },
+    {
+     "statement_id": "S32",
+     "verdict": "missing_condition",
+     "explanation": "States a timing condition for disbursement when alive family members are below 18: assistance paid only when a member attains age above 18. This is a post-eligibility disbursement condition not captured."
+    },
+    {
+     "statement_id": "S33",
+     "verdict": "missing_condition",
+     "explanation": "States a conditional allocation rule for applications received after 1st January 2024 where beneficiary age is above 25 and up to 45 and there is a minor girl child: ₹2.5 lakh to minor girl child's Aadhaar-linked bank account, balance as per scheme. This is a benefit allocation condition not captured."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 8,
+   "exclusion": 2,
+   "eligibility_condition": 13,
+   "ambiguous": 2,
+   "exception": 1,
+   "benefit": 17,
+   "application_instruction": 25
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 68,
+  "classified": 68,
+  "condition_statements": 16,
+  "condition_statements_cited": 10,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1245,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:02:04",
+    "ok": true,
+    "input_tokens": 6905,
+    "output_tokens": 3538,
+    "latency_s": 26.34,
+    "attempts": 1,
+    "raw": "1245_extraction_1796200355064.json"
+   },
+   {
+    "scheme_id": 1245,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:02:35",
+    "ok": true,
+    "input_tokens": 7641,
+    "output_tokens": 3138,
+    "latency_s": 43.57,
+    "attempts": 3,
+    "raw": "1245_gap_review_1796200406669.json"
+   },
+   {
+    "scheme_id": 1245,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:03:26",
+    "ok": true,
+    "input_tokens": 4114,
+    "output_tokens": 13,
+    "latency_s": 1.03,
+    "attempts": 2,
+    "raw": "1245_independent_review_1796200413712.json"
+   }
+  ],
+  "input_tokens": 18660,
+  "output_tokens": 6689,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 973,
+  "target_audience": 88,
+  "eligibility": 2601,
+  "benefits": 1172,
+  "application_process": 1503
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "scheme_id": 1640,
+ "scheme_name": "Scheme for Wage Compensation to Handloom Weaver Families",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "a handloom weaver engaged in the handloom profession or in an allied activity such as weaving, warping &amp; sizing",
+   "source_start": 26,
+   "source_end": 141,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant is a handloom weaver engaged in the handloom profession or an allied activity such as weaving, warping or sizing.",
+   "attribute_key": "x_is_handloom_weaver_engaged_in_handloom_profession_or_allied_activity",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry attribute for a handloom weaver engaged in handloom profession or allied activity such as weaving, warping & sizing.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "enrolled under the &quot;Praja Sadhikara Survey&quot; of the Government of Andhra Pradesh",
+   "source_start": 169,
+   "source_end": 258,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant is enrolled under the Praja Sadhikara Survey of the Government of Andhra Pradesh.",
+   "attribute_key": "x_enrolled_in_praja_sadhikara_survey",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to the custom registry attribute for enrollment in the Praja Sadhikara Survey.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "text": "Weaver Photo ID Card, Aadhar Card, Ration Card, first page of the bank account passbook, and mobile number"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "text": "The handloom weaver and head of the family must submit an application to the Assistant Director (Handlooms & Textiles) along with photocopies of the required documents."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "text": "₹4,000 per weaver family as subsistence allowance to compensate for wage loss during the rainy season"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "₹2,000 per month for two months"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "₹4,000 as Subsistence Allowance per Weaver Family in a year"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Transfer of relief assistance to beneficiaries' accounts via Direct Benefit Transfer (DBT)"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "application_instruction",
+  "S12": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "benefit": 4,
+   "eligibility_condition": 2,
+   "application_instruction": 2
+  }
+ },
+ "coverage": {
+  "statements": 12,
+  "classified": 12,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1640,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:11:45",
+    "ok": true,
+    "input_tokens": 5364,
+    "output_tokens": 7645,
+    "latency_s": 58.81,
+    "attempts": 1,
+    "raw": "1640_extraction_1796197364526.json"
+   }
+  ],
+  "input_tokens": 5364,
+  "output_tokens": 7645,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 823,
+  "target_audience": 48,
+  "eligibility": 259,
+  "benefits": 239,
+  "application_process": 559
+ }
+}

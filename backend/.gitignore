@@ -1,0 +1,121 @@
+# Secrets / environment files (API keys, DATABASE_URL, credentials)
+.env
+.env.*
+env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+ENV/
+node_modules/
+
+# Database (all SQLite files, journals, and the Flask instance folder)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+data/extracted_conditions_nvidia.jsonl
+data/extracted_conditions_gemini.jsonl
+data/extracted_conditions_other.jsonl
+instance/
+
+# Data and Exports (Aggressive)
+*.json
+!package.json
+!package-lock.json
+!testsprite.config.json
+!mcp.json
+!concept_registry.json
+!data/deepseek_extractions.json
+# The final corrected eligibility package is an application runtime input,
+# not a disposable export.  Keep it available to deployed instances.
+!conditions_final_corrected.json
+*.txt
+!runtime.txt
+*.log
+*.csv
+*.xlsx
+*.ipynb
+*.pdf
+*.mp4
+
+# Media (Aggressive)
+*.mp4
+*.pdf
+static/ymad.mp4
+static/frames/
+# Unignore scrolly videos for animation
+!static/scrolly.mp4
+!static/scrolly_c.mp4
+# Homepage overview videos are served directly from the static directory.
+!static/videos/*.mp4
+# Track these UI images for frontend display
+!static/img/scene*.png
+!static/img/fire.png
+!static/img/hero.png
+!static/img/login.png
+!static/img/register.png
+!static/img/auth-background.png
+
+# Standalone deterministic extractor source, benchmarks, tests and JSON outputs
+!deterministic_extractor/
+!deterministic_extractor/*.json
+!deterministic_extractor/**/*.json
+!deterministic_extractor/**/*.md
+!deterministic_extractor/**/*.py
+!deterministic_extractor/tests/
+!deterministic_extractor/tests/*.py
+# Keep the per-scheme working/checkpoint tree local; publish the verified archive instead.
+deterministic_extractor/output/
+
+# Static/Uploads (Private user documents)
+static/uploads/
+static/uploads/documents/
+
+# Temp/Cache
+.gemini/
+.tempmediaStorage/
+.pytest_cache/
+.vscode/
+.idea/
+
+# Scratch scripts & one-offs
+scratch/
+test_*.py
+*test*.py
+# ...but keep the real test-suite
+!tests/
+!tests/*.py
+debug_*.py
+verify_*.py
+audit_*.py
+extract_*.py
+check_*.py
+diag_*.py
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Extraction-overhaul benchmark artifacts (public scheme texts, ground truth, metrics; scanned: no secrets)
+!stress_test/overhaul/**/*.json
+
+# console captures of stress-test runs (contain local paths)
+stress_test/overhaul/runs/*.out
+
+# Local backups, DB snapshots, and API key notes
+*.db.*
+data/backups/
+data/scope250/backups/
+API_KEYS.md
+investigation.cany/

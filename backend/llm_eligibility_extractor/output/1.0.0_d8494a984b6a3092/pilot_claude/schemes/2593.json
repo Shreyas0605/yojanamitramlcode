@@ -1,0 +1,924 @@
+{
+ "scheme_id": 2593,
+ "scheme_name": "Employee Health Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "employees of the state government of Andhra Pradesh",
+   "source_start": 645,
+   "source_end": 696,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant must be a serving or retired employee of the Government of Andhra Pradesh (the State Government that employs the person or pays their pension is Andhra Pradesh).",
+   "attribute_key": "new:state_government_employer",
+   "attribute_status": "proposed",
+   "attribute_reason": "The restriction is on the employing State Government, not on the State of residence (a pensioner may live elsewhere), so the standard 'state' (residence) key is not the same concept.",
+   "operator": "equals",
+   "value": "andhra_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All regular State Government employees",
+   "source_start": 25,
+   "source_end": 63,
+   "statement_ids": [
+    "S7",
+    "S8"
+   ],
+   "condition_text": "The applicant is a regular State Government employee (as defined under the Fundamental Rules).",
+   "attribute_key": "x_is_regular_state_govt_employee",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is a regular State Government employee' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Provincialised employees of local bodies",
+   "source_start": 153,
+   "source_end": 193,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant is a provincialised employee of a local body.",
+   "attribute_key": "x_is_provincialised_employee_of_local_bodies",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is a provincialised employee of local bodies' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "All Service Pensioners",
+   "source_start": 221,
+   "source_end": 243,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The applicant is a service pensioner (retired State Government employee drawing a service pension).",
+   "attribute_key": "new:is_service_pensioner",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard 'is_pensioner' covers any pension (e.g. old-age pension); a service pension earned by government service is narrower. 'x_is_retired_government_employee' does not require drawing a pension.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Family pensioners",
+   "source_start": 246,
+   "source_end": 263,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "The applicant is a family pensioner (draws a family pension after the death of a government employee/pensioner).",
+   "attribute_key": "new:is_family_pensioner",
+   "attribute_status": "proposed",
+   "attribute_reason": "A family pension is drawn by the family of a deceased government servant; no standard or registry key expresses this.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Re-employed service pensioners",
+   "source_start": 266,
+   "source_end": 296,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The applicant is a re-employed service pensioner.",
+   "attribute_key": "x_is_reemployed_service_pensioner",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is a re-employed service pensioner' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "covered under other insurance schemes",
+   "source_start": 14,
+   "source_end": 51,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "Excluded if covered under another insurance scheme such as CGHS, ESIS, Railways, RTC, Aarogya Bhadratha (Police Department) or Aarogya Sahayatha (Prohibition & Excise Department).",
+   "attribute_key": "x_covered_by_other_insurance_scheme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "The text names other insurance schemes with an illustrative ('such as') list, so the general registry key 'Covered by another government insurance scheme' fits; the registry key that hard-codes the specific list would wrongly make the list exhaustive.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.85,
+   "ambiguity": "The list of schemes is illustrative ('such as'); the full set of 'other insurance schemes' is not defined.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Law officers",
+   "source_start": 188,
+   "source_end": 200,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Excluded if the person is a law officer, including Advocate General, State Prosecutors, State Counsels, Government Pleaders and Public Prosecutors.",
+   "attribute_key": "x_is_law_officer",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is a law officer' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Casual and Daily paid workers",
+   "source_start": 309,
+   "source_end": 338,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Excluded if the person is a casual or daily-paid worker.",
+   "attribute_key": "x_is_casual_or_daily_paid_worker",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is a casual or daily paid worker' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N5",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Biological parents",
+   "source_start": 340,
+   "source_end": 358,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The family member is a biological parent of the employee/pensioner (excluded together with C11).",
+   "attribute_key": "new:is_biological_parent",
+   "attribute_status": "proposed",
+   "attribute_reason": "Distinguishes a birth parent from an adoptive parent of the employee; no standard or registry key expresses this.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "parent",
+   "time_reference": null,
+   "logic_group_id": "N7",
+   "confidence": 0.85,
+   "ambiguity": "This restricts which dependent family members are covered; it does not disqualify the employee or pensioner.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "if adopted parents exist",
+   "source_start": 359,
+   "source_end": 383,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The employee/pensioner has adoptive parents (biological parents are then excluded).",
+   "attribute_key": "x_adopted_parents_exist",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Adopted parents exist' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N7",
+   "confidence": 0.85,
+   "ambiguity": "Only part of the dependent-coverage exclusion together with C10.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "All independent children",
+   "source_start": 385,
+   "source_end": 409,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "Children of the employee/pensioner who are independent (not dependent on the employee/pensioner) are excluded.",
+   "attribute_key": "new:is_financially_independent",
+   "attribute_status": "proposed",
+   "attribute_reason": "Independence from the employee's support is a distinct concept from income or employment status; no standard or registry key expresses it.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "child",
+   "time_reference": null,
+   "logic_group_id": "N8",
+   "confidence": 0.75,
+   "ambiguity": "'Independent' is not defined (e.g. earning, employed or married). This restricts which dependants are covered; it does not disqualify the employee or pensioner.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "All India Services (AIS) Officers and AIS pensioners",
+   "source_start": 415,
+   "source_end": 467,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "Excluded if the person is an All India Services officer or an AIS pensioner.",
+   "attribute_key": "x_is_ais_officer_or_pensioner",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Is an All India Services officer or pensioner' is exactly this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N9",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     },
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C7"
+     }
+    ]
+   },
+   {
+    "node_id": "N4",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C8"
+     }
+    ]
+   },
+   {
+    "node_id": "N5",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C9"
+     }
+    ]
+   },
+   {
+    "node_id": "N6",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N7",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C10"
+       },
+       {
+        "condition_id": "C11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "node_id": "N8",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C12"
+     }
+    ]
+   },
+   {
+    "node_id": "N9",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C13"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:state_government_employer",
+   "display_name": "Employing State Government",
+   "definition": "The State/UT whose Government employs the person, or from whose Government the person draws a service or family pension.",
+   "data_type": "enum",
+   "values": [
+    "andhra_pradesh",
+    "other_states_and_uts_as_snake_case"
+   ],
+   "unit": null,
+   "synonyms": [
+    "employer state",
+    "state government employee of",
+    "pension paying state"
+   ],
+   "related_but_distinct": [
+    "state (state of residence)",
+    "is_domicile_of_state"
+   ],
+   "verification": "Service records / employee ID issued by the State Government or Pension Payment Order",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    2593
+   ],
+   "source_evidence": [
+    "employees of the state government of Andhra Pradesh"
+   ]
+  },
+  {
+   "key": "new:is_service_pensioner",
+   "display_name": "Service pensioner",
+   "definition": "Person who retired from government service and draws a service (superannuation/retirement) pension from the Government.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "retired government pensioner",
+    "superannuation pensioner"
+   ],
+   "related_but_distinct": [
+    "is_pensioner (any pension, e.g. old-age)",
+    "x_is_retired_government_employee",
+    "new:is_family_pensioner"
+   ],
+   "verification": "Pension Payment Order (PPO) from the Treasury / Pension Office",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    2593
+   ],
+   "source_evidence": [
+    "All Service Pensioners"
+   ]
+  },
+  {
+   "key": "new:is_family_pensioner",
+   "display_name": "Family pensioner",
+   "definition": "Person who draws a family pension granted on the death of a government employee or government pensioner.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "family pension holder"
+   ],
+   "related_but_distinct": [
+    "new:is_service_pensioner",
+    "is_widow"
+   ],
+   "verification": "Family Pension Payment Order from the Treasury / Pension Office",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    2593
+   ],
+   "source_evidence": [
+    "Family pensioners"
+   ]
+  },
+  {
+   "key": "new:is_biological_parent",
+   "display_name": "Biological parent",
+   "definition": "The person is the birth (biological) parent of the applicant/beneficiary, as opposed to an adoptive parent.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "natural parent",
+    "birth parent"
+   ],
+   "related_but_distinct": [
+    "x_adopted_parents_exist"
+   ],
+   "verification": "Birth certificate / adoption deed",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    2593
+   ],
+   "source_evidence": [
+    "Biological parents"
+   ]
+  },
+  {
+   "key": "new:is_financially_independent",
+   "display_name": "Financially independent (not a dependant)",
+   "definition": "The person is not dependent on the primary beneficiary (employee/pensioner) for support, e.g. has own income or employment.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "independent child",
+    "not dependent"
+   ],
+   "related_but_distinct": [
+    "annual_income",
+    "employment_status",
+    "marital_status"
+   ],
+   "verification": "Self-declaration / income or employment proof",
+   "confidence": 0.65,
+   "source_scheme_ids": [
+    2593
+   ],
+   "source_evidence": [
+    "All independent children"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C13"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "text": "Pensioners must attach all supporting documents to the enrolment form."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38"
+   ],
+   "text": "Employees register on the EHS web portal: log in with Employee ID as username and password as 'Employee', fill all mandatory fields, save, print and submit the application."
+  },
+  {
+   "statement_ids": [
+    "S39",
+    "S40",
+    "S41"
+   ],
+   "text": "The application goes to the employee's Drawing and Disbursing Officer (DDO); after DDO verification the EHS Health Card is generated and can be downloaded from the portal."
+  },
+  {
+   "statement_ids": [
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46"
+   ],
+   "text": "Pensioners register online on the EHS portal with username and password; if they lack the details they contact the STO/APPO or toll-free number 104 for the User ID, and read the instructions."
+  },
+  {
+   "statement_ids": [
+    "S47",
+    "S49",
+    "S50",
+    "S51",
+    "S52"
+   ],
+   "text": "Pensioners fill the Enrollment Form (head of department, STO/APPO, district), verify data, submit, print, sign and upload the signed form, and submit the signed printout to the respective STO/APPO."
+  },
+  {
+   "statement_ids": [
+    "S53",
+    "S54"
+   ],
+   "text": "Acknowledgement is sent by SMS/email; if rejected due to errors, the application is resubmitted with correct details."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S22"
+   ],
+   "text": "Cashless in-patient treatment for listed therapies with end-to-end services until 10 days post-discharge, complications covered up to 30 days post-discharge, and free out-patient evaluation for listed therapies."
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S24"
+   ],
+   "text": "Follow-up services up to 1 year (consultation, investigation, drugs) on listed therapies; packages covering a range of services."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26"
+   ],
+   "text": "Out-patient treatment of pre-defined chronic diseases at notified hospitals."
+  },
+  {
+   "statement_ids": [
+    "S27",
+    "S28"
+   ],
+   "text": "Hospital stay by pay grade: Slab A (Pay Grades I-IV) and Slab B (V-XVII) semi-private ward; Slab C (XVIII-XXXII) private ward."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S30"
+   ],
+   "text": "Financial coverage up to Rs 2 lakh per episode of illness; packages above Rs 2 lakh are not capped and claims above Rs 2 lakh are settled through the CEO of the Aarogyasri Trust."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "description",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "description",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "exclusion",
+  "S15": "exclusion",
+  "S16": "exclusion",
+  "S17": "exclusion",
+  "S18": "exclusion",
+  "S19": "exclusion",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "document",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Employees and pensioners are covered by C2-C6. The mention of dependent family members describes who is covered through the employee/pensioner's health card, not a separate applicant requirement; the "
+  },
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S2",
+    "S17",
+    "S18"
+   ],
+   "reason": "Dependent family members of eligible employees/pensioners are covered (S2), and S17/S18 restrict which dependants are covered (biological parents when adoptive parents exist; independent children). These are about family members, not the employee/pensioner; they are encoded as exclusions with applies_to parent/child, but they should not disqualify the employee or pensioner themselves."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1",
+     "S2",
+     "S6",
+     "S10",
+     "S20"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "already_covered",
+      "explanation": "States the scheme's objective of healthcare for State Government employees; the target group (Andhra Pradesh State Government employees) is already captured by C1 and C2."
+     },
+     {
+      "statement_id": "S2",
+      "verdict": "ambiguous",
+      "explanation": "Employees and pensioners are covered by C2-C6. The mention of dependent family members describes who is covered through the employee/pensioner's health card, not a separate applicant requirement; the dependant-specific exclusions (S17, S18) are already in C10-C12. No new condition is added."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "already_covered",
+      "explanation": "Heading 'Serving employees' grouping the alternatives already extracted as C2 (regular State Government employees) and C3 (provincialised employees of local bodies)."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "already_covered",
+      "explanation": "Heading 'Retired employees' grouping the alternatives already extracted as C4 (service pensioners), C5 (family pensioners) and C6 (re-employed service pensioners)."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the in-patient cashless hospitalisation benefit; the beneficiary groups it names are already covered by C2-C6."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 8,
+   "omitted": [
+    "S1",
+    "S2",
+    "S6",
+    "S10",
+    "S20"
+   ],
+   "omitted_after_gap": [
+    "S1",
+    "S2",
+    "S6",
+    "S10",
+    "S20"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 6,
+   "eligibility_condition": 7,
+   "exclusion": 6,
+   "benefit": 11,
+   "application_instruction": 23,
+   "document": 1
+  }
+ },
+ "coverage": {
+  "statements": 54,
+  "classified": 54,
+  "condition_statements": 13,
+  "condition_statements_cited": 13,
+  "unresolved_items": 7
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2593,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 6744,
+    "output_tokens": 4261,
+    "latency_s": 0.05,
+    "attempts": 1,
+    "raw": "2593_extraction_1796212401280.json"
+   },
+   {
+    "scheme_id": 2593,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 1713,
+    "output_tokens": 372,
+    "latency_s": 0.01,
+    "attempts": 1,
+    "raw": "2593_blind_review_1796212401384.json"
+   },
+   {
+    "scheme_id": 2593,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 7365,
+    "output_tokens": 336,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2593_gap_review_1796212401406.json"
+   },
+   {
+    "scheme_id": 2593,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 2329,
+    "output_tokens": 145,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2593_logic_reconstruction_1796212401415.json"
+   }
+  ],
+  "input_tokens": 18151,
+  "output_tokens": 5114,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 850,
+  "eligibility": 296,
+  "exclusions": 468,
+  "benefits": 1496,
+  "application_process": 1963
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schemes": 60,
+ "status": {
+  "completed": 19,
+  "failed": 35,
+  "needs_review": 6
+ },
+ "conditions": 107,
+ "conditions_by_type": {
+  "inclusion": 93,
+  "exclusion": 14
+ },
+ "attribute_status": {
+  "existing_standard": 34,
+  "existing_custom": 52,
+  "proposed": 21
+ },
+ "evidence_status": {
+  "verified": 107
+ },
+ "statements": 3250,
+ "statements_classified": 800,
+ "condition_statements": 96,
+ "condition_statements_cited": 93,
+ "unresolved_items": 63,
+ "independent_reviews": 9,
+ "independent_reviews_with_issues": 1,
+ "top_flags": [
+  [
+   "schema validation failed after repair",
+   34
+  ],
+  [
+   "independent review: # high/medium issue(s)",
+   1
+  ],
+  [
+   "provider failure",
+   1
+  ]
+ ],
+ "custom_attribute_proposals": 21
+}

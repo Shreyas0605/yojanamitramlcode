@@ -1,0 +1,917 @@
+{
+ "scheme_id": 605,
+ "scheme_name": "Financial Assistance To Cultural Organizations With National Presence",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution",
+   "source_start": 69,
+   "source_end": 262,
+   "statement_ids": [
+    "S33"
+   ],
+   "condition_text": "The applicant Organization has a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution.",
+   "attribute_key": "new:has_properly_constituted_governing_body",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_has_properly_constituted_governing_body.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have facilities, resources, personnel and experience to take up the project for which grant is required",
+   "source_start": 280,
+   "source_end": 383,
+   "statement_ids": [
+    "S34"
+   ],
+   "condition_text": "The Organization has facilities, resources, personnel and experience to take up the project for which grant is required.",
+   "attribute_key": "new:has_facilities_resources_personnel_experience",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_has_facilities_resources_personnel_experience.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered in India having an all India Character with national presence and should have operational presence at national/international level",
+   "source_start": 428,
+   "source_end": 569,
+   "statement_ids": [
+    "S35"
+   ],
+   "condition_text": "The Organization is registered in India having an all India Character with national presence and has operational presence at national/international level.",
+   "attribute_key": "new:registered_in_india_with_all_india_national_presence_and_operational_presence",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_registered_in_india_with_all_india_national_presence_and_operational_presence.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The activities of the organization should be primarily or significantly cultural",
+   "source_start": 577,
+   "source_end": 657,
+   "statement_ids": [
+    "S36"
+   ],
+   "condition_text": "The activities of the organization are primarily or significantly cultural.",
+   "attribute_key": "new:is_cultural_organisation",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_is_cultural_organisation.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "capacity to do at least 20 events/programmes in a year",
+   "source_start": 694,
+   "source_end": 748,
+   "statement_ids": [
+    "S37"
+   ],
+   "condition_text": "The Organization has capacity to do at least 20 events/programmes in a year.",
+   "attribute_key": "new:has_capacity_for_20_events_per_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_has_capacity_for_20_events_per_year.",
+   "operator": "greater_than_or_equal",
+   "value": 20,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "have adequate working strength artistes/staff/volunteers",
+   "source_start": 780,
+   "source_end": 836,
+   "statement_ids": [
+    "S38"
+   ],
+   "condition_text": "The Organization has adequate working strength artistes/staff/volunteers.",
+   "attribute_key": "new:has_adequate_working_strength",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_has_adequate_working_strength.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "spent ₹1 crore or more during 3 of the last 5 years on cultural activities",
+   "source_start": 873,
+   "source_end": 947,
+   "statement_ids": [
+    "S39"
+   ],
+   "condition_text": "The Organization has spent ₹1 crore or more during 3 of the last 5 years on cultural activities.",
+   "attribute_key": "new:spent_1crore_on_cultural_activities_3_of_last_5_years",
+   "attribute_status": "proposed",
+   "attribute_reason": "Exact match to custom registry attribute x_spent_1crore_on_cultural_activities_3_of_last_5_years.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "description",
+   "source_text": "Applications against which a previous grant/Utilization Certificate is pending will not be considered",
+   "source_start": 2931,
+   "source_end": 3032,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "A previous grant/Utilization Certificate is pending against the application.",
+   "attribute_key": "new:previous_grant_or_uc_pending",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers pending previous grant or Utilization Certificate; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "application_process",
+   "source_text": "Canvassing by the applicant organizations in any form will be a disqualification for financial assistance",
+   "source_start": 1656,
+   "source_end": 1761,
+   "statement_ids": [
+    "S71",
+    "S82"
+   ],
+   "condition_text": "The applicant organization engages in canvassing in any form.",
+   "attribute_key": "new:canvassing_disqualification",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers canvassing as a disqualification; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": null,
+   "source_text": "Normally up to 75% of the total Govt. grant should in any case be utilized for Payment of Honorarium and other miscellaneous expenses on showcasing/production of events important to the preservation or promotion of cultural heritage and arts including Research Projects on promotion of Art & Culture.",
+   "source_start": null,
+   "source_end": null,
+   "statement_ids": [
+    "S43"
+   ],
+   "condition_text": "Normally up to 75% of the total Government grant should be utilized for payment of honorarium and other miscellaneous expenses on showcasing/production of events important to the preservation or promotion of cultural heritage and arts including research projects on promotion of art and culture.",
+   "attribute_key": "new:grant_utilization_for_honorarium_and_event_expenses_percent",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for the percentage of government grant allocated to honorarium and miscellaneous event expenses; this is a scheme-specific utilization rule.",
+   "operator": "less_than_or_equal",
+   "value": 75,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "not_found",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C8"
+     },
+     {
+      "condition_id": "C9"
+     }
+    ]
+   },
+   {
+    "condition_id": "C10"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:has_properly_constituted_governing_body",
+   "display_name": "Has a properly constituted governing body",
+   "definition": "The applicant Organization has a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_has_properly_constituted_governing_body"
+   ],
+   "related_but_distinct": [
+    "x_has_constitution_with_managing_body"
+   ],
+   "verification": "Written constitution and governing body resolution",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "have a properly constituted managing body or governing body or governing council with its powers, duties and responsibilities clearly defined and laid down in the form of a written constitution"
+   ]
+  },
+  {
+   "key": "new:has_facilities_resources_personnel_experience",
+   "display_name": "Has facilities, resources, personnel and experience",
+   "definition": "The Organization has facilities, resources, personnel and experience to take up the project for which grant is required.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_has_facilities_resources_personnel_experience"
+   ],
+   "related_but_distinct": [],
+   "verification": "Organizational profile and project proposal",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "have facilities, resources, personnel and experience to take up the project for which grant is required"
+   ]
+  },
+  {
+   "key": "new:registered_in_india_with_all_india_national_presence_and_operational_presence",
+   "display_name": "Registered in India with all India national presence and operational presence",
+   "definition": "The Organization is registered in India having an all India Character with national presence and has operational presence at national/international level.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_registered_in_india_with_all_india_national_presence_and_operational_presence"
+   ],
+   "related_but_distinct": [
+    "x_has_national_presence",
+    "x_has_operational_presence"
+   ],
+   "verification": "Registration certificate and operational presence proof",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "registered in India having an all India Character with national presence and should have operational presence at national/international level"
+   ]
+  },
+  {
+   "key": "new:is_cultural_organisation",
+   "display_name": "Is a cultural organisation",
+   "definition": "The activities of the organization are primarily or significantly cultural.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_is_cultural_organisation"
+   ],
+   "related_but_distinct": [
+    "x_organisation_cultural_profile",
+    "x_organisation_cultural_profile_three_years"
+   ],
+   "verification": "Organizational charter and activity reports",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "The activities of the organization should be primarily or significantly cultural"
+   ]
+  },
+  {
+   "key": "new:has_capacity_for_20_events_per_year",
+   "display_name": "Has capacity for 20 events per year",
+   "definition": "The Organization has capacity to do at least 20 events/programmes in a year.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_has_capacity_for_20_events_per_year"
+   ],
+   "related_but_distinct": [],
+   "verification": "Event calendar and past event records",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "capacity to do at least 20 events/programmes in a year"
+   ]
+  },
+  {
+   "key": "new:has_adequate_working_strength",
+   "display_name": "Has adequate working strength",
+   "definition": "The Organization has adequate working strength artistes/staff/volunteers.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_has_adequate_working_strength"
+   ],
+   "related_but_distinct": [],
+   "verification": "Staff and volunteer records",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "have adequate working strength artistes/staff/volunteers"
+   ]
+  },
+  {
+   "key": "new:spent_1crore_on_cultural_activities_3_of_last_5_years",
+   "display_name": "Spent ₹1 crore or more on cultural activities in 3 of last 5 years",
+   "definition": "The Organization has spent ₹1 crore or more during 3 of the last 5 years on cultural activities.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "x_spent_1crore_on_cultural_activities_3_of_last_5_years"
+   ],
+   "related_but_distinct": [],
+   "verification": "Audited financial statements",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "spent ₹1 crore or more during 3 of the last 5 years on cultural activities"
+   ]
+  },
+  {
+   "key": "new:previous_grant_or_uc_pending",
+   "display_name": "Previous grant or Utilization Certificate pending",
+   "definition": "A previous grant or Utilization Certificate is pending against the application.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [],
+   "verification": "Ministry of Culture records",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "Applications against which a previous grant/Utilization Certificate is pending will not be considered"
+   ]
+  },
+  {
+   "key": "new:canvassing_disqualification",
+   "display_name": "Canvassing disqualification",
+   "definition": "The applicant organization engages in canvassing in any form.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [],
+   "verification": "Application scrutiny and reports",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "Canvassing by the applicant organizations in any form will be a disqualification for financial assistance"
+   ]
+  },
+  {
+   "key": "new:grant_utilization_for_honorarium_and_event_expenses_percent",
+   "display_name": "Grant utilization percentage for honorarium and event expenses",
+   "definition": "The maximum percentage of the total Government grant that may be utilized for payment of honorarium and other miscellaneous expenses on showcasing/production of events important to the preservation or promotion of cultural heritage and arts, including research projects on promotion of art and culture.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "grant utilization for honorarium and miscellaneous expenses",
+    "percentage of grant for honorarium and event production"
+   ],
+   "related_but_distinct": [
+    "grant_utilization_for_maintenance_percent",
+    "matching_share_percent",
+    "maximum_grant_amount_inr"
+   ],
+   "verification": "Audited statement of accounts and utilization certificate certified by a Chartered Accountant showing expenditure breakdown.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    605
+   ],
+   "source_evidence": [
+    "Normally up to 75% of the total Govt. grant should in any case be utilized for Payment of Honorarium and other miscellaneous expenses on showcasing/production of events important to the preservation or promotion of cultural heritage and arts including Research Projects on promotion of Art & Culture."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C8",
+  "C9"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S60"
+   ],
+   "text": "Each and every page of the application and enclosures must be signed by the authorized signatory & stamped with the seal of the organization."
+  },
+  {
+   "statement_ids": [
+    "S62"
+   ],
+   "text": "Cultural organizations must submit their two copies of applications/proposals in two separate file covers."
+  },
+  {
+   "statement_ids": [
+    "S64"
+   ],
+   "text": "All papers of the applications/proposals must be page numbered (on the top right-hand corner) in a back-to-back fashion."
+  },
+  {
+   "statement_ids": [
+    "S66"
+   ],
+   "text": "The applicant cultural organizations must attach an Index on top of the application/proposal clearly showing the page number at which various required documents, etc. are placed in the application/proposal."
+  },
+  {
+   "statement_ids": [
+    "S68"
+   ],
+   "text": "The applications duly filed in prescribed Pro forma should be recommended by the Cultural Department/Wing of the concerned Central Government/State Government/UT Administration or any of the Zonal Cultural Centers of the Ministry of Culture/National Academies including National School of Drama(NSD), Sangeet Natak Academy(SNA), Lalit Kala Akademy(LKA), CCRT, Indira Gandhi National Centre for Arts(IGCNA) and bodies of similar stature and should be routed through these Organizations only."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5",
+    "S6"
+   ],
+   "text": "The grant will be paid in two installments (i.e. 75% & 25%), the first being released at the time of approval of the project."
+  },
+  {
+   "statement_ids": [
+    "S45"
+   ],
+   "text": "An Organization would normally be given financial assistance amounting to ₹1.00 crore."
+  },
+  {
+   "statement_ids": [
+    "S46"
+   ],
+   "text": "The financial assistance by the Ministry would be limited to ₹2.00 crores only."
+  },
+  {
+   "statement_ids": [
+    "S47"
+   ],
+   "text": "However, the amount may be enhanced up to ₹5.00 crores in exceptional/deserving cases, with the approval of HCM."
+  },
+  {
+   "statement_ids": [
+    "S48"
+   ],
+   "text": "Assistance under the scheme to an Organization will be restricted to a maximum of 67% of the approved cost, subject to the ceilings given above."
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "text": "The balance 33% of the approved cost is to be incurred by the Organization as its ‘matching share’ (other than the contribution by State/UT Government/Union Ministries/PSUs/Universities etc.)"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "The second installment will be released on receipt of the Utilization Certificate in the proper format [as per GFR-19(e), duly audited statement of accounts showing the utilization of the entire amount of grant plus the share of the grantee and other documents certified by a Chartered Accountant."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "The release of the balance of the grant will be decided on the basis of the actual expenditure incurred on the project subject to the maximum limit of the grant sanctioned."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "An Organization in receipt of financial assistance under the Scheme shall be open to inspection by an officer/representative authorized by the Ministry of Culture, Government of India, or the State Government concerned."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "The accounts of the project shall be maintained properly and separately and submitted to the Government of India as and when required and will be subject to check by an officer of the Central Government or the State Government or by the Comptroller and Auditor General of India at his discretion."
+  },
+  {
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "text": "The Organization shall submit a detailed break-up of expenditures utilized for Maintenance (Salary of staff, Office Expenses, Miscellaneous Expensed) and Construction/ Repairs/ Extension/ Restoration/ Renovation of the Building of the Institute/ Organisation/ Culture focused on the promotion of Art & Culture."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "The Organization shall maintain a record of all assets acquired wholly or substantially out of the Central Government grant and shall not dispose of or encumber or utilize for purposes other than those for which the grant was given without prior written approval of the Government of India."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "If at any time, the Government of India has reason to believe that the sanctioned money is not being utilized for approved purposes, the payment of the grant may be stopped and the earlier grants recovered."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "The Organization must exercise reasonable economy in the working of the approved project."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "The grantee Organization shall furnish to the Ministry of Culture a quarterly progress report of the project indicating in detail both the physical achievements and the expenditure incurred on each of the approved items separately."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "The Organizations should mandatorily organize at least 02 activities (function, lecture, seminar, workshop, exhibition, etc.) in any of the schools in their vicinity."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "A certificate to this effect from the Principal of the school would be a mandatory requirement for the release of 2nd installment."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24"
+   ],
+   "text": "The grantee shall maintain: Subsidiary accounts of the grant-in-aid received from the Government; Cash book Register in hand-written bound book duly machine numbered; Grant-in-aid Register for the grant received from the Government and other agencies; Separate ledgers for each item of expenditure like construction of hostel building, etc."
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "Separate accounts shall be maintained in regard to the grants released by the Central Government."
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "The Accounts of the grantee organization shall be open to audit at any time by the Comptroller and Auditor General of India or his nominee at his discretion."
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "The grantee Organization shall submit to the Government of India, a Statement of Accounts audited by a Chartered Accountant stating the expenditure incurred on the approved project and indicating the Utilization of the Government grant in the preceding years."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "If the Utilization Certificate is not submitted within the prescribed period, the grantee shall arrange to refund immediately the whole amount of the grant received together with interest thereon at the prevailing borrowing rate of the Government of India unless specially exempted by the Government."
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "The grantee Organization will be open to a review by the Government of India, Ministry of Culture by appointing a committee or in any other manner decided by the Government as and when deemed necessary by the Government."
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "The grantee Organization will not invite foreign delegations (being invited in connection with the events financially supported by the scheme of the Ministry of Culture) without obtaining permission from the Ministry of External Affairs, the application for which shall be routed through the Ministry of Culture."
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "It will be subjected to such other conditions as may be imposed by the Government from time to time."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "post_approval_obligation",
+  "S8": "post_approval_obligation",
+  "S9": "post_approval_obligation",
+  "S10": "post_approval_obligation",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "post_approval_obligation",
+  "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation",
+  "S17": "exclusion",
+  "S18": "post_approval_obligation",
+  "S19": "post_approval_obligation",
+  "S20": "post_approval_obligation",
+  "S21": "post_approval_obligation",
+  "S22": "post_approval_obligation",
+  "S23": "post_approval_obligation",
+  "S24": "post_approval_obligation",
+  "S25": "post_approval_obligation",
+  "S26": "post_approval_obligation",
+  "S27": "post_approval_obligation",
+  "S28": "post_approval_obligation",
+  "S29": "post_approval_obligation",
+  "S30": "post_approval_obligation",
+  "S31": "post_approval_obligation",
+  "S32": "description",
+  "S33": "eligibility_condition",
+  "S34": "eligibility_condition",
+  "S35": "eligibility_condition",
+  "S36": "eligibility_condition",
+  "S37": "eligibility_condition",
+  "S38": "eligibility_condition",
+  "S39": "eligibility_condition",
+  "S40": "benefit",
+  "S41": "benefit",
+  "S42": "benefit",
+  "S43": "benefit",
+  "S44": "benefit",
+  "S45": "benefit",
+  "S46": "benefit",
+  "S47": "benefit",
+  "S48": "benefit",
+  "S49": "benefit",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "exclusion",
+  "S72": "application_instruction",
+  "S73": "application_instruction",
+  "S74": "application_instruction",
+  "S75": "application_instruction",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "exclusion"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44"
+   ],
+   "reason": "Lists eligible expenditure items and utilization norms but does not state an eligibility condition for the applicant."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C10: added by the gap review; its place in the logic tree was set automatically",
+   "NOT node N2 has 2 children",
+   "C10: evidence not_found"
+  ],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S43"
+   ],
+   "findings": [
+    {
+     "statement_id": "S43",
+     "verdict": "missing_condition",
+     "explanation": "S43 states a mandatory utilization rule: normally up to 75% of the total Government grant should be used for honorarium and miscellaneous expenses on showcasing/production of events important to preservation or promotion of cultural heritage and arts, including research projects on promotion of art and culture. This is an eligibility condition that is not covered by any existing extracted condition (C1-C9). C1-C8 cover organizational constitution, facilities, registration, cultural activities, event capacity, working strength, past expenditure, pending grants, and canvassing, but none address the percentage allocation of grant funds for honorarium and event-related expenses. S43 is not already covered, is a condition, and is not ambiguous."
+    },
+    {
+     "statement_id": "S43",
+     "verdict": "missing_condition",
+     "explanation": "S43 states a mandatory utilization rule: normally up to 75% of the total Government grant should be used for honorarium and miscellaneous expenses on showcasing/production of events important to preservation or promotion of cultural heritage and arts, including research projects on promotion of art and culture. This is an eligibility condition that is not covered by any existing extracted condition (C1-C9). C1-C8 cover organizational constitution, facilities, registration, cultural activities, event capacity, working strength, past expenditure, pending grants, and canvassing, but none address the percentage allocation of grant funds for honorarium and event-related expenses. S43 is not already covered, is a condition, and is not ambiguous."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "benefit": 12,
+   "post_approval_obligation": 24,
+   "exclusion": 3,
+   "eligibility_condition": 7,
+   "application_instruction": 31
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 82,
+  "classified": 82,
+  "condition_statements": 10,
+  "condition_statements_cited": 10,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 605,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:55:32",
+    "ok": true,
+    "input_tokens": 7913,
+    "output_tokens": 5930,
+    "latency_s": 43.39,
+    "attempts": 1,
+    "raw": "605_extraction_1796199976631.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:56:16",
+    "ok": true,
+    "input_tokens": 8279,
+    "output_tokens": 828,
+    "latency_s": 9.17,
+    "attempts": 1,
+    "raw": "605_gap_review_1796199988114.json"
+   },
+   {
+    "scheme_id": 605,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:56:28",
+    "ok": true,
+    "input_tokens": 4292,
+    "output_tokens": 13,
+    "latency_s": 0.71,
+    "attempts": 1,
+    "raw": "605_independent_review_1796199988920.json"
+   }
+  ],
+  "input_tokens": 20484,
+  "output_tokens": 6771,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 5213,
+  "target_audience": 264,
+  "eligibility": 1640,
+  "benefits": 637,
+  "application_process": 3679
+ }
+}

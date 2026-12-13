@@ -1,0 +1,1182 @@
+{
+ "scheme_id": 817,
+ "scheme_name": "West Bengal Textile Incentive Scheme: Waiver of Electricity Duty",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "setting up such units in the State",
+   "source_start": 510,
+   "source_end": 544,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The textile unit must be set up/located in the State of West Bengal.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "The standard 'state' attribute gives the State where the subject is based; for an organisation this is the State where the unit is located.",
+   "operator": "equals",
+   "value": "west_bengal",
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "'the State' refers to West Bengal (scheme of the Government of West Bengal, S1-S2).",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "textiles, apparel and technical textiles products",
+   "source_start": 52,
+   "source_end": 101,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The industry's products must be textiles, apparel or technical textiles.",
+   "attribute_key": "x_industry_sector",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Industry sector' (text) is the general sector concept; the eligible sectors are given as values.",
+   "operator": "in",
+   "value": [
+    "textiles",
+    "apparel",
+    "technical_textiles"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "manufacturing and processing",
+   "source_start": 20,
+   "source_end": 48,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The industry must be engaged in manufacturing or processing (of textile, apparel or technical textile products).",
+   "attribute_key": "new:business_activity_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "The kind of activity (manufacturing/processing vs trading/services) is independent of the product sector; no standard or registry key expresses it.",
+   "operator": "in",
+   "value": [
+    "manufacturing",
+    "processing"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "started production",
+   "source_start": 128,
+   "source_end": 146,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "The unit must have started production.",
+   "attribute_key": "x_commenced_commercial_production",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Unit has commenced commercial production' is the same concept (start of production).",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "on or after 1st April 2022",
+   "source_start": 147,
+   "source_end": 173,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "The unit's date of commencement of production must be on or after 1 April 2022.",
+   "attribute_key": "new:production_commencement_date",
+   "attribute_status": "proposed",
+   "attribute_reason": "A date of start of production is needed; the registry boolean keys hard-code other reference dates.",
+   "operator": "greater_than_or_equal",
+   "value": "2022-04-01",
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "private sector, co-operative sector, joint sector as also companies/undertakings owned or managed by the State Government",
+   "source_start": 203,
+   "source_end": 324,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The unit must be in the private sector, co-operative sector or joint sector, or be a company/undertaking owned or managed by the State Government.",
+   "attribute_key": "new:ownership_sector",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_unit_sector_private_coop_joint_state_govt has the values in its name, so the general ownership-sector concept is proposed instead.",
+   "operator": "in",
+   "value": [
+    "private",
+    "cooperative",
+    "joint",
+    "state_government_owned_or_managed"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "approved and sanctioned by a Central Financial Institution or Commercial Banks or State Financial Institutions",
+   "source_start": 424,
+   "source_end": 534,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The project must have been approved and sanctioned by a Central Financial Institution, a commercial bank or a State Financial Institution.",
+   "attribute_key": "x_project_approved_by_financial_institution",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Project approved by a financial institution' is the same concept (appraisal/sanction of the project by a bank or financial institution).",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Registration Certificate",
+   "source_start": 564,
+   "source_end": 588,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The unit must hold a Registration Certificate issued by the Director of Textiles.",
+   "attribute_key": "new:has_textile_registration_certificate",
+   "attribute_status": "proposed",
+   "attribute_reason": "A specific certificate issued by the Director of Textiles; no standard or registry key expresses it.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "'on satisfaction of arrangement' is unclear.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Date of Commencement Certificate",
+   "source_start": 590,
+   "source_end": 622,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The unit must hold a Date of Commencement (of production) Certificate issued by the Director of Textiles.",
+   "attribute_key": "new:has_date_of_commencement_certificate",
+   "attribute_status": "proposed",
+   "attribute_reason": "A specific certificate distinct from the registration and eligibility certificates; no existing key.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Eligibility Certificate issued by the Director of Textiles",
+   "source_start": 627,
+   "source_end": 685,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The unit must hold an Eligibility Certificate issued by the Director of Textiles.",
+   "attribute_key": "new:has_textile_eligibility_certificate",
+   "attribute_status": "proposed",
+   "attribute_reason": "A specific certificate issued by the Director of Textiles under this scheme; no existing key.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "inclusion",
+   "source_section": "target_audience",
+   "source_text": "Business Entity",
+   "source_start": 40,
+   "source_end": 55,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The applicant must be a business entity, industry, Joint Liability Group, registered society or trust (target audience).",
+   "attribute_key": "new:organisation_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "The legal/organisational form of the applicant; registry keys for entity type are scheme-specific or meta-conditions.",
+   "operator": "in",
+   "value": [
+    "business_entity",
+    "industry",
+    "joint_liability_group",
+    "registered_society",
+    "trust"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.6,
+   "ambiguity": "Taken from portal target-audience tags; the eligibility section itself only speaks of industries/units.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "that have been registered",
+   "source_start": 81,
+   "source_end": 106,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The unit has been registered under the respective (other) Incentive Scheme of the State.",
+   "attribute_key": "new:registered_under_other_state_incentive_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registration under another State incentive scheme is a separate fact from the eligibility certificate and from receipt of incentives; registry key x_registered_under_state_incentive_scheme merges registration and certificate.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "eligibility certificates have been issued",
+   "source_start": 121,
+   "source_end": 162,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "An eligibility certificate has been issued to the unit under the respective Incentive Scheme of the State.",
+   "attribute_key": "new:eligibility_certificate_issued_under_other_state_incentive_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Issue of an eligibility certificate under another State incentive scheme is a distinct, checkable fact.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "incentives have been sanctioned and disbursed",
+   "source_start": 164,
+   "source_end": 209,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Incentives have been sanctioned and disbursed to the unit under the respective Incentive Scheme of the State.",
+   "attribute_key": "new:incentive_disbursed_under_other_state_incentive_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Earlier receipt of incentives is different from registration or certificate issue.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N4",
+   "confidence": 0.8,
+   "ambiguity": "The '/' between 'eligibility certificates have been issued' and 'incentives have been sanctioned and disbursed' is read as 'or'.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "That has been registered",
+   "source_start": 266,
+   "source_end": 290,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "The unit has been registered under the respective Incentive Scheme of the State.",
+   "attribute_key": "new:registered_under_other_state_incentive_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same concept as C12, stated again for the S18 exclusion.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C16",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "eligibility certificates have been issued",
+   "source_start": 305,
+   "source_end": 346,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "An eligibility certificate has been issued to the unit under the respective Incentive Scheme of the State.",
+   "attribute_key": "new:eligibility_certificate_issued_under_other_state_incentive_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same concept as C13, stated again for the S18 exclusion.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.8,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C17",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "no claim and sanction of incentive has been made",
+   "source_start": 408,
+   "source_end": 456,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "No claim or sanction of incentive has been made under that scheme (the unit is excluded even though it has not claimed).",
+   "attribute_key": "new:incentive_claimed_under_other_state_incentive_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "Whether an incentive claim was made/sanctioned under another State scheme is a distinct fact from registration, certificate issue or disbursement.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N6",
+   "confidence": 0.75,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "condition_id": "C9"
+   },
+   {
+    "condition_id": "C10"
+   },
+   {
+    "condition_id": "C11"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N3",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C12"
+       },
+       {
+        "node_id": "N4",
+        "op": "OR",
+        "children": [
+         {
+          "condition_id": "C13"
+         },
+         {
+          "condition_id": "C14"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "node_id": "N5",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N6",
+      "op": "AND",
+      "children": [
+       {
+        "condition_id": "C15"
+       },
+       {
+        "condition_id": "C16"
+       },
+       {
+        "condition_id": "C17"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:business_activity_type",
+   "display_name": "Business activity type",
+   "definition": "The kind of economic activity the unit carries out (e.g. manufacturing, processing, trading, services).",
+   "data_type": "enum",
+   "values": [
+    "manufacturing",
+    "processing",
+    "trading",
+    "services",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "nature of activity",
+    "type of industry activity"
+   ],
+   "related_but_distinct": [
+    "x_industry_sector (product sector)",
+    "occupation"
+   ],
+   "verification": "Udyam/registration certificate or project report",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "manufacturing and processing"
+   ]
+  },
+  {
+   "key": "new:production_commencement_date",
+   "display_name": "Date of commencement of production",
+   "definition": "Date on which the unit started (commercial) production.",
+   "data_type": "date",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "date of commercial production",
+    "DCP",
+    "date of commencement"
+   ],
+   "related_but_distinct": [
+    "x_commenced_commercial_production (whether production started)",
+    "date of registration"
+   ],
+   "verification": "Date of Commencement Certificate issued by the Director of Textiles / industries department",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "on or after 1st April 2022"
+   ]
+  },
+  {
+   "key": "new:ownership_sector",
+   "display_name": "Ownership sector of the unit",
+   "definition": "Sector of ownership of the enterprise: private, co-operative, joint (public-private), State Government owned or managed, Central Government owned, etc.",
+   "data_type": "enum",
+   "values": [
+    "private",
+    "cooperative",
+    "joint",
+    "state_government_owned_or_managed",
+    "central_government_owned",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "ownership type",
+    "sector of the unit"
+   ],
+   "related_but_distinct": [
+    "new:organisation_type (legal form)",
+    "x_industry_sector"
+   ],
+   "verification": "Certificate of incorporation / co-operative registration / government order",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "private sector, co-operative sector, joint sector as also companies/undertakings owned or managed by the State Government"
+   ]
+  },
+  {
+   "key": "new:has_textile_registration_certificate",
+   "display_name": "Holds Registration Certificate from Director of Textiles",
+   "definition": "The unit holds a Registration Certificate issued by the Director of Textiles under the textile incentive scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "textile registration certificate"
+   ],
+   "related_but_distinct": [
+    "new:has_textile_eligibility_certificate",
+    "new:registered_under_other_state_incentive_scheme"
+   ],
+   "verification": "Registration Certificate issued by the Director of Textiles",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Registration Certificate"
+   ]
+  },
+  {
+   "key": "new:has_date_of_commencement_certificate",
+   "display_name": "Holds Date of Commencement Certificate",
+   "definition": "The unit holds a certificate stating its date of commencement of production, issued by the Director of Textiles (or competent authority).",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "DOC certificate",
+    "date of commencement of production certificate"
+   ],
+   "related_but_distinct": [
+    "new:production_commencement_date"
+   ],
+   "verification": "Date of Commencement Certificate issued by the Director of Textiles",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Date of Commencement Certificate"
+   ]
+  },
+  {
+   "key": "new:has_textile_eligibility_certificate",
+   "display_name": "Holds Eligibility Certificate from Director of Textiles",
+   "definition": "The unit holds an Eligibility Certificate issued by the Director of Textiles for the textile incentive scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "eligibility certificate"
+   ],
+   "related_but_distinct": [
+    "new:eligibility_certificate_issued_under_other_state_incentive_scheme",
+    "new:has_textile_registration_certificate"
+   ],
+   "verification": "Eligibility Certificate issued by the Director of Textiles",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Eligibility Certificate issued by the Director of Textiles"
+   ]
+  },
+  {
+   "key": "new:organisation_type",
+   "display_name": "Organisation type",
+   "definition": "Legal or organisational form of the applicant entity (business entity/company, industry, joint liability group, registered society, trust, etc.).",
+   "data_type": "enum",
+   "values": [
+    "business_entity",
+    "industry",
+    "joint_liability_group",
+    "registered_society",
+    "trust",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "entity type",
+    "legal form"
+   ],
+   "related_but_distinct": [
+    "new:ownership_sector",
+    "applies_as_organisation"
+   ],
+   "verification": "Registration / incorporation certificate",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Business Entity"
+   ]
+  },
+  {
+   "key": "new:registered_under_other_state_incentive_scheme",
+   "display_name": "Registered under another State incentive scheme",
+   "definition": "The unit has been registered under another (earlier or respective) industrial incentive scheme of the State Government.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered under earlier incentive scheme"
+   ],
+   "related_but_distinct": [
+    "x_registered_under_state_incentive_scheme (registration plus certificate combined)",
+    "new:eligibility_certificate_issued_under_other_state_incentive_scheme",
+    "new:incentive_disbursed_under_other_state_incentive_scheme"
+   ],
+   "verification": "Records of the State industries/textiles directorate",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "that have been registered",
+    "That has been registered"
+   ]
+  },
+  {
+   "key": "new:eligibility_certificate_issued_under_other_state_incentive_scheme",
+   "display_name": "Eligibility certificate issued under another State incentive scheme",
+   "definition": "An eligibility certificate has been issued to the unit under another (earlier or respective) incentive scheme of the State Government.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "new:registered_under_other_state_incentive_scheme",
+    "new:has_textile_eligibility_certificate"
+   ],
+   "verification": "Records of the State industries/textiles directorate",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "eligibility certificates have been issued",
+    "eligibility certificates have been issued"
+   ]
+  },
+  {
+   "key": "new:incentive_disbursed_under_other_state_incentive_scheme",
+   "display_name": "Incentive sanctioned and disbursed under another State incentive scheme",
+   "definition": "Incentives have been sanctioned and disbursed to the unit under another incentive scheme of the State Government.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "received incentive under earlier State scheme"
+   ],
+   "related_but_distinct": [
+    "new:incentive_claimed_under_other_state_incentive_scheme",
+    "x_received_similar_incentive_other_central_scheme"
+   ],
+   "verification": "Sanction/disbursement records of the State Government",
+   "confidence": 0.7,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "incentives have been sanctioned and disbursed"
+   ]
+  },
+  {
+   "key": "new:incentive_claimed_under_other_state_incentive_scheme",
+   "display_name": "Incentive claimed under another State incentive scheme",
+   "definition": "A claim for incentive has been made (and/or sanctioned) for the unit under another incentive scheme of the State Government.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [],
+   "related_but_distinct": [
+    "new:incentive_disbursed_under_other_state_incentive_scheme"
+   ],
+   "verification": "Claim records of the State industries/textiles directorate",
+   "confidence": 0.65,
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "no claim and sanction of incentive has been made"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S43",
+    "S45",
+    "S47",
+    "S62",
+    "S63",
+    "S64"
+   ],
+   "text": "Form A (self-signed) and Form C (if any), uploaded with the application."
+  },
+  {
+   "statement_ids": [
+    "S41",
+    "S61"
+   ],
+   "text": "Common Application Form (CAF)."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S52",
+    "S53",
+    "S54",
+    "S55"
+   ],
+   "text": "Register on the official website (textiles.wb.gov.in/register) by filling the mandatory details and clicking 'Register'; a confirmation is shown."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49",
+    "S56",
+    "S57",
+    "S58",
+    "S59",
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S64",
+    "S65"
+   ],
+   "text": "Log in with registered e-mail and password, fill the eligibility form, check eligibility on the portal, fill the CAF, fill Form A and Form C (if any), download and self-sign them, upload the signed copies and submit the application."
+  },
+  {
+   "statement_ids": [
+    "S50",
+    "S51",
+    "S66"
+   ],
+   "text": "Helpdesk: Directorate of Textiles."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9",
+    "S19"
+   ],
+   "text": "100% waiver of electricity duty on electricity consumed in the approved project for 5 years from the date of commencement of production, up to a maximum of Rs 1,00,00,000 per year."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "benefit",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "ambiguous",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "exclusion",
+  "S18": "exclusion",
+  "S19": "benefit",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: 'Shall not be applicable to the industrial units/enterprises.' is truncated: read literally it would exclude every industrial unit, contradicting S11 (industries are eligible). It is the lead-in of th"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "'Shall not be applicable to the industrial units/enterprises.' appears truncated: read literally it would exclude all industrial units, contradicting S11. It is treated as the lead-in to the exclusions in S17/S18 and not encoded separately."
+  },
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "The scheme is valid for five years from 13 December 2022; this limits the scheme period rather than the applicant and is not encoded as a condition."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S6",
+     "S9",
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "States the scheme's goals (resource utilisation, employment, investment destination); it places no requirement on the applicant."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "already_covered",
+      "explanation": "Describes the benefit (electricity duty waiver for an eligible textile enterprise's approved project). The textile-sector and approved-project requirements are already captured by C2/C3 and C7."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "ambiguous",
+      "explanation": "'Shall not be applicable to the industrial units/enterprises.' is truncated: read literally it would exclude every industrial unit, contradicting S11 (industries are eligible). It is the lead-in of the exclusion spelled out in S17/S18 (units already registered/certified/paid under the respective State incentive scheme), which is already encoded as C12-C17. No new condition is added."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 9,
+   "omitted": [
+    "S6",
+    "S9",
+    "S14"
+   ],
+   "omitted_after_gap": [
+    "S6",
+    "S9",
+    "S14"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 7,
+   "eligibility_condition": 7,
+   "benefit": 2,
+   "ambiguous": 1,
+   "exclusion": 2,
+   "application_instruction": 47
+  }
+ },
+ "coverage": {
+  "statements": 66,
+  "classified": 66,
+  "condition_statements": 9,
+  "condition_statements_cited": 9,
+  "unresolved_items": 7
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 817,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 6883,
+    "output_tokens": 5930,
+    "latency_s": 0.16,
+    "attempts": 1,
+    "raw": "817_extraction_1796212401280.json"
+   },
+   {
+    "scheme_id": 817,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 1665,
+    "output_tokens": 464,
+    "latency_s": 0.05,
+    "attempts": 1,
+    "raw": "817_blind_review_1796212401358.json"
+   },
+   {
+    "scheme_id": 817,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 7524,
+    "output_tokens": 248,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "817_gap_review_1796212401402.json"
+   },
+   {
+    "scheme_id": 817,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:23:21",
+    "ok": true,
+    "input_tokens": 2517,
+    "output_tokens": 113,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "817_logic_reconstruction_1796212401412.json"
+   }
+  ],
+  "input_tokens": 18589,
+  "output_tokens": 6755,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 1090,
+  "target_audience": 291,
+  "eligibility": 717,
+  "exclusions": 459,
+  "benefits": 143,
+  "application_process": 1611
+ }
+}

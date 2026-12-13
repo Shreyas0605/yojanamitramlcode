@@ -1,0 +1,384 @@
+[
+ {
+  "scheme_id": 3707,
+  "scheme_name": "Indira Gandhi National Vridhavastha Pension Yojana",
+  "extraction_version": "1.0.0",
+  "conditions": [
+   {
+    "condition_id": "C1",
+    "condition_type": "inclusion",
+    "source_section": "eligibility",
+    "source_text": "The applicant should be a native of Madhya Pradesh.",
+    "source_start": 3,
+    "source_end": 54,
+    "statement_ids": [
+     "S3"
+    ],
+    "condition_text": "The applicant is a native of Madhya Pradesh.",
+    "attribute_key": "new:applicant_is_native_of_madhya_pradesh",
+    "attribute_status": "proposed",
+    "attribute_reason": "Standard is_domicile_of_state does not specify Madhya Pradesh; state refers to residence not native status; registry custom x_is_domicile_of_madhya_pradesh refers to parents, not the applicant.",
+    "operator": "is_true",
+    "value": true,
+    "unit": null,
+    "negated": false,
+    "applies_to": "applicant",
+    "time_reference": null,
+    "logic_group_id": "N1",
+    "confidence": 0.9,
+    "ambiguity": null,
+    "evidence_status": "verified",
+    "added_by_gap_review": false
+   },
+   {
+    "condition_id": "C2",
+    "condition_type": "inclusion",
+    "source_section": "eligibility",
+    "source_text": "The age of the applicant (male or female) is 60 years or more.",
+    "source_start": 58,
+    "source_end": 120,
+    "statement_ids": [
+     "S4"
+    ],
+    "condition_text": "Applicant age is 60 years or more.",
+    "attribute_key": "age",
+    "attribute_status": "existing_standard",
+    "attribute_reason": "Standard attribute age matches concept, unit (years), and integer type exactly.",
+    "operator": "greater_than_or_equal",
+    "value": 60,
+    "unit": "years",
+    "negated": false,
+    "applies_to": "applicant",
+    "time_reference": null,
+    "logic_group_id": "N1",
+    "confidence": 0.95,
+    "ambiguity": null,
+    "evidence_status": "verified",
+    "added_by_gap_review": false
+   },
+   {
+    "condition_id": "C3",
+    "condition_type": "inclusion",
+    "source_section": "eligibility",
+    "source_text": "The applicant should belong to a family living below the poverty line as per the criteria set by the Government of India.",
+    "source_start": 124,
+    "source_end": 245,
+    "statement_ids": [
+     "S5"
+    ],
+    "condition_text": "Applicant's family lives below the poverty line as per Government of India criteria.",
+    "attribute_key": "is_bpl",
+    "attribute_status": "existing_standard",
+    "attribute_reason": "Standard attribute is_bpl matches the Below Poverty Line concept and boolean type exactly.",
+    "operator": "is_true",
+    "value": true,
+    "unit": null,
+    "negated": false,
+    "applies_to": "household",
+    "time_reference": null,
+    "logic_group_id": "N1",
+    "confidence": 0.9,
+    "ambiguity": null,
+    "evidence_status": "verified",
+    "added_by_gap_review": false
+   }
+  ],
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    }
+   ]
+  },
+  "custom_attribute_proposals": [
+   {
+    "key": "new:applicant_is_native_of_madhya_pradesh",
+    "display_name": "Applicant is native of Madhya Pradesh",
+    "definition": "Whether the applicant is a native (by birth or domicile/origin) of the state of Madhya Pradesh.",
+    "data_type": "boolean",
+    "values": [],
+    "unit": null,
+    "synonyms": [
+     "native of Madhya Pradesh",
+     "MP native"
+    ],
+    "related_but_distinct": [
+     "is_domicile_of_state (generic, state not specified)",
+     "state (state of residence)",
+     "x_is_domicile_of_madhya_pradesh (refers to parents, not applicant)"
+    ],
+    "verification": "Domicile certificate, birth certificate, or other proof of native status issued by Madhya Pradesh authorities",
+    "confidence": 0.85,
+    "source_scheme_ids": [
+     3707
+    ],
+    "source_evidence": [
+     "The applicant should be a native of Madhya Pradesh."
+    ]
+   }
+  ],
+  "exclusions": [],
+  "exceptions": [],
+  "priorities": [],
+  "documents": [],
+  "application_requirements": [
+   {
+    "statement_ids": [
+     "S7"
+    ],
+    "text": "Step 1"
+   },
+   {
+    "statement_ids": [
+     "S8",
+     "S22"
+    ],
+    "text": "The applicant can apply in the prescribed format along with the necessary documents for the scheme in the office of the designated officer, Gram Panchayat, or Public Service Center."
+   },
+   {
+    "statement_ids": [
+     "S9"
+    ],
+    "text": "Step 2:"
+   },
+   {
+    "statement_ids": [
+     "S10",
+     "S23"
+    ],
+    "text": "Offline On submitting the complete application, the applicant will be compulsorily given an acknowledgment by the office"
+   },
+   {
+    "statement_ids": [
+     "S11"
+    ],
+    "text": "Step 3:"
+   },
+   {
+    "statement_ids": [
+     "S12",
+     "S24"
+    ],
+    "text": "the documents submitted along with the application will be scrutinized by the District Panchayat/ Gram Panchayat/ Urban Body/ Ward Office."
+   },
+   {
+    "statement_ids": [
+     "S13"
+    ],
+    "text": "Step 4:"
+   },
+   {
+    "statement_ids": [
+     "S14",
+     "S25"
+    ],
+    "text": "After investigation, if the documents are not found correct, according to the rules, the application will be canceled along with the reason and information will be given to the applicant in writing and the rejection order will be given."
+   },
+   {
+    "statement_ids": [
+     "S15",
+     "S26"
+    ],
+    "text": "Will be maintained in the record."
+   },
+   {
+    "statement_ids": [
+     "S16"
+    ],
+    "text": "Step 5:"
+   },
+   {
+    "statement_ids": [
+     "S17",
+     "S27"
+    ],
+    "text": "After investigation, if the documents are found correct, the pension case will be approved according to the rules."
+   },
+   {
+    "statement_ids": [
+     "S18"
+    ],
+    "text": "Step 6:"
+   },
+   {
+    "statement_ids": [
+     "S19",
+     "S28"
+    ],
+    "text": "Once the pension is approved, the beneficiary's name will be added to the pension proposal in the said month by the District Panchayat/Gram Panchayat/Urban Body/Ward Office, and the approved order will be maintained in the record."
+   },
+   {
+    "statement_ids": [
+     "S20"
+    ],
+    "text": "Step 7:"
+   },
+   {
+    "statement_ids": [
+     "S21",
+     "S29"
+    ],
+    "text": "The amount will be deposited directly into the bank savings account of the beneficiary every month from the said month through a single click by the Directorate."
+   },
+   {
+    "statement_ids": [
+     "S30"
+    ],
+    "text": "Step 1 Go to the"
+   },
+   {
+    "statement_ids": [
+     "S31"
+    ],
+    "text": "Samajik Suraksha portal."
+   },
+   {
+    "statement_ids": [
+     "S32"
+    ],
+    "text": "Step 2: Click on"
+   },
+   {
+    "statement_ids": [
+     "S33"
+    ],
+    "text": "Samajik Suraksha pension avm arthik sahayata yojanaen."
+   },
+   {
+    "statement_ids": [
+     "S34",
+     "S38"
+    ],
+    "text": "Now click on the left on your screen Pension Yojana hetu online aavedan."
+   },
+   {
+    "statement_ids": [
+     "S35",
+     "S39"
+    ],
+    "text": "Fill in the required details and submit."
+   },
+   {
+    "statement_ids": [
+     "S36"
+    ],
+    "text": "Step 1 Go to the[ Samajik Suraksha portal.](https://socialsecurity.mp.gov.in/#)"
+   },
+   {
+    "statement_ids": [
+     "S37"
+    ],
+    "text": "Step 2: Click on [Samajik Suraksha pension avm arthik sahayata yojanaen.](https://socialsecurity.mp.gov.in/Home.aspx)"
+   }
+  ],
+  "benefits": [
+   {
+    "statement_ids": [
+     "S6"
+    ],
+    "text": "Pension amount: ₹ 600/- per month."
+   }
+  ],
+  "post_approval_obligations": [],
+  "statement_labels": {
+   "S1": "description",
+   "S2": "irrelevant",
+   "S3": "eligibility_condition",
+   "S4": "eligibility_condition",
+   "S5": "eligibility_condition",
+   "S6": "benefit",
+   "S7": "application_instruction",
+   "S8": "application_instruction",
+   "S9": "application_instruction",
+   "S10": "application_instruction",
+   "S11": "application_instruction",
+   "S12": "application_instruction",
+   "S13": "application_instruction",
+   "S14": "application_instruction",
+   "S15": "application_instruction",
+   "S16": "application_instruction",
+   "S17": "application_instruction",
+   "S18": "application_instruction",
+   "S19": "application_instruction",
+   "S20": "application_instruction",
+   "S21": "application_instruction",
+   "S22": "application_instruction",
+   "S23": "application_instruction",
+   "S24": "application_instruction",
+   "S25": "application_instruction",
+   "S26": "application_instruction",
+   "S27": "application_instruction",
+   "S28": "application_instruction",
+   "S29": "application_instruction",
+   "S30": "application_instruction",
+   "S31": "application_instruction",
+   "S32": "application_instruction",
+   "S33": "application_instruction",
+   "S34": "application_instruction",
+   "S35": "application_instruction",
+   "S36": "application_instruction",
+   "S37": "application_instruction",
+   "S38": "application_instruction",
+   "S39": "application_instruction"
+  },
+  "extraction_status": "completed",
+  "unresolved_items": [],
+  "quality": {
+   "flags": [],
+   "missing_labels": [],
+   "gap_review": null,
+   "structural_normalisations": [],
+   "label_counts": {
+    "description": 1,
+    "irrelevant": 1,
+    "eligibility_condition": 3,
+    "benefit": 1,
+    "application_instruction": 33
+   }
+  },
+  "coverage": {
+   "statements": 39,
+   "classified": 39,
+   "condition_statements": 3,
+   "condition_statements_cited": 3,
+   "unresolved_items": 0
+  },
+  "provenance": {
+   "calls": [
+    {
+     "scheme_id": 3707,
+     "purpose": "extraction",
+     "provider": "nvidia",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "started": "2026-12-02T12:20:48",
+     "ok": true,
+     "input_tokens": 5916,
+     "output_tokens": 13322,
+     "latency_s": 118.85,
+     "attempts": 5,
+     "raw": "3707_extraction_1796194408448.json"
+    }
+   ],
+   "input_tokens": 5916,
+   "output_tokens": 13322,
+   "providers": [
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ]
+  },
+  "source_sections": {
+   "description": 252,
+   "target_audience": 48,
+   "eligibility": 245,
+   "benefits": 44,
+   "application_process": 3167
+  }
+ }
+]

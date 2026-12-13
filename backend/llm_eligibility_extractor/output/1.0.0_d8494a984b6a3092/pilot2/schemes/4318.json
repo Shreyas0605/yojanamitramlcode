@@ -1,0 +1,547 @@
+{
+ "scheme_id": 4318,
+ "scheme_name": "Reimbursement of Tuition Fees to the Wards of Ex-Servicemen/Widows (Sainik Welfare)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a Ward of an Unemployed ESM / Ward of the Widow of an ESM.",
+   "source_start": 2,
+   "source_end": 84,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is a ward of an unemployed ex-serviceman or a ward of the widow of an ex-serviceman.",
+   "attribute_key": "new:ward_of_unemployed_esm_or_widow_of_esm",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers ward of an unemployed ESM or ward of widow of ESM; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be registered with the Department of Sainik Welfare, Puducherry.",
+   "source_start": 87,
+   "source_end": 172,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant is registered with the Department of Sainik Welfare, Puducherry.",
+   "attribute_key": "x_registered_with_sainik_welfare_puducherry",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The Ward should be studying in a Government-recognized Institution.",
+   "source_start": 175,
+   "source_end": 242,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The ward is studying in a government-recognized institution.",
+   "attribute_key": "new:studying_in_government_recognized_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers studying in a government-recognized institution; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The scheme is applicable for upto two wards of the Unemployed ESM / Widow of an ESM.",
+   "source_start": 245,
+   "source_end": 329,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The number of wards of the unemployed ESM or widow of an ESM availing the scheme is at most two.",
+   "attribute_key": "new:wards_availing_scheme_per_esm_or_widow",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers the count of wards availing the scheme per ESM or widow; this is a distinct eligibility concept.",
+   "operator": "less_than_or_equal",
+   "value": 2,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "other_person",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "Unclear whether the limit applies per family or per ESM/widow, and whether it counts current or historical availing.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "The scheme does not apply to the ward who is repeating the same class.",
+   "source_start": 3,
+   "source_end": 73,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The ward is repeating the same class.",
+   "attribute_key": "x_is_school_dropout",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for repeating the same class.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "The Wards who are already in receipt of an academic scholarship are not eligible.",
+   "source_start": 76,
+   "source_end": 157,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The ward is already in receipt of an academic scholarship.",
+   "attribute_key": "x_in_receipt_of_another_scholarship",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match in custom registry for being in receipt of another scholarship.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "The Ward who are availing any other benefit of reimbursement of tuition fees are not eligible.",
+   "source_start": 160,
+   "source_end": 254,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "The ward is availing any other benefit of reimbursement of tuition fees.",
+   "attribute_key": "new:availing_other_tuition_fee_reimbursement_benefit",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers availing any other tuition fee reimbursement benefit; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     },
+     {
+      "condition_id": "C7"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:ward_of_unemployed_esm_or_widow_of_esm",
+   "display_name": "Ward of unemployed ESM or widow of ESM",
+   "definition": "Whether the applicant is a ward of an unemployed ex-serviceman or a ward of the widow of an ex-serviceman.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "ward of unemployed ESM",
+    "ward of widow of ESM"
+   ],
+   "related_but_distinct": [
+    "x_is_ward_of_esm_or_widow_of_esm",
+    "is_orphan"
+   ],
+   "verification": "Certificate from Department of Sainik Welfare, Puducherry",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4318
+   ],
+   "source_evidence": [
+    "The applicant should be a Ward of an Unemployed ESM / Ward of the Widow of an ESM."
+   ]
+  },
+  {
+   "key": "new:studying_in_government_recognized_institution",
+   "display_name": "Studying in government-recognized institution",
+   "definition": "Whether the ward is currently studying in an institution recognized by the government.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "studying in government recognized institution"
+   ],
+   "related_but_distinct": [
+    "institution_type",
+    "current_course"
+   ],
+   "verification": "Admission proof or bonafide certificate from the institution",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4318
+   ],
+   "source_evidence": [
+    "The Ward should be studying in a Government-recognized Institution."
+   ]
+  },
+  {
+   "key": "new:wards_availing_scheme_per_esm_or_widow",
+   "display_name": "Wards availing scheme per ESM or widow",
+   "definition": "The number of wards of an unemployed ESM or widow of an ESM who are availing this scheme.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "number of wards availing"
+   ],
+   "related_but_distinct": [
+    "num_children",
+    "total_family_members"
+   ],
+   "verification": "Scheme records or declaration from the ESM/widow",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    4318
+   ],
+   "source_evidence": [
+    "The scheme is applicable for upto two wards of the Unemployed ESM / Widow of an ESM."
+   ]
+  },
+  {
+   "key": "new:availing_other_tuition_fee_reimbursement_benefit",
+   "display_name": "Availing other tuition fee reimbursement benefit",
+   "definition": "Whether the ward is availing any other benefit of reimbursement of tuition fees.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "availing other tuition fee reimbursement"
+   ],
+   "related_but_distinct": [
+    "x_in_receipt_of_another_scholarship",
+    "x_receiving_other_government_scholarship_or_grant"
+   ],
+   "verification": "Declaration or certificate from the other scheme",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4318
+   ],
+   "source_evidence": [
+    "The Ward who are availing any other benefit of reimbursement of tuition fees are not eligible."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C5",
+  "C6",
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S27",
+    "S38"
+   ],
+   "text": "attach copies of all the mandatory documents (self-attest, if required)"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "Submit the application offline within three months from the date of completion of the education."
+  },
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S37"
+   ],
+   "text": "Take print of the prescribed format of the application form for the concerned scheme."
+  },
+  {
+   "statement_ids": [
+    "S27",
+    "S38"
+   ],
+   "text": "Fill in all mandatory fields, paste the passport-sized photograph (signed across, if required), and attach copies of all mandatory documents (self-attest, if required)."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S39"
+   ],
+   "text": "Submit the duly filled and signed application form and documents to the concerned authority at the Rajya Sainik Board, Jawan Bhawan, Department of Sainik Welfare, Government of Puducherry, 261, Lawspet Main Road, Pakkamudianpet, Puducherry Road, Lawspet, Puducherry - 605013, India."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "School: ₹1,000 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Military/Sainik Schools: ₹2,000 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "School for Special Children: ₹2,000 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "Diploma in Polytechnic: ₹800 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "NDA/IMA: ₹2,000 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Bachelor Degree: ₹1,000 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "Master Degree: ₹1,500 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Professional Course (MBBS/BE/BTech): ₹2,000 monthly stipend."
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "The rate listed above or the actual cost of the fee, whichever is less, is reimbursed."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "application_instruction",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "exclusion",
+  "S10": "exclusion",
+  "S11": "exclusion",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "benefit",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "Unclear whether the limit of two wards applies per ESM/widow or per family, and whether it counts current or historical availing."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "NOT node N2 has 3 children"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "application_instruction": 25,
+   "eligibility_condition": 4,
+   "exclusion": 3,
+   "benefit": 10
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 45,
+  "classified": 45,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4318,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:05:01",
+    "ok": true,
+    "input_tokens": 6382,
+    "output_tokens": 3227,
+    "latency_s": 34.69,
+    "attempts": 4,
+    "raw": "4318_extraction_1796200552010.json"
+   },
+   {
+    "scheme_id": 4318,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:05:52",
+    "ok": true,
+    "input_tokens": 2388,
+    "output_tokens": 13,
+    "latency_s": 1.05,
+    "attempts": 3,
+    "raw": "4318_independent_review_1796200562110.json"
+   }
+  ],
+  "input_tokens": 8770,
+  "output_tokens": 3240,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 463,
+  "target_audience": 48,
+  "eligibility": 329,
+  "exclusions": 256,
+  "benefits": 549,
+  "application_process": 2126
+ }
+}

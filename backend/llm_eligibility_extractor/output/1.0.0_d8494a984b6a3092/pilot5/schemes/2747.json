@@ -1,0 +1,367 @@
+{
+ "scheme_id": 2747,
+ "scheme_name": "Compensation for Human Death or Injury Caused by Wild Animals",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "resident of Madhya Pradesh",
+   "source_start": 27,
+   "source_end": 53,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant is a resident of Madhya Pradesh",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence; matches the named state Madhya Pradesh exactly.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "victim of a wild animal attack, resulting in injury or death",
+   "source_start": 84,
+   "source_end": 144,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is a victim of a wild animal attack resulting in injury or death",
+   "attribute_key": "new:is_wild_animal_attack_victim",
+   "attribute_status": "unresolved",
+   "attribute_reason": "Registry custom attribute x_is_wild_animal_attack_victim matches this concept exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "submit proof that the injury or death was caused by a wild animal",
+   "source_start": 170,
+   "source_end": 235,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant submits proof that the injury or death was caused by a wild animal",
+   "attribute_key": "new:has_proof_of_wild_animal_attack",
+   "attribute_status": "unresolved",
+   "attribute_reason": "Registry custom attribute x_has_proof_of_wild_animal_attack matches this concept exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "excluding snakes, monitor lizards, and other poisonous creatures",
+   "source_start": 237,
+   "source_end": 301,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The attack was not by a snake, monitor lizard, or other poisonous creature",
+   "attribute_key": "new:attack_by_excluded_creature",
+   "attribute_status": "unresolved",
+   "attribute_reason": "Registry custom attribute x_attack_by_excluded_creature matches this concept exactly.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "legal heir, family member, or relative of the deceased person",
+   "source_start": 353,
+   "source_end": 414,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant is a legal heir, family member, or relative of the deceased person",
+   "attribute_key": "new:is_legal_heir_or_relative_of_deceased",
+   "attribute_status": "unresolved",
+   "attribute_reason": "Registry custom attribute x_is_legal_heir_or_relative_of_deceased matches this concept exactly.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C5"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "proof that the injury or death was caused by a wild animal"
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "In case of death: ₹4,00,000 is paid to the deceased’s legal heir or family member after deducting any temporary assistance already given and the actual cost of medical treatment before death. In case of injury: Actual medical expenses are reimbursed, along with ₹500 per day (maximum ₹50,000) if hospitalized, after deducting any temporary assistance already provided."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Within 3 working days in case of death."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Within 7 working days in case of injury."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "The payment is made directly to the beneficiary’s bank account via e-payment."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "Wording says 'applicant should be a victim ... resulting in injury or death' which is ambiguous for death cases because a deceased person cannot be the applicant; S8 clarifies that in case of death the applicant is a legal heir, family member, or relative, but the relationship between S6 and S8 is not explicitly defined."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C2: new attribute new:is_wild_animal_attack_victim has no proposal",
+   "C3: new attribute new:has_proof_of_wild_animal_attack has no proposal",
+   "C4: new attribute new:attack_by_excluded_creature has no proposal",
+   "C5: new attribute new:is_legal_heir_or_relative_of_deceased has no proposal",
+   "logic reference 'NOT(C5)' does not exist"
+  ],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 5,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 4,
+   "benefit": 7,
+   "application_instruction": 48
+  }
+ },
+ "coverage": {
+  "statements": 63,
+  "classified": 63,
+  "condition_statements": 4,
+  "condition_statements_cited": 4,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2747,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:39:07",
+    "ok": true,
+    "input_tokens": 7027,
+    "output_tokens": 2284,
+    "latency_s": 48.05,
+    "attempts": 7,
+    "raw": "2747_extraction_1796206338416.json"
+   },
+   {
+    "scheme_id": 2747,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:42:18",
+    "ok": true,
+    "input_tokens": 1793,
+    "output_tokens": 205,
+    "latency_s": 3.77,
+    "attempts": 1,
+    "raw": "2747_blind_review_1796206342190.json"
+   },
+   {
+    "scheme_id": 2747,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:42:22",
+    "ok": true,
+    "input_tokens": 2058,
+    "output_tokens": 81,
+    "latency_s": 1.2,
+    "attempts": 1,
+    "raw": "2747_logic_reconstruction_1796206343395.json"
+   }
+  ],
+  "input_tokens": 10878,
+  "output_tokens": 2570,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 386,
+  "target_audience": 88,
+  "eligibility": 421,
+  "benefits": 642,
+  "application_process": 3576
+ }
+}

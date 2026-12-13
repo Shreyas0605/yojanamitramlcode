@@ -1,0 +1,26 @@
+{
+ "extraction_version": "1.0.0",
+ "catalogue_path": "..\\..\\inputs\\catalogue.json.gz",
+ "catalogue_sha256": "d8494a984b6a30922e0ce9381be2a627900905449e691cc266ed5cf2baafe2b5",
+ "built_at": "2026-12-02T17:24:23",
+ "providers": [
+  "agent/claude-opus-5-5 via Claude Code subagents",
+  "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+ ],
+ "schemes": 40,
+ "status": {
+  "needs_review": 38,
+  "completed": 2
+ },
+ "output_sha256": {
+  "scheme_extractions.json": "28a5ce1c7f895b844e057a8c354dfad2a417903d2bf9e20efdf14ff0eb882ecd",
+  "conditions.json": "68501424fa7bd29a495c2c90ba9f8d0c3a78fe792ec13463f7ddd2aed776fd65",
+  "attribute_registry.json": "fc33ae222856e5392c778d700d06125dab9d8b47500ca5e669dbd793ced4949d",
+  "custom_attribute_proposals.json": "d23eba78d61743b3e93de93d6a9942ec91f88b4a29c76e4604d0ed80b1f98079",
+  "logic_trees.json": "87988fca41bf73b78b8a5b55135c2145e082e9068b4e894f47281db7e43019da",
+  "unresolved_items.json": "c20186cf76f8a5331a85ee85643cfd7a5b6b54d8ca9e952d39aa464af77c3f50",
+  "quality_report.json": "26d37457060f7336f925627422608e1143cdb78361b71d97f77994e5be7d524f",
+  "cost_report.json": "fe3131e318acf575705fb2ab2e8dcdc145ca9fb43691300d84257f89e41f3cae",
+  "failed_schemes.json": "2bcaacc407750fe4b880d81b019f19dcc1c87dcc95c51e90f56b6dea7bec1d5a"
+ }
+}

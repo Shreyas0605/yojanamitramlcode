@@ -1,0 +1,144 @@
+/* Shared Apple-style date wheel picker, scoped to its own modal. */
+.ym-wheel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ym-wheel-backdrop.open {
+  display: flex;
+}
+
+.ym-wheel-modal {
+  width: 100%;
+  max-width: 380px;
+  background: #121213;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  color: #f4f4f6;
+}
+
+.ym-wheel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #171718;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ym-wheel-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b8d93;
+}
+
+.ym-wheel-preview {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f4f6;
+  margin-top: 2px;
+}
+
+.ym-wheel-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 18px;
+  perspective: 1000px;
+}
+
+.ym-wheel-col {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+}
+
+.ym-wheel-col.w-day { width: 58px; }
+.ym-wheel-col.w-month { width: 130px; }
+.ym-wheel-col.w-year { width: 76px; }
+
+.ym-wheel-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.ym-wheel-fade.top {
+  top: 0;
+  background: linear-gradient(to bottom, #121213 0%, transparent 100%);
+}
+
+.ym-wheel-fade.bottom {
+  bottom: 0;
+  background: linear-gradient(to top, #121213 0%, transparent 100%);
+}
+
+.ym-wheel-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+.ym-wheel-track {
+  cursor: grab;
+  transform-style: preserve-3d;
+}
+
+.ym-wheel-track:active {
+  cursor: grabbing;
+}
+
+.ym-wheel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #8b8d93;
+  transform-style: preserve-3d;
+  transition: color 0.15s ease;
+}
+
+.ym-wheel-item.sel {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ym-wheel-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  background: #171718;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+
+.ym-wheel-head{position:relative}
+.ym-wheel-modal .ym-x{position:static!important;display:grid!important;place-items:center!important;width:36px!important;height:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:inherit!important;font-size:20px!important;line-height:1!important;appearance:none!important;-webkit-appearance:none!important}.ym-wheel-modal .ym-x:hover,.ym-wheel-modal .ym-x:active{background:transparent!important;box-shadow:none!important}.ym-wheel-modal .ym-x:focus-visible{outline:2px solid #f27a2e!important;outline-offset:2px!important}
+.ym-wheel-modal .ym-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:42px!important;padding:0 18px!important;border-radius:13px!important;border:1px solid rgba(255,255,255,.15)!important;background:#252529!important;color:#f4f4f6!important;font:600 14px system-ui,sans-serif!important}
+.ym-wheel-modal .ym-btn.primary{background:linear-gradient(180deg,#ff8a3d,#e5610f 55%,#d95814)!important;color:#fff!important;border-color:rgba(255,190,140,.55)!important}
+@media(prefers-reduced-motion:reduce){.ym-wheel-track,.ym-wheel-item{scroll-behavior:auto!important;transition:none!important}}

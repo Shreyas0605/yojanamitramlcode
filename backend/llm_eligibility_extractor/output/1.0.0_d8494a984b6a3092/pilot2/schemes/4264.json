@@ -1,0 +1,253 @@
+{
+ "scheme_id": 4264,
+ "scheme_name": "Hostel Facility for Students Availing Education in Delhi",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "native of Madhya Pradesh",
+   "source_start": 29,
+   "source_end": 53,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "The applicant is a native of Madhya Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Native of Madhya Pradesh maps to state of residence/domicile in a named state.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "regular student currently enrolled in or admitted to an undergraduate (first year) or higher class, or professional course at a government or recognized institution located in Delhi",
+   "source_start": 87,
+   "source_end": 268,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "The applicant is a regular student currently enrolled in or admitted to an undergraduate (first year) or higher class, or professional course at a government or recognized institution located in Delhi.",
+   "attribute_key": "new:regular_student_enrolled_in_delhi_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers regular student status combined with enrollment in a Delhi institution and course level/type.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to the Scheduled Caste category",
+   "source_start": 295,
+   "source_end": 333,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant belongs to the Scheduled Caste category.",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Directly matches the standard social_category attribute.",
+   "operator": "equals",
+   "value": "sc",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:regular_student_enrolled_in_delhi_institution",
+   "display_name": "Regular student enrolled in Delhi institution",
+   "definition": "Applicant is a regular student currently enrolled in or admitted to an undergraduate (first year) or higher class, or professional course at a government or recognized institution located in Delhi.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "regular student in Delhi",
+    "enrolled in Delhi institution"
+   ],
+   "related_but_distinct": [
+    "x_is_regular_student_in_recognized_institution",
+    "x_enrolled_in_recognized_institution_higher_education"
+   ],
+   "verification": "Admission/enrollment certificate from a government or recognized institution in Delhi.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "regular student currently enrolled in or admitted to an undergraduate (first year) or higher class, or professional course at a government or recognized institution located in Delhi"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S13",
+    "S17"
+   ],
+   "text": "After taking admission in higher education institutions located in Delhi, application has to be submitted to the Residential Commissioner, Madhya Pradesh Bhawan, New Delhi."
+  },
+  {
+   "statement_ids": [
+    "S14",
+    "S18"
+   ],
+   "text": "The eligible students must submit the application in the prescribed Form-A through the concerned institution to the Special Commissioner, Madhya Pradesh."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Financial assistance is available for students from Madhya Pradesh who are pursuing higher education at institutions (universities and colleges) in Delhi."
+  },
+  {
+   "statement_ids": [
+    "S10",
+    "S11"
+   ],
+   "text": "Monthly rent: ₹1,000/- per month; Scholarship: ₹500/- per month; Water and electricity expenses: ₹100/- per month; One-time grant (at the time of admission): ₹2,000/-."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Payments are made into the bank accounts of the applicants."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "ambiguous",
+  "S16": "description",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "description"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "Statement contains only the word 'Appeal:' with no further eligibility meaning."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 7,
+   "eligibility_condition": 3,
+   "benefit": 4,
+   "application_instruction": 4,
+   "ambiguous": 1
+  }
+ },
+ "coverage": {
+  "statements": 19,
+  "classified": 19,
+  "condition_statements": 3,
+  "condition_statements_cited": 3,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4264,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:03:27",
+    "ok": true,
+    "input_tokens": 5559,
+    "output_tokens": 1304,
+    "latency_s": 14.12,
+    "attempts": 1,
+    "raw": "4264_extraction_1796200423797.json"
+   }
+  ],
+  "input_tokens": 5559,
+  "output_tokens": 1304,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 645,
+  "target_audience": 48,
+  "eligibility": 334,
+  "benefits": 456,
+  "application_process": 986
+ }
+}

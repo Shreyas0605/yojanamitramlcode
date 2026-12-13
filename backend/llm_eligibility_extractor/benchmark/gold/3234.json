@@ -1,0 +1,61 @@
+{"scheme_id": 3234, "annotator": "annotator-D",
+ "statements": {
+  "S1": "description", "S2": "description", "S3": "description", "S4": "description", "S5": "description", "S6": "description", "S7": "description",
+  "S8": "application_instruction", "S9": "application_instruction", "S10": "description", "S11": "description", "S12": "benefit",
+  "S13": "description", "S14": "description", "S15": "description", "S16": "description", "S17": "description",
+  "S18": "eligibility_condition", "S19": "eligibility_condition", "S20": "eligibility_condition", "S21": "eligibility_condition",
+  "S22": "description", "S23": "description", "S24": "description", "S25": "description", "S26": "description",
+  "S27": "eligibility_condition", "S28": "eligibility_condition", "S29": "exclusion",
+  "S30": "benefit", "S31": "benefit", "S32": "benefit", "S33": "benefit", "S34": "benefit",
+  "S35": "application_instruction", "S36": "application_instruction", "S37": "application_instruction",
+  "S38": "irrelevant", "S39": "application_instruction", "S40": "irrelevant", "S41": "application_instruction", "S42": "irrelevant", "S43": "application_instruction",
+  "S44": "application_instruction", "S45": "application_instruction", "S46": "application_instruction", "S47": "application_instruction",
+  "S48": "application_instruction", "S49": "application_instruction"
+ },
+ "conditions": [
+  {"id": "G1", "type": "inclusion", "statement_ids": ["S18"], "evidence_quote": "must be a citizen of India",
+   "concept": "applicant is an Indian citizen", "attribute_key": "is_citizen", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G2", "type": "inclusion", "statement_ids": ["S19"], "evidence_quote": "For the 2022 intake",
+   "concept": "applicant is applying in the 2022 intake (selects the 2022 age band)", "attribute_key": "custom:agnipath_intake_year", "operator": "equals", "value": 2022,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G3", "type": "inclusion", "statement_ids": ["S19"], "evidence_quote": "between 17.5 to 23 years",
+   "concept": "applicant's age for the 2022 intake", "attribute_key": "age", "operator": "between", "value": [17.5, 23],
+   "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G4", "type": "inclusion", "statement_ids": ["S20"], "evidence_quote": "For the subsequent intakes",
+   "concept": "applicant is applying in an intake after 2022 (selects the later age band)", "attribute_key": "custom:agnipath_intake_year", "operator": "greater_than", "value": 2022,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G5", "type": "inclusion", "statement_ids": ["S20"], "evidence_quote": "between 17.5 to 21 years",
+   "concept": "applicant's age for intakes after 2022", "attribute_key": "age", "operator": "between", "value": [17.5, 21],
+   "unit": "years", "negated": false, "applies_to": "applicant", "ambiguous": null},
+  {"id": "G6", "type": "inclusion", "statement_ids": ["S21", "S28"], "evidence_quote": "must fulfill the educational qualifications",
+   "concept": "applicant meets the educational qualification set by the service (Army/Navy/Air Force) for the category applied for", "attribute_key": "custom:meets_service_educational_qualification", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": "the qualification itself is not stated; it is as prescribed by the respective service/category"},
+  {"id": "G7", "type": "inclusion", "statement_ids": ["S21"], "evidence_quote": "physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force",
+   "concept": "applicant meets the physical standards set by the service applied to", "attribute_key": "custom:meets_service_physical_standards", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": "physical standards are not stated in the text"},
+  {"id": "G8", "type": "inclusion", "statement_ids": ["S21", "S27"], "evidence_quote": "physical and medical standards set by the Indian Army / Indian Navy / Indian Air Force",
+   "concept": "applicant meets the medical standards set by the service applied to (as applicable to the category/trade)", "attribute_key": "custom:meets_service_medical_standards", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": "medical standards are not stated in the text"},
+  {"id": "G9", "type": "exclusion", "statement_ids": ["S29"], "evidence_quote": "not the officer level",
+   "concept": "applicant seeks entry at officer level (scheme covers only soldier/jawan level)", "attribute_key": "custom:seeks_officer_level_entry", "operator": "is_true", "value": null,
+   "unit": null, "negated": false, "applies_to": "applicant", "ambiguous": null}
+ ],
+ "logic": {"op": "AND", "items": [
+   "G1",
+   {"op": "OR", "items": [
+     {"op": "AND", "items": ["G2", "G3"]},
+     {"op": "AND", "items": ["G4", "G5"]}
+   ]},
+   "G6", "G7", "G8",
+   {"op": "NOT", "items": ["G9"]}
+ ]},
+ "custom_attributes": [
+  {"key": "custom:agnipath_intake_year", "definition": "Year of the Agnipath intake/recruitment cycle the applicant is applying for", "data_type": "integer", "unit": null, "values": null},
+  {"key": "custom:meets_service_educational_qualification", "definition": "Applicant fulfils the educational qualification prescribed by the respective service (Army/Navy/Air Force) for the category applied for", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:meets_service_physical_standards", "definition": "Applicant meets the physical standards prescribed by the respective service", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:meets_service_medical_standards", "definition": "Applicant meets the medical standards/eligibility conditions prescribed by the respective service for the category/trade", "data_type": "boolean", "unit": null, "values": null},
+  {"key": "custom:seeks_officer_level_entry", "definition": "Applicant is seeking entry at officer level rather than soldier (jawan) level", "data_type": "boolean", "unit": null, "values": null}
+ ],
+ "notes": "Age band depends on the intake: 17.5-23 for 2022, 17.5-21 for later intakes. Educational, physical and medical standards are delegated to the services (S21, S27, S28) and not specified, so marked ambiguous. S29 scope (jawan level only) encoded as an exclusion. Parental signature for under-18s (S9) and acceptance of terms (S8) are enrolment procedure; post-service regular-cadre selection (S11, S13-S16, S24-S26) is description."
+}

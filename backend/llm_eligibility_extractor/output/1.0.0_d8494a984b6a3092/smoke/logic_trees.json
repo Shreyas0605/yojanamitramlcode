@@ -1,0 +1,20 @@
+[
+ {
+  "scheme_id": 3707,
+  "logic_tree": {
+   "node_id": "N1",
+   "op": "AND",
+   "children": [
+    {
+     "condition_id": "C1"
+    },
+    {
+     "condition_id": "C2"
+    },
+    {
+     "condition_id": "C3"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,206 @@
+{
+ "catalogue_sha256": "d8494a984b6a30922e0ce9381be2a627900905449e691cc266ed5cf2baafe2b5",
+ "seed": 2026,
+ "sample": [
+  {
+   "scheme_id": 1835,
+   "stratum": "simple",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 1445,
+   "stratum": "simple",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 1468,
+   "stratum": "simple",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2555,
+   "stratum": "simple",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3977,
+   "stratum": "simple",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 1053,
+   "stratum": "simple",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 4158,
+   "stratum": "long_complex",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 4338,
+   "stratum": "long_complex",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 79,
+   "stratum": "long_complex",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3143,
+   "stratum": "long_complex",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3152,
+   "stratum": "long_complex",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3883,
+   "stratum": "long_complex",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2596,
+   "stratum": "exclusions",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 2829,
+   "stratum": "exclusions",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 1757,
+   "stratum": "exclusions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 733,
+   "stratum": "exclusions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2593,
+   "stratum": "exclusions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 817,
+   "stratum": "exclusions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3144,
+   "stratum": "exceptions",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 3579,
+   "stratum": "exceptions",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 2700,
+   "stratum": "exceptions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3018,
+   "stratum": "exceptions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 6,
+   "stratum": "exceptions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 1108,
+   "stratum": "exceptions",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3707,
+   "stratum": "nested_or",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 2059,
+   "stratum": "nested_or",
+   "split": "dev"
+  },
+  {
+   "scheme_id": 1328,
+   "stratum": "nested_or",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 1309,
+   "stratum": "nested_or",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 1926,
+   "stratum": "nested_or",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2747,
+   "stratum": "nested_or",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2333,
+   "stratum": "custom_requirements",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 581,
+   "stratum": "custom_requirements",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3114,
+   "stratum": "custom_requirements",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 758,
+   "stratum": "custom_requirements",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 605,
+   "stratum": "custom_requirements",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2195,
+   "stratum": "ambiguous",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 1643,
+   "stratum": "ambiguous",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3893,
+   "stratum": "ambiguous",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 2159,
+   "stratum": "ambiguous",
+   "split": "eval"
+  },
+  {
+   "scheme_id": 3234,
+   "stratum": "ambiguous",
+   "split": "eval"
+  }
+ ]
+}

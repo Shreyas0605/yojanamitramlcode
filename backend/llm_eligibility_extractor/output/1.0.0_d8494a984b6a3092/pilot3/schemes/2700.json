@@ -1,0 +1,47 @@
+{
+ "scheme_id": 2700,
+ "scheme_name": "One-time and Annual Financial Grant to Soldiers Awarded with Gallantry Medals",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "provider: nvidia failed after 9 attempts: RateLimitError: Error code: 429"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "provider failure"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 22,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "providers": []
+ },
+ "source_sections": {
+  "description": 476,
+  "target_audience": 48,
+  "eligibility": 559,
+  "exclusions": 6,
+  "benefits": 183,
+  "application_process": 2003
+ }
+}

@@ -1,0 +1,3479 @@
+{
+ "existing_standard": [
+  {
+   "key": "date_of_birth",
+   "label": "Date of birth",
+   "data_type": "date",
+   "unit": null,
+   "question": "What is your date of birth?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "pin_code",
+   "label": "PIN code",
+   "data_type": "text",
+   "unit": null,
+   "question": "What is your PIN code?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "address",
+   "label": "Residential address",
+   "data_type": "text",
+   "unit": null,
+   "question": "What is your residential address?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "age",
+   "label": "Age",
+   "data_type": "int",
+   "unit": "years",
+   "question": "How old are you (in completed years)?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "gender",
+   "label": "Gender",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your gender?",
+   "category": "personal",
+   "values": [
+    {
+     "value": "male",
+     "label": "Male",
+     "synonyms": [
+      "m",
+      "man",
+      "men",
+      "boy",
+      "boys"
+     ]
+    },
+    {
+     "value": "female",
+     "label": "Female",
+     "synonyms": [
+      "f",
+      "woman",
+      "women",
+      "girl",
+      "girls",
+      "lady",
+      "ladies"
+     ]
+    },
+    {
+     "value": "transgender",
+     "label": "Transgender",
+     "synonyms": [
+      "tg",
+      "third gender",
+      "trans",
+      "transgender person"
+     ]
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "marital_status",
+   "label": "Marital status",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your marital status?",
+   "category": "personal",
+   "values": [
+    {
+     "value": "never_married",
+     "label": "Single (unmarried)",
+     "synonyms": [
+      "unmarried",
+      "never married",
+      "single",
+      "not married",
+      "bachelor",
+      "spinster"
+     ]
+    },
+    {
+     "value": "married",
+     "label": "Married",
+     "synonyms": [
+      "remarried"
+     ]
+    },
+    {
+     "value": "married_single_parent",
+     "label": "Married, single parent",
+     "synonyms": [
+      "married but single",
+      "married single parent",
+      "married, single parent"
+     ]
+    },
+    {
+     "value": "widowed",
+     "label": "Widowed",
+     "synonyms": [
+      "widow",
+      "widower"
+     ]
+    },
+    {
+     "value": "divorced",
+     "label": "Divorced",
+     "synonyms": [
+      "divorcee"
+     ]
+    },
+    {
+     "value": "separated",
+     "label": "Separated",
+     "synonyms": [
+      "judicially separated"
+     ]
+    },
+    {
+     "value": "abandoned",
+     "label": "Abandoned / Deserted",
+     "synonyms": [
+      "deserted",
+      "abandoned",
+      "destitute woman"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_widow",
+   "label": "Widow / widower",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a widow or widower?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_single_woman",
+   "label": "Widow / single woman",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a widow, divorced, separated or otherwise single woman?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_transgender",
+   "label": "Transgender",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a transgender person?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_senior_citizen",
+   "label": "Senior citizen (60+)",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you 60 years of age or older?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_minor",
+   "label": "Below 18 years",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you below 18 years of age?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_citizen",
+   "label": "Indian citizen",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a citizen of India?",
+   "category": "personal",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_orphan",
+   "label": "Orphan",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you an orphan (both parents deceased)?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "social_category",
+   "label": "Social category",
+   "data_type": "enum",
+   "unit": null,
+   "question": "Which social category do you belong to?",
+   "category": "social",
+   "values": [
+    {
+     "value": "general",
+     "label": "General",
+     "synonyms": [
+      "gen",
+      "open",
+      "unreserved",
+      "general category",
+      "oc",
+      "ur"
+     ]
+    },
+    {
+     "value": "obc",
+     "label": "OBC",
+     "synonyms": [
+      "other backward class",
+      "other backward classes",
+      "bc",
+      "backward class",
+      "backward classes",
+      "obc-i",
+      "obc i",
+      "sebc"
+     ]
+    },
+    {
+     "value": "obc_ii",
+     "label": "OBC-II",
+     "synonyms": [
+      "obc ii",
+      "obc-2",
+      "obc 2"
+     ]
+    },
+    {
+     "value": "sc",
+     "label": "SC",
+     "synonyms": [
+      "scheduled caste",
+      "scheduled castes",
+      "dalit"
+     ]
+    },
+    {
+     "value": "st",
+     "label": "ST",
+     "synonyms": [
+      "scheduled tribe",
+      "scheduled tribes",
+      "adivasi"
+     ]
+    },
+    {
+     "value": "nt",
+     "label": "NT (Nomadic Tribe)",
+     "synonyms": [
+      "nomadic tribe",
+      "nomadic tribes",
+      "nt nomadic tribe"
+     ]
+    },
+    {
+     "value": "vjnt",
+     "label": "VJNT",
+     "synonyms": [
+      "vimukta jati",
+      "vjnt"
+     ]
+    },
+    {
+     "value": "dnc",
+     "label": "DNC",
+     "synonyms": [
+      "denotified",
+      "denotified tribe",
+      "dnt"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "sub_caste",
+   "label": "Caste / sub-caste name",
+   "data_type": "text",
+   "unit": null,
+   "question": "What is the name of your caste or sub-caste?",
+   "category": "social",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_ews",
+   "label": "Economically Weaker Section (EWS)",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you belong to the Economically Weaker Section (EWS) category?",
+   "category": "social",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_tribal",
+   "label": "Tribal community",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you belong to a tribal (Scheduled Tribe) community?",
+   "category": "social",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "religion",
+   "label": "Religion",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your religion?",
+   "category": "social",
+   "values": [
+    {
+     "value": "hindu",
+     "label": "Hindu",
+     "synonyms": [
+      "hinduism"
+     ]
+    },
+    {
+     "value": "muslim",
+     "label": "Muslim",
+     "synonyms": [
+      "islam",
+      "muslims"
+     ]
+    },
+    {
+     "value": "christian",
+     "label": "Christian",
+     "synonyms": [
+      "christianity",
+      "christians"
+     ]
+    },
+    {
+     "value": "sikh",
+     "label": "Sikh",
+     "synonyms": [
+      "sikhism",
+      "sikhs"
+     ]
+    },
+    {
+     "value": "buddhist",
+     "label": "Buddhist",
+     "synonyms": [
+      "buddhism",
+      "neo-buddhist",
+      "neo buddhist",
+      "buddhists"
+     ]
+    },
+    {
+     "value": "jain",
+     "label": "Jain",
+     "synonyms": [
+      "jainism",
+      "jains"
+     ]
+    },
+    {
+     "value": "parsi",
+     "label": "Parsi",
+     "synonyms": [
+      "zoroastrian",
+      "parsis"
+     ]
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_minority",
+   "label": "Religious minority",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you belong to a notified religious minority (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?",
+   "category": "social",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "state",
+   "label": "State of residence",
+   "data_type": "enum",
+   "unit": null,
+   "question": "Which state or union territory do you live in?",
+   "category": "location",
+   "values": [
+    {
+     "value": "andhra_pradesh",
+     "label": "Andhra Pradesh",
+     "synonyms": [
+      "ap",
+      "andhra"
+     ]
+    },
+    {
+     "value": "arunachal_pradesh",
+     "label": "Arunachal Pradesh",
+     "synonyms": [
+      "ar",
+      "arunachal"
+     ]
+    },
+    {
+     "value": "assam",
+     "label": "Assam",
+     "synonyms": [
+      "as"
+     ]
+    },
+    {
+     "value": "bihar",
+     "label": "Bihar",
+     "synonyms": [
+      "br"
+     ]
+    },
+    {
+     "value": "chhattisgarh",
+     "label": "Chhattisgarh",
+     "synonyms": [
+      "cg",
+      "ct",
+      "chattisgarh"
+     ]
+    },
+    {
+     "value": "goa",
+     "label": "Goa",
+     "synonyms": [
+      "ga"
+     ]
+    },
+    {
+     "value": "gujarat",
+     "label": "Gujarat",
+     "synonyms": [
+      "gj"
+     ]
+    },
+    {
+     "value": "haryana",
+     "label": "Haryana",
+     "synonyms": [
+      "hr"
+     ]
+    },
+    {
+     "value": "himachal_pradesh",
+     "label": "Himachal Pradesh",
+     "synonyms": [
+      "hp",
+      "himachal"
+     ]
+    },
+    {
+     "value": "jharkhand",
+     "label": "Jharkhand",
+     "synonyms": [
+      "jh"
+     ]
+    },
+    {
+     "value": "karnataka",
+     "label": "Karnataka",
+     "synonyms": [
+      "ka"
+     ]
+    },
+    {
+     "value": "kerala",
+     "label": "Kerala",
+     "synonyms": [
+      "kl"
+     ]
+    },
+    {
+     "value": "madhya_pradesh",
+     "label": "Madhya Pradesh",
+     "synonyms": [
+      "mp"
+     ]
+    },
+    {
+     "value": "maharashtra",
+     "label": "Maharashtra",
+     "synonyms": [
+      "mh"
+     ]
+    },
+    {
+     "value": "manipur",
+     "label": "Manipur",
+     "synonyms": [
+      "mn"
+     ]
+    },
+    {
+     "value": "meghalaya",
+     "label": "Meghalaya",
+     "synonyms": [
+      "ml"
+     ]
+    },
+    {
+     "value": "mizoram",
+     "label": "Mizoram",
+     "synonyms": [
+      "mz"
+     ]
+    },
+    {
+     "value": "nagaland",
+     "label": "Nagaland",
+     "synonyms": [
+      "nl"
+     ]
+    },
+    {
+     "value": "odisha",
+     "label": "Odisha",
+     "synonyms": [
+      "od",
+      "or",
+      "orissa"
+     ]
+    },
+    {
+     "value": "punjab",
+     "label": "Punjab",
+     "synonyms": [
+      "pb"
+     ]
+    },
+    {
+     "value": "rajasthan",
+     "label": "Rajasthan",
+     "synonyms": [
+      "rj"
+     ]
+    },
+    {
+     "value": "sikkim",
+     "label": "Sikkim",
+     "synonyms": [
+      "sk"
+     ]
+    },
+    {
+     "value": "tamil_nadu",
+     "label": "Tamil Nadu",
+     "synonyms": [
+      "tn",
+      "tamilnadu"
+     ]
+    },
+    {
+     "value": "telangana",
+     "label": "Telangana",
+     "synonyms": [
+      "ts",
+      "tg"
+     ]
+    },
+    {
+     "value": "tripura",
+     "label": "Tripura",
+     "synonyms": [
+      "tr"
+     ]
+    },
+    {
+     "value": "uttar_pradesh",
+     "label": "Uttar Pradesh",
+     "synonyms": [
+      "up"
+     ]
+    },
+    {
+     "value": "uttarakhand",
+     "label": "Uttarakhand",
+     "synonyms": [
+      "uk",
+      "ut",
+      "uttaranchal"
+     ]
+    },
+    {
+     "value": "west_bengal",
+     "label": "West Bengal",
+     "synonyms": [
+      "wb",
+      "bengal"
+     ]
+    },
+    {
+     "value": "andaman_nicobar",
+     "label": "Andaman & Nicobar Islands",
+     "synonyms": [
+      "an",
+      "andaman and nicobar islands",
+      "andaman and nicobar",
+      "andaman & nicobar"
+     ]
+    },
+    {
+     "value": "chandigarh",
+     "label": "Chandigarh",
+     "synonyms": [
+      "ch"
+     ]
+    },
+    {
+     "value": "dnh_dd",
+     "label": "Dadra & Nagar Haveli and Daman & Diu",
+     "synonyms": [
+      "dn",
+      "dd",
+      "dadra and nagar haveli",
+      "daman and diu",
+      "dadra and nagar haveli and daman and diu",
+      "daman & diu",
+      "dadra & nagar haveli"
+     ]
+    },
+    {
+     "value": "delhi",
+     "label": "Delhi",
+     "synonyms": [
+      "dl",
+      "nct of delhi",
+      "new delhi",
+      "national capital territory of delhi"
+     ]
+    },
+    {
+     "value": "jammu_kashmir",
+     "label": "Jammu & Kashmir",
+     "synonyms": [
+      "jk",
+      "j&k",
+      "jammu and kashmir"
+     ]
+    },
+    {
+     "value": "ladakh",
+     "label": "Ladakh",
+     "synonyms": [
+      "la"
+     ]
+    },
+    {
+     "value": "lakshadweep",
+     "label": "Lakshadweep",
+     "synonyms": [
+      "ld"
+     ]
+    },
+    {
+     "value": "puducherry",
+     "label": "Puducherry",
+     "synonyms": [
+      "py",
+      "pondicherry"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "district",
+   "label": "District",
+   "data_type": "text",
+   "unit": null,
+   "question": "Which district do you live in?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "block_taluk",
+   "label": "Block / taluk",
+   "data_type": "text",
+   "unit": null,
+   "question": "Which block or taluk do you live in?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "residence_area",
+   "label": "Area type",
+   "data_type": "enum",
+   "unit": null,
+   "question": "Do you live in a rural, urban or semi-urban area?",
+   "category": "location",
+   "values": [
+    {
+     "value": "urban",
+     "label": "Urban",
+     "synonyms": [
+      "city",
+      "town",
+      "urban area"
+     ]
+    },
+    {
+     "value": "rural",
+     "label": "Rural",
+     "synonyms": [
+      "village",
+      "rural area"
+     ]
+    },
+    {
+     "value": "semi_urban",
+     "label": "Semi-Urban",
+     "synonyms": [
+      "semi urban",
+      "semi-urban",
+      "peri-urban"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_senior_citizen_at_home",
+   "label": "Senior citizen at home",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Does your household include a senior citizen?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_rural",
+   "label": "Lives in a rural area",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you live in a rural area (village)?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_urban",
+   "label": "Lives in an urban area",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you live in an urban area (town or city)?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_domicile_of_state",
+   "label": "Permanent resident (domicile) of state",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a permanent resident (domicile) of the state you live in?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_domicile_certificate",
+   "label": "Domicile certificate",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a domicile / residence certificate for your state?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "years_in_state",
+   "label": "Years lived in current state",
+   "data_type": "int",
+   "unit": "years",
+   "question": "For how many years have you lived in your current state?",
+   "category": "location",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "annual_income",
+   "label": "Personal annual income",
+   "data_type": "int",
+   "unit": "₹ per year",
+   "question": "What is your own annual income (in rupees)?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "annual_family_income",
+   "label": "Annual family income",
+   "data_type": "int",
+   "unit": "₹ per year",
+   "question": "What is your family's total annual income from all sources (in rupees)?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "income_slab",
+   "label": "Family income range",
+   "data_type": "enum",
+   "unit": null,
+   "question": "Which range does your family's annual income fall in?",
+   "category": "economic",
+   "values": [
+    {
+     "value": "below_1l",
+     "label": "Below ₹1 Lakh",
+     "synonyms": [
+      "below 1 lakh",
+      "below rs 1 lakh",
+      "below 1l"
+     ]
+    },
+    {
+     "value": "1l_2_5l",
+     "label": "₹1L–2.5L",
+     "synonyms": [
+      "1-2.5 lakhs",
+      "1-2.5 lakh",
+      "1l-2.5l"
+     ]
+    },
+    {
+     "value": "1l_3l",
+     "label": "₹1L–3L",
+     "synonyms": [
+      "1l-3l",
+      "1-3 lakh",
+      "1-3 lakhs"
+     ]
+    },
+    {
+     "value": "3l_5l",
+     "label": "₹3L–5L",
+     "synonyms": [
+      "3l-5l",
+      "3-5 lakh",
+      "3-5 lakhs"
+     ]
+    },
+    {
+     "value": "5l_8l",
+     "label": "₹5L–8L",
+     "synonyms": [
+      "5l-8l",
+      "5-8 lakh",
+      "5-8 lakhs"
+     ]
+    },
+    {
+     "value": "above_8l",
+     "label": "Above ₹8 Lakh",
+     "synonyms": [
+      "above 8 lakh",
+      "above rs 8 lakh",
+      "above 8l"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_bpl",
+   "label": "Below Poverty Line (BPL)",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Is your family classified as Below Poverty Line (BPL)?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_ration_card",
+   "label": "Has a ration card",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Does your family have a ration card?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "ration_card_type",
+   "label": "Ration card type",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What type of ration card does your family have?",
+   "category": "economic",
+   "values": [
+    {
+     "value": "apl",
+     "label": "APL",
+     "synonyms": [
+      "above poverty line"
+     ]
+    },
+    {
+     "value": "bpl",
+     "label": "BPL",
+     "synonyms": [
+      "below poverty line"
+     ]
+    },
+    {
+     "value": "aay",
+     "label": "Antyodaya (AAY)",
+     "synonyms": [
+      "antyodaya",
+      "aay",
+      "antyodaya anna yojana"
+     ]
+    },
+    {
+     "value": "phh",
+     "label": "Priority Household",
+     "synonyms": [
+      "priority household",
+      "phh",
+      "nfsa"
+     ]
+    },
+    {
+     "value": "none",
+     "label": "No ration card",
+     "synonyms": [
+      "none",
+      "no card"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_bank_account",
+   "label": "Has a bank account",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a bank account in your own name?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "aadhaar_bank_linked",
+   "label": "Bank account linked (seeded) with Aadhaar",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Is your bank account linked (seeded) with your Aadhaar number?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_aadhaar",
+   "label": "Has Aadhaar",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have an Aadhaar card?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_income_certificate",
+   "label": "Has an income certificate",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a valid income certificate?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_income_tax_payer",
+   "label": "Pays income tax",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you pay income tax?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "family_member_income_tax_payer",
+   "label": "Family member pays income tax",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Does any member of your family pay income tax?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "loan_default_history",
+   "label": "Has defaulted on a loan",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Have you ever been declared a defaulter on a bank loan?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_pucca_house",
+   "label": "Owns a pucca house",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you or your family own a pucca (permanent) house?",
+   "category": "property",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "house_type",
+   "label": "House type",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What type of house do you live in?",
+   "category": "property",
+   "values": [
+    {
+     "value": "kutcha",
+     "label": "Kutcha (temporary/thatched)",
+     "synonyms": [
+      "kutcha",
+      "kachha",
+      "temporary",
+      "thatched"
+     ]
+    },
+    {
+     "value": "semi_permanent",
+     "label": "Semi-permanent",
+     "synonyms": [
+      "semi-permanent",
+      "semi pucca",
+      "semi-pucca"
+     ]
+    },
+    {
+     "value": "pucca",
+     "label": "Pucca (permanent)",
+     "synonyms": [
+      "pucca",
+      "permanent",
+      "pakka"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "owns_agricultural_land",
+   "label": "Owns agricultural land",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you or your family own agricultural land?",
+   "category": "property",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "land_size_acres",
+   "label": "Agricultural land size",
+   "data_type": "float",
+   "unit": "acres",
+   "question": "How much agricultural land do you own (in acres)?",
+   "category": "property",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_landless",
+   "label": "Landless",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you landless (no agricultural land at all)?",
+   "category": "property",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_tractor",
+   "label": "Owns a tractor",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you own a tractor?",
+   "category": "property",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "occupation",
+   "label": "Occupation",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your main occupation?",
+   "category": "occupation",
+   "values": [
+    {
+     "value": "farmer",
+     "label": "Farmer",
+     "synonyms": [
+      "farmers",
+      "agriculturist",
+      "cultivator",
+      "kisan"
+     ]
+    },
+    {
+     "value": "agricultural_labourer",
+     "label": "Agricultural Labourer",
+     "synonyms": [
+      "farm labourer",
+      "agricultural labour",
+      "agricultural labor",
+      "agricultural worker",
+      "farm worker"
+     ]
+    },
+    {
+     "value": "self_employed",
+     "label": "Self-Employed",
+     "synonyms": [
+      "self employed"
+     ]
+    },
+    {
+     "value": "private_employee",
+     "label": "Private Employee",
+     "synonyms": [
+      "private job",
+      "salaried",
+      "private sector employee"
+     ]
+    },
+    {
+     "value": "government_employee",
+     "label": "Government Employee",
+     "synonyms": [
+      "govt employee",
+      "government servant",
+      "government_employee",
+      "public servant",
+      "govt servant",
+      "state government employee",
+      "central government employee"
+     ]
+    },
+    {
+     "value": "business_owner",
+     "label": "Business Owner",
+     "synonyms": [
+      "entrepreneur",
+      "business",
+      "businessman",
+      "trader"
+     ]
+    },
+    {
+     "value": "daily_wage_worker",
+     "label": "Daily Wage Worker",
+     "synonyms": [
+      "daily wage",
+      "daily wager",
+      "labourer",
+      "casual labourer",
+      "unorganised worker",
+      "unorganized worker"
+     ]
+    },
+    {
+     "value": "construction_worker",
+     "label": "Construction Worker",
+     "synonyms": [
+      "construction_worker",
+      "building worker",
+      "building and construction worker"
+     ]
+    },
+    {
+     "value": "student",
+     "label": "Student",
+     "synonyms": [
+      "students"
+     ]
+    },
+    {
+     "value": "homemaker",
+     "label": "Homemaker",
+     "synonyms": [
+      "housewife",
+      "home maker"
+     ]
+    },
+    {
+     "value": "unemployed",
+     "label": "Unemployed",
+     "synonyms": [
+      "jobless",
+      "job seeker"
+     ]
+    },
+    {
+     "value": "retired",
+     "label": "Retired",
+     "synonyms": [
+      "pensioner"
+     ]
+    },
+    {
+     "value": "artisan",
+     "label": "Artisan / Craftsperson",
+     "synonyms": [
+      "craftsperson",
+      "craftsman",
+      "artisans",
+      "handicraft artisan"
+     ]
+    },
+    {
+     "value": "fisherman",
+     "label": "Fisherman",
+     "synonyms": [
+      "fisher",
+      "fisherfolk",
+      "fishermen",
+      "fisher folk",
+      "fish farmer"
+     ]
+    },
+    {
+     "value": "weaver",
+     "label": "Weaver",
+     "synonyms": [
+      "handloom weaver",
+      "weavers"
+     ]
+    },
+    {
+     "value": "street_vendor",
+     "label": "Street Vendor",
+     "synonyms": [
+      "vendor",
+      "hawker",
+      "street vendors"
+     ]
+    },
+    {
+     "value": "domestic_worker",
+     "label": "Domestic Worker",
+     "synonyms": [
+      "domestic help",
+      "maid"
+     ]
+    },
+    {
+     "value": "driver",
+     "label": "Driver",
+     "synonyms": [
+      "auto driver",
+      "taxi driver",
+      "drivers"
+     ]
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "employment_status",
+   "label": "Employment status",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your current employment status?",
+   "category": "occupation",
+   "values": [
+    {
+     "value": "full_time",
+     "label": "Full-Time Employed",
+     "synonyms": [
+      "full-time employed",
+      "full time",
+      "employed",
+      "full-time"
+     ]
+    },
+    {
+     "value": "part_time",
+     "label": "Part-Time Employed",
+     "synonyms": [
+      "part-time employed",
+      "part time",
+      "part-time"
+     ]
+    },
+    {
+     "value": "self_employed",
+     "label": "Self-Employed",
+     "synonyms": [
+      "self employed"
+     ]
+    },
+    {
+     "value": "unemployed",
+     "label": "Unemployed",
+     "synonyms": []
+    },
+    {
+     "value": "student",
+     "label": "Student",
+     "synonyms": []
+    },
+    {
+     "value": "retired",
+     "label": "Retired",
+     "synonyms": []
+    },
+    {
+     "value": "homemaker",
+     "label": "Homemaker",
+     "synonyms": [
+      "housewife"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "work_sector",
+   "label": "Work sector",
+   "data_type": "enum",
+   "unit": null,
+   "question": "Which sector do you work in?",
+   "category": "occupation",
+   "values": [
+    {
+     "value": "government",
+     "label": "Government",
+     "synonyms": [
+      "public sector",
+      "government sector"
+     ]
+    },
+    {
+     "value": "private",
+     "label": "Private",
+     "synonyms": [
+      "private sector"
+     ]
+    },
+    {
+     "value": "unorganised",
+     "label": "Unorganised / informal",
+     "synonyms": [
+      "informal",
+      "unorganised sector",
+      "unorganized"
+     ]
+    },
+    {
+     "value": "agriculture",
+     "label": "Agriculture",
+     "synonyms": [
+      "farming",
+      "agricultural"
+     ]
+    },
+    {
+     "value": "not_working",
+     "label": "Not working",
+     "synonyms": [
+      "not employed",
+      "not applicable"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_student",
+   "label": "Currently a student",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you currently studying (enrolled as a student)?",
+   "category": "education",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_farmer",
+   "label": "Farmer",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a farmer (do you cultivate land)?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_tenant_farmer",
+   "label": "Tenant farmer / sharecropper",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you cultivate land taken on lease or as a sharecropper?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_agricultural_labourer",
+   "label": "Agricultural labourer",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work as an agricultural labourer on others' farms?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_government_employee",
+   "label": "Government employee",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a government employee (central, state or public sector)?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "govt_employee_in_family",
+   "label": "Government employee in family",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Is any member of your family a government employee?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_self_employed",
+   "label": "Self-employed",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you self-employed or running your own business?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_unemployed",
+   "label": "Unemployed",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you currently unemployed?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_construction_worker",
+   "label": "Construction worker",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work as a building or construction worker?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_bocw_registered",
+   "label": "Registered construction worker (BOCW)",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you registered with the Building & Other Construction Workers (BOCW) welfare board?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_industrial_worker",
+   "label": "Industrial / factory worker",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work in a factory or other industrial establishment?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_fisherman",
+   "label": "Fisher",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you earn your living from fishing?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_artisan",
+   "label": "Artisan / craftsperson",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work as an artisan or craftsperson?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_weaver",
+   "label": "Weaver",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work as a weaver (handloom or powerloom)?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_artist",
+   "label": "Artist / performer",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a practising artist or performer (art, music, dance, theatre)?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_street_vendor",
+   "label": "Street vendor",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work as a street vendor or hawker?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_vending_certificate",
+   "label": "Street vending certificate",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a street vending certificate or ID card issued by your local body?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_daily_wage_worker",
+   "label": "Daily wage / unorganised worker",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you work as a daily wage or unorganised-sector worker?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_migrant_worker",
+   "label": "Migrant worker",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a migrant worker (working away from your home state/district)?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_shg_member",
+   "label": "Self-help group member",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a member of a Self-Help Group (SHG)?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_woman_entrepreneur",
+   "label": "Woman entrepreneur",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you own or run a business as a woman entrepreneur?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_pensioner",
+   "label": "Receives a pension",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you currently receiving any pension?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "applies_as_organisation",
+   "label": "Applying for an organisation",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you applying on behalf of an organisation — such as a company, startup, NGO, cooperative, school, institution or government body — rather than as an individual?",
+   "category": "occupation",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_ex_serviceman_or_dependent",
+   "label": "Ex-serviceman or dependant",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you an ex-serviceman or a dependant of an ex-serviceman?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_freedom_fighter_or_dependent",
+   "label": "Freedom fighter or dependant",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a freedom fighter or a dependant of a freedom fighter?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "father_occupation",
+   "label": "Father's occupation",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your father's occupation?",
+   "category": "family",
+   "values": [
+    {
+     "value": "farmer",
+     "label": "Farmer",
+     "synonyms": []
+    },
+    {
+     "value": "agricultural_labourer",
+     "label": "Agricultural Labourer",
+     "synonyms": []
+    },
+    {
+     "value": "government_employee",
+     "label": "Government Employee",
+     "synonyms": [
+      "govt employee"
+     ]
+    },
+    {
+     "value": "private_employee",
+     "label": "Private Employee",
+     "synonyms": []
+    },
+    {
+     "value": "self_employed",
+     "label": "Self-Employed",
+     "synonyms": []
+    },
+    {
+     "value": "daily_wage_worker",
+     "label": "Daily Wage Worker",
+     "synonyms": []
+    },
+    {
+     "value": "homemaker",
+     "label": "Homemaker",
+     "synonyms": []
+    },
+    {
+     "value": "deceased_na",
+     "label": "Deceased / Not Applicable",
+     "synonyms": [
+      "deceased",
+      "not applicable",
+      "na"
+     ]
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "mother_occupation",
+   "label": "Mother's occupation",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your mother's occupation?",
+   "category": "family",
+   "values": [
+    {
+     "value": "farmer",
+     "label": "Farmer",
+     "synonyms": []
+    },
+    {
+     "value": "agricultural_labourer",
+     "label": "Agricultural Labourer",
+     "synonyms": []
+    },
+    {
+     "value": "government_employee",
+     "label": "Government Employee",
+     "synonyms": [
+      "govt employee"
+     ]
+    },
+    {
+     "value": "private_employee",
+     "label": "Private Employee",
+     "synonyms": []
+    },
+    {
+     "value": "self_employed",
+     "label": "Self-Employed",
+     "synonyms": []
+    },
+    {
+     "value": "daily_wage_worker",
+     "label": "Daily Wage Worker",
+     "synonyms": []
+    },
+    {
+     "value": "homemaker",
+     "label": "Homemaker",
+     "synonyms": []
+    },
+    {
+     "value": "deceased_na",
+     "label": "Deceased / Not Applicable",
+     "synonyms": [
+      "deceased",
+      "not applicable",
+      "na"
+     ]
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "education_level",
+   "label": "Education level",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What is your highest education level (or the level you are currently studying at)?",
+   "category": "education",
+   "values": [
+    {
+     "value": "none",
+     "label": "No Formal Education",
+     "synonyms": [
+      "no formal education",
+      "illiterate",
+      "no education",
+      "nil"
+     ]
+    },
+    {
+     "value": "primary",
+     "label": "Primary (1st-5th)",
+     "synonyms": [
+      "primary",
+      "5th",
+      "class 5",
+      "5th pass",
+      "primary school"
+     ]
+    },
+    {
+     "value": "upper_primary",
+     "label": "Upper Primary (6th-8th)",
+     "synonyms": [
+      "upper primary",
+      "middle school",
+      "8th",
+      "class 8",
+      "8th pass",
+      "6th-8th"
+     ]
+    },
+    {
+     "value": "secondary",
+     "label": "Secondary (10th Pass)",
+     "synonyms": [
+      "10th",
+      "10th pass",
+      "class 10",
+      "sslc",
+      "matric",
+      "matriculation",
+      "secondary",
+      "high school",
+      "x"
+     ]
+    },
+    {
+     "value": "higher_secondary",
+     "label": "Higher Secondary (12th Pass)",
+     "synonyms": [
+      "12th",
+      "12th pass",
+      "class 12",
+      "puc",
+      "hsc",
+      "intermediate",
+      "higher secondary",
+      "senior secondary",
+      "xii",
+      "plus two",
+      "+2"
+     ]
+    },
+    {
+     "value": "diploma",
+     "label": "Diploma / ITI",
+     "synonyms": [
+      "diploma",
+      "iti",
+      "polytechnic",
+      "diploma iti"
+     ]
+    },
+    {
+     "value": "graduate",
+     "label": "Graduation (UG)",
+     "synonyms": [
+      "graduate",
+      "graduation",
+      "ug",
+      "undergraduate",
+      "under graduate",
+      "bachelor",
+      "bachelors",
+      "degree",
+      "bachelor's degree",
+      "graduation ug"
+     ]
+    },
+    {
+     "value": "postgraduate",
+     "label": "Post Graduation (PG)",
+     "synonyms": [
+      "postgraduate",
+      "post graduate",
+      "post graduation",
+      "pg",
+      "masters",
+      "master's degree",
+      "master",
+      "post graduation pg"
+     ]
+    },
+    {
+     "value": "doctorate",
+     "label": "PhD / Doctorate",
+     "synonyms": [
+      "phd",
+      "ph.d",
+      "doctorate",
+      "phd doctorate",
+      "doctoral"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "education_status",
+   "label": "Education status",
+   "data_type": "enum",
+   "unit": null,
+   "question": "Are you currently studying?",
+   "category": "education",
+   "values": [
+    {
+     "value": "pursuing",
+     "label": "Currently Studying",
+     "synonyms": [
+      "currently studying",
+      "studying",
+      "enrolled",
+      "pursuing",
+      "student"
+     ]
+    },
+    {
+     "value": "completed",
+     "label": "Passed Out",
+     "synonyms": [
+      "passed out",
+      "passed",
+      "completed",
+      "graduated"
+     ]
+    },
+    {
+     "value": "dropped_out",
+     "label": "Dropped Out",
+     "synonyms": [
+      "dropped out",
+      "dropout",
+      "discontinued"
+     ]
+    },
+    {
+     "value": "never_enrolled",
+     "label": "Never Enrolled",
+     "synonyms": [
+      "never enrolled",
+      "never attended"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "current_course",
+   "label": "Current course",
+   "data_type": "text",
+   "unit": null,
+   "question": "Which course are you currently studying (e.g. B.Tech CSE, B.Com, BSc Nursing)?",
+   "category": "education",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "institution_type",
+   "label": "Institution type",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What type of institution are you studying in?",
+   "category": "education",
+   "values": [
+    {
+     "value": "government",
+     "label": "Government",
+     "synonyms": [
+      "govt",
+      "government institution",
+      "public"
+     ]
+    },
+    {
+     "value": "private_aided",
+     "label": "Private (Aided)",
+     "synonyms": [
+      "aided",
+      "private aided"
+     ]
+    },
+    {
+     "value": "private_unaided",
+     "label": "Private (Unaided)",
+     "synonyms": [
+      "unaided",
+      "private unaided",
+      "private"
+     ]
+    },
+    {
+     "value": "open_distance",
+     "label": "Open / Distance",
+     "synonyms": [
+      "distance",
+      "open",
+      "correspondence",
+      "open university"
+     ]
+    },
+    {
+     "value": "not_applicable",
+     "label": "Not Applicable",
+     "synonyms": [
+      "na",
+      "n/a"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "year_of_study",
+   "label": "Year of study",
+   "data_type": "int",
+   "unit": "year",
+   "question": "Which year of your course are you in?",
+   "category": "education",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "exam_percentage",
+   "label": "Marks in last qualifying exam",
+   "data_type": "float",
+   "unit": "%",
+   "question": "What percentage of marks did you score in your last qualifying exam?",
+   "category": "education",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_first_gen_student",
+   "label": "First-generation learner",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you the first person in your family to go for higher education?",
+   "category": "education",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_school_dropout",
+   "label": "School dropout",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Did you drop out of school before completing it?",
+   "category": "education",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_disabled",
+   "label": "Person with disability",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a disability?",
+   "category": "disability",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "disability_type",
+   "label": "Type of disability",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What type of disability do you have?",
+   "category": "disability",
+   "values": [
+    {
+     "value": "visual",
+     "label": "Visual Impairment",
+     "synonyms": [
+      "blind",
+      "blindness",
+      "low vision",
+      "visual"
+     ]
+    },
+    {
+     "value": "hearing",
+     "label": "Hearing Impairment",
+     "synonyms": [
+      "deaf",
+      "hearing"
+     ]
+    },
+    {
+     "value": "locomotor",
+     "label": "Locomotor Disability",
+     "synonyms": [
+      "locomotor",
+      "orthopedic",
+      "orthopaedic"
+     ]
+    },
+    {
+     "value": "intellectual",
+     "label": "Intellectual Disability",
+     "synonyms": [
+      "intellectual",
+      "mental retardation"
+     ]
+    },
+    {
+     "value": "mental_illness",
+     "label": "Mental Illness",
+     "synonyms": [
+      "mental illness"
+     ]
+    },
+    {
+     "value": "multiple",
+     "label": "Multiple Disabilities",
+     "synonyms": [
+      "multiple"
+     ]
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "disability_percentage",
+   "label": "Certified disability percentage",
+   "data_type": "int",
+   "unit": "%",
+   "question": "What is your certified disability percentage?",
+   "category": "disability",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_critical_illness",
+   "label": "Critical illness",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you (or your dependant, if the scheme covers them) suffer from a critical or chronic illness?",
+   "category": "health",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_pregnant",
+   "label": "Pregnant",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you currently pregnant?",
+   "category": "health",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_lactating_mother",
+   "label": "Lactating mother",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you currently breastfeeding a child?",
+   "category": "health",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_acid_attack_survivor",
+   "label": "Acid attack survivor",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you a survivor of an acid attack?",
+   "category": "health",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_disaster_affected",
+   "label": "Affected by a disaster",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Has your family been affected by a natural disaster (flood, drought, cyclone, etc.) recently?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_destitute",
+   "label": "Destitute",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you destitute (no means of support and no one to support you)?",
+   "category": "economic",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "family_type",
+   "label": "Family type",
+   "data_type": "enum",
+   "unit": null,
+   "question": "What type of family do you live in?",
+   "category": "family",
+   "values": [
+    {
+     "value": "nuclear",
+     "label": "Nuclear",
+     "synonyms": []
+    },
+    {
+     "value": "joint",
+     "label": "Joint",
+     "synonyms": []
+    },
+    {
+     "value": "single_parent",
+     "label": "Single Parent",
+     "synonyms": [
+      "single parent"
+     ]
+    },
+    {
+     "value": "orphan",
+     "label": "Orphan",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "total_family_members",
+   "label": "Family size",
+   "data_type": "int",
+   "unit": "members",
+   "question": "How many members are there in your family (including you)?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "is_head_of_family",
+   "label": "Head of family",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Are you the head of your family?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "num_children",
+   "label": "Number of children",
+   "data_type": "int",
+   "unit": "children",
+   "question": "How many children do you have?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "num_daughters",
+   "label": "Number of daughters",
+   "data_type": "int",
+   "unit": "daughters",
+   "question": "How many daughters do you have?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "num_sons",
+   "label": "Number of sons",
+   "data_type": "int",
+   "unit": "sons",
+   "question": "How many sons do you have?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_girl_child",
+   "label": "Has a daughter",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a daughter?",
+   "category": "family",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "documents_available",
+   "label": "Documents in possession",
+   "data_type": "multi_enum",
+   "unit": null,
+   "question": "Which of these documents do you have?",
+   "category": "documents",
+   "values": [
+    {
+     "value": "aadhaar",
+     "label": "Aadhaar Card",
+     "synonyms": [
+      "aadhaar",
+      "aadhar",
+      "aadhar card",
+      "uid"
+     ]
+    },
+    {
+     "value": "pan",
+     "label": "PAN Card",
+     "synonyms": [
+      "pan"
+     ]
+    },
+    {
+     "value": "ration_card",
+     "label": "Ration Card",
+     "synonyms": [
+      "ration"
+     ]
+    },
+    {
+     "value": "income_certificate",
+     "label": "Income Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "caste_certificate",
+     "label": "Caste Certificate",
+     "synonyms": [
+      "community certificate"
+     ]
+    },
+    {
+     "value": "bank_passbook",
+     "label": "Bank Passbook",
+     "synonyms": [
+      "bank account",
+      "passbook",
+      "bank account details"
+     ]
+    },
+    {
+     "value": "land_records",
+     "label": "Land Records",
+     "synonyms": [
+      "land record",
+      "rtc",
+      "pahani",
+      "khatauni",
+      "7/12 extract"
+     ]
+    },
+    {
+     "value": "disability_certificate",
+     "label": "Disability Certificate",
+     "synonyms": [
+      "udid",
+      "udid card",
+      "disability card"
+     ]
+    },
+    {
+     "value": "domicile_certificate",
+     "label": "Domicile Certificate",
+     "synonyms": [
+      "residence certificate",
+      "domicile",
+      "nativity certificate"
+     ]
+    },
+    {
+     "value": "voter_id",
+     "label": "Voter ID",
+     "synonyms": [
+      "epic",
+      "voter card",
+      "election card"
+     ]
+    },
+    {
+     "value": "marks_card",
+     "label": "Marks Card / Degree",
+     "synonyms": [
+      "marks card",
+      "marksheet",
+      "degree certificate",
+      "mark sheet"
+     ]
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_caste_certificate",
+   "label": "Caste certificate",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a valid caste certificate?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_disability_certificate",
+   "label": "Disability certificate (UDID)",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a disability certificate or UDID card?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_land_records",
+   "label": "Land records",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have land ownership records in your name?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_voter_id",
+   "label": "Voter ID",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a Voter ID card?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "has_pan_card",
+   "label": "PAN card",
+   "data_type": "bool",
+   "unit": null,
+   "question": "Do you have a PAN card?",
+   "category": "documents",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "achievement_certificates",
+   "label": "Achievement certificates",
+   "data_type": "multi_enum",
+   "unit": null,
+   "question": "Which of these certificates do you hold?",
+   "category": "documents",
+   "values": [
+    {
+     "value": "sports_certificate",
+     "label": "Sports Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "arts_certificate",
+     "label": "Arts / Cultural Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "ncc_certificate",
+     "label": "NCC Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "nss_certificate",
+     "label": "NSS Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "merit_certificate",
+     "label": "Merit / Scholarship Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "participation_certificate",
+     "label": "Participation Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "ex_serviceman_certificate",
+     "label": "Ex-Serviceman Certificate",
+     "synonyms": []
+    },
+    {
+     "value": "freedom_fighter_certificate",
+     "label": "Freedom Fighter Certificate",
+     "synonyms": []
+    }
+   ],
+   "help": "",
+   "source": "standard"
+  },
+  {
+   "key": "profile_notes",
+   "label": "Additional profile notes",
+   "data_type": "text",
+   "unit": null,
+   "question": "Is there anything else we should know?",
+   "category": "other",
+   "values": [],
+   "help": "",
+   "source": "standard"
+  }
+ ],
+ "existing_custom_count": 7125,
+ "existing_custom_used_in_this_run": [
+  "x_belongs_to_dnt_community",
+  "x_co_coordinator_faculty_7_years_experience",
+  "x_completely_or_partially_availed_any_fellowship_earlier",
+  "x_coordinator_full_time_regular_faculty_10_years_experience_publications",
+  "x_deceased_worker_died_due_to_accident",
+  "x_enrolled_in_ms_cit_course",
+  "x_enrolled_in_praja_sadhikara_survey",
+  "x_enrolled_in_recognized_institution_india_or_abroad",
+  "x_enterprise_sector",
+  "x_has_bpl_health_card",
+  "x_has_digital_library_network_32mbps_wifi_static_ip",
+  "x_has_failed_in_exam",
+  "x_has_noc_or_clu_if_applicable",
+  "x_has_pg_course_in_any_discipline_if_applying_for_web_of_science_or_scopus",
+  "x_has_pg_course_in_civil_engineering_if_applying_for_asce",
+  "x_has_pg_course_in_mechanical_engineering_if_applying_for_asme",
+  "x_has_pg_course_in_pharmacy_if_applying_for_bentham_science",
+  "x_has_qualified_ugc_net_or_joint_csir_ugc_net",
+  "x_in_regular_production_at_disbursement",
+  "x_is_aicte_approved_government_or_government_aided_institute",
+  "x_is_closed_unit",
+  "x_is_disaster_affected_artisan",
+  "x_is_employee_of_university_college_educational_institution_or_government",
+  "x_is_greenfield_project",
+  "x_is_handloom_weaver_engaged_in_handloom_profession_or_allied_activity",
+  "x_is_implementing_agency",
+  "x_is_msme",
+  "x_is_nominee_or_dependent_or_legal_heir",
+  "x_is_overseas_indian",
+  "x_is_puducherry_resident",
+  "x_is_recognized_sports_association_club_or_committee",
+  "x_is_undergraduate_student_or_personnel_in_technical_textiles",
+  "x_is_unorganized_worker",
+  "x_is_unskilled_worker_or_professional_seeking_upskilling_reskilling",
+  "x_loan_is_solely_for_personal_consumption_education_or_non_business_purposes",
+  "x_more_than_2_students_per_family_taking_benefit_of_this_scheme",
+  "x_non_individual_enterprise_sc_st_woman_stake_51_percent",
+  "x_parent_is_registered_construction_worker",
+  "x_previously_failed_to_complete_research_during_fellowship",
+  "x_project_approved_by_financial_institution",
+  "x_project_is_brownfield_investment",
+  "x_project_is_for_refinancing_or_restructuring_debt",
+  "x_pursuing_eligible_pg_course",
+  "x_pursuing_law_or_law_graduate",
+  "x_pursuing_pg_law_or_research_scholar_law",
+  "x_registered_with_maharashtra_bocwwb",
+  "x_registered_with_telangana_bocwwb",
+  "x_registered_with_ukbocwwb",
+  "x_supplies_foundation_and_certified_seeds",
+  "x_unit_sector_private_coop_joint_state_govt",
+  "x_vehicle_used_for_commercial_purposes"
+ ],
+ "proposed": [
+  {
+   "key": "new:already_availed_state_incentive_scheme",
+   "display_name": "Already availed State Incentive Scheme with disbursement",
+   "definition": "Whether the unit has been registered, issued eligibility certificates, and had incentives sanctioned and disbursed under the respective State Incentive Scheme.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "prior state incentive availed",
+    "state incentive disbursed"
+   ],
+   "related_but_distinct": [
+    "new:holds_state_scheme_eligibility_certificate_no_claim",
+    "x_registered_under_state_incentive_scheme"
+   ],
+   "verification": "Records of incentive sanction and disbursement under State Incentive Scheme",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "have been registered and for which eligibility certificates have been issued /incentives have been sanctioned and disbursed under the respective Incentive Scheme of the State"
+   ],
+   "definitions_seen": [
+    "Whether the unit has been registered, issued eligibility certificates, and had incentives sanctioned and disbursed under the respective State Incentive Scheme."
+   ],
+   "confidence": 0.85,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_registered_under_state_incentive_scheme",
+    "x_infrastructure_already_sanctioned_under_other_scheme",
+    "x_already_availed_subsidy_other_scheme"
+   ]
+  },
+  {
+   "key": "new:course_level_or_type",
+   "display_name": "Course level or type",
+   "definition": "Whether the course is undergraduate first year, higher class, or professional course.",
+   "data_type": "enum",
+   "unit": null,
+   "values": [
+    "higher_class",
+    "professional_course",
+    "undergraduate_first_year"
+   ],
+   "synonyms": [
+    "undergraduate (first year) or higher class, or professional course"
+   ],
+   "related_but_distinct": [
+    "x_enrolled_in_first_year_of_recognized_undergraduate_course",
+    "x_pursuing_eligible_professional_technical_course"
+   ],
+   "verification": "Course details from institution or admission letter",
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "undergraduate (first year) or higher class, or professional course"
+   ],
+   "definitions_seen": [
+    "Whether the course is undergraduate first year, higher class, or professional course."
+   ],
+   "confidence": 0.7,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_enrolled_in_first_year_of_recognized_undergraduate_course",
+    "x_completed_or_final_year_undergraduate",
+    "x_enrolled_first_year_ug_gb_pant_university"
+   ]
+  },
+  {
+   "key": "new:employed_in_operation_of_commercial_vehicles",
+   "display_name": "Employed in operation of commercial vehicles",
+   "definition": "Whether the person is employed in operating commercial vehicles such as cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "commercial vehicle driver",
+    "commercial vehicle operator",
+    "transport worker"
+   ],
+   "related_but_distinct": [
+    "occupation (general job category, not specific to commercial vehicles)",
+    "x_vehicle_used_for_commercial_purposes (concerns use of the vehicle, not the person's employment)"
+   ],
+   "verification": "Employment or engagement letter from a transport operator/owner, commercial driving licence, or vehicle registration with commercial permit in the applicant's name",
+   "source_scheme_ids": [
+    1309
+   ],
+   "source_evidence": [
+    "employed in the operation of commercial vehicles"
+   ],
+   "definitions_seen": [
+    "Whether the person is employed in operating commercial vehicles such as cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses."
+   ],
+   "confidence": 0.8,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_receiving_vkry_vehicle_assistance",
+    "x_existing_cmry_vehicle_beneficiary",
+    "x_owns_four_wheeler_vehicle"
+   ]
+  },
+  {
+   "key": "new:enterprise_registered_with_appropriate_authority",
+   "display_name": "Enterprise registered with appropriate authority",
+   "definition": "Whether the enterprise (MSME) is registered with the appropriate government authority, such as Udyog Aadhaar or EM Part-II.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "EM Part-II registered",
+    "Udyog Aadhaar registered",
+    "registered with appropriate authority"
+   ],
+   "related_but_distinct": [
+    "has_aadhaar",
+    "x_is_msme"
+   ],
+   "verification": "Udyog Aadhaar / EM Part-II registration certificate or acknowledgement",
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The enterprise must be registered with the appropriate authority"
+   ],
+   "definitions_seen": [
+    "Whether the enterprise (MSME) is registered with the appropriate government authority, such as Udyog Aadhaar or EM Part-II."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_is_msme_registered",
+    "x_is_msme_registered_micro_or_small_enterprise",
+    "x_enterprise_registered_with_udyam_or_msme_recognized_platform"
+   ]
+  },
+  {
+   "key": "new:holds_date_of_commencement_certificate_directorate_textiles",
+   "display_name": "Holds Date of Commencement Certificate from Director of Textiles",
+   "definition": "Whether the unit holds a Date of Commencement Certificate issued by the Director of Textiles.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "DCC certificate",
+    "Date of Commencement Certificate"
+   ],
+   "related_but_distinct": [
+    "new:production_start_date"
+   ],
+   "verification": "Date of Commencement Certificate issued by Director of Textiles",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Date of Commencement Certificate"
+   ],
+   "definitions_seen": [
+    "Whether the unit holds a Date of Commencement Certificate issued by the Director of Textiles."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [
+    "new:holds_registration_certificate_directorate_textiles",
+    "new:holds_eligibility_certificate_directorate_textiles"
+   ],
+   "similar_existing_custom": [
+    "x_product_certificate_issued_after_scheme_implementation_guidelines_or_notified_date",
+    "x_covered_by_state_handloom_body_or_certificate",
+    "x_has_valid_income_certificate_issued_by_state_or_ut_government"
+   ]
+  },
+  {
+   "key": "new:holds_eligibility_certificate_directorate_textiles",
+   "display_name": "Holds Eligibility Certificate from Director of Textiles",
+   "definition": "Whether the unit holds an Eligibility Certificate issued by the Director of Textiles on satisfaction of arrangement.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "Directorate of Textiles eligibility certificate",
+    "Eligibility Certificate"
+   ],
+   "related_but_distinct": [
+    "x_registered_under_state_incentive_scheme"
+   ],
+   "verification": "Eligibility Certificate issued by Director of Textiles",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Eligibility Certificate issued by the Director of Textiles"
+   ],
+   "definitions_seen": [
+    "Whether the unit holds an Eligibility Certificate issued by the Director of Textiles on satisfaction of arrangement."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [
+    "new:holds_registration_certificate_directorate_textiles",
+    "new:holds_date_of_commencement_certificate_directorate_textiles"
+   ],
+   "similar_existing_custom": [
+    "x_registered_under_state_incentive_scheme",
+    "x_covered_by_state_handloom_body_or_certificate",
+    "x_has_valid_income_certificate_issued_by_state_or_ut_government"
+   ]
+  },
+  {
+   "key": "new:holds_registration_certificate_directorate_textiles",
+   "display_name": "Holds Registration Certificate from Director of Textiles",
+   "definition": "Whether the unit holds a Registration Certificate issued by the Director of Textiles.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "Directorate of Textiles registration certificate",
+    "Registration Certificate"
+   ],
+   "related_but_distinct": [
+    "has_certificate",
+    "has_eligibility_certificate"
+   ],
+   "verification": "Registration Certificate issued by Director of Textiles",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "hold an Registration Certificate"
+   ],
+   "definitions_seen": [
+    "Whether the unit holds a Registration Certificate issued by the Director of Textiles."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [
+    "new:holds_date_of_commencement_certificate_directorate_textiles",
+    "new:holds_eligibility_certificate_directorate_textiles"
+   ],
+   "similar_existing_custom": [
+    "x_has_vessel_registration_certificate",
+    "x_has_iem_acknowledgment_or_state_directorate_registration",
+    "x_parent_has_valid_registration_certificate"
+   ]
+  },
+  {
+   "key": "new:holds_state_scheme_eligibility_certificate_no_claim",
+   "display_name": "Holds State Scheme eligibility certificate with no claim or sanction",
+   "definition": "Whether the unit has been registered and issued eligibility certificates under the respective State Incentive Scheme but no claim and sanction of incentive has been made.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "eligibility certificate without incentive sanction",
+    "state scheme certificate no claim"
+   ],
+   "related_but_distinct": [
+    "new:already_availed_state_incentive_scheme",
+    "x_registered_under_state_incentive_scheme"
+   ],
+   "verification": "Eligibility certificate records and incentive claim/sanction records",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "has been registered and for which eligibility certificates have been issued in terms of the respective Incentive Scheme of the State but no claim and sanction of incentive has been made"
+   ],
+   "definitions_seen": [
+    "Whether the unit has been registered and issued eligibility certificates under the respective State Incentive Scheme but no claim and sanction of incentive has been made."
+   ],
+   "confidence": 0.85,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_registered_under_state_incentive_scheme",
+    "x_identified_in_survey_but_not_issued_ulb_vendor_documentation",
+    "x_claims_same_incentive_on_same_component_under_state_and_central_scheme"
+   ]
+  },
+  {
+   "key": "new:institution_is_government_or_recognized",
+   "display_name": "Institution is government or recognized",
+   "definition": "Whether the educational institution is government-run or recognized by an appropriate authority.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "government or recognized institution"
+   ],
+   "related_but_distinct": [
+    "institution_type"
+   ],
+   "verification": "Institution recognition certificate or government affiliation",
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "government or recognized institution"
+   ],
+   "definitions_seen": [
+    "Whether the educational institution is government-run or recognized by an appropriate authority."
+   ],
+   "confidence": 0.8,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_institution_is_recognized",
+    "x_institution_is_government_or_government_recognized",
+    "x_studying_in_government_or_private_recognized_institution"
+   ]
+  },
+  {
+   "key": "new:institution_state",
+   "display_name": "Institution state",
+   "definition": "The state or union territory where the educational institution is located.",
+   "data_type": "enum",
+   "unit": null,
+   "values": [
+    "andaman_and_nicobar_islands",
+    "andhra_pradesh",
+    "arunachal_pradesh",
+    "assam",
+    "bihar",
+    "chandigarh",
+    "chhattisgarh",
+    "dadra_and_nagar_haveli_and_daman_and_diu",
+    "delhi",
+    "goa",
+    "gujarat",
+    "haryana",
+    "himachal_pradesh",
+    "jammu_and_kashmir",
+    "jharkhand",
+    "karnataka",
+    "kerala",
+    "ladakh",
+    "lakshadweep",
+    "madhya_pradesh",
+    "maharashtra",
+    "manipur",
+    "meghalaya",
+    "mizoram",
+    "nagaland",
+    "odisha",
+    "puducherry",
+    "punjab",
+    "rajasthan",
+    "sikkim",
+    "tamil_nadu",
+    "telangana",
+    "tripura",
+    "uttar_pradesh",
+    "uttarakhand",
+    "west_bengal"
+   ],
+   "synonyms": [
+    "institution located in",
+    "located in Delhi"
+   ],
+   "related_but_distinct": [
+    "state"
+   ],
+   "verification": "Institution address or affiliation details",
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "located in Delhi"
+   ],
+   "definitions_seen": [
+    "The state or union territory where the educational institution is located."
+   ],
+   "confidence": 0.8,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_is_employee_of_university_college_educational_institution_or_government",
+    "x_is_resident_of_state_ut",
+    "x_nominator_is_state_government_or_union_territory_administration"
+   ]
+  },
+  {
+   "key": "new:investment_focused_on_safety_enhancement",
+   "display_name": "Investment focused on safety enhancement",
+   "definition": "Whether the investment in new plant, machinery and equipment is focused towards enhancing safety (eligible for subsidy under the scheme).",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "investment for safety measures",
+    "safety-focused investment"
+   ],
+   "related_but_distinct": [
+    "x_assistance_for_plant_machinery_equipment"
+   ],
+   "verification": "Details of plant, machinery and equipment purchased and their safety focus",
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "Investments in new plant, machinery and equipments focussed towards enhancing safety"
+   ],
+   "definitions_seen": [
+    "Whether the investment in new plant, machinery and equipment is focused towards enhancing safety (eligible for subsidy under the scheme)."
+   ],
+   "confidence": 0.85,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_availed_other_subsidy_same_plant_machinery_equipment",
+    "x_prior_incentives_on_plant_machinery_equipment",
+    "x_minimum_investment_plant_machinery"
+   ]
+  },
+  {
+   "key": "new:is_eligible_implementing_organisation",
+   "display_name": "Eligible Implementing Organisation",
+   "definition": "Whether the organisation is an eligible implementing organisation under the scheme, such as an industry association, textile company, export council, or related eligible organization.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [],
+   "related_but_distinct": [
+    "applies_as_organisation",
+    "x_is_implementing_agency",
+    "x_is_industry_association_or_chamber"
+   ],
+   "verification": "Registration certificate, organisation profile, or empanelment application",
+   "source_scheme_ids": [
+    3264
+   ],
+   "source_evidence": [
+    "industry association, textile company, export council, or other related eligible organization"
+   ],
+   "definitions_seen": [
+    "Whether the organisation is an eligible implementing organisation under the scheme, such as an industry association, textile company, export council, or related eligible organization."
+   ],
+   "confidence": 0.85,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_is_industry_association_or_chamber",
+    "x_is_eligible_organiser_type",
+    "x_is_professional_or_industry_association"
+   ]
+  },
+  {
+   "key": "new:is_enrolled_or_admitted",
+   "display_name": "Is enrolled in or admitted to a course",
+   "definition": "Whether the applicant is currently enrolled in or has been admitted to a course of study.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "currently enrolled in or admitted to"
+   ],
+   "related_but_distinct": [
+    "x_is_currently_enrolled_as_student"
+   ],
+   "verification": "Admission letter or enrollment certificate from the institution",
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "currently enrolled in or admitted to"
+   ],
+   "definitions_seen": [
+    "Whether the applicant is currently enrolled in or has been admitted to a course of study."
+   ],
+   "confidence": 0.8,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_is_currently_enrolled_in_any_course_or_stream",
+    "x_currently_enrolled_in_graduate_course",
+    "x_enrolled_in_maharashtra_govt_recognized_school"
+   ]
+  },
+  {
+   "key": "new:is_regular_student",
+   "display_name": "Is a regular student",
+   "definition": "Whether the applicant is a regular student (as opposed to private, distance, or correspondence mode).",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "regular student"
+   ],
+   "related_but_distinct": [
+    "is_student",
+    "x_is_regular_student_in_recognized_institution"
+   ],
+   "verification": "Enrollment certificate or bonafide certificate from the institution",
+   "source_scheme_ids": [
+    4264
+   ],
+   "source_evidence": [
+    "regular student"
+   ],
+   "definitions_seen": [
+    "Whether the applicant is a regular student (as opposed to private, distance, or correspondence mode)."
+   ],
+   "confidence": 0.8,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_pursuing_postgraduate_course_through_correspondence_or_distance_education",
+    "x_phd_distance_education_mode",
+    "x_is_distance_mode_education"
+   ]
+  },
+  {
+   "key": "new:item_of_manufacture_on_restrictive_list",
+   "display_name": "Item of manufacture on restrictive list",
+   "definition": "Whether the item of manufacture falls in the restrictive list notified by the State Government (disqualifying if true).",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "item in State Government restrictive list",
+    "manufacture in restrictive list"
+   ],
+   "related_but_distinct": [
+    "x_on_restrictive_list"
+   ],
+   "verification": "Notification/list of restrictive items issued by the State Government; product classification",
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The item of manufacture should not fall in the restrictive list"
+   ],
+   "definitions_seen": [
+    "Whether the item of manufacture falls in the restrictive list notified by the State Government (disqualifying if true)."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_on_restrictive_list",
+    "x_machinery_new_benchmarked_from_notified_manufacturers",
+    "x_beneficiary_on_central_or_state_ut_obc_list"
+   ]
+  },
+  {
+   "key": "new:mandatory_institution_fees_paid",
+   "display_name": "Mandatory Institution Fees Paid",
+   "definition": "Whether the mandatory fees, including prescribed tuition and examination fees, at the applicant's institution are paid.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "fees paid",
+    "mandatory fees paid"
+   ],
+   "related_but_distinct": [
+    "examination fee amount",
+    "scholarship amount",
+    "tuition fee amount"
+   ],
+   "verification": "Fee receipt or institution certification showing mandatory fees paid",
+   "source_scheme_ids": [
+    1643
+   ],
+   "source_evidence": [
+    "mandatory fees, including prescribed tuition and examination fees, are paid"
+   ],
+   "definitions_seen": [
+    "Whether the mandatory fees, including prescribed tuition and examination fees, at the applicant's institution are paid."
+   ],
+   "confidence": 0.85,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_has_paid_ip_fees",
+    "x_school_tuition_fees_less_than_1500_per_month",
+    "x_subscription_fees_paid_for_at_least_3_continuous_years"
+   ]
+  },
+  {
+   "key": "new:production_start_date",
+   "display_name": "Production start date",
+   "definition": "The date on which the unit commenced production.",
+   "data_type": "date",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "date of commencement of production",
+    "production commencement date"
+   ],
+   "related_but_distinct": [
+    "x_production_started_on_or_after_2003_04_03",
+    "x_production_started_on_or_after_2009_08_05",
+    "x_production_started_on_or_after_april_2020"
+   ],
+   "verification": "Date of Commencement Certificate issued by Director of Textiles",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "started production on or after 1st April 2022"
+   ],
+   "definitions_seen": [
+    "The date on which the unit commenced production."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_commenced_commercial_production",
+    "x_commercial_production_after_scheme_publication",
+    "x_commenced_before_2017_04_01"
+   ]
+  },
+  {
+   "key": "new:registered_with_andhra_pradesh_bocwwb",
+   "display_name": "Registered with Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "definition": "Whether the applicant holds active registration as a construction worker with the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "registered construction worker under AP BOCWWB"
+   ],
+   "related_but_distinct": [
+    "is_registered_construction_worker",
+    "x_registered_with_apbocwwb (Arunachal Pradesh board)"
+   ],
+   "verification": "Registration certificate or card issued by the Andhra Pradesh Building and Other Construction Workers Welfare Board",
+   "source_scheme_ids": [
+    1053
+   ],
+   "source_evidence": [
+    "The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+   ],
+   "definitions_seen": [
+    "Whether the applicant holds active registration as a construction worker with the Andhra Pradesh Building and Other Construction Workers Welfare Board."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_registered_with_puducherry_bocwwb",
+    "x_registered_with_telangana_bocwwb",
+    "x_registered_with_assam_bocwwb"
+   ]
+  },
+  {
+   "key": "new:safety_audit_conducted_by_recognized_iso_certified_agency",
+   "display_name": "Safety audit conducted by recognized ISO-certified agency",
+   "definition": "Whether the safety audit is performed by auditors from an agency recognized and ISO-certified.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "audit by ISO-certified agency",
+    "recognized ISO-certified auditor"
+   ],
+   "related_but_distinct": [
+    "x_has_noc_or_clu_if_applicable",
+    "x_is_msme"
+   ],
+   "verification": "Safety audit report issued by a recognized ISO-certified agency",
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The safety audit must be conducted by auditors from a recognized ISO-certified agency"
+   ],
+   "definitions_seen": [
+    "Whether the safety audit is performed by auditors from an agency recognized and ISO-certified."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_tool_is_certified",
+    "x_audit_by_recognized_institution_or_consultant",
+    "x_has_energy_water_audit_certificate"
+   ]
+  },
+  {
+   "key": "new:unit_in_commercial_production",
+   "display_name": "Unit in commercial production",
+   "definition": "Whether the industrial unit is in commercial production (as distinct from regular production at disbursement or being a closed unit).",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "commercial production",
+    "in commercial production"
+   ],
+   "related_but_distinct": [
+    "x_in_commercial_production_at_disbursement",
+    "x_in_regular_production_at_disbursement",
+    "x_is_closed_unit"
+   ],
+   "verification": "Production records or self-declaration of commercial production",
+   "source_scheme_ids": [
+    2195
+   ],
+   "source_evidence": [
+    "The units should be in commercial production"
+   ],
+   "definitions_seen": [
+    "Whether the industrial unit is in commercial production (as distinct from regular production at disbursement or being a closed unit)."
+   ],
+   "confidence": 0.9,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_in_regular_production_at_disbursement",
+    "x_commenced_commercial_production",
+    "x_in_commercial_production_at_disbursement"
+   ]
+  },
+  {
+   "key": "new:unit_in_textile_manufacturing_or_processing",
+   "display_name": "Unit in textile manufacturing or processing",
+   "definition": "Whether the unit is engaged in the manufacturing and processing of textiles, apparel and technical textiles products.",
+   "data_type": "boolean",
+   "unit": null,
+   "values": [],
+   "synonyms": [
+    "textile manufacturing unit",
+    "textile processing unit"
+   ],
+   "related_but_distinct": [
+    "x_is_textile_unit"
+   ],
+   "verification": "Industry registration or Udyam certificate indicating textile sector activity",
+   "source_scheme_ids": [
+    817
+   ],
+   "source_evidence": [
+    "Industries in the manufacturing and processing of textiles, apparel and technical textiles products."
+   ],
+   "definitions_seen": [
+    "Whether the unit is engaged in the manufacturing and processing of textiles, apparel and technical textiles products."
+   ],
+   "confidence": 0.85,
+   "review_status": "pending_review",
+   "possible_duplicates": [],
+   "similar_existing_custom": [
+    "x_is_textile_unit",
+    "x_eligible_textile_activity",
+    "x_is_undergraduate_student_or_personnel_in_technical_textiles"
+   ]
+  }
+ ]
+}

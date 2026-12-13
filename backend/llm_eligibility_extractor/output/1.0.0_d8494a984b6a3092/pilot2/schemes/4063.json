@@ -1,0 +1,685 @@
+{
+ "scheme_id": 4063,
+ "scheme_name": "Higher Education Assistance Scheme",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "child of a worker employed in a factory or institution in Gujarat state",
+   "source_start": 26,
+   "source_end": 97,
+   "statement_ids": [
+    "S7",
+    "S11"
+   ],
+   "condition_text": "Applicant is a child of a worker employed in a factory or institution in Gujarat state",
+   "attribute_key": "new:child_of_worker_in_gujarat_factory_or_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers being a child of a worker in a Gujarat factory or institution; x_parent_works_in_gujarat_factory_or_institute is about the parent working, not the applicant being the child.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "passed 12th Standard board examination in the respective year",
+   "source_start": 125,
+   "source_end": 186,
+   "statement_ids": [
+    "S8",
+    "S14"
+   ],
+   "condition_text": "Applicant has passed 12th Standard board examination in the respective year",
+   "attribute_key": "new:passed_12th_board_in_respective_year",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers passing 12th board in a specific year; x_child_passed_10th_or_12th_in_bihar is state-specific to Bihar.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "respective year",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "secured 70% or above percentile in 12th Standard board examination",
+   "source_start": 214,
+   "source_end": 280,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant has secured 70 percent or above percentile in 12th Standard board examination",
+   "attribute_key": "new:percentile_in_12th_board_examination",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers percentile in 12th board examination; exam_percentage is for marks in last qualifying exam but not specifically percentile in 12th board.",
+   "operator": "greater_than_or_equal",
+   "value": 70,
+   "unit": "percent",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "secured admission in Bachelor of Medicine Bachelor of Surgery or any other graduate level course",
+   "source_start": 308,
+   "source_end": 404,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Applicant has secured admission in Bachelor of Medicine Bachelor of Surgery or any other graduate level course",
+   "attribute_key": "new:has_admission_in_eligible_graduate_course",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers admission in MBBS or other graduate level course; x_has_secured_admission_in_eligible_course is close but not exactly the same concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "parent has been contributing to the Labour Welfare Fund office for the last one year continuously",
+   "source_start": 556,
+   "source_end": 653,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Parent has been contributing to the Labour Welfare Fund office for the last one year continuously",
+   "attribute_key": "x_parent_pays_labour_welfare_fund",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match: parent pays the Labour Welfare Fund.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "parent",
+   "time_reference": "last one year continuously",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "must not have secured admission in any foreign educational institution",
+   "source_start": 17,
+   "source_end": 87,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Applicant has secured admission in a foreign educational institution",
+   "attribute_key": "new:has_admission_in_foreign_educational_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers admission in a foreign educational institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "must not be pursuing education abroad under this scheme",
+   "source_start": 105,
+   "source_end": 160,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant is pursuing education abroad under this scheme",
+   "attribute_key": "new:is_pursuing_education_abroad_under_scheme",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers pursuing education abroad under a scheme.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C6"
+     },
+     {
+      "condition_id": "C7"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:child_of_worker_in_gujarat_factory_or_institution",
+   "display_name": "Child of worker in Gujarat factory or institution",
+   "definition": "The applicant is a child of a worker who is employed in a factory or institution located in Gujarat state.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "child of a worker employed in a factory or institution in Gujarat state"
+   ],
+   "related_but_distinct": [
+    "x_parent_works_in_gujarat_factory_or_institute",
+    "is_child_or_ward_of_cbocwwb_registered_worker"
+   ],
+   "verification": "Proof of parent's employment in a Gujarat factory or institution and proof of relationship (e.g., birth certificate)",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4063
+   ],
+   "source_evidence": [
+    "child of a worker employed in a factory or institution in Gujarat state"
+   ]
+  },
+  {
+   "key": "new:passed_12th_board_in_respective_year",
+   "display_name": "Passed 12th board in respective year",
+   "definition": "The applicant has passed the 12th Standard board examination in the respective year of application.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "passed 12th Standard board examination in the respective year",
+    "completed 12th Standard examination specifically in the respective year"
+   ],
+   "related_but_distinct": [
+    "x_child_passed_10th_or_12th_in_bihar",
+    "x_child_passed_class_x_or_xii_board"
+   ],
+   "verification": "12th Standard board examination mark sheet or passing certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4063
+   ],
+   "source_evidence": [
+    "passed 12th Standard board examination in the respective year"
+   ]
+  },
+  {
+   "key": "new:percentile_in_12th_board_examination",
+   "display_name": "Percentile in 12th board examination",
+   "definition": "The percentile score secured by the applicant in the 12th Standard board examination.",
+   "data_type": "number",
+   "values": [],
+   "unit": "percent",
+   "synonyms": [
+    "secured 70% or above percentile in 12th Standard board examination"
+   ],
+   "related_but_distinct": [
+    "exam_percentage",
+    "x_secured_65_percent_or_above_in_10th_board_exam"
+   ],
+   "verification": "12th Standard board examination mark sheet showing percentile",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4063
+   ],
+   "source_evidence": [
+    "secured 70% or above percentile in 12th Standard board examination"
+   ]
+  },
+  {
+   "key": "new:has_admission_in_eligible_graduate_course",
+   "display_name": "Has admission in eligible graduate course",
+   "definition": "The applicant has secured admission in Bachelor of Medicine Bachelor of Surgery or any other graduate level course.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "secured admission in Bachelor of Medicine Bachelor of Surgery or any other graduate level course"
+   ],
+   "related_but_distinct": [
+    "x_has_secured_admission_in_eligible_course",
+    "x_has_admission_or_unconditional_offer_for_master_or_phd_abroad"
+   ],
+   "verification": "Admission letter from the educational institution",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4063
+   ],
+   "source_evidence": [
+    "secured admission in Bachelor of Medicine Bachelor of Surgery or any other graduate level course"
+   ]
+  },
+  {
+   "key": "new:has_admission_in_foreign_educational_institution",
+   "display_name": "Has admission in foreign educational institution",
+   "definition": "The applicant has secured admission in any foreign educational institution.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "secured admission in any foreign educational institution"
+   ],
+   "related_but_distinct": [
+    "x_has_admission_to_recognized_foreign_university",
+    "x_has_admission_or_unconditional_offer_for_master_or_phd_abroad"
+   ],
+   "verification": "Admission letter from a foreign educational institution",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4063
+   ],
+   "source_evidence": [
+    "must not have secured admission in any foreign educational institution"
+   ]
+  },
+  {
+   "key": "new:is_pursuing_education_abroad_under_scheme",
+   "display_name": "Is pursuing education abroad under scheme",
+   "definition": "The applicant is pursuing education abroad under this scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "pursuing education abroad under this scheme"
+   ],
+   "related_but_distinct": [
+    "x_pursuing_postgraduate_course_abroad",
+    "x_child_pursuing_approved_course"
+   ],
+   "verification": "Declaration or proof of pursuing education abroad",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4063
+   ],
+   "source_evidence": [
+    "must not be pursuing education abroad under this scheme"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6",
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S29",
+    "S52"
+   ],
+   "text": "Aadhaar Card Number and Labour Welfare Fund Account Number"
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S60"
+   ],
+   "text": "All mandatory documents in the specified format and size"
+  },
+  {
+   "statement_ids": [
+    "S41",
+    "S61"
+   ],
+   "text": "Document number for each uploaded document wherever required"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S4",
+    "S49",
+    "S50",
+    "S55",
+    "S56"
+   ],
+   "text": "Applications are accepted online via the Sanman Portal of the Gujarat Labour Welfare Board"
+  },
+  {
+   "statement_ids": [
+    "S27",
+    "S51"
+   ],
+   "text": "Navigate to the 'Citizen Login' tab and click 'Please Register Here'"
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S52"
+   ],
+   "text": "Provide Aadhaar Card Number, select user type, and enter Labour Welfare Fund Account Number"
+  },
+  {
+   "statement_ids": [
+    "S30",
+    "S53"
+   ],
+   "text": "Click on 'Fetch' and verify the details"
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S54"
+   ],
+   "text": "Enter user details and create a password"
+  },
+  {
+   "statement_ids": [
+    "S36",
+    "S57"
+   ],
+   "text": "Navigate to the 'Citizen Login' tab and click 'Login'"
+  },
+  {
+   "statement_ids": [
+    "S37",
+    "S58"
+   ],
+   "text": "Login using User ID and Password"
+  },
+  {
+   "statement_ids": [
+    "S39",
+    "S59"
+   ],
+   "text": "Navigate to the Online Application Page of the scheme"
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S60"
+   ],
+   "text": "Fill in all mandatory fields and upload all mandatory documents in the specified format and size"
+  },
+  {
+   "statement_ids": [
+    "S41",
+    "S61"
+   ],
+   "text": "Enter the corresponding document number for each uploaded document wherever required"
+  },
+  {
+   "statement_ids": [
+    "S42",
+    "S62"
+   ],
+   "text": "Click 'Submit' to submit the application"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "Submit the application by the last date of February of the respective year"
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Direct Benefit Transfer of ₹20,000 for students securing admission in Bachelor of Medicine Bachelor of Surgery courses"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Direct Benefit Transfer of ₹10,000 for students securing admission in any other graduate level courses"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "eligibility_condition",
+  "S4": "application_instruction",
+  "S5": "application_instruction",
+  "S6": "description",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "application_instruction",
+  "S14": "eligibility_condition",
+  "S15": "exclusion",
+  "S16": "exclusion",
+  "S17": "benefit",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "The benefit amounts and conditions in S2 duplicate S18-S20 but add 'students who have passed Standard 12 board examination in the year 2024 with 70 percent or above percentile'; it is unclear whether the year 2024 is fixed or illustrative, and whether this statement imposes an additional eligibility condition beyond S8-S9."
+  },
+  {
+   "statement_ids": [
+    "S46",
+    "S47",
+    "S48",
+    "S65",
+    "S66",
+    "S67"
+   ],
+   "reason": "These statements describe consequences of incomplete applications, final decision authority, and jurisdiction, but do not state clear eligibility conditions; they are labelled application_instruction but their eligibility meaning cannot be determined safely."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "NOT node N2 has 2 children"
+  ],
+  "missing_labels": [],
+  "gap_review": {
+   "checked": [
+    "S3",
+    "S13"
+   ],
+   "findings": [
+    {
+     "statement_id": "S3",
+     "verdict": "already_covered",
+     "explanation": "S3 is fully covered by existing conditions C1 (child of a worker employed in a factory or institution in Gujarat state) and C5 (parent contributing to the Labour Welfare Fund office for the last one year continuously)."
+    },
+    {
+     "statement_id": "S13",
+     "verdict": "not_a_condition",
+     "explanation": "S13 is an application instruction (submission deadline), not an eligibility, exclusion, exception, or priority condition."
+    }
+   ]
+  },
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 2,
+   "benefit": 5,
+   "eligibility_condition": 8,
+   "application_instruction": 50,
+   "exclusion": 2
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 67,
+  "classified": 67,
+  "condition_statements": 10,
+  "condition_statements_cited": 9,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4063,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:01:26",
+    "ok": true,
+    "input_tokens": 6656,
+    "output_tokens": 4103,
+    "latency_s": 26.78,
+    "attempts": 1,
+    "raw": "4063_extraction_1796200313709.json"
+   },
+   {
+    "scheme_id": 4063,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:01:53",
+    "ok": true,
+    "input_tokens": 6942,
+    "output_tokens": 138,
+    "latency_s": 1.67,
+    "attempts": 2,
+    "raw": "4063_gap_review_1796200318385.json"
+   },
+   {
+    "scheme_id": 4063,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:01:58",
+    "ok": true,
+    "input_tokens": 2603,
+    "output_tokens": 13,
+    "latency_s": 7.06,
+    "attempts": 6,
+    "raw": "4063_independent_review_1796200407354.json"
+   }
+  ],
+  "input_tokens": 16201,
+  "output_tokens": 4254,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1104,
+  "target_audience": 48,
+  "eligibility": 856,
+  "exclusions": 169,
+  "benefits": 339,
+  "application_process": 2779
+ }
+}

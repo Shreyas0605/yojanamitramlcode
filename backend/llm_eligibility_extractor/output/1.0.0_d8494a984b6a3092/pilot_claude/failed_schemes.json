@@ -1,0 +1,388 @@
+[
+ {
+  "scheme_id": 6,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 79,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "S2 mentions only mentally retarded and multiple disabled children and S7 says 'physical disability', while the certified list in S10-S18 also covers cerebral palsy, autism and 100% orthopedic disability; the S10-S18 list was used for the disability alternatives.",
+   "Income threshold 'as prescribed under the Minimum Wages' is not stated as an amount or period, and it is unclear whether incomes are combined.",
+   "Unclear whether myopathy, paraplegia and quadriplegia are the only qualifying 100% orthopedic conditions.",
+   "The benefit is paid to disabled children 'in the family of the applicant', suggesting a parent may apply on the child's behalf; conditions were applied to the disabled child as in S7 and S19."
+  ]
+ },
+ {
+  "scheme_id": 581,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "The 'below mentioned essential documents' are not listed in the text.",
+   "'internet bandwidth (32 Mbps)' does not say whether 32 Mbps is a minimum; treated as a minimum.",
+   "'with publications to his/her credit' gives no minimum number of publications; treated as at least one."
+  ]
+ },
+ {
+  "scheme_id": 605,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement): ambiguous: Target-audience tags (Government Organisation, Institution, NGO, Registered Societies, Trust) may suggest eligible organisation types, but the eligibility text never limits the type of organisation; o",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 733,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "The 'ceiling fixed for individuals' is not quantified in the eligibility text (the benefits cap redemption at Rs 1,00,000 per individual); it is unclear whether a larger total loan disqualifies the borrower or only caps the amount waived.",
+   "The DWACRA/MEPMA/SHG dual-benefit exclusion is stated only for members of Weaver Groups; S17 says its purpose is to avoid dual benefits to the same person, so it may also be meant to apply to individual borrowers."
+  ]
+ },
+ {
+  "scheme_id": 758,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 817,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement): ambiguous: 'Shall not be applicable to the industrial units/enterprises.' is truncated: read literally it would exclude every industrial unit, contradicting S11 (industries are eligible). It is the lead-in of th",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "statement labelled ambiguous"
+  ]
+ },
+ {
+  "scheme_id": 1053,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 1108,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 1309,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement): ambiguous: Lists the benefit amount for each education level of the child (Higher Secondary/Diploma, Graduation/Diploma, Post-Graduation, Engineering/Medical). It implies assistance is paid only for these levels",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "The aid is limited to a maximum of two children and is paid by education level (Higher Secondary/Diploma, Graduation, Post-Graduation, Engineering/Medical), but the text does not state explicit eligibility requirements for the child (e.g. whether the child must be currently enrolled or have passed the level); treated as benefit structure."
+  ]
+ },
+ {
+  "scheme_id": 1328,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer sees no requirement in ['S1'] (cited by the extraction)",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "'The service period of the workers is fixed for one year' is unclear; encoded as at least 12 months of service with low confidence.",
+   "The child limit 'up to two children (three girls or two boys)' and the 2015 extension to 'up to three girls' do not specify how families with both sons and daughters are counted; encoded as total children <= 2, or (newborn is a girl and daughters <= 3)."
+  ]
+ },
+ {
+  "scheme_id": 1445,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 1468,
+  "status": "needs_review",
+  "reasons": [
+   "C2: value(s) ['company', 'society'] not allowed for x_is_business_entity_type",
+   "gap review (independent reviewer found a requirement): ambiguous: This is an application step: the applicant must read and accept a standard declaration (true information, absence of unauthorized borrowing arrangements, consent to verification) before submitting. Ac",
+   "gap review (independent reviewer found a requirement): ambiguous: Duplicate of S68: a procedural declaration step in the online application. The content 'absence of unauthorized borrowing arrangements' is undefined, so it is not encoded as a condition.",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "These 'Conditions' are loan-financing terms (promoter contribution and collateral security valuation) listed under the benefits section; they are encoded as conditions because the text presents them as requirements, but they concern the loan sanctioned rather than a personal attribute of the applicant."
+  ]
+ },
+ {
+  "scheme_id": 1643,
+  "status": "needs_review",
+  "reasons": [
+   "The scheme is implemented by the Government of Madhya Pradesh, but no residence or domicile requirement is stated, so none was extracted.",
+   "'where the mandatory fees ... are paid' may describe the institution rather than a requirement that the applicant has paid the fees; extracted as a low-confidence condition.",
+   "Statements consist only of the word 'True' (scraping artefact) and carry no meaning."
+  ]
+ },
+ {
+  "scheme_id": 1757,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 1835,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 1926,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "S18 requires enrolment in a recognized university/institution for every applicant, while S15 admits law graduates, who may no longer be enrolled; kept as a requirement for all as written.",
+   "'post-graduation courses like MBA/MSW/MSC/MA/M.Com./MCA' may be an illustrative list; S4 lists fewer courses. Whether other post-graduation courses qualify is unclear."
+  ]
+ },
+ {
+  "scheme_id": 2059,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement): ambiguous: Target audience 'Business Entity' conflicts with the registration options that include 'Individual' (S27) and with S8 ('investor or entrepreneur'); it is unclear whether individuals not registered as ",
+   "gap review (independent reviewer found a requirement): ambiguous: Obtaining mandatory permissions through the single-window system is described as a procedural application step; the text does not name the permissions or the stipulated time frames, so no checkable co",
+   "gap review (independent reviewer found a requirement): ambiguous: Duplicate of S41: a procedural step to secure unnamed mandatory permissions within unspecified time frames.",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2159,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2195,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "S12 (ISO-certified auditor) concerns the safety-audit reimbursement and S15 (new safety-focused plant and machinery) concerns the equipment subsidy; the text lists both as general conditions, so they are combined with AND, although an applicant claiming only one component may need to meet only the related condition."
+  ]
+ },
+ {
+  "scheme_id": 2333,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2555,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement): ambiguous: Collateral security (land/property or acceptable guarantee) is required only when the loan exceeds Rs 1.6 lakh for individuals or Rs 10 lakh for SHGs/FPOs. It is a loan-security term that depends on t",
+   "gap review (independent reviewer found a requirement): ambiguous: Says the 'interested farmer/SHG/FPO' submits the application, suggesting SHGs and FPOs may also apply, while the target audience is 'Individual' and the eligibility section requires the applicant to b",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2593,
+  "status": "needs_review",
+  "reasons": [
+   "gap review (independent reviewer found a requirement): ambiguous: Employees and pensioners are covered by C2-C6. The mention of dependent family members describes who is covered through the employee/pensioner's health card, not a separate applicant requirement; the ",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2596,
+  "status": "needs_review",
+  "reasons": [
+   "C16: added by the gap review (independent reviewer found a requirement)",
+   "C5: value encoded in attribute name 'new:included_under_ugc_section_2f' (use a general attribute + value)",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 2747,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "S6 requires the applicant to be the victim, while S8 makes the applicant a legal heir/family member/relative in death cases; the victim condition is read as applying to the deceased in death cases."
+  ]
+ },
+ {
+  "scheme_id": 2829,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3018,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3114,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "S7 limits benefits to the death of the registered worker, while S9 and S2 also give assistance for permanent disability; the disability pathway was kept in C4 with an ambiguity note."
+  ]
+ },
+ {
+  "scheme_id": 3143,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "'reputed' institution and 'stellar academic record' have no objective definition or threshold.",
+   "Placed under exclusions but only states that the internship is not regular employment; it does not exclude any applicant."
+  ]
+ },
+ {
+  "scheme_id": 3144,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3152,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3234,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3579,
+  "status": "needs_review",
+  "reasons": [
+   "C12: added by the gap review (independent reviewer found a requirement)",
+   "independent reviewer found a requirement here that no condition covers",
+   "'The age of the applicant should be 18 years' is read as a minimum age of 18; it could literally mean exactly 18, and no upper limit is given.",
+   "The scheme is run by the Government of Karnataka, but residence/domicile in Karnataka is not stated as a requirement, so no state condition is encoded.",
+   "'True' is a stray value with no meaning."
+  ]
+ },
+ {
+  "scheme_id": 3883,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3893,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 3977,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 4158,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ },
+ {
+  "scheme_id": 4338,
+  "status": "needs_review",
+  "reasons": [
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers",
+   "independent reviewer found a requirement here that no condition covers"
+  ]
+ }
+]

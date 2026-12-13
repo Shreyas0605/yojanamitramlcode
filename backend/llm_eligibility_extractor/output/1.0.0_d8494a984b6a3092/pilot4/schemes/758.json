@@ -1,0 +1,316 @@
+{
+ "scheme_id": 758,
+ "scheme_name": "Financial Assistance and Grants to Sports Associations/ Clubs/ Sports Committees of Uttarakhand",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "recognized Sports Associations, Clubs, and Sports Committees in Uttarakhand",
+   "source_start": 7,
+   "source_end": 82,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a recognized Sports Association, Club, or Sports Committee in Uttarakhand.",
+   "attribute_key": "new:is_recognized_sports_association_club_or_committee",
+   "attribute_status": "proposed",
+   "attribute_reason": "Registry key x_is_recognized_sports_association_club_or_committee refers to sports associations/clubs/committees generally, not specifically those recognized in Uttarakhand under this scheme.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "in Uttarakhand",
+   "source_start": 68,
+   "source_end": 82,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is located in Uttarakhand.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches state of residence/location.",
+   "operator": "equals",
+   "value": "uttarakhand",
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "application_process",
+   "source_text": "selected international-level players may apply for grants",
+   "source_start": 54,
+   "source_end": 111,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The applicant is a selected international-level player.",
+   "attribute_key": "new:is_selected_international_level_player",
+   "attribute_status": "proposed",
+   "attribute_reason": "S10 names selected international-level players as eligible applicants alongside associations/clubs; no standard attribute covers this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_recognized_sports_association_club_or_committee",
+   "display_name": "Recognized Sports Association, Club, or Sports Committee",
+   "definition": "Whether the applicant organisation is a recognized sports association, club, or sports committee eligible under the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "recognized sports association",
+    "recognized sports club",
+    "recognized sports committee"
+   ],
+   "related_but_distinct": [
+    "x_is_recognized_sports_association_club_or_committee"
+   ],
+   "verification": "Recognition certificate or registration document from the Department of Sports, Government of Uttarakhand",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    758
+   ],
+   "source_evidence": [
+    "recognized Sports Associations, Clubs, and Sports Committees in Uttarakhand"
+   ]
+  },
+  {
+   "key": "new:is_selected_international_level_player",
+   "display_name": "Selected international-level player",
+   "definition": "Whether the applicant is a player selected to represent at the international level.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "international-level player",
+    "selected international player"
+   ],
+   "related_but_distinct": [
+    "is_sportsperson",
+    "achievement_certificates"
+   ],
+   "verification": "Selection letter or certificate from the relevant sports federation or department.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    758
+   ],
+   "source_evidence": [
+    "selected international-level players may apply for grants"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S10",
+    "S12"
+   ],
+   "text": "Apply for grants using the prescribed format, as per departmental rules."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S5",
+    "S6"
+   ],
+   "text": "Financial assistance of ₹3.50 lakh for national-level competitions."
+  },
+  {
+   "statement_ids": [
+    "S5",
+    "S7"
+   ],
+   "text": "Financial assistance of ₹2.50 lakh for state-level competitions."
+  },
+  {
+   "statement_ids": [
+    "S5",
+    "S8"
+   ],
+   "text": "Financial assistance of ₹1.00 lakh for district-level competitions."
+  },
+  {
+   "statement_ids": [
+    "S5",
+    "S9"
+   ],
+   "text": "₹2.50 lakh to players selected to represent at the international level."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "description",
+  "S12": "application_instruction",
+  "S13": "description"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [
+   "C3: added by the gap review (independent reviewer found a requirement); its place in the logic tree was set automatically"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S10"
+    ],
+    "findings": [
+     {
+      "statement_id": "S10",
+      "verdict": "missing_condition",
+      "explanation": "S10 extends eligibility to \"selected international-level players\" as applicants, which is not covered by C1/C2 (which only cover associations/clubs/committees). This is an independent inclusion condition for individual sportspersons."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "missing_condition",
+      "explanation": "S10 requires applicants to use \"the prescribed format\" and follow \"departmental rules\" to apply, which is an application instruction/requirement rather than an eligibility condition."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 4,
+   "omitted": [
+    "S10"
+   ],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 1,
+   "benefit": 5,
+   "application_instruction": 2
+  }
+ },
+ "coverage": {
+  "statements": 13,
+  "classified": 13,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 758,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:47:46",
+    "ok": true,
+    "input_tokens": 5713,
+    "output_tokens": 934,
+    "latency_s": 8.22,
+    "attempts": 2,
+    "raw": "758_extraction_1796203088531.json"
+   },
+   {
+    "scheme_id": 758,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:48:08",
+    "ok": true,
+    "input_tokens": 649,
+    "output_tokens": 143,
+    "latency_s": 3.58,
+    "attempts": 1,
+    "raw": "758_blind_review_1796203092117.json"
+   },
+   {
+    "scheme_id": 758,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:48:12",
+    "ok": true,
+    "input_tokens": 5831,
+    "output_tokens": 426,
+    "latency_s": 3.87,
+    "attempts": 2,
+    "raw": "758_gap_review_1796203098995.json"
+   }
+  ],
+  "input_tokens": 12193,
+  "output_tokens": 1503,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 450,
+  "target_audience": 120,
+  "eligibility": 162,
+  "benefits": 349,
+  "application_process": 863
+ }
+}

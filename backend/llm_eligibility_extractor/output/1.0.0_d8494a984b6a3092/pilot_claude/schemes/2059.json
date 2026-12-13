@@ -1,0 +1,954 @@
+{
+ "scheme_id": 2059,
+ "scheme_name": "Capital Investment Subsidy for Establishment of Way Side Amenities Under Green Field or Franchise Model",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "investor or entrepreneur establishing a &quot;Way Side Amenity&quot; project",
+   "source_start": 27,
+   "source_end": 103,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "The applicant must be an investor or entrepreneur establishing a Way Side Amenity project.",
+   "attribute_key": "new:project_type",
+   "attribute_status": "proposed",
+   "attribute_reason": "The requirement is about the type of project being established (a Way Side Amenity); no standard or registry key describes the project type.",
+   "operator": "equals",
+   "value": "way_side_amenity",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "minimum capital expenditure of ₹25,00,000/-",
+   "source_start": 134,
+   "source_end": 177,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant must incur a minimum capital expenditure of Rs 25,00,000 on the project, as approved by the department.",
+   "attribute_key": "new:capital_investment",
+   "attribute_status": "proposed",
+   "attribute_reason": "A capital expenditure amount is a numeric quantity; the registry key x_minimum_capital_expenditure_met has a value (Rs 10 crore) in its meaning and is not this threshold.",
+   "operator": "greater_than_or_equal",
+   "value": 2500000,
+   "unit": "INR",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.92,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "under either a Green Field Model or a Franchise Model",
+   "source_start": 249,
+   "source_end": 302,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "The unit must be established under either a Green Field Model or a Franchise Model.",
+   "attribute_key": "new:project_establishment_model",
+   "attribute_status": "proposed",
+   "attribute_reason": "The model under which the unit is established is a categorical project property not covered by any standard or registry key.",
+   "operator": "in",
+   "value": [
+    "green_field",
+    "franchise"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.92,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "at a site identified by the department or at a site explicitly approved by the Managing Director",
+   "source_start": 344,
+   "source_end": 440,
+   "statement_ids": [
+    "S11",
+    "S12",
+    "S4",
+    "S5"
+   ],
+   "condition_text": "The project must be located at a site identified by the department or at a site explicitly approved by the Managing Director, M.P. Tourism Board.",
+   "attribute_key": "new:project_site_approval",
+   "attribute_status": "proposed",
+   "attribute_reason": "How the project site was identified or approved is a categorical site property not covered by any standard key; the registry key x_site_registered_with_revenue_department is a different concept (revenue registration).",
+   "operator": "in",
+   "value": [
+    "identified_by_department",
+    "approved_by_managing_director_mp_tourism_board"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "established and operated in accordance with the definitions and standards laid out in the Department&#39;s &quot;Way Side Amenities Policy 2016&quot;",
+   "source_start": 502,
+   "source_end": 651,
+   "statement_ids": [
+    "S13",
+    "S4"
+   ],
+   "condition_text": "The unit must be established and operated in accordance with the definitions and standards of the Department's Way Side Amenities Policy 2016.",
+   "attribute_key": "new:policy_compliance",
+   "attribute_status": "proposed",
+   "attribute_reason": "Compliance of the unit with a named policy's definitions and standards; no standard or registry key covers it, and the policy name is kept as the value rather than in the key.",
+   "operator": "equals",
+   "value": "way_side_amenities_policy_2016",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.82,
+   "ambiguity": "The specific definitions and standards of the Way Side Amenities Policy 2016 are not given in the text.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "within one year from the date of commencement of operation",
+   "source_start": 721,
+   "source_end": 779,
+   "statement_ids": [
+    "S14",
+    "S46",
+    "S65"
+   ],
+   "condition_text": "The capital subsidy application must be submitted within one year from the date of commencement of operation of the unit.",
+   "attribute_key": "new:months_since_commencement_of_operation",
+   "attribute_status": "proposed",
+   "attribute_reason": "Elapsed time is a numeric quantity; the registry key x_apply_within_one_year_of_operation has the threshold (one year) in its name, so the general duration attribute is proposed.",
+   "operator": "less_than_or_equal",
+   "value": 12,
+   "unit": "months",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "on the date of submitting the capital subsidy application",
+   "logic_group_id": "N1",
+   "confidence": 0.88,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "established and operationalized during the operative tenure of the Tourism Policy 2025",
+   "source_start": 334,
+   "source_end": 420,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The unit must be established and operationalized during the operative tenure of the Tourism Policy 2025.",
+   "attribute_key": "x_project_operational_during_policy_tenure",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key 'Project operational during policy tenure' is the same concept (unit established and made operational within the policy's operative period).",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "during the operative tenure of the Tourism Policy 2025",
+   "logic_group_id": "N1",
+   "confidence": 0.8,
+   "ambiguity": "The exact start and end dates of the operative tenure of the Tourism Policy 2025 are not given.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:project_type",
+   "display_name": "Project type",
+   "definition": "The type of project or unit the applicant is establishing (e.g. way side amenity, hotel, resort, processing unit).",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "unit type",
+    "type of project"
+   ],
+   "related_but_distinct": [
+    "x_is_eligible_tourism_unit_type",
+    "x_is_tourism_project_unit_or_expansion",
+    "occupation"
+   ],
+   "verification": "Detailed project report / project approval from the Tourism Department",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    2059
+   ],
+   "source_evidence": [
+    "investor or entrepreneur establishing a &quot;Way Side Amenity&quot; project"
+   ]
+  },
+  {
+   "key": "new:capital_investment",
+   "display_name": "Capital investment",
+   "definition": "Amount of fixed capital investment / capital expenditure incurred on the project, in rupees, as approved by the department.",
+   "data_type": "number",
+   "values": [],
+   "unit": "INR",
+   "synonyms": [
+    "capital expenditure",
+    "fixed capital investment",
+    "project investment"
+   ],
+   "related_but_distinct": [
+    "project cost",
+    "working capital",
+    "annual_income",
+    "loan amount"
+   ],
+   "verification": "Chartered accountant certificate and invoices of fixed assets, approved by the department",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    2059
+   ],
+   "source_evidence": [
+    "minimum capital expenditure of ₹25,00,000/-"
+   ]
+  },
+  {
+   "key": "new:project_establishment_model",
+   "display_name": "Project establishment model",
+   "definition": "The business model under which the unit is established, e.g. green field (new unit built by the investor) or franchise model.",
+   "data_type": "enum",
+   "values": [
+    "green_field",
+    "franchise",
+    "brown_field",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "establishment model",
+    "investment model"
+   ],
+   "related_but_distinct": [
+    "new:project_type",
+    "business ownership",
+    "business registration"
+   ],
+   "verification": "Project approval / franchise agreement filed with the Tourism Department",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    2059
+   ],
+   "source_evidence": [
+    "under either a Green Field Model or a Franchise Model"
+   ]
+  },
+  {
+   "key": "new:project_site_approval",
+   "display_name": "Project site approval",
+   "definition": "How the project site was sanctioned: identified by the department, or explicitly approved by the Managing Director of the M.P. Tourism Board.",
+   "data_type": "enum",
+   "values": [
+    "identified_by_department",
+    "approved_by_managing_director_mp_tourism_board",
+    "not_approved"
+   ],
+   "unit": null,
+   "synonyms": [
+    "approved site",
+    "identified site"
+   ],
+   "related_but_distinct": [
+    "x_site_registered_with_revenue_department",
+    "land ownership"
+   ],
+   "verification": "Site identification list of the department or written approval of the Managing Director, M.P. Tourism Board",
+   "confidence": 0.75,
+   "source_scheme_ids": [
+    2059
+   ],
+   "source_evidence": [
+    "at a site identified by the department or at a site explicitly approved by the Managing Director"
+   ]
+  },
+  {
+   "key": "new:policy_compliance",
+   "display_name": "Policy compliance",
+   "definition": "The named government policy whose definitions and standards the unit is established and operated in accordance with.",
+   "data_type": "text",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "conforms to policy standards",
+    "as per policy norms"
+   ],
+   "related_but_distinct": [
+    "x_vehicle_complies_motor_vehicles_act",
+    "x_project_operational_during_policy_tenure"
+   ],
+   "verification": "Inspection / certification by the Tourism Department that the unit meets the policy standards",
+   "confidence": 0.65,
+   "source_scheme_ids": [
+    2059
+   ],
+   "source_evidence": [
+    "established and operated in accordance with the definitions and standards laid out in the Department&#39;s &quot;Way Side Amenities Policy 2016&quot;"
+   ]
+  },
+  {
+   "key": "new:months_since_commencement_of_operation",
+   "display_name": "Months since commencement of operation",
+   "definition": "Number of months elapsed between the date the unit commenced (commercial) operation and the date of the application.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "months",
+   "synonyms": [
+    "time since start of operation",
+    "time since commercial operation date"
+   ],
+   "related_but_distinct": [
+    "x_apply_within_one_year_from_docp",
+    "x_startup_age_years",
+    "x_institution_age_years"
+   ],
+   "verification": "Proof of commencement of operation (e.g. first sale invoice, operation certificate) compared with the application date",
+   "confidence": 0.8,
+   "source_scheme_ids": [
+    2059
+   ],
+   "source_evidence": [
+    "within one year from the date of commencement of operation"
+   ]
+  }
+ ],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S47",
+    "S66"
+   ],
+   "text": "Upload all required documents (not itemised in the text) in the specified file formats (e.g. JPG for photos)."
+  },
+  {
+   "statement_ids": [
+    "S44",
+    "S64"
+   ],
+   "text": "Proof of commencement of commercial operation."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "Applications are accepted online through the state's investment portal; the scheme is implemented by the Madhya Pradesh Tourism Board."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S50",
+    "S51"
+   ],
+   "text": "Registration Step 1: visit the Madhya Pradesh Government's Invest Portal and register as a 'Vendor / Investor'."
+  },
+  {
+   "statement_ids": [
+    "S26",
+    "S27",
+    "S28",
+    "S52",
+    "S53"
+   ],
+   "text": "Registration Step 2: fill in basic information, selecting the Type of Organisation (Public Limited Company, Private Limited, LLP, Proprietorship Firm, Partnership Firm, Cooperative, Trust, FPO, Individual), and enter the Firm/Company Name and Authorized Person Name."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S30",
+    "S31",
+    "S54",
+    "S55"
+   ],
+   "text": "Registration Step 3: enter a valid email ID and mobile number; application number, user ID, password and communications are sent to the registered email."
+  },
+  {
+   "statement_ids": [
+    "S32",
+    "S33",
+    "S34",
+    "S56",
+    "S57"
+   ],
+   "text": "Registration Step 4: submit the basic registration form; user ID and password are sent to the registered mobile number."
+  },
+  {
+   "statement_ids": [
+    "S35",
+    "S36",
+    "S37",
+    "S58",
+    "S59"
+   ],
+   "text": "Registration Step 5: the authorized person logs in and updates the profile to complete full registration before applying."
+  },
+  {
+   "statement_ids": [
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S64"
+   ],
+   "text": "Application Step 1: obtain mandatory permissions through the online single-window system within the stipulated time frames, complete construction meeting the minimum capital expenditure, and commence commercial operations, gathering proof of operation."
+  },
+  {
+   "statement_ids": [
+    "S45",
+    "S46",
+    "S47",
+    "S65",
+    "S66"
+   ],
+   "text": "Application Step 2: submit the capital subsidy application online within one year from the date of commencement of operation and upload all required documents in the specified formats."
+  },
+  {
+   "statement_ids": [
+    "S48",
+    "S49",
+    "S67"
+   ],
+   "text": "Application Step 3: the Tourism Department/Board verifies the application and documents and processes the subsidy claim."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S3",
+    "S15"
+   ],
+   "text": "Capital subsidy of 15% of the fixed capital investment, subject to a maximum of Rs 50,00,000, for Way Side Amenity units established under the Green Field or Franchise Model with a minimum investment of Rs 25,00,000."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "The unit must operate continuously for at least three years from the date of availing the subsidy."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "The beneficiary must submit a self-declaration regarding continuous operation on or before 15 April every year."
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "If the unit closes within one year of receiving the subsidy, 80% must be refunded; within two years, 60%; within three years, 50%."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "benefit",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "application_instruction",
+  "S7": "ambiguous",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "benefit",
+  "S16": "description",
+  "S17": "eligibility_condition",
+  "S18": "post_approval_obligation",
+  "S19": "post_approval_obligation",
+  "S20": "post_approval_obligation",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "irrelevant",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "document",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "document",
+  "S67": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Target audience 'Business Entity' conflicts with the registration options that include 'Individual' (S27) and with S8 ('investor or entrepreneur'); it is unclear whether individuals not registered as "
+  },
+  {
+   "statement_ids": [
+    "S41"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Obtaining mandatory permissions through the single-window system is described as a procedural application step; the text does not name the permissions or the stipulated time frames, so no checkable co"
+  },
+  {
+   "statement_ids": [
+    "S61"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Duplicate of S41: a procedural step to secure unnamed mandatory permissions within unspecified time frames."
+  },
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S41"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S43"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S44"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S61"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S63"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S64"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "Target audience is 'Business Entity', but the registration options (S27) include 'Individual' and S8 refers to an investor or entrepreneur; it is unclear whether individuals not registered as a business entity may apply, so no organisation-only condition was added."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1",
+     "S2",
+     "S3",
+     "S6",
+     "S7",
+     "S15",
+     "S18",
+     "S19",
+     "S20",
+     "S41",
+     "S43",
+     "S44",
+     "S61",
+     "S63",
+     "S64"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "already_covered",
+      "explanation": "Scheme name and launching department; the only restriction it implies (Green Field or Franchise Model) is covered by C3."
+     },
+     {
+      "statement_id": "S2",
+      "verdict": "not_a_condition",
+      "explanation": "States the aim of the scheme (improving travel infrastructure through private investment in wayside amenities); it does not add a checkable requirement beyond C1 and C4."
+     },
+     {
+      "statement_id": "S3",
+      "verdict": "already_covered",
+      "explanation": "The subsidy rate and ceiling are benefits; the minimum investment of Rs 25,00,000 is covered by C2."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "Names the implementing agency and the online application channel; this is an application instruction, not an eligibility requirement."
+     },
+     {
+      "statement_id": "S7",
+      "verdict": "ambiguous",
+      "explanation": "Target audience 'Business Entity' conflicts with the registration options that include 'Individual' (S27) and with S8 ('investor or entrepreneur'); it is unclear whether individuals not registered as a business entity are excluded, so no organisation-only condition is added."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "already_covered",
+      "explanation": "Subsidy rate and ceiling are benefits; the availability restriction to Green Field or Franchise Model units is covered by C3."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "not_a_condition",
+      "explanation": "Continuous operation for three years after availing the subsidy is an after-approval obligation."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "not_a_condition",
+      "explanation": "Annual self-declaration of continuous operation is an after-approval obligation."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "Refund of the subsidy if the unit closes within one, two or three years is an after-approval recovery rule."
+     },
+     {
+      "statement_id": "S41",
+      "verdict": "ambiguous",
+      "explanation": "Obtaining mandatory permissions through the single-window system is described as a procedural application step; the text does not name the permissions or the stipulated time frames, so no checkable condition can be stated safely."
+     },
+     {
+      "statement_id": "S43",
+      "verdict": "already_covered",
+      "explanation": "Meeting the minimum capital expenditure is covered by C2; completing construction is a procedural step preceding commencement of operation (C6)."
+     },
+     {
+      "statement_id": "S44",
+      "verdict": "already_covered",
+      "explanation": "Commencement of commercial operation is presupposed by C6 (application within one year from commencement of operation); gathering proof of operation is a document/application step."
+     },
+     {
+      "statement_id": "S61",
+      "verdict": "ambiguous",
+      "explanation": "Duplicate of S41: a procedural step to secure unnamed mandatory permissions within unspecified time frames."
+     },
+     {
+      "statement_id": "S63",
+      "verdict": "already_covered",
+      "explanation": "Duplicate of S43; the minimum capital expenditure is covered by C2."
+     },
+     {
+      "statement_id": "S64",
+      "verdict": "already_covered",
+      "explanation": "Duplicate of S44; commencement of operation is presupposed by C6."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 13,
+   "omitted": [
+    "S1",
+    "S2",
+    "S3",
+    "S6",
+    "S7",
+    "S15",
+    "S18",
+    "S19",
+    "S20",
+    "S41",
+    "S43",
+    "S44",
+    "S61",
+    "S63",
+    "S64"
+   ],
+   "omitted_after_gap": [
+    "S1",
+    "S2",
+    "S3",
+    "S6",
+    "S7",
+    "S15",
+    "S18",
+    "S19",
+    "S20",
+    "S41",
+    "S43",
+    "S44",
+    "S61",
+    "S63",
+    "S64"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 3,
+   "benefit": 2,
+   "eligibility_condition": 10,
+   "application_instruction": 45,
+   "ambiguous": 1,
+   "post_approval_obligation": 3,
+   "irrelevant": 1,
+   "document": 2
+  }
+ },
+ "coverage": {
+  "statements": 67,
+  "classified": 67,
+  "condition_statements": 10,
+  "condition_statements_cited": 10,
+  "unresolved_items": 20
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2059,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 7365,
+    "output_tokens": 4136,
+    "latency_s": 0.03,
+    "attempts": 1,
+    "raw": "2059_extraction_1796212239733.json"
+   },
+   {
+    "scheme_id": 2059,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 2292,
+    "output_tokens": 610,
+    "latency_s": 0.03,
+    "attempts": 1,
+    "raw": "2059_blind_review_1796212239786.json"
+   },
+   {
+    "scheme_id": 2059,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 8220,
+    "output_tokens": 789,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2059_gap_review_1796212239802.json"
+   },
+   {
+    "scheme_id": 2059,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:20:39",
+    "ok": true,
+    "input_tokens": 2693,
+    "output_tokens": 31,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2059_logic_reconstruction_1796212239811.json"
+   }
+  ],
+  "input_tokens": 20570,
+  "output_tokens": 5566,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 911,
+  "target_audience": 58,
+  "eligibility": 786,
+  "exclusions": 6,
+  "benefits": 851,
+  "application_process": 4109
+ }
+}

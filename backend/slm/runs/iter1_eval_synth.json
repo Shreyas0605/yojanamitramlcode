@@ -1,0 +1,1363 @@
+{
+ "checkpoint": "iter1_last.pt",
+ "step": 861,
+ "min_conf": 0.5,
+ "synth_test_iid": {
+  "n": 3000,
+  "parsed": 2957,
+  "exact": 2091,
+  "fe": 4262,
+  "fr": 78706,
+  "checks": 576000,
+  "failures": [
+   {
+    "input": "[eligibility] The applicant is required to belong to the general category; in addition, he/she is required to either have an annual family income above ₹4,50,000 or fall within the age group of 25-52 years.",
+    "expected": "ALL ( social_category = general ; ANY ( annual_family_income > 450000 ; ALL ( age >= 25 ; age <= 52 ) ) )",
+    "got": "ALL ( age >= 25 ; age <= 42 )",
+    "conf": 0.1056,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who has a maximum of two daughters, or who is a divorced woman and works as a farm labourer.",
+    "expected": "ANY ( num_daughters <= 2 ; ALL ( ALL ( gender = female ; marital_status = divorced ) ; is_agricultural_labourer = yes ) )",
+    "got": "ANY ( ALL ( gender = female ; marital_status = divorced ) ; is_agricultural_labourer = yes )",
+    "conf": 0.3297,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] In the case of persons paying income tax, the applicant are required to work as a farm labourer.",
+    "expected": "IF ( is_income_tax_payer = yes ) THEN ( is_agricultural_labourer = yes )",
+    "got": "IF ( family_member_income_tax_payer = yes ) THEN ( is_agricultural_labourer = yes )",
+    "conf": 0.4994,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he or she is above 55 years of age and has a maximum of two daughters, or if he or she has passed matriculation and belongs to a family below the poverty line.",
+    "expected": "ANY ( ALL ( age > 55 ; num_daughters <= 2 ) ; ALL ( education_level IN secondary higher_secondary diploma graduate postgraduate doctorate ; is_bpl = yes ) )",
+    "got": "ANY ( ALL ( age >= 55 ; is_bpl = yes ) ; ALL ( age > 55 ) ) )",
+    "conf": 0.2619,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is required to be a pregnant woman (applicable only to construction workers).",
+    "expected": "IF ( is_construction_worker = yes ) THEN ( is_pregnant = yes )",
+    "got": "IF ( is_pregnant = yes ) THEN ( is_pregnant = yes )",
+    "conf": 0.4389,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who is a divorced woman, or who is a widow and is self-employed.",
+    "expected": "ANY ( ALL ( gender = female ; marital_status = divorced ) ; ALL ( ALL ( gender = female ; marital_status = widowed ) ; is_self_employed = yes ) )",
+    "got": "ANY ( ALL ( gender = female ; marital_status = divorced ) ; ALL ( gender = female ; marital_status = widowed ) )",
+    "conf": 0.5576,
+    "false_eligible_profiles": 2
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he or she is a widow and belongs to a BPL family, or if he or she is landless and is an ex-serviceman or a dependent of an ex-serviceman.",
+    "expected": "ANY ( ALL ( ALL ( gender = female ; marital_status = widowed ) ; is_bpl = yes ) ; ALL ( is_landless = yes ; is_ex_serviceman_or_dependent = yes ) )",
+    "got": "ANY ( ALL ( gender = female ; marital_status = widowed ) ; ALL ( is_disabled = yes ; is_farmer = yes ) )",
+    "conf": 0.1867,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Applicants must have an Aadhaar-seeded bank account or be unemployed.",
+    "expected": "ANY ( aadhaar_bank_linked = yes ; is_unemployed = yes )",
+    "got": "ANY ( has_bank_account = yes ; is_unemployed = yes )",
+    "conf": 0.4961,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must be an ex-serviceman or a dependent of an ex-serviceman and also belong to a family earning more than Rs. 3 lakh per annum.",
+    "expected": "ALL ( is_ex_serviceman_or_dependent = yes ; annual_family_income > 300000 )",
+    "got": "ALL ( is_ex_serviceman_or_dependent = yes ; annual_family_income > 1000000 )",
+    "conf": 0.1258,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant needs to have an annual family income above 6,00,000 rupees, and needs to also be self-employed or belong to the general category.",
+    "expected": "ALL ( annual_family_income > 600000 ; ANY ( is_self_employed = yes ; social_category = general ) )",
+    "got": "ALL ( is_self_employed = yes ; ANY ( annual_family_income > 1000000 ; social_category = general ) )",
+    "conf": 0.1247,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant is required to either have passed matriculation or belong to a family earning more than ₹ 1.2 lakh per annum.",
+    "expected": "ANY ( education_level IN secondary higher_secondary diploma graduate postgraduate doctorate ; annual_family_income > 120000 )",
+    "got": "ANY ( education_level IN higher_secondary diploma graduate postgraduate doctorate ; annual_family_income > 1000000 )",
+    "conf": 0.1049,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Applicants have to be unemployed or have a domicile of Tamil Nadu.",
+    "expected": "ANY ( is_unemployed = yes ; state = tamil_nadu )",
+    "got": "ANY ( is_unemployed = yes ; state = t_n_n_n_n_n_n_n_n_n_n_n_n_n_n )",
+    "conf": 0.053,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary must be a handloom weaver and also have a family income of up to Rs.4,50,000/- per annum.",
+    "expected": "ALL ( is_weaver = yes ; annual_family_income <= 450000 )",
+    "got": "ALL ( is_weaver = yes ; annual_family_income > 500000 )",
+    "conf": 0.1205,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if the applicant has a family member in government service, or alternatively if the applicant is an Indian citizen and is a deserted woman.",
+    "expected": "ANY ( govt_employee_in_family = yes ; ALL ( is_citizen = yes ; ALL ( gender = female ; marital_status = abandoned ) ) )",
+    "got": "ANY ( is_citizen = yes ; ALL ( gender = female ; marital_status = abandoned ) )",
+    "conf": 0.5509,
+    "false_eligible_profiles": 42
+   },
+   {
+    "input": "[eligibility] An applicant needs to have an annual family income of Rs. 8,00,000 or less.",
+    "expected": "annual_family_income <= 800000",
+    "got": "ANY ( annual_family_income > 1000000 ; owns_agricultural_land = yes )",
+    "conf": 0.1445,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who owns not more than 5 acres of agricultural land, or who is a resident of a rural area and has a family member who pays income tax.",
+    "expected": "ANY ( land_size_acres <= 5 ; ALL ( residence_area = rural ; family_member_income_tax_payer = yes ) )",
+    "got": "ANY ( land_size_acres <= 5 ; ALL ( land_size_acres <= 5 ; is_student = yes ) )",
+    "conf": 0.2355,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary must be physically challenged or be currently studying. Further, he or she must have a family member who pays income tax or have an annual household income below Rs. 50,000.",
+    "expected": "ALL ( ANY ( is_disabled = yes ; is_student = yes ) ; ANY ( family_member_income_tax_payer = yes ; annual_family_income < 50000 ) )",
+    "got": "ALL ( is_disabled = yes ; ANY ( age >= 80 ) )",
+    "conf": 0.1554,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary must be between 25 and 35 years of age. The upper age limit is relaxed by 5 years for candidates of the unreserved category.",
+    "expected": "ANY ( ALL ( age >= 25 ; age <= 35 ) ; ALL ( social_category = general ; age >= 25 ; age <= 40 ) )",
+    "got": "ANY ( ALL ( age >= 25 ; age <= 35 ) ; ALL ( social_category = general ; age >= 25 ; age <= 35 ) )",
+    "conf": 0.4204,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[exclusions] Students with 65% or more marks are not covered under the scheme.",
+    "expected": "exam_percentage < 65",
+    "got": "exam_percentage < 40",
+    "conf": 0.2392,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The candidate must belong to the ST category and have a family income of less than ₹50,000 per year.",
+    "expected": "ALL ( social_category = st ; annual_family_income < 50000 )",
+    "got": "ALL ( social_category = st ; annual_family_income < 500000 )",
+    "conf": 0.1046,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Candidates are required to be an Indian citizen (applicable only to persons aged 16 years or above).",
+    "expected": "IF ( age >= 16 ) THEN ( is_citizen = yes )",
+    "got": "IF ( age >= 16 ) THEN ( age <= 58 )",
+    "conf": 0.1585,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant is required to be a street vendor, except where he or she has passed matriculation.",
+    "expected": "ANY ( is_street_vendor = yes ; education_level IN secondary higher_secondary diploma graduate postgraduate doctorate )",
+    "got": "ANY ( is_street_vendor = yes ; education_level IN higher_secondary diploma graduate postgraduate doctorate )",
+    "conf": 0.3752,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who is a widow, or who has a family member in government service and has an annual household income below Rs. 4.5 lakh.",
+    "expected": "ANY ( ALL ( gender = female ; marital_status = widowed ) ; ALL ( govt_employee_in_family = yes ; annual_family_income < 450000 ) )",
+    "got": "ANY ( ALL ( gender = female ; marital_status = widowed ) ; ALL ( govt_employee_in_family = yes ; annual_family_income < 500000 ) )",
+    "conf": 0.1087,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary must either be a deserted woman or be a widow, divorced woman or abandoned woman, and either belong to a notified minority community or be a handloom weaver.",
+    "expected": "ALL ( ANY ( ALL ( gender = female ; marital_status = abandoned ) ; ALL ( gender = female ; marital_status IN widowed divorced abandoned ) ) ; ANY ( is_minority = yes ; is_weaver = yes ) )",
+    "got": "ALL ( gender = female ; marital_status IN widowed divorced abandoned )",
+    "conf": 0.5377,
+    "false_eligible_profiles": 12
+   },
+   {
+    "input": "[eligibility] SC or ST applicants are excluded from this scheme.",
+    "expected": "social_category NOTIN sc st",
+    "got": "social_category NOTIN sc st obc",
+    "conf": 0.5303,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who has a disability of at least 60%, or who has been residing in the state for at least 10 years and is a handloom weaver.",
+    "expected": "ANY ( disability_percentage >= 60 ; ALL ( years_in_state >= 10 ; is_weaver = yes ) )",
+    "got": "ANY ( disability_percentage >= 10 ; ALL ( age <= 10 ; is_weaver = yes ) )",
+    "conf": 0.2877,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Age limit: 18 to 35 years (40 years for ex-servicemen and their dependents).",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 18 ; age <= 40 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 18 ; age <= 35 ) )",
+    "conf": 0.239,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Age limit: 21 to 38 years (43 years for divyang persons).",
+    "expected": "ANY ( ALL ( age >= 21 ; age <= 38 ) ; ALL ( is_disabled = yes ; age >= 21 ; age <= 43 ) )",
+    "got": "ANY ( ALL ( age >= 21 ; age <= 38 ) ; ALL ( is_disabled = yes ; age >= 21 ; age <= 41 ) )",
+    "conf": 0.2231,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[exclusions] Applicants falling under any of the following are ineligible: || • Families with an annual income up to 2,00,000 rupees",
+    "expected": "annual_family_income > 200000",
+    "got": "annual_family_income <= 1000000",
+    "conf": 0.1105,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Applicants must be 21 to 31 years old; for male applicants the maximum age is 36 years.",
+    "expected": "ANY ( ALL ( age >= 21 ; age <= 31 ) ; ALL ( gender = male ; age >= 21 ; age <= 36 ) )",
+    "got": "ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( gender = male ; age >= 21 ; age <= 41 ) )",
+    "conf": 0.2017,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if the applicant is a farmer, or alternatively if the applicant is an orphan and is below 18 years of age.",
+    "expected": "ANY ( is_farmer = yes ; ALL ( is_orphan = yes ; age < 18 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age < 18 ; age <= 41 ) )",
+    "conf": 0.1058,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant needs to be a traditional artisan, unless he or she is domiciled in Delhi.",
+    "expected": "ANY ( is_artisan = yes ; state = delhi )",
+    "got": "ANY ( is_artisan = yes ; state = tripura )",
+    "conf": 0.0686,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if the applicant is an orphan and works as a farm labourer, or if the applicant has a pucca house and is a registered organisation.",
+    "expected": "ANY ( ALL ( is_orphan = yes ; is_agricultural_labourer = yes ) ; ALL ( has_pucca_house = yes ; applies_as_organisation = yes ) )",
+    "got": "ANY ( is_orphan = yes ; ALL ( is_self_employed = yes ; has_pucca_house = yes ) )",
+    "conf": 0.2355,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must have a maximum of two daughters as well as have passed Class 12.",
+    "expected": "ALL ( num_daughters <= 2 ; education_level IN higher_secondary diploma graduate postgraduate doctorate )",
+    "got": "ALL ( num_daughters <= 2 ; education_level IN secondary higher_secondary diploma graduate postgraduate doctorate )",
+    "conf": 0.4506,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Candidates must have a family income of up to 2,00,000 rupees per annum; in addition, he/she must either be a deserted woman or have a landholding of up to 10 acres.",
+    "expected": "ALL ( annual_family_income <= 200000 ; ANY ( ALL ( gender = female ; marital_status = abandoned ) ; land_size_acres <= 10 ) )",
+    "got": "ALL ( ANY ( gender = female ; marital_status = abandoned ) ; land_size_acres <= 10 )",
+    "conf": 0.2942,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary is required to be a deserted woman and be economically weak and deserving.",
+    "expected": "ALL ( ALL ( gender = female ; marital_status = abandoned ) ; COND )",
+    "got": "ALL ( ALL ( ALL ( gender = female ; marital_status = abandoned ) ; COND )",
+    "conf": 0.4974,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who works as a farm labourer, or who has secured at least 75% marks in the qualifying examination and is pregnant.",
+    "expected": "ANY ( is_agricultural_labourer = yes ; ALL ( exam_percentage >= 75 ; is_pregnant = yes ) )",
+    "got": "ANY ( exam_percentage >= 75 ; ALL ( is_agricultural_labourer = yes ; is_pregnant = yes ) )",
+    "conf": 0.3569,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he or she is an Indian national and is a male, or if he or she has a family income of less than ₹1,00,000 per year and is an orphan.",
+    "expected": "ANY ( ALL ( is_citizen = yes ; gender = male ) ; ALL ( annual_family_income < 100000 ; is_orphan = yes ) )",
+    "got": "ANY ( gender = male ; ALL ( annual_family_income < 500000 ; is_orphan = yes ) )",
+    "conf": 0.1477,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[exclusions] Applicants falling under any of the following are ineligible: || (i) Small farmers holding up to 1 acres",
+    "expected": "land_size_acres > 1",
+    "got": "land_size_acres > 10",
+    "conf": 0.4345,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who is receiving a pension, or who belongs to the general category and is a widow.",
+    "expected": "ANY ( is_pensioner = yes ; ALL ( social_category = general ; ALL ( gender = female ; marital_status = widowed ) ) )",
+    "got": "ANY ( is_pensioner = yes ; ALL ( gender = female ; marital_status = widowed ) )",
+    "conf": 0.8059,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary must be at least 55 years of age or be a widow. Further, the applicant must have a family member who pays income tax or belong to a family whose annual income is below ₹ 1 lakh.",
+    "expected": "ALL ( ANY ( age >= 55 ; ALL ( gender = female ; marital_status = widowed ) ) ; ANY ( family_member_income_tax_payer = yes ; annual_family_income < 100000 ) )",
+    "got": "ALL ( age >= 55 ; ANY ( gender = female ; marital_status = widowed ) )",
+    "conf": 0.154,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries have to have a disability of at least 50%.",
+    "expected": "disability_percentage >= 50",
+    "got": "disability_percentage >= 40",
+    "conf": 0.3211,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant is required to be between 18 and 38 years of age. The upper age limit is relaxed by 5 years for men.",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( gender = male ; age >= 18 ; age <= 43 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( gender = male ; age >= 18 ; age <= 41 ) )",
+    "conf": 0.2029,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he/she is single and never married, or alternatively if he/she has an annual family income above Rs.8,00,000/- and is a farmer.",
+    "expected": "ANY ( marital_status = never_married ; ALL ( annual_family_income > 800000 ; is_farmer = yes ) )",
+    "got": "ANY ( ALL ( marital_status = never_married ; annual_family_income > 1000000 ) ; ALL ( gender = male ; is_farmer = yes ) )",
+    "conf": 0.16,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is required to fall within the age group of 14-29 years, unless he/she applies as an individual.",
+    "expected": "ANY ( ALL ( age >= 14 ; age <= 29 ) ; applies_as_organisation = no )",
+    "got": "ANY ( ALL ( age >= 14 ; age <= 35 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 14 ; age <= 35 ) )",
+    "conf": 0.0921,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant needs to be an artisan; in addition, he/she needs to either be a member of a Self Help Group or be an income tax payer.",
+    "expected": "ALL ( is_artisan = yes ; ANY ( is_shg_member = yes ; is_income_tax_payer = yes ) )",
+    "got": "ALL ( is_artisan = yes ; ANY ( family_member_income_tax_payer = yes ; is_income_tax_payer = yes ) )",
+    "conf": 0.3591,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he/she is an ex-serviceman or a dependent of an ex-serviceman, or alternatively if he/she is receiving a pension and belongs to the general category.",
+    "expected": "ANY ( is_ex_serviceman_or_dependent = yes ; ALL ( is_pensioner = yes ; social_category = general ) )",
+    "got": "ANY ( is_ex_serviceman_or_dependent = yes ; social_category = general )",
+    "conf": 0.3335,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary is required to be an income tax payer and also not have crossed the age of 45 years.",
+    "expected": "ALL ( is_income_tax_payer = yes ; age <= 45 )",
+    "got": "ALL ( age <= 40 ; ALL ( is_income_tax_payer = yes ; age <= 45 ) )",
+    "conf": 0.3493,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Where the applicant is a weaver, he/she must also have been residing in the state for at least 3 years.",
+    "expected": "IF ( is_weaver = yes ) THEN ( years_in_state >= 3 )",
+    "got": "IF ( is_weaver = yes ) THEN ( age >= 40 )",
+    "conf": 0.169,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The candidate needs to be a widow, except where he or she applies as an individual.",
+    "expected": "ANY ( ALL ( gender = female ; marital_status = widowed ) ; applies_as_organisation = no )",
+    "got": "ANY ( ALL ( gender = female ; marital_status = widowed ) ; applies_as_organisation = yes )",
+    "conf": 0.4181,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Age limit: 18 to 28 years (38 years for male applicants).",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 28 ) ; ALL ( gender = male ; age >= 18 ; age <= 38 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( gender = male ; age >= 18 ; age <= 41 ) )",
+    "conf": 0.1688,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he or she resides in an urban area and is an artisan, or if he or she has scored 55% or above in the last examination and is a permanent resident of Sikkim.",
+    "expected": "ANY ( ALL ( residence_area = urban ; is_artisan = yes ) ; ALL ( exam_percentage >= 55 ; state = sikkim ) )",
+    "got": "ANY ( exam_percentage >= 75 ; ALL ( exam_percentage >= 75 ; state = urban ) )",
+    "conf": 0.1418,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant is required to have attained the age of 60 years, hold a master's degree and be single and never married.",
+    "expected": "ALL ( age >= 60 ; education_level IN postgraduate doctorate ; marital_status = never_married )",
+    "got": "ALL ( age >= 60 ; marital_status = never_married )",
+    "conf": 0.1308,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Candidates must be a member of the SC or ST community or be a resident of Chhattisgarh.",
+    "expected": "ANY ( social_category IN sc st ; state = chhattisgarh )",
+    "got": "ANY ( social_category = sc ; state = j )",
+    "conf": 0.0497,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must reside in an urban area (families with an income tax payer are exempt).",
+    "expected": "ANY ( residence_area = urban ; family_member_income_tax_payer = yes )",
+    "got": "ANY ( residence_area = urban ; is_income_tax_payer = yes )",
+    "conf": 0.5181,
+    "false_eligible_profiles": 32
+   },
+   {
+    "input": "[eligibility] The candidate is required to reside in an urban area, unless he/she belongs to the Scheduled Caste, Scheduled Tribe or OBC community.",
+    "expected": "ANY ( residence_area = urban ; social_category IN sc st obc )",
+    "got": "ANY ( social_category = general ; social_category = general )",
+    "conf": 0.3851,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant needs to be 18 to 32 years old; for divyang persons the maximum age is 35 years.",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 32 ) ; ALL ( is_disabled = yes ; age >= 18 ; age <= 35 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( is_disabled = yes ; age >= 18 ; age <= 35 ) )",
+    "conf": 0.253,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] In case the applicant is a divorced woman, the applicant should have an Aadhaar-seeded bank account.",
+    "expected": "IF ( ALL ( gender = female ; marital_status = divorced ) ) THEN ( aadhaar_bank_linked = yes )",
+    "got": "IF ( ALL ( gender = female ; marital_status = divorced ) ) THEN ( has_bank_account = yes )",
+    "conf": 0.3507,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he or she is under 60 years of age and is in government service, or if he or she has 50% or more disability and is a widow.",
+    "expected": "ANY ( ALL ( age < 60 ; is_government_employee = yes ) ; ALL ( disability_percentage >= 50 ; ALL ( gender = female ; marital_status = widowed ) ) )",
+    "got": "ANY ( ALL ( age < 60 ; age <= 60 ) ; ALL ( gender = female ; marital_status = widowed ) )",
+    "conf": 0.2705,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The candidate is required to be more than 55 years old and either be an SHG member or belong to a notified minority community.",
+    "expected": "ALL ( age > 55 ; ANY ( is_shg_member = yes ; is_minority = yes ) )",
+    "got": "ALL ( age >= 55 ; is_shg_member = yes )",
+    "conf": 0.3692,
+    "false_eligible_profiles": 0
+   }
+  ],
+  "by_structure": {
+   "COND": {
+    "exact": 1.0,
+    "n": 85
+   },
+   "GROUP_ALL": {
+    "exact": 1.0,
+    "n": 148
+   },
+   "GROUP_ANY": {
+    "exact": 1.0,
+    "n": 57
+   },
+   "NONE": {
+    "exact": 1.0,
+    "n": 216
+   },
+   "REVIEW": {
+    "exact": 1.0,
+    "n": 99
+   },
+   "conditional": {
+    "exact": 0.521,
+    "n": 167
+   },
+   "negation": {
+    "exact": 0.9058,
+    "n": 669
+   },
+   "nested": {
+    "exact": 0.093,
+    "n": 527
+   },
+   "or": {
+    "exact": 0.2612,
+    "n": 762
+   },
+   "simple": {
+    "exact": 0.7484,
+    "n": 771
+   },
+   "subjective": {
+    "exact": 0.7204,
+    "n": 93
+   }
+  },
+  "exact_rate": 0.697,
+  "parse_rate": 0.9857,
+  "false_eligible_rate": 0.0074
+ },
+ "synth_test_ood": {
+  "n": 3000,
+  "parsed": 2942,
+  "exact": 1245,
+  "fe": 11585,
+  "fr": 160843,
+  "checks": 576000,
+  "failures": [
+   {
+    "input": "[eligibility] The scheme is open to an applicant who is differently abled, or who belongs to the general category and is a fisherman.",
+    "expected": "ANY ( is_disabled = yes ; ALL ( social_category = general ; is_fisherman = yes ) )",
+    "got": "ANY ( social_category = general ; ALL ( is_farmer = yes ) )",
+    "conf": 0.4086,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Applicants shall belong to the Scheduled Tribe community, and shall also have a bank account linked with Aadhaar or be in government service.",
+    "expected": "ALL ( social_category = st ; ANY ( aadhaar_bank_linked = yes ; is_government_employee = yes ) )",
+    "got": "ALL ( social_category = st ; govt_employee_in_family = yes )",
+    "conf": 0.2312,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who is a native of Jharkhand, or who is self-employed and is aged 14 years or more.",
+    "expected": "ANY ( state = jharkhand ; ALL ( is_self_employed = yes ; age >= 14 ) )",
+    "got": "ANY ( is_self_employed = yes ; ALL ( age >= 14 ; age <= 35 ) )",
+    "conf": 0.0707,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary should fall within the age group of 21-33 years. This condition does not apply to farmers.",
+    "expected": "ANY ( ALL ( age >= 21 ; age <= 33 ) ; is_farmer = yes )",
+    "got": "ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age <= 35 ) )",
+    "conf": 0.1889,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is not applicable to natives of Manipur.",
+    "expected": "state != manipur",
+    "got": "applies_as_organisation = no",
+    "conf": 0.4158,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Applicants need to be a daily wage worker. This condition does not apply to students.",
+    "expected": "ANY ( is_daily_wage_worker = yes ; is_student = yes )",
+    "got": "ANY ( is_daily_wage_worker = yes ; COND )",
+    "conf": 0.6863,
+    "false_eligible_profiles": 26
+   },
+   {
+    "input": "[eligibility] An applicant should be a native of Chhattisgarh; in addition, he or she should either have a bank account linked with Aadhaar or have passed the higher secondary examination.",
+    "expected": "ALL ( state = chhattisgarh ; ANY ( aadhaar_bank_linked = yes ; education_level IN higher_secondary diploma graduate postgraduate doctorate ) )",
+    "got": "ALL ( ANY ( is_unemployed = yes ; education_level IN higher_secondary diploma graduate postgraduate doctorate ) )",
+    "conf": 0.2358,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should be a widowed, divorced or deserted woman and be in distress and require immediate support.",
+    "expected": "ALL ( ALL ( gender = female ; marital_status IN widowed divorced abandoned ) ; COND )",
+    "got": "ALL ( gender = female ; marital_status IN widowed divorced abandoned )",
+    "conf": 0.4885,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should be 21 to 31 years old; for backward class applicants the maximum age is 34 years.",
+    "expected": "ANY ( ALL ( age >= 21 ; age <= 31 ) ; ALL ( social_category = obc ; age >= 21 ; age <= 34 ) )",
+    "got": "ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( social_category = obc ; age >= 21 ; age <= 41 ) )",
+    "conf": 0.2035,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if the applicant is a daily wage worker, or alternatively if the applicant pays income tax and is a native of Madhya Pradesh.",
+    "expected": "ANY ( is_daily_wage_worker = yes ; ALL ( is_income_tax_payer = yes ; state = madhya_pradesh ) )",
+    "got": "ANY ( is_construction_worker = yes ; ALL ( annual_family_income <= 500000 ; owns_agricultural_land = yes ) )",
+    "conf": 0.1421,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries should belong to the Scheduled Caste, Scheduled Tribe or OBC category, unless the applicant lives in a town or city.",
+    "expected": "ANY ( social_category IN sc st obc ; residence_area = urban )",
+    "got": "ANY ( social_category = obc ; education_level IN secondary higher_secondary diploma graduate postgraduate doctorate )",
+    "conf": 0.2758,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries should have resided in the state for not less than 3 years and be self-employed.",
+    "expected": "ALL ( years_in_state >= 3 ; is_self_employed = yes )",
+    "got": "ALL ( age < 18 ; age <= 35 )",
+    "conf": 0.1325,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who has a family member who pays income tax, or who holds a master's degree and is a native of Himachal Pradesh.",
+    "expected": "ANY ( family_member_income_tax_payer = yes ; ALL ( education_level IN postgraduate doctorate ; state = himachal_pradesh ) )",
+    "got": "ANY ( education_level IN postgraduate doctorate ; ALL ( annual_family_income <= 500000 ; applies_as_organisation = yes ) ) )",
+    "conf": 0.1473,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Applicants should maintain good conduct throughout the course.",
+    "expected": "COND",
+    "got": "is_fisherman = yes",
+    "conf": 0.4877,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should belong to a family whose annual income is below ₹8,00,000, except where he/she is more than 18 years old.",
+    "expected": "ANY ( annual_family_income < 800000 ; age > 18 )",
+    "got": "ANY ( age < 18 ; age > 10 )",
+    "conf": 0.1052,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should be currently studying, have a bank account in his or her own name and be between 18 and 23 years of age.",
+    "expected": "ALL ( is_student = yes ; has_bank_account = yes ; ALL ( age >= 18 ; age <= 23 ) )",
+    "got": "ALL ( age >= 18 ; age <= 41 )",
+    "conf": 0.1387,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is not applicable to SC/ST/OBC applicants.",
+    "expected": "social_category NOTIN sc st obc",
+    "got": "social_category != obc",
+    "conf": 0.3151,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The candidate shall be a divorcee woman.",
+    "expected": "ALL ( gender = female ; marital_status = divorced )",
+    "got": "is_farmer = yes",
+    "conf": 0.6966,
+    "false_eligible_profiles": 94
+   },
+   {
+    "input": "[eligibility] The candidate shall be in the age bracket of 25 to 30 years and be in distress and require immediate support.",
+    "expected": "ALL ( ALL ( age >= 25 ; age <= 30 ) ; COND )",
+    "got": "ALL ( age >= 25 ; age <= 30 )",
+    "conf": 0.1297,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant should have a disability of at least 50% or be a native of Gujarat. Further, the applicant should be married or be an Indian citizen.",
+    "expected": "ALL ( ANY ( disability_percentage >= 50 ; state = gujarat ) ; ANY ( marital_status = married ; is_citizen = yes ) )",
+    "got": "ALL ( disability_percentage >= 50 ; ANY ( disability_percentage >= 50 ) ; ANY ( disability_percentage >= 50 ) ) )",
+    "conf": 0.1274,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant is eligible if he or she is a weaver, or alternatively if he or she is an ex-serviceman or a dependent of an ex-serviceman and works as a daily wage labourer.",
+    "expected": "ANY ( is_weaver = yes ; ALL ( is_ex_serviceman_or_dependent = yes ; is_daily_wage_worker = yes ) )",
+    "got": "ANY ( is_shg_member = yes ; ALL ( is_agricultural_labourer = yes ) ; is_agricultural_labourer = yes )",
+    "conf": 0.1572,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The following persons are not eligible: || (i) Persons above 40 years of age",
+    "expected": "age <= 40",
+    "got": "age < 40",
+    "conf": 0.5018,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Age limit: 18 to 28 years (31 years for persons with disabilities).",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 28 ) ; ALL ( is_disabled = yes ; age >= 18 ; age <= 31 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 41 ) ; ALL ( is_disabled = yes ; age >= 18 ; age <= 41 ) )",
+    "conf": 0.1647,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries should maintain good conduct throughout the course.",
+    "expected": "COND",
+    "got": "is_fisherman = yes",
+    "conf": 0.3785,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should be between 25 and 42 years of age. The upper age limit is relaxed by 5 years for ex-servicemen and their dependents.",
+    "expected": "ANY ( ALL ( age >= 25 ; age <= 42 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 25 ; age <= 47 ) )",
+    "got": "ANY ( ALL ( age >= 25 ; age <= 35 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 25 ; age <= 45 ) )",
+    "conf": 0.1678,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant shall be self-employed, be unemployed and be male.",
+    "expected": "ALL ( is_self_employed = yes ; is_unemployed = yes ; gender = male )",
+    "got": "ALL ( is_unemployed = yes ; gender = male )",
+    "conf": 0.7186,
+    "false_eligible_profiles": 10
+   },
+   {
+    "input": "[eligibility] The beneficiary should be between 18 and 35 years of age. The upper age limit is relaxed by 3 years for general category candidates.",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( social_category = general ; age >= 18 ; age <= 38 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( social_category = general ; age >= 18 ; age <= 35 ) )",
+    "conf": 0.2297,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Only persons aged 21 to 26 years can apply.",
+    "expected": "ALL ( age >= 21 ; age <= 26 )",
+    "got": "age >= 21",
+    "conf": 0.7163,
+    "false_eligible_profiles": 68
+   },
+   {
+    "input": "[eligibility] The beneficiary shall live in a town or city, be a member of a Self Help Group and have resided in the state for not less than 3 years.",
+    "expected": "ALL ( residence_area = urban ; is_shg_member = yes ; years_in_state >= 3 )",
+    "got": "ALL ( ANY ( age >= 18 ; age <= 41 ) ; ALL ( is_shg_member = yes ; is_farmer = yes ) )",
+    "conf": 0.1343,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Unless he/she has a bank account linked with Aadhaar, the applicant shall be a fisherman.",
+    "expected": "ANY ( is_fisherman = yes ; aadhaar_bank_linked = yes )",
+    "got": "ANY ( has_bank_account = yes ; is_fisherman = yes )",
+    "conf": 0.7432,
+    "false_eligible_profiles": 24
+   },
+   {
+    "input": "[eligibility] Applicants should belong to the general category, be over 80 years of age and have a family member who pays income tax.",
+    "expected": "ALL ( social_category = general ; age > 80 ; family_member_income_tax_payer = yes )",
+    "got": "ALL ( social_category = general ; age > 50 )",
+    "conf": 0.2019,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries shall be a building construction worker. This condition does not apply to persons below 30 years of age.",
+    "expected": "ANY ( is_construction_worker = yes ; age < 30 )",
+    "got": "ANY ( is_construction_worker = yes ; is_construction_worker = yes )",
+    "conf": 0.3861,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] If the applicant is a citizen of India, he/she must own a pucca house.",
+    "expected": "IF ( is_citizen = yes ) THEN ( has_pucca_house = yes )",
+    "got": "has_pucca_house = yes",
+    "conf": 0.5328,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must satisfy any one of the following conditions:",
+    "expected": "GROUP_ANY",
+    "got": "REVIEW",
+    "conf": 0.7096,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must satisfy any one of the following conditions: || (ii) Persons above 55 years of age",
+    "expected": "age > 55",
+    "got": "age < 55",
+    "conf": 0.3971,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must satisfy any one of the following conditions: || (iv) Government employees",
+    "expected": "is_government_employee = yes",
+    "got": "is_unemployed = yes",
+    "conf": 0.3465,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should be 35 years of age or below, be self-employed and be between 16 and 58 years of age.",
+    "expected": "ALL ( age <= 35 ; is_self_employed = yes ; ALL ( age >= 16 ; age <= 58 ) )",
+    "got": "ALL ( is_self_employed = yes ; age < 16 )",
+    "conf": 0.4168,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries shall either pay income tax or be an agricultural labourer, and either belong to a family whose annual income is below Rs. 0.72 lakh or be pregnant.",
+    "expected": "ALL ( ANY ( is_income_tax_payer = yes ; is_agricultural_labourer = yes ) ; ANY ( annual_family_income < 72000 ; is_pregnant = yes ) )",
+    "got": "ALL ( is_income_tax_payer = yes ; ANY ( annual_family_income < 500000 ; is_pregnant = yes ) )",
+    "conf": 0.117,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The scheme is open to an applicant who belongs to the general category, or who resides in a rural area and is an ex-serviceman or a dependent of an ex-serviceman.",
+    "expected": "ANY ( social_category = general ; ALL ( residence_area = rural ; is_ex_serviceman_or_dependent = yes ) )",
+    "got": "ANY ( social_category = general ; ALL ( is_ex_serviceman_or_dependent = yes ; is_ex_serviceman_or_dependent = yes ) )",
+    "conf": 0.5029,
+    "false_eligible_profiles": 50
+   },
+   {
+    "input": "[eligibility] The following persons are not eligible: || • Government employees",
+    "expected": "is_government_employee = no",
+    "got": "is_unemployed = no",
+    "conf": 0.7147,
+    "false_eligible_profiles": 50
+   },
+   {
+    "input": "[eligibility] The following persons are not eligible: || • Differently abled persons",
+    "expected": "is_disabled = no",
+    "got": "is_unemployed = no",
+    "conf": 0.3192,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Eligibility: either the applicant is a widow and is an abandoned woman, or the applicant is landless and does not exceed 35 years of age.",
+    "expected": "ANY ( ALL ( ALL ( gender = female ; marital_status = widowed ) ; ALL ( gender = female ; marital_status = abandoned ) ) ; ALL ( is_landless = yes ; age <= 35 ) )",
+    "got": "ANY ( ALL ( gender = female ; marital_status = abandoned ) ; ALL ( age <= 35 ) ; ALL ( is_disabled = yes ) ) )",
+    "conf": 0.3079,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant shall be between 21 and 31 years of age. The upper age limit is relaxed by 10 years for male applicants.",
+    "expected": "ANY ( ALL ( age >= 21 ; age <= 31 ) ; ALL ( gender = male ; age >= 21 ; age <= 41 ) )",
+    "got": "ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( gender = male ; age >= 21 ; age <= 41 ) )",
+    "conf": 0.2042,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Unless the applicant is a fisherman, the candidate has to have a landholding of up to 5 acres.",
+    "expected": "ANY ( land_size_acres <= 5 ; is_fisherman = yes )",
+    "got": "land_size_acres <= 5",
+    "conf": 0.8037,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant should have a bank account linked with Aadhaar.",
+    "expected": "aadhaar_bank_linked = yes",
+    "got": "has_bank_account = yes",
+    "conf": 0.9262,
+    "false_eligible_profiles": 66
+   },
+   {
+    "input": "[eligibility] Candidates shall be an orphan, have not more than two daughters and be a cultivator.",
+    "expected": "ALL ( is_orphan = yes ; num_daughters <= 2 ; is_farmer = yes )",
+    "got": "ALL ( is_orphan = yes ; num_daughters <= 2 )",
+    "conf": 0.669,
+    "false_eligible_profiles": 32
+   },
+   {
+    "input": "[eligibility] Candidates should either be an individual or have obtained not less than 65% marks in the previous examination.",
+    "expected": "ANY ( applies_as_organisation = no ; exam_percentage >= 65 )",
+    "got": "ANY ( applies_as_organisation = yes ; exam_percentage >= 85 )",
+    "conf": 0.2669,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The beneficiary has to be 18 to 38 years old; for general category candidates the maximum age is 48 years.",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( social_category = general ; age >= 18 ; age <= 48 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( social_category = general ; age >= 18 ; age <= 38 ) )",
+    "conf": 0.2002,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] Beneficiaries should have a family member who pays income tax, be self-employed and be a street vendor.",
+    "expected": "ALL ( family_member_income_tax_payer = yes ; is_self_employed = yes ; is_street_vendor = yes )",
+    "got": "ALL ( is_self_employed = yes ; is_street_vendor = yes )",
+    "conf": 0.6765,
+    "false_eligible_profiles": 28
+   },
+   {
+    "input": "[eligibility] Unless the applicant works as a daily wage labourer, the beneficiary has to not be less than 40 years old.",
+    "expected": "ANY ( age >= 40 ; is_daily_wage_worker = yes )",
+    "got": "ANY ( is_daily_wage_worker = yes ; age < 40 )",
+    "conf": 0.4052,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The candidate shall be between 18 and 38 years of age. The upper age limit is relaxed by 3 years for male applicants.",
+    "expected": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( gender = male ; age >= 18 ; age <= 41 ) )",
+    "got": "ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( gender = male ; age >= 18 ; age <= 38 ) )",
+    "conf": 0.1914,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The candidate shall either be self-employed or be a widow, and either have a bank account in his or her own name or be a street vendor.",
+    "expected": "ALL ( ANY ( is_self_employed = yes ; ALL ( gender = female ; marital_status = widowed ) ) ; ANY ( has_bank_account = yes ; is_street_vendor = yes ) )",
+    "got": "ALL ( is_self_employed = yes ; ANY ( gender = female ; is_street_vendor = yes ) )",
+    "conf": 0.4983,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] For farmers, it is necessary to have a family member who pays income tax.",
+    "expected": "IF ( is_farmer = yes ) THEN ( family_member_income_tax_payer = yes )",
+    "got": "IF ( family_member_income_tax_payer = yes ) THEN ( family_member_income_tax_payer = yes )",
+    "conf": 0.9519,
+    "false_eligible_profiles": 44
+   },
+   {
+    "input": "[eligibility] Candidates shall be male, or alternatively be a registered society, trust or company.",
+    "expected": "ANY ( gender = male ; applies_as_organisation = yes )",
+    "got": "ANY ( gender = male ; is_unemployed = yes )",
+    "conf": 0.506,
+    "false_eligible_profiles": 34
+   },
+   {
+    "input": "[eligibility] Beneficiaries should be a divorcee woman and maintain good conduct throughout the course.",
+    "expected": "ALL ( ALL ( gender = female ; marital_status = divorced ) ; COND )",
+    "got": "ALL ( ALL ( gender = female ; marital_status = divorced ) ; is_farmer = yes )",
+    "conf": 0.3611,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must satisfy any one of the following conditions:",
+    "expected": "GROUP_ANY",
+    "got": "REVIEW",
+    "conf": 0.7096,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant must satisfy any one of the following conditions: || 2. Widows",
+    "expected": "ALL ( gender = female ; marital_status = widowed )",
+    "got": "ANY ( gender = female ; marital_status = widowed )",
+    "conf": 0.8443,
+    "false_eligible_profiles": 44
+   },
+   {
+    "input": "[eligibility] The applicant must satisfy any one of the following conditions: || 3. Muslims, Christians, Sikhs, Buddhists, Jains and Parsis",
+    "expected": "religion IN muslim christian sikh buddhist jain parsi",
+    "got": "ANY ( is_unemployed = yes ; is_student = yes )",
+    "conf": 0.2158,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] An applicant should have a total family income of Rs 350000 or below per year, or alternatively have a postgraduate degree.",
+    "expected": "ANY ( annual_family_income <= 350000 ; education_level IN postgraduate doctorate )",
+    "got": "ANY ( disability_percentage >= 50 ; education_level IN postgraduate doctorate )",
+    "conf": 0.2101,
+    "false_eligible_profiles": 0
+   },
+   {
+    "input": "[eligibility] The applicant shall belong to the Muslim, Christian, Sikh, Buddhist, Jain or Parsi community.",
+    "expected": "religion IN muslim christian sikh buddhist jain parsi",
+    "got": "ANY ( marital_status = married ; applies_as_organisation = yes )",
+    "conf": 0.3842,
+    "false_eligible_profiles": 0
+   }
+  ],
+  "by_structure": {
+   "COND": {
+    "exact": 0.3889,
+    "n": 108
+   },
+   "GROUP_ANY": {
+    "exact": 0.0,
+    "n": 67
+   },
+   "NONE": {
+    "exact": 1.0,
+    "n": 107
+   },
+   "REVIEW": {
+    "exact": 1.0,
+    "n": 101
+   },
+   "conditional": {
+    "exact": 0.0991,
+    "n": 232
+   },
+   "negation": {
+    "exact": 0.6322,
+    "n": 503
+   },
+   "nested": {
+    "exact": 0.0399,
+    "n": 651
+   },
+   "or": {
+    "exact": 0.152,
+    "n": 888
+   },
+   "simple": {
+    "exact": 0.5419,
+    "n": 919
+   },
+   "subjective": {
+    "exact": 0.3519,
+    "n": 108
+   }
+  },
+  "exact_rate": 0.415,
+  "parse_rate": 0.9807,
+  "false_eligible_rate": 0.02011
+ },
+ "docs_test_iid": {
+  "n": 300,
+  "exact": 15,
+  "incomplete": 279,
+  "docs_with_false_eligible": 3,
+  "fe": 84,
+  "checks": 57600,
+  "long_n": 110,
+  "long_exact": 1,
+  "failures": [
+   {
+    "doc": "train-0",
+    "units": 9,
+    "problems": [
+     "S6: low confidence (0.16)",
+     "S8: low confidence (0.09)"
+    ],
+    "expected": "ALL ( IF ( aadhaar_bank_linked = yes ) THEN ( family_member_income_tax_payer = yes ) ; ALL ( ALL ( gender = female ; marital_status = abandoned ) ; is_pregnant = yes ) ; ANY ( ALL ( age >= 18 ; age <= 32 ) ; ALL ( social_category = sc ; age >= 18 ; age <= 37 ) ) ; gender != male ; ANY ( age < 14 ; age > 46 ) ; govt_employee_in_family = no )",
+    "got": "ALL ( IF ( aadhaar_bank_linked = yes ) THEN ( family_member_income_tax_payer = yes ) ; ALL ( ALL ( gender = female ; marital_status = abandoned ) ; is_pregnant = yes ) ; ANY ( ALL ( age >= 18 ; age <= 41 ) ; ALL ( social_category = st ; age >= 18 ; age <= 41 ) ) ; gender != male ; ANY ( age < 14 ; age > 41 ) ; govt_employee_in_family = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-2",
+    "units": 13,
+    "problems": [
+     "S5: low confidence (0.13)"
+    ],
+    "expected": "ALL ( is_daily_wage_worker = no ; ANY ( is_farmer = yes ; exam_percentage >= 85 ) ; ANY ( ALL ( age >= 16 ; age <= 28 ) ; is_pensioner = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; COND ; residence_area != rural ; residence_area = urban ; ALL ( social_category = general ; owns_agricultural_land = yes ) ; is_minority = no ; has_pucca_house = no ; gender != male )",
+    "got": "ALL ( is_daily_wage_worker = no ; ANY ( is_farmer = yes ; exam_percentage >= 85 ) ; ANY ( ALL ( age >= 16 ; age <= 38 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 16 ; age <= 41 ) ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; COND ; residence_area != rural ; residence_area = urban ; ALL ( social_category = general ; owns_agricultural_land = yes ) ; is_minority = no ; has_pucca_house = no ; gender != male )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-10",
+    "units": 5,
+    "problems": [
+     "S3: low confidence (0.32)",
+     "S4: low confidence (0.37)"
+    ],
+    "expected": "ALL ( ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( land_size_acres <= 5 ; residence_area = urban ) ; IF ( exam_percentage >= 80 ) THEN ( social_category = general ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) )",
+    "got": "ALL ( ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( land_size_acres <= 5 ; residence_area = urban ) ; IF ( exam_percentage >= 80 ) THEN ( social_category = general ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-13",
+    "units": 18,
+    "problems": [
+     "S1: unparseable output (unexpected end)",
+     "S4: low confidence (0.17)",
+     "S7: low confidence (0.12)",
+     "S9: low confidence (0.15)",
+     "S13: low confidence (0.10)"
+    ],
+    "expected": "ALL ( ANY ( social_category = general ; is_minority = yes ) ; ANY ( is_agricultural_labourer = yes ; ALL ( gender = female ; marital_status IN widowed divorced abandoned ) ) ; ALL ( is_agricultural_labourer = yes ; ANY ( age <= 30 ; gender = female ) ) ; IF ( is_orphan = yes ) THEN ( is_pensioner = yes ) ; is_government_employee = no ; annual_family_income <= 50000 ; COND ; ANY ( residence_area = urban ; annual_family_income < 50000 ) ; ALL ( is_farmer = yes ; num_daughters <= 2 ) ; ALL ( residence_area != urban ; annual_income > 50000 ; is_ex_serviceman_or_dependent = no ; age < 16 ) ; aadhaa",
+    "got": "ALL ( ANY ( social_category = general ; is_minority = yes ) ; ANY ( is_agricultural_labourer = yes ; ALL ( gender = female ; marital_status IN widowed divorced abandoned ) ) ; ALL ( age >= 25 ; age <= 30 ) ; IF ( is_orphan = yes ) THEN ( is_pensioner = yes ) ; is_government_employee = no ; annual_family_income > 1000000 ; COND ; ANY ( exam_percentage >= 80 ; owns_agricultural_land = yes ) ; ALL ( is_farmer = yes ; num_daughters <= 2 ) ; ALL ( residence_area != urban ; annual_income > 1000000 ; is_ex_serviceman_or_dependent = no ; age < 16 ) ; aadhaar_bank_linked = yes ; is_citizen = no ; exam_",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-15",
+    "units": 11,
+    "problems": [
+     "S2: low confidence (0.23)",
+     "S10: low confidence (0.17)"
+    ],
+    "expected": "ALL ( ANY ( ALL ( age >= 21 ; age <= 31 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 21 ; age <= 34 ) ) ; is_self_employed = no ; ALL ( has_pucca_house = yes ; is_citizen = yes ) ; ALL ( is_agricultural_labourer = no ; ANY ( gender != female ; marital_status NOTIN widowed divorced abandoned ) ) ; ANY ( is_weaver = yes ; annual_family_income < 200000 ) ; COND )",
+    "got": "ALL ( ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 21 ; age <= 41 ) ) ; is_self_employed = no ; ALL ( has_pucca_house = yes ; is_citizen = yes ) ; ALL ( is_agricultural_labourer = no ; ANY ( gender != female ; marital_status NOTIN widowed divorced abandoned ) ) ; ANY ( is_weaver = yes ; annual_family_income < 500000 ) ; COND )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-16",
+    "units": 4,
+    "problems": [
+     "S2: low confidence (0.11)"
+    ],
+    "expected": "ALL ( ANY ( has_bank_account = yes ; annual_family_income <= 72000 ) ; ANY ( is_pensioner = yes ; gender = female ) ; IF ( is_government_employee = yes ) THEN ( land_size_acres <= 2 ) )",
+    "got": "ALL ( ANY ( has_bank_account = yes ; annual_family_income > 350000 ) ; ANY ( is_pensioner = yes ; gender = female ) ; IF ( is_government_employee = yes ) THEN ( land_size_acres <= 2 ) )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-18",
+    "units": 18,
+    "problems": [
+     "S7: low confidence (0.48)",
+     "S9: low confidence (0.28)",
+     "S12: low confidence (0.12)",
+     "S17: low confidence (0.31)"
+    ],
+    "expected": "ALL ( IF ( is_citizen = yes ) THEN ( is_shg_member = yes ) ; ALL ( age <= 40 ; applies_as_organisation = no ; num_daughters > 2 ) ; ALL ( annual_income <= 72000 ; ANY ( is_disabled = yes ; ALL ( gender = female ; marital_status = divorced ) ) ) ; ALL ( is_minority = yes ; is_government_employee = yes ) ; ALL ( is_unemployed = no ; annual_family_income <= 72000 ; ANY ( gender != female ; marital_status != abandoned ) ; aadhaar_bank_linked = no ) ; social_category = general ; ANY ( age >= 16 ; is_construction_worker = yes ) ; IF ( state = goa ) THEN ( education_level IN graduate postgraduate doc",
+    "got": "ALL ( IF ( is_citizen = yes ) THEN ( is_shg_member = yes ) ; ALL ( age <= 40 ; applies_as_organisation = no ; num_daughters > 2 ) ; ALL ( is_unemployed = yes ; ANY ( gender = female ; marital_status = divorced ) ) ; ALL ( is_government_employee = yes ; is_government_employee = yes ) ; ALL ( is_unemployed = no ; annual_family_income > 1000000 ; ANY ( gender != female ; marital_status != abandoned ) ; aadhaar_bank_linked = no ) ; social_category = general ; ANY ( is_pensioner = yes ; ALL ( gender = female ; marital_status = widowed ) ) ; IF ( owns_agricultural_land = yes ) THEN ( education_level",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-19",
+    "units": 15,
+    "problems": [
+     "S7: low confidence (0.29)",
+     "S11: low confidence (0.13)",
+     "S15: low confidence (0.11)"
+    ],
+    "expected": "ALL ( COND ; ANY ( is_pensioner = yes ; is_ex_serviceman_or_dependent = yes ) ; ALL ( is_artisan = yes ; age >= 21 ) ; ANY ( age <= 60 ; is_pregnant = yes ) ; ALL ( is_bocw_registered = yes ; ALL ( gender = female ; marital_status = divorced ) ; ALL ( age >= 14 ; age <= 29 ) ) ; ALL ( gender = female ; marital_status = divorced ) ; gender != male ; owns_agricultural_land = no ; annual_income > 100000 )",
+    "got": "ALL ( COND ; ANY ( is_pensioner = yes ; is_ex_serviceman_or_dependent = yes ) ; ALL ( is_artisan = yes ; age > 21 ) ; ANY ( age >= 60 ; ALL ( gender = female ; marital_status = widowed ) ) ; ALL ( is_bocw_registered = yes ; ALL ( gender = female ; marital_status = divorced ) ; ALL ( age >= 14 ; age <= 35 ) ) ; ALL ( gender = female ; marital_status = divorced ) ; gender != male ; owns_agricultural_land = no ; annual_income > 350000 )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-21",
+    "units": 8,
+    "problems": [
+     "S2: low confidence (0.47)",
+     "S3: low confidence (0.21)",
+     "S4: low confidence (0.25)",
+     "S5: low confidence (0.16)",
+     "S6: low confidence (0.18)"
+    ],
+    "expected": "ALL ( ANY ( marital_status = never_married ; owns_agricultural_land = yes ) ; ALL ( gender = male ; ANY ( applies_as_organisation = yes ; years_in_state >= 15 ) ) ; ANY ( ALL ( age >= 21 ; age <= 35 ) ; ALL ( social_category = general ; age >= 21 ; age <= 40 ) ) ; ANY ( marital_status = never_married ; exam_percentage >= 60 ) ; ALL ( ALL ( age >= 16 ; age <= 28 ) ; ANY ( is_farmer = yes ; ALL ( gender = female ; marital_status = widowed ) ) ) ; is_citizen = yes ; gender = female )",
+    "got": "ALL ( ANY ( marital_status = never_married ; owns_agricultural_land = yes ) ; ALL ( ANY ( gender = male ; years_in_state >= 15 ) ; ANY ( age <= 35 ) ) ; ANY ( ALL ( age >= 21 ; age <= 35 ) ; ALL ( social_category = general ; age >= 21 ; age <= 35 ) ) ; ANY ( ALL ( age >= 16 ; exam_percentage >= 50 ) ; exam_percentage >= 50 ) ; ALL ( age >= 16 ; age <= 38 ) ; is_citizen = yes ; gender = female )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-22",
+    "units": 16,
+    "problems": [
+     "S9: low confidence (0.21)"
+    ],
+    "expected": "ALL ( ANY ( is_government_employee = yes ; ALL ( gender = female ; marital_status = divorced ) ) ; IF ( social_category = general ) THEN ( applies_as_organisation = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 21 ; age <= 38 ) ; ALL ( is_disabled = yes ; age >= 21 ; age <= 43 ) ) ; ANY ( is_unemployed = yes ; is_income_tax_payer = yes ; ALL ( gender = female ; marital_status = divorced ) ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL (",
+    "got": "ALL ( ANY ( is_government_employee = yes ; ALL ( gender = female ; marital_status = divorced ) ) ; IF ( social_category = general ) THEN ( applies_as_organisation = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( is_disabled = yes ; age >= 21 ; age <= 41 ) ) ; ANY ( is_unemployed = yes ; is_income_tax_payer = yes ; ALL ( gender = female ; marital_status = divorced ) ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-27",
+    "units": 16,
+    "problems": [
+     "S2: low confidence (0.37)",
+     "S3: low confidence (0.33)",
+     "S6: low confidence (0.07)"
+    ],
+    "expected": "ALL ( ANY ( is_pensioner = yes ; family_member_income_tax_payer = yes ) ; ANY ( ALL ( age >= 25 ; age <= 42 ) ; ALL ( gender = female ; age >= 25 ; age <= 45 ) ) ; IF ( is_shg_member = yes ) THEN ( aadhaar_bank_linked = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; state != jharkhand ; is_pensioner = no ; ALL ( is_disabled = no ; is_agricultural_labourer = no ) ; ANY ( residence_area = urban ; religion IN muslim christian sikh buddhist jain parsi ; aadhaar_bank_linked = yes ; is_shg_member = yes ) ; is_agricultural_labourer = no )",
+    "got": "ALL ( ANY ( is_pensioner = yes ; family_member_income_tax_payer = yes ) ; ANY ( ALL ( age >= 25 ; age <= 45 ) ; ALL ( gender = female ; age >= 25 ; age <= 45 ) ) ; IF ( is_shg_member = yes ) THEN ( aadhaar_bank_linked = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; state != tripura ; is_pensioner = no ; ALL ( is_disabled = no ; is_agricultural_labourer = no ) ; ANY ( residence_area = urban ; religion IN muslim christian sikh buddhist jain parsi ; aadhaar_bank_linked = yes ; is_shg_member = yes ) ; is_agricultural_labourer = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-28",
+    "units": 12,
+    "problems": [
+     "S2: low confidence (0.14)"
+    ],
+    "expected": "ALL ( ANY ( ALL ( age >= 18 ; age <= 32 ) ; ALL ( social_category = general ; age >= 18 ; age <= 42 ) ) ; ALL ( is_citizen = no ; aadhaar_bank_linked = no ) ; govt_employee_in_family = no ; years_in_state >= 15 ; ANY ( age < 21 ; age > 31 ) ; is_ex_serviceman_or_dependent = no ; is_ex_serviceman_or_dependent = no )",
+    "got": "ALL ( ANY ( ALL ( age >= 18 ; age <= 41 ) ; ALL ( social_category = general ; age >= 18 ; age <= 41 ) ) ; ALL ( is_citizen = no ; aadhaar_bank_linked = no ) ; govt_employee_in_family = no ; years_in_state >= 15 ; age < 21 ; is_ex_serviceman_or_dependent = no ; is_ex_serviceman_or_dependent = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-29",
+    "units": 8,
+    "problems": [
+     "S2: low confidence (0.10)",
+     "S3: unparseable output (trailing tokens: ))",
+     "S4: low confidence (0.28)"
+    ],
+    "expected": "ALL ( ANY ( age >= 16 ; ALL ( gender = female ; marital_status = divorced ) ) ; ANY ( ALL ( age >= 18 ; age <= 45 ) ; is_weaver = yes ) ; ANY ( ALL ( age >= 25 ; age <= 35 ) ; ALL ( social_category = obc ; age >= 25 ; age <= 45 ) ) ; is_disabled = yes ; IF ( is_landless = yes ) THEN ( ALL ( gender = female ; marital_status = divorced ) ) ; COND ; land_size_acres > 2.5 )",
+    "got": "ALL ( ANY ( ALL ( age >= 16 ; age <= 35 ) ; ALL ( gender = female ; marital_status = divorced ) ) ; ANY ( ALL ( age >= 25 ; age <= 35 ) ; ALL ( social_category = obc ; age >= 25 ; age <= 40 ) ) ; is_disabled = yes ; IF ( is_landless = yes ) THEN ( ALL ( gender = female ; marital_status = divorced ) ) ; COND ; land_size_acres > 10 )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-30",
+    "units": 11,
+    "problems": [
+     "S4: low confidence (0.22)",
+     "S5: low confidence (0.38)",
+     "S6: low confidence (0.32)",
+     "S7: low confidence (0.26)"
+    ],
+    "expected": "ALL ( ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 18 ; age <= 38 ) ; ALL ( gender = female ; age >= 18 ; age <= 41 ) ) ; ANY ( num_daughters <= 2 ; applies_as_organisation = yes ) ; ANY ( ALL ( age >= 25 ; age <= 45 ) ; ALL ( gender = female ; age >= 25 ; age <= 48 ) ) ; ANY ( has_pucca_house = yes ; exam_percentage >= 60 ) ; IF ( is_disabled = yes ) THEN ( has_pucca_house = yes ) ; is_fisherman = yes ; ANY ( gender != female ; marital_status != divorced ) ; is_pregnant = no",
+    "got": "ALL ( ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 18 ; age <= 41 ) ; ALL ( gender = female ; age >= 18 ; age <= 41 ) ) ; ANY ( num_daughters <= 2 ; applies_as_organisation = yes ) ; ANY ( ALL ( age >= 25 ; age <= 45 ) ; ALL ( gender = female ; age >= 25 ; age <= 45 ) ) ; ANY ( age >= 60 ; exam_percentage >= 60 ) ; IF ( is_disabled = yes ) THEN ( has_pucca_house = yes ) ; is_fisherman = yes ; ANY ( gender != female ; marital_status != divorced ) ; is_pregnant = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "train-31",
+    "units": 12,
+    "problems": [
+     "S2: low confidence (0.48)",
+     "S3: low confidence (0.11)",
+     "S4: low confidence (0.12)",
+     "S9: low confidence (0.13)",
+     "S10: low confidence (0.10)"
+    ],
+    "expected": "ALL ( ANY ( ALL ( gender = female ; marital_status = abandoned ) ; is_self_employed = yes ) ; ALL ( is_disabled = yes ; annual_income <= 450000 ) ; ALL ( annual_family_income > 450000 ; is_unemployed = yes ) ; is_construction_worker = no ; ANY ( is_minority = yes ; gender = male ) ; ANY ( is_unemployed = yes ; land_size_acres <= 5 ) ; ALL ( is_fisherman = yes ; is_construction_worker = yes ) ; ANY ( ALL ( age >= 25 ; age <= 42 ) ; ALL ( gender = male ; age >= 25 ; age <= 52 ) ) ; ANY ( annual_income <= 450000 ; is_income_tax_payer = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income",
+    "got": "ALL ( ANY ( ALL ( gender = female ; marital_status = abandoned ) ; is_self_employed = yes ) ; ALL ( is_disabled = yes ; annual_income <= 1000000 ) ; ALL ( annual_family_income > 350000 ; is_unemployed = yes ) ; is_construction_worker = no ; ANY ( is_minority = yes ; gender = male ) ; ANY ( is_unemployed = yes ; land_size_acres <= 5 ) ; ALL ( is_fisherman = yes ; is_construction_worker = yes ) ; ANY ( ALL ( age >= 25 ; age <= 45 ) ; ALL ( gender = male ; age >= 25 ; age <= 40 ) ) ; ANY ( annual_income <= 1000000 ; is_income_tax_payer = yes ) ; ALL ( is_income_tax_payer = no ; family_member_inco",
+    "false_eligible_profiles": 0
+   }
+  ],
+  "exact_rate": 0.05,
+  "false_eligible_rate": 0.00146
+ },
+ "docs_test_ood": {
+  "n": 300,
+  "exact": 1,
+  "incomplete": 297,
+  "docs_with_false_eligible": 1,
+  "fe": 4,
+  "checks": 57600,
+  "long_n": 135,
+  "long_exact": 0,
+  "failures": [
+   {
+    "doc": "ood-0",
+    "units": 29,
+    "problems": [
+     "S4: low confidence (0.31)",
+     "S5: low confidence (0.30)",
+     "S6: low confidence (0.24)",
+     "S9: low confidence (0.18)",
+     "S10: low confidence (0.27)"
+    ],
+    "expected": "ALL ( is_weaver = no ; is_artisan = no ; ANY ( govt_employee_in_family = yes ; is_orphan = yes ) ; ANY ( annual_family_income <= 100000 ; is_bocw_registered = yes ) ; IF ( ALL ( gender = female ; marital_status = divorced ) ) THEN ( is_pregnant = yes ) ; ALL ( is_disabled = yes ; has_bank_account = yes ) ; family_member_income_tax_payer = no ; ANY ( ALL ( age >= 18 ; age <= 32 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 18 ; age <= 42 ) ) ; ANY ( marital_status = married ; is_government_employee = yes ) ; ALL ( is_disabled = yes ; ANY ( is_street_vendor = yes ; is_shg_member = yes )",
+    "got": "ALL ( is_weaver = no ; is_artisan = no ; ANY ( govt_employee_in_family = yes ; is_street_vendor = yes ) ; ANY ( disability_percentage >= 60 ; is_bocw_registered = yes ) ; ANY ( gender = female ; marital_status = divorced ) ; ALL ( is_disabled = yes ; has_bank_account = yes ) ; family_member_income_tax_payer = no ; ANY ( ALL ( age >= 18 ; age <= 41 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 18 ; age <= 41 ) ) ; ANY ( is_government_employee = no ; is_pregnant = yes ) ; ALL ( is_street_vendor = yes ; ANY ( is_street_vendor = yes ) ; ANY ( is_street_vendor = yes ; is_farmer = yes ) ) ;",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-1",
+    "units": 19,
+    "problems": [
+     "S2: low confidence (0.35)",
+     "S3: low confidence (0.12)",
+     "S4: low confidence (0.11)",
+     "S6: low confidence (0.24)",
+     "S8: low confidence (0.41)"
+    ],
+    "expected": "ALL ( ALL ( social_category IN sc st obc ; is_shg_member = yes ) ; IF ( annual_family_income > 800000 ) THEN ( is_orphan = yes ) ; IF ( annual_family_income <= 800000 ) THEN ( is_street_vendor = yes ) ; ALL ( aadhaar_bank_linked = no ; applies_as_organisation = yes ) ; ANY ( is_daily_wage_worker = yes ; is_pensioner = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; is_construction_worker = yes ; ALL ( annual_income <= 800000 ; ANY ( is_agricultural_labourer = yes ; is_student = yes ) ) ; ALL ( is_self_employed = yes ; annual_family_income < 800000 ) ; ALL ( gen",
+    "got": "ALL ( ALL ( social_category = sc ; is_shg_member = yes ) ; ANY ( annual_family_income > 350000 ; is_orphan = yes ) ; ANY ( annual_family_income < 500000 ; is_street_vendor = yes ) ; ALL ( ANY ( aadhaar_bank_linked = no ; aadhaar_bank_linked = no ) ; applies_as_organisation = yes ) ; ANY ( is_daily_wage_worker = yes ; is_construction_worker = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; is_construction_worker = yes ; ALL ( is_unemployed = yes ; ANY ( land_size_acres <= 10 ; is_student = yes ) ) ; ALL ( is_self_employed = yes ; annual_family_income < 1000000 )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-2",
+    "units": 17,
+    "problems": [
+     "S2: the model marked this condition as unsafe to interpret",
+     "S3: low confidence (0.44)",
+     "S4: low confidence (0.20)",
+     "S15: low confidence (0.08)",
+     "S16: low confidence (0.32)"
+    ],
+    "expected": "ALL ( ANY ( is_government_employee = yes ; is_disabled = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( has_bank_account = yes ; years_in_state >= 10 ; is_artisan = yes ) ; is_citizen = no ; has_bank_account = yes ; ALL ( residence_area != urban ; age < 16 ; exam_percentage < 80 ) ; is_weaver = no )",
+    "got": "ALL ( REVIEW ; is_unemployed = yes ; disability_percentage >= 50 ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( has_bank_account = yes ; years_in_state >= 10 ; is_artisan = yes ) ; is_citizen = no ; has_bank_account = yes ; ALL ( residence_area != urban ; ANY ( age < 16 ; age > 58 ) ; exam_percentage < 80 ) ; is_weaver = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-3",
+    "units": 7,
+    "problems": [
+     "S2: low confidence (0.17)",
+     "S3: low confidence (0.11)"
+    ],
+    "expected": "ALL ( COND ; ANY ( govt_employee_in_family = yes ; land_size_acres <= 10 ) ; ANY ( is_orphan = yes ; has_pucca_house = yes ) ; social_category NOTIN sc st obc ; is_daily_wage_worker = no ; is_pensioner = no )",
+    "got": "ALL ( ALL ( is_unemployed = yes ; is_farmer = yes ) ; ANY ( land_size_acres <= 10 ; ALL ( land_size_acres <= 10 ; is_pregnant = yes ) ) ; ANY ( is_orphan = yes ; has_pucca_house = yes ) ; ANY ( social_category NOTIN sc st obc ; social_category NOTIN sc st obc ) ; is_daily_wage_worker = no ; is_pensioner = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-4",
+    "units": 28,
+    "problems": [
+     "S4: low confidence (0.30)",
+     "S5: low confidence (0.19)",
+     "S6: low confidence (0.10)",
+     "S7: low confidence (0.31)",
+     "S11: low confidence (0.20)"
+    ],
+    "expected": "ALL ( ALL ( marital_status != married ; residence_area != rural ; age < 65 ; ANY ( age < 18 ; age > 23 ) ) ; ALL ( is_pregnant = yes ; ANY ( is_bocw_registered = yes ; is_student = yes ) ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; gender != female ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 21 ; age <= 38 ) ; ALL ( is_disabled = yes ; age >= 21 ; age <= 48 ) ) ; IF ( exam_percentage >= 55 ) THEN ( religion IN muslim christian sikh buddhist jain parsi ) ; is_government_employee = yes ; is_ex_serviceman_or_depende",
+    "got": "ALL ( ALL ( marital_status != married ; residence_area != urban ; age < 50 ; ANY ( age < 18 ; age > 28 ) ) ; ALL ( gender = female ; applies_as_organisation = yes ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; gender != female ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 21 ; age <= 38 ) ; ALL ( is_disabled = yes ; age >= 21 ; age <= 41 ) ) ; ANY ( exam_percentage >= 85 ; education_level IN postgraduate doctorate ) ; is_government_employee = yes ; is_ex_serviceman_or_dependent = no ; is_farmer = no ; ALL ( govt_empl",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-5",
+    "units": 16,
+    "problems": [
+     "S2: the model marked this condition as unsafe to interpret",
+     "S3: low confidence (0.21)",
+     "S6: low confidence (0.32)",
+     "S7: low confidence (0.37)",
+     "S9: the model marked this condition as unsafe to interpret"
+    ],
+    "expected": "ALL ( residence_area = rural ; ALL ( annual_family_income <= 500000 ; ANY ( has_bank_account = yes ; is_orphan = yes ) ) ; ANY ( is_bpl = yes ; residence_area = rural ) ; COND ; ALL ( gender = male ; ANY ( ALL ( age >= 25 ; age <= 37 ) ; annual_income <= 500000 ) ) ; IF ( religion IN muslim christian sikh buddhist jain parsi ) THEN ( exam_percentage >= 75 ) ; COND ; ANY ( ALL ( gender = female ; marital_status = abandoned ) ; is_construction_worker = yes ) ; gender != male ; ALL ( religion IN muslim christian sikh buddhist jain parsi ; land_size_acres <= 10 ) ; ALL ( is_income_tax_payer = no ;",
+    "got": "ALL ( REVIEW ; ALL ( is_street_vendor = yes ; ANY ( annual_family_income > 500000 ; is_orphan = yes ) ) ; ANY ( is_bpl = yes ; residence_area = rural ) ; COND ; ALL ( gender = male ; marital_status = divorced ) ; ANY ( applies_as_organisation = yes ; education_level IN postgraduate doctorate ) ; COND ; REVIEW ; ANY ( gender = female ; marital_status = abandoned ) ; is_construction_worker = yes ; gender != male ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( gender != female ; marital_status NOTIN widowed divorced abandoned ) ; disability_percentage < 50 )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-6",
+    "units": 7,
+    "problems": [
+     "S2: low confidence (0.12)",
+     "S7: low confidence (0.11)"
+    ],
+    "expected": "ALL ( ANY ( annual_family_income > 1000000 ; social_category = obc ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; is_income_tax_payer = no ; social_category != general ; annual_family_income <= 1000000 )",
+    "got": "ALL ( annual_family_income > 350000 ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; is_income_tax_payer = no ; social_category != general ; annual_family_income <= 500000 )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-7",
+    "units": 13,
+    "problems": [
+     "S1: low confidence (0.16)",
+     "S2: the model marked this condition as unsafe to interpret",
+     "S4: low confidence (0.11)",
+     "S6: low confidence (0.40)",
+     "S9: low confidence (0.20)"
+    ],
+    "expected": "ALL ( ANY ( is_landless = yes ; annual_family_income > 800000 ; ALL ( gender = female ; marital_status = widowed ) ) ; ANY ( gender = male ; age > 60 ) ; gender != female ; IF ( ALL ( gender = female ; marital_status = abandoned ) ) THEN ( family_member_income_tax_payer = yes ) ; COND ; age >= 35 ; family_member_income_tax_payer = no ; age > 21 ; is_artisan = no )",
+    "got": "ALL ( ALL ( residence_area = rural ; ANY ( is_student = yes ) ; is_shg_member = yes ) ; REVIEW ; is_landless = yes ; annual_family_income <= 500000 ; ANY ( gender = female ; marital_status = widowed ) ; age > 60 ; gender != female ; ANY ( ALL ( gender = female ; marital_status = abandoned ) ; family_member_income_tax_payer = yes ) ; ALL ( is_unemployed = yes ; marital_status = married ) ; age < 35 ; family_member_income_tax_payer = no ; age > 21 ; is_artisan = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-8",
+    "units": 22,
+    "problems": [
+     "S3: low confidence (0.10)",
+     "S4: the model marked this condition as unsafe to interpret",
+     "S5: low confidence (0.10)",
+     "S6: low confidence (0.34)",
+     "S14: low confidence (0.50)"
+    ],
+    "expected": "ALL ( ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( applies_as_organisation = yes ; annual_family_income < 300000 ) ; ANY ( annual_family_income < 300000 ; land_size_acres <= 1 ) ; ALL ( ALL ( gender = female ; marital_status = widowed ) ; education_level IN postgraduate doctorate ) ; ALL ( ANY ( age < 25 ; age > 40 ) ; social_category != st ; is_student = no ) ; is_daily_wage_worker = no ; ALL ( owns_agricultural_land = yes ; ALL ( gender = female ; marital_status = abandoned ) ) ; is_unemployed = yes ; ALL ( is_disabled = yes ; is_income_tax_payer = yes ; app",
+    "got": "ALL ( ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( exam_percentage >= 85 ; is_unemployed = yes ) ; REVIEW ; annual_family_income >= 300000 ; land_size_acres <= 10 ; ALL ( ALL ( gender = female ; marital_status = widowed ) ; education_level IN postgraduate doctorate ) ; ALL ( age < 25 ; social_category != st ; is_student = no ) ; is_daily_wage_worker = no ; ALL ( owns_agricultural_land = yes ; residence_area = rural ) ; is_unemployed = yes ; ALL ( is_disabled = yes ; is_income_tax_payer = yes ; applies_as_organisation = yes ; is_artisan = yes ) ; num_daughters ",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-9",
+    "units": 13,
+    "problems": [
+     "S3: low confidence (0.36)",
+     "S6: low confidence (0.08)",
+     "S10: low confidence (0.16)",
+     "S11: low confidence (0.40)",
+     "S12: low confidence (0.29)"
+    ],
+    "expected": "ALL ( ANY ( is_street_vendor = yes ; is_bocw_registered = yes ) ; ALL ( is_minority = yes ; ANY ( is_self_employed = yes ; is_shg_member = yes ) ) ; ALL ( is_landless = yes ; state = goa ; years_in_state >= 10 ) ; ALL ( is_shg_member = no ; ANY ( age < 21 ; age > 36 ) ) ; ANY ( is_orphan = yes ; age >= 50 ) ; ANY ( age < 35 ; is_daily_wage_worker = yes ) ; social_category NOTIN sc st obc )",
+    "got": "ALL ( ANY ( is_street_vendor = yes ; is_bocw_registered = yes ) ; ALL ( is_farmer = yes ; ANY ( is_self_employed = yes ; is_shg_member = yes ) ) ; ALL ( is_landless = yes ; state = tripura ; years_in_state >= 10 ) ; ALL ( is_shg_member = no ; ANY ( age < 21 ; age > 41 ) ) ; ANY ( is_orphan = yes ; age > 50 ) ; ANY ( is_orphan = no ; age < 35 ) ; ANY ( social_category NOTIN sc st obc ; social_category NOTIN sc st obc ) )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-10",
+    "units": 7,
+    "problems": [
+     "S2: low confidence (0.23)",
+     "S3: low confidence (0.23)",
+     "S4: low confidence (0.20)"
+    ],
+    "expected": "ALL ( ANY ( is_construction_worker = yes ; disability_percentage >= 50 ) ; ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( social_category = st ; age >= 18 ; age <= 38 ) ) ; ANY ( is_ex_serviceman_or_dependent = yes ; is_pregnant = yes ) ; num_daughters > 2 ; is_orphan = no ; age >= 25 )",
+    "got": "ALL ( ANY ( is_construction_worker = yes ; disability_percentage >= 60 ) ; ANY ( ALL ( age >= 18 ; age <= 35 ) ; ALL ( social_category = st ; age >= 18 ; age <= 35 ) ) ; ANY ( is_ex_serviceman_or_dependent = no ; is_construction_worker = yes ) ; num_daughters > 2 ; is_orphan = no ; age < 25 )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-11",
+    "units": 8,
+    "problems": [
+     "S4: low confidence (0.14)",
+     "S6: low confidence (0.32)",
+     "S7: low confidence (0.13)"
+    ],
+    "expected": "ALL ( ANY ( owns_agricultural_land = yes ; is_orphan = yes ) ; ALL ( age >= 35 ; is_self_employed = yes ) ; annual_family_income <= 300000 ; ANY ( is_minority = yes ; is_artisan = yes ) ; ANY ( ALL ( gender = female ; marital_status IN widowed divorced abandoned ) ; land_size_acres <= 10 ) ; annual_family_income > 300000 ; is_orphan = no )",
+    "got": "ALL ( ANY ( is_orphan = yes ; COND ) ; ALL ( age < 35 ; is_self_employed = yes ) ; annual_family_income > 1000000 ; ANY ( is_minority = yes ; is_artisan = yes ) ; ANY ( ALL ( gender = female ; marital_status IN widowed divorced abandoned ) ; land_size_acres <= 10 ) ; annual_family_income > 1000000 ; is_orphan = no )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-12",
+    "units": 27,
+    "problems": [
+     "S2: low confidence (0.23)",
+     "S3: low confidence (0.47)",
+     "S11: low confidence (0.23)",
+     "S13: low confidence (0.34)",
+     "S15: low confidence (0.37)"
+    ],
+    "expected": "ALL ( ANY ( aadhaar_bank_linked = yes ; applies_as_organisation = yes ) ; ANY ( gender = male ; is_citizen = yes ) ; is_orphan = yes ; ALL ( family_member_income_tax_payer = no ; is_orphan = no ; is_government_employee = no ; is_pregnant = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( gender = male ; age >= 21 ; age <= 51 ) ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( owns_agricultural_land = yes ; ANY ( is_agricultural_labourer = yes ; is_construction_worker = yes ) ) ; ANY ( go",
+    "got": "ALL ( ANY ( has_bank_account = yes ; ALL ( gender = female ; marital_status = widowed ) ) ; ANY ( is_citizen = no ; is_citizen = yes ) ; is_orphan = yes ; ALL ( family_member_income_tax_payer = no ; is_orphan = no ; is_unemployed = no ; is_pregnant = no ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( gender = male ; age >= 21 ; age <= 41 ) ) ; ALL ( is_income_tax_payer = no ; family_member_income_tax_payer = no ) ; ALL ( owns_agricultural_land = yes ; ANY ( is_construction_worker = yes ) ; is_construction_worker = yes ) ;",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-13",
+    "units": 15,
+    "problems": [
+     "S2: low confidence (0.32)",
+     "S3: low confidence (0.27)",
+     "S4: low confidence (0.05)",
+     "S6: low confidence (0.07)",
+     "S7: low confidence (0.20)"
+    ],
+    "expected": "ALL ( ANY ( is_landless = yes ; marital_status = married ) ; ALL ( is_pensioner = yes ; ANY ( is_orphan = yes ; is_minority = yes ) ) ; state != dnh_dd ; ALL ( state != dnh_dd ; aadhaar_bank_linked = no ; exam_percentage < 80 ) ; COND ; ALL ( state = dnh_dd ; ANY ( ALL ( age >= 14 ; age <= 36 ) ; is_unemployed = yes ) ) ; applies_as_organisation = yes ; is_pregnant = yes ; ALL ( disability_percentage >= 60 ; age >= 55 ) ; COND ; marital_status != never_married )",
+    "got": "ALL ( ANY ( is_fisherman = yes ; is_landless = yes ) ; ALL ( is_pensioner = yes ; ANY ( is_minority = yes ; is_minority = yes ) ) ; ALL ( state = tripura ; is_landless = yes ) ; ALL ( state != tripura ; ANY ( aadhaar_bank_linked = no ; aadhaar_bank_linked = no ) ; exam_percentage < 80 ) ; COND ; ALL ( ANY ( age >= 14 ; age <= 41 ) ; ALL ( age <= 35 ) ; is_unemployed = yes ) ; applies_as_organisation = yes ; is_pregnant = yes ; ALL ( age < 55 ; age > 55 ) ; COND ; marital_status != never_married )",
+    "false_eligible_profiles": 0
+   },
+   {
+    "doc": "ood-14",
+    "units": 5,
+    "problems": [
+     "S3: low confidence (0.22)",
+     "S4: low confidence (0.29)"
+    ],
+    "expected": "ALL ( ANY ( gender = male ; is_government_employee = yes ) ; ANY ( ALL ( age >= 21 ; age <= 31 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 21 ; age <= 34 ) ) ; ALL ( is_landless = yes ; religion IN muslim christian sikh buddhist jain parsi ) ; is_income_tax_payer = no )",
+    "got": "ALL ( ANY ( gender = male ; is_government_employee = yes ) ; ANY ( ALL ( age >= 21 ; age <= 41 ) ; ALL ( is_ex_serviceman_or_dependent = yes ; age >= 21 ; age <= 41 ) ) ; ANY ( is_landless = yes ; applies_as_organisation = yes ) ; is_income_tax_payer = no )",
+    "false_eligible_profiles": 0
+   }
+  ],
+  "exact_rate": 0.0033,
+  "false_eligible_rate": 7e-05
+ },
+ "consistency": 1.0,
+ "seconds": 2341.4
+}

@@ -1,0 +1,1164 @@
+{
+ "scheme_id": 4338,
+ "scheme_name": "Research Grant For In-Service Faculty Members",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Universities (including constituent and affiliated colleges/institutions) are included under Section 2(f) of the UGC Act, 1956, and have valid accreditation from NAAC",
+   "source_start": 129,
+   "source_end": 295,
+   "statement_ids": [
+    "S4",
+    "S5"
+   ],
+   "condition_text": "Institution is a university (including constituent and affiliated colleges/institutions) included under Section 2(f) of the UGC Act, 1956 and has valid accreditation from NAAC",
+   "attribute_key": "new:institution_is_university_under_section_2f_with_naac_accreditation",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers institution type under Section 2(f) with NAAC accreditation; this is a distinct eligibility concept for the applicant's institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Deemed to be Universities under Section 3 of the UGC Act 1956 and having valid accreditation from NAAC",
+   "source_start": 303,
+   "source_end": 405,
+   "statement_ids": [
+    "S4",
+    "S6"
+   ],
+   "condition_text": "Institution is a deemed university under Section 3 of the UGC Act 1956 and has valid accreditation from NAAC",
+   "attribute_key": "new:institution_is_deemed_university_under_section_3_with_naac_accreditation",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers deemed university under Section 3 with NAAC accreditation; this is a distinct eligibility concept for the applicant's institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Institutions fully funded by Central or State Governments and empowered to award Degrees",
+   "source_start": 413,
+   "source_end": 501,
+   "statement_ids": [
+    "S4",
+    "S7"
+   ],
+   "condition_text": "Institution is fully funded by Central or State Governments and empowered to award degrees",
+   "attribute_key": "new:institution_is_fully_funded_government_degree_awarding",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers fully funded government institutions empowered to award degrees; this is a distinct eligibility concept for the applicant's institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Institutions of National Importance",
+   "source_start": 509,
+   "source_end": 544,
+   "statement_ids": [
+    "S4",
+    "S8"
+   ],
+   "condition_text": "Institution is an Institution of National Importance",
+   "attribute_key": "new:institution_is_institution_of_national_importance",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers Institutions of National Importance; this is a distinct eligibility concept for the applicant's institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Faculty members regularly appointed and working in the following institutions are eligible to apply under the schemes",
+   "source_start": 4,
+   "source_end": 121,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Applicant is a faculty member regularly appointed and working in an eligible institution",
+   "attribute_key": "new:is_regularly_appointed_faculty_in_eligible_institution",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers regularly appointed faculty working in eligible institutions; this is a distinct eligibility concept for the applicant.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "The age of the applicant should not be greater than 50 years",
+   "source_start": 551,
+   "source_end": 611,
+   "statement_ids": [
+    "S9",
+    "S10"
+   ],
+   "condition_text": "Applicant's age is not greater than 50 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute exactly matches the concept, unit (years), and data type (int).",
+   "operator": "less_than_or_equal",
+   "value": 50,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should have a minimum of 10 years of service left in the University from the date of submission of his / her application",
+   "source_start": 677,
+   "source_end": 811,
+   "statement_ids": [
+    "S11"
+   ],
+   "condition_text": "Applicant has at least 10 years of service left in the University from the date of application submission",
+   "attribute_key": "new:years_service_left_in_university",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers years of service left in the university; this is a distinct eligibility concept for the applicant.",
+   "operator": "greater_than_or_equal",
+   "value": 10,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "from the date of submission of his / her application",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates",
+   "source_start": 818,
+   "source_end": 912,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "Applicant has successfully supervised Ph.D. dissertations of at least 5 full-time candidates",
+   "attribute_key": "new:phd_full_time_candidates_supervised_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers the count of full-time Ph.D. candidates successfully supervised; this is a distinct eligibility concept for the applicant.",
+   "operator": "greater_than_or_equal",
+   "value": 5,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must have successfully completed at least 2 sponsored research projects funded by national/international government or private agencies",
+   "source_start": 917,
+   "source_end": 1066,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant has successfully completed at least 2 sponsored research projects funded by national/international government or private agencies",
+   "attribute_key": "new:sponsored_research_projects_completed_count",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers the count of sponsored research projects completed; this is a distinct eligibility concept for the applicant.",
+   "operator": "greater_than_or_equal",
+   "value": 2,
+   "unit": "count",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Misconduct",
+   "source_start": 88,
+   "source_end": 98,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Awardee has committed misconduct",
+   "attribute_key": "new:awardee_has_committed_misconduct",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers misconduct by an awardee; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "The awardee is found ineligible later",
+   "source_start": 106,
+   "source_end": 143,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Awardee is found ineligible later",
+   "attribute_key": "new:awardee_found_ineligible_later",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers being found ineligible later; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C12",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Any false/misleading information furnished by the awardee or any fraudulent activity by the Awardees",
+   "source_start": 151,
+   "source_end": 251,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "Awardee has furnished false/misleading information or committed fraudulent activity",
+   "attribute_key": "new:awardee_has_false_information_or_fraudulent_activity",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers false information or fraudulent activity by an awardee; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C13",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Plagiarism or unethical practices",
+   "source_start": 302,
+   "source_end": 335,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "Awardee has committed plagiarism or unethical practices",
+   "attribute_key": "new:awardee_has_committed_plagiarism_or_unethical_practices",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers plagiarism or unethical practices by an awardee; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C14",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Any corrupt practices by the awardee",
+   "source_start": 343,
+   "source_end": 379,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "Awardee has committed corrupt practices",
+   "attribute_key": "new:awardee_has_committed_corrupt_practices",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers corrupt practices by an awardee; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C15",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Violation of terms and conditions of the fellowship",
+   "source_start": 387,
+   "source_end": 438,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "Awardee has violated terms and conditions of the fellowship",
+   "attribute_key": "new:awardee_has_violated_terms_and_conditions",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers violation of terms and conditions by an awardee; this is a distinct exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N4",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N1",
+    "op": "AND",
+    "children": [
+     {
+      "condition_id": "C5"
+     },
+     {
+      "node_id": "N2",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C1"
+       },
+       {
+        "condition_id": "C2"
+       },
+       {
+        "condition_id": "C3"
+       },
+       {
+        "condition_id": "C4"
+       }
+      ]
+     },
+     {
+      "condition_id": "C6"
+     },
+     {
+      "condition_id": "C7"
+     },
+     {
+      "condition_id": "C8"
+     },
+     {
+      "condition_id": "C9"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N3_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C10"
+       },
+       {
+        "condition_id": "C11"
+       },
+       {
+        "condition_id": "C12"
+       },
+       {
+        "condition_id": "C13"
+       },
+       {
+        "condition_id": "C14"
+       },
+       {
+        "condition_id": "C15"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:institution_is_university_under_section_2f_with_naac_accreditation",
+   "display_name": "Institution is a university under Section 2(f) with NAAC accreditation",
+   "definition": "Whether the institution is a university (including constituent and affiliated colleges/institutions) included under Section 2(f) of the UGC Act, 1956 and has valid accreditation from NAAC.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "university under section 2(f) UGC Act with NAAC accreditation"
+   ],
+   "related_but_distinct": [
+    "institution_is_deemed_university_under_section_3_with_naac_accreditation",
+    "institution_is_fully_funded_government_degree_awarding",
+    "institution_is_institution_of_national_importance"
+   ],
+   "verification": "UGC Act Section 2(f) inclusion status and NAAC accreditation certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Universities (including constituent and affiliated colleges/institutions) are included under Section 2(f) of the UGC Act, 1956, and have valid accreditation from NAAC"
+   ]
+  },
+  {
+   "key": "new:institution_is_deemed_university_under_section_3_with_naac_accreditation",
+   "display_name": "Institution is a deemed university under Section 3 with NAAC accreditation",
+   "definition": "Whether the institution is a deemed university under Section 3 of the UGC Act 1956 and has valid accreditation from NAAC.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "deemed university under section 3 UGC Act with NAAC accreditation"
+   ],
+   "related_but_distinct": [
+    "institution_is_university_under_section_2f_with_naac_accreditation",
+    "institution_is_fully_funded_government_degree_awarding",
+    "institution_is_institution_of_national_importance"
+   ],
+   "verification": "UGC Act Section 3 deemed university status and NAAC accreditation certificate",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Deemed to be Universities under Section 3 of the UGC Act 1956 and having valid accreditation from NAAC"
+   ]
+  },
+  {
+   "key": "new:institution_is_fully_funded_government_degree_awarding",
+   "display_name": "Institution is fully funded by government and empowered to award degrees",
+   "definition": "Whether the institution is fully funded by Central or State Governments and empowered to award degrees.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "fully funded government institution empowered to award degrees"
+   ],
+   "related_but_distinct": [
+    "institution_is_university_under_section_2f_with_naac_accreditation",
+    "institution_is_deemed_university_under_section_3_with_naac_accreditation",
+    "institution_is_institution_of_national_importance"
+   ],
+   "verification": "Government funding order and degree-granting empowerment notification",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Institutions fully funded by Central or State Governments and empowered to award Degrees"
+   ]
+  },
+  {
+   "key": "new:institution_is_institution_of_national_importance",
+   "display_name": "Institution is an Institution of National Importance",
+   "definition": "Whether the institution is an Institution of National Importance.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "institution of national importance"
+   ],
+   "related_but_distinct": [
+    "institution_is_university_under_section_2f_with_naac_accreditation",
+    "institution_is_deemed_university_under_section_3_with_naac_accreditation",
+    "institution_is_fully_funded_government_degree_awarding"
+   ],
+   "verification": "Act of Parliament declaring institution of national importance",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Institutions of National Importance"
+   ]
+  },
+  {
+   "key": "new:is_regularly_appointed_faculty_in_eligible_institution",
+   "display_name": "Applicant is a regularly appointed faculty member in an eligible institution",
+   "definition": "Whether the applicant is a faculty member regularly appointed and working in an eligible institution under the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "regularly appointed faculty working in eligible institution"
+   ],
+   "related_but_distinct": [
+    "is_regularly_appointed_faculty_in_deemed_university_naac",
+    "is_regularly_appointed_faculty_in_govt_funded_degree_institution"
+   ],
+   "verification": "Appointment order and service records from the institution",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Faculty members regularly appointed and working in the following institutions are eligible to apply under the schemes"
+   ]
+  },
+  {
+   "key": "new:years_service_left_in_university",
+   "display_name": "Years of service left in the university",
+   "definition": "The number of years of service the applicant has left in the university from the date of application submission.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "years",
+   "synonyms": [
+    "service left in university",
+    "years of service remaining"
+   ],
+   "related_but_distinct": [
+    "x_years_service_left",
+    "x_scientist_mentor_years_service_left"
+   ],
+   "verification": "Service records or certificate from the university",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The applicant should have a minimum of 10 years of service left in the University from the date of submission of his / her application"
+   ]
+  },
+  {
+   "key": "new:phd_full_time_candidates_supervised_count",
+   "display_name": "Number of full-time Ph.D. candidates successfully supervised",
+   "definition": "The count of full-time Ph.D. candidates whose dissertations the applicant has successfully supervised.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "phd candidates supervised",
+    "full-time phd dissertations supervised"
+   ],
+   "related_but_distinct": [
+    "x_phd_supervised_count",
+    "x_has_supervised_phd_dissertations"
+   ],
+   "verification": "Ph.D. degree certificates of candidates and supervision records",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The applicant must have successfully supervised a Ph.D. dissertation of 5 full-time candidates"
+   ]
+  },
+  {
+   "key": "new:sponsored_research_projects_completed_count",
+   "display_name": "Number of sponsored research projects completed",
+   "definition": "The count of sponsored research projects successfully completed by the applicant, funded by national/international government or private agencies.",
+   "data_type": "integer",
+   "values": [],
+   "unit": "count",
+   "synonyms": [
+    "sponsored projects completed",
+    "research projects completed"
+   ],
+   "related_but_distinct": [
+    "x_sponsored_projects_completed"
+   ],
+   "verification": "Project completion certificates and funding agency documents",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The applicant must have successfully completed at least 2 sponsored research projects funded by national/international government or private agencies"
+   ]
+  },
+  {
+   "key": "new:awardee_has_committed_misconduct",
+   "display_name": "Awardee has committed misconduct",
+   "definition": "Whether the awardee has committed misconduct leading to termination of the grant.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "misconduct by awardee"
+   ],
+   "related_but_distinct": [],
+   "verification": "Inquiry report or disciplinary action record",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Misconduct"
+   ]
+  },
+  {
+   "key": "new:awardee_found_ineligible_later",
+   "display_name": "Awardee found ineligible later",
+   "definition": "Whether the awardee is found ineligible at a later stage.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "found ineligible later"
+   ],
+   "related_but_distinct": [
+    "x_found_ineligible_later"
+   ],
+   "verification": "Eligibility review or audit report",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "The awardee is found ineligible later"
+   ]
+  },
+  {
+   "key": "new:awardee_has_false_information_or_fraudulent_activity",
+   "display_name": "Awardee has furnished false information or committed fraudulent activity",
+   "definition": "Whether the awardee has furnished false/misleading information or committed fraudulent activity.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "false information or fraudulent activity by awardee"
+   ],
+   "related_but_distinct": [
+    "x_furnished_false_information_or_fraudulent_activity",
+    "x_false_information_furnished"
+   ],
+   "verification": "Investigation report or documentary evidence",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Any false/misleading information furnished by the awardee or any fraudulent activity by the Awardees"
+   ]
+  },
+  {
+   "key": "new:awardee_has_committed_plagiarism_or_unethical_practices",
+   "display_name": "Awardee has committed plagiarism or unethical practices",
+   "definition": "Whether the awardee has committed plagiarism or unethical practices.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "plagiarism or unethical practices by awardee"
+   ],
+   "related_but_distinct": [],
+   "verification": "Plagiarism report or ethics committee finding",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Plagiarism or unethical practices"
+   ]
+  },
+  {
+   "key": "new:awardee_has_committed_corrupt_practices",
+   "display_name": "Awardee has committed corrupt practices",
+   "definition": "Whether the awardee has committed corrupt practices.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "corrupt practices by awardee"
+   ],
+   "related_but_distinct": [],
+   "verification": "Vigilance or anti-corruption inquiry report",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Any corrupt practices by the awardee"
+   ]
+  },
+  {
+   "key": "new:awardee_has_violated_terms_and_conditions",
+   "display_name": "Awardee has violated terms and conditions of the fellowship",
+   "definition": "Whether the awardee has violated the terms and conditions of the fellowship/grant.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "violation of terms and conditions by awardee"
+   ],
+   "related_but_distinct": [],
+   "verification": "Terms and conditions compliance report",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    4338
+   ],
+   "source_evidence": [
+    "Violation of terms and conditions of the fellowship"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C6",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S51"
+   ],
+   "text": "scanned copy of your passport-size photograph and signature (size upto 1MB, format: jpg)"
+  },
+  {
+   "statement_ids": [
+    "S73"
+   ],
+   "text": "Proof of being a single girl child from parents on an affidavit of ₹ 100/- stamp paper duly attested by SDM/First Class Magistrate/Tahsildar as per the prescribed proforma"
+  },
+  {
+   "statement_ids": [
+    "S74"
+   ],
+   "text": "Affidavit by guardian of the candidate if parents are not alive"
+  },
+  {
+   "statement_ids": [
+    "S128"
+   ],
+   "text": "Proof of being a single girl child from parents on an affidavit of ₹ 100/- stamp paper duly attested by SDM/First Class Magistrate/Tahsildar as per the prescribed proforma"
+  },
+  {
+   "statement_ids": [
+    "S129"
+   ],
+   "text": "Affidavit by guardian of the candidate if parents are not alive"
+  },
+  {
+   "statement_ids": [
+    "S130"
+   ],
+   "text": "Size: less than 1 MB"
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Tenure: 2 years"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Slots: 200 or as may be decided by the Commission"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Quantum of support under the scheme is ₹ 10,00,000"
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Grant can be utilized for purchasing items like minor equipment, consumables, contingencies, fieldwork, travel, etc."
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Grant cannot be used for international travel, purchasing furniture items, or for appointing a project assistant or research fellow"
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "Quantum of funds under these heads can be decided by the recipient depending on his / her needs"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "Items/equipment purchased from this grant shall be the property of the University"
+  },
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "Grant will be released in 3 installments to the university"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "text": "Initially, 50% of the grant will be released on receipt of the joining report"
+  },
+  {
+   "statement_ids": [
+    "S34"
+   ],
+   "text": "Next installment of 25% of the research grant shall be paid on submission of the utilization certificate of the first installment"
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "Final installment of 25% of the research grant shall be released on a reimbursement basis on submitting the claims and utilization certificate of the second installment"
+  },
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "text": "Tenure to utilize the whole grant shall be 2 years from the release of the first installment of the research grant"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Before terminating/canceling the Grant, the faculty member shall be given a reasonable opportunity to defend himself/herself"
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "exclusion",
+  "S11": "eligibility_condition",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "description",
+  "S15": "description",
+  "S16": "exclusion",
+  "S17": "exclusion",
+  "S18": "exclusion",
+  "S19": "exclusion",
+  "S20": "exclusion",
+  "S21": "exclusion",
+  "S22": "post_approval_obligation",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "benefit",
+  "S33": "benefit",
+  "S34": "benefit",
+  "S35": "benefit",
+  "S36": "benefit",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "document",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "document",
+  "S74": "document",
+  "S75": "document",
+  "S76": "application_instruction",
+  "S77": "application_instruction",
+  "S78": "application_instruction",
+  "S79": "application_instruction",
+  "S80": "application_instruction",
+  "S81": "application_instruction",
+  "S82": "application_instruction",
+  "S83": "application_instruction",
+  "S84": "application_instruction",
+  "S85": "application_instruction",
+  "S86": "application_instruction",
+  "S87": "application_instruction",
+  "S88": "application_instruction",
+  "S89": "application_instruction",
+  "S90": "application_instruction",
+  "S91": "application_instruction",
+  "S92": "application_instruction",
+  "S93": "application_instruction",
+  "S94": "application_instruction",
+  "S95": "application_instruction",
+  "S96": "application_instruction",
+  "S97": "application_instruction",
+  "S98": "application_instruction",
+  "S99": "application_instruction",
+  "S100": "application_instruction",
+  "S101": "application_instruction",
+  "S102": "application_instruction",
+  "S103": "application_instruction",
+  "S104": "application_instruction",
+  "S105": "application_instruction",
+  "S106": "application_instruction",
+  "S107": "application_instruction",
+  "S108": "application_instruction",
+  "S109": "application_instruction",
+  "S110": "application_instruction",
+  "S111": "application_instruction",
+  "S112": "application_instruction",
+  "S113": "application_instruction",
+  "S114": "application_instruction",
+  "S115": "application_instruction",
+  "S116": "application_instruction",
+  "S117": "application_instruction",
+  "S118": "application_instruction",
+  "S119": "application_instruction",
+  "S120": "application_instruction",
+  "S121": "application_instruction",
+  "S122": "application_instruction",
+  "S123": "application_instruction",
+  "S124": "application_instruction",
+  "S125": "application_instruction",
+  "S126": "application_instruction",
+  "S127": "application_instruction",
+  "S128": "document",
+  "S129": "document",
+  "S130": "document",
+  "S131": "application_instruction",
+  "S132": "application_instruction",
+  "S133": "application_instruction",
+  "S134": "application_instruction",
+  "S135": "application_instruction",
+  "S136": "application_instruction",
+  "S137": "application_instruction",
+  "S138": "application_instruction",
+  "S139": "application_instruction",
+  "S140": "application_instruction",
+  "S141": "application_instruction",
+  "S142": "application_instruction",
+  "S143": "application_instruction",
+  "S144": "application_instruction",
+  "S145": "application_instruction",
+  "S146": "application_instruction",
+  "S147": "application_instruction",
+  "S148": "application_instruction",
+  "S149": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S73",
+    "S74",
+    "S75",
+    "S128",
+    "S129",
+    "S130"
+   ],
+   "reason": "Requirement to submit proof of being a single girl child appears inconsistent with the scheme being for in-service faculty members; unclear whether this applies to this scheme or is an error carried over from another scheme."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C1: value encoded in attribute name 'new:institution_is_university_under_section_2f_with_naac_accreditation' (use a general attribute + value)",
+   "C2: value encoded in attribute name 'new:institution_is_deemed_university_under_section_3_with_naac_accreditation' (use a general attribute + value)",
+   "C6: exclusion is not under NOT (would make the excluded group a requirement)"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 5,
+   "eligibility_condition": 9,
+   "exclusion": 7,
+   "post_approval_obligation": 1,
+   "benefit": 14,
+   "application_instruction": 106,
+   "document": 7
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 149,
+  "classified": 149,
+  "condition_statements": 16,
+  "condition_statements_cited": 16,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4338,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:09:44",
+    "ok": true,
+    "input_tokens": 8912,
+    "output_tokens": 8212,
+    "latency_s": 65.52,
+    "attempts": 1,
+    "raw": "4338_extraction_1796200851825.json"
+   },
+   {
+    "scheme_id": 4338,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:10:51",
+    "ok": true,
+    "input_tokens": 5530,
+    "output_tokens": 13,
+    "latency_s": 1.02,
+    "attempts": 4,
+    "raw": "4338_independent_review_1796200884469.json"
+   }
+  ],
+  "input_tokens": 14442,
+  "output_tokens": 8225,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 381,
+  "target_audience": 48,
+  "eligibility": 1067,
+  "exclusions": 567,
+  "benefits": 1438,
+  "application_process": 6267
+ }
+}

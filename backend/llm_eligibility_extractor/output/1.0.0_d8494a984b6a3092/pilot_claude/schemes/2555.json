@@ -1,0 +1,620 @@
+{
+ "scheme_id": 2555,
+ "scheme_name": "Atma Nirbhar Bagwani Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be a resident and farmer of Arunachal Pradesh",
+   "source_start": 14,
+   "source_end": 64,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant must be a resident of Arunachal Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Residence in a named state is expressed with the standard state attribute and the state as value.",
+   "operator": "equals",
+   "value": "arunachal_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "farmer of Arunachal Pradesh",
+   "source_start": 37,
+   "source_end": 64,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant must be a farmer (of Arunachal Pradesh).",
+   "attribute_key": "is_farmer",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard boolean 'Farmer' is exactly the stated concept; the Arunachal Pradesh qualifier is captured by the state condition.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S22",
+    "S27"
+   ],
+   "text": "Duly filled application form"
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S28"
+   ],
+   "text": "Proposal (project proposal)"
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S28"
+   ],
+   "text": "Self-attested passport size photograph"
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S22",
+    "S23",
+    "S24",
+    "S27",
+    "S28",
+    "S29"
+   ],
+   "text": "The interested farmer/SHG/FPO must submit the duly filled application form and proposal with a self-attested passport size photograph to the Horticulture Development Office of their respective Circle during office working hours."
+  },
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S30",
+    "S31"
+   ],
+   "text": "Application form: https://cdn.s3waas.gov.in/s3819f46e52c25763a55cc642422644317/uploads/2022/05/2022052453.pdf"
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "text": "Collateral security (land/property or an acceptable guarantee) must be provided for a loan amount exceeding Rs 1.6 lakh for individuals and Rs 10 lakh for SHGs/FPOs."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S2",
+    "S19"
+   ],
+   "text": "Bank-linked credit subsidy: 45% subsidy from the Government of Arunachal Pradesh, 45% bank finance (loan), 10% beneficiary contribution."
+  },
+  {
+   "statement_ids": [
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "text": "Components covered for availing a bank loan: arecanut, pineapple, avocado, dragon fruit, orange, banana, guava, tractor, power tiller, brush cutter."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Line of credit provided by State Bank of India, Arunachal Pradesh Rural Bank and Arunachal Pradesh Cooperative Apex Bank."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S21"
+   ],
+   "text": "No collateral for loans up to Rs 1.60 lakh (individuals); for SHGs no collateral up to Rs 10 lakh."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "application_instruction",
+  "S4": "benefit",
+  "S5": "benefit",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "benefit",
+  "S14": "benefit",
+  "S15": "description",
+  "S16": "eligibility_condition",
+  "S17": "description",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "application_instruction",
+  "S23": "document",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "document",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Collateral security (land/property or acceptable guarantee) is required only when the loan exceeds Rs 1.6 lakh for individuals or Rs 10 lakh for SHGs/FPOs. It is a loan-security term that depends on t"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "reason": "gap review (independent reviewer found a requirement): ambiguous: Says the 'interested farmer/SHG/FPO' submits the application, suggesting SHGs and FPOs may also apply, while the target audience is 'Individual' and the eligibility section requires the applicant to b"
+  },
+  {
+   "statement_ids": [
+    "S1"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S2"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S3"
+   ],
+   "reason": "Collateral (land/property or acceptable guarantee) is required only for loans above Rs 1.6 lakh (individuals) / Rs 10 lakh (SHGs/FPOs); this is a loan term that depends on the loan amount chosen, not a fixed applicant attribute, so it is recorded as an application requirement rather than an eligibility condition."
+  },
+  {
+   "statement_ids": [
+    "S3",
+    "S21",
+    "S22"
+   ],
+   "reason": "The text mentions SHGs and FPOs as applicants/borrowers, but the target audience is 'Individual' and the eligibility section only defines individual resident farmers of Arunachal Pradesh; eligibility criteria for SHGs/FPOs are not stated."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "reason": "States the scheme is 'basically meant for' cultivation of fruits (apples, walnut, orange, kiwi, persimmon), which conflicts with the component list in S5-S14; not treated as a binding eligibility restriction."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9",
+     "S10",
+     "S11",
+     "S12",
+     "S13",
+     "S14",
+     "S17",
+     "S18",
+     "S19",
+     "S20",
+     "S21",
+     "S22"
+    ],
+    "findings": [
+     {
+      "statement_id": "S1",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the umbrella bank-linked credit subsidy scheme and its stakeholders (Government, Bank, Project Consultants, Progressive Farmers); it does not restrict who may apply."
+     },
+     {
+      "statement_id": "S2",
+      "verdict": "not_a_condition",
+      "explanation": "States the funding pattern (45% subsidy, 45% bank finance, 10% beneficiary contribution); this is the benefit/cost-sharing structure, not a qualifying criterion."
+     },
+     {
+      "statement_id": "S3",
+      "verdict": "ambiguous",
+      "explanation": "Collateral security (land/property or acceptable guarantee) is required only when the loan exceeds Rs 1.6 lakh for individuals or Rs 10 lakh for SHGs/FPOs. It is a loan-security term that depends on the loan amount chosen rather than a fixed applicant attribute, and it is phrased in S20/S21 as a benefit (no collateral up to these limits). Not added as an eligibility condition; recorded as an application/loan requirement."
+     },
+     {
+      "statement_id": "S4",
+      "verdict": "not_a_condition",
+      "explanation": "Introduces the list of components for which a bank loan can be availed; describes what the scheme finances, not who may apply."
+     },
+     {
+      "statement_id": "S5",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Arecanut) financed under the scheme; describes scope of the benefit, not an applicant requirement."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Pineapple) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S7",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Avocado) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Dragon Fruit) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Orange) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Banana) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Guava) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Tractor) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Power Tiller) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "Component (Brush Cutter) financed under the scheme; not an applicant requirement."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the general purpose ('basically meant for the cultivation of fruits like ...'); the list is illustrative and inconsistent with the component list, so it does not state a checkable applicant requirement."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "not_a_condition",
+      "explanation": "Names the banks providing the line of credit; benefit delivery detail."
+     },
+     {
+      "statement_id": "S19",
+      "verdict": "not_a_condition",
+      "explanation": "Repeats the 45/45/10 funding pattern; benefit/cost-sharing structure, not a qualifying criterion."
+     },
+     {
+      "statement_id": "S20",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit: no collateral for loans up to Rs 1.60 lakh."
+     },
+     {
+      "statement_id": "S21",
+      "verdict": "not_a_condition",
+      "explanation": "Benefit: for SHGs no collateral up to Rs 10 lakh."
+     },
+     {
+      "statement_id": "S22",
+      "verdict": "ambiguous",
+      "explanation": "Says the 'interested farmer/SHG/FPO' submits the application, suggesting SHGs and FPOs may also apply, while the target audience is 'Individual' and the eligibility section requires the applicant to be a resident farmer of Arunachal Pradesh (C1, C2). The farmer part is already covered by C2; whether SHGs/FPOs are an alternative applicant category, and with what criteria, is not stated, so no condition is added."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 8,
+   "omitted": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22"
+   ],
+   "omitted_after_gap": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 3,
+   "benefit": 16,
+   "application_instruction": 9,
+   "eligibility_condition": 1,
+   "document": 2
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 1,
+  "condition_statements_cited": 1,
+  "unresolved_items": 25
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2555,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 5896,
+    "output_tokens": 1360,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2555_extraction_1796212134006.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 920,
+    "output_tokens": 424,
+    "latency_s": 0.04,
+    "attempts": 1,
+    "raw": "2555_blind_review_1796212134063.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 6447,
+    "output_tokens": 1029,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2555_gap_review_1796212134073.json"
+   },
+   {
+    "scheme_id": 2555,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:18:54",
+    "ok": true,
+    "input_tokens": 1030,
+    "output_tokens": 23,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "2555_logic_reconstruction_1796212134081.json"
+   }
+  ],
+  "input_tokens": 14293,
+  "output_tokens": 2836,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 917,
+  "target_audience": 48,
+  "eligibility": 70,
+  "benefits": 526,
+  "application_process": 872
+ }
+}

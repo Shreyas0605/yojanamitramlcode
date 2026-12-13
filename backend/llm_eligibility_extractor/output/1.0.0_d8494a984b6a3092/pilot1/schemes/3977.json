@@ -1,0 +1,236 @@
+{
+ "scheme_id": 3977,
+ "scheme_name": "Assistance to Handloom Artisans - Uttarakhand",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be a resident of Uttarakhand",
+   "source_start": 17,
+   "source_end": 50,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant is a resident of Uttarakhand.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute 'state' exactly matches state of residence.",
+   "operator": "equals",
+   "value": "uttarakhand",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "must be a disaster-affected artisan",
+   "source_start": 69,
+   "source_end": 104,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is a disaster-affected artisan.",
+   "attribute_key": "x_is_disaster_affected_artisan",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom attribute 'x_is_disaster_affected_artisan' exactly matches the concept of a disaster-affected artisan.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "text": "Information about the disaster and the resulting damage is received from various sources."
+  },
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "The concerned Patwari verifies the damage and records it in the P-20 form."
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "The Patwari’s report is subsequently verified by the Tehsildar and the Sub-Divisional Magistrate."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Approval is then obtained from the District Magistrate."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "Once the District Magistrate’s approval is received, relief funds are disbursed to the concerned beneficiaries at the Tehsil level."
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "text": "It is necessary to have the damage and its replacement duly verified by the competent authority appointed by the State Government."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "Information about the disaster and the resulting damage is received from various sources."
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "text": "The concerned Patwari verifies the damage and records it in the P-20 form."
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "The Patwari’s report is subsequently verified by the Tehsildar and the Sub-Divisional Magistrate."
+  },
+  {
+   "statement_ids": [
+    "S17"
+   ],
+   "text": "Approval is then obtained from the District Magistrate."
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "text": "Once the District Magistrate’s approval is received, relief funds are disbursed to the concerned beneficiaries at the Tehsil level."
+  },
+  {
+   "statement_ids": [
+    "S19"
+   ],
+   "text": "It is necessary to have the damage and its replacement duly verified by the competent authority appointed by the State Government."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "Under this scheme, the following assistance is provided to disaster-affected artisans:"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "text": "For the repurchase of damaged tools and equipment: ₹ 5,000/- per artisan for the repurchase of tools. For damage to raw materials or products under production or finished: ₹ 5,000/- per artisan for raw materials."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "benefit",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 2,
+   "benefit": 2,
+   "application_instruction": 12
+  }
+ },
+ "coverage": {
+  "statements": 19,
+  "classified": 19,
+  "condition_statements": 2,
+  "condition_statements_cited": 2,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3977,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:24:44",
+    "ok": true,
+    "input_tokens": 5291,
+    "output_tokens": 5177,
+    "latency_s": 43.48,
+    "attempts": 1,
+    "raw": "3977_extraction_1796194527638.json"
+   }
+  ],
+  "input_tokens": 5291,
+  "output_tokens": 5177,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 371,
+  "target_audience": 48,
+  "eligibility": 111,
+  "benefits": 323,
+  "application_process": 1174
+ }
+}

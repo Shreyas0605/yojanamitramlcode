@@ -1,0 +1,440 @@
+{
+ "scheme_id": 1643,
+ "scheme_name": "Post Metric Scholarship (Denotified, Nomadic and Semi-Nomadic)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be from a Denotified, Nomadic, or Semi-Nomadic Community.",
+   "source_start": 2,
+   "source_end": 80,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Applicant belongs to a Denotified, Nomadic, or Semi-Nomadic Community.",
+   "attribute_key": "new:belongs_to_dnt_community",
+   "attribute_status": "proposed",
+   "attribute_reason": "Custom key exactly matches the concept of belonging to Denotified, Nomadic, or Semi-Nomadic communities.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "annual income of less than or equal to ₹2,50,000/-",
+   "source_start": 129,
+   "source_end": 179,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Annual family income is less than or equal to ₹250,000.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches annual family income with unit ₹ per year.",
+   "operator": "less_than_or_equal",
+   "value": 250000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a Student.",
+   "source_start": 183,
+   "source_end": 217,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Applicant is currently a student.",
+   "attribute_key": "is_student",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches being a student.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "enrolled in a government institution where the mandatory fees, including prescribed tuition and examination fees, are paid",
+   "source_start": 244,
+   "source_end": 366,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant is enrolled in a government institution where mandatory fees including prescribed tuition and examination fees are paid.",
+   "attribute_key": "new:enrolled_in_government_institution_with_fees_paid",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers enrollment in a government institution with fees paid; this is a distinct eligibility concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "should not have failed in any academic year",
+   "source_start": 384,
+   "source_end": 427,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant has not failed in any academic year.",
+   "attribute_key": "x_has_failed_in_exam",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry key exactly matches the concept of having failed in any annual or semester examination of the claimed academic year.",
+   "operator": "is_false",
+   "value": false,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C5"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:belongs_to_dnt_community",
+   "display_name": "Belongs to Denotified, Nomadic, or Semi-Nomadic Community",
+   "definition": "Applicant belongs to a Denotified, Nomadic, or Semi-Nomadic (DNT) community as recognised by the Government of Madhya Pradesh.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "DNT community",
+    "Denotified community",
+    "Nomadic community",
+    "Semi-Nomadic community"
+   ],
+   "related_but_distinct": [
+    "social_category",
+    "caste",
+    "tribe"
+   ],
+   "verification": "Caste certificate or community certificate issued by competent authority of Madhya Pradesh.",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    1643
+   ],
+   "source_evidence": [
+    "The applicant should be from a Denotified, Nomadic, or Semi-Nomadic Community."
+   ]
+  },
+  {
+   "key": "new:enrolled_in_government_institution_with_fees_paid",
+   "display_name": "Enrolled in government institution with mandatory fees paid",
+   "definition": "Applicant is enrolled in a government institution where mandatory fees, including prescribed tuition and examination fees, are paid.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "government institution enrollment",
+    "fees paid in government institution"
+   ],
+   "related_but_distinct": [
+    "institution_type",
+    "is_student"
+   ],
+   "verification": "Enrollment certificate or admission proof from a government institution.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1643
+   ],
+   "source_evidence": [
+    "enrolled in a government institution where the mandatory fees, including prescribed tuition and examination fees, are paid"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C5"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Fee Reimbursement for Class 11th: Upto ₹210/-."
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Fee Reimbursement for Class 12th: Upto ₹1,110/-."
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "text": "The sanctioning authority determines the full/half fee reimbursement faculty-wise, based on eligibility within the maximum limit."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "benefit",
+  "S3": "description",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "benefit",
+  "S11": "benefit",
+  "S12": "benefit",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "ambiguous",
+  "S32": "application_instruction",
+  "S33": "ambiguous",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "ambiguous",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "ambiguous",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "ambiguous",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "ambiguous",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "ambiguous",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S33"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S36"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S39"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S42"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S46"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S49"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S31",
+    "S33",
+    "S36",
+    "S39",
+    "S42",
+    "S46",
+    "S49"
+   ],
+   "reason": "Statement contains only the word 'True' with no discernible eligibility meaning."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 5,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 3,
+   "benefit": 4,
+   "eligibility_condition": 5,
+   "application_instruction": 47,
+   "ambiguous": 7
+  }
+ },
+ "coverage": {
+  "statements": 66,
+  "classified": 66,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 8
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1643,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:49:08",
+    "ok": true,
+    "input_tokens": 6548,
+    "output_tokens": 2493,
+    "latency_s": 24.44,
+    "attempts": 2,
+    "raw": "1643_extraction_1796203175573.json"
+   },
+   {
+    "scheme_id": 1643,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:49:35",
+    "ok": true,
+    "input_tokens": 1576,
+    "output_tokens": 191,
+    "latency_s": 4.09,
+    "attempts": 1,
+    "raw": "1643_blind_review_1796203179671.json"
+   }
+  ],
+  "input_tokens": 8124,
+  "output_tokens": 2684,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 691,
+  "target_audience": 48,
+  "eligibility": 428,
+  "benefits": 236,
+  "application_process": 2127
+ }
+}

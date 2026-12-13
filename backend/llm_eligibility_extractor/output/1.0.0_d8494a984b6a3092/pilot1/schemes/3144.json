@@ -1,0 +1,78 @@
+{
+ "scheme_id": 3144,
+ "scheme_name": "Internship Scheme By The Unique Identification Authority Of India (UIDAI)",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 96,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3144,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:41:49",
+    "ok": true,
+    "input_tokens": 7707,
+    "output_tokens": 16000,
+    "latency_s": 189.71,
+    "attempts": 1,
+    "raw": "3144_extraction_1796195699471.json"
+   },
+   {
+    "scheme_id": 3144,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T12:44:59",
+    "ok": true,
+    "input_tokens": 7750,
+    "output_tokens": 16000,
+    "latency_s": 118.22,
+    "attempts": 1,
+    "raw": "3144_extraction_repair_1796195817695.json"
+   }
+  ],
+  "input_tokens": 15457,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1601,
+  "target_audience": 48,
+  "eligibility": 1755,
+  "benefits": 2189,
+  "application_process": 1527
+ }
+}

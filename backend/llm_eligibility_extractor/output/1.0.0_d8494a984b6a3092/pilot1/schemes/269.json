@@ -1,0 +1,78 @@
+{
+ "scheme_id": 269,
+ "scheme_name": "Thakur Sen Negi Utkrisht Chatravriti Yojana",
+ "extraction_version": "1.0.0",
+ "extraction_status": "failed",
+ "conditions": [],
+ "logic_tree": null,
+ "custom_attribute_proposals": [],
+ "unresolved_items": [
+  {
+   "statement_ids": [],
+   "reason": "invalid model output: repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  }
+ ],
+ "quality": {
+  "flags": [
+   "schema validation failed after repair"
+  ],
+  "schema_errors": [
+   "repair: not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [],
+ "coverage": {
+  "statements": 76,
+  "classified": 0,
+  "condition_statements": 0,
+  "condition_statements_cited": 0,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 269,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:19:54",
+    "ok": true,
+    "input_tokens": 6816,
+    "output_tokens": 16000,
+    "latency_s": 174.14,
+    "attempts": 5,
+    "raw": "269_extraction_1796198001240.json"
+   },
+   {
+    "scheme_id": 269,
+    "purpose": "extraction_repair",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T13:23:21",
+    "ok": true,
+    "input_tokens": 6859,
+    "output_tokens": 16000,
+    "latency_s": 199.43,
+    "attempts": 6,
+    "raw": "269_extraction_repair_1796198281815.json"
+   }
+  ],
+  "input_tokens": 13675,
+  "output_tokens": 32000,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 598,
+  "target_audience": 48,
+  "eligibility": 735,
+  "benefits": 80,
+  "application_process": 2815
+ }
+}

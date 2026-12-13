@@ -1,0 +1,4249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    if (window.innerWidth <= 768) {
+      window.location.replace('mobile_app.html#all');
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Schemes - YojanaMitra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css?v=2" rel="stylesheet">
+  <link href="css/ym-liquid-glass.css?v=3" rel="stylesheet">
+  <link href="css/nav-pill.css?v=3" rel="stylesheet">
+  <link href="css/ym-guide-modal.css?v=1" rel="stylesheet">
+  <script src="js/nav-pill.js?v=4" defer></script>
+  <script src="js/ym-guide-modal.js?v=1" defer></script>
+  <script src="js/ym-theme.js?v=3"></script>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --accent: #f97316;
+      --text-main: #0b1a16;
+      --text-muted: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.1);
+
+      /* Homepage-style dark floating header variables */
+      --n-bg: rgba(0, 0, 0, 0.45);
+      /* True glassmorphic dark */
+      --n-border: rgba(255, 255, 255, 0.1);
+      --n-text: #ffffff;
+      --n-link-hover: rgba(255, 255, 255, 0.1);
+      --n-pill: rgba(255, 255, 255, 0.05);
+      --n-logo-bg: #5560f5;
+      --n-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    body,
+    button,
+    .btn,
+    .page-link,
+    .pg-btn,
+    input,
+    select,
+    textarea {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+
+    #global-header {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 95%;
+      height: 64px;
+      background: var(--n-bg) !important;
+      backdrop-filter: blur(32px) saturate(200%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+      border: 1px solid var(--n-border) !important;
+      border-radius: 40px !important;
+      padding: 0 12px 0 20px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 16px !important;
+      z-index: 1000 !important;
+      box-shadow: var(--n-shadow) !important;
+      transition: background 0.4s, border 0.4s, box-shadow 0.4s, top 0.4s;
+    }
+
+    #global-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 0;
+      color: var(--n-text) !important;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      text-decoration: none !important;
+    }
+
+    #global-header .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--n-logo-bg) !important;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    #global-header nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 0 !important;
+    }
+
+    #global-header nav a {
+      padding: 10px 18px;
+      border-radius: 30px;
+      color: var(--n-text) !important;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      background: transparent;
+      opacity: 0.85;
+      text-decoration: none !important;
+    }
+
+    #global-header nav a:hover {
+      background: var(--n-link-hover) !important;
+      opacity: 1;
+    }
+
+    #global-header nav a.active {
+      background: transparent !important;
+      color: var(--n-text) !important;
+      font-weight: 800;
+      opacity: 1;
+      text-shadow: 0 0 10px rgba(85, 96, 245, 0.4);
+    }
+
+    #global-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    #global-header .btn-login {
+      padding: 10px 22px;
+      border: none !important;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--n-text);
+      transition: all 0.2s;
+      text-decoration: none !important;
+    }
+
+    #global-header .btn-login:hover {
+      background: var(--n-link-hover);
+    }
+
+    #global-header .btn-dashboard {
+      background: #f97316 !important;
+      color: white !important;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+      transition: all 0.2s;
+      text-decoration: none !important;
+    }
+
+    #global-header .btn-dashboard:hover {
+      background: #ea6a0a !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
+    }
+
+    /* Admin link inside actions */
+
+.main-container-schemes {
+      padding-top: 140px !important;
+    }
+
+    body {
+      background-color: var(--bg-page) !important;
+      color: var(--text-main);
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .aurora-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .aurora-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .aurora-fade {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 80%;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to bottom,
+          transparent 0%,
+          transparent 50%,
+          #dcdfe6 78%,
+          #dcdfe6 100%);
+    }
+
+    .container.py-5 {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ── Pagination Controls ── */
+    .pagination-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .pagination-info {
+      font-size: 0.875rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .pagination-info strong {
+      color: #1e293b;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #374151;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+
+    .pg-btn:hover:not(:disabled):not(.active) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+
+    .pg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .pg-btn:disabled,
+    .pg-btn.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .pg-ellipsis {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+
+    /* ── Scroll to top on page change ── */
+    #schemes-list {
+      min-height: 200px;
+    }
+
+
+    /* ── Glassmorphism Custom Dropdowns ── */
+    .glass-filter-bar {
+      position: relative;
+      z-index: 1001;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      padding: 20px 24px;
+      margin-bottom: 1.5rem;
+    }
+
+    .glass-filter-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .glass-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .glass-field.flex-grow {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .glass-field.w-cat {
+      width: 200px;
+    }
+
+    .glass-field.w-state {
+      width: 200px;
+    }
+
+    .glass-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    /* Search input */
+    .glass-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .glass-search-wrap svg {
+      position: absolute;
+      left: 12px;
+      color: #94a3b8;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #0f172a;
+      outline: none;
+      font-family: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .glass-search-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+      background: #fff;
+    }
+
+    .glass-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .scheme-search-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 1100;
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid rgba(148, 163, 184, .28);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, .18);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .scheme-search-suggestions[hidden] {
+      display: none;
+    }
+
+    .scheme-search-suggestion {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .scheme-search-suggestion:hover,
+    .scheme-search-suggestion[aria-selected="true"] {
+      background: rgba(59, 130, 246, .09);
+    }
+
+    .scheme-search-suggestion-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .scheme-search-suggestion-meta {
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .scheme-search-suggestions-empty {
+      padding: 12px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    body.as-dark-mode .scheme-search-suggestions {
+      border-color: rgba(255, 255, 255, .12);
+      background: rgba(24, 24, 27, .97);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .4);
+    }
+
+    body.as-dark-mode .scheme-search-suggestion {
+      color: #f4f4f5;
+    }
+
+    body.as-dark-mode .scheme-search-suggestion:hover,
+    body.as-dark-mode .scheme-search-suggestion[aria-selected="true"] {
+      background: rgba(59, 130, 246, .2);
+    }
+
+    body.as-dark-mode .scheme-search-suggestion-meta,
+    body.as-dark-mode .scheme-search-suggestions-empty {
+      color: #a1a1aa;
+    }
+
+    /* Custom select trigger */
+    .glass-select-wrap {
+      position: relative;
+    }
+
+    .glass-select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #0f172a;
+      cursor: pointer;
+      user-select: none;
+      font-family: inherit;
+      transition: border-color .15s, box-shadow .15s;
+      white-space: nowrap;
+      min-width: 160px;
+    }
+
+    .glass-select-trigger:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .glass-select-trigger.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 160, 0, .12);
+      background: #fff;
+    }
+
+    .glass-select-trigger svg {
+      flex-shrink: 0;
+      color: #94a3b8;
+      transition: transform .2s;
+    }
+
+    .glass-select-trigger.open svg {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown panel */
+    .glass-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+      z-index: 10000;
+      padding: 6px;
+      display: none;
+      animation: glassDropIn .15s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .glass-dropdown::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .glass-dropdown::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px
+    }
+
+    .glass-dropdown::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    .glass-dropdown.open {
+      display: block;
+    }
+
+    @keyframes glassDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass-option {
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #334155;
+      cursor: pointer;
+      transition: background .12s, color .12s;
+      white-space: nowrap;
+    }
+
+    .glass-option:hover {
+      background: rgba(255, 160, 0, .1);
+      color: #0b1a16;
+    }
+
+    .glass-option.selected {
+      background: rgba(255, 160, 0, .15);
+      color: #0b1a16;
+      font-weight: 600;
+    }
+
+    /* Filter button */
+    .glass-filter-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      box-shadow: 0 2px 10px rgba(255, 160, 0, .35);
+      transition: transform .15s, box-shadow .15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .glass-filter-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(255, 160, 0, .45);
+    }
+
+    .glass-filter-btn:active {
+      transform: scale(.97);
+    }
+
+    .scheme-card-hover:hover {
+      transform: translateY(-2px);
+    }
+
+    .scheme-card-hover {
+      transition: transform 0.15s;
+    }
+
+    .text-indigo {
+      color: #4338ca;
+    }
+
+    .btn-indigo {
+      background-color: #4f46e5;
+      color: white;
+    }
+
+    .btn-indigo:hover {
+      background-color: #4338ca;
+      color: white;
+    }
+
+    /* Portal helper sidebar */
+    .portal-sidebar {
+      position: fixed;
+      right: -340px;
+      top: 100px;
+      bottom: 30px;
+      width: 320px;
+      background: white;
+      z-index: 1060;
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+    }
+
+    .portal-sidebar.active {
+      right: 20px;
+    }
+
+    .copy-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-item:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+
+    .copy-item .label {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .copy-item .value {
+      font-family: monospace;
+      font-weight: bold;
+    }
+
+    /* ── Globe Translate FAB (matching index.html) ── */
+    #google_translate_element {
+      display: none !important;
+    }
+
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+
+    .skiptranslate:not(#translate-panel):not(.translate-wrap) {
+      display: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
+    .translate-wrap {
+      position: relative;
+    }
+
+    #translate-fab {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(85, 96, 245, 0.08);
+      border: 1.5px solid rgba(85, 96, 245, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+
+    #translate-fab:hover {
+      background: rgba(85, 96, 245, 0.15);
+      border-color: rgba(85, 96, 245, 0.45);
+      transform: scale(1.08);
+    }
+
+    #translate-fab svg {
+      width: 16px;
+      height: 16px;
+      stroke: #5560f5;
+    }
+
+    /* ── Animation Toggle (matches translate-fab) ── */
+    .header-perf-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(85, 96, 245, 0.08);
+      border: 1.5px solid rgba(85, 96, 245, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      transition: background .2s, border-color .2s, transform .15s;
+      color: #5560f5;
+      font-size: 14px;
+    }
+
+    .header-perf-toggle:hover {
+      background: rgba(85, 96, 245, 0.15);
+      border-color: rgba(85, 96, 245, 0.45);
+      transform: scale(1.08);
+    }
+
+    .header-perf-toggle.active {
+      background: rgba(249, 115, 22, 0.12);
+      border-color: rgba(249, 115, 22, 0.35);
+      color: #f97316;
+    }
+
+    .header-perf-toggle.active:hover {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    /* ── Separate Utility Pill Bar ── */
+    #utility-bar {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      height: 52px;
+      background: var(--n-bg) !important;
+      backdrop-filter: blur(32px) saturate(200%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+      border: 1px solid var(--n-border) !important;
+      border-radius: 40px !important;
+      padding: 0 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      z-index: 1000 !important;
+      box-shadow: var(--n-shadow) !important;
+      transition: background 0.4s, border 0.4s, box-shadow 0.4s;
+    }
+
+    @media (max-width: 900px) {
+      #utility-bar {
+        right: 12px;
+        top: 24px;
+      }
+    }
+
+    /* ── Custom Tooltips ── */
+    .header-perf-toggle,
+    #translate-fab {
+      position: relative;
+    }
+
+    .util-tooltip {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #f1f5f9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 10001;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .util-tooltip::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-bottom-color: rgba(15, 23, 42, 0.92);
+    }
+
+    .header-perf-toggle:hover .util-tooltip,
+    #translate-fab:hover .util-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #translate-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10),
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
+      display: none;
+      z-index: 9999;
+    }
+
+    #translate-panel.open {
+      display: block;
+      animation: tpIn .17s ease;
+    }
+
+    @keyframes tpIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .tp-header {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      padding: 4px 10px 8px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .tp-lang {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      transition: background .14s;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .tp-lang:hover {
+      background: rgba(85, 96, 245, 0.09);
+      color: #5560f5;
+    }
+
+    .tp-lang.active {
+      background: rgba(85, 96, 245, 0.12);
+      color: #5560f5;
+      font-weight: 600;
+    }
+
+    .tp-lang .flag {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .tp-divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.07);
+      margin: 4px 0;
+    }
+
+
+    /* ── Modal overlay — the .modal container itself gets the dark bg + blur ── */
+    /* This is the definitive fix: target the .modal element (not .modal-backdrop) */
+    #schemeDetailsModal {
+      background: rgba(10, 15, 30, 0.65) !important;
+    }
+
+    #benefitAnalysisModal {
+      background: rgba(10, 15, 30, 0.65) !important;
+    }
+
+    /* Apple-inspired Benefit Advisor card, tuned for both appearance modes. */
+    #benefitAnalysisModal .ym-advisor-card {
+      overflow: hidden; border: 1px solid rgba(255,255,255,.72) !important; border-radius: 28px !important;
+      color: #17181c; background: rgba(255,255,255,.94) !important;
+      box-shadow: 0 32px 90px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.85) inset !important;
+      backdrop-filter: blur(28px) saturate(1.35); -webkit-backdrop-filter: blur(28px) saturate(1.35);
+    }
+    #benefitAnalysisModal .ym-advisor-body { padding: 30px !important; }
+    #benefitAnalysisModal .ym-advisor-heading { display:flex; align-items:flex-start; gap:15px; padding:4px 2px 22px; border-bottom:1px solid rgba(15,23,42,.08); margin-bottom:20px; }
+    #benefitAnalysisModal .ym-advisor-heading-copy { flex:1; min-width:0; }
+    #benefitAnalysisModal .ym-advisor-eyebrow { margin:2px 0 7px; color:#1769ff; font-size:10px; font-weight:800; letter-spacing:.13em; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-title { margin:0 0 5px!important; font-size:1.28rem!important; line-height:1.25; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { margin:0!important; font-size:.88rem; line-height:1.5; }
+    #benefitAnalysisModal .ym-advisor-close { width:36px; height:36px; flex:0 0 36px; border:1px solid rgba(15,23,42,.1); border-radius:50%; background:rgba(15,23,42,.04); color:inherit; }
+    #benefitAnalysisModal .ym-advisor-section-label { margin:0 0 10px; color:#8a8d95; font-size:10px; font-weight:800; letter-spacing:.12em; }
+    #benefitAnalysisModal .ym-advisor-comparison { padding:16px!important; }
+    #benefitAnalysisModal .ym-advisor-options { display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); align-items:center; gap:10px; }
+    #benefitAnalysisModal .ym-advisor-option { min-width:0; min-height:104px; padding:14px; border:1px solid rgba(15,23,42,.08); border-radius:16px; background:rgba(255,255,255,.68); }
+    #benefitAnalysisModal .ym-advisor-option.recommended { border-color:rgba(37,99,235,.2); background:linear-gradient(145deg,rgba(239,246,255,.95),rgba(248,250,255,.8)); }
+    #benefitAnalysisModal .ym-advisor-option-label { display:block; margin-bottom:10px; color:#8a8d95; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#1769ff; }
+    #benefitAnalysisModal .ym-advisor-option-name { display:block; max-width:100%!important; font-size:.82rem!important; line-height:1.45; text-align:left!important; }
+    #benefitAnalysisModal .ym-advisor-flow { display:grid; width:32px; height:32px; place-items:center; border:1px solid rgba(37,99,235,.12); border-radius:50%; color:#1769ff; background:rgba(239,246,255,.9); }
+    #benefitAnalysisModal .ym-advisor-actions { display:grid!important; grid-template-columns:1fr; gap:9px!important; margin-top:18px; }
+    #benefitAnalysisModal #comp-btn-proceed, #benefitAnalysisModal #comp-btn-switch { width:100%; padding:12px 16px!important; font-size:.88rem!important; white-space:normal; }
+    #benefitAnalysisModal #comp-icon-box {
+      width: 54px !important; height: 54px !important; margin: 0 auto 16px !important;
+      border: 1px solid rgba(37,99,235,.12); border-radius: 17px !important;
+      background: linear-gradient(145deg,#eef5ff,#e5edff) !important; color: #1769ff !important;
+    }
+    #benefitAnalysisModal #comp-icon { color: #1769ff !important; }
+    #benefitAnalysisModal #comp-main-icon { color: #1769ff !important; }
+    #benefitAnalysisModal #comp-main-title { color: #17181c !important; letter-spacing: -.035em; }
+    #benefitAnalysisModal #comp-main-subtitle { color: #777b84 !important; }
+    #benefitAnalysisModal #comp-alert-box {
+      padding: 15px 16px !important; border: 1px solid rgba(59,130,246,.12) !important; border-radius: 17px !important;
+      color: #334155 !important; background: rgba(239,246,255,.9) !important; box-shadow: none !important;
+    }
+    #benefitAnalysisModal #comp-alert-box strong { color: #1d4ed8; }
+    #benefitAnalysisModal .ym-advisor-comparison {
+      padding: 15px 16px !important; border: 1px solid rgba(15,23,42,.07) !important; border-radius: 17px !important;
+      color: #202127 !important; background: rgba(246,247,249,.92) !important;
+    }
+    #benefitAnalysisModal #comp-target-name, #benefitAnalysisModal #comp-alt-name { color: #202127 !important; overflow-wrap: anywhere; }
+    #benefitAnalysisModal #comp-alt-name { color: #1769ff !important; }
+    #benefitAnalysisModal #comp-btn-proceed, #benefitAnalysisModal #comp-btn-switch { min-height: 48px; border-radius: 15px !important; }
+    #benefitAnalysisModal #comp-btn-proceed { font-weight: 650; }
+    #benefitAnalysisModal #comp-btn-proceed { border:1px solid rgba(17,24,39,.16); background:rgba(255,255,255,.72); color:#30343b; }
+    #benefitAnalysisModal #comp-btn-proceed:hover { background:#f3f6fb; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-card, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-card {
+      border-color: rgba(255,255,255,.12) !important; color: #f5f5f7; background: rgba(28,29,32,.96) !important;
+      box-shadow: 0 32px 90px rgba(0,0,0,.58), 0 1px 0 rgba(255,255,255,.05) inset !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal #comp-main-title, [data-theme="dark"] #benefitAnalysisModal #comp-main-title,
+    body.as-dark-mode #benefitAnalysisModal #comp-target-name, [data-theme="dark"] #benefitAnalysisModal #comp-target-name { color: #f5f5f7 !important; }
+    body.as-dark-mode #benefitAnalysisModal #comp-alt-name, [data-theme="dark"] #benefitAnalysisModal #comp-alt-name { color: #93b4ff !important; }
+    body.as-dark-mode #benefitAnalysisModal #comp-main-subtitle, [data-theme="dark"] #benefitAnalysisModal #comp-main-subtitle { color: #a1a1aa !important; }
+    body.as-dark-mode #benefitAnalysisModal #comp-icon-box, [data-theme="dark"] #benefitAnalysisModal #comp-icon-box {
+      border-color: rgba(96,165,250,.2); background: linear-gradient(145deg,#202c40,#20253a) !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal #comp-alert-box, [data-theme="dark"] #benefitAnalysisModal #comp-alert-box {
+      border-color: rgba(96,165,250,.17) !important; color: #cbd5e1 !important; background: rgba(30,58,92,.42) !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal #comp-alert-box strong, [data-theme="dark"] #benefitAnalysisModal #comp-alert-box strong { color: #93c5fd; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-comparison, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-comparison {
+      border-color: rgba(255,255,255,.08) !important; color: #e4e4e7 !important; background: rgba(255,255,255,.055) !important;
+    }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-heading, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-heading { border-color:rgba(255,255,255,.09); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-option, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option { border-color:rgba(255,255,255,.09); background:rgba(255,255,255,.035); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended { border-color:rgba(96,165,250,.24); background:linear-gradient(145deg,rgba(30,58,92,.42),rgba(30,41,59,.24)); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-section-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option-label,
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-section-label, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option-label { color:#a1a1aa; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label,
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#93b4ff; }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-flow, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-flow { border-color:rgba(96,165,250,.2); color:#93b4ff; background:rgba(30,58,92,.4); }
+    body.as-dark-mode #benefitAnalysisModal .ym-advisor-close, [data-theme="dark"] #benefitAnalysisModal .ym-advisor-close { border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.06); color:#f4f4f5; }
+    body.as-dark-mode #benefitAnalysisModal #comp-btn-proceed, [data-theme="dark"] #benefitAnalysisModal #comp-btn-proceed {
+      color: #f4f4f5; border-color: rgba(255,255,255,.22); background:rgba(255,255,255,.055);
+    }
+    /* Reference composition: centered brand masthead, editorial heading, orange decision action. */
+    #benefitAnalysisModal .modal-dialog { max-width:960px; width:calc(100% - 36px); }
+    #benefitAnalysisModal .ym-advisor-card { position:relative; max-height:calc(100vh - 36px); overflow-y:auto; border-radius:42px!important; }
+    #benefitAnalysisModal .ym-advisor-body { padding:30px 42px 42px!important; }
+    #benefitAnalysisModal .ym-advisor-brand { display:flex; flex-direction:column; align-items:center; margin:0 auto 40px; text-align:center; }
+    #benefitAnalysisModal .ym-advisor-logo { display:grid; width:82px; height:78px; place-items:center; margin-bottom:12px; border-radius:20px; color:#fff; background:linear-gradient(145deg,#ff7612,#e95000); font-size:34px; font-weight:800; letter-spacing:-.06em; box-shadow:0 12px 30px rgba(242,91,0,.24); }
+    #benefitAnalysisModal .ym-advisor-brand-name { margin-bottom:10px; color:#f36a10; font-size:19px; font-weight:800; letter-spacing:.16em; }
+    #benefitAnalysisModal .ym-advisor-brandline { display:flex; align-items:center; justify-content:center; gap:24px; color:#aeb0b6; font-size:17px; font-weight:800; letter-spacing:.14em; }
+    #benefitAnalysisModal .ym-advisor-brandline:before, #benefitAnalysisModal .ym-advisor-brandline:after { width:92px; height:1px; content:""; background:linear-gradient(90deg,transparent,#f36a10); }
+    #benefitAnalysisModal .ym-advisor-brandline:after { transform:rotate(180deg); }
+    #benefitAnalysisModal .ym-advisor-heading { align-items:center; padding:0 18px 0; border:0; margin:0 0 38px; }
+    #benefitAnalysisModal #comp-icon-box { width:112px!important; height:110px!important; flex:0 0 112px; margin:0!important; border-radius:24px!important; }
+    #benefitAnalysisModal #comp-icon { font-size:48px; }
+    #benefitAnalysisModal .ym-advisor-heading-copy { border-left:1px solid rgba(128,128,128,.35); padding-left:32px; }
+    #benefitAnalysisModal .ym-advisor-eyebrow { display:none; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-title { font-size:2.05rem!important; }
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { font-size:1.35rem; }
+    #benefitAnalysisModal .ym-advisor-close { position:absolute; top:28px; right:30px; width:62px; height:62px; border-radius:50%; font-size:24px; z-index:2; }
+    #benefitAnalysisModal #comp-alert-box { padding:22px 26px!important; border-radius:24px!important; margin-bottom:34px!important; }
+    #benefitAnalysisModal #comp-alert-icon { display:grid; width:48px; height:48px; flex:0 0 48px; place-items:center; border-radius:50%; color:#111!important; background:#f36a10; font-size:22px; }
+    #benefitAnalysisModal #comp-alert-text-label { font-size:1.15rem!important; }
+    #benefitAnalysisModal #comp-alt-reason { font-size:1.08rem!important; line-height:1.5; }
+    #benefitAnalysisModal .ym-advisor-section-label { font-size:14px; margin:0 0 14px; }
+    #benefitAnalysisModal .ym-advisor-comparison { padding:20px!important; border-radius:26px!important; margin-bottom:38px!important; }
+    #benefitAnalysisModal .ym-advisor-option { min-height:190px; padding:22px; border-radius:24px; }
+    #benefitAnalysisModal .ym-advisor-option-label { font-size:14px; margin-bottom:16px; }
+    #benefitAnalysisModal .ym-advisor-option-name { font-size:1.3rem!important; }
+    #benefitAnalysisModal .ym-advisor-flow { width:64px; height:64px; font-size:30px; }
+    #benefitAnalysisModal #comp-btn-proceed, #benefitAnalysisModal #comp-btn-switch { min-height:110px; padding:18px 40px!important; border-radius:30px!important; font-size:1.35rem!important; font-weight:750!important; }
+    #benefitAnalysisModal #comp-btn-proceed { order:0; color:white!important; border:1px solid #f36a10!important; background:linear-gradient(110deg,#ff7412,#d94b00)!important; box-shadow:0 14px 32px rgba(229,83,0,.2); }
+    #benefitAnalysisModal #comp-btn-switch { order:1; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-card, body.as-dark-mode #benefitAnalysisModal .ym-advisor-card { border-color:#343438!important; color:#f5f5f7; background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.035),transparent 60%),linear-gradient(145deg,#151516,#101011)!important; box-shadow:0 35px 100px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04) inset!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon-box, body.as-dark-mode #benefitAnalysisModal #comp-icon-box { border-color:rgba(243,106,16,.12); color:#ff7412!important; background:linear-gradient(145deg,#392113,#28180f)!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-icon, body.as-dark-mode #benefitAnalysisModal #comp-icon { color:#ff7412!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-heading #comp-main-title, body.as-dark-mode #benefitAnalysisModal .ym-advisor-heading #comp-main-title { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle, body.as-dark-mode #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { color:#a6a6ab!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box, body.as-dark-mode #benefitAnalysisModal #comp-alert-box { border-color:#363638!important; color:#b9b9bd!important; background:linear-gradient(145deg,#1b1b1d,#171718)!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alert-box strong, body.as-dark-mode #benefitAnalysisModal #comp-alert-box strong { color:#ff7412; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-comparison, body.as-dark-mode #benefitAnalysisModal .ym-advisor-comparison { border-color:#303033!important; color:#f4f4f5!important; background:linear-gradient(145deg,#19191b,#151516)!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option { border-color:#353538; background:linear-gradient(145deg,#242426,#1e1e20); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended { border-color:#4b3427; background:linear-gradient(145deg,#302219,#241a14); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option-label { color:#a1a1a6; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#ff7412; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-option-name, body.as-dark-mode #benefitAnalysisModal .ym-advisor-option-name { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal #comp-alt-name, body.as-dark-mode #benefitAnalysisModal #comp-alt-name { color:#f5f5f7!important; }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-flow, body.as-dark-mode #benefitAnalysisModal .ym-advisor-flow { border-color:#4b3427; color:#ff7412; background:linear-gradient(145deg,#302219,#241a14); }
+    [data-theme="dark"] #benefitAnalysisModal .ym-advisor-close, body.as-dark-mode #benefitAnalysisModal .ym-advisor-close { border-color:#3a3a3d; background:rgba(255,255,255,.07); color:#fff; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-brandline, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-brandline { color:#62646b; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-heading-copy, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-heading-copy { border-color:rgba(15,23,42,.18); }
+    [data-theme="light"] #benefitAnalysisModal #comp-btn-proceed, body:not(.as-dark-mode) #benefitAnalysisModal #comp-btn-proceed { color:#fff!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-icon-box, body:not(.as-dark-mode) #benefitAnalysisModal #comp-icon-box { border-color:rgba(243,106,16,.14); background:linear-gradient(145deg,#fff1e6,#ffe5d2)!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-icon, body:not(.as-dark-mode) #benefitAnalysisModal #comp-icon { color:#ed650b!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-alert-box, body:not(.as-dark-mode) #benefitAnalysisModal #comp-alert-box { border-color:rgba(243,106,16,.14)!important; background:linear-gradient(145deg,#fffaf6,#fff4eb)!important; }
+    [data-theme="light"] #benefitAnalysisModal #comp-alert-box strong, body:not(.as-dark-mode) #benefitAnalysisModal #comp-alert-box strong { color:#e85b00; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-option.recommended, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-option.recommended { border-color:rgba(243,106,16,.18); background:linear-gradient(145deg,#fff4e9,#fffaf5); }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-option.recommended .ym-advisor-option-label { color:#e85b00; }
+    [data-theme="light"] #benefitAnalysisModal #comp-alt-name, body:not(.as-dark-mode) #benefitAnalysisModal #comp-alt-name { color:#e85b00!important; }
+    [data-theme="light"] #benefitAnalysisModal .ym-advisor-flow, body:not(.as-dark-mode) #benefitAnalysisModal .ym-advisor-flow { border-color:rgba(243,106,16,.18); color:#e85b00; background:#fff4e9; }
+    @media(max-width:700px) { #benefitAnalysisModal .modal-dialog { width:calc(100% - 22px); margin:11px auto; } #benefitAnalysisModal .ym-advisor-body { padding:24px 20px!important; } #benefitAnalysisModal .ym-advisor-brand { margin-bottom:28px; } #benefitAnalysisModal .ym-advisor-logo { width:62px;height:60px;font-size:27px; } #benefitAnalysisModal .ym-advisor-heading { gap:12px; padding:0 2px; margin-bottom:25px; } #benefitAnalysisModal #comp-icon-box { width:68px!important;height:68px!important;flex-basis:68px; } #benefitAnalysisModal #comp-icon { font-size:30px; } #benefitAnalysisModal .ym-advisor-heading-copy { padding-left:16px; } #benefitAnalysisModal .ym-advisor-heading #comp-main-title { font-size:1.25rem!important; } #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle { font-size:.9rem; } #benefitAnalysisModal .ym-advisor-close { top:14px;right:14px;width:40px;height:40px;font-size:16px; } #benefitAnalysisModal #comp-alert-box { padding:16px!important;margin-bottom:24px!important; } #benefitAnalysisModal .ym-advisor-option { min-height:unset;padding:15px; } #benefitAnalysisModal .ym-advisor-option-name { font-size:.95rem!important; } #benefitAnalysisModal .ym-advisor-flow { width:38px;height:38px;font-size:17px; } #benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch { min-height:70px;padding:14px!important;font-size:1rem!important;border-radius:20px!important; } }
+    @media (max-width: 575px) {
+      #benefitAnalysisModal .modal-dialog { margin: 14px; }
+      #benefitAnalysisModal .ym-advisor-body { padding: 23px !important; }
+      #benefitAnalysisModal .ym-advisor-options { grid-template-columns:1fr; gap:8px; }
+      #benefitAnalysisModal .ym-advisor-flow { margin:auto; transform:rotate(90deg); }
+      #benefitAnalysisModal .ym-advisor-option { min-height:unset; }
+    }
+
+    /* Keep backdrop but it's now a backup layer */
+    div.modal-backdrop {
+      display: block !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1040 !important;
+      background: transparent !important;
+    }
+
+    @media (max-width: 768px) {
+
+      #global-header nav,
+      #global-header .header-actions {
+        display: none !important;
+      }
+
+      .hamburger-btn {
+        display: flex !important;
+      }
+
+      #aurora-mount {
+        display: none !important;
+      }
+    }
+
+
+
+    @media (max-width: 768px) {
+
+      /* Kill all media and images as requested */
+      img,
+      video,
+      canvas,
+      iframe,
+      picture,
+      figure,
+      .hero-image,
+      .story-image,
+      .scrolly-container,
+      .wb-wedge,
+      .glow-orb,
+      .aurora-container {
+        display: none !important;
+        background-image: none !important;
+      }
+
+      /* Flatten backgrounds to solid colors */
+      .hero,
+      .global-patriotic-bg,
+      section,
+      body,
+      html {
+        background-image: none !important;
+        background-color: #0b1a16 !important;
+      }
+
+      body,
+      html {
+        color: #f8fafc !important;
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        padding-bottom: 80px !important;
+        /* Space for Bottom Nav */
+        font-size: 14px !important;
+      }
+
+      /* Core Spacing Reductions */
+      section,
+      .hero,
+      .container,
+      .page-body,
+      .main {
+        padding: 24px 16px !important;
+        margin: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Typography Restyling for Mobile */
+      h1,
+      .hero h1 {
+        font-size: 28px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+        letter-spacing: -0.5px !important;
+      }
+
+      h2,
+      .section-title h2 {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 12px !important;
+      }
+
+      h3 {
+        font-size: 18px !important;
+        margin-bottom: 8px !important;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 16px !important;
+      }
+
+      p,
+      .hero-sub,
+      .text-muted {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 16px !important;
+        color: #94a3b8 !important;
+      }
+
+      /* Force 1-column layouts */
+      .grid-2,
+      .grid-3,
+      .row,
+      .doc-grid,
+      .stat-row,
+      .dashboard-grid,
+      .dash-grid,
+      .scheme-grid,
+      #scheme-grid,
+      .feature-grid,
+      .how-it-works-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        width: 100% !important;
+      }
+
+      /* Card Redesign - Sleek & Compact matching mockups */
+      .scheme-card,
+      .dash-card,
+      .feature-card,
+      .doc-card,
+      .stat-card,
+      .glass-filter-bar,
+      .panel-card,
+      .upload-zone {
+        padding: 16px !important;
+        border-radius: 12px !important;
+        margin-bottom: 0 !important;
+        box-shadow: none !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .scheme-card h5,
+      .doc-card .doc-name {
+        font-size: 16px !important;
+        margin-bottom: 6px !important;
+        font-weight: 700 !important;
+      }
+
+      .scheme-card p,
+      .doc-card .doc-sub {
+        font-size: 13px !important;
+        color: #94a3b8 !important;
+      }
+
+      /* Scheme Match Badge styling matching mockup */
+      .match-score,
+      .score,
+      .match-badge {
+        color: #22c55e !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        margin-bottom: 12px !important;
+        display: block !important;
+      }
+
+      /* Buttons & Interactive Elements Redesign */
+      button,
+      .btn,
+      .btn-primary,
+      .btn-secondary,
+      .nav-cta,
+      .apply-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 12px 16px !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        min-height: 44px !important;
+        margin-bottom: 8px !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+
+      /* Secondary transparent buttons with orange border (View Details & Apply) */
+      .scheme-card .btn,
+      .scheme-card button,
+      .scheme-actions a {
+        background: transparent !important;
+        border: 1px solid #f97316 !important;
+        color: #f97316 !important;
+      }
+
+      /* Primary buttons */
+      .hero .btn,
+      .upload-zone .btn {
+        background: #f97316 !important;
+        color: white !important;
+        border: none !important;
+      }
+
+      /* Inputs and Search */
+      input,
+      select,
+      .glass-search-input {
+        width: 100% !important;
+        padding: 12px 16px !important;
+        font-size: 15px !important;
+        border-radius: 8px !important;
+        min-height: 44px !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+      }
+
+      /* Header Restyling */
+      #global-header {
+        padding: 12px 16px !important;
+        height: 60px !important;
+        background: #0b1a16 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+
+      #global-header nav,
+      #global-header .header-actions,
+      .hamburger-btn,
+      .mobile-nav-overlay,
+      .mobile-nav-drawer {
+        display: none !important;
+      }
+
+      /* --- Native App Bottom Navigation --- */
+      .mobile-bottom-nav {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 64px !important;
+        background: #0b1a16 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        display: flex !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        z-index: 99999 !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
+        /* iPhone Notch */
+      }
+
+      .mobile-bottom-nav .nav-item {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #64748b !important;
+        text-decoration: none !important;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        gap: 4px !important;
+        width: 25% !important;
+      }
+
+      .mobile-bottom-nav .nav-item.active {
+        color: #f97316 !important;
+      }
+
+      /* --- Native App Floating Action Button (FAB) --- */
+      .mobile-fab {
+        position: fixed !important;
+        bottom: 80px !important;
+        /* Above bottom nav */
+        right: 20px !important;
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 50% !important;
+        background: #f97316 !important;
+        color: white !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: none !important;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4) !important;
+        z-index: 99999 !important;
+      }
+
+      /* Specific fixes */
+      .welcome-banner {
+        flex-direction: column !important;
+        padding: 20px 16px !important;
+        border-radius: 12px !important;
+      }
+
+      .dash-scheme-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 12px 0 !important;
+      }
+
+      /* Modals */
+      .modal,
+      .modal-dialog,
+      .modal-content {
+        width: 95vw !important;
+        margin: 10px auto !important;
+        padding: 16px !important;
+        border-radius: 12px !important;
+        background: #11221c !important;
+      }
+    }
+  </style>
+  <style>
+    .chatbot-fab-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .chatbot-bubble {
+      position: absolute;
+      bottom: 70px;
+      right: 36px;
+      background: #0c0a1c;
+      padding: 16px 36px 16px 18px;
+      border-radius: 14px 14px 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      width: 210px;
+      pointer-events: auto;
+      cursor: pointer;
+      animation: chatBubbleIn 0.3s ease-out;
+    }
+
+    .chatbot-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -13px;
+      right: -1px;
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-top: 14px solid #0c0a1c;
+    }
+
+    .chatbot-bubble .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 15px;
+      color: #bbb;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .chatbot-bubble h6 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .chatbot-bubble p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.55;
+    }
+
+    .chat-toggle-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #000000;
+      color: white;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.4);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      outline: none;
+    }
+
+    .chat-toggle-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 18px rgba(26, 86, 219, 0.45);
+    }
+
+    .chatbox {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 360px;
+      height: 500px;
+      max-height: 80vh;
+      background: #0c0a1c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      z-index: 100001;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .chat-header {
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: white;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .chat-messages {
+      flex-grow: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+    }
+
+    .message.bot {
+      background: rgba(255, 255, 255, 0.04);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      max-width: 85%;
+      font-size: 13px;
+    }
+
+    .message.user {
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      color: white;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      max-width: 85%;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+    }
+
+    .chat-input-area {
+      padding: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .chat-input-area .input-group {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .chat-input-area input {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      flex-grow: 1;
+      outline: none;
+      font-size: 13px;
+      color: white;
+      box-shadow: none !important;
+    }
+
+    .chat-input-area input:focus {
+      background: transparent !important;
+      color: white !important;
+    }
+
+    .chat-input-area input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .chat-header button {
+      background: transparent !important;
+      border: none !important;
+      color: white !important;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+      box-shadow: none !important;
+    }
+
+    .chat-input-area button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.8);
+      color: white;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .chat-input-area button:hover {
+      background: rgba(139, 92, 246, 1);
+    }
+
+    .ym-chat-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 0;
+    }
+
+    .ym-chat-dots span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      animation: ym-chat-glow 1.2s ease-in-out infinite;
+    }
+
+    .ym-chat-dots span:nth-child(2) {
+      animation-delay: 180ms;
+    }
+
+    .ym-chat-dots span:nth-child(3) {
+      animation-delay: 360ms;
+    }
+
+    @keyframes ym-chat-glow {
+
+      0%,
+      100% {
+        opacity: .25;
+        transform: scale(.85);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+
+    /* ── NAV CONTRAST FIX ── */
+    /* Override style.css white text for light glassmorphic header on non-home pages */
+
+    /* ── APPLE DARK THEME FOR SCHEME DETAILS MODAL ONLY ── */
+    #schemeDetailsModal .modal-content {
+      background: #171718 !important;
+      border: 1px solid #2d2e31 !important;
+      border-radius: 32px !important;
+      color: #f2f2f3 !important;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6) !important;
+      overflow: hidden !important;
+    }
+
+    #schemeDetailsModal .modal-header {
+      background: #1e1f21 !important;
+      border-bottom: 1px solid #2d2e31 !important;
+      color: #f2f2f3 !important;
+    }
+
+    #schemeDetailsModal .modal-header .btn-close {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    #schemeDetailsModal .modal-body {
+      background: #171718 !important;
+      color: #a2a4a9 !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    #schemeDetailsModal .modal-body::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    #schemeDetailsModal .modal-body h4,
+    #schemeDetailsModal .modal-body h5,
+    #schemeDetailsModal .modal-body h6,
+    #schemeDetailsModal #modal-name,
+    #schemeDetailsModal b,
+    #schemeDetailsModal strong {
+      color: #f2f2f3 !important;
+    }
+
+    #schemeDetailsModal #modal-category {
+      background: #1d1e20 !important;
+      border: 1px solid #2d2e31 !important;
+      color: #d7d8db !important;
+    }
+
+    #schemeDetailsModal [style*="background:#fff"],
+    #schemeDetailsModal [style*="background: #fff"],
+    #schemeDetailsModal [style*="background:#f8fafc"],
+    #schemeDetailsModal .modal-footer {
+      background: #1e1f21 !important;
+      border-color: #2d2e31 !important;
+      color: #f2f2f3 !important;
+    }
+
+    #schemeDetailsModal #btn-check-readiness,
+    #schemeDetailsModal #modal-apply-btn {
+      background: #f2f2f4 !important;
+      color: #0b0c10 !important;
+      border: none !important;
+      border-radius: 14px !important;
+      font-weight: 600 !important;
+    }
+
+    /* ── ALL SCHEMES DARK MODE (Preserves Aurora, Adapts Cards to Apple Modal Theme) ── */
+    body.as-dark-mode,
+    html:has(body.as-dark-mode) {
+      background-color: #060607 !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .aurora-fade {
+      background: linear-gradient(to bottom,
+          transparent 0%,
+          rgba(6, 6, 7, 0.35) 35%,
+          #060607 68%,
+          #060607 100%) !important;
+    }
+
+    body.as-dark-mode h1,
+    body.as-dark-mode h2,
+    body.as-dark-mode h3,
+    body.as-dark-mode .page-title {
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode p,
+    body.as-dark-mode .text-muted,
+    body.as-dark-mode .page-sub {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .filter-bar,
+    body.as-dark-mode .filter-card {
+      background: #171718 !important;
+      border-color: #2d2e31 !important;
+      color: #f2f2f3 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.as-dark-mode .glass-filter-bar {
+      background: #171718 !important;
+      border: 1px solid #2d2e31 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    body.as-dark-mode .glass-label {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .glass-select-trigger {
+      background: #232427 !important;
+      border: 1px solid #38393d !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .glass-search-wrap svg,
+    body.as-dark-mode .glass-select-trigger svg {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .glass-search-input {
+      background: #232427 !important;
+      border-color: #38393d !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .glass-search-input::placeholder {
+      color: #8b8d93 !important;
+    }
+
+    body.as-dark-mode .glass-dropdown {
+      background: #1e1f21 !important;
+      border: 1px solid #2d2e31 !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    body.as-dark-mode .glass-option {
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .glass-option:hover,
+    body.as-dark-mode .glass-option.selected {
+      background: #2a2b2e !important;
+      color: #ffffff !important;
+    }
+
+    body.as-dark-mode .form-control,
+    body.as-dark-mode .form-select,
+    body.as-dark-mode #search-input,
+    body.as-dark-mode #category-filter,
+    body.as-dark-mode #state-filter {
+      background: #1e1f21 !important;
+      border: 1px solid #2d2e31 !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode #search-input::placeholder {
+      color: #8b8d93 !important;
+    }
+
+    body.as-dark-mode #category-filter option,
+    body.as-dark-mode #state-filter option {
+      background: #1e1f21 !important;
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .as-scheme-card {
+      background: #171718 !important;
+      border: 1px solid #2d2e31 !important;
+      border-radius: 22px !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.as-dark-mode .as-scheme-cat {
+      background: #1d1e20 !important;
+      border: 1px solid #2d2e31 !important;
+      color: #d7d8db !important;
+    }
+
+    body.as-dark-mode .as-scheme-title {
+      color: #f2f2f3 !important;
+    }
+
+    body.as-dark-mode .as-scheme-sep {
+      background: #2d2e31 !important;
+    }
+
+    body.as-dark-mode .as-scheme-desc {
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .as-scheme-foot {
+      border-top: 1px solid #2d2e31 !important;
+    }
+
+    body.as-dark-mode .as-scheme-btn {
+      background: #232427 !important;
+      border: 1px solid #38393d !important;
+      color: #f2f2f3 !important;
+      border-radius: 14px !important;
+    }
+
+    body.as-dark-mode .as-scheme-btn:hover {
+      background: #2b2c2f !important;
+      border-color: #4c4d52 !important;
+    }
+
+    body.as-dark-mode .pagination .page-link {
+      background: #1e1f21 !important;
+      border-color: #2d2e31 !important;
+      color: #a2a4a9 !important;
+    }
+
+    body.as-dark-mode .pagination .page-item.active .page-link {
+      background: #f2f2f4 !important;
+      border-color: transparent !important;
+      color: #0b0c10 !important;
+    }
+
+    #as-theme-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #as-theme-toggle:hover .util-tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+<script src="/js/ym-translation.js?v=1" defer></script>
+</head>
+
+<body>
+
+  <!-- Global Unified Header -->
+  <header id="global-header">
+    <a class="logo" href="/">
+      <div class="logo-mark">YM</div>
+      YojanaMitra
+    </a>
+
+    <nav>
+      <a href="/">Home</a>
+      <a href="all_schemes.html" class="active">All Schemes</a>
+      <a href="vault.html">My Vault</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn-login" id="all-schemes-auth-action" href="auth.html#login">Login</a>
+      <a class="btn-dashboard" href="dashboard.html">My Dashboard</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════ UTILITY BAR ════════════════════════ -->
+  <div id="utility-bar">
+    <button id="perf-motion-toggle" class="header-perf-toggle">
+      <i class="fas fa-gauge-high"></i>
+      <span class="util-tooltip">Pause Animations</span>
+    </button>
+    <div class="translate-wrap" id="header-translate-wrap">
+      <button id="translate-fab" onclick="toggleTranslatePanel(event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span class="util-tooltip">Translate</span>
+      </button>
+      <div id="translate-panel">
+        <div class="tp-header">Language</div>
+        <div class="tp-lang active" onclick="setLang('en', this)"><span class="flag">🇬🇧</span> English</div>
+        <div class="tp-divider"></div>
+        <div class="tp-lang" onclick="setLang('hi', this)"><span class="flag">🇮🇳</span> हिन्दी</div>
+        <div class="tp-lang" onclick="setLang('kn', this)"><span class="flag">🇮🇳</span> ಕನ್ನಡ</div>
+        <div class="tp-lang" onclick="setLang('ta', this)"><span class="flag">🇮🇳</span> தமிழ்</div>
+        <div class="tp-lang" onclick="setLang('te', this)"><span class="flag">🇮🇳</span> తెలుగు</div>
+        <div class="tp-lang" onclick="setLang('ml', this)"><span class="flag">🇮🇳</span> മലയാളം</div>
+      </div>
+    </div>
+  </div>
+  <div id="google_translate_element" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;"></div>
+
+  <div class="aurora-container" id="aurora-mount"></div>
+  <div class="aurora-fade"></div>
+
+  <!-- Main Content -->
+  <div class="container py-5 main-container-schemes">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">
+          All Government Schemes
+          <span id="schemes-count" class="badge bg-opacity-10 fs-6 align-middle ms-2 fw-medium"
+            style="font-size:0.9rem !important; background-color: rgba(255, 160, 0, 0.1); color: #e69000;">Loading...</span>
+        </h2>
+        <p class="text-muted">Browse and filter through our comprehensive database of schemes.</p>
+      </div>
+    </div>
+
+    <!-- Filters — glassmorphism -->
+    <div class="glass-filter-bar">
+      <div class="glass-filter-row">
+        <!-- Search -->
+        <div class="glass-field flex-grow">
+          <div class="glass-label">Search</div>
+          <div class="glass-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input type="text" id="search-input" class="glass-search-input" placeholder="Search by name, benefits..."
+              autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+              aria-controls="scheme-search-suggestions">
+            <div id="scheme-search-suggestions" class="scheme-search-suggestions" role="listbox"
+              aria-label="Scheme search suggestions" hidden></div>
+          </div>
+        </div>
+        <!-- Category -->
+        <div class="glass-field w-cat">
+          <div class="glass-label">Category</div>
+          <div class="glass-select-wrap" id="cat-wrap">
+            <div class="glass-select-trigger" id="cat-trigger" onclick="toggleGlassDropdown('cat')">
+              <span id="cat-label">All Categories</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <div class="glass-dropdown" id="cat-dropdown">
+              <div class="glass-option selected" data-val="" onclick="selectGlassOption('cat','','All Categories')">All
+                Categories</div>
+              <div class="glass-option" data-val="Agriculture"
+                onclick="selectGlassOption('cat','Agriculture','Agriculture')">Agriculture</div>
+              <div class="glass-option" data-val="Healthcare"
+                onclick="selectGlassOption('cat','Healthcare','Healthcare')">Healthcare</div>
+              <div class="glass-option" data-val="Education" onclick="selectGlassOption('cat','Education','Education')">
+                Education</div>
+              <div class="glass-option" data-val="Housing" onclick="selectGlassOption('cat','Housing','Housing')">
+                Housing</div>
+              <div class="glass-option" data-val="Social Welfare"
+                onclick="selectGlassOption('cat','Social Welfare','Social Welfare')">Social Welfare</div>
+              <div class="glass-option" data-val="Employment"
+                onclick="selectGlassOption('cat','Employment','Employment')">Employment</div>
+              <div class="glass-option" data-val="Financial Inclusion"
+                onclick="selectGlassOption('cat','Financial Inclusion','Financial Inclusion')">Financial Inclusion</div>
+            </div>
+            <!-- hidden real select for JS compatibility -->
+            <select id="category-filter" data-no-apple-select style="display:none;">
+              <option value="">All Categories</option>
+              <option value="Agriculture">Agriculture</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Education">Education</option>
+              <option value="Housing">Housing</option>
+              <option value="Social Welfare">Social Welfare</option>
+              <option value="Employment">Employment</option>
+              <option value="Financial Inclusion">Financial Inclusion</option>
+            </select>
+          </div>
+        </div>
+        <!-- State -->
+        <div class="glass-field w-state">
+          <div class="glass-label">State</div>
+          <div class="glass-select-wrap" id="state-wrap">
+            <div class="glass-select-trigger" id="state-trigger" onclick="toggleGlassDropdown('state')">
+              <span id="state-label">All States</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <div class="glass-dropdown" id="state-dropdown"
+              style="max-height:240px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;">
+              <div class="glass-option selected" data-val="" onclick="selectGlassOption('state','','All States')">All
+                States</div>
+              <div class="glass-option" data-val="Andhra Pradesh"
+                onclick="selectGlassOption('state','Andhra Pradesh','Andhra Pradesh')">Andhra Pradesh</div>
+              <div class="glass-option" data-val="Arunachal Pradesh"
+                onclick="selectGlassOption('state','Arunachal Pradesh','Arunachal Pradesh')">Arunachal Pradesh</div>
+              <div class="glass-option" data-val="Assam" onclick="selectGlassOption('state','Assam','Assam')">Assam
+              </div>
+              <div class="glass-option" data-val="Bihar" onclick="selectGlassOption('state','Bihar','Bihar')">Bihar
+              </div>
+              <div class="glass-option" data-val="Chhattisgarh"
+                onclick="selectGlassOption('state','Chhattisgarh','Chhattisgarh')">Chhattisgarh</div>
+              <div class="glass-option" data-val="Goa" onclick="selectGlassOption('state','Goa','Goa')">Goa</div>
+              <div class="glass-option" data-val="Gujarat" onclick="selectGlassOption('state','Gujarat','Gujarat')">
+                Gujarat</div>
+              <div class="glass-option" data-val="Haryana" onclick="selectGlassOption('state','Haryana','Haryana')">
+                Haryana</div>
+              <div class="glass-option" data-val="Himachal Pradesh"
+                onclick="selectGlassOption('state','Himachal Pradesh','Himachal Pradesh')">Himachal Pradesh</div>
+              <div class="glass-option" data-val="Jharkhand"
+                onclick="selectGlassOption('state','Jharkhand','Jharkhand')">Jharkhand</div>
+              <div class="glass-option" data-val="Karnataka"
+                onclick="selectGlassOption('state','Karnataka','Karnataka')">Karnataka</div>
+              <div class="glass-option" data-val="Kerala" onclick="selectGlassOption('state','Kerala','Kerala')">Kerala
+              </div>
+              <div class="glass-option" data-val="Madhya Pradesh"
+                onclick="selectGlassOption('state','Madhya Pradesh','Madhya Pradesh')">Madhya Pradesh</div>
+              <div class="glass-option" data-val="Maharashtra"
+                onclick="selectGlassOption('state','Maharashtra','Maharashtra')">Maharashtra</div>
+              <div class="glass-option" data-val="Manipur" onclick="selectGlassOption('state','Manipur','Manipur')">
+                Manipur</div>
+              <div class="glass-option" data-val="Meghalaya"
+                onclick="selectGlassOption('state','Meghalaya','Meghalaya')">Meghalaya</div>
+              <div class="glass-option" data-val="Mizoram" onclick="selectGlassOption('state','Mizoram','Mizoram')">
+                Mizoram</div>
+              <div class="glass-option" data-val="Nagaland" onclick="selectGlassOption('state','Nagaland','Nagaland')">
+                Nagaland</div>
+              <div class="glass-option" data-val="Odisha" onclick="selectGlassOption('state','Odisha','Odisha')">Odisha
+              </div>
+              <div class="glass-option" data-val="Punjab" onclick="selectGlassOption('state','Punjab','Punjab')">Punjab
+              </div>
+              <div class="glass-option" data-val="Rajasthan"
+                onclick="selectGlassOption('state','Rajasthan','Rajasthan')">Rajasthan</div>
+              <div class="glass-option" data-val="Sikkim" onclick="selectGlassOption('state','Sikkim','Sikkim')">Sikkim
+              </div>
+              <div class="glass-option" data-val="Tamil Nadu"
+                onclick="selectGlassOption('state','Tamil Nadu','Tamil Nadu')">Tamil Nadu</div>
+              <div class="glass-option" data-val="Telangana"
+                onclick="selectGlassOption('state','Telangana','Telangana')">Telangana</div>
+              <div class="glass-option" data-val="Tripura" onclick="selectGlassOption('state','Tripura','Tripura')">
+                Tripura</div>
+              <div class="glass-option" data-val="Uttar Pradesh"
+                onclick="selectGlassOption('state','Uttar Pradesh','Uttar Pradesh')">Uttar Pradesh</div>
+              <div class="glass-option" data-val="Uttarakhand"
+                onclick="selectGlassOption('state','Uttarakhand','Uttarakhand')">Uttarakhand</div>
+              <div class="glass-option" data-val="West Bengal"
+                onclick="selectGlassOption('state','West Bengal','West Bengal')">West Bengal</div>
+              <div class="glass-option" data-val="Delhi" onclick="selectGlassOption('state','Delhi','Delhi')">Delhi
+              </div>
+              <div class="glass-option" data-val="Jammu & Kashmir"
+                onclick="selectGlassOption('state','Jammu &amp; Kashmir','Jammu &amp; Kashmir')">Jammu &amp; Kashmir
+              </div>
+              <div class="glass-option" data-val="Ladakh" onclick="selectGlassOption('state','Ladakh','Ladakh')">Ladakh
+              </div>
+              <div class="glass-option" data-val="Chandigarh"
+                onclick="selectGlassOption('state','Chandigarh','Chandigarh')">Chandigarh</div>
+              <div class="glass-option" data-val="Dadra & Nagar Haveli"
+                onclick="selectGlassOption('state','Dadra &amp; Nagar Haveli','Dadra &amp; Nagar Haveli')">Dadra &amp;
+                Nagar Haveli</div>
+              <div class="glass-option" data-val="Daman & Diu"
+                onclick="selectGlassOption('state','Daman &amp; Diu','Daman &amp; Diu')">Daman &amp; Diu</div>
+              <div class="glass-option" data-val="Lakshadweep"
+                onclick="selectGlassOption('state','Lakshadweep','Lakshadweep')">Lakshadweep</div>
+              <div class="glass-option" data-val="Puducherry"
+                onclick="selectGlassOption('state','Puducherry','Puducherry')">Puducherry</div>
+              <div class="glass-option" data-val="Andaman & Nicobar Islands"
+                onclick="selectGlassOption('state','Andaman &amp; Nicobar Islands','Andaman &amp; Nicobar Islands')">
+                Andaman &amp; Nicobar Islands</div>
+            </div>
+            <select id="state-filter" data-no-apple-select style="display:none;">
+              <option value="">All States</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Assam">Assam</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Odisha">Odisha</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Sikkim">Sikkim</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+              <option value="Ladakh">Ladakh</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Dadra & Nagar Haveli">Dadra & Nagar Haveli</option>
+              <option value="Daman & Diu">Daman & Diu</option>
+              <option value="Lakshadweep">Lakshadweep</option>
+              <option value="Puducherry">Puducherry</option>
+              <option value="Andaman & Nicobar Islands">Andaman & Nicobar Islands</option>
+            </select>
+          </div>
+        </div>
+        <!-- Filter button -->
+        <button class="glass-filter-btn" onclick="applySchemeFilters()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+          </svg>
+          Apply Filters
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Global state for Benefit Advisor & Conflict Resolution
+      var currentSchemeId = null;
+      var _schemes_cache = [];
+
+      function toggleGlassDropdown(key) {
+        var trigger = document.getElementById(key + '-trigger');
+        var dropdown = document.getElementById(key + '-dropdown');
+        var isOpen = dropdown.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.glass-dropdown').forEach(function (d) { d.classList.remove('open'); });
+        document.querySelectorAll('.glass-select-trigger').forEach(function (t) { t.classList.remove('open'); });
+        if (!isOpen) { dropdown.classList.add('open'); trigger.classList.add('open'); }
+      }
+      function selectGlassOption(key, val, label) {
+        // Update label
+        document.getElementById(key + '-label').textContent = label;
+        // Update hidden select
+        var sel = document.getElementById(key === 'cat' ? 'category-filter' : 'state-filter');
+        if (sel) { sel.value = val; }
+        // Update selected state on options
+        document.querySelectorAll('#' + key + '-dropdown .glass-option').forEach(function (o) {
+          o.classList.toggle('selected', o.dataset.val === val);
+        });
+        // Close dropdown
+        document.getElementById(key + '-dropdown').classList.remove('open');
+        document.getElementById(key + '-trigger').classList.remove('open');
+        // Auto-apply filter
+        loadSchemes(1);
+      }
+      // Close dropdowns on outside click
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.glass-select-wrap')) {
+          document.querySelectorAll('.glass-dropdown').forEach(function (d) { d.classList.remove('open'); });
+          document.querySelectorAll('.glass-select-trigger').forEach(function (t) { t.classList.remove('open'); });
+        }
+      });
+    </script>
+
+    <!-- Schemes Grid -->
+    <div id="schemes-list" class="row g-4">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination-wrapper" class="pagination-wrapper" style="display:none;"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const LIMIT = 50;
+    let currentPage = 1;
+    let totalPages = 1;
+    let totalItems = 0;
+    let schemeSuggestionTimer = null;
+    let schemeSuggestionRequest = 0;
+    let activeSchemeSuggestion = -1;
+
+    function hideSchemeSuggestions() {
+      const input = document.getElementById('search-input');
+      const list = document.getElementById('scheme-search-suggestions');
+      if (!input || !list) return;
+      schemeSuggestionRequest++;
+      list.hidden = true;
+      list.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activeSchemeSuggestion = -1;
+    }
+
+    function applySchemeFilters() {
+      clearTimeout(schemeSuggestionTimer);
+      hideSchemeSuggestions();
+      loadSchemes(1);
+    }
+
+    function setActiveSchemeSuggestion(index) {
+      const input = document.getElementById('search-input');
+      const options = Array.from(document.querySelectorAll('#scheme-search-suggestions [role="option"]'));
+      if (!options.length) return;
+      activeSchemeSuggestion = (index + options.length) % options.length;
+      options.forEach((option, optionIndex) => {
+        const active = optionIndex === activeSchemeSuggestion;
+        option.setAttribute('aria-selected', String(active));
+        if (active) {
+          input.setAttribute('aria-activedescendant', option.id);
+          option.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function chooseSchemeSuggestion(scheme) {
+      const input = document.getElementById('search-input');
+      input.value = decodeHTMLEntities(scheme.name || '');
+      hideSchemeSuggestions();
+      loadSchemes(1);
+    }
+
+    async function searchSchemeSuggestions(query) {
+      const requestId = ++schemeSuggestionRequest;
+      const list = document.getElementById('scheme-search-suggestions');
+      const input = document.getElementById('search-input');
+
+      try {
+        const params = new URLSearchParams({
+          q: query,
+          category: document.getElementById('category-filter').value || 'All',
+          state: document.getElementById('state-filter').value || 'All',
+          page: '1',
+          limit: '7'
+        });
+        const res = await fetch(`/api/schemes?${params}`, { credentials: 'include' });
+        if (!res.ok) throw new Error(`Suggestion request failed (HTTP ${res.status})`);
+        const data = await res.json();
+        if (requestId !== schemeSuggestionRequest || input.value.trim() !== query) return;
+
+        const ranked = data.schemes || [];
+
+        list.replaceChildren();
+        activeSchemeSuggestion = -1;
+        if (!ranked.length) {
+          const empty = document.createElement('div');
+          empty.className = 'scheme-search-suggestions-empty';
+          empty.textContent = 'No matching schemes found.';
+          list.appendChild(empty);
+        } else {
+          ranked.forEach((scheme, index) => {
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.id = `scheme-search-option-${requestId}-${index}`;
+            option.className = 'scheme-search-suggestion';
+            option.setAttribute('role', 'option');
+            option.setAttribute('aria-selected', 'false');
+
+            const name = document.createElement('span');
+            name.className = 'scheme-search-suggestion-name';
+            name.textContent = decodeHTMLEntities(scheme.name || 'Untitled scheme');
+            const meta = document.createElement('span');
+            meta.className = 'scheme-search-suggestion-meta';
+            meta.textContent = [decodeHTMLEntities(scheme.category || 'General'), scheme.state || ''].filter(Boolean).join(' · ');
+            option.append(name, meta);
+            option.addEventListener('click', () => chooseSchemeSuggestion(scheme));
+            list.appendChild(option);
+          });
+        }
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+      } catch (error) {
+        if (requestId === schemeSuggestionRequest) hideSchemeSuggestions();
+        console.warn('Could not load scheme search suggestions:', error);
+      }
+    }
+
+    // ── Decode HTML entities & strip markdown artifacts ──────────────────
+    function decodeHTMLEntities(text) {
+      if (!text) return text;
+      const ta = document.createElement('textarea');
+      ta.innerHTML = text;
+      let d = ta.value;
+      if (d.includes('&')) { ta.innerHTML = d; d = ta.value; }
+      d = d.replace(/[\*\_#~`>]+/g, '');
+      d = d.replace(/<\/?(?:br|b|i|u|strong|em|p|div|span|li|ul|ol)\s*\/?>?/gi, ' ');
+      d = d.replace(/\s{2,}/g, ' ');
+      return d.trim();
+    }
+
+    // ── Build a page-number range with ellipsis ──────────────────────────
+    function pageRange(cur, total) {
+      if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+      const pages = [];
+      if (cur <= 4) {
+        pages.push(1, 2, 3, 4, 5, '…', total);
+      } else if (cur >= total - 3) {
+        pages.push(1, '…', total - 4, total - 3, total - 2, total - 1, total);
+      } else {
+        pages.push(1, '…', cur - 1, cur, cur + 1, '…', total);
+      }
+      return pages;
+    }
+
+    // ── Render pagination controls ────────────────────────────────────────
+    function renderPagination() {
+      const wrapper = document.getElementById('pagination-wrapper');
+      if (totalPages <= 1) { wrapper.style.display = 'none'; return; }
+      wrapper.style.display = 'flex';
+
+      const from = (currentPage - 1) * LIMIT + 1;
+      const to = Math.min(currentPage * LIMIT, totalItems);
+
+      let html = `
+                <div class="pagination-info">
+                    Showing <strong>${from}–${to}</strong> of <strong>${totalItems.toLocaleString()}</strong> schemes
+                </div>
+                <div class="pagination-controls">
+                    <button class="pg-btn${currentPage === 1 ? ' disabled' : ''}" onclick="goToPage(${currentPage - 1})" title="Previous">
+                        <i class="fas fa-chevron-left" style="font-size:0.75rem;"></i>
+                    </button>`;
+
+      pageRange(currentPage, totalPages).forEach(p => {
+        if (p === '…') {
+          html += `<span class="pg-ellipsis">…</span>`;
+        } else {
+          html += `<button class="pg-btn${p === currentPage ? ' active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+        }
+      });
+
+      html += `
+                    <button class="pg-btn${currentPage === totalPages ? ' disabled' : ''}" onclick="goToPage(${currentPage + 1})" title="Next">
+                        <i class="fas fa-chevron-right" style="font-size:0.75rem;"></i>
+                    </button>
+                </div>`;
+
+      wrapper.innerHTML = html;
+    }
+
+    // ── Navigate to a page ────────────────────────────────────────────────
+    function goToPage(page) {
+      if (page < 1 || page > totalPages || page === currentPage) return;
+      loadSchemes(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Main load function ────────────────────────────────────────────────
+    async function loadSchemes(page) {
+      page = page || 1;
+      hideSchemeSuggestions();
+      const query = document.getElementById('search-input').value.trim();
+      const category = document.getElementById('category-filter').value;
+      const state = document.getElementById('state-filter').value;
+
+      const params = new URLSearchParams({
+        q: query,
+        category: category || 'All',
+        state: state || 'All',
+        page: page,
+        limit: LIMIT,
+      });
+
+      const target = document.getElementById('schemes-list');
+      target.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-3 text-muted small">Loading schemes...</p>
+                </div>`;
+      document.getElementById('pagination-wrapper').style.display = 'none';
+
+      try {
+        const res = await fetch(`/api/schemes?${params}`, { credentials: 'include' });
+        if (!res.ok) throw new Error(`Could not load schemes (HTTP ${res.status})`);
+        const data = await res.json();
+
+        currentPage = data.page || page;
+        totalPages = data.total_pages || 1;
+        totalItems = data.total_items || 0;
+
+        // Populate global cache for Benefit Advisor & Conflict Resolution
+        if (data.schemes) {
+          data.schemes.forEach(s => {
+            var existing = _schemes_cache.findIndex(c => c.id == s.id);
+            if (existing >= 0) _schemes_cache[existing] = s;
+            else _schemes_cache.push(s);
+          });
+        }
+
+        // Update header count badge
+        const countBadge = document.getElementById('schemes-count');
+        if (countBadge) countBadge.textContent = `${totalItems.toLocaleString()} Schemes`;
+
+        target.innerHTML = '';
+
+        if (!data.schemes || data.schemes.length === 0) {
+          target.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3 opacity-50"></i>
+                            <h5 class="text-muted">No schemes found matching your criteria.</h5>
+                            <p class="text-muted small">Try adjusting your filters or search terms.</p>
+                        </div>`;
+          return;
+        }
+
+        data.schemes.forEach(scheme => {
+          const cleanName = decodeHTMLEntities(scheme.name);
+          const cleanDesc = decodeHTMLEntities(scheme.description);
+          const truncDesc = cleanDesc && cleanDesc.length > 120
+            ? cleanDesc.substring(0, 120) + '…'
+            : (cleanDesc || '');
+          const cat = decodeHTMLEntities(scheme.category || 'General');
+
+          target.innerHTML += `
+            <div class="col-md-6 col-lg-4">
+              <div class="as-scheme-card" style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.4); border-radius:12px; display:flex; flex-direction:column; height:100%; box-shadow: 0 8px 32px rgba(0,0,0,0.05);">
+                <div style="padding:16px 16px 12px;flex:1;display:flex;flex-direction:column;gap:10px;">
+                  <span class="as-scheme-cat" style="font-size:11px;font-weight:600;color:#fff;background:#f97316;padding:4px 12px;border-radius:20px;display:inline-block;width:fit-content;">${cat}</span>
+                  <div class="as-scheme-title" style="font-size:14px;font-weight:700;color:#0b1a16;line-height:1.4;">${cleanName}</div>
+                  <div class="as-scheme-sep" style="height:0.5px;background:rgba(0,0,0,0.08);flex-shrink:0;"></div>
+                  <div class="as-scheme-desc" style="font-size:12px;color:#2d3a35;line-height:1.55;flex:1;">${truncDesc}</div>
+                </div>
+                <div class="as-scheme-foot" style="padding:12px 16px;border-top:1px solid rgba(0,0,0,0.05);flex-shrink:0;">
+                  <button class="as-scheme-btn" onclick="showSchemeDetails(${scheme.id})" style="width:100%;font-size:12.5px;font-weight:700;color:#000;background:rgba(255,255,255,0.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.5); border-radius:8px; padding:9px; cursor:pointer; transition:all 0.2s;">View</button>
+                </div>
+              </div>
+            </div>`;
+        });
+
+        renderPagination();
+
+        if (typeof updateLanguage === 'function') updateLanguage();
+
+      } catch (e) {
+        console.error(e);
+        target.innerHTML = '<div class="col-12 text-danger text-center py-4">Failed to load schemes. Please try again.</div>';
+      }
+    }
+
+    // ── Search on Enter key ───────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('search-input');
+      const suggestions = document.getElementById('scheme-search-suggestions');
+      searchInput.addEventListener('input', () => {
+        clearTimeout(schemeSuggestionTimer);
+        const query = searchInput.value.trim();
+        if (query.length < 2) {
+          schemeSuggestionRequest++;
+          hideSchemeSuggestions();
+          return;
+        }
+        schemeSuggestionTimer = setTimeout(() => searchSchemeSuggestions(query), 220);
+      });
+      searchInput.addEventListener('keydown', e => {
+        const options = suggestions.querySelectorAll('[role="option"]');
+        if (e.key === 'ArrowDown' && !suggestions.hidden) {
+          e.preventDefault();
+          setActiveSchemeSuggestion(activeSchemeSuggestion + 1);
+        } else if (e.key === 'ArrowUp' && !suggestions.hidden) {
+          e.preventDefault();
+          setActiveSchemeSuggestion(activeSchemeSuggestion - 1);
+        } else if (e.key === 'Enter') {
+          if (!suggestions.hidden && activeSchemeSuggestion >= 0 && options[activeSchemeSuggestion]) {
+            e.preventDefault();
+            options[activeSchemeSuggestion].click();
+          } else {
+            applySchemeFilters();
+          }
+        } else if (e.key === 'Escape') {
+          hideSchemeSuggestions();
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.glass-search-wrap')) hideSchemeSuggestions();
+      });
+      // Reset page to 1 when filters change
+      ['category-filter', 'state-filter'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => loadSchemes(1));
+      });
+      loadSchemes(1);
+    });
+
+    // ── Format detail list for modal ──────────────────────────────────────
+    function formatDetailList(text, targetId) {
+      const container = document.getElementById(targetId);
+      if (!text || ['none', 'null', 'n/a'].includes(String(text).toLowerCase().trim())) {
+        container.innerHTML = '<li>Details to be checked on the official portal.</li>';
+        return false;
+      }
+
+      // 1. Strip markdown links [text](url) → text
+      let cleaned = String(text).trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
+      // 2. Decode HTML entities
+      cleaned = decodeHTMLEntities(cleaned);
+
+      // 3. Detect if content is step-based (Step-1, Step-2 or Step 1:, 1. etc.)
+      const isStepBased = /Step[-\s]*\d+\s*[:.-]/i.test(cleaned);
+
+      if (isStepBased) {
+        // Split on Step-N or numbered patterns
+        const stepPattern = /Step[-\s]*\d+\s*[:.-]?/gi;
+        const parts = cleaned.split(stepPattern).map(s => s.trim()).filter(Boolean);
+
+        // Deduplicate: remove entries that are near-identical to a previous one
+        const seen = [];
+        const unique = parts.filter(p => {
+          const key = p.replace(/\s+/g, ' ').toLowerCase().substring(0, 60);
+          if (seen.includes(key)) return false;
+          seen.push(key);
+          return true;
+        });
+
+        // Render as numbered steps
+        container.innerHTML = unique.map((step, i) => {
+          // Extract sub-items (lines starting with - or •)
+          const subLines = step.split(/\n|(?<=\w)\s*[-•]\s+/);
+          const mainText = subLines[0].trim();
+          const subItems = subLines.slice(1).map(s => s.trim()).filter(s => s.length > 2);
+
+          let html = `<li class="modal-step-item">
+                        <span class="modal-step-num">${i + 1}</span>
+                        <span class="modal-step-body">${mainText}`;
+          if (subItems.length) {
+            html += `<ul class="modal-step-sub">${subItems.map(s =>
+              `<li>${s}</li>`).join('')}</ul>`;
+          }
+          html += `</span></li>`;
+          return html;
+        }).join('');
+
+        return unique.length > 0;
+      }
+
+      // 4. Non-step content — smart line splitting
+      const lines = [];
+      let cur = '';
+      const isMarker = s => /^(?:•|\*|–|-|\d+[.):]\s)/.test(s.trim());
+
+      // Split inline numbered sequences: "1. text 1. text" → separate lines
+      const inlineNumbered = /\s+\d+\.\s+/g;
+      if (inlineNumbered.test(cleaned) && !cleaned.includes('\n')) {
+        cleaned = cleaned.replace(/\s*(\d+\.\s+)/g, '\n$1');
+      }
+
+      cleaned.split(/\n/).forEach(line => {
+        const t = line.trim();
+        if (!t) {
+          if (cur) { lines.push(cur); cur = ''; }
+          return;
+        }
+        // Inline dashes used as sub-bullets (e.g. "Name - Date of birth - Gender")
+        if (!isMarker(t) && t.includes(' - ') && t.split(' - ').length > 2) {
+          if (cur) { lines.push(cur); cur = ''; }
+          t.split(' - ').forEach(s => { if (s.trim()) lines.push(s.trim()); });
+          return;
+        }
+        if (isMarker(t) || cur === '') {
+          if (cur) lines.push(cur);
+          cur = t.replace(/^(?:•|\*|–|-|\d+[.):]+\s*)/, '').trim();
+        } else {
+          cur += ' ' + t;
+        }
+      });
+      if (cur) lines.push(cur);
+
+      // Deduplicate
+      const seen2 = [];
+      const unique2 = lines.filter(l => {
+        const key = l.replace(/\s+/g, ' ').toLowerCase().substring(0, 60);
+        if (seen2.includes(key)) return false;
+        seen2.push(key);
+        return true;
+      });
+
+      container.innerHTML = unique2.length
+        ? unique2.map(l => `<li>${l}</li>`).join('')
+        : `<li>${cleaned}</li>`;
+      return unique2.length > 0;
+    }
+
+    // ── Tab switcher for all_schemes modal ──────────────────────────────────
+    function asSwitchTab(tab) {
+      const detTab = document.getElementById('as-tab-details');
+      const readTab = document.getElementById('as-tab-readiness');
+      const detBtn = document.getElementById('as-tab-details-btn');
+      const readBtn = document.getElementById('as-tab-readiness-btn');
+      if (detTab) detTab.style.display = tab === 'details' ? 'block' : 'none';
+      if (readTab) readTab.style.display = tab === 'readiness' ? 'block' : 'none';
+      if (detBtn) { detBtn.style.background = tab === 'details' ? '#f2f2f4' : '#232427'; detBtn.style.color = tab === 'details' ? '#0b0c10' : '#f2f2f3'; detBtn.style.borderColor = tab === 'details' ? 'transparent' : '#38393d'; }
+      if (readBtn) { readBtn.style.background = tab === 'readiness' ? '#f2f2f4' : '#232427'; readBtn.style.color = tab === 'readiness' ? '#0b0c10' : '#f2f2f3'; readBtn.style.borderColor = tab === 'readiness' ? 'transparent' : '#38393d'; }
+    }
+
+    // ── Show Scheme Details Modal ─────────────────────────────────────────
+    async function showSchemeDetails(schemeId) {
+      if (window.YMAppleUI && typeof window.YMAppleUI.openDetails === 'function') {
+        return window.YMAppleUI.openDetails(schemeId);
+      }
+      currentSchemeId = schemeId;
+      const modalEl = document.getElementById('schemeDetailsModal');
+      let bsModal = bootstrap.Modal.getInstance(modalEl);
+      if (!bsModal) bsModal = new bootstrap.Modal(modalEl);
+
+      document.getElementById('modal-loader').style.display = 'block';
+      asSwitchTab('details');
+      document.getElementById('readiness-section').style.display = 'none';
+      document.getElementById('readiness-prompt-as').style.display = 'block';
+      bsModal.show();
+
+      try {
+        const res = await fetch(`api/schemes/${schemeId}`);
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        let scheme = data.scheme;
+        let criteria = scheme.criteria || {};
+
+        currentSchemeData = {
+          id: scheme.id,
+          name: scheme.name,
+          category: scheme.category,
+          applicationLink: scheme.applicationLink,
+          matchPercentage: 50,
+          conflicts: (criteria.mutuallyExclusiveWith || []).map(String)
+        };
+
+        const currentLang = localStorage.getItem('site_lang') || 'en';
+        if (currentLang === 'kn') {
+          const statusText = document.querySelector('#modal-loader p');
+          const orig = statusText.textContent;
+          statusText.textContent = 'Translating content using AI...';
+          try {
+            const tRes = await fetch(`api/schemes/${schemeId}/translate`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ language: 'kn' })
+            });
+            if (tRes.ok) {
+              const tData = await tRes.json();
+              const t = tData.translation;
+              scheme.name = t.name; scheme.description = t.description;
+              scheme.benefits = t.benefits; scheme.eligibility = t.eligibility;
+              criteria.exclusions = t.exclusions;
+              criteria.applicationProcess = t.applicationProcess;
+              criteria.documentsRequired = t.documentsRequired;
+            }
+          } catch (te) { console.warn('Translation failed:', te); }
+          finally { statusText.textContent = orig; }
+        }
+
+        document.getElementById('modal-category').textContent = decodeHTMLEntities(scheme.category || 'General');
+        document.getElementById('modal-name').textContent = decodeHTMLEntities(scheme.name);
+        document.getElementById('modal-description').textContent = decodeHTMLEntities(scheme.description);
+
+        formatDetailList(scheme.benefits, 'modal-benefits');
+        formatDetailList(scheme.eligibility, 'modal-eligibility');
+
+        const showEx = formatDetailList(criteria.exclusions, 'modal-exclusions');
+        const showProc = formatDetailList(criteria.applicationProcess, 'modal-process');
+        const showDocs = formatDetailList(criteria.documentsRequired, 'modal-docs');
+
+        document.getElementById('modal-exclusions-section').style.display = showEx ? 'block' : 'none';
+        document.getElementById('modal-process-section').style.display = showProc ? 'block' : 'none';
+        document.getElementById('modal-docs-section').style.display = showDocs ? 'block' : 'none';
+
+        document.getElementById('modal-apply-btn-hidden').href = scheme.applicationLink || '#';
+        document.getElementById('modal-loader').style.display = 'none';
+        document.getElementById('as-tab-details').style.display = 'block';
+
+        if (typeof updateLanguage === 'function') updateLanguage();
+
+        document.getElementById('readiness-section').style.display = 'none';
+        document.getElementById('btn-check-readiness').dataset.schemeId = schemeId;
+
+      } catch (e) {
+        console.error(e);
+        alert(`Error loading details: ${e.message}`);
+        bsModal.hide();
+      }
+    }
+
+    // ── AI Readiness Audit ────────────────────────────────────────────────
+    async function auditCurrentScheme() {
+      const btn = document.getElementById('btn-check-readiness');
+      const schemeId = btn.dataset.schemeId;
+      // Eligibility is decided by the shared ymcore engine (same profile, same stored answers as
+      // the dashboard): show the requirement-by-requirement breakdown and its questions.
+      if (window.YM && window.YM.details) {
+        const m = bootstrap.Modal.getInstance(document.getElementById('schemeDetailsModal'));
+        if (m) m.hide();
+        return window.YM.details.open(parseInt(schemeId, 10));
+      }
+      const section = document.getElementById('readiness-section');
+      const details = document.getElementById('readiness-details');
+
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:spin .7s linear infinite;margin-right:6px"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>Analyzing…';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(`/api/schemes/${schemeId}/readiness-ai`, {
+          method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Failed to analyze.');
+
+        const items = data.items || [];
+        const score = data.score || 0;
+
+        const scoreColor = score > 70 ? '#10b981' : score > 40 ? '#f59e0b' : '#ef4444';
+        const scoreBg = score > 70 ? '#f0fdf4' : score > 40 ? '#fffbeb' : '#fef2f2';
+        const scoreLabel = score > 70 ? 'Ready to Apply' : score > 40 ? 'Partial Match' : 'Action Required';
+
+        const typeMap = {
+          pass: { bg: '#f0fdf4', dot: '#10b981', text: '#064e3b', badge: 'PASS', badgeBg: '#f0fdf4', badgeColor: '#10b981' },
+          success: { bg: '#f0fdf4', dot: '#10b981', text: '#064e3b', badge: 'PASS', badgeBg: '#f0fdf4', badgeColor: '#10b981' },
+          warning: { bg: '#fffbeb', dot: '#f59e0b', text: '#78350f', badge: 'PARTIAL', badgeBg: '#fffbeb', badgeColor: '#f59e0b' },
+          error: { bg: '#fef2f2', dot: '#ef4444', text: '#7f1d1d', badge: 'FAIL', badgeBg: '#fef2f2', badgeColor: '#ef4444' },
+          fail: { bg: '#fef2f2', dot: '#ef4444', text: '#7f1d1d', badge: 'FAIL', badgeBg: '#fef2f2', badgeColor: '#ef4444' },
+        };
+
+        details.innerHTML = `
+                    <div class="ri-wrap">
+                        <div class="ri-header">
+                            <div class="ri-header-left">
+                                <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
+                                    <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#f97316" stroke-width="1.8"/>
+                                    <path d="M12 8v4l3 3" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                                AI Readiness Insight Report
+                            </div>
+                            <div class="ri-score-pill" style="background:${scoreBg};color:${scoreColor};">
+                                ${score}% · ${scoreLabel}
+                            </div>
+                        </div>
+
+                        <div class="ri-score-bar-wrap">
+                            <div class="ri-score-bar-track">
+                                <div class="ri-score-bar-fill" style="width:${score}%;background:${scoreColor};"></div>
+                            </div>
+                        </div>
+
+                        <div class="ri-items">
+                            ${items.map(item => {
+          const t = typeMap[item.type] || typeMap['warning'];
+          return '<div class="ri-item" style="background:' + t.bg + ';">' +
+            '<div class="ri-item-dot" style="background:' + t.dot + ';"></div>' +
+            '<div class="ri-item-body">' +
+            '<div class="ri-item-top">' +
+            '<span class="ri-item-title" style="color:' + t.text + ';">' + item.title + '</span>' +
+            '<span class="ri-item-badge" style="background:' + t.badgeBg + ';color:' + t.badgeColor + ';">' + t.badge + '</span>' +
+            '</div>' +
+            '<div class="ri-item-text">' + item.text + '</div>' +
+            '</div>' +
+            '</div>';
+        }).join('')}
+                        </div>
+                    </div>`;
+        document.getElementById('readiness-section').style.display = 'block';
+        document.getElementById('readiness-prompt-as').style.display = 'none';
+        asSwitchTab('readiness');
+
+      } catch (err) {
+        console.error(err);
+        alert('Audit failed: ' + err.message);
+      } finally {
+        btn.innerHTML = '<svg width="13" height="13" fill="none" viewBox="0 0 24 24" style="margin-right:6px"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Check My Readiness';
+        btn.disabled = false;
+      }
+    }
+
+    // ── Benefit Advisor & Conflict Resolution ─────────────────────────────
+    var currentSchemeData = null;
+
+    function showBenefitReviewModal() {
+      var modalEl = document.getElementById('benefitAnalysisModal');
+      if (!modalEl || !window.bootstrap || !bootstrap.Modal) throw new Error('Scheme review dialog is unavailable on this page.');
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+
+    function beginBenefitReview(schemeName) {
+      if (window.YMAppleUI && typeof window.YMAppleUI.closeDetails === 'function') window.YMAppleUI.closeDetails();
+      var title = document.getElementById('comp-main-title');
+      var subtitle = document.getElementById('comp-main-subtitle');
+      var alertText = document.getElementById('comp-alt-reason');
+      var targetName = document.getElementById('comp-target-name');
+      var alternativeName = document.getElementById('comp-alt-name');
+      var alternativeLabel = document.getElementById('comp-alt-label');
+      if (title) title.innerText = 'Checking scheme';
+      if (subtitle) subtitle.innerText = 'Loading this scheme’s conflict and benefit review.';
+      if (alertText) alertText.innerText = 'Please wait while the catalog and saved profile are checked.';
+      if (targetName) targetName.innerText = schemeName || 'Selected scheme';
+      if (alternativeLabel) alternativeLabel.innerText = 'Review status';
+      if (alternativeName) alternativeName.innerText = 'Checking…';
+      showBenefitReviewModal();
+    }
+
+    function showBenefitReviewFailure(error) {
+      var title = document.getElementById('comp-main-title');
+      var subtitle = document.getElementById('comp-main-subtitle');
+      var alertText = document.getElementById('comp-alt-reason');
+      var alternativeLabel = document.getElementById('comp-alt-label');
+      var alternativeName = document.getElementById('comp-alt-name');
+      if (title) title.innerText = 'Review could not be completed';
+      if (subtitle) subtitle.innerText = 'The scheme review encountered an error.';
+      if (alertText) alertText.innerText = error && error.message ? error.message : 'Please try again.';
+      if (alternativeLabel) alternativeLabel.innerText = 'Review status';
+      if (alternativeName) alternativeName.innerText = 'Unavailable';
+      try { showBenefitReviewModal(); } catch (_) { alert('Could not open scheme review: ' + (error && error.message || 'Please try again.')); }
+    }
+
+    function fetchReviewRequest(url, options) {
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 5000);
+      return fetch(url, Object.assign({}, options || {}, { signal: controller.signal }))
+        .finally(function () { clearTimeout(timeout); });
+    }
+
+    function openPortalDirect() {
+      var s = currentSchemeData;
+      if (s && s.applicationLink) {
+        window.open(s.applicationLink, '_blank');
+      } else {
+        alert('Application link not available.');
+      }
+    }
+
+    async function openBenefitAnalysisDirect(schemeId, schemePreview) {
+      try {
+        beginBenefitReview(schemePreview && schemePreview.name);
+      } catch (e) {
+        console.error('Could not start scheme review:', e);
+        alert('Could not open scheme review: ' + (e.message || 'Please try again.'));
+        return;
+      }
+      try {
+        // Fetch specific scheme details for criteria (including conflicts)
+        const schemeRes = await fetchReviewRequest(`/api/schemes/${schemeId}`, { credentials: 'include' });
+        if (!schemeRes.ok) throw new Error('Scheme details could not be loaded (' + schemeRes.status + ').');
+        const schemeData = await schemeRes.json();
+        const scheme = schemeData.scheme;
+        if (!scheme || String(scheme.id) !== String(schemeId)) throw new Error('Scheme details were missing from the server response.');
+        const criteria = scheme.criteria || {};
+
+        // Build currentSchemeData with conflicts from criteria
+        currentSchemeData = {
+          id: scheme.id,
+          name: scheme.name,
+          category: scheme.category,
+          applicationLink: scheme.applicationLink,
+          matchPercentage: 50,
+          conflicts: normalizeConflictRefs(scheme.conflicts || criteria.mutuallyExclusiveWith || scheme.mutually_exclusive_with)
+        };
+
+        // Directly open the benefit analysis modal
+        await checkAlternatives(schemeId, scheme.category, scheme.applicationLink, scheme.name);
+      } catch (e) {
+        console.error('Error opening benefit analysis:', e);
+        showBenefitReviewFailure(e && e.name === 'AbortError' ? new Error('Loading scheme details timed out after 5 seconds.') : e);
+      }
+    }
+    window.openBenefitAnalysisDirect = openBenefitAnalysisDirect;
+
+    async function applyForScheme(id) {
+      try {
+        const res = await fetch('/api/schemes/' + id, { credentials: 'include' });
+        if (!res.ok) throw new Error('Scheme details could not be loaded (' + res.status + ').');
+        const data = await res.json();
+        const raw = data.scheme || data;
+        if (!raw || String(raw.id) !== String(id)) throw new Error('Scheme details were missing from the server response.');
+        const criteria = raw.criteria || {};
+        currentSchemeData = Object.assign({}, raw, {
+          id: raw.id,
+          applicationLink: raw.applicationLink || raw.application_link,
+          conflicts: normalizeConflictRefs(raw.conflicts || criteria.mutuallyExclusiveWith || raw.mutually_exclusive_with)
+        });
+        if (!window._schemes_cache) window._schemes_cache = [];
+        const index = window._schemes_cache.findIndex(function (item) { return String(item.id) === String(id); });
+        if (index === -1) window._schemes_cache.push(currentSchemeData);
+        else window._schemes_cache[index] = Object.assign({}, window._schemes_cache[index], currentSchemeData);
+        await checkAlternatives(id, currentSchemeData.category, currentSchemeData.applicationLink, currentSchemeData.name);
+      } catch (e) {
+        console.error('Error opening scheme review:', e);
+        alert('Could not open scheme review: ' + (e.message || 'Please try again.'));
+      }
+    }
+    window.applyForScheme = applyForScheme;
+
+    function normalizeConflictRefs(value) {
+      if (value == null || value === '') return [];
+      if (Array.isArray(value)) return value.map(String).map(function (item) { return item.trim(); }).filter(Boolean);
+      if (typeof value === 'object') return Object.values(value).map(String).map(function (item) { return item.trim(); }).filter(Boolean);
+      var text = String(value).trim();
+      if (!text) return [];
+      try {
+        var parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) return parsed.map(String).map(function (item) { return item.trim(); }).filter(Boolean);
+      } catch (_) { }
+      return text.split(',').map(function (item) { return item.trim().replace(/^['\"\[]+|['\"\]]+$/g, ''); }).filter(Boolean);
+    }
+
+    function loadBenefitAdvisorScores() {
+      if (!window._benefitAdvisorScoresPromise) {
+        window._benefitAdvisorScoresPromise = (async function () {
+          var controller = new AbortController();
+          var timeout = setTimeout(function () { controller.abort(); }, 5000);
+          try {
+            const res = await fetch('/api/recommendations_old', { credentials: 'include', signal: controller.signal });
+            if (res.status === 401) { window._benefitAdvisorScoresPromise = null; return { __authRequired: true }; }
+            if (!res.ok) { window._benefitAdvisorScoresPromise = null; return {}; }
+            const data = await res.json();
+            const scored = {};
+            (data.recommendations || []).concat(data.possibly_eligible || []).forEach(function (item) {
+              const score = Number(item.matchPercentage);
+              if (item.id != null && Number.isFinite(score) && score >= 0 && score <= 100) {
+                scored[String(item.id)] = score;
+              }
+            });
+            return scored;
+          } catch (e) {
+            console.warn('Benefit Advisor scores unavailable:', e);
+            window._benefitAdvisorScoresPromise = null;
+            if (e && e.name === 'AbortError') return { __timedOut: true };
+            return {};
+          } finally {
+            clearTimeout(timeout);
+          }
+        })();
+      }
+      return window._benefitAdvisorScoresPromise;
+    }
+
+    async function checkAlternatives(targetId, category, link, name) {
+      var schemes = window._schemes_cache || [];
+      var scheme = currentSchemeData && String(currentSchemeData.id) === String(targetId)
+        ? currentSchemeData : schemes.find(function (s) { return String(s.id) === String(targetId); });
+      var criteria = scheme && scheme.criteria || {};
+      var conflictsArray = normalizeConflictRefs(scheme && (scheme.conflicts || criteria.mutuallyExclusiveWith || scheme.mutually_exclusive_with));
+
+      var conflictNames = [];
+      for (const cid of conflictsArray) {
+        var confScheme = schemes.find(function (s) { return String(s.id) === String(cid) || s.name === String(cid); });
+        if (!confScheme) {
+          try {
+            const res = await fetchReviewRequest('/api/schemes/' + cid, { credentials: 'include' });
+            if (res.ok) {
+              const data = await res.json();
+              const sObj = data.scheme || data;
+              if (sObj) {
+                confScheme = { id: sObj.id, name: sObj.name };
+                if (!window._schemes_cache) window._schemes_cache = [];
+                window._schemes_cache.push(sObj);
+                schemes = window._schemes_cache;
+              }
+            }
+          } catch (e) { console.error('Error fetching conflict:', cid, e); }
+        }
+        conflictNames.push(confScheme ? confScheme.name : (isNaN(cid) ? cid : 'Scheme ' + cid));
+      }
+
+      var hasConflict = conflictsArray.length > 0;
+      var hBox = document.getElementById('comp-icon-box'), hIcon = document.getElementById('comp-icon'), mTitle = document.getElementById('comp-main-title'), mIcon = document.getElementById('comp-main-icon'), mainTitle = document.getElementById('comp-main-title'), subTitle = document.getElementById('comp-main-subtitle'), alertBox = document.getElementById('comp-alert-box'), alertIcon = document.getElementById('comp-alert-icon'), alertText = document.getElementById('comp-alt-reason'), switchBtn = document.getElementById('comp-btn-switch'), proceedBtn = document.getElementById('comp-btn-proceed'), altLabel = document.getElementById('comp-alt-label');
+      if (!hasConflict) {
+        mainTitle.innerText = 'No recorded conflict';
+        subTitle.innerText = 'No conflict is linked to this scheme in the catalog. Checking profile scores for benefit alternatives…';
+        alertText.innerText = 'The conflict check is complete. Benefit comparison is still loading.';
+        document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Conflict status';
+        document.getElementById('comp-alt-name').innerText = 'No recorded conflict';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+        showBenefitReviewModal();
+      }
+      var advisorScores = hasConflict ? {} : await loadBenefitAdvisorScores();
+      schemes.forEach(function (s) {
+        var score = advisorScores[String(s.id)];
+        if (score === undefined) delete s.matchPercentage;
+        else s.matchPercentage = score;
+      });
+      if (scheme) {
+        var targetScore = advisorScores[String(targetId)];
+        if (targetScore === undefined) delete scheme.matchPercentage;
+        else scheme.matchPercentage = targetScore;
+      }
+      var alternatives = schemes.filter(function (s) {
+        return s.category === category && s.id != targetId && advisorScores[String(s.id)] !== undefined;
+      });
+      if (!hasConflict && advisorScores.__authRequired) {
+        hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary';
+        mTitle.innerText = 'Official page check'; mTitle.className = 'modal-title fw-bold text-dark mb-0';
+        mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+        mainTitle.innerText = 'No recorded conflict';
+        subTitle.innerText = 'The server did not recognize a signed-in profile for personalized scheme matching.';
+        alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4';
+        alertIcon.className = 'fas fa-info-circle me-2';
+        alertText.innerText = 'No conflict is recorded for this scheme. The recommendation service returned 401, so it could not evaluate benefit alternatives.';
+        switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+        document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Benefit comparison';
+        document.getElementById('comp-alt-name').innerText = 'Not evaluated';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+        showBenefitReviewModal();
+        return;
+      }
+      if (hasConflict) {
+        hBox.className = 'bg-danger bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-exclamation-triangle text-danger'; mTitle.innerText = 'Conflict Warning'; mTitle.className = 'modal-title fw-bold text-danger mb-0'; mIcon.className = 'fas fa-shield-alt text-danger fa-3x mb-3'; mainTitle.innerText = 'Mutual Exclusivity Conflict'; subTitle.innerText = "Applying for '" + name + "' may disqualify you from other active schemes."; alertBox.className = 'alert alert-danger small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-ban me-2'; alertText.innerHTML = '<strong>Warning:</strong> This scheme conflicts with: <span class="fw-bold">' + conflictNames.join(', ') + '</span>.'; switchBtn.innerText = 'Review Conflicting Schemes'; switchBtn.className = 'btn d-none';
+        switchBtn.onclick = function () {
+          bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide();
+          var cId = conflictsArray[0];
+          var conf = schemes.find(function (s) { return String(s.id) === String(cId) || s.name === String(cId); });
+          if (conf) showSchemeDetails(conf.id);
+        };
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        document.getElementById('comp-target-name').innerText = name;
+        if (altLabel) altLabel.innerText = 'Conflicting scheme';
+        document.getElementById('comp-alt-name').innerText = conflictNames[0] || 'Conflicting Scheme';
+      } else if (alternatives.length > 0) {
+        var bestAlt = alternatives.reduce(function (prev, current) { return (prev.matchPercentage || 0) > (current.matchPercentage || 0) ? prev : current; });
+        var currentScore = advisorScores[String(targetId)];
+        if (bestAlt && currentScore !== undefined && bestAlt.matchPercentage > currentScore) {
+          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-lightbulb text-warning fa-3x mb-3'; mainTitle.innerText = 'Wait! Better Value Detected'; subTitle.innerText = 'We found a potentially more beneficial alternative for your profile.'; alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2'; alertText.innerText = "We found '" + bestAlt.name + "' in the same category (" + category + ") which might offer better coverage."; switchBtn.innerText = 'Check Recommended Scheme'; switchBtn.className = 'btn btn-primary fw-bold py-2 shadow-sm d-inline-block'; document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = 'Better match'; document.getElementById('comp-alt-name').innerText = bestAlt.name; switchBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); showSchemeDetails(bestAlt.id); }; proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        } else {
+          hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+          mainTitle.innerText = currentScore === undefined ? 'No recorded conflict' : 'No higher-scoring alternative found';
+          subTitle.innerText = currentScore === undefined ? (advisorScores.__timedOut ? 'No conflict is recorded for this scheme. Profile scoring exceeded the 5-second limit.' : 'The catalog has no conflict recorded for this scheme, and a profile comparison score is unavailable.') : 'No scheme in this category scored higher for the saved profile.';
+          alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2';
+          alertText.innerText = currentScore === undefined ? (advisorScores.__timedOut ? 'The conflict check is complete. Benefit comparison took too long, so it was stopped; you can still continue to the official page.' : 'No conflicting scheme is linked in the catalog for this scheme. You can continue to its official application page.') : 'The Benefit Advisor found no better-scoring alternative among the evaluated schemes.';
+          switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+          document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = currentScore === undefined ? 'Conflict status' : 'Comparison result'; document.getElementById('comp-alt-name').innerText = currentScore === undefined ? 'No recorded conflict' : 'No better match found';
+          proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+        }
+      } else {
+        hBox.className = 'bg-primary bg-opacity-10 p-2 rounded-3'; hIcon.className = 'fas fa-balance-scale text-primary'; mTitle.innerText = 'Benefit Advisor'; mTitle.className = 'modal-title fw-bold text-dark mb-0'; mIcon.className = 'fas fa-info-circle text-primary fa-3x mb-3';
+        mainTitle.innerText = advisorScores[String(targetId)] === undefined ? 'No recorded conflict' : 'No higher-scoring alternative found';
+        subTitle.innerText = advisorScores[String(targetId)] === undefined ? (advisorScores.__timedOut ? 'No conflict is recorded for this scheme. Profile scoring exceeded the 5-second limit.' : 'The catalog has no conflict recorded for this scheme, and a profile comparison score is unavailable.') : 'No other evaluated scheme in this category scored higher.';
+        alertBox.className = 'alert alert-info small text-start border-0 shadow-sm mb-4'; alertIcon.className = 'fas fa-info-circle me-2';
+        alertText.innerText = advisorScores[String(targetId)] === undefined ? (advisorScores.__timedOut ? 'The conflict check is complete. Benefit comparison took too long, so it was stopped; you can still continue to the official page.' : 'No conflicting scheme is linked in the catalog for this scheme. You can continue to its official application page.') : 'The Benefit Advisor found no better-scoring alternative among the evaluated schemes.';
+        switchBtn.innerText = ''; switchBtn.className = 'btn d-none';
+        document.getElementById('comp-target-name').innerText = name; if (altLabel) altLabel.innerText = advisorScores[String(targetId)] === undefined ? 'Conflict status' : 'Comparison result'; document.getElementById('comp-alt-name').innerText = advisorScores[String(targetId)] === undefined ? 'No recorded conflict' : 'No better match found';
+        proceedBtn.innerText = 'Continue with selected scheme (' + name + ')';
+      }
+      proceedBtn.onclick = function () { bootstrap.Modal.getInstance(document.getElementById('benefitAnalysisModal')).hide(); if (link) window.location.assign(link); else alert('Application link not available.'); };
+      showBenefitReviewModal();
+    }
+
+    // ── Portal Helper ─────────────────────────────────────────────────────
+    async function startAidedApplication() {
+      const sidebar = document.getElementById('portal-helper');
+      const list = document.getElementById('helper-data-list');
+      const link = document.getElementById('helper-portal-link');
+      const applyUrl = document.getElementById('modal-apply-btn-hidden')?.href || '#';
+
+      sidebar.classList.add('active');
+      list.innerHTML = '<div class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary mb-2"></div><div class="small text-muted">Loading profile data...</div></div>';
+
+      try {
+        const response = await fetch('api/documents');
+        if (!response.ok) throw new Error('Failed to fetch documents');
+        const data = await response.json();
+        let html = '';
+        if (data.documents && data.documents.length > 0) {
+          data.documents.forEach(doc => {
+            if (doc.extractedData) {
+              Object.entries(doc.extractedData).forEach(([k, v]) => {
+                if (v && String(v).trim()) {
+                  html += `<div class="copy-item" onclick="copyToClipboard('${String(v).replace(/'/g, "\\'")}', this)">
+                                        <div class="label">${k} (${doc.docType})</div>
+                                        <div class="value">${v}</div>
+                                    </div>`;
+                }
+              });
+            }
+          });
+        }
+        list.innerHTML = html || '<div class="text-center py-4"><i class="fas fa-folder-open text-muted mb-2 fa-2x opacity-20"></i><p class="small text-muted mb-0">No documents in vault.</p></div>';
+        const validUrl = (applyUrl && applyUrl !== '#' && applyUrl !== 'None' && !applyUrl.includes('undefined')) ? applyUrl : '#';
+        link.href = validUrl;
+        if (validUrl === '#') {
+          link.classList.add('disabled', 'opacity-50');
+          link.style.pointerEvents = 'none';
+          link.textContent = 'Portal Link Unavailable';
+        } else {
+          link.classList.remove('disabled', 'opacity-50');
+          link.style.pointerEvents = 'auto';
+          link.textContent = 'Open Official Portal';
+          window.open(validUrl, '_blank');
+        }
+      } catch (err) {
+        console.error(err);
+        list.innerHTML = '<div class="text-center py-4 text-danger"><i class="fas fa-exclamation-triangle mb-2"></i><div class="small">Error loading data.</div></div>';
+      }
+    }
+
+    function togglePortalHelper() { document.getElementById('portal-helper').classList.toggle('active'); }
+    function copyToClipboard(text, el) {
+      navigator.clipboard.writeText(text);
+      const orig = el.innerHTML;
+      el.innerHTML = '<div class="text-success text-center py-2 fw-bold"><i class="fas fa-check"></i> Copied!</div>';
+      setTimeout(() => { el.innerHTML = orig; }, 1000);
+    }
+  </script>
+
+  <script src="js/translations.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scheme Details Modal -->
+  <style>
+    /* ── Clean scheme modal ── */
+    #schemeDetailsModal .modal-content {
+      border-radius: 16px !important;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.4) !important;
+      background: rgba(255, 255, 255, 0.8) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    #schemeDetailsModal .modal-header-custom {
+      background: transparent;
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    #schemeDetailsModal .modal-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: #eff4ff;
+      color: #1a56db;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    #schemeDetailsModal .modal-scheme-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    #schemeDetailsModal .modal-scheme-desc {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    #schemeDetailsModal .modal-readiness-strip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    #schemeDetailsModal .readiness-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .15s, color .15s;
+    }
+
+    #schemeDetailsModal .readiness-btn:hover {
+      border-color: #1a56db;
+      color: #1a56db;
+    }
+
+    /* sections */
+    #schemeDetailsModal .modal-body-inner {
+      padding: 0 28px 24px;
+    }
+
+    #schemeDetailsModal .modal-section {
+      padding: 20px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    #schemeDetailsModal .modal-section:last-child {
+      border-bottom: none;
+    }
+
+    #schemeDetailsModal .modal-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    #schemeDetailsModal .modal-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #schemeDetailsModal .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #0f172a !important;
+      line-height: 1.55;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    #schemeDetailsModal .modal-list li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f97316;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* exclusions — red tint */
+    #schemeDetailsModal #modal-exclusions li {
+      background: #fff5f5;
+    }
+
+    #schemeDetailsModal #modal-exclusions li {
+      color: #7f1d1d;
+    }
+
+    #schemeDetailsModal #modal-exclusions li::before {
+      background: #ef4444;
+    }
+
+    /* process — numbered */
+    #schemeDetailsModal #modal-process {
+      counter-reset: step;
+    }
+
+    #schemeDetailsModal #modal-process li::before {
+      content: counter(step);
+      counter-increment: step;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #1a56db;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0;
+    }
+
+    /* docs — folder tint */
+    #schemeDetailsModal #modal-docs li {
+      background: #fffbeb;
+    }
+
+    #schemeDetailsModal #modal-docs li::before {
+      background: #d97706;
+    }
+
+
+    /* ── Step-based list items ── */
+    #schemeDetailsModal .modal-step-item {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 12px !important;
+      padding: 11px 14px !important;
+      background: #f8fafc !important;
+      border-radius: 9px !important;
+    }
+
+    #schemeDetailsModal .modal-step-item::before {
+      display: none !important;
+    }
+
+    #schemeDetailsModal .modal-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1a56db;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    #schemeDetailsModal .modal-step-body {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    #schemeDetailsModal .modal-step-sub {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #schemeDetailsModal .modal-step-sub li {
+      font-size: 12.5px;
+      color: #64748b;
+      padding: 4px 10px !important;
+      background: #f1f5f9 !important;
+      border-radius: 6px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+    }
+
+    #schemeDetailsModal .modal-step-sub li::before {
+      content: '' !important;
+      width: 4px !important;
+      height: 4px !important;
+      border-radius: 50% !important;
+      background: #94a3b8 !important;
+      flex-shrink: 0 !important;
+      margin-top: 0 !important;
+    }
+
+
+    /* ── AI Readiness Report — clean design ── */
+    .ri-wrap {
+      padding: 4px 0 0;
+    }
+
+    .ri-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .ri-header-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .ri-score-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .ri-score-bar-wrap {
+      margin-bottom: 16px;
+    }
+
+    .ri-score-bar-track {
+      height: 5px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .ri-score-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    .ri-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ri-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+    }
+
+    .ri-item-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .ri-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ri-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .ri-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .ri-item-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 2px 7px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ri-item-text {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    #schemeDetailsModal .modal-footer-custom {
+      padding: 16px 28px;
+      background: transparent;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    #schemeDetailsModal .btn-modal-close {
+      padding: 8px 20px;
+      border-radius: 9px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .15s;
+    }
+
+    #schemeDetailsModal .btn-modal-close:hover {
+      border-color: #94a3b8;
+      color: #334155;
+    }
+
+    #schemeDetailsModal .btn-modal-apply {
+      padding: 8px 22px;
+      border-radius: 9px;
+      border: none;
+      background: #0b1a16;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+    }
+
+    #schemeDetailsModal .btn-modal-apply:hover {
+      background: #ea580c;
+    }
+  </style>
+
+  <div class="modal fade" id="schemeDetailsModal" tabindex="-1" aria-hidden="true"
+    style="background:rgba(10,15,30,0.65);">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0"
+        style="border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.22);display:flex;flex-direction:column;max-height:90vh;">
+
+        <!-- HEADER -->
+        <div style="background:#ffffff;padding:20px 24px 16px;border-bottom:1px solid #e2e8f0;flex-shrink:0;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+            <div style="flex:1;min-width:0;">
+              <div id="modal-category"
+                style="display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;margin-bottom:8px;">
+                Category</div>
+              <h5 id="modal-name" style="font-size:17px;font-weight:800;color:#064e3b;line-height:1.35;margin:0 0 6px;">
+              </h5>
+              <p id="modal-description"
+                style="font-size:13px;color:#334155;line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+              </p>
+              <!-- Tab buttons -->
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <button id="as-tab-details-btn" onclick="asSwitchTab('details')"
+                  style="padding:5px 14px;border-radius:20px;border:1.5px solid #f97316;background:#f97316;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Details</button>
+                <button id="as-tab-readiness-btn" onclick="asSwitchTab('readiness')"
+                  style="padding:5px 14px;border-radius:20px;border:1.5px solid #e2e8f0;background:#fff;color:#64748b;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">
+                  <svg width="11" height="11" fill="none" viewBox="0 0 24 24"
+                    style="margin-right:4px;vertical-align:middle;">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                    <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>Readiness
+                </button>
+              </div>
+            </div>
+            <button type="button" data-bs-dismiss="modal"
+              style="width:28px;height:28px;border-radius:50%;border:1.5px solid #e2e8f0;background:#f8fafc;display:grid;place-items:center;cursor:pointer;flex-shrink:0;margin-top:2px;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5"
+                stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- BODY (scrollable) -->
+        <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;">
+          <div id="modal-loader" class="text-center py-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-3 text-secondary fw-semibold">Loading details…</p>
+          </div>
+
+          <!-- Details tab -->
+          <div id="as-tab-details" style="display:none;padding:0 24px 24px;">
+            <div style="padding:16px 0;border-bottom:1px solid #f1f5f9;">
+              <div
+                style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">
+                Benefits</div>
+              <ul id="modal-benefits" class="modal-list"></ul>
+            </div>
+            <div style="padding:16px 0;border-bottom:1px solid #f1f5f9;">
+              <div
+                style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">
+                Eligibility Criteria</div>
+              <ul id="modal-eligibility" class="modal-list"></ul>
+            </div>
+            <div id="modal-exclusions-section" style="display:none;padding:16px 0;border-bottom:1px solid #f1f5f9;">
+              <div
+                style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">
+                Important Exclusions</div>
+              <ul id="modal-exclusions" class="modal-list"></ul>
+            </div>
+            <div id="modal-process-section" style="display:none;padding:16px 0;border-bottom:1px solid #f1f5f9;">
+              <div
+                style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">
+                Application Process</div>
+              <ul id="modal-process" class="modal-list"></ul>
+            </div>
+            <div id="modal-docs-section" style="display:none;padding:16px 0;">
+              <div
+                style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">
+                Documents Required</div>
+              <ul id="modal-docs" class="modal-list"></ul>
+            </div>
+          </div>
+
+          <!-- Readiness tab -->
+          <div id="as-tab-readiness" style="display:none;padding:20px 24px 24px;">
+            <div id="readiness-prompt-as" class="text-center py-4">
+              <i class="fas fa-clipboard-check fa-2x text-primary opacity-50 mb-3"></i>
+              <p class="text-muted mb-3" style="font-size:13.5px;">Analyze your profile against this scheme's
+                requirements.</p>
+              <button id="btn-check-readiness" onclick="auditCurrentScheme()"
+                style="display:inline-flex;align-items:center;gap:7px;padding:8px 20px;border-radius:8px;border:1.5px solid #f97316;background:#f97316;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:inherit;">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                  <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Check My Readiness
+              </button>
+            </div>
+            <div id="readiness-section" style="display:none;">
+              <div id="readiness-details"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div
+          style="padding:12px 24px;background:#fff;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0;">
+          <a id="modal-apply-btn-hidden" href="#" target="_blank" style="display:none;"></a>
+          <button type="button" data-bs-dismiss="modal"
+            style="padding:7px 18px;border-radius:9px;border:1.5px solid #e2e8f0;background:#fff;font-size:13px;font-weight:600;color:#64748b;cursor:pointer;font-family:inherit;">Close</button>
+          <button id="modal-apply-btn"
+            style="padding:7px 20px;border-radius:9px;border:none;background:#f97316;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:inherit;"
+            onclick="openPortalDirect()">
+            View on Official Page
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    #benefitAnalysisModal .modal-dialog{width:calc(100% - 32px);max-width:800px}
+    #benefitAnalysisModal .ym-advisor-card{max-height:calc(100vh - 32px);border-radius:32px!important}
+    #benefitAnalysisModal .ym-advisor-body{padding:22px 32px 28px!important}
+    #benefitAnalysisModal .ym-advisor-brand{margin-bottom:24px}
+    #benefitAnalysisModal .ym-advisor-logo{width:58px;height:56px;margin-bottom:7px;border-radius:15px;font-size:25px}
+    #benefitAnalysisModal .ym-advisor-brand-name{margin-bottom:5px;font-size:14px}
+    #benefitAnalysisModal .ym-advisor-brandline{gap:16px;font-size:12px}
+    #benefitAnalysisModal .ym-advisor-brandline:before,#benefitAnalysisModal .ym-advisor-brandline:after{width:58px}
+    #benefitAnalysisModal .ym-advisor-heading{gap:16px;padding:0 10px;margin-bottom:24px}
+    #benefitAnalysisModal #comp-icon-box{display:grid!important;place-items:center!important;align-self:center;width:72px!important;height:72px!important;flex:0 0 72px;margin:0!important;padding:0!important;line-height:1;border-radius:18px!important}
+    #benefitAnalysisModal #comp-icon{display:block;font-size:34px;line-height:1;margin:0!important}
+    #benefitAnalysisModal .ym-advisor-heading-copy{padding-left:20px}
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-title{font-size:1.55rem!important}
+    #benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle{font-size:1rem}
+    #benefitAnalysisModal .ym-advisor-close{top:18px;right:18px;width:44px;height:44px;font-size:17px}
+    #benefitAnalysisModal #comp-alert-box{gap:14px;padding:14px 18px!important;border-radius:18px!important;margin-bottom:22px!important}
+    #benefitAnalysisModal #comp-alert-icon{width:36px;height:36px;flex-basis:36px;font-size:17px}
+    #benefitAnalysisModal #comp-alert-text-label{font-size:.95rem!important}
+    #benefitAnalysisModal #comp-alt-reason{font-size:.92rem!important}
+    #benefitAnalysisModal .ym-advisor-section-label{margin-bottom:9px;font-size:11px}
+    #benefitAnalysisModal .ym-advisor-comparison{padding:14px!important;border-radius:20px!important;margin-bottom:24px!important}
+    #benefitAnalysisModal .ym-advisor-options{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:10px}
+    #benefitAnalysisModal .ym-advisor-option{min-height:132px;padding:16px;border-radius:18px}
+    #benefitAnalysisModal .ym-advisor-option-label{margin-bottom:11px;font-size:11px}
+    #benefitAnalysisModal .ym-advisor-option-name{font-size:1rem!important}
+    #benefitAnalysisModal .ym-advisor-flow{width:42px;height:42px;font-size:20px}
+    #benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:76px;padding:13px 24px!important;border-radius:21px!important;font-size:1rem!important}
+    @media(max-width:700px){#benefitAnalysisModal .modal-dialog{width:calc(100% - 20px);margin:10px auto}#benefitAnalysisModal .ym-advisor-body{padding:20px 18px 22px!important}#benefitAnalysisModal .ym-advisor-brand{margin-bottom:20px}#benefitAnalysisModal .ym-advisor-heading{gap:11px;padding:0 2px;margin-bottom:20px}#benefitAnalysisModal #comp-icon-box{width:58px!important;height:58px!important;flex-basis:58px}#benefitAnalysisModal #comp-icon{font-size:27px}#benefitAnalysisModal .ym-advisor-heading-copy{padding-left:13px}#benefitAnalysisModal .ym-advisor-heading #comp-main-title{font-size:1.2rem!important}#benefitAnalysisModal .ym-advisor-heading #comp-main-subtitle{font-size:.85rem}#benefitAnalysisModal .ym-advisor-options{grid-template-columns:1fr;gap:7px}#benefitAnalysisModal .ym-advisor-option{min-height:unset;padding:13px}#benefitAnalysisModal .ym-advisor-flow{width:32px;height:32px;font-size:15px}#benefitAnalysisModal #comp-btn-proceed,#benefitAnalysisModal #comp-btn-switch{min-height:62px;padding:12px!important;font-size:.92rem!important}}
+  </style>
+  <!-- Benefit Advisor & Conflict Resolution Modal -->
+  <div class="modal fade" id="benefitAnalysisModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content ym-advisor-card">
+        <div class="modal-body p-4 ym-advisor-body">
+          <button type="button" class="ym-advisor-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+          <div class="ym-advisor-brand">
+            <div class="ym-advisor-logo">YM</div>
+            <div class="ym-advisor-brand-name">YOJANAMITRA</div>
+            <div class="ym-advisor-brandline">SCHEME REVIEW</div>
+          </div>
+          <div class="ym-advisor-heading">
+            <div id="comp-icon-box" class="bg-primary bg-opacity-10 rounded-4 ym-advisor-iconbox">
+              <i id="comp-icon" class="fas fa-balance-scale text-primary"></i>
+            </div>
+            <div class="ym-advisor-heading-copy">
+              <h5 id="comp-main-title" class="fw-bold">Better Value Detected</h5>
+              <p id="comp-main-subtitle" class="text-muted">We found a potentially more beneficial alternative for your profile.</p>
+              <i id="comp-main-icon" class="fas fa-lightbulb" aria-hidden="true" style="display:none"></i>
+            </div>
+          </div>
+
+          <!-- Alert Box -->
+          <div id="comp-alert-box" class="alert alert-info small text-start border-0 shadow-sm mb-3 ym-advisor-alert" role="alert">
+            <div style="display:flex;align-items:start;gap:8px;">
+              <i id="comp-alert-icon" class="fas fa-info-circle me-2 mt-1"></i>
+              <div>
+                <strong id="comp-alert-text-label" style="font-size:0.8rem;">Comparison:</strong>
+                <p id="comp-alt-reason" class="mb-0 mt-1" style="font-size:0.8rem;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scheme Comparison -->
+          <div class="ym-advisor-section-label">SCHEME COMPARISON</div>
+          <div class="ym-advisor-comparison mb-3">
+            <div class="ym-advisor-options">
+              <div class="ym-advisor-option">
+                <span class="ym-advisor-option-label">Your selection</span>
+                <span id="comp-target-name" class="fw-bold ym-advisor-option-name"></span>
+              </div>
+              <div class="ym-advisor-flow"><i class="fas fa-arrow-right"></i></div>
+              <div class="ym-advisor-option recommended">
+                <span id="comp-alt-label" class="ym-advisor-option-label">Recommended</span>
+                <span id="comp-alt-name" class="fw-bold ym-advisor-option-name"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex gap-2 ym-advisor-actions">
+            <button id="comp-btn-switch" class="btn btn-primary flex-fill fw-bold py-2 shadow-sm"
+              style="border-radius:10px;font-size:0.9rem;">
+              Check Recommended
+            </button>
+            <button id="comp-btn-proceed" class="btn btn-outline-secondary flex-fill py-2"
+              style="border-radius:10px;font-size:0.9rem;">
+              Continue with Current
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portal Helper Sidebar -->
+  <div id="portal-helper" class="portal-sidebar shadow-lg border">
+    <div class="p-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 fw-bold text-primary"><i class="fas fa-magic me-2"></i> Portal Helper</h6>
+      <button onclick="togglePortalHelper()" class="btn-close"></button>
+    </div>
+    <div class="p-3">
+      <p class="small text-muted mb-3" style="font-size:0.75rem;">Click any value to copy and paste into the
+        portal.</p>
+      <div id="helper-data-list"></div>
+      <div class="mt-4 pt-3 border-top">
+        <a id="helper-portal-link" href="#" target="_blank"
+          class="btn btn-primary w-100 rounded-pill fw-bold py-2 shadow-sm">
+          Open Official Portal <i class="fas fa-external-link-alt ms-2 small"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- Google Translate -->
+
+
+
+  <!-- YojanaMitra Chatbot -->
+  <div class="chatbot-fab-container">
+    <div class="chatbot-bubble" id="chatbot-bubble" onclick="toggleChat()">
+      <button class="close-btn"
+        onclick="event.stopPropagation(); document.getElementById('chatbot-bubble').style.display='none'">&#x00D7;</button>
+      <h6>Ask YojanaMitra AI</h6>
+      <p>Ask me about schemes you qualify for.</p>
+    </div>
+    <button class="chat-toggle-btn" onclick="toggleChat()" title="Ask YojanaMitra AI">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M5 10a7 7 0 0 1 14 0" stroke="white" stroke-width="1.9" stroke-linecap="round" />
+        <rect x="3" y="10" width="3.5" height="5.5" rx="1.5" fill="white" />
+        <rect x="17.5" y="10" width="3.5" height="5.5" rx="1.5" fill="white" />
+        <path d="M21 16c0 2-1.5 3.5-3.5 3.5H13" stroke="white" stroke-width="1.9" stroke-linecap="round" />
+        <circle cx="12" cy="19.5" r="1.2" fill="white" />
+      </svg>
+    </button>
+  </div>
+  <div id="chatbox" class="chatbox" style="display:none;">
+    <div class="chat-header">
+      <span>YojanaMitra AI</span>
+      <button onclick="toggleChat()">&#x2715;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="message bot">Hello! I'm your official AI assistant. How can I help you navigate government schemes
+        today?</div>
+    </div>
+    <div class="chat-input-area">
+      <div class="input-group">
+        <input type="text" id="chat-input" placeholder="Type your message..."
+          onkeypress="if(event.key==='Enter') sendChatMessage()">
+        <button type="button" onclick="sendChatMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </div>
+      <div style="text-align:center;margin-top:4px;font-size:9px;color:#94a3b8;">Verbatim AI responses may vary. Powered
+        by Gemini.</div>
+    </div>
+  </div>
+  <script>
+    window.toggleChat = function () {
+      var cb = document.getElementById('chatbox');
+      if (!cb) return;
+      cb.style.display = cb.style.display === 'none' ? 'flex' : 'none';
+      if (cb.style.display === 'flex') { var inp = document.getElementById('chat-input'); if (inp) inp.focus(); }
+    };
+    window.sendChatMessage = async function () {
+      var input = document.getElementById('chat-input');
+      var message = input.value.trim();
+      if (!message) return;
+      addChatMsg(message, 'user');
+      input.value = '';
+      var typingId = addTypingMsg();
+      try {
+        var res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: message }) });
+        var data = await res.json();
+        var el = document.getElementById(typingId); if (el) el.remove();
+        addChatMsg(data.response || 'No response.', 'bot');
+      } catch (e) {
+        var el = document.getElementById(typingId); if (el) el.remove();
+        addChatMsg('Error connecting to assistant.', 'bot');
+      }
+    };
+    function addTypingMsg() {
+      var c = document.getElementById('chat-messages'); if (!c) return '';
+      var d = document.createElement('div'); d.className = 'message bot';
+      d.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
+      if (window.YMReasoning && typeof window.YMReasoning.create === 'function') {
+        d.appendChild(window.YMReasoning.create({
+          phrases: [
+            'Reading your profile context',
+            'Searching eligible welfare schemes',
+            'Checking scheme guidelines',
+            'Forming your answer'
+          ],
+          interval: 1700
+        }));
+      } else {
+        d.innerHTML = '<span class="ym-chat-dots"><span></span><span></span><span></span></span>';
+      }
+      c.appendChild(d); c.scrollTop = c.scrollHeight; return d.id;
+    }
+    function addChatMsg(text, sender) {
+      var c = document.getElementById('chat-messages'); if (!c) return;
+      var d = document.createElement('div'); d.className = 'message ' + sender;
+      d.textContent = text; d.id = 'msg-' + Date.now() + Math.random().toString(36).substr(2, 5);
+      c.appendChild(d); c.scrollTop = c.scrollHeight;
+    }
+  </script>
+
+
+  <script>
+    /* ── Translator: Google FAB (matching index.html) ── */
+    function googleTranslateElementInit() { if (window.YMTranslate) window.YMTranslate.init(); }
+    function toggleTranslatePanel(e) {
+      if (e) e.stopPropagation();
+      var panel = document.getElementById('translate-panel');
+      if (panel) panel.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      var wrap = document.querySelector('.translate-wrap');
+      if (wrap && !wrap.contains(e.target)) { var p = document.getElementById('translate-panel'); if (p) p.classList.remove('open'); }
+    });
+    function setLang(lang, el) {
+      document.querySelectorAll('.tp-lang').forEach(function (x) { x.classList.remove('active'); });
+      if (el) el.classList.add('active');
+      var panel = document.getElementById('translate-panel'); if (panel) panel.classList.remove('open');
+      if (window.YMTranslate) window.YMTranslate.set(lang);
+    }
+  </script>
+
+  <script>
+    // Force dark blurred backdrop when Bootstrap modal opens
+    (function () {
+      var style = document.createElement('style');
+      style.textContent = [
+        'div.modal-backdrop { display:block !important; position:fixed !important; inset:0 !important;',
+        'z-index:1040 !important; opacity:1 !important;',
+        'background:rgba(10,15,30,0.65) !important;',
+        'backdrop-filter:blur(7px) !important;',
+        '-webkit-backdrop-filter:blur(7px) !important; }',
+        'div.modal-backdrop.fade { opacity:0 !important; transition:opacity .2s linear !important; }',
+        'div.modal-backdrop.fade.show { opacity:1 !important; }',
+        // 'body.modal-open { background:#f8fafc !important; }'
+      ].join(' ');
+      document.head.appendChild(style);
+
+      // MutationObserver: whenever backdrop div appears, force its inline style too
+      var obs = new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          m.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1 && node.classList && node.classList.contains('modal-backdrop')) {
+              node.style.cssText = [
+                'display:block !important',
+                'position:fixed !important',
+                'inset:0 !important',
+                'z-index:1040 !important',
+                'background:rgba(10,15,30,0.65) !important',
+                'backdrop-filter:blur(7px) !important',
+                '-webkit-backdrop-filter:blur(7px) !important',
+                'opacity:0',
+                'transition:opacity .2s linear'
+              ].join(';');
+              // Force opacity to 1 after a frame so transition fires
+              requestAnimationFrame(function () {
+                node.style.opacity = '1';
+              });
+            }
+          });
+        });
+      });
+      obs.observe(document.body, { childList: true });
+    })();
+  </script>
+  <style>
+    /* ── Light Theme Component Refinements ── */
+    .glass-filter-bar {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .glass-label {
+      color: #64748b;
+    }
+
+    .glass-search-input,
+    .glass-select-trigger {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    .glass-search-input:focus,
+    .glass-select-trigger.open {
+      border-color: var(--accent) !important;
+      background: #fff !important;
+    }
+
+    .glass-dropdown {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .glass-option {
+      color: #334155;
+    }
+
+    .glass-option:hover {
+      background: rgba(249, 115, 22, 0.1);
+      color: #0b1a16;
+    }
+
+    .scheme-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(0, 0, 0, 0.06) !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    .scheme-card:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06) !important;
+      border-color: rgba(249, 115, 22, 0.3) !important;
+    }
+
+    .scheme-card h5 {
+      color: #0f172a !important;
+    }
+
+    .scheme-card .text-muted {
+      color: #64748b !important;
+    }
+
+    .scheme-card .badge {
+      background: rgba(249, 115, 22, 0.08) !important;
+      color: #f97316 !important;
+      border: 1px solid rgba(249, 115, 22, 0.15) !important;
+    }
+
+    .pg-btn {
+      background: #ffffff;
+      border-color: #e2e8f0;
+      color: #374151;
+    }
+
+    .pg-btn:hover:not(.active) {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+  </style>
+
+  <script>
+    /* ── Aurora Background Logic — WebGL2 Port ── */
+    (function () {
+      var ctn = document.getElementById('aurora-mount');
+      if (!ctn) return;
+
+      // Bypass WebGL initialization on mobile screens
+      if (window.innerWidth <= 768) {
+        ctn.style.background = 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)';
+        return;
+      }
+
+      var LIGHT_STOPS = ['#e36802', '#f6f4fa', '#1b990a'];
+      var DARK_STOPS = ['#e36802', '#060607', '#1b990a'];
+      var isDarkInit = (localStorage.getItem('ym_as_theme') || 'dark') !== 'light';
+      var COLOR_STOPS = isDarkInit ? DARK_STOPS : LIGHT_STOPS;
+      var AMPLITUDE = 1.0;
+      var BLEND = 0.82;
+      var SPEED = 1.5;
+
+      var VERT = `#version 300 es
+in vec2 position;
+void main() {
+  gl_Position = vec4(position, 0.0, 1.0);
+}`;
+      var FRAG = `#version 300 es
+precision highp float;
+uniform float uTime;
+uniform float uAmplitude;
+uniform vec3 uColorStops[3];
+uniform vec2 uResolution;
+uniform float uBlend;
+out vec4 fragColor;
+
+vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+float snoise(vec2 v){
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy));
+  vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1; i = mod(i, 289.0);
+  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+  m = m * m; m = m * m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0; vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5); vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+  vec3 g; g.x = a0.x * x0.x + h.x * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec3 rampColor;
+  {
+    float factor = uv.x;
+    vec3 c0 = uColorStops[0]; float p0 = 0.0;
+    vec3 c1 = uColorStops[1]; float p1 = 0.5;
+    vec3 c2 = uColorStops[2]; float p2 = 1.0;
+    if (factor <= p1) { rampColor = mix(c0, c1, (factor - p0) / (p1 - p0)); }
+    else { rampColor = mix(c1, c2, (factor - p1) / (p2 - p1)); }
+  }
+  float height = snoise(vec2(uv.x * 2.0 + uTime * 0.1, uTime * 0.25)) * 0.5 * uAmplitude;
+  height = exp(height);
+  height = (uv.y * 2.0 - height + 0.2);
+  float intensity = 0.6 * height;
+  float midPoint = 0.20;
+  float auroraAlpha = smoothstep(midPoint - uBlend * 0.5, midPoint + uBlend * 0.5, intensity);
+  vec3 auroraColor = intensity * rampColor;
+  fragColor = vec4(rampColor, auroraAlpha);
+}`;
+
+      function hexToRgb(hex) {
+        var r = parseInt(hex.slice(1, 3), 16) / 255;
+        var g = parseInt(hex.slice(3, 5), 16) / 255;
+        var b = parseInt(hex.slice(5, 7), 16) / 255;
+        return [r, g, b];
+      }
+
+      function compileShader(gl, type, src) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, src); gl.compileShader(s);
+        return s;
+      }
+
+      var canvas = document.createElement('canvas');
+      var gl = canvas.getContext('webgl2');
+      if (!gl) return;
+      gl.clearColor(isDarkInit ? 0.024 : 1.0, isDarkInit ? 0.024 : 1.0, isDarkInit ? 0.027 : 1.0, 0.0); gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      ctn.appendChild(canvas);
+
+      var prog = gl.createProgram();
+      gl.attachShader(prog, compileShader(gl, gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, compileShader(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog); gl.useProgram(prog);
+
+      var verts = new Float32Array([-1, -1, 3, -1, -1, 3]);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+      var aPos = gl.getAttribLocation(prog, 'position');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      var uTime = gl.getUniformLocation(prog, 'uTime');
+      var uAmplitude = gl.getUniformLocation(prog, 'uAmplitude');
+      var uBlend = gl.getUniformLocation(prog, 'uBlend');
+      var uRes = gl.getUniformLocation(prog, 'uResolution');
+      var uColors = gl.getUniformLocation(prog, 'uColorStops');
+      var colorData = new Float32Array(COLOR_STOPS.flatMap(hexToRgb));
+      window.setAuroraTheme = function (isDark) {
+        var stops = isDark ? DARK_STOPS : LIGHT_STOPS;
+        colorData = new Float32Array(stops.flatMap(hexToRgb));
+        gl.clearColor(isDark ? 0.024 : 1.0, isDark ? 0.024 : 1.0, isDark ? 0.027 : 1.0, 0.0);
+        gl.useProgram(prog);
+        gl.uniform3fv(uColors, colorData);
+      };
+
+      function resize() {
+        var w = ctn.offsetWidth; var h = ctn.offsetHeight;
+        canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
+      }
+      resize(); window.addEventListener('resize', resize);
+
+      var startTime = performance.now();
+      var lastTime = startTime;
+
+      function render(now) {
+        if (!window.isAnimPaused) {
+          lastTime = now;
+        }
+        var uTimeVal2 = (lastTime) * SPEED * 0.001;
+        gl.uniform1f(uTime, uTimeVal2);
+        gl.uniform1f(uAmplitude, AMPLITUDE);
+        gl.uniform1f(uBlend, BLEND);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform3fv(uColors, colorData);
+        gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        requestAnimationFrame(render);
+      }
+      render(startTime);
+    })();
+  </script>
+  <script>
+    /* Performance Toggle Logic */
+    (function () {
+      const toggle = document.getElementById('perf-motion-toggle');
+      if (!toggle) return;
+
+      function applyState(isPaused) {
+        if (isPaused) {
+          document.body.classList.add('animations-paused');
+          toggle.classList.add('active');
+          toggle.innerHTML = '<i class="fas fa-bolt"></i><span class="util-tooltip">Enable Animations</span>';
+        } else {
+          document.body.classList.remove('animations-paused');
+          toggle.classList.remove('active');
+          toggle.innerHTML = '<i class="fas fa-gauge-high"></i><span class="util-tooltip">Pause Animations</span>';
+        }
+        window.isAnimPaused = isPaused;
+      }
+
+      const saved = localStorage.getItem('animationsPaused') === 'true';
+      applyState(saved);
+
+      toggle.addEventListener('click', () => {
+        const newState = !document.body.classList.contains('animations-paused');
+        localStorage.setItem('animationsPaused', newState);
+        applyState(newState);
+      });
+    })();
+  </script>
+  <!-- ═══════════════════════════════════════════════════════════
+       YojanaMitra — Contextual AI Assistant (Unified Design)
+  ════════════════════════════════════════════════════════════════ -->
+  <link rel="stylesheet" href="css/contextual-ai-unified.css?v=3">
+  <script src="js/contextual-ai-unified.js?v=3"></script>
+  <script src="js/ai_toggle.js?v=3"></script>
+  <script src="js/mobile_menu.js?v=2"></script>
+  <script src="js/ym-chat-theme.js"></script>
+  <script src="js/ym-core.js?v=9"></script>
+  <script src="js/ym-apple-select.js"></script>
+  <script>
+    (function syncAllSchemesAccountAction() {
+      var action = document.getElementById('all-schemes-auth-action');
+      if (!action) return;
+      fetch('/api/user', { credentials: 'include', cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (payload) {
+          var user = payload && (payload.user || (payload.authenticated ? payload : null));
+          if (user && (user.id || user.email || payload.authenticated)) {
+            action.textContent = 'Logout';
+            action.href = '/logout';
+            action.setAttribute('aria-label', 'Log out');
+          } else {
+            action.textContent = 'Login';
+            action.href = 'auth.html#login';
+            action.setAttribute('aria-label', 'Log in');
+          }
+        })
+        .catch(function () { action.textContent = 'Login'; action.href = 'auth.html#login'; });
+    })();
+  </script>
+</body>
+
+</html>

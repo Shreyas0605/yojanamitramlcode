@@ -1,0 +1,597 @@
+e4f971ead44dcfa2c0274d31b078109b06e5f37697afd89e15ebadfef2384ae8
+<!DOCTYPE html>
+<html lang="en">
+  <head><script data-hf-gsap-fallback>
+(function(){
+  var cdnBase="/api/vendor/npm/gsap@3.15.0/dist/";
+  var loaded={};
+  function loadFallback(file){
+    if(loaded[file])return loaded[file];
+    return loaded[file]=new Promise(function(ok,fail){
+      var s=document.createElement("script");
+      s.src=cdnBase+file;s.hfGsapFallback=true;s.onload=ok;s.onerror=fail;
+      document.head.appendChild(s);
+    });
+  }
+  document.addEventListener("error",function(e){
+    var t=e.target;
+    if(!t||t.tagName!=="SCRIPT"||!t.src||t.hfGsapFallback||(t.hasAttribute&&t.hasAttribute("data-hf-gsap-plugin")))return;
+    var m=t.src.match(/gsap[^/]*\/dist\/(.+\.js)/);
+    if(m)loadFallback(m[1]).catch(function(){
+      reportError(new Error("GSAP could not load from "+t.src+" or "+cdnBase+m[1]+", so this preview's animations will not play."));
+    });
+  },true);
+})();
+</script>
+<meta name="hyperframes-gsap-base-url" content="/api/vendor/npm"><meta name="hf-no-path-tween">
+<meta name="hyperframes-studio-preview"><script>(function(){var seen=window.__hfPreviewErrors=[],kinds=window.__hfPreviewErrorKinds=[],known={SyntaxError:1,TypeError:1,ReferenceError:1,RangeError:1},runtime="/api/runtime.js";
+addEventListener("error",function(e){var message=e.message||String(e);seen.push(message);
+if(!document.querySelector('meta[name="hyperframes-preview-for-another-site"]'))try{parent.postMessage({source:"hf-preview",type:"preview-error",message:message},"*")}catch(_){}
+var name=e.error&&e.error.constructor&&e.error.constructor.name,path="";
+try{var url=e.filename&&new URL(e.filename,window.location.href);if(url&&url.origin===window.location.origin)path=url.pathname}catch(_){}
+kinds.push({name:known[name]===1?name:"other",origin:!path?"unknown":path===runtime?"runtime":path.indexOf("/api/projects/")===0?"project":"studio"})});})();</script>
+<script data-hyperframes-preview-runtime="1" src="/api/runtime.js"></script>
+<base href="/api/projects/composition/preview/">
+<script type="importmap">{"imports":{"/":"/api/projects/composition/preview/","/api/projects/composition/preview/":"/api/projects/composition/preview/"}}</script><style data-hyperframes-text-rendering="true">html,body,*{text-rendering:geometricPrecision}</style><script data-hf-after-fonts-fallback="">document.addEventListener("DOMContentLoaded", function () {
+  if (window.__hfAfterFontsClaimed) return;
+  var T = "text/hf-after-fonts";
+  var all = [].slice.call(document.querySelectorAll('script[type="text/hf-after-fonts"], script[type="text/hf-after-fonts+module"]'));
+  if (!all.length) return;
+  console.warn("[hyperframes] the runtime has no web-font gate; composition scripts run without waiting for fonts");
+  var late = function (el) { return el.type !== T || el.matches('[defer][src], [defer][data-hf-inlined-src]'); };
+  var queue = all.filter(function (el) { return !late(el); }).concat(all.filter(late));
+  (function next() {
+    var el = queue.shift();
+    if (!el) return;
+    var s = document.createElement("script");
+    for (var i = 0; i < el.attributes.length; i++) s.setAttribute(el.attributes[i].name, el.attributes[i].value);
+    if (el.type === T) s.removeAttribute("type"); else s.type = "module";
+    s.async = el.hasAttribute("async");
+    s.text = el.text;
+    var waits = s.type !== "module" && s.hasAttribute("src") && !s.async && !s.noModule;
+    if (waits) { s.addEventListener("load", next); s.addEventListener("error", next); }
+    el.replaceWith(s);
+    if (!waits) next();
+  })();
+});
+//# sourceURL=hyperframes://after-fonts-fallback</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>YojanaMitra — Every benefit you’re entitled to</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #000000;
+        --surface: #0a0a0b;
+        --card: #111113;
+        --border: rgba(255, 255, 255, 0.16);
+        --or: #d95814;
+        --or2: #f27a2e;
+        --tx0: #ffffff;
+        --tx2: #d4d4d8;
+        --grt: #6ee7a6;
+        --grbg: #0e2a1b;
+        --amt: #ffc24d;
+        --ambg: #1a1405;
+        --rdt: #ff8a8a;
+        --rdbg: #2a1010;
+        --font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--tx0);
+        font-family: var(--font);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .orange-glow {
+        position: absolute;
+        width: 1120px;
+        height: 1120px;
+        left: 400px;
+        top: -80px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 122, 46, 0.22) 0%, rgba(217, 88, 20, 0.08) 45%, rgba(0, 0, 0, 0) 72%);
+        pointer-events: none;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      .ym-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      }
+
+      /* ── Top Bar ──────────────────────────────────────────────────── */
+      .ym-topbar {
+        position: absolute;
+        top: 60px;
+        left: 96px;
+        right: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .ym-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: #141418;
+        border: 1px solid var(--border);
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .ym-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--or);
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .ym-nav {
+        display: inline-flex;
+        gap: 12px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #141418;
+        border: 1px solid var(--border);
+        font-size: 18px;
+        color: #d4d4d8;
+      }
+
+      .ym-nav-item {
+        padding: 8px 16px;
+        border-radius: 999px;
+      }
+
+      .ym-nav-item.on {
+        background: var(--or);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      /* ── Scene 1: Hook ────────────────────────────────────────────── */
+      .s1-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 180px;
+      }
+
+      .s1-tag {
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: #261409;
+        border: 1px solid var(--or2);
+        color: #ffd9bd;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 28px;
+      }
+
+      .s1-title {
+        font-size: 108px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        max-width: 1260px;
+      }
+
+      .s1-sub {
+        margin-top: 28px;
+        font-size: 34px;
+        font-weight: 500;
+        color: var(--tx2);
+      }
+
+      /* ── Scene 2: Adaptive Questionnaire ──────────────────────────── */
+      .s2-wrap {
+        position: absolute;
+        inset: 110px 140px;
+        display: grid;
+        grid-template-columns: 520px 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .s2-panel {
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .s2-panel h2 {
+        font-size: 40px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .profile-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px;
+        border-radius: 16px;
+        background: #0a0a0b;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 28px;
+        color: #f5f5f7;
+      }
+
+      .chip-ok {
+        color: var(--grt);
+        font-weight: 700;
+      }
+
+      .q-card {
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .q-kicker {
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffd9bd;
+      }
+
+      .q-prompt {
+        font-size: 46px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+
+      .q-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .q-opt {
+        padding: 24px 26px;
+        border-radius: 18px;
+        background: #1a1a1d;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 30px;
+        font-weight: 600;
+        color: #f5f5f7;
+      }
+
+      .q-opt.selected {
+        background: #3d1e0b;
+        border: 2px solid var(--or2);
+        color: #ffffff;
+      }
+
+      /* ── Scene 3: Eligibility Results ─────────────────────────────── */
+      .s3-wrap {
+        position: absolute;
+        inset: 96px 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .s3-header {
+        font-size: 52px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .scheme-list {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .scheme-row {
+        padding: 32px 38px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .scheme-name {
+        font-size: 36px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .scheme-desc {
+        margin-top: 8px;
+        font-size: 28px;
+        color: var(--tx2);
+      }
+
+      .status-pill {
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-size: 28px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .st-eligible {
+        background: var(--grbg);
+        color: var(--grt);
+        border: 1.5px solid #22c55e;
+      }
+
+      .st-possible {
+        background: var(--ambg);
+        color: var(--amt);
+        border: 1.5px solid #f59e0b;
+      }
+
+      .st-not {
+        background: var(--rdbg);
+        color: var(--rdt);
+        border: 1.5px solid #ef4444;
+      }
+
+      /* ── Scene 4: Multilingual & AI Extraction ────────────────────── */
+      .s4-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 180px;
+        gap: 36px;
+      }
+
+      .s4-heading {
+        font-size: 68px;
+        font-weight: 800;
+        line-height: 1.12;
+        color: #ffffff;
+        max-width: 1200px;
+      }
+
+      .lang-row {
+        display: flex;
+        gap: 24px;
+      }
+
+      .lang-pill {
+        padding: 20px 36px;
+        border-radius: 999px;
+        background: #141418;
+        border: 1.5px solid var(--border);
+        font-size: 32px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .lang-pill.active {
+        background: var(--or);
+        border-color: #ffffff;
+      }
+
+      .s4-sub {
+        font-size: 30px;
+        color: var(--tx2);
+      }
+
+      /* ── Scene 5: Outro ───────────────────────────────────────────── */
+      .s5-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 22px;
+      }
+
+      .s5-logo {
+        width: 96px;
+        height: 96px;
+        border-radius: 26px;
+        background: var(--or);
+        display: grid;
+        place-items: center;
+        font-size: 44px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .s5-title {
+        font-size: 112px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+      }
+
+      .s5-tag {
+        font-size: 36px;
+        color: var(--tx2);
+      }
+    </style>
+  
+<meta name="hyperframes-project-signature" content="0791bee8bea80701928e51a7">
+</head>
+  <body>
+    <div data-hf-id="hf-at0g" id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-59l8" class="orange-glow"></div>
+
+      <audio data-hf-render-id="bg-music" data-hf-id="hf-kfbr" id="bg-music" data-start="0" data-duration="20" data-track-index="10" data-volume="0.32" data-fade-in="0.4" data-fade-out="1.8" src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" data-end="20"></audio>
+      <audio data-hf-render-id="sfx-click" data-hf-id="hf-mv5a" id="sfx-click" data-start="6.2" data-duration="0.01" data-track-index="11" data-volume="0.65" src="assets/sfx/interface/click_003.ogg" data-end="6.21"></audio>
+      <audio data-hf-render-id="sfx-verdict" data-hf-id="hf-lkb6" id="sfx-verdict" data-start="8.7" data-duration="0.19" data-track-index="11" data-volume="0.7" src="assets/sfx/impact/impactSoft_medium_001.ogg" data-end="8.889999999999999"></audio>
+      <audio data-hf-render-id="sfx-bong" data-hf-id="hf-5atz" id="sfx-bong" data-start="11.2" data-duration="0.13" data-track-index="11" data-volume="0.65" src="assets/sfx/interface/bong_001.ogg" data-end="11.33"></audio>
+      <audio data-hf-render-id="sfx-outro" data-hf-id="hf-n9g0" id="sfx-outro" data-start="17.3" data-duration="0.6" data-track-index="11" data-volume="0.72" src="assets/sfx/impact/impactBell_heavy_000.ogg" data-end="17.900000000000002"></audio>
+
+      <!-- ── SCENE 1: Hook (0.0s – 3.5s) ── -->
+      <section data-hf-id="hf-djbm" id="scene-1" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+        <div data-hf-id="hf-4ju2" class="ym-topbar" data-layout-ignore="">
+          <div data-hf-id="hf-z1qa" class="ym-brand"><span data-hf-id="hf-cyax" class="ym-mark">YM</span><span data-hf-id="hf-a9g4">YojanaMitra</span></div>
+          <div data-hf-id="hf-r466" class="ym-nav">
+            <span data-hf-id="hf-ti5d" class="ym-nav-item on">Check Eligibility</span>
+            <span data-hf-id="hf-79mg" class="ym-nav-item">All Schemes</span>
+            <span data-hf-id="hf-dl4r" class="ym-nav-item">Dashboard</span>
+          </div>
+        </div>
+        <div data-hf-id="hf-fc2e" class="s1-center">
+          <div data-hf-id="hf-u6mt" class="s1-tag">AI Scheme Eligibility Engine</div>
+          <h1 data-hf-id="hf-xqvg" class="s1-title">Every benefit you’re entitled to.</h1>
+          <p data-hf-id="hf-lpmp" class="s1-sub">Answer only what your profile can’t answer.</p>
+        </div>
+      </section>
+
+      <!-- ── SCENE 2: Adaptive Questionnaire (3.5s – 8.5s) ── -->
+      <section data-hf-id="hf-d72f" id="scene-2" class="clip" data-start="3.5" data-duration="5.0" data-track-index="1">
+        <div data-hf-id="hf-xwl4" class="s2-wrap">
+          <div data-hf-id="hf-8qv1" class="ym-card s2-panel">
+            <h2 data-hf-id="hf-pnpf">Saved Profile</h2>
+            <div data-hf-id="hf-k85a" class="profile-chip"><span data-hf-id="hf-s6lo">State: Karnataka</span><span data-hf-id="hf-co25" class="chip-ok">Known</span></div>
+            <div data-hf-id="hf-uski" class="profile-chip"><span data-hf-id="hf-mmq9">Age: 29 years</span><span data-hf-id="hf-osg1" class="chip-ok">Known</span></div>
+            <div data-hf-id="hf-v6vj" class="profile-chip"><span data-hf-id="hf-m6nj">Occupation: Farmer</span><span data-hf-id="hf-pzd4" class="chip-ok">Known</span></div>
+          </div>
+          <div data-hf-id="hf-nden" class="ym-card q-card">
+            <div data-hf-id="hf-6zl4" class="q-kicker">1 Question Remaining</div>
+            <div data-hf-id="hf-9s19" class="q-prompt">What is your annual household income?</div>
+            <div data-hf-id="hf-vh38" class="q-options">
+              <div data-hf-id="hf-bkr4" class="q-opt">Under ₹1.5 Lakh</div>
+              <div data-hf-id="hf-696u" class="q-opt selected" id="q-chosen">₹1.5 – ₹3.0 Lakh</div>
+              <div data-hf-id="hf-9lxz" class="q-opt">₹3.0 – ₹8.0 Lakh</div>
+              <div data-hf-id="hf-qqq3" class="q-opt">Above ₹8.0 Lakh</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SCENE 3: Eligibility Results (8.5s – 14.0s) ── -->
+      <section data-hf-id="hf-yuxb" id="scene-3" class="clip" data-start="8.5" data-duration="5.5" data-track-index="2">
+        <div data-hf-id="hf-f48b" class="s3-wrap">
+          <div data-hf-id="hf-0xl0" class="s3-header">Scheme Eligibility Report</div>
+          <div data-hf-id="hf-0mh2" class="scheme-list">
+            <div data-hf-id="hf-z7q6" class="ym-card scheme-row s3-row">
+              <div data-hf-id="hf-yeow">
+                <div data-hf-id="hf-nnp9" class="scheme-name">Sample Crop Support Scheme</div>
+                <div data-hf-id="hf-sfgu" class="scheme-desc">All extracted eligibility rules satisfied</div>
+              </div>
+              <span data-hf-id="hf-w38l" class="status-pill st-eligible">Eligible</span>
+            </div>
+            <div data-hf-id="hf-601u" class="ym-card scheme-row s3-row">
+              <div data-hf-id="hf-y7yw">
+                <div data-hf-id="hf-q1w3" class="scheme-name">Sample Solar Pump Subsidy</div>
+                <div data-hf-id="hf-ul5b" class="scheme-desc">1 optional land document needed</div>
+              </div>
+              <span data-hf-id="hf-r852" class="status-pill st-possible">Possibly Eligible</span>
+            </div>
+            <div data-hf-id="hf-6ecv" class="ym-card scheme-row s3-row">
+              <div data-hf-id="hf-x11t">
+                <div data-hf-id="hf-pp9w" class="scheme-name">Sample Urban Housing Grant</div>
+                <div data-hf-id="hf-01e3" class="scheme-desc">Rural residency outside scheme rule</div>
+              </div>
+              <span data-hf-id="hf-t1d0" class="status-pill st-not">Not Eligible</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SCENE 4: Multilingual & AI Extraction (14.0s – 17.2s) ── -->
+      <section data-hf-id="hf-l0nk" id="scene-4" class="clip" data-start="14.0" data-duration="3.2" data-track-index="3">
+        <div data-hf-id="hf-fskh" class="s4-center">
+          <h2 data-hf-id="hf-jqxk" class="s4-heading">Watch how YojanaMitra works in your preferred language</h2>
+          <div data-hf-id="hf-b97f" class="lang-row">
+            <span data-hf-id="hf-vrv1" class="lang-pill active">English</span>
+            <span data-hf-id="hf-bnsa" class="lang-pill">हिन्दी</span>
+            <span data-hf-id="hf-czpa" class="lang-pill">ಕನ್ನಡ</span>
+            <span data-hf-id="hf-crkk" class="lang-pill">తెలుగు</span>
+          </div>
+          <p data-hf-id="hf-qh1v" class="s4-sub">Rules extracted once. Zero redundant questions.</p>
+        </div>
+      </section>
+
+      <!-- ── SCENE 5: Outro Lockup (17.2s – 20.0s) ── -->
+      <section data-hf-id="hf-uitq" id="scene-5" class="clip" data-start="17.2" data-duration="2.8" data-track-index="4">
+        <div data-hf-id="hf-zzsa" class="s5-center">
+          <div data-hf-id="hf-gv1n" class="s5-logo" data-layout-ignore="">YM</div>
+          <div data-hf-id="hf-5l8k" class="s5-title">YojanaMitra</div>
+          <div data-hf-id="hf-xjcg" class="s5-tag">Every benefit you’re entitled to.</div>
+        </div>
+      </section>
+    </div>
+
+    
+  <script type="text/hf-after-fonts">window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.to(".orange-glow", { scale: 1.08, opacity: 0.9, duration: 2.5, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0);
+
+                                                   
+      tl.fromTo(".s1-title", { opacity: 1, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0);
+      tl.to("#scene-1", { opacity: 0, duration: 0.35, ease: "power2.in" }, 3.15);
+
+                              
+      tl.fromTo("#scene-2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 3.5);
+      tl.fromTo(".profile-chip", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.35, ease: "power2.out" }, 3.7);
+      tl.fromTo("#q-chosen", { scale: 0.97 }, { scale: 1.02, duration: 0.25, ease: "back.out(2)" }, 6.2);
+      tl.to("#scene-2", { opacity: 0, duration: 0.35, ease: "power2.in" }, 8.15);
+
+                               
+      tl.fromTo("#scene-3", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 8.5);
+      tl.fromTo(".s3-row", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.65, ease: "power3.out" }, 8.7);
+      tl.to("#scene-3", { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.65);
+
+                                
+      tl.fromTo("#scene-4", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 14.0);
+      tl.fromTo(".lang-pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.25, ease: "power2.out" }, 14.3);
+      tl.to("#scene-4", { opacity: 0, duration: 0.35, ease: "power2.in" }, 16.85);
+
+                                
+      tl.fromTo("#scene-5", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 17.2);
+      tl.fromTo(".s5-title", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 17.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);</script></body>
+</html>

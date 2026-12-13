@@ -1,0 +1,816 @@
+{
+ "scheme_id": 2829,
+ "scheme_name": "ICSSR International Collaboration",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be an Indian citizen.",
+   "source_start": 3,
+   "source_end": 43,
+   "statement_ids": [
+    "S12"
+   ],
+   "condition_text": "The applicant is an Indian citizen.",
+   "attribute_key": "is_citizen",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches Indian citizen requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Faculties with regular service having a PhD degree are eligible to apply.",
+   "source_start": 47,
+   "source_end": 120,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The applicant is a faculty with regular service.",
+   "attribute_key": "new:is_faculty_with_regular_service",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute for faculty regular service; proposed as a general boolean concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Faculties with regular service having a PhD degree are eligible to apply.",
+   "source_start": 47,
+   "source_end": 120,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "The applicant holds a PhD degree.",
+   "attribute_key": "education_level",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches PhD degree requirement.",
+   "operator": "equals",
+   "value": "doctorate",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "PhD/PDF scholars in the advanced stage of their research are eligible.",
+   "source_start": 125,
+   "source_end": 195,
+   "statement_ids": [
+    "S14"
+   ],
+   "condition_text": "The applicant is a PhD or PDF scholar in the advanced stage of research.",
+   "attribute_key": "x_is_phd_or_pdf_scholar_in_advanced_stage",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "a No Objection Certificate (s) from the second author(s) is must.",
+   "source_start": 277,
+   "source_end": 342,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "If the paper is co-authored, the applicant has a No Objection Certificate from the second author(s).",
+   "attribute_key": "x_has_noc_from_second_authors_if_co_authored",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Must be affiliated public funded Universities / Deemed-to-be-Universities/Colleges, Institutes of National Importance as defined by MoE / UGC, and ICSSR Research Institutes/Recognized Institutes",
+   "source_start": 347,
+   "source_end": 541,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The applicant is affiliated with public funded Universities / Deemed-to-be-Universities/Colleges, Institutes of National Importance as defined by MoE / UGC, and ICSSR Research Institutes/Recognized Institutes.",
+   "attribute_key": "x_affiliated_with_public_funded_indian_institution",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "Scholars, who have been invited for poster presentation or chair a session or chosen as    conveners/rapporteurs or invited to attend a workshop/training/refresher/summer/winter course are not eligible.",
+   "source_start": 59,
+   "source_end": 261,
+   "statement_ids": [
+    "S19"
+   ],
+   "condition_text": "The applicant has been invited for poster presentation or chair a session or chosen as conveners/rapporteurs or invited to attend a workshop/training/refresher/summer/winter course.",
+   "attribute_key": "x_is_invited_for_ineligible_purpose",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "priority",
+   "source_section": "description",
+   "source_text": "Invitation received from global subject associations/reputed international organisations/universities are given preference.",
+   "source_start": 449,
+   "source_end": 572,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "Invitation received from global subject associations, reputed international organisations, or universities is given preference.",
+   "attribute_key": "new:invitation_preference_source",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for preference based on the source of an invitation; this is a distinct priority concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "priority",
+   "source_section": "eligibility",
+   "source_text": "If the paper is co-authored, priority will be given to the first author.",
+   "source_start": 200,
+   "source_end": 272,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "If the paper is co-authored, priority is given to the first author.",
+   "attribute_key": "new:is_first_author_if_co_authored",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute exists for first-author priority in co-authored papers; this is a distinct priority concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C10",
+   "condition_type": "inclusion",
+   "source_section": "description",
+   "source_text": "invited to contribute and present papers at International Conference abroad",
+   "source_start": 372,
+   "source_end": 447,
+   "statement_ids": [
+    "S2"
+   ],
+   "condition_text": "The applicant has been invited to contribute and present papers at an International Conference abroad.",
+   "attribute_key": "new:invited_to_present_paper_at_international_conference_abroad",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard or custom attribute exactly matches being invited to present a paper at an international conference abroad. x_is_invited_for_ineligible_purpose covers ineligible purposes (poster, chair, workshop, etc.), which is distinct.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  },
+  {
+   "condition_id": "C11",
+   "condition_type": "exception",
+   "source_section": "description",
+   "source_text": "faculties belonging to SC/ST, Persons with Benchmark Disability and Doctoral/Post-Doctoral scholars (without pay protection) will be considered for full financial assistance",
+   "source_start": 1216,
+   "source_end": 1389,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicants belonging to SC/ST, Persons with Benchmark Disability, or Doctoral/Post-Doctoral scholars without pay protection are considered for full financial assistance.",
+   "attribute_key": "new:considered_for_full_financial_assistance",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute captures the exception for full financial assistance based on social category, disability, or scholar status without pay protection. social_category and is_disabled cover parts but not the combined exception status for full assistance.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": null,
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": true
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C7"
+     }
+    ]
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C10"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:is_faculty_with_regular_service",
+   "display_name": "Faculty with regular service",
+   "definition": "Whether the applicant holds a regular service position as a faculty member.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "regular faculty",
+    "permanent faculty"
+   ],
+   "related_but_distinct": [
+    "x_holds_regular_academic_research_position_in_recognized_indian_institution"
+   ],
+   "verification": "Service certificate or appointment order from the institution.",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    2829
+   ],
+   "source_evidence": [
+    "Faculties with regular service having a PhD degree are eligible to apply."
+   ]
+  },
+  {
+   "key": "new:invitation_preference_source",
+   "display_name": "Invitation preference source",
+   "definition": "Whether the applicant's invitation is from a global subject association, reputed international organisation, or university, which confers selection preference.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "preferred invitation source",
+    "preferred inviter"
+   ],
+   "related_but_distinct": [
+    "x_is_invited_for_ineligible_purpose",
+    "x_has_paper_acceptance_evidence"
+   ],
+   "verification": "Invitation letter from the global subject association, reputed international organisation, or university.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2829
+   ],
+   "source_evidence": [
+    "Invitation received from global subject associations/reputed international organisations/universities are given preference."
+   ]
+  },
+  {
+   "key": "new:is_first_author_if_co_authored",
+   "display_name": "Is first author if co-authored",
+   "definition": "Whether the applicant is the first author of a co-authored paper, which confers selection priority.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "first author priority",
+    "lead author preference"
+   ],
+   "related_but_distinct": [
+    "x_has_noc_from_second_authors_if_co_authored"
+   ],
+   "verification": "Co-authored paper listing showing the applicant as first author.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2829
+   ],
+   "source_evidence": [
+    "If the paper is co-authored, priority will be given to the first author."
+   ]
+  },
+  {
+   "key": "new:invited_to_present_paper_at_international_conference_abroad",
+   "display_name": "Invited to present paper at international conference abroad",
+   "definition": "The applicant has received an invitation to contribute and present a paper at an International Conference held abroad.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "invited to contribute and present papers at International Conference abroad"
+   ],
+   "related_but_distinct": [
+    "x_is_invited_for_ineligible_purpose"
+   ],
+   "verification": "Invitation letter from the conference organiser",
+   "confidence": 0.95,
+   "source_scheme_ids": [
+    2829
+   ],
+   "source_evidence": [
+    "invited to contribute and present papers at International Conference abroad"
+   ]
+  },
+  {
+   "key": "new:considered_for_full_financial_assistance",
+   "display_name": "Considered for full financial assistance",
+   "definition": "The applicant belongs to a category (SC/ST, Person with Benchmark Disability, or Doctoral/Post-Doctoral scholar without pay protection) that is considered for full financial assistance under the scheme.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "eligible for full financial assistance",
+    "full financial assistance"
+   ],
+   "related_but_distinct": [
+    "social_category",
+    "is_disabled",
+    "x_is_phd_or_pdf_scholar_in_advanced_stage"
+   ],
+   "verification": "Caste certificate, disability certificate, or scholar status documentation",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    2829
+   ],
+   "source_evidence": [
+    "faculties belonging to SC/ST, Persons with Benchmark Disability and Doctoral/Post-Doctoral scholars (without pay protection) will be considered for full financial assistance"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C7"
+ ],
+ "exceptions": [
+  "C11"
+ ],
+ "priorities": [
+  "C8",
+  "C9"
+ ],
+ "documents": [
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "text": "No Objection Certificate (s) from the second author(s)"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "original boarding pass, attendance certificate, statement of expenditure and a brief report on the Seminar/Conference/ Workshop/Proceedings"
+  }
+ ],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Airfare – As per actuals"
+  },
+  {
+   "statement_ids": [
+    "S21"
+   ],
+   "text": "Visa fee - As per actuals"
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Travel Insurance - As per actuals"
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Registration Fee – up to US$200"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Maintenance – As per the Ministry of External Affairs notifications"
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "text": "Submit original boarding pass, attendance certificate, statement of expenditure and a brief report on the Seminar/Conference/ Workshop/Proceedings for reimbursement."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "priority",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "application_instruction",
+  "S8": "benefit",
+  "S9": "benefit",
+  "S10": "post_approval_obligation",
+  "S11": "description",
+  "S12": "eligibility_condition",
+  "S13": "eligibility_condition",
+  "S14": "eligibility_condition",
+  "S15": "priority",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "exclusion",
+  "S19": "exclusion",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "Circular exclusion referencing 'edibility criteria' without specifying disqualifying conditions."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C8: added by the gap review (labelled as a condition but uncited)",
+   "C9: added by the gap review (labelled as a condition but uncited)",
+   "C10: added by the gap review (independent reviewer found a requirement)",
+   "C11: added by the gap review (independent reviewer found a requirement)",
+   "C11 (exception) is not placed in the logic tree"
+  ],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S3",
+     "S5",
+     "S6",
+     "S15",
+     "S18"
+    ],
+    "findings": [
+     {
+      "statement_id": "S3",
+      "verdict": "missing_condition",
+      "explanation": "States a preference for invitations from global subject associations/reputed international organisations/universities, which is a priority condition not covered by any extracted condition (C7 covers invitation types but not the preference)."
+     },
+     {
+      "statement_id": "S5",
+      "verdict": "already_covered",
+      "explanation": "Covered by C2 (faculty with regular service), C3 (PhD degree), and C6 (affiliation with eligible institutions)."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "already_covered",
+      "explanation": "Covered by C4 (PhD/PDF scholar in advanced stage of research)."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "missing_condition",
+      "explanation": "States a priority condition (first author gets priority for co-authored papers) not covered by any extracted condition."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "not_a_condition",
+      "explanation": "A generic meta-statement excluding those who do not fulfil eligibility criteria; it does not state a specific disqualifying property and is not an independently checkable condition."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S2",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9",
+     "S18"
+    ],
+    "findings": [
+     {
+      "statement_id": "S2",
+      "verdict": "missing_condition",
+      "explanation": "S2 states that financial assistance is provided to Indian scholars invited to contribute and present papers at an International Conference abroad. This is an eligibility condition (invited to contribute and present papers at an International Conference abroad) that is not covered by any extracted condition. C7 covers invitations for poster presentation, chairing sessions, workshops, etc., but not paper presentation at an International Conference abroad. C1 covers Indian citizenship but not the invitation purpose. New condition C10 is proposed for the invitation purpose, and C11 for Indian citizenship (already covered by C1 but S2 is a separate statement; however C1 already covers citizenship so only C10 is new for the invitation aspect). Actually C1 covers Indian citizen from S12, so S2's Indian scholar aspect is covered. The missing part is the invitation to contribute and present papers at International Conference abroad. New condition C10 covers this. New custom attribute proposal for invited_to_present_paper_at_international_conference_abroad is needed as no standard or custom attribute matches exactly. New condition C10: type inclusion, statement_ids [S2], evidence_quote \"invited to contribute and present papers at International Conference abroad\", condition_text \"The applicant has been invited to contribute and present papers at an International Conference abroad.\", attribute_key new:invited_to_present_paper_at_international_conference_abroad, operator is_true, value true, applies_to applicant, confidence 0.95, ambiguity null. New custom attribute proposal key new:invited_to_present_paper_at_international_conference_abroad, display_name \"Invited to present paper at international conference abroad\", definition \"The applicant has received an invitation to contribute and present a paper at an International Conference held abroad.\", data_type boolean, values [], unit null, synonyms [\"invited to contribute and present papers at International Conference abroad\"], related_but_distinct [\"x_is_invited_for_ineligible_purpose\"], verification \"Invitation letter from the conference organiser\", confidence 0.95. New conditions list: [C10]. New custom attribute proposals: [proposal for new:invited_to_present_paper_at_international_conference_abroad]."
+     },
+     {
+      "statement_id": "S5",
+      "verdict": "already_covered",
+      "explanation": "S5 states faculties with regular service in public funded Universities / Deemed-to-be-Universities/Colleges, Institutes of National Importance as defined by MoE / UGC, and ICSSR Research Institutes/Recognized Institutes having a PhD degree are eligible to apply. This is covered by C2 (faculty with regular service), C3 (holds a PhD degree), and C6 (affiliated with eligible institutions). All components are already extracted."
+     },
+     {
+      "statement_id": "S6",
+      "verdict": "already_covered",
+      "explanation": "S6 states PhD/PDF scholars in the advanced stage of their research are also eligible. This is covered by C4 (PhD or PDF scholar in advanced stage of research)."
+     },
+     {
+      "statement_id": "S7",
+      "verdict": "not_a_condition",
+      "explanation": "S7 states applications shall be accepted at least three months before the due date of the Seminar/Conference. This is an application instruction/timing rule, not an eligibility condition about who may apply."
+     },
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "S8 states faculties will be eligible for financial assistance up to 50% of the total cost of visit. This is a benefit/coverage rule, not an eligibility condition."
+     },
+     {
+      "statement_id": "S9",
+      "verdict": "missing_condition",
+      "explanation": "S9 states faculties belonging to SC/ST, Persons with Benchmark Disability and Doctoral/Post-Doctoral scholars (without pay protection) will be considered for full financial assistance. This is an exception condition that modifies the benefit level (full financial assistance) for specific categories. No extracted condition captures this exception. New condition C11 is proposed for SC/ST or Persons with Benchmark Disability or Doctoral/Post-Doctoral scholars without pay protection being considered for full financial assistance. However, per rules, exceptions modify another condition; here it modifies benefit level. Since the task is about eligibility/exclusion/exception/priority conditions missed, and S9 is an exception regarding financial assistance level, it should be captured as an exception condition. New condition C11: type exception, statement_ids [S9], evidence_quote \"faculties belonging to SC/ST, Persons with Benchmark Disability and Doctoral/Post-Doctoral scholars (without pay protection) will be considered for full financial assistance\", condition_text \"Applicants belonging to SC/ST, Persons with Benchmark Disability, or Doctoral/Post-Doctoral scholars without pay protection are considered for full financial assistance.\", attribute_key new:considered_for_full_financial_assistance, operator is_true, value true, applies_to applicant, confidence 0.9, ambiguity null. New custom attribute proposal for new:considered_for_full_financial_assistance. New conditions list: [C11]. New custom attribute proposals: [proposal for new:considered_for_full_financial_assistance]. Note: SC/ST and disability are partially covered by standard attributes social_category and is_disabled, but the combination with full financial assistance exception is not captured. The attribute should capture the exception status."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "already_covered",
+      "explanation": "S18 states those who are not fulfilling the eligibility criteria are excluded. This is a meta-exclusion that is inherently covered by the logic structure (NOT of all eligibility conditions). No separate condition is needed."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 18,
+   "omitted": [
+    "S2",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S18"
+   ],
+   "omitted_after_gap": [
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S18"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "not used: 1 condition(s) not placed",
+  "label_counts": {
+   "description": 4,
+   "priority": 2,
+   "eligibility_condition": 7,
+   "application_instruction": 13,
+   "benefit": 7,
+   "post_approval_obligation": 1,
+   "exclusion": 2
+  }
+ },
+ "coverage": {
+  "statements": 36,
+  "classified": 36,
+  "condition_statements": 11,
+  "condition_statements_cited": 8,
+  "unresolved_items": 6
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 2829,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:23:51",
+    "ok": true,
+    "input_tokens": 6672,
+    "output_tokens": 2275,
+    "latency_s": 16.21,
+    "attempts": 2,
+    "raw": "2829_extraction_1796205252466.json"
+   },
+   {
+    "scheme_id": 2829,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:24:12",
+    "ok": true,
+    "input_tokens": 7073,
+    "output_tokens": 883,
+    "latency_s": 7.81,
+    "attempts": 2,
+    "raw": "2829_gap_review_1796205266285.json"
+   },
+   {
+    "scheme_id": 2829,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T15:24:26",
+    "ok": true,
+    "input_tokens": 1135,
+    "output_tokens": 796,
+    "latency_s": 13.72,
+    "attempts": 1,
+    "raw": "2829_blind_review_1796205280007.json"
+   },
+   {
+    "scheme_id": 2829,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:24:40",
+    "ok": true,
+    "input_tokens": 7205,
+    "output_tokens": 2002,
+    "latency_s": 13.41,
+    "attempts": 1,
+    "raw": "2829_gap_review_1796205293418.json"
+   },
+   {
+    "scheme_id": 2829,
+    "purpose": "logic_reconstruction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T15:24:53",
+    "ok": true,
+    "input_tokens": 1642,
+    "output_tokens": 132,
+    "latency_s": 1.63,
+    "attempts": 2,
+    "raw": "2829_logic_reconstruction_1796205301089.json"
+   }
+  ],
+  "input_tokens": 23727,
+  "output_tokens": 6088,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1583,
+  "target_audience": 48,
+  "eligibility": 541,
+  "exclusions": 262,
+  "benefits": 200,
+  "application_process": 620
+ }
+}

@@ -1,0 +1,1 @@
+{"prompt_chars": 8655, "response": "{\"logic_nodes\": [{\"node_id\": \"N1\", \"op\": \"OR\", \"children\": [\"N2\", \"N3\", \"C10\"]}, {\"node_id\": \"N2\", \"op\": \"AND\", \"children\": [\"C1\", \"C2\", \"C3\", \"C4\"]}, {\"node_id\": \"N3\", \"op\": \"AND\", \"children\": [\"C5\", \"C6\", \"C7\", \"C8\"]}], \"logic_root\": \"N1\"}"}

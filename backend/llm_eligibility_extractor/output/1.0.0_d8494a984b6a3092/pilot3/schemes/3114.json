@@ -1,0 +1,478 @@
+{
+ "scheme_id": 3114,
+ "scheme_name": "Asangathit Karmakaar Mrtyu Evan Divyaang Sahaayata Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "between the ages of 18 and 60",
+   "source_start": 31,
+   "source_end": 60,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Unorganized worker age is between 18 and 60 years inclusive",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute matches concept, unit and data type exactly.",
+   "operator": "between",
+   "value": [
+    18,
+    60
+   ],
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Unorganized workers",
+   "source_start": 3,
+   "source_end": 22,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "Applicant is an unorganized worker",
+   "attribute_key": "occupation",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard occupation attribute includes fisherman and other unorganized work; exact concept is unorganized worker.",
+   "operator": "equals",
+   "value": "unorganized_worker",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": "The scheme text does not define 'unorganized worker' or list qualifying occupations.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "registered as beneficiaries under Section 10 (3) of the Act",
+   "source_start": 106,
+   "source_end": 165,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Unorganized worker is registered as a beneficiary under Section 10(3) of the Act",
+   "attribute_key": "new:registered_under_section_10_3_of_the_act",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers registration under a specific Act section; this is a distinct boolean eligibility fact.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death due to suicide, drug or substance abuse",
+   "source_start": 217,
+   "source_end": 262,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Death of the registered worker is due to suicide, drug or substance abuse",
+   "attribute_key": "new:death_cause",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers cause of death; this is a distinct enum attribute for exclusion logic.",
+   "operator": "in",
+   "value": [
+    "suicide",
+    "drug_or_substance_abuse"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "death due to fighting with each other with the intent to commit a crime",
+   "source_start": 267,
+   "source_end": 338,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Death of the registered worker is due to fighting with each other with the intent to commit a crime",
+   "attribute_key": "new:death_cause",
+   "attribute_status": "proposed",
+   "attribute_reason": "Same death cause attribute as C4; different value representing crime-related fighting.",
+   "operator": "in",
+   "value": [
+    "fighting_with_intent_to_commit_crime"
+   ],
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Benefits will be given only on the death of the registered worker and not on the death or accident of a family member",
+   "source_start": 343,
+   "source_end": 460,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Claim is for death or accident of a family member rather than death of the registered worker",
+   "attribute_key": "x_claim_for_death_of_family_member",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry attribute matches this exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "Beneficiaries who have benefited from the Financial Assistance and Rehabilitation Assistance Scheme for unorganized workers suffering from silicosis run by the Board",
+   "source_start": 465,
+   "source_end": 630,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant has already benefited from the Financial Assistance and Rehabilitation Assistance Scheme for unorganized workers suffering from silicosis run by the Board",
+   "attribute_key": "x_already_benefited_silicosis_scheme",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact custom registry attribute matches this exclusion concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "node_id": "N2_any",
+      "op": "OR",
+      "children": [
+       {
+        "condition_id": "C4"
+       },
+       {
+        "condition_id": "C5"
+       },
+       {
+        "condition_id": "C6"
+       },
+       {
+        "condition_id": "C7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:registered_under_section_10_3_of_the_act",
+   "display_name": "Registered under Section 10(3) of the Act",
+   "definition": "Whether the unorganized worker is registered as a beneficiary under Section 10(3) of the relevant Act.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "registered as beneficiary under Section 10 (3) of the Act"
+   ],
+   "related_but_distinct": [
+    "is_registered_unorganized_worker",
+    "has_aadhaar"
+   ],
+   "verification": "Registration certificate or record from Chhattisgarh Unorganized Workers State Social Security Board",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "registered as beneficiaries under Section 10 (3) of the Act"
+   ]
+  },
+  {
+   "key": "new:death_cause",
+   "display_name": "Cause of death of registered worker",
+   "definition": "The cause of death of the registered unorganized worker, used to determine whether the death is excluded from assistance.",
+   "data_type": "enum",
+   "values": [
+    "suicide",
+    "drug_or_substance_abuse",
+    "fighting_with_intent_to_commit_crime",
+    "other"
+   ],
+   "unit": null,
+   "synonyms": [
+    "death due to",
+    "cause of death"
+   ],
+   "related_but_distinct": [
+    "x_death_due_to_suicide",
+    "x_death_due_to_accident",
+    "x_death_due_to_natural_cause_or_suicide"
+   ],
+   "verification": "Death certificate or medical/legal report",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    3114
+   ],
+   "source_evidence": [
+    "death due to suicide, drug or substance abuse",
+    "death due to fighting with each other with the intent to commit a crime"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C4",
+  "C5",
+  "C6",
+  "C7"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "On Death ₹ 1,00,000/-; Permanent Disability ₹ 50,000/-"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "exclusion",
+  "S7": "exclusion",
+  "S8": "exclusion",
+  "S9": "benefit",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "reason": "Wording 'must be between the ages of 18 and 60 are eligible' is grammatically unclear; interpreted as age between 18 and 60 inclusive."
+  },
+  {
+   "statement_ids": [
+    "S5"
+   ],
+   "reason": "'Section 10 (3) of the Act' does not name the Act; cannot verify which Act or registration authority is meant."
+  },
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "reason": "'fighting with each other with the intent to commit a crime' is vague; unclear whether the worker must be a participant or merely present."
+  },
+  {
+   "statement_ids": [
+    "S7"
+   ],
+   "reason": "Unclear whether 'death or accident of a family member' excludes all family-member accidents or only death claims for family members."
+  },
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "Unclear whether 'benefited from' means any benefit received or only full/final settlement under the silicosis scheme."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "C2: value(s) ['unorganized_worker'] not allowed for occupation",
+   "C3: value encoded in attribute name 'new:registered_under_section_10_3_of_the_act' (use a general attribute + value)"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 3,
+   "eligibility_condition": 2,
+   "exclusion": 3,
+   "benefit": 1,
+   "application_instruction": 54
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 63,
+  "classified": 63,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 5
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3114,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:22:59",
+    "ok": true,
+    "input_tokens": 6681,
+    "output_tokens": 2908,
+    "latency_s": 23.74,
+    "attempts": 1,
+    "raw": "3114_extraction_1796201603214.json"
+   },
+   {
+    "scheme_id": 3114,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:23:23",
+    "ok": true,
+    "input_tokens": 2545,
+    "output_tokens": 13,
+    "latency_s": 0.58,
+    "attempts": 2,
+    "raw": "3114_independent_review_1796201606799.json"
+   }
+  ],
+  "input_tokens": 9226,
+  "output_tokens": 2921,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 288,
+  "target_audience": 40,
+  "eligibility": 652,
+  "benefits": 87,
+  "application_process": 2564
+ }
+}

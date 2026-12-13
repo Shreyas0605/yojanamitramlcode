@@ -1,0 +1,418 @@
+{
+ "scheme_id": 3264,
+ "scheme_name": "Skill Development and Training of Candidates in Technical Textiles",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant must be an Indian citizen",
+   "source_start": 3,
+   "source_end": 42,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The applicant is an Indian citizen",
+   "attribute_key": "is_citizen",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches Indian citizen requirement.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "at least 17 years of age",
+   "source_start": 47,
+   "source_end": 71,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "The applicant's age is at least 17 years",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches age in years.",
+   "operator": "greater_than_or_equal",
+   "value": 17,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "an unskilled worker or a professional seeking upskilling or reskilling",
+   "source_start": 97,
+   "source_end": 167,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "The applicant is an unskilled worker or a professional seeking upskilling or reskilling",
+   "attribute_key": "x_is_unskilled_worker_or_professional_seeking_upskilling_reskilling",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "an undergraduate student or a personnel working in technical textile fields",
+   "source_start": 193,
+   "source_end": 268,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "The applicant is an undergraduate student or a personnel working in technical textile fields",
+   "attribute_key": "x_is_undergraduate_student_or_personnel_in_technical_textiles",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom attribute exactly matches this concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The agency can be a Training and Research Agency (TRA), Center of Excellence, Ministry of Textiles body, or public academic institution.",
+   "source_start": 435,
+   "source_end": 571,
+   "statement_ids": [
+    "S20"
+   ],
+   "condition_text": "The implementing agency is a Training and Research Agency (TRA), Center of Excellence, Ministry of Textiles body, or public academic institution.",
+   "attribute_key": "x_is_implementing_agency",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom attribute exactly matches eligible implementing agency types.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "an industry association, textile company, export council, or other related eligible organization.",
+   "source_start": 598,
+   "source_end": 695,
+   "statement_ids": [
+    "S21"
+   ],
+   "condition_text": "The implementing agency is an industry association, textile company, export council, or other related eligible organization.",
+   "attribute_key": "x_is_implementing_agency",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom attribute exactly matches eligible implementing agency types.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "organisation",
+   "time_reference": null,
+   "logic_group_id": "N3",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "OR",
+  "children": [
+   {
+    "node_id": "N2",
+    "op": "AND",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     },
+     {
+      "condition_id": "C4"
+     }
+    ]
+   },
+   {
+    "node_id": "N3",
+    "op": "AND",
+    "children": [
+     {
+      "condition_id": "C5"
+     },
+     {
+      "condition_id": "C6"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S32"
+   ],
+   "text": "Interested agencies submit Application (Annexure-III) and Letter of Empanelment (Annexure-II) via email to dmd.nttm-textiles@nic.in"
+  },
+  {
+   "statement_ids": [
+    "S35"
+   ],
+   "text": "Empaneled agencies submit detailed proposals including training program overview, location, curriculum, batch size, target beneficiaries, trainee contributions, and funding requested."
+  },
+  {
+   "statement_ids": [
+    "S37"
+   ],
+   "text": "Certification from at least 5 industry partners is required for course development."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "Joint Funding: Training cost is shared between the Ministry of Textiles and the trainee. Financial Support: Reduces the training cost burden for trainees. Standardised Programs: Ensures quality training following the Common Norms for Skill Development Schemes."
+  },
+  {
+   "statement_ids": [
+    "S23"
+   ],
+   "text": "Ministry Contribution: Covers expenses like:"
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Mobilisation of candidates"
+  },
+  {
+   "statement_ids": [
+    "S25"
+   ],
+   "text": "Curriculum development"
+  },
+  {
+   "statement_ids": [
+    "S26"
+   ],
+   "text": "Trainers' training"
+  },
+  {
+   "statement_ids": [
+    "S27"
+   ],
+   "text": "Equipment and teaching aids"
+  },
+  {
+   "statement_ids": [
+    "S28"
+   ],
+   "text": "Raw materials"
+  },
+  {
+   "statement_ids": [
+    "S29"
+   ],
+   "text": "Assessment costs"
+  },
+  {
+   "statement_ids": [
+    "S30"
+   ],
+   "text": "Salary of trainers"
+  },
+  {
+   "statement_ids": [
+    "S31"
+   ],
+   "text": "Other components as per standard skill development norms"
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "description",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "ambiguous",
+  "S19": "description",
+  "S20": "eligibility_condition",
+  "S21": "eligibility_condition",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "benefit",
+  "S30": "benefit",
+  "S31": "benefit",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "statement labelled ambiguous"
+  },
+  {
+   "statement_ids": [
+    "S18"
+   ],
+   "reason": "Exact age and qualification requirements may vary depending on the specific training program; no concrete thresholds provided."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 15,
+   "eligibility_condition": 5,
+   "ambiguous": 1,
+   "benefit": 10,
+   "application_instruction": 16
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 47,
+  "classified": 47,
+  "condition_statements": 5,
+  "condition_statements_cited": 5,
+  "unresolved_items": 2
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3264,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:06:02",
+    "ok": true,
+    "input_tokens": 6149,
+    "output_tokens": 2204,
+    "latency_s": 23.32,
+    "attempts": 2,
+    "raw": "3264_extraction_1796200590395.json"
+   },
+   {
+    "scheme_id": 3264,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:06:30",
+    "ok": true,
+    "input_tokens": 2125,
+    "output_tokens": 13,
+    "latency_s": 1.1,
+    "attempts": 3,
+    "raw": "3264_independent_review_1796200604574.json"
+   }
+  ],
+  "input_tokens": 8274,
+  "output_tokens": 2217,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1114,
+  "target_audience": 58,
+  "eligibility": 701,
+  "exclusions": 6,
+  "benefits": 557,
+  "application_process": 1880
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "scheme_id": 3707,
+ "scheme_name": "Indira Gandhi National Vridhavastha Pension Yojana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "native of Madhya Pradesh",
+   "source_start": 29,
+   "source_end": 53,
+   "statement_ids": [
+    "S3"
+   ],
+   "condition_text": "The applicant must be a native of Madhya Pradesh.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Nativity in a named state is expressed with the standard state attribute and the state value.",
+   "operator": "equals",
+   "value": "madhya_pradesh",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "60 years or more",
+   "source_start": 103,
+   "source_end": 119,
+   "statement_ids": [
+    "S4"
+   ],
+   "condition_text": "The applicant (male or female) must be aged 60 years or more.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard age attribute in years; 'or more' means the boundary 60 is included.",
+   "operator": "greater_than_or_equal",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.97,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "belong to a family living below the poverty line",
+   "source_start": 145,
+   "source_end": 193,
+   "statement_ids": [
+    "S5",
+    "S1"
+   ],
+   "condition_text": "The applicant's family must be living below the poverty line as per the criteria set by the Government of India.",
+   "attribute_key": "is_bpl",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard Below Poverty Line attribute; the condition is about the applicant's family (household) being BPL.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.93,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S8",
+    "S22"
+   ],
+   "text": "The necessary documents for the scheme (not itemised in the text) must be submitted with the application in the prescribed format."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S7",
+    "S8",
+    "S22"
+   ],
+   "text": "Offline: apply in the prescribed format with the necessary documents at the office of the designated officer, Gram Panchayat, or Public Service Center."
+  },
+  {
+   "statement_ids": [
+    "S9",
+    "S10",
+    "S23"
+   ],
+   "text": "On submitting the complete application offline, the office must give the applicant an acknowledgment."
+  },
+  {
+   "statement_ids": [
+    "S11",
+    "S12",
+    "S24"
+   ],
+   "text": "Submitted documents are scrutinized by the District Panchayat / Gram Panchayat / Urban Body / Ward Office."
+  },
+  {
+   "statement_ids": [
+    "S13",
+    "S14",
+    "S15",
+    "S25",
+    "S26"
+   ],
+   "text": "If the documents are not found correct, the application is cancelled with reasons, the applicant is informed in writing and given a rejection order, which is maintained in the record."
+  },
+  {
+   "statement_ids": [
+    "S16",
+    "S17",
+    "S27"
+   ],
+   "text": "If the documents are found correct, the pension case is approved according to the rules."
+  },
+  {
+   "statement_ids": [
+    "S18",
+    "S19",
+    "S28"
+   ],
+   "text": "Once approved, the beneficiary's name is added to the pension proposal for that month and the approval order is maintained in the record."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S29"
+   ],
+   "text": "The amount is deposited monthly into the beneficiary's bank savings account by the Directorate through a single click."
+  },
+  {
+   "statement_ids": [
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39"
+   ],
+   "text": "Online: go to the Samajik Suraksha portal, click 'Samajik Suraksha pension avm arthik sahayata yojanaen', click 'Pension Yojana hetu online aavedan' on the left, fill in the required details and submit."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S6"
+   ],
+   "text": "Pension of Rs 600 per month."
+  },
+  {
+   "statement_ids": [
+    "S21",
+    "S29"
+   ],
+   "text": "The pension is deposited directly into the beneficiary's bank savings account every month."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "eligibility_condition",
+  "S2": "description",
+  "S3": "eligibility_condition",
+  "S4": "eligibility_condition",
+  "S5": "eligibility_condition",
+  "S6": "benefit",
+  "S7": "application_instruction",
+  "S8": "application_instruction",
+  "S9": "application_instruction",
+  "S10": "application_instruction",
+  "S11": "application_instruction",
+  "S12": "application_instruction",
+  "S13": "application_instruction",
+  "S14": "application_instruction",
+  "S15": "application_instruction",
+  "S16": "application_instruction",
+  "S17": "application_instruction",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction"
+ },
+ "extraction_status": "completed",
+ "unresolved_items": [],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 3,
+   "omitted": [],
+   "omitted_after_gap": [],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "eligibility_condition": 4,
+   "description": 1,
+   "benefit": 1,
+   "application_instruction": 33
+  }
+ },
+ "coverage": {
+  "statements": 39,
+  "classified": 39,
+  "condition_statements": 4,
+  "condition_statements_cited": 4,
+  "unresolved_items": 0
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 3707,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:34",
+    "ok": true,
+    "input_tokens": 6373,
+    "output_tokens": 1535,
+    "latency_s": 0.04,
+    "attempts": 1,
+    "raw": "3707_extraction_1796212174896.json"
+   },
+   {
+    "scheme_id": 3707,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:19:34",
+    "ok": true,
+    "input_tokens": 1359,
+    "output_tokens": 107,
+    "latency_s": 0.02,
+    "attempts": 1,
+    "raw": "3707_blind_review_1796212174926.json"
+   },
+   {
+    "scheme_id": 3707,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:34",
+    "ok": true,
+    "input_tokens": 1504,
+    "output_tokens": 25,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "3707_logic_reconstruction_1796212174968.json"
+   }
+  ],
+  "input_tokens": 9236,
+  "output_tokens": 1667,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 252,
+  "target_audience": 48,
+  "eligibility": 245,
+  "benefits": 44,
+  "application_process": 3167
+ }
+}

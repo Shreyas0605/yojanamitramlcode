@@ -1,0 +1,824 @@
+{
+ "scheme_id": 4158,
+ "scheme_name": "Financial Assistance to Widower and Unmarried Persons Scheme : For Unmarried",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Haryana",
+   "source_start": 41,
+   "source_end": 48,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant's state (of domicile or residence) must be Haryana; both alternatives in S5 refer to Haryana.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'state' attribute is used for residence or domicile in a named state; value haryana. Both alternatives of S5 (domicile of Haryana / residing in the state) are tied to Haryana.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.85,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "domicile of Haryana",
+   "source_start": 29,
+   "source_end": 48,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "The applicant is a domicile (permanent resident) of Haryana.",
+   "attribute_key": "is_domicile_of_state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'is_domicile_of_state' (permanent resident / domicile of the state) is exactly the domicile concept; the state itself is fixed to Haryana by C1.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "residing in the state for at least the last 15 years",
+   "source_start": 62,
+   "source_end": 114,
+   "statement_ids": [
+    "S5"
+   ],
+   "condition_text": "Alternatively to domicile, the applicant has been residing in Haryana for at least the last 15 years.",
+   "attribute_key": "years_in_state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'years_in_state' (years lived in current state, integer years) is exactly the residence-duration concept.",
+   "operator": "greater_than_or_equal",
+   "value": 15,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "the last 15 years up to the date of application",
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "unmarried",
+   "source_start": 143,
+   "source_end": 152,
+   "statement_ids": [
+    "S6",
+    "S3"
+   ],
+   "condition_text": "The applicant must be unmarried (male or female; there is no gender restriction).",
+   "attribute_key": "marital_status",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'marital_status' enum; 'unmarried' maps to never_married.",
+   "operator": "equals",
+   "value": "never_married",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "attained the age of 45 years",
+   "source_start": 207,
+   "source_end": 235,
+   "statement_ids": [
+    "S7",
+    "S3"
+   ],
+   "condition_text": "The applicant must have attained the age of 45 years.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'age' attribute in years.",
+   "operator": "greater_than_or_equal",
+   "value": 45,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "benefits",
+   "source_text": "until the beneficiary turns 60 years old",
+   "source_start": 139,
+   "source_end": 179,
+   "statement_ids": [
+    "S19",
+    "S28"
+   ],
+   "condition_text": "The assistance is payable only until the beneficiary turns 60, so the applicant must be below 60 years of age.",
+   "attribute_key": "age",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'age' attribute in years.",
+   "operator": "less_than",
+   "value": 60,
+   "unit": "years",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.65,
+   "ambiguity": "The upper age limit is stated as the point at which the benefit stops (after which the beneficiary may move to the Old Age Samman Allowance Scheme), not as an explicit eligibility criterion.",
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "verified annual income of up to ₹1.80 lakh",
+   "source_start": 287,
+   "source_end": 329,
+   "statement_ids": [
+    "S8",
+    "S3"
+   ],
+   "condition_text": "The applicant's family must have a verified annual income of up to Rs 1,80,000.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard 'annual_family_income' in rupees per year; 'up to' is inclusive.",
+   "operator": "less_than_or_equal",
+   "value": 180000,
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "household",
+   "time_reference": "income as verified (Haryana Parivar Pehchan Authority data)",
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "possess a Family ID",
+   "source_start": 355,
+   "source_end": 374,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "The applicant must possess a Family ID (Parivar Pehchan Patra), since verification is based on Haryana Parivar Pehchan Authority data.",
+   "attribute_key": "x_has_parivar_pehchan_patra_family_id",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Registry key x_has_parivar_pehchan_patra_family_id is exactly the Haryana Family ID (PPP) issued/verified by HPPA.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C9",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "already drawing any other pension/financial assistance/annuity from any Government/ Autonomous body",
+   "source_start": 92,
+   "source_end": 191,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "A person already drawing any other pension, financial assistance or annuity from any Government or Autonomous body is not eligible.",
+   "attribute_key": "new:receives_other_government_pension_or_assistance",
+   "attribute_status": "proposed",
+   "attribute_reason": "Standard 'is_pensioner' covers only pensions; registry keys cover only social security pensions or include the spouse. Proposed a boolean for drawing any pension, financial assistance or annuity from any Government or autonomous body.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": "at the time of application / while drawing this assistance",
+   "logic_group_id": "N3",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "node_id": "N2",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     }
+    ]
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "condition_id": "C7"
+   },
+   {
+    "condition_id": "C8"
+   },
+   {
+    "node_id": "N3",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C9"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:receives_other_government_pension_or_assistance",
+   "display_name": "Draws other government pension / assistance / annuity",
+   "definition": "The person is currently drawing any pension, financial assistance or annuity from any Central/State Government department or Government-funded autonomous body.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "already drawing pension",
+    "receiving other government financial assistance",
+    "government annuity recipient"
+   ],
+   "related_but_distinct": [
+    "is_pensioner",
+    "x_receives_other_social_security_pension",
+    "x_family_member_receives_social_security_pension"
+   ],
+   "verification": "Verification against State pension / PFMS beneficiary databases or a self-declaration checked by the District Social Welfare Officer",
+   "confidence": 0.85,
+   "source_scheme_ids": [
+    4158
+   ],
+   "source_evidence": [
+    "already drawing any other pension/financial assistance/annuity from any Government/ Autonomous body"
+   ]
+  }
+ ],
+ "exclusions": [
+  "C9"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S9"
+   ],
+   "text": "Family ID (Parivar Pehchan Patra) verified through Haryana Parivar Pehchan Authority data."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S58",
+    "S59"
+   ],
+   "text": "Visit the Antyodaya-SARAL Portal (https://saralharyana.gov.in/)."
+  },
+  {
+   "statement_ids": [
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S60",
+    "S61",
+    "S62",
+    "S63"
+   ],
+   "text": "If not registered, register on the portal via 'New User/Register Here' with name, email ID, mobile number and password; the login ID is sent to the mobile number."
+  },
+  {
+   "statement_ids": [
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S64",
+    "S65",
+    "S66",
+    "S67"
+   ],
+   "text": "Sign in on the portal with the credentials."
+  },
+  {
+   "statement_ids": [
+    "S47",
+    "S48",
+    "S49",
+    "S50",
+    "S68",
+    "S69"
+   ],
+   "text": "Open 'Scheme/Services list', select the scheme and click 'Apply for Service/Scheme'."
+  },
+  {
+   "statement_ids": [
+    "S51",
+    "S52",
+    "S70"
+   ],
+   "text": "Fill in all details in the online application form and submit it."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S3",
+    "S18",
+    "S24"
+   ],
+   "text": "Monthly financial assistance of Rs 2,750."
+  },
+  {
+   "statement_ids": [
+    "S19",
+    "S27",
+    "S28"
+   ],
+   "text": "The assistance continues until the beneficiary turns 60, after which the beneficiary may transition to the Old Age Samman Allowance Scheme."
+  },
+  {
+   "statement_ids": [
+    "S20",
+    "S21",
+    "S22"
+   ],
+   "text": "Disbursed through PFMS directly into the beneficiary's bank account; withdrawal is not permitted outside the district of registration."
+  },
+  {
+   "statement_ids": [
+    "S23",
+    "S25",
+    "S26"
+   ],
+   "text": "The beneficiary list is updated monthly and payments are processed accordingly."
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "text": "The financial assistance is not liable to attachment under any court of law."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "text": "Benefits obtained by suppressing true information or making a wrong claim, or after the qualifying condition ceases, or if the beneficiary marries after the grant, are recovered as arrears of land revenue with 12% annual interest."
+  },
+  {
+   "statement_ids": [
+    "S12",
+    "S13"
+   ],
+   "text": "Assistance ceases on the death of the beneficiary; the full month's assistance for the month of death is paid to the nominee."
+  },
+  {
+   "statement_ids": [
+    "S15",
+    "S16"
+   ],
+   "text": "A person detected with more than one bank account under PFMS will have all accounts terminated and becomes ineligible for any State Social Security Scheme in future."
+  },
+  {
+   "statement_ids": [
+    "S54",
+    "S55",
+    "S72",
+    "S73"
+   ],
+   "text": "The beneficiary must intimate any change of address to the District Social Welfare Officer."
+  },
+  {
+   "statement_ids": [
+    "S56",
+    "S57",
+    "S74",
+    "S75"
+   ],
+   "text": "A beneficiary shifting outside Haryana for more than three months is ordinarily not paid during the stay outside; in real hardship the District Social Welfare Officer may permit payment for an absence of up to one year if the shift was absolutely essential."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "eligibility_condition",
+  "S4": "description",
+  "S5": "eligibility_condition",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "description",
+  "S11": "post_approval_obligation",
+  "S12": "post_approval_obligation",
+  "S13": "post_approval_obligation",
+  "S14": "benefit",
+  "S15": "post_approval_obligation",
+  "S16": "post_approval_obligation",
+  "S17": "exclusion",
+  "S18": "benefit",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "benefit",
+  "S26": "benefit",
+  "S27": "benefit",
+  "S28": "benefit",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "irrelevant",
+  "S54": "post_approval_obligation",
+  "S55": "post_approval_obligation",
+  "S56": "post_approval_obligation",
+  "S57": "post_approval_obligation",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "irrelevant",
+  "S72": "post_approval_obligation",
+  "S73": "post_approval_obligation",
+  "S74": "post_approval_obligation",
+  "S75": "post_approval_obligation"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S4"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S11"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S12"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S13"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S15"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S16"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S55"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S56"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S57"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S53",
+    "S71"
+   ],
+   "reason": "Reference to an HBOCW (construction worker) registration manual appears unrelated to this scheme and was labelled irrelevant."
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "States a legal protection of the benefit (the assistance cannot be attached by any court); it says nothing about who may apply."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S4",
+     "S11",
+     "S12",
+     "S13",
+     "S15",
+     "S16",
+     "S55",
+     "S56",
+     "S57"
+    ],
+    "findings": [
+     {
+      "statement_id": "S4",
+      "verdict": "not_a_condition",
+      "explanation": "Portal metadata saying the scheme targets individuals; adds no checkable restriction beyond the conditions already extracted."
+     },
+     {
+      "statement_id": "S11",
+      "verdict": "not_a_condition",
+      "explanation": "Recovery of benefits (with 12% interest) obtained by suppression/wrong claim, after the qualifying condition ceases, or on marriage after the grant; an after-approval rule, recorded as a post-approval obligation."
+     },
+     {
+      "statement_id": "S12",
+      "verdict": "not_a_condition",
+      "explanation": "Assistance ceases on the beneficiary's death; after-approval rule."
+     },
+     {
+      "statement_id": "S13",
+      "verdict": "not_a_condition",
+      "explanation": "Payment of the full month's assistance to the nominee in the month of death; after-approval rule."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "not_a_condition",
+      "explanation": "Penalty when a person is detected with more than one PFMS bank account (all accounts terminated); a consequence applied after detection, not a criterion on who may apply."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "not_a_condition",
+      "explanation": "Continuation of the S15 penalty: the detected person is barred from State social security schemes in future. It is a sanction following detection of duplicate accounts, recorded as a post-approval rule rather than an application criterion."
+     },
+     {
+      "statement_id": "S55",
+      "verdict": "not_a_condition",
+      "explanation": "Obligation of a beneficiary to report change of address; post-approval duty."
+     },
+     {
+      "statement_id": "S56",
+      "verdict": "not_a_condition",
+      "explanation": "Suspension of payment to an existing beneficiary who shifts outside Haryana for more than three months; after-approval rule about payment, not about applying. Residence in Haryana at application is already covered by C1-C3."
+     },
+     {
+      "statement_id": "S57",
+      "verdict": "not_a_condition",
+      "explanation": "Hardship relaxation (payment for absence up to one year) of the S56 payment rule for existing beneficiaries; after-approval, not an eligibility exception."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+   "requirements": 16,
+   "omitted": [
+    "S4",
+    "S11",
+    "S12",
+    "S13",
+    "S15",
+    "S16",
+    "S55",
+    "S56",
+    "S57"
+   ],
+   "omitted_after_gap": [
+    "S4",
+    "S11",
+    "S12",
+    "S13",
+    "S15",
+    "S16",
+    "S55",
+    "S56",
+    "S57"
+   ],
+   "unsupported": []
+  },
+  "logic_pass": "used",
+  "label_counts": {
+   "description": 4,
+   "eligibility_condition": 6,
+   "post_approval_obligation": 13,
+   "benefit": 12,
+   "exclusion": 1,
+   "application_instruction": 37,
+   "irrelevant": 2
+  }
+ },
+ "coverage": {
+  "statements": 75,
+  "classified": 75,
+  "condition_statements": 7,
+  "condition_statements_cited": 7,
+  "unresolved_items": 10
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 4158,
+    "purpose": "extraction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:00",
+    "ok": true,
+    "input_tokens": 7453,
+    "output_tokens": 3516,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "4158_extraction_1796212140757.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:00",
+    "ok": true,
+    "input_tokens": 7779,
+    "output_tokens": 68,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "4158_gap_review_1796212140777.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "blind_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents (separate blind-review agent)",
+    "started": "2026-12-02T17:19:00",
+    "ok": true,
+    "input_tokens": 2365,
+    "output_tokens": 787,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "4158_blind_review_1796212140781.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "gap_review",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:00",
+    "ok": true,
+    "input_tokens": 8152,
+    "output_tokens": 525,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "4158_gap_review_1796212140787.json"
+   },
+   {
+    "scheme_id": 4158,
+    "purpose": "logic_reconstruction",
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code subagents",
+    "started": "2026-12-02T17:19:00",
+    "ok": true,
+    "input_tokens": 2769,
+    "output_tokens": 60,
+    "latency_s": 0.0,
+    "attempts": 1,
+    "raw": "4158_logic_reconstruction_1796212140791.json"
+   }
+  ],
+  "input_tokens": 28518,
+  "output_tokens": 4956,
+  "providers": [
+   "agent/claude-opus-5-5 via Claude Code subagents",
+   "agent/claude-opus-5-5 via Claude Code subagents (separate blind-review agent)"
+  ]
+ },
+ "source_sections": {
+  "description": 727,
+  "target_audience": 48,
+  "eligibility": 1359,
+  "exclusions": 194,
+  "benefits": 862,
+  "application_process": 3655
+ }
+}

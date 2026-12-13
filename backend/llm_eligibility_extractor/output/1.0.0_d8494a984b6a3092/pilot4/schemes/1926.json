@@ -1,0 +1,412 @@
+{
+ "scheme_id": 1926,
+ "scheme_name": "Internship Scheme Of Employees’ Provident Fund Organisation (EPFO)",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pursuing law [in the last two years of degree course] or Law Graduates",
+   "source_start": 77,
+   "source_end": 147,
+   "statement_ids": [
+    "S15"
+   ],
+   "condition_text": "Applicant is pursuing law in the last two years of degree course or is a law graduate",
+   "attribute_key": "x_pursuing_law_or_law_graduate",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry concept for law students in last two years or law graduates",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pursuing Post Graduation in Law or Research Scholars in Law",
+   "source_start": 162,
+   "source_end": 221,
+   "statement_ids": [
+    "S16"
+   ],
+   "condition_text": "Applicant is pursuing post-graduation in law or is a research scholar in law",
+   "attribute_key": "x_pursuing_pg_law_or_research_scholar_law",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry concept for post-graduation in law or research scholar in law",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "Pursuing post-graduation courses like MBA/MSW/ MSC/MA/M.Com./MCA",
+   "source_start": 236,
+   "source_end": 300,
+   "statement_ids": [
+    "S17"
+   ],
+   "condition_text": "Applicant is pursuing post-graduation courses like MBA/MSW/MSc/MA/M.Com./MCA",
+   "attribute_key": "x_pursuing_eligible_pg_course",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry concept for post-graduation courses like MBA/MSW/MSc/MA/M.Com./MCA",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "enrolled in recognized University/Institution within India or abroad",
+   "source_start": 330,
+   "source_end": 398,
+   "statement_ids": [
+    "S18"
+   ],
+   "condition_text": "Applicant is enrolled in a recognized University/Institution within India or abroad",
+   "attribute_key": "x_enrolled_in_recognized_institution_india_or_abroad",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Exact match to registry concept for enrollment in recognized institution within India or abroad",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N2",
+  "op": "AND",
+  "children": [
+   {
+    "node_id": "N1",
+    "op": "OR",
+    "children": [
+     {
+      "condition_id": "C1"
+     },
+     {
+      "condition_id": "C2"
+     },
+     {
+      "condition_id": "C3"
+     }
+    ]
+   },
+   {
+    "condition_id": "C4"
+   }
+  ]
+ },
+ "custom_attribute_proposals": [],
+ "exclusions": [],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S27",
+    "S30"
+   ],
+   "text": "The application must be submitted in the prescribed format along with the required (self-attested) documents by EMAIL ONLY to rc.hrm@epfindia.gov.in."
+  }
+ ],
+ "application_requirements": [
+  {
+   "statement_ids": [
+    "S25",
+    "S26",
+    "S27",
+    "S30"
+   ],
+   "text": "Submit application in prescribed format along with required self-attested documents by EMAIL ONLY to rc.hrm@epfindia.gov.in."
+  },
+  {
+   "statement_ids": [
+    "S29",
+    "S31"
+   ],
+   "text": "Soft copies of mark sheets /certificates etc. in support of qualifications and other documentary proof need not be sent with the application."
+  }
+ ],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S20"
+   ],
+   "text": "Interns selected will be paid stipend @ ₹ 8,000/- per month for the period of internship on certification from the officer with whom the intern is attached."
+  },
+  {
+   "statement_ids": [
+    "S22"
+   ],
+   "text": "EPFO shall provide working space and computer with internet facility and other necessities as deemed fit by the concerned Divisional Head."
+  },
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Certificate will be issued to interns on satisfactory completion of internship and on submission of their Report/Paper and its evaluation by the concerned Head of the Division."
+  }
+ ],
+ "post_approval_obligations": [
+  {
+   "statement_ids": [
+    "S24"
+   ],
+   "text": "Submit Report/Paper and get it evaluated by the concerned Head of the Division for certificate issuance."
+  }
+ ],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "description",
+  "S5": "description",
+  "S6": "description",
+  "S7": "description",
+  "S8": "description",
+  "S9": "description",
+  "S10": "description",
+  "S11": "description",
+  "S12": "description",
+  "S13": "description",
+  "S14": "eligibility_condition",
+  "S15": "eligibility_condition",
+  "S16": "eligibility_condition",
+  "S17": "eligibility_condition",
+  "S18": "eligibility_condition",
+  "S19": "benefit",
+  "S20": "benefit",
+  "S21": "benefit",
+  "S22": "benefit",
+  "S23": "benefit",
+  "S24": "benefit",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S8"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  },
+  {
+   "statement_ids": [
+    "S14"
+   ],
+   "reason": "independent reviewer found a requirement here that no condition covers"
+  }
+ ],
+ "quality": {
+  "flags": [],
+  "missing_labels": [],
+  "gap_review": [
+   {
+    "trigger": "labelled as a condition but uncited",
+    "checked": [
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S14",
+      "verdict": "not_a_condition",
+      "explanation": "S14 is an introductory sentence that introduces a list of alternatives; it does not itself state an eligibility requirement."
+     },
+     {
+      "statement_id": "S15",
+      "verdict": "already_covered",
+      "explanation": "Covered by C1 (law in last two years of degree course or law graduate)."
+     },
+     {
+      "statement_id": "S16",
+      "verdict": "already_covered",
+      "explanation": "Covered by C2 (post-graduation in law or research scholar in law)."
+     },
+     {
+      "statement_id": "S17",
+      "verdict": "already_covered",
+      "explanation": "Covered by C3 (post-graduation courses like MBA/MSW/MSc/MA/M.Com./MCA)."
+     },
+     {
+      "statement_id": "S18",
+      "verdict": "already_covered",
+      "explanation": "Covered by C4 (enrolled in a recognized University/Institution within India or abroad)."
+     }
+    ]
+   },
+   {
+    "trigger": "independent reviewer found a requirement",
+    "checked": [
+     "S8",
+     "S10",
+     "S14"
+    ],
+    "findings": [
+     {
+      "statement_id": "S8",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the duration of the internship program rather than an eligibility requirement for the applicant."
+     },
+     {
+      "statement_id": "S10",
+      "verdict": "not_a_condition",
+      "explanation": "Describes the administrative engagement process and maximum number of interns, not an applicant eligibility condition."
+     },
+     {
+      "statement_id": "S14",
+      "verdict": "already_covered",
+      "explanation": "This is an introductory header for the eligibility alternatives, which are already captured by extracted conditions C1 through C4."
+     }
+    ]
+   }
+  ],
+  "structural_normalisations": [],
+  "independent_review": {
+   "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "requirements": 6,
+   "omitted": [
+    "S8",
+    "S10",
+    "S14"
+   ],
+   "omitted_after_gap": [
+    "S8",
+    "S10",
+    "S14"
+   ],
+   "unsupported": []
+  },
+  "label_counts": {
+   "description": 13,
+   "eligibility_condition": 5,
+   "benefit": 6,
+   "application_instruction": 7
+  }
+ },
+ "coverage": {
+  "statements": 31,
+  "classified": 31,
+  "condition_statements": 5,
+  "condition_statements_cited": 4,
+  "unresolved_items": 3
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1926,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:46:42",
+    "ok": true,
+    "input_tokens": 6346,
+    "output_tokens": 1626,
+    "latency_s": 12.04,
+    "attempts": 1,
+    "raw": "1926_extraction_1796203015009.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:46:55",
+    "ok": true,
+    "input_tokens": 6514,
+    "output_tokens": 249,
+    "latency_s": 2.9,
+    "attempts": 1,
+    "raw": "1926_gap_review_1796203019927.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "blind_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "started": "2026-12-02T14:46:59",
+    "ok": true,
+    "input_tokens": 1150,
+    "output_tokens": 290,
+    "latency_s": 4.88,
+    "attempts": 2,
+    "raw": "1926_blind_review_1796203027806.json"
+   },
+   {
+    "scheme_id": 1926,
+    "purpose": "gap_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:47:07",
+    "ok": true,
+    "input_tokens": 6573,
+    "output_tokens": 156,
+    "latency_s": 2.07,
+    "attempts": 1,
+    "raw": "1926_gap_review_1796203029875.json"
+   }
+  ],
+  "input_tokens": 20583,
+  "output_tokens": 2321,
+  "providers": [
+   "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 1853,
+  "target_audience": 48,
+  "eligibility": 399,
+  "benefits": 645,
+  "application_process": 679
+ }
+}

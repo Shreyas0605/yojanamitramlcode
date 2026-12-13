@@ -1,0 +1,110 @@
+/* Shared mobile card finish, matched to the Profile Setup glass panels. */
+:root {
+  --ym-mobile-glass-top: rgba(54, 49, 48, .88);
+  --ym-mobile-glass-mid: rgba(31, 29, 30, .92);
+  --ym-mobile-glass-bottom: rgba(25, 20, 19, .96);
+  --ym-mobile-glass-highlight: rgba(255, 255, 255, .12);
+  --ym-mobile-glass-glow: rgba(217, 88, 20, .24);
+  --ym-mobile-glass-shadow: rgba(0, 0, 0, .42);
+}
+
+/* App, scheme, dashboard, vault, and profile cards. */
+#app .gcard,
+#app .sc-card,
+#app .kpi-card,
+#app .elig-banner,
+#app .audit-launch,
+#app .mobile-profile-edit,
+#app .vault-box,
+#app .prof-card,
+#app .detail-hero,
+#app .detail-section,
+#app .readiness-panel,
+#app .doc-row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255,255,255,.10), transparent 58%),
+    linear-gradient(155deg, var(--ym-mobile-glass-top) 0%, var(--ym-mobile-glass-mid) 48%, var(--ym-mobile-glass-bottom) 100%) !important;
+  border: 1px solid transparent !important;
+  box-shadow:
+    0 18px 38px -20px var(--ym-mobile-glass-shadow),
+    inset 0 1px 0 var(--ym-mobile-glass-highlight),
+    inset 0 -1px 0 rgba(255,255,255,.045),
+    inset 0 -58px 74px -64px var(--ym-mobile-glass-glow) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+}
+
+#app .sc-card,
+#app .kpi-card,
+#app .elig-banner,
+#app .audit-launch,
+#app .mobile-profile-edit,
+#app .vault-box,
+#app .prof-card,
+#app .detail-hero,
+#app .detail-section,
+#app .readiness-panel,
+#app .doc-row {
+  border-radius: 22px;
+}
+
+#app .sc-card { box-shadow: 0 18px 38px -20px var(--ym-mobile-glass-shadow), inset 0 1px 0 var(--ym-mobile-glass-highlight), inset 0 -58px 74px -64px var(--ym-mobile-glass-glow) !important; }
+#app .sc-card:active { border-color: rgba(242,122,46,.68) !important; }
+#app .detail-section { border-color: transparent !important; }
+#app .detail-list li,
+#app .readiness-item {
+  background: linear-gradient(150deg, rgba(58,53,52,.76), rgba(31,29,30,.88)) !important;
+  border-color: rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -28px 38px -34px rgba(217,88,20,.18);
+}
+#app .sh {
+  background: linear-gradient(160deg, rgba(28,26,27,.98), rgba(10,10,11,.99)) !important;
+  border: 1px solid transparent;
+  box-shadow: 0 -18px 48px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Profile setup panels use their own .glass component as the reference finish. */
+.glass {
+  border-color: transparent !important;
+  box-shadow: 0 40px 80px -30px var(--shd), inset 0 -60px 80px -60px rgba(217,88,20,.30) !important;
+}
+.glass::before { opacity: 0 !important; }
+
+/* Landing-page animation cards and supporting scheme rows. */
+.ct-card,
+div.g,
+article.g,
+.sr,
+.vc,
+.rw,
+.rl,
+.fr,
+.sk,
+.jc,
+.xans {
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255,255,255,.10), transparent 58%),
+    linear-gradient(155deg, var(--ym-mobile-glass-top) 0%, var(--ym-mobile-glass-mid) 48%, var(--ym-mobile-glass-bottom) 100%) !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 18px 38px -20px var(--ym-mobile-glass-shadow),
+    inset 0 1px 0 var(--ym-mobile-glass-highlight),
+    inset 0 -1px 0 rgba(255,255,255,.045),
+    inset 0 -58px 74px -64px var(--ym-mobile-glass-glow) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #app .gcard, #app .sc-card, #app .kpi-card, #app .elig-banner,
+  #app .audit-launch, #app .mobile-profile-edit, #app .vault-box,
+  #app .prof-card, #app .detail-hero, #app .detail-section,
+  #app .readiness-panel, #app .doc-row, .ct-card, .g, .sr, .vc,
+  .rw, .rl, .fr, .sk, .jc, .xans {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

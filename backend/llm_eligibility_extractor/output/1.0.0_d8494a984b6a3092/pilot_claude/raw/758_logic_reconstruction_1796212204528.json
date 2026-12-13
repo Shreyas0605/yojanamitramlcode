@@ -1,0 +1,1 @@
+{"prompt_chars": 3311, "response": "{\"logic_nodes\": [{\"node_id\": \"N1\", \"op\": \"OR\", \"children\": [\"N2\", \"C3\"]}, {\"node_id\": \"N2\", \"op\": \"AND\", \"children\": [\"C1\", \"C2\"]}], \"logic_root\": \"N1\"}"}

@@ -1,0 +1,108 @@
+{
+ "schemes": 40,
+ "status": {
+  "needs_review": 35,
+  "completed": 5
+ },
+ "conditions": 342,
+ "conditions_by_type": {
+  "inclusion": 267,
+  "exclusion": 62,
+  "priority": 5,
+  "exception": 8
+ },
+ "attribute_status": {
+  "existing_standard": 71,
+  "existing_custom": 92,
+  "proposed": 175,
+  "unresolved": 4
+ },
+ "evidence_status": {
+  "verified": 338,
+  "not_found": 4
+ },
+ "statements": 2265,
+ "statements_classified": 2264,
+ "condition_statements": 264,
+ "condition_statements_cited": 252,
+ "unresolved_items": 208,
+ "independent_reviews": 40,
+ "independent_reviews_with_issues": 29,
+ "reviewer_omissions_found": 183,
+ "reviewer_omissions_left_after_gap": 127,
+ "top_flags": [
+  [
+   "#: added by the gap review (independent reviewer found a requirement); its place in the lo",
+   65
+  ],
+  [
+   "#: value encoded in attribute name # (use a general attribute + value)",
+   14
+  ],
+  [
+   "# (inclusion) is not placed in the logic tree",
+   13
+  ],
+  [
+   "#: added by the gap review (labelled as a condition but uncited); its place in the logic t",
+   11
+  ],
+  [
+   "# (exception) is not placed in the logic tree",
+   7
+  ],
+  [
+   "#: evidence not_found",
+   4
+  ],
+  [
+   "# (exclusion) is not placed in the logic tree",
+   4
+  ],
+  [
+   "# custom attribute proposal(s) not used by any condition were dropped",
+   3
+  ],
+  [
+   "#: exclusion is not under # (would make the excluded group a requirement)",
+   3
+  ],
+  [
+   "logic reference # does not exist",
+   2
+  ],
+  [
+   "independent reviewer sees no requirement in # (cited by the extraction)",
+   2
+  ],
+  [
+   "#: value(s) # not allowed for occupation",
+   2
+  ],
+  [
+   "#: attribute # is not in the registry",
+   1
+  ],
+  [
+   "gap review (independent reviewer found a requirement) failed: nvidia failed after # attemp",
+   1
+  ],
+  [
+   "#: new attribute new:is_phd_or_pdf_scholar_in_advanced_stage has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:is_affiliated_with_eligible_institution has no proposal",
+   1
+  ],
+  [
+   "#: new attribute new:x_has_it_skills has no proposal",
+   1
+  ],
+  [
+   "#: evidence found in #, not in the cited # (corrected)",
+   1
+  ]
+ ],
+ "custom_attribute_proposals": 162
+}

@@ -1,0 +1,459 @@
+{
+ "scheme_id": 1624,
+ "scheme_name": "Reimbursement of Tuition Fee and Transport Facility to Scheduled Castes Students Studying in Technical Institutions in Haryana",
+ "extraction_version": "1.0.0",
+ "conditions": [
+  {
+   "condition_id": "C1",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a Scheduled Caste student of Haryana.",
+   "source_start": 3,
+   "source_end": 64,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is a Scheduled Caste student of Haryana.",
+   "attribute_key": "social_category",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute exactly matches the concept of Scheduled Caste social category.",
+   "operator": "equals",
+   "value": "sc",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C2",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be a Scheduled Caste student of Haryana.",
+   "source_start": 3,
+   "source_end": 64,
+   "statement_ids": [
+    "S6"
+   ],
+   "condition_text": "Applicant is a student of Haryana.",
+   "attribute_key": "state",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for state of residence/domicile; Haryana is a named state.",
+   "operator": "equals",
+   "value": "haryana",
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C3",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The student should be enrolled in an AICTE-approved Diploma, Undergraduate, or Postgraduate technical course, including Diploma from Polytechnics, D-Pharmacy, B-Pharmacy, B.Tech., M.E., M.Tech., Ph.D. in Engineering subjects, MBA, or MCA.",
+   "source_start": 71,
+   "source_end": 309,
+   "statement_ids": [
+    "S7"
+   ],
+   "condition_text": "Student is enrolled in an AICTE-approved Diploma, Undergraduate, or Postgraduate technical course.",
+   "attribute_key": "x_pursuing_eligible_professional_technical_course",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches the concept of pursuing an eligible professional or technical course in a recognized institution.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C4",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be pursuing an AICTE-approved course in a government, private, or aided technical institution approved by the Technical Education Department, Haryana.",
+   "source_start": 316,
+   "source_end": 487,
+   "statement_ids": [
+    "S8"
+   ],
+   "condition_text": "Applicant is pursuing an AICTE-approved course in a government, private, or aided technical institution approved by the Technical Education Department, Haryana.",
+   "attribute_key": "new:enrolled_in_approved_technical_institution_haryana",
+   "attribute_status": "proposed",
+   "attribute_reason": "No standard attribute covers enrollment in a state-approved technical institution; this is a distinct reusable concept.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C5",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should be admitted through centralized counselling.",
+   "source_start": 494,
+   "source_end": 559,
+   "statement_ids": [
+    "S9"
+   ],
+   "condition_text": "Applicant is admitted through centralized counselling.",
+   "attribute_key": "x_admitted_through_centralized_counselling",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches the concept of admission through centralized counselling.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C6",
+   "condition_type": "inclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant’s annual parental income should be between ₹2.5 lakh and ₹3.5 lakh for tuition fee reimbursement.",
+   "source_start": 566,
+   "source_end": 677,
+   "statement_ids": [
+    "S10"
+   ],
+   "condition_text": "Applicant's annual parental income is between ₹250000 and ₹350000 for tuition fee reimbursement.",
+   "attribute_key": "annual_family_income",
+   "attribute_status": "existing_standard",
+   "attribute_reason": "Standard attribute for annual family income; parental income is family income.",
+   "operator": "between",
+   "value": [
+    250000,
+    350000
+   ],
+   "unit": "INR_per_year",
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N1",
+   "confidence": 0.95,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C7",
+   "condition_type": "exclusion",
+   "source_section": "eligibility",
+   "source_text": "The applicant should not be residing in a campus hostel to be eligible for transport facility reimbursement.",
+   "source_start": 684,
+   "source_end": 792,
+   "statement_ids": [
+    "S11",
+    "S12"
+   ],
+   "condition_text": "Applicant is residing in a campus hostel.",
+   "attribute_key": "x_residing_in_government_hostel",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches residing in a government or departmental hostel.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  },
+  {
+   "condition_id": "C8",
+   "condition_type": "exclusion",
+   "source_section": "exclusions",
+   "source_text": "The applicant should not be pursuing a technical course through distance education or part-time mode.",
+   "source_start": 103,
+   "source_end": 204,
+   "statement_ids": [
+    "S13"
+   ],
+   "condition_text": "Applicant is pursuing a technical course through distance education or part-time mode.",
+   "attribute_key": "x_is_part_time_or_correspondence_student",
+   "attribute_status": "existing_custom",
+   "attribute_reason": "Custom registry attribute exactly matches being a part-time or correspondence student.",
+   "operator": "is_true",
+   "value": true,
+   "unit": null,
+   "negated": false,
+   "applies_to": "applicant",
+   "time_reference": null,
+   "logic_group_id": "N2",
+   "confidence": 0.9,
+   "ambiguity": null,
+   "evidence_status": "verified",
+   "added_by_gap_review": false
+  }
+ ],
+ "logic_tree": {
+  "node_id": "N1",
+  "op": "AND",
+  "children": [
+   {
+    "condition_id": "C1"
+   },
+   {
+    "condition_id": "C2"
+   },
+   {
+    "condition_id": "C3"
+   },
+   {
+    "condition_id": "C4"
+   },
+   {
+    "condition_id": "C5"
+   },
+   {
+    "condition_id": "C6"
+   },
+   {
+    "node_id": "N2",
+    "op": "NOT",
+    "children": [
+     {
+      "condition_id": "C7"
+     },
+     {
+      "condition_id": "C8"
+     }
+    ]
+   }
+  ]
+ },
+ "custom_attribute_proposals": [
+  {
+   "key": "new:enrolled_in_approved_technical_institution_haryana",
+   "display_name": "Enrolled in approved technical institution Haryana",
+   "definition": "Applicant is pursuing an AICTE-approved course in a government, private, or aided technical institution approved by the Technical Education Department, Haryana.",
+   "data_type": "boolean",
+   "values": [],
+   "unit": null,
+   "synonyms": [
+    "enrolled in AICTE-approved technical institution Haryana",
+    "studying in government private or aided technical institution Haryana"
+   ],
+   "related_but_distinct": [
+    "is_student_or_faculty_of_aicte_approved_technical_institution_or_deemed_university",
+    "x_is_aicte_approved_government_or_government_aided_institute"
+   ],
+   "verification": "Admission letter or enrollment certificate from the technical institution; approval status from Technical Education Department, Haryana.",
+   "confidence": 0.9,
+   "source_scheme_ids": [
+    1624
+   ],
+   "source_evidence": [
+    "The applicant should be pursuing an AICTE-approved course in a government, private, or aided technical institution approved by the Technical Education Department, Haryana."
+   ]
+  }
+ ],
+ "exclusions": [
+  "C7",
+  "C8"
+ ],
+ "exceptions": [],
+ "priorities": [],
+ "documents": [],
+ "application_requirements": [],
+ "benefits": [
+  {
+   "statement_ids": [
+    "S14",
+    "S15"
+   ],
+   "text": "Tuition Fee Reimbursement: The reimbursement covers the actual tuition fee of ₹20,000/- for diploma courses and ₹40,000/- for degree courses, whichever is lower."
+  },
+  {
+   "statement_ids": [
+    "S16",
+    "S17"
+   ],
+   "text": "Transport Facility Reimbursement: The reimbursement covers the actual amount of state transport facilities (train pass/bus pass)."
+  }
+ ],
+ "post_approval_obligations": [],
+ "statement_labels": {
+  "S1": "description",
+  "S2": "description",
+  "S3": "description",
+  "S4": "benefit",
+  "S5": "description",
+  "S6": "eligibility_condition",
+  "S7": "eligibility_condition",
+  "S8": "eligibility_condition",
+  "S9": "eligibility_condition",
+  "S10": "eligibility_condition",
+  "S11": "exclusion",
+  "S12": "exclusion",
+  "S13": "exclusion",
+  "S14": "benefit",
+  "S15": "benefit",
+  "S16": "benefit",
+  "S17": "benefit",
+  "S18": "application_instruction",
+  "S19": "application_instruction",
+  "S20": "application_instruction",
+  "S21": "application_instruction",
+  "S22": "application_instruction",
+  "S23": "application_instruction",
+  "S24": "application_instruction",
+  "S25": "application_instruction",
+  "S26": "application_instruction",
+  "S27": "application_instruction",
+  "S28": "application_instruction",
+  "S29": "application_instruction",
+  "S30": "application_instruction",
+  "S31": "application_instruction",
+  "S32": "application_instruction",
+  "S33": "application_instruction",
+  "S34": "application_instruction",
+  "S35": "application_instruction",
+  "S36": "application_instruction",
+  "S37": "application_instruction",
+  "S38": "application_instruction",
+  "S39": "application_instruction",
+  "S40": "application_instruction",
+  "S41": "application_instruction",
+  "S42": "application_instruction",
+  "S43": "application_instruction",
+  "S44": "application_instruction",
+  "S45": "application_instruction",
+  "S46": "application_instruction",
+  "S47": "application_instruction",
+  "S48": "application_instruction",
+  "S49": "application_instruction",
+  "S50": "application_instruction",
+  "S51": "application_instruction",
+  "S52": "application_instruction",
+  "S53": "application_instruction",
+  "S54": "application_instruction",
+  "S55": "application_instruction",
+  "S56": "application_instruction",
+  "S57": "application_instruction",
+  "S58": "application_instruction",
+  "S59": "application_instruction",
+  "S60": "application_instruction",
+  "S61": "application_instruction",
+  "S62": "application_instruction",
+  "S63": "application_instruction",
+  "S64": "application_instruction",
+  "S65": "application_instruction",
+  "S66": "application_instruction",
+  "S67": "application_instruction",
+  "S68": "application_instruction",
+  "S69": "application_instruction",
+  "S70": "application_instruction",
+  "S71": "application_instruction",
+  "S72": "application_instruction",
+  "S73": "application_instruction"
+ },
+ "extraction_status": "needs_review",
+ "unresolved_items": [
+  {
+   "statement_ids": [
+    "S10"
+   ],
+   "reason": "It is unclear whether the ₹2.5 lakh to ₹3.5 lakh parental income band applies only to tuition fee reimbursement or also to transport facility reimbursement, and whether income below ₹2.5 lakh or above ₹3.5 lakh is excluded."
+  }
+ ],
+ "quality": {
+  "flags": [
+   "NOT node N2 has 2 children"
+  ],
+  "missing_labels": [],
+  "gap_review": null,
+  "structural_normalisations": [],
+  "label_counts": {
+   "description": 4,
+   "benefit": 5,
+   "eligibility_condition": 5,
+   "exclusion": 3,
+   "application_instruction": 56
+  },
+  "independent_review": {
+   "verdict": "accept",
+   "issues": []
+  }
+ },
+ "coverage": {
+  "statements": 73,
+  "classified": 73,
+  "condition_statements": 8,
+  "condition_statements_cited": 8,
+  "unresolved_items": 1
+ },
+ "provenance": {
+  "calls": [
+   {
+    "scheme_id": 1624,
+    "purpose": "extraction",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:04:36",
+    "ok": true,
+    "input_tokens": 6840,
+    "output_tokens": 3112,
+    "latency_s": 24.07,
+    "attempts": 1,
+    "raw": "1624_extraction_1796200500568.json"
+   },
+   {
+    "scheme_id": 1624,
+    "purpose": "independent_review",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "started": "2026-12-02T14:05:00",
+    "ok": true,
+    "input_tokens": 2877,
+    "output_tokens": 13,
+    "latency_s": 0.7,
+    "attempts": 1,
+    "raw": "1624_independent_review_1796200501285.json"
+   }
+  ],
+  "input_tokens": 9717,
+  "output_tokens": 3125,
+  "providers": [
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "source_sections": {
+  "description": 771,
+  "target_audience": 48,
+  "eligibility": 792,
+  "exclusions": 206,
+  "benefits": 312,
+  "application_process": 3311
+ }
+}
