@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Per-user uploads and generated media (the backend stores documents itself)
+uploads/
+img/dashboard_highlights.*
+
+# Large media is published by the static host, not committed here:
+# overview MP4s loaded by desktop_home (videos/), the unused scrolly.mp4, and the
+# scrolly_motion.html scratch demo.
+/scrolly*
+/videos/*.mp4
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

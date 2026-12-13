@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>YojanaMitra — Sign in &amp; Sign up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/css/contextual-ai-unified.css?v=3" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :root {
+      --or: #d95814;
+      --or2: #f27a2e;
+      --bg: #000000;
+      --card: rgba(20, 20, 23, 0.82);
+      --field: rgba(255, 255, 255, 0.065);
+      --field-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f5f5f7;
+      --mut: #8e8e98;
+      color-scheme: dark;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+    }
+
+    /* Orange Aurora Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .aurora::before,
+    .aurora::after,
+    .aurora-glow {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.75;
+    }
+
+    .aurora::before {
+      width: 560px;
+      height: 420px;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-65%);
+      background: radial-gradient(circle, rgba(217, 88, 20, 0.42) 0%, rgba(242, 122, 46, 0.16) 45%, transparent 72%);
+      animation: driftA 14s ease-in-out infinite alternate;
+    }
+
+    .aurora::after {
+      width: 520px;
+      height: 440px;
+      bottom: -140px;
+      left: 50%;
+      transform: translateX(-30%);
+      background: radial-gradient(circle, rgba(242, 122, 46, 0.36) 0%, rgba(180, 60, 12, 0.16) 48%, transparent 74%);
+      animation: driftB 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-glow {
+      width: 440px;
+      height: 300px;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse, rgba(217, 88, 20, 0.22) 0%, transparent 70%);
+    }
+
+    @keyframes driftA {
+      0% {
+        transform: translateX(-65%) translateY(0) scale(1);
+      }
+
+      100% {
+        transform: translateX(-45%) translateY(40px) scale(1.12);
+      }
+    }
+
+    @keyframes driftB {
+      0% {
+        transform: translateX(-30%) translateY(0) scale(1);
+      }
+
+      100% {
+        transform: translateX(-55%) translateY(-35px) scale(1.1);
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Center Brand Lockup */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font: 700 1.45rem "Bricolage Grotesque", system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f97316;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font: 800 16px -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif;
+      letter-spacing: -0.6px;
+      box-shadow: 0 8px 26px rgba(249, 115, 22, 0.38);
+    }
+
+    /* Glass Card */
+    .card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* Header Row: Segmented Toggle + Close */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--mut);
+      font: 600 13.5px "Hanken Grotesk", system-ui, sans-serif;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .seg button.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.07);
+      color: #d4d4d8;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .card-title {
+      font: 700 1.45rem "Bricolage Grotesque", system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    /* Alert */
+    .alert {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    .alert.success {
+      display: block;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #111113;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .alert.info {
+      display: block;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #111113;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    :root[data-theme="light"] .alert.success,
+    :root[data-theme="light"] .alert.info {
+      background: rgba(28, 28, 30, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5f5f7;
+    }
+
+    /* Form Fields */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .inp-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--field);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      height: 46px;
+      padding: 0 13px;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+
+    .inp-box:focus-within {
+      background: var(--field-hover);
+      border-color: rgba(242, 122, 46, 0.65);
+      box-shadow: 0 0 0 3px rgba(217, 88, 20, 0.16);
+    }
+
+    .inp-ico {
+      width: 17px;
+      height: 17px;
+      color: #7c7c88;
+      flex: none;
+      margin-right: 10px;
+    }
+
+    .prefix {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #d4d4d8;
+      padding-right: 10px;
+      margin-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      flex: none;
+    }
+
+    .inp-box input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font: 500 14px "Hanken Grotesk", system-ui, sans-serif;
+    }
+
+    .inp-box input::placeholder {
+      color: #6d6d78;
+    }
+
+    /* Remove the browser's autofill background; keep the original field colour visible */
+    .inp-box input:-webkit-autofill,
+    .inp-box input:-webkit-autofill:hover,
+    .inp-box input:-webkit-autofill:focus,
+    .inp-box input:-webkit-autofill:active {
+      -webkit-text-fill-color: #fff !important;
+      caret-color: #fff;
+      background-color: transparent !important;
+      background-clip: text !important;
+      -webkit-background-clip: text !important;
+      box-shadow: none !important;
+      -webkit-box-shadow: none !important;
+      transition: background-color 600000s 0s, color 600000s 0s !important;
+    }
+
+    .inp-box input:autofill {
+      background-color: transparent !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: #fff !important;
+      box-shadow: none !important;
+      transition: background-color 600000s 0s, color 600000s 0s !important;
+    }
+
+    .eye-btn {
+      border: none;
+      background: transparent;
+      color: #7c7c88;
+      cursor: pointer;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .eye-btn:hover {
+      color: #d4d4d8;
+    }
+
+    .pw-meter {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: -4px;
+    }
+
+    .pw-meter i {
+      display: block;
+      height: 100%;
+      width: 0;
+      transition: width 0.2s, background 0.2s;
+    }
+
+    .submit-btn {
+      margin-top: 6px;
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 13px;
+      background: #ffffff;
+      color: #0b0b0d;
+      font: 700 14.5px "Hanken Grotesk", system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform 0.14s, opacity 0.14s, box-shadow 0.18s;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .submit-btn:hover {
+      opacity: 0.94;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 16px;
+      color: #6d6d78;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .oauth-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f5f5f7;
+      font: 600 13.5px "Hanken Grotesk", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s;
+    }
+
+    .oauth-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .terms {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #71717a;
+      line-height: 1.5;
+    }
+
+    .terms a {
+      color: #a1a1aa;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .terms a:hover {
+      color: #fff;
+    }
+
+    /* Split desktop sign-in experience with the supplied full-screen background. */
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: block;
+      padding: clamp(24px, 5vh, 58px) clamp(22px, 6.8vw, 124px);
+      background: #08090b;
+    }
+
+    .aurora {
+      background:
+        linear-gradient(90deg, rgba(5, 6, 8, .35), rgba(5, 6, 8, .20)),
+        url('/static/img/auth-background.png') center center / cover no-repeat;
+    }
+
+    .aurora::before,
+    .aurora::after,
+    .aurora-glow {
+      display: none;
+    }
+
+    .auth-layout {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1570px);
+      min-height: calc(100vh - clamp(48px, 10vh, 116px));
+      min-height: calc(100svh - clamp(48px, 10vh, 116px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(440px, 556px) minmax(360px, 1fr);
+      align-items: center;
+      justify-content: center;
+      gap: clamp(64px, 8vw, 148px);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 556px;
+      display: block;
+    }
+
+    .card {
+      padding: clamp(24px, 2.2vw, 36px);
+      border-radius: 30px;
+      background: rgba(13, 13, 15, .78);
+    }
+
+    .story {
+      max-width: 690px;
+      padding: 0 0 8px;
+      font-family: "Manrope", sans-serif;
+    }
+
+    .story-lockup {
+      color: #f8f8fa;
+      font: 800 clamp(2.6rem, 4vw, 4rem)/.98 "Manrope", sans-serif;
+      letter-spacing: -.065em;
+      white-space: nowrap;
+    }
+
+    .story-lockup span {
+      color: #f97316;
+    }
+
+    .story-kicker {
+      margin: 20px 0 0 8px;
+      color: #d6d6da;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .56em;
+    }
+
+    .story-rule {
+      width: 62px;
+      height: 4px;
+      border-radius: 8px;
+      margin: 17px 0 15px 8px;
+      background: linear-gradient(90deg, #ff9d4d, #e85d0b);
+      box-shadow: 0 0 22px rgba(242, 122, 46, .5);
+    }
+
+    .story-copy {
+      max-width: 520px;
+      margin: 0 0 22px 8px;
+      color: #f2f2f4;
+      font-size: clamp(1.15rem, 1.65vw, 1.5rem);
+      font-weight: 500;
+      line-height: 1.34;
+      letter-spacing: -.035em;
+    }
+
+    .story-copy strong {
+      color: #fb923c;
+      font-weight: 700;
+    }
+
+    .story-benefits {
+      display: grid;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .story-benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      color: #f0f0f2;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .story-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 12px;
+      background: rgba(18, 18, 20, .55);
+      color: #f5f5f7;
+    }
+
+    .story-icon.accent {
+      color: #fb923c;
+    }
+
+    .story-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 1060px) {
+      body {
+        padding: max(20px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+      }
+
+      .auth-layout {
+        width: min(100%, 556px);
+        min-height: calc(100svh - 42px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        align-content: center;
+      }
+
+      .story {
+        grid-row: 1;
+        text-align: center;
+        padding: 0;
+      }
+
+      .story-lockup {
+        font-size: clamp(2.1rem, 8vw, 3.2rem);
+      }
+
+      .story-kicker {
+        margin: 8px 0 0;
+        font-size: 10px;
+        letter-spacing: .38em;
+      }
+
+      .story-rule,
+      .story-copy,
+      .story-benefits {
+        display: none;
+      }
+
+      .wrap {
+        max-width: none;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 24px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .auth-layout {
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .row-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .seg button {
+        padding-inline: 15px;
+      }
+    }
+
+    /* Custom "Choose a Google account" sheet */
+    .gc-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 5, 7, .72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .gc-overlay.open {
+      display: flex;
+      animation: gcFade .18s ease;
+    }
+
+    @keyframes gcFade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .gc-card {
+      position: relative;
+      width: min(100%, 940px);
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      overflow: hidden;
+      padding: clamp(24px, 4vw, 44px) clamp(22px, 7vw, 124px) clamp(24px, 3.4vw, 40px);
+      background: #0b0c0e;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .07);
+    }
+
+    .gc-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 9, 11, .35), rgba(8, 9, 11, .78)), url('/static/img/auth-background.png') 85% 35% / cover no-repeat;
+      opacity: .9;
+    }
+
+    .gc-card>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .gc-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .07);
+      color: #d4d4d8;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .gc-close:hover {
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+    }
+
+    .gc-brand {
+      font: 800 clamp(1.7rem, 3vw, 2.2rem)/1 "Manrope", sans-serif;
+      letter-spacing: -.06em;
+      color: #f8f8fa;
+    }
+
+    .gc-brand span {
+      color: #f97316;
+    }
+
+    .gc-kicker {
+      margin-top: 8px;
+      font: 600 9px "Manrope", sans-serif;
+      letter-spacing: .5em;
+      color: #e4e4e7;
+    }
+
+    .gc-rule {
+      width: 62px;
+      height: 4px;
+      border-radius: 8px;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #ff9d4d, #e85d0b);
+    }
+
+    .gc-head {
+      text-align: center;
+      margin-top: clamp(8px, 2vw, 22px);
+    }
+
+    .gc-head svg.g {
+      width: 50px;
+      height: 50px;
+    }
+
+    .gc-title {
+      margin-top: 12px;
+      font: 700 clamp(1.5rem, 3.2vw, 2.2rem) "Manrope", sans-serif;
+      letter-spacing: -.04em;
+      color: #fff;
+    }
+
+    .gc-sub {
+      margin-top: 10px;
+      font: 500 clamp(.95rem, 1.6vw, 1.15rem) "Hanken Grotesk", sans-serif;
+      color: #a1a1aa;
+    }
+
+    .gc-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .gc-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 22px 14px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .04);
+      color: #f5f5f7;
+      cursor: pointer;
+      font-family: "Hanken Grotesk", sans-serif;
+      transition: background .16s, border-color .16s;
+    }
+
+    .gc-row:hover,
+    .gc-row:focus-visible {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .22);
+      outline: none;
+    }
+
+    .gc-row.first {
+      border-color: rgba(255, 255, 255, .2);
+    }
+
+    .gc-av {
+      flex: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font: 600 22px "Hanken Grotesk", sans-serif;
+      background: #d9482b;
+    }
+
+    .gc-av.alt {
+      background: #5f6b78;
+    }
+
+    .gc-av.add {
+      background: rgba(255, 255, 255, .07);
+      color: #d4d4d8;
+    }
+
+    .gc-av.add svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gc-txt {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gc-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gc-mail {
+      margin-top: 3px;
+      font-size: 15px;
+      color: #a1a1aa;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gc-arrow {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #d4d4d8;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gc-secure {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .gc-secure svg {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      fill: none;
+      stroke: #f59e0b;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gc-secure b {
+      display: block;
+      font: 700 16px "Hanken Grotesk", sans-serif;
+      color: #fff;
+    }
+
+    .gc-secure small {
+      display: block;
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: #a1a1aa;
+    }
+
+    @media (max-width:560px) {
+      .gc-card {
+        border-radius: 26px;
+        padding: 22px 16px 20px;
+      }
+
+      .gc-row {
+        padding: 12px 14px;
+        gap: 12px;
+      }
+
+      .gc-av {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+
+      .gc-mail {
+        font-size: 13.5px;
+      }
+    }
+
+    .local-admin-action {
+      display: none;
+      width: 100%;
+      border: 1px solid rgba(249, 115, 22, .48);
+      border-radius: 11px;
+      background: rgba(249, 115, 22, .08);
+      color: #fb923c;
+      padding: 10px 12px;
+      font: 600 13px "Hanken Grotesk", sans-serif;
+      cursor: pointer;
+    }
+
+    .local-admin-action:hover {
+      background: rgba(249, 115, 22, .15);
+    }
+
+    @media (min-width:769px) {
+      .local-admin-action {
+        display: block;
+      }
+    }
+  </style>
+  <script src="/js/ym-translation.js?v=1" defer></script>
+</head>
+
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="auth-layout">
+    <div class="wrap">
+      <div class="card">
+        <div class="card-top">
+          <div class="seg" role="tablist">
+            <button type="button" id="tab-register" class="active" onclick="switchTab('register')">Sign up</button>
+            <button type="button" id="tab-login" onclick="switchTab('login')">Sign in</button>
+          </div>
+          <button type="button" class="close-btn" aria-label="Close" onclick="goBack()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <h1 class="card-title" id="card-title">Create an account</h1>
+        <div id="auth-alert" class="alert" role="alert"></div>
+
+        <!-- Sign up Form -->
+        <form id="register-form" class="form-stack">
+          <div class="row-2">
+            <div class="inp-box">
+              <input type="text" id="reg-first" placeholder="First name" autocomplete="given-name" required />
+            </div>
+            <div class="inp-box">
+              <input type="text" id="reg-last" placeholder="Last name" autocomplete="family-name" />
+            </div>
+          </div>
+
+          <div class="inp-box">
+            <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <input type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+          </div>
+
+          <div class="inp-box">
+            <span class="prefix">🇮🇳 +91</span>
+            <input type="tel" name="mobile" placeholder="Mobile number (optional)" autocomplete="tel" />
+          </div>
+
+          <div class="inp-box">
+            <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="9" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <input type="password" name="password" id="reg-pw" placeholder="Create a password"
+              autocomplete="new-password" required oninput="checkStrength(this.value)" />
+            <button type="button" class="eye-btn" aria-label="Toggle password" onclick="togglePw('reg-pw')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div class="pw-meter"><i id="strength-bar"></i></div>
+
+          <button type="submit" class="submit-btn" id="reg-submit">Create an account</button>
+          <button type="button" class="local-admin-action" onclick="showLocalAdminRequest()">Register as a Cyber Center
+            admin</button>
+        </form>
+
+        <!-- Sign in Form -->
+        <form id="login-form" class="form-stack" hidden>
+          <div class="inp-box">
+            <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <input type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+          </div>
+
+          <div class="inp-box">
+            <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="9" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <input type="password" name="password" id="login-pw" placeholder="Enter your password"
+              autocomplete="current-password" required />
+            <button type="button" class="eye-btn" aria-label="Toggle password" onclick="togglePw('login-pw')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit" class="submit-btn" id="login-submit">Sign in</button>
+        </form>
+
+        <form id="local-admin-request-form" class="form-stack" hidden>
+          <div class="inp-box"><input type="text" name="name" placeholder="Your full name" autocomplete="name"
+              required /></div>
+          <div class="inp-box"><input type="text" name="center_name" placeholder="Cyber Center name" required /></div>
+          <div class="inp-box"><input type="email" name="email" placeholder="Email address" autocomplete="email"
+              required /></div>
+          <div class="inp-box"><input type="tel" name="mobile" placeholder="Mobile number (optional)"
+              autocomplete="tel" /></div>
+          <div class="inp-box"><input type="password" name="password" placeholder="Account password (8+ characters)"
+              autocomplete="new-password" minlength="8" required /></div>
+          <button type="submit" class="submit-btn" id="local-admin-request-submit">Request access</button>
+          <button type="button" class="local-admin-action" onclick="hideLocalAdminRequest()">Back to sign in</button>
+        </form>
+
+        <div class="divider" id="auth-divider">OR SIGN IN WITH</div>
+
+        <button type="button" class="oauth-btn" id="auth-google-button" onclick="initiateGoogleLogin()">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#EA4335"
+              d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z" />
+            <path fill="#4285F4"
+              d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z" />
+            <path fill="#FBBC05"
+              d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 10.7 0 12.3s.6 3.3 1.6 5.3l3.7-2.8z" />
+            <path fill="#34A853"
+              d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="terms" id="auth-terms">
+          By creating an account, you agree to our <a href="terms-of-service.html">Terms &amp; Service</a>
+        </p>
+      </div>
+    </div>
+
+    <section class="story" aria-label="About YojanaMitra">
+      <div class="story-lockup">Yojana<span>Mitra</span></div>
+      <div class="story-kicker">SMART WELFARE PORTAL</div>
+      <div class="story-rule"></div>
+      <p class="story-copy">Discover, check, and apply for government welfare schemes — <strong>the smart way.</strong>
+      </p>
+      <div class="story-benefits">
+        <div class="story-benefit"><span class="story-icon"><svg viewBox="0 0 24 24">
+              <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+              <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+            </svg></span>Find schemes for your profile</div>
+        <div class="story-benefit"><span class="story-icon accent"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 2.5 2.5L16 9" />
+            </svg></span>Check your eligibility with AI</div>
+        <div class="story-benefit"><span class="story-icon"><svg viewBox="0 0 24 24">
+              <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />
+            </svg></span>Know required documents</div>
+        <div class="story-benefit"><span class="story-icon"><svg viewBox="0 0 24 24">
+              <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+            </svg></span>Get timely updates and alerts</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="gc-overlay" id="gc-overlay" role="dialog" aria-modal="true" aria-labelledby="gc-title">
+    <div class="gc-card">
+      <button type="button" class="gc-close" aria-label="Close" onclick="closeGoogleChooser()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="gc-brand">Yojana<span>Mitra</span></div>
+      <div class="gc-kicker">SMART WELFARE PORTAL</div>
+      <div class="gc-rule"></div>
+
+      <div class="gc-head">
+        <svg class="g" viewBox="0 0 24 24">
+          <path fill="#EA4335"
+            d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z" />
+          <path fill="#4285F4"
+            d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z" />
+          <path fill="#FBBC05"
+            d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 10.7 0 12.3s.6 3.3 1.6 5.3l3.7-2.8z" />
+          <path fill="#34A853"
+            d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z" />
+        </svg>
+        <h2 class="gc-title" id="gc-title">Choose a Google account</h2>
+        <p class="gc-sub">to continue to YojanaMitra</p>
+      </div>
+
+      <div class="gc-list" id="gc-list"></div>
+
+      <div class="gc-secure">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z" />
+          <path d="m8.8 12.2 2.3 2.3 4.2-4.6" />
+        </svg>
+        <div><b>Your Google sign-in is secure</b><small>YojanaMitra will only access your name, email, and profile
+            picture.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1) {
+        history.back();
+      } else {
+        location.href = '/';
+      }
+    }
+
+    function switchTab(type) {
+      const isReg = type === 'register';
+      document.getElementById('tab-register').classList.toggle('active', isReg);
+      document.getElementById('tab-login').classList.toggle('active', !isReg);
+      document.getElementById('register-form').hidden = !isReg;
+      document.getElementById('login-form').hidden = isReg;
+      document.getElementById('local-admin-request-form').hidden = true;
+      document.getElementById('login-submit').textContent = 'Sign in';
+      ['auth-divider', 'auth-google-button', 'auth-terms'].forEach(id => document.getElementById(id).style.display = '');
+      document.getElementById('card-title').textContent = isReg ? 'Create an account' : 'Welcome back';
+      document.getElementById('auth-alert').className = 'alert';
+      history.replaceState(null, '', '#' + (isReg ? 'register' : 'login'));
+    }
+
+    function togglePw(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function showLocalAdminRequest() {
+      document.getElementById('register-form').hidden = true;
+      document.getElementById('login-form').hidden = true;
+      document.getElementById('local-admin-request-form').hidden = false;
+      document.getElementById('card-title').textContent = 'Request Cyber Center access';
+      ['auth-divider', 'auth-google-button', 'auth-terms'].forEach(id => document.getElementById(id).style.display = 'none');
+      showAlert('Access is enabled only after a main administrator approves your request with Google Authenticator.', 'info');
+    }
+
+    function hideLocalAdminRequest() {
+      document.getElementById('local-admin-request-form').hidden = true;
+      switchTab('login');
+    }
+
+    function checkStrength(pw) {
+      const bar = document.getElementById('strength-bar');
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      const colors = ['transparent', '#ef4444', '#f59e0b', '#f27a2e', '#4ade80'];
+      bar.style.width = (score * 25) + '%';
+      bar.style.background = colors[score] || '#ef4444';
+    }
+
+    function showAlert(msg, type = 'error') {
+      const el = document.getElementById('auth-alert');
+      el.textContent = msg;
+      el.className = 'alert ' + type;
+    }
+
+    function dashUrl() {
+      return window.innerWidth <= 768 ? '/mobile_app.html#dash' : '/dashboard';
+    }
+
+    async function signedInDestination({ firstSignup = false } = {}) {
+      if (firstSignup) return '/profile_setup.html';
+      return dashUrl();
+    }
+
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/user', { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && (data.authenticated || data.id || data.email || data.user)) {
+            location.replace(await signedInDestination());
+          }
+        }
+      } catch (e) { }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      if (location.hash === '#login') switchTab('login');
+      else switchTab('register');
+    });
+
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-submit');
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          showAlert('Signed in! Redirecting…', 'success');
+          const destination = await signedInDestination();
+          setTimeout(() => location.href = destination, 650);
+        } else {
+          const err = await res.json().catch(() => ({}));
+          showAlert(err.error || 'Invalid email or password.');
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      } catch (err) {
+        showAlert('Unable to connect. Please try again.');
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    };
+
+    document.getElementById('local-admin-request-form').onsubmit = async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById('local-admin-request-submit');
+      const payload = Object.fromEntries(new FormData(form).entries());
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/local-admin/register', {
+          method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Could not submit request.');
+        form.reset();
+        showAlert(data.message || 'Request submitted for main-admin approval.', 'success');
+      } catch (error) {
+        showAlert(error.message || 'Could not submit request.');
+      } finally { button.disabled = false; }
+    };
+
+    document.getElementById('register-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('reg-submit');
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Creating account…';
+      const form = new FormData(e.target);
+      const first = (document.getElementById('reg-first').value || '').trim();
+      const last = (document.getElementById('reg-last').value || '').trim();
+      const payload = {
+        name: [first, last].filter(Boolean).join(' '),
+        email: (form.get('email') || '').trim(),
+        mobile: (form.get('mobile') || '').trim(),
+        password: form.get('password') || ''
+      };
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          // Auto sign-in right after registration so user lands smoothly in dashboard
+          const loginRes = await fetch('/api/login', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: payload.email, password: payload.password })
+          });
+          if (loginRes.ok) {
+            showAlert('Account created! Let’s complete your profile…', 'success');
+            setTimeout(() => location.href = '/profile_setup.html', 650);
+          } else {
+            showAlert('Account created! Please sign in.', 'success');
+            setTimeout(() => switchTab('login'), 900);
+            btn.disabled = false;
+            btn.textContent = origLabel;
+          }
+        } else {
+          const err = await res.json().catch(() => ({}));
+          showAlert(err.error || 'Registration failed. Try a different email.');
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      } catch (err) {
+        showAlert('Unable to connect. Please check your internet connection and try again.');
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    };
+
+    /* ---------- Custom Google account chooser ---------- */
+    const YM_ACCOUNTS_KEY = 'ym_google_accounts';
+    const GC_ARROW = '<svg class="gc-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+    function getSavedAccounts() {
+      try {
+        const list = JSON.parse(localStorage.getItem(YM_ACCOUNTS_KEY) || '[]');
+        return Array.isArray(list) ? list.filter(a => a && a.email).slice(0, 5) : [];
+      } catch (_) { return []; }
+    }
+
+    // Remember the account (name + email only) after a successful Google sign-in on this browser.
+    function saveGoogleAccount(credential) {
+      try {
+        const b64 = credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const p = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (!p.email) return;
+        const rest = getSavedAccounts().filter(a => a.email.toLowerCase() !== p.email.toLowerCase());
+        rest.unshift({ name: p.name || p.email.split('@')[0], email: p.email });
+        localStorage.setItem(YM_ACCOUNTS_KEY, JSON.stringify(rest.slice(0, 5)));
+      } catch (_) { }
+    }
+
+    function gcRow(avatarClass, avatarContent, title, sub, isFirst, onClick) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gc-row' + (isFirst ? ' first' : '');
+      const av = document.createElement('span');
+      av.className = 'gc-av ' + avatarClass;
+      if (typeof avatarContent === 'string' && avatarContent.startsWith('<')) av.innerHTML = avatarContent;
+      else av.textContent = avatarContent;
+      const txt = document.createElement('span');
+      txt.className = 'gc-txt';
+      const n = document.createElement('div');
+      n.className = 'gc-name';
+      n.textContent = title;
+      txt.appendChild(n);
+      if (sub) {
+        const m = document.createElement('div');
+        m.className = 'gc-mail';
+        m.textContent = sub;
+        txt.appendChild(m);
+      }
+      btn.append(av, txt);
+      btn.insertAdjacentHTML('beforeend', GC_ARROW);
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    function openGoogleChooser() {
+      const list = document.getElementById('gc-list');
+      list.textContent = '';
+      getSavedAccounts().forEach((acc, i) => {
+        list.appendChild(gcRow(i % 2 ? 'alt' : '', (acc.name || acc.email).trim().charAt(0).toUpperCase(),
+          acc.name || acc.email, acc.email, i === 0, () => { closeGoogleChooser(); startGoogleAuth(acc.email); }));
+      });
+      const plus = '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c.5-3.6 3.2-5.5 6.5-5.5 1.6 0 3 .4 4.1 1.2M18 14v6M15 17h6"/></svg>';
+      list.appendChild(gcRow('add', plus, 'Use another account', '', false, () => { closeGoogleChooser(); startGoogleAuth(''); }));
+      document.getElementById('gc-overlay').classList.add('open');
+      const first = list.querySelector('.gc-row');
+      if (first) first.focus();
+    }
+
+    function closeGoogleChooser() {
+      document.getElementById('gc-overlay').classList.remove('open');
+    }
+
+    document.getElementById('gc-overlay').addEventListener('click', e => {
+      if (e.target.id === 'gc-overlay') closeGoogleChooser();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGoogleChooser(); });
+
+    function initiateGoogleLogin() { openGoogleChooser(); }
+
+    let googleClientId = '';
+    async function startGoogleAuth(hint) {
+      const hostname = location.hostname.toLowerCase();
+      const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1';
+      const isIpHost = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(hostname) || hostname.includes(':');
+      if ((!window.isSecureContext && !isLocalhost) || (isIpHost && !isLocalhost)) {
+        let secureUrl = '';
+        try {
+          const configRes = await fetch('/api/config', { credentials: 'include' });
+          const config = await configRes.json();
+          const candidate = new URL(config.public_app_url || '');
+          if (candidate.protocol === 'https:' && candidate.origin !== location.origin) secureUrl = candidate.href;
+        } catch (_) { }
+        showAlert('Google Sign-In requires a secure HTTPS app address. LAN IP addresses are not supported by Google.');
+        if (secureUrl) {
+          const alert = document.getElementById('auth-alert');
+          alert.appendChild(document.createElement('br'));
+          const link = document.createElement('a');
+          link.href = secureUrl;
+          link.textContent = 'Open the secure YojanaMitra site';
+          link.style.cssText = 'display:inline-block;margin-top:6px;color:inherit;text-decoration:underline;font-weight:700';
+          alert.appendChild(link);
+        }
+        return;
+      }
+      try {
+        if (!googleClientId) {
+          const res = await fetch('/api/config');
+          const data = await res.json();
+          googleClientId = data.google_client_id || '';
+        }
+        if (!googleClientId || !window.google || !google.accounts) {
+          showAlert('Google Sign-In is currently unavailable.');
+          return;
+        }
+        const gisConfig = {
+          client_id: googleClientId,
+          callback: async (response) => {
+            if (!response || !response.credential) {
+              showAlert('Google Sign-In could not be completed. Please try again.');
+              return;
+            }
+            saveGoogleAccount(response.credential);
+            showAlert('Signing in with Google…', 'info');
+            try {
+              const res = await fetch('/api/auth/google', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ credential: response.credential })
+              });
+              if (res.ok) {
+                const gData = await res.json().catch(() => ({}));
+                showAlert('Google sign-in successful!', 'success');
+                const destination = await signedInDestination({ firstSignup: !!(gData && gData.is_new_user) });
+                setTimeout(() => location.href = destination, 650);
+              } else {
+                const err = await res.json().catch(() => ({}));
+                showAlert(err.error || 'Google verification failed.');
+              }
+            } catch (err) {
+              showAlert('Unable to connect to Google Sign-In. Please try again.');
+            }
+          }
+        };
+        if (hint) gisConfig.login_hint = hint;
+        google.accounts.id.initialize(gisConfig);
+        google.accounts.id.prompt(notification => {
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            showAlert('Google could not open the sign-in right now. Please try again in a moment, or check that third-party sign-in is allowed in your browser.');
+          }
+        });
+      } catch (e) {
+        showAlert('Google Sign-In failed to initialize.');
+      }
+    }
+  </script>
+  <script src="/js/contextual-ai-unified.js?v=3"></script>
+</body>
+
+</html>

@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function () { if (window.innerWidth <= 768) window.location.replace('mobile_vault.html'); })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>YojanaMitra - My Document Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="style.css?v=2" rel="stylesheet" />
+  <link href="css/ym-liquid-glass.css?v=4" rel="stylesheet" />
+  <link href="css/nav-pill.css?v=3" rel="stylesheet" />
+  <link href="css/ym-guide-modal.css?v=1" rel="stylesheet" />
+  <script src="js/nav-pill.js?v=5" defer></script>
+  <script src="js/ym-guide-modal.js?v=1" defer></script>
+  <link href="css/contextual-ai-unified.css?v=3" rel="stylesheet" />
+  <script src="js/ym-theme.js?v=3"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      color-scheme: dark;
+      --bg: #060607;
+      --head: #1e1f21;
+      --card: #171718;
+      --card2: #1d1e20;
+      --raised: #2b2c2f;
+      --line: #2d2e31;
+      --line2: #38393d;
+      --line3: #44454a;
+      --text: #f2f2f3;
+      --mut: #a2a4a9;
+      --dim: #8b8d93;
+      --light: #f2f2f4;
+      --ink: #0b0c10;
+      --green: #4ade80;
+      --green-bg: rgba(34, 197, 94, .14);
+      --green-line: rgba(74, 222, 128, .45);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, .14);
+      --amber-line: rgba(251, 191, 36, .4);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, .14);
+      --red-line: rgba(248, 113, 113, .4);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --side-w: 228px;
+      --side-gap: 18px;
+    }
+
+    html {
+      height: 100%;
+      scroll-behavior: smooth
+    }
+
+    body {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      font-family: var(--font);
+      letter-spacing: -.015em;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(45% 260px at 25% 0, rgba(70, 80, 210, .14), transparent 70%), radial-gradient(40% 240px at 80% 0, rgba(230, 120, 30, .12), transparent 70%);
+      background-repeat: no-repeat;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      font-family: var(--font);
+      letter-spacing: inherit;
+      color: inherit
+    }
+
+    svg.i {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    :focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px
+    }
+
+    /* Headings: force light text (style.css sets dark heading colors) */
+    .page-header h1,
+    .section-title h2,
+    .upload-zone h3,
+    .modal-head h3,
+    .storage-card h6,
+    .pc-title {
+      color: var(--text) !important;
+      font-family: var(--font) !important
+    }
+
+    /* AI engine toggle removed */
+    [id*="ai-toggle"],
+    [class*="ai-toggle"],
+    [id*="engine-toggle"],
+    [class*="engine-toggle"],
+    [id*="ai-engine"],
+    [class*="ai-engine"] {
+      display: none !important
+    }
+
+    /* ── Universal Floating Nav Bar ── */
+    #global-header {
+      position: fixed !important;
+      top: 16px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: fit-content !important;
+      min-width: min(620px, 95vw) !important;
+      max-width: 95vw !important;
+      height: 50px !important;
+      padding: 0 8px 0 14px !important;
+      background: rgba(20, 20, 22, 0.72) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 100px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      z-index: 10000 !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    #global-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: .92rem;
+      color: #ffffff !important;
+      letter-spacing: -0.02em;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    #global-header .logo-mark {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      background: #5560f5;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.6rem;
+      font-weight: 800;
+    }
+
+    #global-header nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #global-header nav a {
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75) !important;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    #global-header nav a:hover {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    #global-header nav a.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    #global-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #global-header .btn-ghost {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 100px;
+    }
+
+    #global-header .btn-ghost:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    #global-header .btn-dashboard {
+      background: #f97316 !important;
+      color: #fff !important;
+      padding: 7px 15px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+      white-space: nowrap;
+    }
+
+    #global-header .btn-dashboard:hover {
+      background: #ea6a0a !important;
+    }
+
+    /* ── Utility Bar ── */
+    #utility-bar {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      background: rgba(20, 20, 22, 0.72);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 100px;
+      z-index: 10000;
+    }
+
+    #utility-bar button:not(.ym-theme-switch) {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #f2f2f3;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #utility-bar button:not(.ym-theme-switch):hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    #utility-bar .util-tooltip {
+      display: none;
+    }
+
+    /* ── Layout: fixed left sidebar + fluid main ── */
+    .page-body {
+      flex: 1;
+      width: 100%;
+      padding: 84px 24px 48px calc(var(--side-w) + var(--side-gap) * 2 + 6px)
+    }
+
+    .sidebar {
+      position: fixed;
+      left: var(--side-gap);
+      top: 84px;
+      bottom: var(--side-gap);
+      width: var(--side-w);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      display: none
+    }
+
+    .sidebar-label {
+      padding: 10px 12px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim)
+    }
+
+    .sidebar-label:first-child {
+      padding-top: 0
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 8px 0 0
+    }
+
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 36px;
+      flex: none;
+      padding: 0 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #c6c8cc;
+      cursor: pointer;
+      transition: background .15s, color .15s
+    }
+
+    .sb-link:hover {
+      background: var(--card2);
+      color: var(--text)
+    }
+
+    .sb-link.active {
+      background: var(--head);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--line)
+    }
+
+    .sb-count {
+      margin-left: auto;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--raised);
+      color: var(--mut)
+    }
+
+    .sb-link.active .sb-count {
+      background: var(--light);
+      color: var(--ink)
+    }
+
+    .storage-card {
+      margin-top: auto;
+      flex: none;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line)
+    }
+
+    .storage-card h6 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px
+    }
+
+    .storage-card p {
+      font-size: 12px;
+      color: var(--mut);
+      margin-bottom: 10px
+    }
+
+    .storage-bar {
+      height: 6px;
+      border-radius: 6px;
+      background: var(--raised);
+      overflow: hidden;
+      margin-bottom: 8px
+    }
+
+    .storage-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 6px;
+      background: var(--light);
+      transition: width .4s ease
+    }
+
+    .storage-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--dim)
+    }
+
+    .main {
+      min-width: 0;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    /* ── Page header & buttons ── */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -.035em;
+      margin-bottom: 4px
+    }
+
+    .page-header p {
+      font-size: 13.5px;
+      color: var(--mut)
+    }
+
+    .page-header-actions {
+      display: flex;
+      gap: 8px
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background .15s
+    }
+
+    .btn-primary {
+      background: var(--light);
+      color: var(--ink)
+    }
+
+    .btn-primary:hover {
+      background: #e2e3e6
+    }
+
+    .btn-secondary {
+      background: #232427;
+      border-color: var(--line2);
+      color: var(--text)
+    }
+
+    .btn-secondary:hover {
+      background: var(--raised)
+    }
+
+    /* ── Stats ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line)
+    }
+
+    .stat-icon {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--raised);
+      border: 1px solid var(--line3)
+    }
+
+    .stat-icon .i {
+      width: 18px;
+      height: 18px;
+      color: #fff
+    }
+
+    .stat-card .num {
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -.04em;
+      margin-bottom: 4px
+    }
+
+    .stat-card .lbl {
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px
+    }
+
+    .search-wrap .i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+      pointer-events: none;
+      width: 15px;
+      height: 15px
+    }
+
+    .search-wrap input {
+      width: 100%;
+      height: 36px;
+      padding: 0 14px 0 38px;
+      border-radius: 11px;
+      background: var(--head);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font: 500 13px var(--font);
+      letter-spacing: inherit;
+      outline: none
+    }
+
+    .search-wrap input::placeholder {
+      color: var(--dim)
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--line3)
+    }
+
+    .filter-tabs,
+    .view-toggle {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--head);
+      border: 1px solid var(--line)
+    }
+
+    .ft {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mut);
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .ft:hover {
+      color: var(--text)
+    }
+
+    .ft.active {
+      background: var(--light);
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .vt-btn {
+      width: 32px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mut);
+      cursor: pointer
+    }
+
+    .vt-btn.active {
+      background: var(--light);
+      color: var(--ink)
+    }
+
+    /* ── Documents ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .section-title h2 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -.03em
+    }
+
+    .section-title a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mut)
+    }
+
+    .section-title a:hover {
+      color: var(--text)
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      transition: background .15s, border-color .15s
+    }
+
+    .doc-card:hover {
+      background: var(--card2);
+      border-color: var(--line3)
+    }
+
+    .doc-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .doc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--raised);
+      border: 1px solid var(--line3)
+    }
+
+    .doc-icon .i {
+      width: 18px;
+      height: 18px
+    }
+
+    .doc-menu-btn {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--dim);
+      cursor: pointer
+    }
+
+    .doc-menu-btn:hover {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    .doc-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      margin-bottom: 3px;
+      text-transform: capitalize
+    }
+
+    .doc-sub {
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 10px
+    }
+
+    .doc-status {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 23px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--line)
+    }
+
+    .ds-verified {
+      background: var(--green-bg);
+      border-color: var(--green-line);
+      color: var(--green)
+    }
+
+    .ds-processing {
+      background: var(--amber-bg);
+      border-color: var(--amber-line);
+      color: var(--amber)
+    }
+
+    .ds-pending {
+      background: var(--card2);
+      color: var(--mut)
+    }
+
+    .doc-meta {
+      margin-top: auto;
+      padding-top: 12px
+    }
+
+    .doc-meta-left {
+      font-size: 12px;
+      color: var(--mut);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px
+    }
+
+    .doc-meta-left strong {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .conf {
+      height: 4px;
+      border-radius: 4px;
+      background: var(--raised);
+      overflow: hidden
+    }
+
+    .conf i {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      background: var(--light)
+    }
+
+    .doc-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line)
+    }
+
+    .doc-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #232427;
+      border: 1px solid var(--line2)
+    }
+
+    .doc-btn:hover {
+      background: var(--raised)
+    }
+
+    .doc-btn .i {
+      width: 14px;
+      height: 14px
+    }
+
+    .doc-grid.list {
+      grid-template-columns: 1fr
+    }
+
+    .doc-grid.list .doc-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 14px
+    }
+
+    .doc-grid.list .doc-card-top {
+      margin: 0
+    }
+
+    .doc-grid.list .doc-name {
+      margin: 0 0 3px
+    }
+
+    .doc-grid.list .doc-sub {
+      margin: 0
+    }
+
+    .doc-grid.list .doc-card>.doc-name,
+    .doc-grid.list .doc-card>.doc-sub {
+      flex: 1
+    }
+
+    .doc-grid.list .doc-meta {
+      margin: 0;
+      padding: 0;
+      width: 130px
+    }
+
+    .doc-grid.list .doc-card-actions {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      width: 240px
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 32px;
+      font-size: 13px;
+      color: var(--dim);
+      border: 1px dashed var(--line2);
+      border-radius: 18px
+    }
+
+    /* ── Upload zone ── */
+    .upload-zone {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px dashed var(--line2);
+      cursor: pointer;
+      transition: background .15s, border-color .15s
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag-over {
+      background: var(--card2);
+      border-color: #5a5b61
+    }
+
+    .upload-zone-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--raised);
+      border: 1px solid var(--line3)
+    }
+
+    .upload-zone-icon .i {
+      width: 20px;
+      height: 20px
+    }
+
+    .upload-zone h3 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      margin-bottom: 4px
+    }
+
+    .upload-zone p {
+      font-size: 12.5px;
+      color: var(--mut);
+      line-height: 1.5;
+      margin-bottom: 14px
+    }
+
+    .file-types {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .file-type-chip {
+      height: 23px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      color: #d7d8db
+    }
+
+    .loader-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23, 23, 24, .92)
+    }
+
+    .loader-overlay p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut)
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--raised);
+      border-top-color: var(--light);
+      animation: spin .9s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ── Lower panels ── */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 14px;
+      align-items: start
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .panel-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line)
+    }
+
+    .pc-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.03em
+    }
+
+    .pc-title a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mut)
+    }
+
+    .pc-title a:hover {
+      color: var(--text)
+    }
+
+    .pc-sub {
+      font-size: 12.5px;
+      color: var(--mut);
+      line-height: 1.5;
+      margin-bottom: 6px
+    }
+
+    .ocr-field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .ocr-field:last-child {
+      border-bottom: 0
+    }
+
+    .ocr-label {
+      width: 120px;
+      flex: none;
+      font-size: 12.5px;
+      color: var(--mut)
+    }
+
+    .ocr-value {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500
+    }
+
+    .ocr-badge {
+      height: 21px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--line)
+    }
+
+    .ob-verified {
+      background: var(--green-bg);
+      border-color: var(--green-line);
+      color: var(--green)
+    }
+
+    .req-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 500
+    }
+
+    .req-item:last-child {
+      border-bottom: 0
+    }
+
+    .tick {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line3);
+      background: var(--raised);
+      color: transparent
+    }
+
+    .tick .i {
+      width: 11px;
+      height: 11px;
+      stroke-width: 3
+    }
+
+    .tick.done {
+      background: var(--green-bg);
+      border-color: var(--green-line);
+      color: var(--green)
+    }
+
+    .req-action {
+      margin-left: auto;
+      height: 26px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--light);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .req-done {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--dim)
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .activity-item:last-child {
+      border-bottom: 0
+    }
+
+    .activity-icon {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--raised);
+      border: 1px solid var(--line3);
+      color: #fff
+    }
+
+    .at-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 2px
+    }
+
+    .at-sub {
+      font-size: 12.5px;
+      color: var(--mut);
+      line-height: 1.5
+    }
+
+    /* ── Modals ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, .72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px)
+    }
+
+    .modal-backdrop.open {
+      display: flex
+    }
+
+    .modal {
+      width: 440px;
+      max-width: 100%;
+      max-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+      animation: pop .2s ease
+    }
+
+    .modal.w600 {
+      width: 520px
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.97) translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .modal-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--head);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .modal-head h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      text-transform: capitalize
+    }
+
+    .modal-close {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #2a2b2e;
+      border: 1px solid #3a3b3f;
+      color: var(--text);
+      cursor: pointer
+    }
+
+    .modal-close .i {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.6
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      scrollbar-width: none;
+      -ms-overflow-style: none
+    }
+
+    .modal-body::-webkit-scrollbar {
+      display: none
+    }
+
+    .modal-actions {
+      flex: none;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--head);
+      border-top: 1px solid var(--line)
+    }
+
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary {
+      height: 34px;
+      border-radius: 10px
+    }
+
+    .modal-drop {
+      padding: 28px 16px;
+      text-align: center;
+      border-radius: 16px;
+      background: #1b1c1e;
+      border: 1px dashed var(--line2);
+      color: #c6c8cc;
+      cursor: pointer;
+      line-height: 1.6;
+      font-size: 13px
+    }
+
+    .modal-drop:hover {
+      border-color: #5a5b61
+    }
+
+    .modal-drop .i {
+      width: 24px;
+      height: 24px;
+      display: block;
+      margin: 0 auto 10px
+    }
+
+    .modal-drop small {
+      font-size: 12px;
+      color: var(--dim)
+    }
+
+    .doc-preview-wrap {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 16px;
+      background: #1b1c1e;
+      border: 1px solid var(--line)
+    }
+
+    .doc-preview-wrap img {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 10px
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .data-table th {
+      padding: 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-align: left;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .data-table td {
+      padding: 10px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0
+    }
+
+    .data-table td:first-child {
+      color: var(--mut);
+      padding-right: 16px
+    }
+
+    .data-table strong {
+      font-weight: 600
+    }
+
+    .dt-badge {
+      height: 21px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--green-bg);
+      border: 1px solid var(--green-line);
+      color: var(--green)
+    }
+
+    /* ── Responsive ── */
+    @media (max-width:1200px) {
+      .stat-row {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (max-width:900px) {
+      .sidebar {
+        display: none
+      }
+
+      #global-header nav,
+      #global-header .header-actions,
+      #utility-bar {
+        display: none !important
+      }
+
+      .page-body {
+        padding: 88px 16px 48px
+      }
+
+      .doc-grid {
+        grid-template-columns: 1fr
+      }
+
+      .doc-grid.list .doc-card {
+        flex-wrap: wrap
+      }
+
+      .doc-grid.list .doc-card-actions {
+        width: 100%
+      }
+    }
+  </style>
+
+  <style>
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f4f1;
+      --head: rgba(255, 255, 255, .94);
+      --card: #fff;
+      --card2: #fffaf5;
+      --raised: #f3eee8;
+      --line: #e8e1d9;
+      --line2: #d9d0c7;
+      --line3: #c9beb3;
+      --text: #211b16;
+      --mut: #625a53;
+      --dim: #81786f;
+      --light: #f97316;
+      --ink: #fff;
+      --green: #167447;
+      --green-bg: rgba(22, 116, 71, .09);
+      --green-line: rgba(22, 116, 71, .24);
+      --amber: #9a5a00;
+      --amber-bg: rgba(217, 131, 0, .10);
+      --amber-line: rgba(180, 105, 0, .25);
+      --red: #bd3b35;
+      --red-bg: rgba(189, 59, 53, .08);
+      --red-line: rgba(189, 59, 53, .22)
+    }
+
+    :root[data-theme="light"] body {
+      background-color: var(--bg) !important;
+      background-image: radial-gradient(ellipse at 9% 0%, rgba(249, 115, 22, .10), transparent 35%), radial-gradient(ellipse at 94% 4%, rgba(217, 131, 0, .06), transparent 32%) !important;
+      color: var(--text) !important
+    }
+
+    :root[data-theme="light"] #global-header {
+      background: rgba(255, 255, 255, .82) !important;
+      border-color: rgba(50, 35, 20, .10) !important;
+      box-shadow: 0 12px 34px rgba(54, 35, 15, .10) !important
+    }
+
+    :root[data-theme="light"] #global-header .logo,
+    :root[data-theme="light"] #global-header nav a {
+      color: #302820 !important
+    }
+
+    :root[data-theme="light"] #global-header nav a:hover {
+      background: rgba(249, 115, 22, .09);
+      color: #d65c05 !important
+    }
+
+    :root[data-theme="light"] #global-header nav a.active {
+      color: #d65c05 !important
+    }
+
+    :root[data-theme="light"] #global-header .btn-ghost {
+      color: #4b423a
+    }
+
+    :root[data-theme="light"] #global-header .btn-ghost:hover {
+      color: #bd4f00;
+      background: rgba(249, 115, 22, .08)
+    }
+
+    :root[data-theme="light"] #utility-bar {
+      background: rgba(255, 255, 255, .82) !important;
+      border-color: rgba(50, 35, 20, .10) !important;
+      box-shadow: 0 8px 24px rgba(54, 35, 15, .10) !important
+    }
+
+    :root[data-theme="light"] .ym-nav-pill .ym-theme-switch {
+      background: rgba(80, 60, 40, .08) !important;
+      border-color: rgba(50, 35, 20, .14) !important
+    }
+
+    :root[data-theme="light"] .ym-nav-pill .ym-theme-switch .ic {
+      stroke: #a95008
+    }
+
+    :root[data-theme="light"] .sidebar {
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(68, 49, 30, .09);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(54, 35, 15, .06)
+    }
+
+    :root[data-theme="light"] .sb-link {
+      color: #655b52
+    }
+
+    :root[data-theme="light"] .sb-link:hover {
+      background: #fff3e8;
+      color: #bd4f00
+    }
+
+    :root[data-theme="light"] .sb-link.active {
+      background: #fff0e2;
+      color: #bd4f00;
+      box-shadow: inset 0 0 0 1px rgba(249, 115, 22, .20)
+    }
+
+    :root[data-theme="light"] .sb-link.active .sb-count {
+      background: #f97316;
+      color: #fff
+    }
+
+    :root[data-theme="light"] .storage-card,
+    :root[data-theme="light"] .stat-card,
+    :root[data-theme="light"] .doc-card,
+    :root[data-theme="light"] .panel-card,
+    :root[data-theme="light"] .upload-zone {
+      background: rgba(255, 255, 255, .88);
+      border-color: var(--line);
+      box-shadow: 0 8px 24px rgba(54, 35, 15, .055)
+    }
+
+    :root[data-theme="light"] .doc-card:hover,
+    :root[data-theme="light"] .upload-zone:hover,
+    :root[data-theme="light"] .upload-zone.drag-over {
+      background: #fffaf5;
+      border-color: rgba(249, 115, 22, .42)
+    }
+
+    :root[data-theme="light"] .stat-icon,
+    :root[data-theme="light"] .doc-icon,
+    :root[data-theme="light"] .upload-zone-icon,
+    :root[data-theme="light"] .activity-icon {
+      background: #fff3e8;
+      border-color: #f5d5bc;
+      color: #d65c05
+    }
+
+    :root[data-theme="light"] .stat-icon .i,
+    :root[data-theme="light"] .doc-icon .i,
+    :root[data-theme="light"] .upload-zone-icon .i {
+      color: #d65c05;
+      stroke: #d65c05
+    }
+
+    :root[data-theme="light"] .btn-primary {
+      background: linear-gradient(135deg, #ff8a24, #ed6500) !important;
+      border-color: #ed6500 !important;
+      color: #fff !important;
+      box-shadow: 0 5px 14px rgba(237, 101, 0, .16)
+    }
+
+    :root[data-theme="light"] .btn-primary:hover {
+      background: #dc5e00 !important
+    }
+
+    :root[data-theme="light"] .btn-secondary,
+    :root[data-theme="light"] .doc-btn {
+      background: #fff !important;
+      border: 1px solid #e5ddd5 !important;
+      color: #4b423a !important;
+      box-shadow: 0 1px 2px rgba(40, 26, 12, .04)
+    }
+
+    :root[data-theme="light"] .btn-secondary:hover,
+    :root[data-theme="light"] .doc-btn:hover {
+      background: #fff4e9 !important;
+      border-color: #f3c9a9 !important;
+      color: #bd4f00 !important
+    }
+
+    :root[data-theme="light"] .search-wrap input {
+      background: #fff;
+      border-color: #e1d9d1;
+      color: #211b16;
+      box-shadow: 0 1px 2px rgba(40, 26, 12, .03)
+    }
+
+    :root[data-theme="light"] .search-wrap input:focus {
+      border-color: #f29a5c;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, .12)
+    }
+
+    :root[data-theme="light"] .filter-tabs,
+    :root[data-theme="light"] .view-toggle {
+      background: #fff;
+      border-color: #e5ddd5
+    }
+
+    :root[data-theme="light"] .ft {
+      color: #655b52
+    }
+
+    :root[data-theme="light"] .ft.active,
+    :root[data-theme="light"] .vt-btn.active {
+      background: #f97316;
+      color: #fff
+    }
+
+    :root[data-theme="light"] .ft:hover,
+    :root[data-theme="light"] .vt-btn:hover {
+      color: #bd4f00
+    }
+
+    :root[data-theme="light"] .file-type-chip {
+      background: #fff6ee;
+      border-color: #f2dfce;
+      color: #66584c
+    }
+
+    :root[data-theme="light"] .loader-overlay {
+      background: rgba(255, 255, 255, .94)
+    }
+
+    :root[data-theme="light"] .modal-backdrop {
+      background: rgba(40, 30, 22, .38)
+    }
+
+    :root[data-theme="light"] .modal {
+      background: #fff;
+      border: 1px solid #e8e1d9;
+      box-shadow: 0 28px 70px rgba(45, 30, 16, .20)
+    }
+
+    :root[data-theme="light"] .modal-head,
+    :root[data-theme="light"] .modal-actions {
+      background: #fbf8f5;
+      border-color: #ebe4dc
+    }
+
+    :root[data-theme="light"] .modal-close {
+      background: #f3eee8;
+      border-color: #e2d9d0;
+      color: #4b423a
+    }
+
+    :root[data-theme="light"] .modal-close:hover {
+      background: #fff0e2;
+      color: #bd4f00
+    }
+
+    :root[data-theme="light"] .modal-drop,
+    :root[data-theme="light"] .doc-preview-wrap {
+      background: #faf8f5;
+      border-color: #ded5cc;
+      color: #51483f
+    }
+
+    :root[data-theme="light"] .modal-drop:hover {
+      border-color: #ef9b60;
+      background: #fff8f1
+    }
+
+    :root[data-theme="light"] .data-table th {
+      color: #786f67
+    }
+
+    :root[data-theme="light"] .data-table td {
+      border-color: #eee8e1
+    }
+
+    :root[data-theme="light"] .activity-icon {
+      color: #d65c05
+    }
+
+    :root[data-theme="light"] .doc-status.ds-pending {
+      background: #f4f1ed;
+      border-color: #e6dfd7;
+      color: #655b52
+    }
+
+    :root[data-theme="light"] :focus-visible {
+      outline-color: #e56b16
+    }
+
+    /* Keep the Vault canvas warm and let the individual surfaces define the layout. */
+    :root[data-theme="light"] body .page-body,
+    :root[data-theme="light"] body .main {
+      background: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important
+    }
+
+    :root[data-theme="light"] body .main {
+      gap: 22px
+    }
+
+    :root[data-theme="light"] body .stat-card,
+    :root[data-theme="light"] body .doc-card,
+    :root[data-theme="light"] body .panel-card,
+    :root[data-theme="light"] body .storage-card,
+    :root[data-theme="light"] body .upload-zone {
+      background: #fff !important;
+      border: 1px solid #e9e1d8 !important;
+      box-shadow: 0 8px 22px rgba(65, 43, 22, .055) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important
+    }
+
+    :root[data-theme="light"] body .stat-card {
+      border-radius: 16px
+    }
+
+    :root[data-theme="light"] body .upload-zone {
+      background: linear-gradient(145deg, #fff 0%, #fffaf5 100%) !important;
+      border: 1px dashed #e8cbb4 !important
+    }
+
+    :root[data-theme="light"] body .empty {
+      background: #fffaf5 !important;
+      border: 1px dashed #e8cbb4 !important;
+      color: #776b60 !important
+    }
+
+    :root[data-theme="light"] body .toolbar {
+      gap: 10px
+    }
+
+    :root[data-theme="light"] body .filter-tabs,
+    :root[data-theme="light"] body .view-toggle {
+      box-shadow: 0 2px 8px rgba(65, 43, 22, .035)
+    }
+
+    :root[data-theme="light"] body .doc-card:hover,
+    :root[data-theme="light"] body .upload-zone:hover,
+    :root[data-theme="light"] body .upload-zone.drag-over {
+      background: #fff8f1 !important;
+      border-color: #efb184 !important;
+      box-shadow: 0 10px 26px rgba(208, 100, 23, .09) !important
+    }
+  </style>
+  <script src="/js/ym-translation.js?v=1" defer></script>
+</head>
+
+<body>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="3" />
+      <path d="M2 10h20M6 15h4" />
+    </symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24">
+      <path d="M6 4h12M6 9h12M9 4c3.500 0 5.500 1.500 5.500 5S12.500 14 9 14H6l8.500 7" />
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 10.500 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+      <path d="M14 3v5h5M9 13h6M9 17h4" />
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.500 12.500 2.500 2.500 4.500-5" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4.500M12 16v.01" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.500" />
+      <rect x="14" y="3" width="7" height="7" rx="1.500" />
+      <rect x="3" y="14" width="7" height="7" rx="1.500" />
+      <rect x="14" y="14" width="7" height="7" rx="1.500" />
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 24 24">
+      <path d="M8 6h12M8 12h12M8 18h12M4 6v.01M4 12v.01M4 18v.01" />
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="i-table" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="M3 10h18M9 4v16" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.500-6 8-6s8 2 8 6" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" />
+      <circle cx="12" cy="10" r="2.500" />
+    </symbol>
+    <symbol id="i-award" viewBox="0 0 24 24">
+      <circle cx="12" cy="9" r="6" />
+      <path d="m8.500 14.500-1.500 7 5-3 5 3-1.500-7" />
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+    </symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 0 1-15.500 6.200M3 12a9 9 0 0 1 15.500-6.200M18 2v4h-4M6 22v-4h4" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24">
+      <path d="m5 12.500 4.500 4.500L19 7.500" />
+    </symbol>
+  </svg>
+
+  <!-- Global Unified Floating Header -->
+  <header id="global-header">
+    <a class="logo" href="/">
+      <div class="logo-mark">YM</div>
+      YojanaMitra
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="all_schemes.html">All Schemes</a>
+      <a href="vault.html" class="active">My Vault</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-ghost" onclick="window.location.href='/logout'">Logout</button>
+      <a href="dashboard.html" class="btn-dashboard">My Dashboard</a>
+    </div>
+  </header>
+
+  <div id="utility-bar">
+    <div class="translate-wrap" id="header-translate-wrap">
+      <button id="translate-fab" onclick="toggleTranslatePanel(event)" aria-label="Translate">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span class="util-tooltip">Translate</span>
+      </button>
+      <div id="translate-panel-header" style="display:none;">
+        <div class="tp-header">Language</div>
+        <div class="tp-lang active" onclick="setLang('en', this)"><span class="flag">🇬🇧</span> English</div>
+        <div class="tp-divider"></div>
+        <div class="tp-lang" onclick="setLang('hi', this)"><span class="flag">🇮🇳</span> हिन्दी</div>
+        <div class="tp-lang" onclick="setLang('kn', this)"><span class="flag">🇮🇳</span> ಕನ್ನಡ</div>
+        <div class="tp-lang" onclick="setLang('ta', this)"><span class="flag">🇮🇳</span> தமிழ்</div>
+        <div class="tp-lang" onclick="setLang('te', this)"><span class="flag">🇮🇳</span> తెలుగు</div>
+        <div class="tp-lang" onclick="setLang('ml', this)"><span class="flag">🇮🇳</span> മലയാളം</div>
+      </div>
+    </div>
+  </div>
+  <div id="google_translate_element" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-label">Vault</div>
+    <div class="sb-link active" id="sb-all" onclick="filterDocs('all',this)"><svg class="i">
+        <use href="#i-folder" />
+      </svg>All Documents <span class="sb-count" id="count-all">0</span></div>
+    <div class="sb-link" id="sb-verified" onclick="filterDocs('verified',this)"><svg class="i">
+        <use href="#i-check" />
+      </svg>Verified <span class="sb-count" id="count-verified">0</span></div>
+    <div class="sb-link" id="sb-processing" onclick="filterDocs('processing',this)"><svg class="i">
+        <use href="#i-clock" />
+      </svg>Processing <span class="sb-count" id="count-processing">0</span></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Categories</div>
+    <div class="sb-link" id="cat-identity" onclick="filterCategory('identity',this)"><svg class="i">
+        <use href="#i-card" />
+      </svg>Identity</div>
+    <div class="sb-link" id="cat-address" onclick="filterCategory('address',this)"><svg class="i">
+        <use href="#i-pin" />
+      </svg>Address Proof</div>
+    <div class="sb-link" id="cat-income" onclick="filterCategory('income',this)"><svg class="i">
+        <use href="#i-rupee" />
+      </svg>Income &amp; Finance</div>
+    <div class="sb-link" id="cat-certificates" onclick="filterCategory('certificates',this)"><svg class="i">
+        <use href="#i-award" />
+      </svg>Certificates</div>
+  </aside>
+
+  <div class="page-body">
+    <main class="main">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>My Document Vault</h1>
+          <p>Securely store and manage all your documents. AI extracts data automatically.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn-secondary" onclick="exportData()"><svg class="i">
+              <use href="#i-down" />
+            </svg>Export All</button>
+          <button class="btn-primary" onclick="openModal()"><svg class="i">
+              <use href="#i-upload" />
+            </svg>Upload Document</button>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-icon"><svg class="i">
+              <use href="#i-doc" />
+            </svg></div>
+          <div>
+            <div class="num" id="stat-total">0</div>
+            <div class="lbl">Total Documents</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg class="i">
+              <use href="#i-check" />
+            </svg></div>
+          <div>
+            <div class="num" id="stat-verified">0</div>
+            <div class="lbl">Verified by AI OCR</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg class="i">
+              <use href="#i-clock" />
+            </svg></div>
+          <div>
+            <div class="num" id="stat-processing">0</div>
+            <div class="lbl">Processing</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg class="i">
+              <use href="#i-alert" />
+            </svg></div>
+          <div>
+            <div class="num" id="stat-action">0</div>
+            <div class="lbl">Action Required</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="i">
+            <use href="#i-search" />
+          </svg>
+          <input type="text" placeholder="Search documents..." id="search-input" oninput="searchDocs(this.value)" />
+        </div>
+        <div class="filter-tabs">
+          <button class="ft active" onclick="filterDocs('all',this)">All</button>
+          <button class="ft" onclick="filterDocs('verified',this)">Verified</button>
+          <button class="ft" onclick="filterDocs('processing',this)">Processing</button>
+        </div>
+        <div class="view-toggle">
+          <button class="vt-btn active" id="view-grid" onclick="setView('grid')" aria-label="Grid view"><svg class="i">
+              <use href="#i-grid" />
+            </svg></button>
+          <button class="vt-btn" id="view-list" onclick="setView('list')" aria-label="List view"><svg class="i">
+              <use href="#i-list" />
+            </svg></button>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-title">
+          <h2>Your Documents</h2><a href="#" onclick="syncProfile();return false"><svg class="i">
+              <use href="#i-sync" />
+            </svg>Sync Profile</a>
+        </div>
+        <div class="doc-grid" id="doc-grid"></div>
+      </section>
+
+      <div class="upload-zone" id="drop-zone" onclick="openModal()">
+        <div id="uploadLoader" class="loader-overlay">
+          <div class="spinner"></div>
+          <p>Analyzing your documents</p>
+        </div>
+        <div class="upload-zone-icon"><svg class="i">
+            <use href="#i-upload" />
+          </svg></div>
+        <h3>Drop a document here to upload</h3>
+        <p>Drag &amp; drop your files or click to browse.<br />AI will automatically extract and verify key data fields.
+        </p>
+        <div class="file-types"><span class="file-type-chip">PDF</span><span class="file-type-chip">JPG</span><span
+            class="file-type-chip">PNG</span><span class="file-type-chip">WEBP</span><span class="file-type-chip">Max
+            5MB</span></div>
+      </div>
+
+      <div class="lower-grid">
+        <div class="panel-card">
+          <div class="pc-title">AI-Extracted Profile Data <a href="#" onclick="syncProfile();return false"><svg
+                class="i">
+                <use href="#i-sync" />
+              </svg>Update Profile</a></div>
+          <div id="profile-data-list">
+            <div class="ocr-field"><span class="ocr-label">Scan a document to see extracted data here.</span></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="panel-card">
+            <div class="pc-title">Missing Documents</div>
+            <p class="pc-sub">Upload these to unlock more matched schemes and increase your eligibility score.</p>
+            <div id="missing-list"></div>
+          </div>
+          <div class="panel-card">
+            <div class="pc-title">Audit Log</div>
+            <div id="issuesList" class="activity-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div class="modal-backdrop" id="upload-modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Upload Document</h3><button class="modal-close" onclick="closeModal()" aria-label="Close"><svg class="i">
+            <use href="#i-x" />
+          </svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-drop" onclick="document.getElementById('file-input').click()">
+          <svg class="i">
+            <use href="#i-upload" />
+          </svg>
+          <strong>Click to browse</strong> or drag &amp; drop your file here<br /><small>PDF, JPG, PNG — max 5MB</small>
+          <input type="file" id="file-input" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.webp"
+            onchange="handleFiles(this.files)" />
+        </div>
+      </div>
+      <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- DOCUMENT IMAGE MODAL -->
+  <div class="modal-backdrop" id="doc-image-modal" onclick="if(event.target===this)closeDocImage()">
+    <div class="modal w600" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="doc-image-title">Document Preview</h3><button class="modal-close" onclick="closeDocImage()"
+          aria-label="Close"><svg class="i">
+            <use href="#i-x" />
+          </svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="doc-preview-wrap" id="doc-preview-wrap"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeDocImage()">Close</button>
+        <a id="download-btn" href="#" target="_blank" class="btn-primary"><svg class="i">
+            <use href="#i-down" />
+          </svg>Download Original</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRACTED DATA MODAL -->
+  <div class="modal-backdrop" id="doc-data-modal" onclick="if(event.target===this)closeDocData()">
+    <div class="modal w600" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="doc-data-title">Extracted Data</h3><button class="modal-close" onclick="closeDocData()"
+          aria-label="Close"><svg class="i">
+            <use href="#i-x" />
+          </svg></button>
+      </div>
+      <div class="modal-body">
+        <table class="data-table" id="doc-data-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Extracted Value</th>
+              <th style="text-align:right">Source / Edit</th>
+            </tr>
+          </thead>
+          <tbody id="doc-data-tbody"></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeDocData()">Close</button>
+        <button class="btn-primary" onclick="syncProfile()"><svg class="i">
+            <use href="#i-sync" />
+          </svg>Update Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allDocs = [];
+
+    const ico = id => `<svg class="i"><use href="#${id}"/></svg>`;
+    const ICON_MAP = { aadhaar: ico('i-card'), pan: ico('i-card'), income: ico('i-rupee'), ration: ico('i-home'), default: ico('i-doc') };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function vaultToast(msg, isError = false) {
+      const existing = document.getElementById('ym-vault-toast');
+      if (existing) existing.remove();
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      let topOffset = 18;
+      document.querySelectorAll('#global-header, .ym-nav-pill, header, nav').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0 && r.top < 120 && r.left < 480) {
+          topOffset = Math.max(topOffset, Math.ceil(r.bottom + 12));
+        }
+      });
+      const el = document.createElement('div');
+      el.id = 'ym-vault-toast';
+      const bg = isLight ? 'rgba(255,255,255,0.78)' : 'rgba(28,28,32,0.74)';
+      const fg = isError ? (isLight ? '#dc2626' : '#ff5a52') : (isLight ? '#111113' : '#f5f5f7');
+      const border = isError
+        ? (isLight ? 'rgba(220,38,38,0.32)' : 'rgba(255,69,58,0.42)')
+        : (isLight ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.16)');
+      const shadow = isLight
+        ? '0 12px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.85)'
+        : '0 14px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.14)';
+      el.style.cssText = `position:fixed;top:${topOffset}px;left:max(18px,env(safe-area-inset-left));transform:translateY(-10px);background:${bg};color:${fg};border:1px solid ${border};border-radius:9999px;padding:10px 18px;font-size:13px;font-weight:500;letter-spacing:-0.01em;backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:${shadow};z-index:2147483647;max-width:min(460px,calc(100vw - 36px));text-align:left;opacity:0;transition:all .24s cubic-bezier(.22,1,.36,1);pointer-events:none;`;
+      el.textContent = msg;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; });
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; setTimeout(() => el.remove(), 240); }, 3800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { loadDocuments(); checkMismatches(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDocImage(); closeDocData(); } });
+
+    async function loadDocuments() {
+      try {
+        const res = await fetch('/api/documents', { credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = res.status === 401 ? 'Please sign in to view your documents.' : (data.error || 'Could not load your documents.');
+          document.getElementById('doc-grid').innerHTML = `<div class="empty">${esc(msg)}</div>`;
+          vaultToast(msg, true);
+          return;
+        }
+        allDocs = data.documents || [];
+        renderGrid(allDocs);
+        updateStats(allDocs);
+        updateMissingDocs(allDocs);
+        loadProfileData();
+      } catch (err) {
+        document.getElementById('doc-grid').innerHTML = '<div class="empty">Unable to load documents. Check your connection and refresh.</div>';
+        vaultToast('Unable to load documents. Please try again.', true);
+      }
+    }
+
+    async function loadProfileData() {
+      const panel = document.getElementById('profile-data-list');
+      let aggregate = {};
+      allDocs.forEach(doc => { if (doc.extractedData) Object.assign(aggregate, doc.extractedData); });
+      const row = (label, value) => `<div class="ocr-field"><span class="ocr-label">${label}</span><span class="ocr-value">${esc(value || '—')}</span><span class="ocr-badge ob-verified">OCR</span></div>`;
+      if (Object.keys(aggregate).length > 0) {
+        panel.innerHTML =
+          row('Full Name', aggregate.name || aggregate.full_name) +
+          row('Date of Birth', aggregate.date_of_birth || aggregate.dob) +
+          row('Gender', aggregate.gender) +
+          row('ID Number', aggregate.id_number || aggregate.pan_number || aggregate.aadhaar_number);
+      } else {
+        panel.innerHTML = '<div class="ocr-field"><span class="ocr-label" style="width:auto">Scan a document to see extracted data here.</span></div>';
+      }
+    }
+
+    function renderGrid(docs) {
+      const grid = document.getElementById('doc-grid');
+      if (!docs.length) { grid.innerHTML = '<div class="empty">No documents found.</div>'; return; }
+      grid.innerHTML = docs.map(doc => {
+        const ok = doc.confidenceScore > 0.8;
+        const statusClass = ok ? 'verified' : 'processing';
+        const typeLower = String(doc.docType).toLowerCase();
+        const pct = Math.round(doc.confidenceScore * 100);
+        return `
+      <div class="doc-card ${statusClass}" data-status="${statusClass}" data-name="${esc(typeLower)}">
+        <div class="doc-card-top">
+          <div class="doc-icon">${ICON_MAP[typeLower] || ICON_MAP.default}</div>
+          <button class="doc-menu-btn" onclick="deleteDocument(${doc.id})" aria-label="Delete document">${ico('i-trash')}</button>
+        </div>
+        <div class="doc-name">${esc(doc.docType)}</div>
+        <div class="doc-sub">Uploaded on ${new Date(doc.uploadDate).toLocaleDateString()}</div>
+        <div class="doc-status ${ok ? 'ds-verified' : 'ds-processing'}">${ok ? '✓ Verified' : 'Processing'}</div>
+        <div class="doc-meta">
+          <div class="doc-meta-left"><span>Match</span><strong>${pct}%</strong></div>
+          <div class="conf"><i style="width:${pct}%"></i></div>
+        </div>
+        <div class="doc-card-actions">
+          <button class="doc-btn" onclick="openDocImage(${doc.id})">${ico('i-eye')}View</button>
+          <button class="doc-btn" onclick="openDocData(${doc.id})">${ico('i-table')}Data</button>
+        </div>
+      </div>`;
+      }).join('');
+    }
+
+    function updateStats(docs) {
+      const verified = docs.filter(d => d.confidenceScore > 0.8).length;
+      const proc = docs.length - verified;
+      const set = (id, v) => document.getElementById(id).innerText = v;
+      set('stat-total', docs.length); set('count-all', docs.length);
+      set('stat-verified', verified); set('count-verified', verified);
+      set('stat-processing', proc); set('count-processing', proc);
+      set('stat-action', proc);
+    }
+
+    function updateMissingDocs(docs) {
+      const uploaded = docs.map(d => String(d.docType).toLowerCase());
+      const required = ['aadhaar card', 'income certificate', 'ration card'];
+      const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+      document.getElementById('missing-list').innerHTML = required.map(r => uploaded.includes(r)
+        ? `<div class="req-item"><span class="tick done">${ico('i-tick')}</span>${cap(r)}<span class="req-done">Done</span></div>`
+        : `<div class="req-item"><span class="tick">${ico('i-tick')}</span>${cap(r)}<button class="req-action" onclick="openModal()">Upload</button></div>`
+      ).join('');
+    }
+
+    async function handleFiles(files) {
+      closeModal();
+      const loader = document.getElementById('uploadLoader');
+      loader.style.display = 'flex';
+      const sheetNotes = [];
+      const errors = [];
+      let uploadedCount = 0;
+      for (let file of files) {
+        const formData = new FormData();
+        formData.append('file', file);
+        try {
+          const res = await fetch('/api/documents/upload', { method: 'POST', credentials: 'include', body: formData });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const fallback = res.status === 413 ? 'File is too large (max 15 MB).' : (res.status === 401 ? 'Please sign in to upload documents.' : 'Could not upload this file. Please try again.');
+            errors.push(`${file.name}: ${data.error || fallback}`);
+            continue;
+          }
+          uploadedCount++;
+          const s = data.sheet_scan;
+          if (s && s.error) sheetNotes.push('Answer sheet: ' + s.error);
+          else if (s) sheetNotes.push('Answer sheet ' + s.sheet_code + ' (page ' + s.page + '): ' + s.saved.length +
+            ' answer(s) saved' + (s.needs_confirmation.length ? ', ' + s.needs_confirmation.length +
+              ' need confirming on your dashboard' : '') + '.');
+        } catch (err) {
+          errors.push(`${file.name}: Unable to connect while uploading. Check your internet and try again.`);
+        }
+      }
+      loader.style.display = 'none';
+      if (errors.length) vaultToast(errors.join(' · '), true);
+      else if (sheetNotes.length) vaultToast(sheetNotes.join(' '));
+      else if (uploadedCount > 0) vaultToast(uploadedCount === 1 ? 'Document uploaded and analysed.' : `${uploadedCount} documents uploaded and analysed.`);
+      loadDocuments();
+      checkMismatches();
+    }
+
+    async function deleteDocument(id) {
+      if (!confirm('Delete this document?')) return;
+      try {
+        const res = await fetch(`/api/documents/${id}`, { method: 'POST', credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          vaultToast(data.error || 'Could not delete this document.', true);
+          return;
+        }
+        vaultToast('Document deleted.');
+        loadDocuments();
+      } catch (err) {
+        vaultToast('Unable to connect while deleting. Check your internet and try again.', true);
+      }
+    }
+
+    async function checkMismatches() {
+      const list = document.getElementById('issuesList');
+      try {
+        const res = await fetch('/api/documents/cross-validate', { credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (list) list.innerHTML = `<div class="at-sub" style="color:#ef4444;">${esc(data.error || 'Could not check document consistency.')}</div>`;
+          return;
+        }
+        if (data.issues && data.issues.length) {
+          list.innerHTML = data.issues.map(i => `
+        <div class="activity-item">
+          <div class="activity-icon">${ico('i-alert')}</div>
+          <div class="activity-text"><div class="at-title">${esc(i.type)}</div><div class="at-sub">${esc(i.message)}</div></div>
+        </div>`).join('');
+        } else {
+          list.innerHTML = '<div class="at-sub">No issues found. Profile matches your documents perfectly.</div>';
+        }
+      } catch (e) {
+        if (list) list.innerHTML = '<div class="at-sub" style="color:#ef4444;">Unable to check document consistency right now.</div>';
+      }
+    }
+
+    async function syncProfile() {
+      try {
+        const res = await fetch('/api/documents/sync-profile', { method: 'POST', credentials: 'include' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          vaultToast(data.error || 'Could not sync profile from documents.', true);
+          return;
+        }
+        const msg = data.fields && data.fields.length
+          ? 'Added to your profile: ' + data.fields.join(', ') +
+          (data.not_overwritten && data.not_overwritten.length ? ' (kept your own answers for: ' + data.not_overwritten.join(', ') + ')' : '')
+          : 'Your profile already has everything these documents show.';
+        vaultToast(msg);
+        loadProfileData();
+      } catch (err) {
+        vaultToast('Unable to connect while syncing your profile. Check your internet and try again.', true);
+      }
+    }
+
+    function openModal() { document.getElementById('upload-modal').classList.add('open'); }
+    function closeModal() { document.getElementById('upload-modal').classList.remove('open'); }
+
+    function openDocImage(id) {
+      const doc = allDocs.find(d => d.id === id);
+      if (!doc) return;
+      document.getElementById('doc-image-title').innerText = doc.docType + ' Preview';
+      const isPdf = /\.pdf(\?|$)/i.test(doc.originalName || doc.filename || '');
+      document.getElementById('doc-preview-wrap').innerHTML = isPdf
+        ? `<iframe src="${esc(doc.url)}" title="${esc(doc.docType)}" style="width:100%;height:70vh;border:0;border-radius:8px;background:#fff;"></iframe>`
+        : `<img src="${esc(doc.url)}" alt="${esc(doc.docType)}">`;
+      document.getElementById('download-btn').href = doc.url;
+      document.getElementById('doc-image-modal').classList.add('open');
+    }
+    function closeDocImage() { document.getElementById('doc-image-modal').classList.remove('open'); }
+
+    let activeDocDataId = null;
+    let editingDocFieldKey = null;
+
+    function renderDocDataRows() {
+      const doc = allDocs.find(d => d.id === activeDocDataId);
+      const tbody = document.getElementById('doc-data-tbody');
+      if (!doc || !doc.extractedData || !Object.keys(doc.extractedData).length) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--dim)">No data extracted yet.</td></tr>';
+        return;
+      }
+      tbody.replaceChildren();
+      Object.entries(doc.extractedData).forEach(([k, v]) => {
+        const tr = document.createElement('tr');
+        const tdField = document.createElement('td');
+        tdField.textContent = k.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+        const tdVal = document.createElement('td');
+        const isEditing = editingDocFieldKey === k;
+        const displayVal = Array.isArray(v) ? v.join(', ') : (v == null ? '' : String(v));
+        if (isEditing) {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.value = displayVal;
+          inp.style.cssText = 'width:100%;padding:6px 10px;border-radius:8px;border:1px solid #0a84ff;background:rgba(255,255,255,.08);color:inherit;font:inherit;outline:none;';
+          const saveEdit = async () => {
+            const nextVal = inp.value.trim();
+            editingDocFieldKey = null;
+            if (nextVal === displayVal) { renderDocDataRows(); return; }
+            const parsedVal = Array.isArray(v) ? nextVal.split(',').map(x => x.trim()).filter(Boolean) : nextVal;
+            try {
+              const res = await fetch('/api/documents/' + doc.id + '/extracted-data', {
+                method: 'PATCH',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ extracted_data: { [k]: parsedVal } })
+              });
+              const payload = await res.json().catch(() => ({}));
+              if (!res.ok) throw new Error(payload.error || 'Could not save edit');
+              doc.extractedData[k] = parsedVal;
+              vaultToast('Updated ' + tdField.textContent);
+            } catch (err) {
+              vaultToast(err.message || 'Could not save edit', true);
+            }
+            renderDocDataRows();
+          };
+          inp.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter') { ev.preventDefault(); saveEdit(); }
+            if (ev.key === 'Escape') { editingDocFieldKey = null; renderDocDataRows(); }
+          });
+          tdVal.appendChild(inp);
+          setTimeout(() => inp.focus(), 0);
+        } else {
+          const strong = document.createElement('strong');
+          strong.textContent = displayVal;
+          tdVal.appendChild(strong);
+        }
+
+        const tdAct = document.createElement('td');
+        tdAct.style.cssText = 'text-align:right;white-space:nowrap;';
+        if (isEditing) {
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'dt-badge';
+          saveBtn.style.cssText = 'cursor:pointer;border:1px solid rgba(48,209,88,.45);background:rgba(48,209,88,.18);color:#30d158;margin-right:6px;';
+          saveBtn.textContent = '✓ Save';
+          saveBtn.onclick = () => {
+            const inp = tdVal.querySelector('input');
+            if (inp) inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+          };
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'dt-badge';
+          cancelBtn.style.cssText = 'cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;';
+          cancelBtn.textContent = '✗';
+          cancelBtn.onclick = () => { editingDocFieldKey = null; renderDocDataRows(); };
+          tdAct.append(saveBtn, cancelBtn);
+        } else {
+          const badge = document.createElement('span');
+          badge.className = 'dt-badge';
+          badge.style.marginRight = '8px';
+          badge.textContent = 'AI OCR';
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'dt-badge';
+          editBtn.style.cssText = 'cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;';
+          editBtn.title = 'Edit value';
+          editBtn.textContent = 'Edit';
+          editBtn.onclick = () => { editingDocFieldKey = k; renderDocDataRows(); };
+          tdAct.append(badge, editBtn);
+        }
+        tr.append(tdField, tdVal, tdAct);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openDocData(id) {
+      const doc = allDocs.find(d => d.id === id);
+      if (!doc) return;
+      activeDocDataId = id;
+      editingDocFieldKey = null;
+      document.getElementById('doc-data-title').innerText = doc.docType + ' Extracted Data';
+      renderDocDataRows();
+      document.getElementById('doc-data-modal').classList.add('open');
+    }
+    function closeDocData() {
+      editingDocFieldKey = null;
+      document.getElementById('doc-data-modal').classList.remove('open');
+    }
+
+    function searchDocs(val) {
+      renderGrid(allDocs.filter(d => String(d.docType).toLowerCase().includes(val.toLowerCase())));
+    }
+
+    function filterDocs(status, btn) {
+      document.querySelectorAll('.ft').forEach(f => f.classList.remove('active'));
+      document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const sbBtn = document.getElementById('sb-' + status);
+      if (sbBtn) sbBtn.classList.add('active');
+      if (status === 'all') renderGrid(allDocs);
+      else renderGrid(allDocs.filter(d => (d.confidenceScore > 0.8 ? 'verified' : 'processing') === status));
+    }
+
+    const CATEGORY_KEYWORDS = {
+      identity: ['aadhaar', 'pan', 'voter', 'passport', 'driving', 'identity', 'profile form'],
+      address: ['ration', 'domicile', 'residence', 'nativity', 'electricity', 'water', 'gas', 'address', 'passbook'],
+      income: ['income', 'bank', 'passbook', 'salary', 'tax', 'itr', 'bpl', 'ews', 'ration'],
+      certificates: ['certificate', 'caste', 'disability', 'udid', 'birth', 'marks', 'degree', 'domicile', 'income']
+    };
+
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.ft').forEach(f => f.classList.remove('active'));
+      document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const kws = CATEGORY_KEYWORDS[category] || [];
+      renderGrid(allDocs.filter(d => {
+        const hay = ((d.docType || '') + ' ' + (d.originalName || '')).toLowerCase();
+        return kws.some(kw => hay.includes(kw));
+      }));
+    }
+
+    function setView(view) {
+      document.getElementById('view-grid').classList.toggle('active', view === 'grid');
+      document.getElementById('view-list').classList.toggle('active', view === 'list');
+      document.getElementById('doc-grid').classList.toggle('list', view === 'list');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(allDocs, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'vault_export.json'; a.click();
+    }
+
+    function toggleTranslatePanel(e) {
+      e.stopPropagation();
+      var p = document.getElementById('translate-panel-header');
+      if (p) p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() { if (window.YMTranslate) window.YMTranslate.init(); }
+    function setLang(lang, el) { document.querySelectorAll('.tp-lang').forEach(function (x) { x.classList.remove('active') }); if (el) el.classList.add('active'); var p = document.getElementById('translate-panel-header'); if (p) p.style.display = 'none'; if (window.YMTranslate) window.YMTranslate.set(lang); }
+  </script>
+  <script src="js/mobile_menu.js"></script>
+  <script src="js/ym-apple-select.js"></script>
+  <script src="js/contextual-ai-unified.js?v=3"></script>
+</body>
+
+</html>
