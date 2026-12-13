@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from pathlib import Path
 from datetime import datetime
 from typing import Iterable, List, Literal, Optional
 
@@ -38,6 +39,58 @@ _NON_ELIGIBILITY = re.compile(
     r"will your institute",
     re.I,
 )
+
+# Reviewed rewrites of eligibility conditions that had no question written for them.
+# One applicant fact per sentence; thresholds, numbers, names and qualifiers unchanged.
+# Keys are the normalized condition text (A.condition_text). See
+# deliverables/decisive_questions/CONDITION_AUDIT.md for the per-row decision ledger.
+_CONDITION_QUESTIONS: Optional[dict] = None
+
+
+_AUX_LEAD = re.compile(
+    r"(?i)^(is|are|was|were|does|do|did|has|have|had|will|would|can|could|should|must|"
+    r"how|what|which|who|when|where|why|has|in|if)\b")
+
+
+def _is_label_only(text: str) -> bool:
+    t = str(text or "")
+    words = re.findall(r"[\w'/-]+", t)
+    return len(words) <= 9 and not _AUX_LEAD.match(t.strip())
+
+
+def _repaired_condition_question(quote: str) -> Optional[str]:
+    global _CONDITION_QUESTIONS
+    if _CONDITION_QUESTIONS is None:
+        path = Path(__file__).with_name("condition_questions.json")
+        try:
+            _CONDITION_QUESTIONS = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _CONDITION_QUESTIONS = {}
+    return _CONDITION_QUESTIONS.get(str(quote or "").strip())
+
+
+# Line-by-line review of the live questionnaire. A null value means the sentence cannot
+# decide eligibility (a rule, a future obligation, or a judgement) and is not asked; a
+# string replaces the question text after review. Keys are the exact question text.
+_QUESTION_REVIEW: Optional[dict] = None
+
+
+def _reviewed_question(text: str):
+    """None = not reviewed; "" = reviewed and not asked; str = reviewed replacement."""
+    global _QUESTION_REVIEW
+    if _QUESTION_REVIEW is None:
+        path = Path(__file__).with_name("question_review.json")
+        try:
+            _QUESTION_REVIEW = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _QUESTION_REVIEW = {}
+    key = str(text or "")
+    if key in _QUESTION_REVIEW:
+        value = _QUESTION_REVIEW[key]
+        return "" if value is None else str(value)
+    return None
+
+
 
 from . import attributes as A
 from . import llm
@@ -247,6 +300,13 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
     questions = []
     for slot in final:
         q = question_for(slot["attr"], kind=slot["kind"], snap=snap, note=slot["note"])
+        if slot["attr"].category == "condition" and slot["reasons"] and not slot.get("exclusion"):
+            existing = slot.get("condition_question_overrides") or set()
+            if not existing or all(str(o or "").strip().lower().startswith("do you meet this requirement")
+                                   for o in existing):
+                repaired = _repaired_condition_question(A.condition_text(slot["reasons"][0]))
+                if repaired:
+                    slot["condition_question_overrides"] = {repaired}
         if slot["attr"].category == "condition" and slot["reasons"]:
             overrides = slot.get('condition_question_overrides') or set()
             if not overrides:
@@ -276,6 +336,14 @@ def build(unresolved: Iterable[dict], snap: Snapshot, *, exclude: Iterable[str] 
                 q['text'] = next(iter(overrides))
             q['source_condition_text'] = quote
         q["show_if"] = slot.get("show_if")
+        q["text"] = re.sub(r"\s+—\s+[^—]{2,90}$", "", str(q.get("text") or ""))
+        reviewed = _reviewed_question(q.get("text"))
+        if reviewed == "":
+            continue
+        if reviewed:
+            q["text"] = reviewed
+        if _is_label_only(q.get("text")):
+            continue
         if _NON_ELIGIBILITY.search(str(q.get("text") or "")):
             # Procedural, acknowledgement or institutional questions cannot decide
             # the applicant's eligibility: they are not asked.
