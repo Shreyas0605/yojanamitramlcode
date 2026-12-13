@@ -29,6 +29,7 @@ from datetime import datetime
 from typing import Any, Iterable, Optional
 
 from . import attributes as A
+from . import decisiveness as D
 from . import deepseek_archive, extraction, inference, llm, questionnaire, segment, store
 from .attributes import REGISTRY, STATIC
 from .logic import (MET, NA, NOT_MET, UNKNOWN, ReqOutcome, evaluate_requirement, evaluate_tree,
@@ -570,6 +571,10 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
     st_logic = eff.get("structured_logic")
     tree = {"op": "all", "items": [eff["logic"]] + ([st_logic] if st_logic else [])}
     root = evaluate_tree(tree, statuses)
+    # Only requirements that can still change this scheme's verdict may be asked.
+    # A scheme that cannot become Eligible (review-required / incomplete analysis)
+    # has no eligibility certificates, so none of its questions are decisive.
+    deciding = D.deciding_requirements(tree, statuses, can_be_eligible=decidable)
 
     def _text(rq):
         return A.condition_text(rq.get("condition_text") if rq.get("condition") and rq.get("condition_text")
@@ -599,7 +604,8 @@ def evaluate_entry(entry: Entry, snap: store.Snapshot, *, detail: bool = False) 
         elif rq.get("question_audience") == "organization":
             audience_deferred = askable and not snap.lookup('applies_as_organisation')[1]
             askable = askable and snap.lookup("applies_as_organisation") == (True, True)
-        return {"id": rid, "description": (A.condition_text(rq.get("condition_text") or rq["description"])
+        return {"id": rid, "decisive": rid in deciding,
+                "description": (A.condition_text(rq.get("condition_text") or rq["description"])
                                            if cond else A.condition_text(rq["description"])),
                 "attribute": outcomes[rid].blocking_attr or rq["attribute"],
                 "subject": rq.get("subject", "applicant"),
@@ -767,6 +773,9 @@ def _unresolved_items(results: dict) -> list:
     items = []
     for r in results[POSSIBLE]:
         for u in r["unresolved"]:
+            if u.get("decisive") is False:
+                # Answering it cannot change this scheme's verdict: not a question.
+                continue
             items.append({"scheme_id": r["id"], "scheme_name": r["name"], "attribute": u["attribute"],
                           "requirement": {"description": u["description"], "askable": u["askable"],
                                           "question_audience": u.get("question_audience"),
